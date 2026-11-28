@@ -101,6 +101,18 @@ Every agency pipeline maintains a curated **Golden Test Set** representing canon
 
 ## 🛠️ CLI Usage & Practical Workflows
 
+### Federated golden-set run (local simulation)
+
+The first slice of distributed evaluation federation is local and deterministic: it shards a golden set across worker processes, runs the existing dual-judge consensus per shard, and merges the verdicts. It refuses duplicate, missing, or unknown samples instead of silently passing.
+
+```bash
+bun skills/agency-delivery/qa-launch/scripts/federation-eval.ts \
+  --input golden.json --workers 2 --json
+```
+
+No network or model calls are made in this slice. A remote transport can sit behind the same shard/merge contract once a concrete multi-machine use case exists.
+
+
 ```bash
 # 1. Generate synthetic edge test suite from task spec
 bun skills/agency-delivery/qa-launch/scripts/eval-runner.ts \

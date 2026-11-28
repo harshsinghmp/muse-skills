@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- **Local evaluation federation (C start)** (`qa-launch/evals`): `federation-eval.ts` shards a golden set across local worker processes, evaluates each shard with the deterministic dual-judge consensus, and merges the verdicts. Duplicate, missing, or unknown samples fail closed; no network transport yet.
+
 ## [8.9.0] - 2026-11-28
 
 ### Changed
