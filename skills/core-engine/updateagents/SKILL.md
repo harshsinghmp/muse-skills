@@ -4,7 +4,7 @@ aliases: ["sync-agents","update-memory","agent-sync","ai-ready","repo-ai-ready",
 description: "Universal agent context synchronization and repository AI-readiness engine. Audits 14 tracked assets across AI Context, Dev Workflow, and Governance with a 4-tier grading matrix and sub-100ms Stage-0 Fast-Skip Gate. Houses master Agent Engine DOX templates, sanitizes synthetic ADE artifacts, retrofits legacy instructions, preserves human-authored rules, and continuously synchronizes modular standards. Consumes the updatedocs documentation-point ledger with --docs-backlog, folding every agent-relevant code change since the last agent watermark into .agents/context/current.md so forgotten sessions recover without re-reading Git history. Enforces harness hygiene with --hygiene: detects IDE/ADE/CLI artifacts at the project root, consolidates non-active ones into .agents/<category>, skips the running harness, installs local-only .git/info/exclude patterns, and blocks tracked agent state from public remotes. Use when asked to sync agent instructions, audit AI-readiness, or clean harness artifacts."
 argument-hint: "[sync|audit|sanitize|scaffold|promote|docs-backlog|hygiene]"
 user-invocable: true
-version: 2.7.0
+version: 2.7.1
 author: Agency Council
 license: MIT
 platforms: [macos, linux, windows]
@@ -229,7 +229,7 @@ Lazy file creation: never scaffold context files speculatively; create only on c
 1. Check if any agent engine files exist (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.agents/`, etc.).
 2. **If NONE Found**:
    - Scaffold the entire fresh Agent Engine DOX architecture directly from `updateagents/templates/`.
-   - Render compact `AGENTS.md` from the template with detected project purpose, repository, governance, toolchain, and installed modern CLI tools. Core standards are required; detected or selected standards become required and link to their full files.
+   - Render compact `AGENTS.md` from the template with detected project purpose, repository, governance, and toolchain. Tool guidance is written as a portability rule (prefer modern, fall back to legacy), never as a list of tools detected on the scaffolding machine, because the same scaffold must work on every device and CI runner. Core standards are required; detected or selected standards become required and link to their full files.
    - Create root `CLAUDE.md` from `templates/CLAUDE.md`; it must contain only `@AGENTS.md` so Claude agents read the same project instructions.
    - Create `.agents/dump/<category>/` for user-provided URLs, data, logs, exports, or other content submitted for extraction. Keep working material under `.agents/artifacts/` or `.agents/dump/`, not the repo root or `.memory/`; never store secrets in dumps.
    - Use the agent name configured by the user in their own agent system; ask if unavailable rather than inventing a persona. Keep personal identity in the global identity directory; never copy it into the project.
@@ -280,9 +280,9 @@ Workflow templates currently cover Node/Bun scripts, Python manifests, and Compo
 Propagate downstream effects (e.g. API changes affecting types and tests) when future agent behavior should change.
 
 ### Step 15 — Size & Noise Control
-- **Target**: `< 5KB`
-- **Warning**: `≥ 5KB`
-- **Hard Limit**: `≥ 10KB`
+- **Target**: `< 8KB`
+- **Warning**: `≥ 8KB`
+- **Hard Limit**: `≥ 12KB` (enforced by `validate-memory-file.sh`, the single source of truth)
 Remove duplication and move verbose reference material to dedicated documentation.
 - **Conditional-block writing** (source: humanlayer improve-claude-md, mechanism-only — buyer archives CLAUDE.md, applies to workspace instruction sections only): wrap domain guidance in `<important if="narrow-trigger">…</important>` scoped to one workspace section (`.agents/context/*` or router); one narrow trigger per rule, never group unrelated triggers.
 - **Bare-vs-wrap test**: bare (no wrapper) when rule applies to 90%+ tasks (identity, map, stack); wrap only domain guidance (testing, API, state, i18n).
@@ -354,7 +354,7 @@ After synchronization, execute and verify:
 2. **Boundary Audit**: Confirm `git status` shows zero modifications in `.memory/**` and zero changes to application source code.
 3. **DOX Integrity**: If retrofitted, verify all 9 folders exist in `.agents/` and `.agents/context/current.md` lists verified live deliverables.
    - Verify root `CLAUDE.md` is present and contains only `@AGENTS.md`; it must not become a second rules source.
-4. **Size Check**: Verify all instruction files remain under 5KB (hard ceiling 10KB).
+4. **Size Check**: Verify all instruction files pass `validate-memory-file.sh` (<8KB target, 12KB hard ceiling).
 5. **Completion Criteria Checklist**:
    - Relevant agent files discovered
    - Project state inspected from canonical sources

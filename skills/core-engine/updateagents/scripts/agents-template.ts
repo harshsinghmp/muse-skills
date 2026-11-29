@@ -25,26 +25,9 @@ export interface AgentTemplateProfile extends AgentTemplateHints {
   governanceModel: string;
   toolchain: string;
   repositoryReferences: string;
-  installedModernTools: string[];
   alwaysRequiredStandards: string;
   conditionalStandards: string;
 }
-
-const MODERN_TOOL_PAIRS = [
-  ["rg", "grep"],
-  ["fd", "find"],
-  ["bat", "cat"],
-  ["eza", "ls"],
-  ["sd", "sed"],
-  ["choose", "cut"],
-  ["gojq", "jq"],
-  ["delta", "git diff"],
-  ["zoxide", "cd"],
-  ["procs", "ps"],
-  ["btop", "top"],
-  ["ncdu", "du"],
-  ["zstd", "gzip"],
-] as const;
 
 const ALWAYS_STANDARDS = [
   [
@@ -90,19 +73,6 @@ function oneLine(value: string | undefined, fallback: string): string {
 
 function markdownLinks(entries: ReadonlyArray<readonly [string, string, string]>): string {
   return entries.map(([label, path]) => `- [${label}](./.agents/${path})`).join("\n");
-}
-
-export function checkModernToolsAvailability(): { installed: string[]; missing: string[] } {
-  const installed: string[] = [];
-  const missing: string[] = [];
-  const lookup = process.platform === "win32" ? "where" : "which";
-
-  for (const [tool] of MODERN_TOOL_PAIRS) {
-    const result = spawnSync(lookup, [tool], { encoding: "utf8", stdio: "ignore" });
-    (result.status === 0 ? installed : missing).push(tool);
-  }
-
-  return { installed, missing };
 }
 
 export function detectAgentTemplateProfile(targetDir: string, hints: AgentTemplateHints = {}): AgentTemplateProfile {
@@ -258,7 +228,6 @@ export function detectAgentTemplateProfile(targetDir: string, hints: AgentTempla
 
   const always = markdownLinks(ALWAYS_STANDARDS);
   const conditional = markdownLinks(all.slice(ALWAYS_STANDARDS.length));
-  const installedModernTools = checkModernToolsAvailability().installed;
   return {
     ...hints,
     projectName,
@@ -276,7 +245,6 @@ export function detectAgentTemplateProfile(targetDir: string, hints: AgentTempla
     ),
     toolchain,
     repositoryReferences: oneLine(repositoryReferences, "No canonical repository reference detected"),
-    installedModernTools,
     alwaysRequiredStandards: always,
     conditionalStandards: conditional || "- No conditional standards detected",
   };
@@ -302,7 +270,6 @@ export function renderAgentsTemplate(template: string, profile: AgentTemplatePro
     GOVERNANCE_MODEL: profile.governanceModel,
     TOOLCHAIN: profile.toolchain,
     REPOSITORY_REFERENCES: profile.repositoryReferences,
-    INSTALLED_MODERN_TOOLS: profile.installedModernTools.join(", ") || "none detected; use the listed fallbacks",
   };
   let rendered = template.replace(/\{\{([A-Z_]+)\}\}/g, (_match, key: string) => replacements[key] ?? "");
   rendered = replaceStandardBlock(rendered, "ALWAYS_REQUIRED_STANDARDS", profile.alwaysRequiredStandards);

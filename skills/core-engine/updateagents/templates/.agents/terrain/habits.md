@@ -23,5 +23,6 @@
 - **Type Safety**: Pinned compiler checks with `noEmit` (no unverified `any` assertions).
 
 ## 4. Modern Tool Primacy
-- Call installed modern CLI tools explicitly: `rg` > `grep`, `fd` > `find`, `bat` > `cat`, `eza` > `ls`, `sd` > `sed`.
-- Agent subshells contain no shell aliases; always use exact binary names with legacy fallbacks.
+- Prefer the modern binary when installed, fall back to the legacy tool when it is missing.
+- Canonical taxonomy and fallback protocol: `.agents/standards/execution-kernel.md` §10. Do not restate the tool table here.
+- Agent subshells contain no shell aliases; always call exact binary names with legacy fallbacks.

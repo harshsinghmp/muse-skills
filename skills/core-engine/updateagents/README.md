@@ -14,7 +14,7 @@ This skill is not merely an `AGENTS.md` updater. It determines what project info
 - **🔒 HARD BOUNDARY — MuseMemory (`.memory/**`)**: The `.memory/` directory is exclusively owned and managed by MuseMemory. `updateagents` **never** reads, writes, modifies, deletes, or validates `.memory/**`.
 - **🌐 Workspace-Scoped**: Operates strictly within the current working directory. Never traverses above the workspace.
 - **🛠️ Smart DOX Retrofit**: If a workspace lacks the Progressive Disclosure DOX architecture, `updateagents` safely provisions the 9-folder `.agents/` container, migrates existing facts into `.agents/context/`, and archives legacy instruction files.
-- **🔄 Single Source of Truth**: Houses the master DOX templates (`updateagents/templates/`), synchronizing all 19 modular rulebooks (including modern WordPress, fintech gateways, boundary governance, client reporting, motion diagrams, negative anti-patterns, and visual inspection) and brand baselines with **zero duplicate templates**.
+- **🔄 Single Source of Truth**: Houses the master DOX templates (`updateagents/templates/`), synchronizing all 22 modular rulebooks (including modern WordPress, fintech gateways, boundary governance, client reporting, motion diagrams, negative anti-patterns, and visual inspection) and brand baselines with **zero duplicate templates**.
 - **📊 14-Asset AI Readiness Audit**: Evaluates repo maturity with Stage-0 Fast-Skip and CI gating (`--fail-under N`).
 - **🏛️ Autonomous Secretary Dispatch**: Automatically ensures that the root `AGENTS.md` carries the Secretary Protocol router (`secretary:dispatch`), guaranteeing autonomous triage across all 46 departments on first run or session start.
 - **🛡️ Synthetic Artifact Sanitization**: Strips proprietary IDE wrappers (`[[ORCA_RICH_MD]]`, Cursor markers) automatically via `--sanitize`.
@@ -22,7 +22,7 @@ This skill is not merely an `AGENTS.md` updater. It determines what project info
 - **📚 Documentation-Point Backlog Bridge**: Consumes `.docs-ledger.json` from the last agent watermark to the latest point whose agent-facing docs are complete, appends an idempotent block to `.agents/context/current.md`, and stops at the first pending point so agent context never claims a change it has not learned. Forgotten sessions recover from the ledger instead of Git archaeology (`--docs-backlog`).
 - **🧹 Harness Hygiene & Clean Root**: Detects IDE/ADE/CLI artifacts at the project root, skips the currently running harness so nothing breaks mid-session, archives and consolidates the rest under `.agents/<category>/`, and installs local-only `.git/info/exclude` patterns so agent state never reaches a public remote (`--hygiene`, `--install-excludes`, `--hygiene --check-public`).
 - **⚖️ Global Invariant Atom Table Telemetry**: Audits active global invariant atoms against the $\le 20$ atom attention cap to prevent model instruction fatigue and context bloat.
-- **📏 Compact Size Control**: Enforces concise instruction files (<5KB preferred, <10KB hard ceiling).
+- **📏 Compact Size Control**: Enforces concise instruction files (<8KB preferred, 12KB hard ceiling).
 
 ---
 
@@ -132,7 +132,7 @@ Agent Context Delta
       ↓
 Scoped Synchronization & DOX Retrofit
       ↓
-Validation & Size Check (<5KB, .memory untouched)
+Validation & Size Check (<8KB, .memory untouched)
       ↓
 Updated Agent Context
 ```
@@ -145,12 +145,12 @@ Updated Agent Context
 6. **Determine Targets**: Targets smallest correct scope.
 7. **Preserve Existing Knowledge**: Protects intentional human notes and ADRs.
 8. **DOX Scaffolding & Context Placement**: Scaffolds if absent; otherwise preserves every supported instruction source, migrates its complete contents with provenance, and adapts each runtime without silently losing rules. **An existing root `AGENTS.md` is never regenerated** — its content is preserved verbatim and only the shared routers are merged in.
-9. **Standards Synchronization**: Syncs all 19 rulebooks from `updateagents/templates/` (including modern WordPress, fintech gateways, boundary governance, client reporting, motion diagrams, negative anti-patterns, and visual inspection) and displays the Invariant Atom Table telemetry.
+9. **Standards Synchronization**: Syncs all 22 rulebooks from `updateagents/templates/` (including modern WordPress, fintech gateways, boundary governance, client reporting, motion diagrams, negative anti-patterns, and visual inspection) and displays the Invariant Atom Table telemetry.
 10. **Capture Commands**: Verifies commands against actual package scripts.
 11. **Capture Architecture**: Documents system boundaries and data flows.
 12. **Capture Sources of Truth**: Explicitly records authoritative files.
 13. **Capture Agent Rules**: Records operational invariants and Vibeguard policies.
 14. **Downstream Synchronization**: Propagates changes affecting types or tests.
-15. **Size & Noise Control**: Validates instruction file sizes (<5KB target).
+15. **Size & Noise Control**: Validates instruction file sizes (<8KB target).
 16. **Validate**: Runs `validate-memory-file.sh` to confirm invariants.
 17. **Report**: Generates a structured change summary.

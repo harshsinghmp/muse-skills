@@ -21,8 +21,8 @@ For live execution where an agent attempts to write or update a foreign-harness 
 
 ## File Size Guidelines
 
-- **Ideal**: 2-5KB
-- **Maximum**: 10KB (warn user if approaching)
+- **Ideal**: 2-8KB
+- **Maximum**: 12KB (warn user if approaching; enforced by validate-memory-file.sh)
 - **Critical sections only**: Commands, architecture, gotchas
 - **Avoid**: Full API docs, exhaustive type definitions, complete test suites
 

@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file.
 ### Changed
 
 - **Local evaluation federation (C start)** (`qa-launch/evals`): `federation-eval.ts` shards a golden set across local worker processes, evaluates each shard with the deterministic dual-judge consensus, and merges the verdicts. Duplicate, missing, or unknown samples fail closed; no network transport yet.
+- **updateagents: single-hop rule pointers, portable tooling, enforced size gate** (2.7.1): The generated `AGENTS.md` router now points each of its 18 rules straight at the standard that owns it (`language-policy.md`, `execution-kernel.md` §10-§13, `landing-gate.md`, `test-failure-audit.md`, `dox-hierarchy.md`) instead of routing through an intermediate catch-all file, so no rule body is duplicated and nothing can drift. Tool guidance is now a portability rule — prefer the modern binary when installed, fall back to the legacy one otherwise — rather than a list of tools detected on the scaffolding machine, which was wrong for any other device or CI runner. The rendered router fell from 15,391 to ~10.2KB and now passes `validate-memory-file.sh`, which it had been failing. The size ceiling is calibrated to 12KB (8KB warning) with the script as its single source of truth; the regression test runs the real validator rather than restating the threshold, so CI enforces it. `checkModernToolsAvailability` moved to `scripts/tool-audit.ts` since scaffolding no longer uses it.
 
 ## [8.9.0] - 2026-11-28
 
