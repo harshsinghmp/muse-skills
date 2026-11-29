@@ -133,18 +133,20 @@ Agents must prioritize modern, high-speed, and resource-safe CLI utilities over 
 > 
 > Therefore, aliases like `alias grep=rg` or `alias find=fd` defined in `.bashrc` **are never available to agents**. Agents MUST explicitly invoke installed modern binaries by name (`fd`, `rg`, `bat`, `eza`, `sd`, `zoxide`, `delta`, etc.) or use native agent tools (`find_by_name`, `grep_search`).
 
-### The Grand 32-Tool Modernization Taxonomy & Fallback Matrix
+### The Modernization Taxonomy & Fallback Matrix
 
 | Category | Legacy Tool | Modern Standard (Primary) | Secondary / Alternative | Fallback | Key Behavioral Advantage |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **File Search** | `find` | `fd` (or `fdfind`) | — | `find` | Parallel directory walker, `.gitignore`-aware, clean glob/regex syntax |
 | **Code / Text Search** | `grep` | `ripgrep` (`rg`) | `ugrep`, `ag`, `ack` | `grep -rnI` | SIMD regex, respects `.gitignore`, skips binary files automatically |
+| **Structural Code Search** | `grep` regex | `ast-grep` (`sg`) | — | `rg` | AST-aware search and rewrite by code shape, not fragile text regex |
 | **File Viewing & Paging** | `cat` | `bat` (or `batcat`) | — | `cat` | Syntax highlighting, line numbers, Git diff gutters, automatic paging |
 | **File Paging & Navigation** | `more` | `less` | — | `more` | Vastly more capable interactive pager and backward navigation |
 | **Directory Listing** | `ls` | `eza` | `lsd` | `ls -la` / `tree` | Git status flags, file metadata, colorized icons, integrated tree view |
 | **Stream Editing** | `sed` | `sd` | — | `sed` | Clean, intuitive regex replace syntax (`sd 'find' 'replace'`) without delimiter escaping |
 | **Field / Column Extract** | `cut` | `choose` | `awk` | `cut` | Clean human-readable field selection (`choose 1:3`, `choose -1`) |
-| **JSON / YAML Query** | `jq` | `gojq` | — | `jq` | Pure Go jq-compatible query engine with native YAML support |
+| **Parallel Execution** | `xargs -P` | `parallel` | `xargs -P` | `xargs -P` | Per-job exit status, retries, and tagged output with safe argument binding |
+| **JSON / YAML Query** | `jq` | `gojq` | `jq` | `jq` | Pure Go jq-compatible query engine with native YAML support |
 | **Git Diff Display** | `git diff` | `delta` | `difft` (difftastic) | `git diff` | Syntax highlighting, side-by-side view, language-aware AST diffs (`difft`) |
 | **Process Monitoring** | `top` | `btop` | `htop` | `top` | Dynamic terminal graphs, per-core metrics, disk I/O, network telemetry |
 | **Process Inspection** | `ps` | `procs` | — | `ps` | Human-readable colored trees, port bindings, container awareness |
@@ -153,6 +155,9 @@ Agents must prioritize modern, high-speed, and resource-safe CLI utilities over 
 | **Network Sockets** | `netstat` | `ss` | — | `netstat` | Maintained kernel netlink socket interface, faster socket dump |
 | **Network Interface** | `ifconfig` | `ip` (`ip a`, `ip r`) | — | `ifconfig` | Modern `iproute2` interface with full routing and link manipulation |
 | **Compression** | `gzip` | `zstd` | — | `gzip` | Modern Zstandard algorithm; orders of magnitude faster compression and decompression |
+| **Archive / Extraction** | `tar` / `unzip` | `ouch` | — | `tar` / `unzip` | One verb for compress and extract across formats, with automatic format detection |
+| **File Copy / Transfer** | `cp -r` / `scp` | `rsync` | — | `cp -r` / `scp` | Resumable, delta-only transfer with deletion and dry-run preview |
+| **HTTP Client** | `curl` | `xh` | `http` (HTTPie) | `curl` | Human-readable request/response formatting with concise header and body flags |
 | **Directory Navigation** | `cd` | `zoxide` (`z`) | `fasd` | `cd` | Frecency-based smart jumping across directory history |
 | **Shell History Search** | `C-r` | `atuin` | `fzf` | built-in history | SQLite-backed, context-aware, end-to-end encrypted shell history search |
 | **Terminal Multiplexing** | `screen` | `zellij` | `tmux` | `screen` | Modern terminal workspace with discoverable UI, floating panes, WASM plugins |
@@ -161,21 +166,24 @@ Agents must prioritize modern, high-speed, and resource-safe CLI utilities over 
 | **Terminal File Manager** | `mc` (Midnight) | `yazi` | `ranger` | `mc` | Asynchronous Rust terminal file manager with image previews and Vim keybindings |
 | **Command Quick Reference** | `man` | `tealdeer` (`tldr`) | — | `man` | Practical community-maintained CLI examples instead of exhaustive man pages |
 | **Calculator / Units** | `dc` / `bc` | `numbat` | Python | `bc` | High-precision scientific calculator with first-class physical units and currency |
+| **Git Interactive TUI** | `git status` / log | `lazygit` | `tig` | `git` | Stage-by-hunk, rebase, and diff review in one keyboard-driven view |
+| **Task Runner** | `make` | `just` (only when a `justfile` exists) | — | `make` | No tab/phony pitfalls, per-recipe args, and self-documenting recipes |
+| **Runtime Version Manager** | `asdf` / `nvm` / `pyenv` | `mise` | — | `asdf` / `nvm` / `pyenv` | One tool for runtime and env-var management across languages, honoring project pin files |
+| **Log Navigation** | `less` / `tail` | `lnav` | — | `less` / `tail -f` | Indexed multi-file log view with filters, timestamps, and SQL query |
 
 ### Execution & Dynamic Fallback Protocol
 1. **Tool Check & Safe Invocation**: Before executing a modern utility in shell scripts or agent terminal actions, verify if the binary exists (`command -v <tool>`).
-2. **Resilient Non-Blocking Fallback**: If the modern tool is missing, **never abort or error out**. Immediately execute the corresponding classic fallback command with equivalent flags (e.g. if `rg` is unavailable, use `grep -rnI --exclude-dir={node_modules,.git,dist}`).
-3. **Interactive Installation Prompt Gate**:
-   - When an agent discovers a modern tool is missing during an interactive session:
-     - Inform the user which modern utility is missing and why it is beneficial.
-     - Provide the exact platform-specific installation command:
-       - **Debian / Ubuntu**: `apt update && apt install -y ripgrep fd-find bat fzf eza btop duf zstd tldr` (run with appropriate administrative privileges; note binary aliases `fdfind` -> `fd`, `batcat` -> `bat`).
-       - **Arch Linux**: `pacman -S ripgrep fd bat fzf eza btop duf zstd tealdeer zoxide procs sd` (run with appropriate administrative privileges).
-       - **macOS (Homebrew)**: `brew install ripgrep fd bat fzf eza btop duf zstd tealdeer zoxide procs sd choose-rust delta gojq numbat`.
-       - **Rust / Cargo**: `cargo install ripgrep fd-find bat eza du-dust fzf sd choose procs zoxide git-delta difftastic yazi-fm numbat-cli`.
-     - Prompt the user via interactive CLI/chat to ask if they want to install it now.
-     - If the user agrees, assist with installation; if declined or skipped, proceed seamlessly with the classic fallback.
-   - If running in non-interactive mode, autonomous background subagents, or CI/CD pipelines, suppress the prompt and execute the classic fallback silently.
+2. **Resilient Non-Blocking Fallback**: If the modern tool is missing, **never abort or error out**. Immediately execute the corresponding classic fallback command with equivalent flags (e.g. if `rg` is unavailable, use `grep -rnI --exclude-dir={node_modules,.git,dist}`). A missing nicer tool is never a reason to block a task.
+3. **Portability Invariant**: Never assume a modern tool is present because it exists on the current machine. The same skill runs on developer laptops, containers, CI runners and colleague devices; detect per environment, never hard-require.
+4. **No Decoration in Parsed or Non-TTY Context**: When output is captured, parsed by another command, or run under CI, force plain output (`NO_COLOR=1`, `--color=never`, `--paging=never`) and never invoke a TUI (`btop`, `ncdu`, `lazygit`, `lnav`, `yazi`). They require a real terminal and will hang or corrupt captured output.
+5. **No Alias Dependence**: Scripts must call binary names directly. Shell aliases are interactive-only and absent from agent subshells and CI.
+6. **Project Commands Win**: When the repository pins a specific tool in its own scripts or documentation, follow that pin instead of substituting a preferred alternative.
+7. **Optional Install Suggestion (Interactive Only)**: In an interactive session you may mention a missing utility and offer platform-specific install commands:
+   - **Debian / Ubuntu**: `apt install -y ripgrep fd-find bat fzf eza btop duf zstd tealdeer` (note aliases `fdfind` → `fd`, `batcat` → `bat`).
+   - **Arch Linux**: `pacman -S ripgrep fd bat fzf eza btop duf zstd tealdeer zoxide procs sd`.
+   - **macOS (Homebrew)**: `brew install ripgrep fd bat fzf eza btop duf zstd tealdeer zoxide procs sd choose-rust delta gojq numbat`.
+   - **Rust / Cargo**: `cargo install ripgrep fd-find bat eza du-dust fzf sd choose procs zoxide git-delta difftastic yazi-fm numbat-cli`.
+   - Never install without explicit user approval, and never let the suggestion delay or fail the task. In non-interactive, background-subagent, or CI runs, skip the suggestion and use the fallback silently.
 
 ---
 
