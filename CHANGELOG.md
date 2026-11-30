@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Removed
+
+- **Eight dead one-off report generators** (`scripts/gen-*.ts`): `gen-report-template`, `gen-report-variants`, `gen-clay-interactive`, `gen-clay-hybrid`, `gen-clay-presets`, `gen-release-v5-report`, `gen-conclusion-v5-16-report`, and `gen-release-v5-25-report` (7,402 lines). Each hardcoded a past release's date, version and commit hash, no `package.json` script or CI workflow invoked any of them, and they wrote only to the gitignored `.agents/reports/` scratch directory. `scripts/gen-banner.ts` is retained: it is the live source of truth for `assets/banner.svg`, which the README hero renders. The now-dangling generator path in `skills/core-engine/git/references/report-template.md` was replaced with a direct-authoring note, and the `scripts/README.md` section that advertised the removed generators now points at the `git` skill's report contract.
+
 ### Changed
 
 - **updateagents: cover the extracted tool-audit module** (tests): `checkModernToolsAvailability` moved to `scripts/tool-audit.ts` in 2.7.1 but shipped with no test. `tests/updateagents-tool-audit.test.ts` now pins the invariants that matter: no duplicate tool entries (a duplicated pair silently reports the same tool twice in `--audit`), every pair names both a modern tool and the legacy command it replaces, and the installed/missing buckets form a complete, disjoint partition of the declared set. The duplicate guard was verified to fail against an injected duplicate rather than passing vacuously.
