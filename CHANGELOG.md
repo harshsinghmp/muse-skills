@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Shared test temp-directory helper** (`tests/helpers.ts`): `makeTempDir`, `removeTempDir`, and `withTempDir`, which guarantees removal even when the callback throws or an async callback rejects. 34 test files previously inlined `mkdtempSync(path.join(tmpdir(), "<prefix>"))` and most never removed the directory; a full suite run leaked ~19 orphaned directories into `/tmp`, and `tests/doctor-branch-guard.test.ts` alone leaked six per run (366 had accumulated). That file now runs clean. `tests/helpers.test.ts` pins the lifecycle, including the throw and async-reject paths that caused the leak.
+
 ### Removed
 
 - **Eight dead one-off report generators** (`scripts/gen-*.ts`): `gen-report-template`, `gen-report-variants`, `gen-clay-interactive`, `gen-clay-hybrid`, `gen-clay-presets`, `gen-release-v5-report`, `gen-conclusion-v5-16-report`, and `gen-release-v5-25-report` (7,402 lines). Each hardcoded a past release's date, version and commit hash, no `package.json` script or CI workflow invoked any of them, and they wrote only to the gitignored `.agents/reports/` scratch directory. `scripts/gen-banner.ts` is retained: it is the live source of truth for `assets/banner.svg`, which the README hero renders. The now-dangling generator path in `skills/core-engine/git/references/report-template.md` was replaced with a direct-authoring note, and the `scripts/README.md` section that advertised the removed generators now points at the `git` skill's report contract.
