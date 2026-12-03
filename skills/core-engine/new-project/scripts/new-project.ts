@@ -3822,11 +3822,15 @@ async function main() {
             const gitDir = join(stagingDir, ".git");
             if (existsSync(gitDir)) rmSync(gitDir, { recursive: true, force: true });
             cpSync(stagingDir, resolvedTarget, { recursive: true });
-            rmSync(stagingDir, { recursive: true, force: true });
             cloned = true;
           }
         } catch {
           cloned = false;
+        } finally {
+          // Always release the staging clone. Without this, a failed or timed-out
+          // clone left a full repo copy (17-42MB) behind in the OS temp dir on
+          // every attempt because cleanup only ran on the success branch.
+          rmSync(stagingDir, { recursive: true, force: true });
         }
 
         if (!cloned) {

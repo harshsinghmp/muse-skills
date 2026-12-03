@@ -1,6 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   dispatchSwarmPlan,
@@ -8,6 +7,7 @@ import {
   type SwarmPlan,
 } from "../skills/context-orchestration/coupling-router/scripts/swarm-dispatcher";
 import { type MeshLedger, meshStatus } from "../skills/context-orchestration/coupling-router/scripts/swarm-mesh";
+import { withTempDir } from "./helpers";
 
 const REPO_ROOT = join(import.meta.dir, "..");
 const DISPATCHER = join(REPO_ROOT, "skills/context-orchestration/coupling-router/scripts/swarm-dispatcher.ts");
@@ -19,13 +19,11 @@ type Ledger = {
   results: Array<{ taskId: string; status: string; reason?: string }>;
 };
 
+// The shared helper deletes the directory AFTER an async body settles. The old
+// local copy ran `finally` synchronously, deleting the directory while the async
+// callback was still spawning dispatchers into it.
 function withDir(fn: (dir: string) => void | Promise<void>) {
-  const dir = mkdtempSync(join(tmpdir(), "mesh-dispatch-"));
-  try {
-    return fn(dir);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+  return withTempDir(fn, "mesh-dispatch-");
 }
 
 const plan: SwarmPlan = {
