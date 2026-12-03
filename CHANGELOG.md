@@ -4,6 +4,11 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`new-project` leaked the Instatic staging clone on failure**: the `instatic-scaffold-*` staging directory was only removed on the success branch, so a failed or timed-out `git clone` left a full repo copy (17–42MB) in the OS temp dir on every attempt. 60 such directories — **2.1GB** — had accumulated on the development machine. Cleanup moved into a `finally` so every exit path releases it. The other four staging paths (astro/next/aria/atomic) already cleaned up correctly and were left alone.
+- **`swarm-mesh-dispatch` test deleted its sandbox mid-flight**: the local `withDir` helper ran `rmSync` in a synchronous `finally`, which fires before an async callback's awaits settle — so the directory was removed while dispatchers were still writing into it. It now delegates to `tests/helpers.ts:withTempDir`, which releases the directory after the promise settles. The test passed either way because it wrote to `dir/..`, which made the bug latent rather than visible.
+
 ### Added
 
 - **Shared test temp-directory helper** (`tests/helpers.ts`): `makeTempDir`, `removeTempDir`, and `withTempDir`, which guarantees removal even when the callback throws or an async callback rejects. 34 test files previously inlined `mkdtempSync(path.join(tmpdir(), "<prefix>"))` and most never removed the directory; a full suite run leaked ~19 orphaned directories into `/tmp`, and `tests/doctor-branch-guard.test.ts` alone leaked six per run (366 had accumulated). That file now runs clean. `tests/helpers.test.ts` pins the lifecycle, including the throw and async-reject paths that caused the leak.
