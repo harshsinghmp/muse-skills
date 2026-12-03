@@ -1726,6 +1726,50 @@
       "text": "Loaded by: `periodic-retreat` when facilitating quarterly retrospectives, architecture debt purges, founder vitality reviews, and OKR formulations. --- A strategic retreat begins with unvarnished, data-driven truth. ### Forensic Retrospective Checklist: - [ ] **Commit & Release Audit**: Extract all shipped releases and PRs across the prior 90 days. - [ ] **Stall & Abandonment Diagnosis**: Enumerate every ticket, bran"
     }
   },
+  "obliterate": {
+    "audit": {
+      "heading": "audit — Pre-removal inventory and safe plan",
+      "anchors": [
+        "> Council Lead: Sol (Product Architect & Full-Stack Automator)",
+        "> Target: One named app, package, CLI, or service on Linux or macOS.",
+        "> Contract: Read-only.",
+        "Produce a removal plan with exact paths, owners, dates, dependencies, and confirmation…",
+        "When to Use",
+        "Before a destructive removal: the user wants to see what would be touched before agreeing…",
+        "Unknown install source: the app may exist through a distro package, Flatpak, Snap,…",
+        "Dependency risk: the user is unsure whether removing the package would take other software…"
+      ],
+      "text": "> **Council Lead**: **Sol** (Product Architect & Full-Stack Automator) > **Target**: One named app, package, CLI, or service on Linux or macOS. > **Contract**: Read-only. Produce a removal plan with exact paths, owners, dates, dependencies, and confirmation gates. Delete nothing. --- - **Before a destructive removal**: the user wants to see what would be touched before agreeing to it. - **Unknown install source**: th"
+    },
+    "remove": {
+      "heading": "remove — Full application obliteration",
+      "anchors": [
+        "> Council Lead: Sol (Product Architect & Full-Stack Automator)",
+        "> Target: One named app, package, CLI, or service on Linux or macOS.",
+        "> Contract: Remove the app and everything it introduced; leave everything that pre-existed…",
+        "Finish with command evidence.",
+        "When to Use",
+        "Use remove when the user wants the application gone: \"obliterate X\", \"nuke X\", \"uninstall…",
+        "Run [audit.md](audit.md) instead when the user only wants to know what removal would…",
+        "Run [verify.md](verify.md) after removal when the request is proof rather than action."
+      ],
+      "text": "> **Council Lead**: **Sol** (Product Architect & Full-Stack Automator) > **Target**: One named app, package, CLI, or service on Linux or macOS. > **Contract**: Remove the app and everything it introduced; leave everything that pre-existed it or that other software still depends on. Finish with command evidence. --- Use `remove` when the user wants the application gone: \"obliterate X\", \"nuke X\", \"uninstall X and delet"
+    },
+    "verify": {
+      "heading": "verify — Post-removal evidence check",
+      "anchors": [
+        "> Council Lead: Nexus (Technical Director & Quality Review Head)",
+        "> Target: A named app, package, CLI, or service the user believes is removed.",
+        "> Contract: Prove the state with command output.",
+        "A removal without evidence is an unverified claim.",
+        "When to Use",
+        "After remove finishes, before the agent reports success.",
+        "The user asks \"is X really gone?\", \"prove it\", or \"check for leftovers\".",
+        "A reinstall still behaves like the old copy, suggesting a shadow binary or a surviving…"
+      ],
+      "text": "> **Council Lead**: **Nexus** (Technical Director & Quality Review Head) > **Target**: A named app, package, CLI, or service the user believes is removed. > **Contract**: Prove the state with command output. A removal without evidence is an unverified claim. --- - After `remove` finishes, before the agent reports success. - The user asks \"is X really gone?\", \"prove it\", or \"check for leftovers\". - A reinstall still b"
+    }
+  },
   "clean-system-cache": {
     "audit": {
       "heading": "audit — clean-system-cache audit mode",
