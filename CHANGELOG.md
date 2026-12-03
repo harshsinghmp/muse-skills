@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- **`bun run test` now runs the same command CI does** (`bun test --parallel --timeout 30000`): measured 86s parallel vs 176s serial on this repo, so the default is both ~2× faster and an exact match for CI. The previous serial path is preserved as `test:serial` for reproducing ordering-sensitive failures. Verified stable across three consecutive parallel runs (946 pass, 0 fail each).
+
 ### Added
 
 - **`check:temp-dirs` — production temp-directory leak gate** (`scripts/audit-temp-dirs.ts`): fails when a file under `skills/` or `scripts/` allocates a `mkdtempSync` without a matching `rmSync`. This guards the exact class of regression that shipped in `new-project`'s Instatic branch, where cleanup lived only on the success path and 60 staging clones (2.1GB) accumulated. Verified to fail against an injected allocator, and wired into CI after the hygiene gate. Current state: 121 production files scanned, zero violations — all four production allocators (`new-project`, `federation-eval`, `release-smoke`, `check-install-matrix`) already clean up in a `finally`.
