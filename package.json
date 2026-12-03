@@ -77,6 +77,7 @@
     "check:surface": "bun scripts/sync-skill-surface.ts --check",
     "sync:surface": "bun scripts/sync-skill-surface.ts --write",
     "check:hygiene": "bun skills/core-engine/updateagents/scripts/updateagents.ts . --hygiene --check-public",
+    "check:temp-dirs": "bun -e \"const {auditTempDirCleanup}=require('./scripts/audit-temp-dirs.ts');const a=auditTempDirCleanup(process.cwd());if(!a.valid){for(const v of a.violations)console.error('temp dir without cleanup: '+v.file);process.exit(1)}console.log('No production temp dirs without cleanup ('+a.scanned+' files scanned)');\"",
     "hygiene": "bun skills/core-engine/updateagents/scripts/updateagents.ts . --hygiene",
     "release:smoke": "bun scripts/release-smoke.ts",
     "check:deps": "bun scripts/check-deps.ts",

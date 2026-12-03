@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **`check:temp-dirs` — production temp-directory leak gate** (`scripts/audit-temp-dirs.ts`): fails when a file under `skills/` or `scripts/` allocates a `mkdtempSync` without a matching `rmSync`. This guards the exact class of regression that shipped in `new-project`'s Instatic branch, where cleanup lived only on the success path and 60 staging clones (2.1GB) accumulated. Verified to fail against an injected allocator, and wired into CI after the hygiene gate. Current state: 121 production files scanned, zero violations — all four production allocators (`new-project`, `federation-eval`, `release-smoke`, `check-install-matrix`) already clean up in a `finally`.
+
 ### Fixed
 
 - **`new-project` leaked the Instatic staging clone on failure**: the `instatic-scaffold-*` staging directory was only removed on the success branch, so a failed or timed-out `git clone` left a full repo copy (17–42MB) in the OS temp dir on every attempt. 60 such directories — **2.1GB** — had accumulated on the development machine. Cleanup moved into a `finally` so every exit path releases it. The other four staging paths (astro/next/aria/atomic) already cleaned up correctly and were left alone.
