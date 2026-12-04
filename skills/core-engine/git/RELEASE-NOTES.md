@@ -237,7 +237,77 @@ gh release view "${NEW_TAG}"   # read the rendered note, not the source
 
 ---
 
-## 8. Worked Example (Minor)
+## 8. Worked Example (Major)
+
+````markdown
+# Acme CLI v3.0.0 — One binary, every platform
+
+**Release date:** 2026-12-04 · **Channel:** stable · **Tag:** `v3.0.0`
+
+Acme CLI no longer needs Node installed. v3 ships as a signed native binary for macOS, Linux, and Windows, rewrites the sync engine around a content-addressed store, and opens the plugin API to languages other than JavaScript. The result is a 3.2× faster sync on a 100k-file repository, 40% less memory at rest, and one upgrade path that migrates v2 config and plugins automatically.
+
+> [!IMPORTANT]
+> v3 changes the config format and the plugin API. Run `acme migrate --from v2` before the first v3 sync; v1 plugins load only with `--compat-plugins`, and `acme sync --watch` is now `acme watch`.
+
+## ⚠️ Breaking Changes
+| What changed | Who is affected | Action |
+| :--- | :--- | :--- |
+| Node.js is no longer required or bundled | CI images that installed Acme through npm | Install the native binary; `npm install -g acme` now fetches a platform package |
+| Config moved from `.acme/config.json` to `acme.toml` | Every existing project | Run `acme migrate --from v2`; the old file is backed up, not deleted |
+| Plugin API v2 replaces the v1 hooks | Plugin authors | Port to the v2 manifest; v1 plugins run only with `--compat-plugins` |
+| `acme sync --watch` becomes `acme watch` | Scripts and aliases | Rename the command; the old flag exits with a migration hint |
+
+## ✨ Highlights
+### 📦 One binary, no runtime
+- Signed native builds for macOS (arm64/x64), Linux (glibc/musl), and Windows (x64/arm64) by @devon in #512
+- Cold start drops from 1.8s to 0.4s because there is no Node bootstrap by @mira in #519
+### 🗂️ A sync engine that scales
+- Content-addressed store cuts a 100k-file sync from 42s to 13s and memory at rest by 40% by @sam in #527
+- Interrupted syncs resume from the last verified chunk instead of rescanning the tree by @devon in #531
+### 🔌 Plugins in any language
+- Plugin API v2 speaks JSON-RPC over stdio, so plugins can be written in Rust, Go, or Python by @mira in #536
+- The v1 compatibility shim keeps existing JavaScript plugins working through 3.x by @sam in #541
+
+## 🛠️ What's Changed
+### 🛡️ Security
+- Binaries are signed and notarized; `acme doctor` verifies the signature before first run by @devon in #512
+- Tokens move to the OS keychain on upgrade, and debug logs redact them by @mira in #521
+### ✨ Features
+- Add `acme migrate --from v2` with a dry-run plan and automatic backup by @sam in #524
+- Add `acme doctor` for install, config, and plugin diagnostics by @devon in #529
+- Add Windows ARM64 builds by @mira in #534
+### 🐛 Fixes
+- Fix the NTFS crash when a library path changes case by @sam in #517
+- Fix config writes when the project directory is read-only by @mira in #522
+### ⚡ Performance
+- 3.2× faster sync and 40% lower memory at rest on the 100k-file benchmark by @sam in #527
+### 🏗️ Infrastructure
+- Reproducible builds with pinned toolchains and published checksums by @devon in #538
+### 📚 Documentation
+- Add the v2 → v3 migration guide and plugin API reference by @mira in #543
+
+## 👥 New Contributors
+- @ravi made their first contribution in #517
+- @lena made their first contribution in #534
+
+## 🚀 What's Next
+- Incremental sync for very large monorepos
+- A signed plugin registry with per-plugin permissions
+- Native ARM64 Linux packages
+
+**Full Changelog**: https://github.com/acme/cli/compare/v2.4.1...v3.0.0
+
+### 🚀 Upgrade
+```bash
+brew install acme/tap/acme
+acme migrate --from v2
+acme doctor
+```
+````
+
+---
+
+## 9. Worked Example (Minor)
 
 ````markdown
 # Acme CLI v2.4.0 — Faster sync, safer credentials
@@ -274,7 +344,7 @@ acme auth migrate
 
 ---
 
-## 9. Worked Example (Hotfix)
+## 10. Worked Example (Hotfix)
 
 ````markdown
 # Acme API v2.4.1 — Token refresh loop fixed
@@ -311,7 +381,7 @@ docker pull acme/api:2.4.1
 
 ---
 
-## 10. Related References
+## 11. Related References
 
 - 🌳 [Branching, Commits & Release Matrix](references/branching-and-release-matrix.md) — SemVer rules and release branch flow
 - 📦 [Monorepo Tagging & Pre-Release Sanitization Protocol](references/monorepo-and-sanitization.md) — scoped tags and pre-release hygiene

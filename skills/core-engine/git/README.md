@@ -1,6 +1,6 @@
 # 🐙 Git Skill — Autonomous End-to-End Release & GitHub Lifecycle Engine
 
-[![Version](https://img.shields.io/badge/version-1.4.1-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-1.4.2-blue.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../../LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey.svg)](#)
 
