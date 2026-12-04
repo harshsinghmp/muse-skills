@@ -6,7 +6,7 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
-- **Release workflow duplicated the curated body** (`.github/workflows/release.yml`): `generate_release_notes` was still `true` alongside `body_path`, so the published release appended a raw PR list and a second compare link after the curated note. It is now `false`; the v8.10.0 body was corrected in place.
+- **Release workflow duplicated the curated body** (`.github/workflows/release.yml`): `generate_release_notes` was still `true` alongside `body_path`, so the published release appended a raw PR list and a second compare link after the curated note. It is now `false`; the v8.10.0 body was corrected in place. ([#546](https://github.com/harshsinghmp/muse-skills/pull/546))
 
 ## [8.10.0] - 2026-12-04
 
