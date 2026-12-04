@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file.
 ### Changed
 
 - **`bun run test` now runs the same command CI does** (`bun test --parallel --timeout 30000`): measured 86s parallel vs 176s serial on this repo, so the default is both ~2× faster and an exact match for CI. The previous serial path is preserved as `test:serial` for reproducing ordering-sensitive failures. Verified stable across three consecutive parallel runs (946 pass, 0 fail each).
+- **Release-notes hotfix example** (`git`, 1.4.1): the template now demonstrates the out-of-band hotfix tier with an incident callout, affected versions, a verification table, and a rollback check, and the section rules require naming the fix window and rollback path.
 
 ### Added
 

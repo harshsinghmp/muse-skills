@@ -130,6 +130,7 @@ Prereleases add the build status block and keep the commit SHA for every entry:
 - **Title**: name the version and a concrete theme. `Windows and server builds` beats `Miscellaneous updates`. The version must match the tag, manifest, and changelog heading.
 - **Lead**: the first sentence must stand alone. It is the sentence people quote and search. No "We are excited to announce" and no "various improvements."
 - **Status callout**: use GitHub alert syntax (`> [!IMPORTANT]`, `> [!WARNING]`, `> [!NOTE]`). Name the affected platform and the workaround; a warning without a workaround is just anxiety.
+- **Hotfix**: name the affected versions, the fix window, and the rollback path in the status callout; link the regression test in the fix bullet.
 - **Highlights**: 3–5 themed groups for a major, 2–4 for a minor. Each bullet leads with the user-visible outcome, not the module name.
 - **Breaking changes**: first content section after the lead when present. Use a `What changed | Who is affected | Action` table and include the migration command.
 - **Categorized changes**: group by reader-facing category, not raw commit type. Order: Breaking → Security → Features → Fixes → Performance → Docs → Infrastructure → Tests → Other. Collapse dependency bumps and CI tweaks into one infrastructure line.
@@ -273,7 +274,44 @@ acme auth migrate
 
 ---
 
-## 9. Related References
+## 9. Worked Example (Hotfix)
+
+````markdown
+# Acme API v2.4.1 — Token refresh loop fixed
+
+**Release date:** 2026-12-04 · **Channel:** stable · **Tag:** `v2.4.1`
+
+v2.4.0 could trap active sessions in a refresh loop after a key rotation,
+signing users out every few minutes. This out-of-band patch fixes the reuse and
+adds a regression test; no schema or config migration is required.
+
+> [!IMPORTANT]
+> If you run v2.4.0, upgrade to v2.4.1. Sessions already looping recover on
+> their next refresh; restarting the API clears the stale cache immediately.
+
+## 🛠️ What's Changed
+### 🐛 Fixes
+- Stop reusing a rotated refresh token, the cause of the loop by @mira in #431
+- Add a concurrent-rotation regression test by @sam in #432
+
+## 📊 Verification
+| Check | Result |
+| :--- | :--- |
+| Upgrade from v2.4.0 on Docker, Kubernetes, and bare metal | passed |
+| 12-hour soak with 500 concurrent sessions | no loops |
+| Rollback to v2.4.0 | passed |
+
+**Full Changelog**: https://github.com/acme/api/compare/v2.4.0...v2.4.1
+
+### 🚀 Upgrade
+```bash
+docker pull acme/api:2.4.1
+```
+````
+
+---
+
+## 10. Related References
 
 - 🌳 [Branching, Commits & Release Matrix](references/branching-and-release-matrix.md) — SemVer rules and release branch flow
 - 📦 [Monorepo Tagging & Pre-Release Sanitization Protocol](references/monorepo-and-sanitization.md) — scoped tags and pre-release hygiene
