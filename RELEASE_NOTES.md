@@ -1,3 +1,38 @@
+# 🏛️ Muse Skills v8.10.0 — <one line for humans>
+
+> **<Patch|Minor> release: <what changed and why it matters>.** <N> automated tests. <F> test files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## 🛠️ What Changed in v8.10.0
+
+- **start local evaluation federation (#531)** (`b1a10f6`, feat(evals)): see the CHANGELOG entry for the detailed evidence.
+- **single-hop rule pointers, portable tooling, enforced size gate** (`1e5a64b`, fix(updateagents)): see the CHANGELOG entry for the detailed evidence.
+- **drop ten redundant per-version scripts** (`99010ce`, chore(routing)): see the CHANGELOG entry for the detailed evidence.
+- **stop two temp-directory leaks found while auditing the helper** (`dd098e6`, fix): see the CHANGELOG entry for the detailed evidence.
+- **add a gate against production temp-directory leaks** (`573aefe`, chore(ci)): see the CHANGELOG entry for the detailed evidence.
+- **make the default test script match CI** (`5b62f53`, chore(test)): see the CHANGELOG entry for the detailed evidence.
+- **bump @biomejs/biome 2.6.9 -> 2.6.10** (`af9e3c9`, chore(deps)): see the CHANGELOG entry for the detailed evidence.
+- **add complete application removal and trace verification skill (#541)** (`1b07caf`, feat(obliterate)): see the CHANGELOG entry for the detailed evidence.
+- **add tiered release notes template (#542)** (`dae6751`, feat(git)): see the CHANGELOG entry for the detailed evidence.
+
+## 📊 Verification
+
+| Metric | v8.9.0 | v8.10.0 |
+|:---|:---|:---|
+| Automated Tests | <n> | **<n>** |
+| Test Files | <n> | **<n>** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v8.9.0...v8.10.0
+
 # 🏛️ Muse Skills v8.9.0 — Design Scope Consolidation
 
 > **Minor release: `designscope` becomes one `design:scope` mode, the surface and artifact debt is cleared, and the bounded incident/evidence routing batch lands.** 924 automated tests. 78 test files. 45 production-grade skills. 460 slash commands per harness. Zero failures. Zero credential leaks.
