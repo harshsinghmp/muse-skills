@@ -47,14 +47,14 @@ Delete every `<!-- -->` comment and every section the tier does not require. Com
 > [!IMPORTANT]                                   <!-- hotfix or breaking change only -->
 > <Who must act, what happens if they do not, and the workaround.>
 
-## ✨ Highlights                                 <!-- major/minor only; 2–4 groups -->
-### <Theme>
-- <Outcome bullet> by @<author> in #<pr>
-
-## ⚠️ Breaking Changes                         <!-- when present, always before features -->
+## ⚠️ Breaking Changes                         <!-- when present, first content section -->
 | What changed | Who is affected | Action |
 | :--- | :--- | :--- |
 | <change> | <audience> | <migration step> |
+
+## ✨ Highlights                                 <!-- major/minor only; 2–4 groups -->
+### <Theme>
+- <Outcome bullet> by @<author> in #<pr>
 
 ## 🛠️ What's Changed
 ### 🛡️ Security
@@ -70,6 +70,11 @@ Delete every `<!-- -->` comment and every section the tier does not require. Com
 ### 🧪 Tests                                  <!-- prerelease only -->
 - <test change> by @<author> in #<pr>
 
+## 📊 Verification                             <!-- optional; major/minor -->
+| Metric | <PREV> | <X.Y.Z> |
+| :--- | :--- | :--- |
+| <metric> | <value> | <value> |
+
 ## 👥 New Contributors                         <!-- omit when empty -->
 - @<user> made their first contribution in #<pr>
 
@@ -78,9 +83,9 @@ Delete every `<!-- -->` comment and every section the tier does not require. Com
 
 **Full Changelog**: https://github.com/<owner>/<repo>/compare/v<PREV>...v<X.Y.Z>
 
-### 🚀 Upgrade
+### 🚀 Install / Upgrade
 ```bash
-<upgrade command>
+<install or upgrade command>
 ```
 ````
 
@@ -128,9 +133,10 @@ Prereleases add the build status block and keep the commit SHA for every entry:
 - **Highlights**: 3–5 themed groups for a major, 2–4 for a minor. Each bullet leads with the user-visible outcome, not the module name.
 - **Breaking changes**: first content section after the lead when present. Use a `What changed | Who is affected | Action` table and include the migration command.
 - **Categorized changes**: group by reader-facing category, not raw commit type. Order: Breaking → Security → Features → Fixes → Performance → Docs → Infrastructure → Tests → Other. Collapse dependency bumps and CI tweaks into one infrastructure line.
+- **Verification**: optional for a major or minor. Use a `Metric | <PREV> | <NEW>` table with measured values; never publish an unmeasured checkmark.
 - **New contributors**: first-time contributors only. Omit the section when empty.
 - **Full changelog**: derive the compare URL from the repository's real `origin`. Monorepos use scoped tags (`web-v1.3.0...web-v1.4.0`). If there is no previous tag, link the tag tree instead of fabricating a comparison.
-- **Install / upgrade**: exact, copy-pasteable commands. No placeholders and no "ask your admin."
+- **Install / upgrade**: use the heading that applies — `### 🚀 Install` for first-time consumers, `### 🚀 Upgrade` for existing ones. Exact, copy-pasteable commands. No placeholders and no "ask your admin."
 - **What's next**: 2–4 bullets, no dates unless the date is committed.
 
 ---
@@ -150,6 +156,7 @@ Every change bullet carries an attribution unless it is a release-management cho
 | Cross-repo PR | full URL | `by @a in https://github.com/o/r/pull/123` |
 
 - Credit the **PR author**, not the merger, committer, or release manager.
+- GitHub's API returns bot logins as `app/<name>` (for example `app/dependabot`); render the mention as `@<name>[bot]`, never `@app/<name>`.
 - Never invent a handle, PR number, or co-author. If the data is missing, use the short SHA or omit the attribution.
 - A bullet combining several PRs lists each number: `by @a in #12, #18`.
 - Issue reporters get `reported by`, not `by`.
