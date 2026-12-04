@@ -44,12 +44,7 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "nod
 import * as readline from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import {
-  detectAgentTemplateProfile,
-  readConfiguredAgentName,
-  renderAgentsTemplate,
-  checkModernToolsAvailability as scanModernTools,
-} from "./agents-template";
+import { detectAgentTemplateProfile, readConfiguredAgentName, renderAgentsTemplate } from "./agents-template";
 import { parseGitHubRemote, scaffoldGitHubAssets, selectGitHubWorkflowTemplates } from "./github-scaffold";
 import {
   adaptAgentInstructionSources,
@@ -2852,10 +2847,6 @@ export function scanForSyntheticArtifacts(
   return contaminated;
 }
 
-export function checkModernToolsAvailability(): { installed: string[]; missing: string[] } {
-  return scanModernTools();
-}
-
 export interface AssetCheck {
   id: number;
   name: string;
@@ -2866,8 +2857,9 @@ export interface AssetCheck {
 }
 
 import { auditTerrain, CANONICAL_TERRAIN_MAPS, type TerrainAuditResult } from "./terrain-audit";
+import { checkModernToolsAvailability } from "./tool-audit";
 
-export { auditTerrain, CANONICAL_TERRAIN_MAPS, type TerrainAuditResult };
+export { auditTerrain, CANONICAL_TERRAIN_MAPS, checkModernToolsAvailability, type TerrainAuditResult };
 
 export function auditWorkspace(target: string): AssetCheck[] {
   const origin = spawnSync("git", ["remote", "get-url", "origin"], { cwd: target, encoding: "utf8" });

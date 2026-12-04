@@ -32,6 +32,7 @@ const EXPECTED_ORDERED_SKILLS = [
   "coach",
   "audit",
   "periodic-retreat",
+  "obliterate",
   "clean-system-cache",
   "humanize",
   "animate",
@@ -80,15 +81,15 @@ describe("Muse Skills Registry & Catalog Integrity (TDD)", () => {
 
   test("skills.json preserves canonical ordering (updatedocs through crm)", () => {
     const { skills } = JSON.parse(fs.readFileSync(SKILLS_JSON_PATH, "utf8"));
-    expect(skills.length).toBe(45);
+    expect(skills.length).toBe(46);
     for (let i = 0; i < EXPECTED_ORDERED_SKILLS.length; i++) {
       expect(skills[i].name).toBe(EXPECTED_ORDERED_SKILLS[i]);
     }
   });
 
-  test("skills.json contains all 45 total skills categorized across 6 divisions", () => {
+  test("skills.json contains all 46 total skills categorized across 6 divisions", () => {
     const { skills } = JSON.parse(fs.readFileSync(SKILLS_JSON_PATH, "utf8"));
-    expect(skills.length).toBe(45);
+    expect(skills.length).toBe(46);
 
     const skillNames = skills.map((s: { name: string }) => s.name);
     for (const skill of EXPECTED_ORDERED_SKILLS) {

@@ -37,9 +37,8 @@ All modes fill this at delivery. Emoji-moderate: status line only.
 
 ## 🎨 Interactive HTML Milestone Report Template
 
-For comprehensive milestone deliverables and client/executive handoffs, generate the interactive HTML report using the Clay template:
-- Generator Script: `bun scripts/gen-report-template.ts` (or `bun scripts/gen-clay-interactive.ts`)
-- Canonical HTML Output: `.agents/reports/report-template.html`
+For comprehensive milestone deliverables and client/executive handoffs, author the interactive HTML report directly from this template:
+- Canonical HTML Output: `.agents/reports/report-template.html` (gitignored scratch, never committed)
 - Typography: Bricolage Grotesque (display), Plus Jakarta Sans (body), JetBrains Mono (code)
 - Features: Dual-Mode (Neo-Pop Light / Midnight Dark), SCQA briefing, Roadmap checklist, skill adaptation matrix, and 1-click execution prompts.
 

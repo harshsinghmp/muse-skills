@@ -52,6 +52,15 @@
       "estimatedTokens": 4000
     },
     {
+      "id": "obliterate-legacy-tool",
+      "name": "Remove a legacy client tool and its traces",
+      "skill": "obliterate",
+      "mode": "remove",
+      "assignedDivision": "Sol",
+      "dependsOn": ["clean-cache"],
+      "estimatedTokens": 5000
+    },
+    {
       "id": "secretary-dispatch",
       "name": "Multi-client dispatch plan",
       "skill": "secretary",

@@ -126,6 +126,7 @@ When triaging incoming prompts, match the user's objective to the canonical depa
 | :--- | :--- | :--- | :--- | :--- |
 | **`coach`** | `audit`, `client`, `effort-rubric`, `founder`, `team` | **Crew** | Tri-vector autonomous agency coach and reflective check-in engine for developers, delivery squads, and agency principals. | `coach/references/<mode>.md` |
 | **`periodic-retreat`** | `audit`, `retreat-framework`, `retreat-protocol` | **Sol & Crew** | Quarterly personal and project strategic retreat facilitator. | `periodic-retreat/references/<mode>.md` |
+| **`obliterate`** | `audit`, `remove`, `verify` | **Sol** | Completely remove an app, package, CLI, or service from Linux or macOS and prove no traces remain. | `obliterate/references/<mode>.md` |
 | **`clean-system-cache`** | `audit`, `candidate-catalog` | **Sol** | Self-learning cross-platform cache cleaner for Windows, Linux, and macOS. | `clean-system-cache/references/<mode>.md` |
 <!-- agency-directory:end -->
 

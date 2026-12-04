@@ -1,6 +1,6 @@
 # 🐙 Git Skill — Autonomous End-to-End Release & GitHub Lifecycle Engine
 
-[![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-1.4.2-blue.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../../LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey.svg)](#)
 
@@ -28,6 +28,7 @@ The **`git`** skill enforces an uncompromising engineering workflow:
 - **Automated Doc & Changelog Sync**: Triggers `updatedocs` and bumps `CHANGELOG.md` unreleased sections prior to opening PRs.
 - **GitHub SEO & Presentation Pass**: Automatically synchronizes repository topics, description, and homepage via `gh repo edit`, while polishing README visual hierarchy.
 - **Pre-Release Sanitization Gate**: Sweeps scratch artifacts (`SESSION.md`, `scratch/`, `test-*.ts`) and audits repository visibility vs. licensing invariants.
+- **Tiered Release Notes**: Drafts major, minor, patch/hotfix, and prerelease notes from one shared grammar — human lead, honest status callout, categorized changes with maintainer + PR attribution, new contributors, and a canonical compare link.
 - **Monorepo-Aware Tagging**: Automatically detects monorepos (`pnpm-workspace.yaml`, `packages/`, `turbo.json`, `lerna.json`) and scopes tags as `{package}-vX.Y.Z` (falling back to `vX.Y.Z`).
 - **Safe Bulk Branch Pruning**: Deterministically cleans merged feature branches and stale worktrees without endangering protected branches.
 
@@ -85,6 +86,7 @@ Scoped shortcuts (see `SKILL.md` Modes table): `triage`, `branch`, `pr`, `releas
 - 🌲 [Worktree Parallel Lanes Protocol](references/worktree-parallel-lanes.md)
 - ⚔️ [Merge Conflict Resolution & Git Recovery Playbook](references/conflict-resolution-and-recovery.md)
 - 📦 [Monorepo Tagging & Pre-Release Sanitization Protocol](references/monorepo-and-sanitization.md)
+- 📝 [Release Notes Template](RELEASE-NOTES.md)
 - 🌳 [Branching & Release Matrix](references/branching-and-release-matrix.md)
 - 🛡️ [Anti-Slop Issue & PR Triage Guide](references/anti-slop-triage.md)
 - 🎨 [GitHub SEO & Presentation Standards](references/github-seo-and-presentation.md)

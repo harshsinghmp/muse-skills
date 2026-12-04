@@ -4,7 +4,7 @@ aliases: ["git-flow","git-lifecycle","github-workflow","git-workflow","github-re
 description: "Autonomous end-to-end Git & GitHub release engine: 9-tier anti-slop issue triage, strict 4-phase branching (dev/master/release/feat, optionally production), surgical test gating, automated doc sync, PR review gates, GitHub SEO & Open Graph asset tuning, production release cuts with semver tagging, and branch cleanup. Trigger when asked to: 'manage git workflow', 'triage issues', 'create PR', 'release project', 'cut release', 'run git', 'sync github seo', or 'execute release lifecycle'."
 argument-hint: "[triage|branch|pr|pr-check|release|cleanup|resolve|history|audit|mine]"
 user-invocable: true
-version: 1.3.1
+version: 1.4.2
 author: Harsh Singh
 license: MIT
 platforms: [macos, linux, windows]
@@ -46,6 +46,7 @@ Execute this skill when:
 - Preparing a pull request with verified test evidence, secret scanning, and automated doc updates.
 - Optimizing GitHub repository SEO, topics, tags, descriptions, and README visual hierarchy.
 - Cutting a production release: staging on `release/vX.Y.Z`, merging into protected `master`, tagging with SemVer (`vX.Y.Z`), back-merging to `dev`, and publishing GitHub release notes.
+- Drafting, formatting, or auditing GitHub release notes for a major, minor, patch/hotfix, or prerelease tag.
 - Cleaning up merged local and remote branches safely after a sprint or milestone.
 
 Do **NOT** use this skill for:
@@ -86,7 +87,7 @@ Not for code correctness review (code-review), CI/CD configuration (devops), or 
 | `branch` | Branch creation + worktree lanes | `branching-and-release-matrix.md` + `worktree-parallel-lanes.md` |
 | `pr` | Surgical gate + docs + SEO + PR open + staging + honest CI | `issue-to-pr-discipline.md` + `github-seo-and-presentation.md` |
 | `pr-check` | Inspect CI checks on open PR, pull failure logs, extract failure snippet, `--json` machine-readable output | `pr-checks.md` |
-| `release` | Release branch + sanitization + semver + tag + back-merge | `monorepo-and-sanitization.md` + `branching-and-release-matrix.md` |
+| `release` | Release branch + sanitization + semver + tag + back-merge | `monorepo-and-sanitization.md` + `branching-and-release-matrix.md` + `RELEASE-NOTES.md` (template) |
 | `cleanup` | Pruning + worktree audit | `worktree-parallel-lanes.md` |
 | `resolve` | Conflict resolution | `conflict-resolution-and-recovery.md` |
 | `history` | Session-linked commit history | `history.md` |
@@ -126,6 +127,7 @@ Run before reporting completion:
 - [ ] .gitignore passes wildcard trap and index cache audit (`gitignore-audit.ts --audit && --check-tracked`)
 - [ ] PR description includes test-evidence refs and deploy notes
 - [ ] Changelog entry added (not under `### Unreleased` alone)
+- [ ] Release notes follow the tier template: concrete title, human lead, attributed changes, compare link, no placeholders
 - [ ] `.agents/artifacts/WORKTREE-LEASE.md` released (if held)
 
 For shared-worktree safety: `bun skills/context-orchestration/coupling-router/scripts/worktree-lease.ts probe` checks `WORKTREE-LEASE.md` before git mutations.
@@ -439,9 +441,13 @@ mint a reviewer-facing branch with only code commits so the PR diff stays clean.
    git tag -a vX.Y.Z -m "release: vX.Y.Z"
    git push origin vX.Y.Z
    ```
-3. Create GitHub release with release notes:
+3. Create the GitHub release with release notes:
+   - Pick the tier: major, minor, patch/hotfix, or prerelease.
+   - Draft the lead, highlights, categorized changes, contributors, and compare link from the frozen tag range using [Release Notes Template](RELEASE-NOTES.md). `gh release create --generate-notes` is raw material, never the published note.
+   - Run the template's quality gate — every change carries a maintainer and PR number, breaking changes come first, and no placeholders remain.
    ```bash
-   gh release create vX.Y.Z --title "vX.Y.Z" --notes-file RELEASE_NOTES.md || gh release create vX.Y.Z --generate-notes
+   gh release create vX.Y.Z --title "<Product> vX.Y.Z — <Tagline>" --notes-file RELEASE_NOTES.md
+   gh release view vX.Y.Z   # read the rendered note, not the source
    ```
 
 ### Phase 10: Back-Merge to `dev`
@@ -506,7 +512,7 @@ Before marking this skill complete, verify:
 2. `master` and `dev` branch pointers are properly synchronized.
 3. Feature branch is cut strictly from `dev` (in-place or via `.worktrees/`).
 4. Tests and secret scans pass cleanly.
-5. GitHub release is published with valid tag `vX.Y.Z` (or `{package}-vX.Y.Z` in monorepos).
+5. GitHub release is published with valid tag `vX.Y.Z` (or `{package}-vX.Y.Z` in monorepos) and notes that pass the release-notes quality gate.
 6. Obsolete feature branches and worktrees have been deleted locally and remotely.
 7. Delivery uses the [run report template](references/report-template.md) — fill it at delivery.
 8. Landing Gate exits 0 (or the report says LOCAL with the remaining steps).
@@ -518,6 +524,7 @@ Before marking this skill complete, verify:
 - 🌲 [Worktree Parallel Lanes Protocol](references/worktree-parallel-lanes.md)
 - ⚔️ [Merge Conflict Resolution & Git Recovery Playbook](references/conflict-resolution-and-recovery.md)
 - 📦 [Monorepo Tagging & Pre-Release Sanitization Protocol](references/monorepo-and-sanitization.md)
+- 📝 [Release Notes Template](RELEASE-NOTES.md)
 - 🌳 [Branching, Commits & Release Matrix](references/branching-and-release-matrix.md)
 - 🛡️ [Anti-Slop Issue Intake Matrix](references/anti-slop-triage.md)
 - 🎨 [GitHub SEO & Open Graph Presentation Guide](references/github-seo-and-presentation.md)

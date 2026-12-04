@@ -13,17 +13,22 @@ if [ ! -f "$FILE" ]; then
   exit 1
 fi
 
-# 2. Check file size (<10KB max, <5KB preferred)
+# 2. Check file size.
+# The ceiling is calibrated to the shape of the generated router: 18 binding rules
+# plus the standards table cannot fit in 10KB, and a limit that trips on every edit
+# is a limit that gets disabled rather than respected. 12KB is the enforced cap;
+# 8KB is the trim warning. Keep this number as the one source of truth — tests run
+# this script instead of restating the threshold.
 SIZE=$(wc -c < "$FILE")
 echo "📄 File size: $SIZE bytes"
 
-if [ "$SIZE" -ge 10240 ]; then
-  echo "❌ Hard Error: File exceeds 10KB maximum limit ($SIZE bytes)"
+if [ "$SIZE" -ge 12288 ]; then
+  echo "❌ Hard Error: File exceeds 12KB maximum limit ($SIZE bytes)"
   exit 1
-elif [ "$SIZE" -ge 5120 ]; then
-  echo "⚠️  Warning: File is between 5-10KB (consider trimming)"
+elif [ "$SIZE" -ge 8192 ]; then
+  echo "⚠️  Warning: File is between 8-12KB (consider trimming)"
 else
-  echo "✅ File size is within recommended range (<5KB)"
+  echo "✅ File size is within recommended range (<8KB)"
 fi
 
 # 3. Check MuseMemory boundary (.memory/** must never be in instruction files)

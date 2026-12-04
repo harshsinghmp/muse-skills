@@ -89,10 +89,11 @@ bun run check:install   # every harness destination, 467 commands each
 bun run route:log --stats   # only if you are collecting real routing data
 ```
 
-For a mode that changes routing, also run the freshness check:
+For a mode that changes routing, also run the matrix gate, which evaluates every
+fixture set and fails if any distribution drops below its committed baseline:
 
 ```bash
-bun run check:routing:v10   # the blind set written after the last router change
+bun run check:routing:matrix
 ```
 
 ---
