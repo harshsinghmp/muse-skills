@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-11-28T08:49:15.457Z",
-  "head": "3a068b9ce89364333738872997f1e9e882b8e410",
+  "updatedAt": "2026-12-04T14:07:07.937Z",
+  "head": "ca40743984f06662446122bba52a54e62ecd395b",
   "watermark": {
     "point": 130,
     "commit": "104631001684a5be95448bee35f71699e1198ae2",
     "date": "2026-11-09T21:11:37.728Z",
-    "releaseTag": "v8.9.0"
+    "releaseTag": "v8.10.0"
   },
   "agentWatermark": {
     "point": 231,
@@ -9599,6 +9599,522 @@
       "shipped": true,
       "releaseTag": "v8.9.0",
       "createdAt": "2026-11-28T08:41:30.036Z"
+    },
+    {
+      "id": "DP-0232",
+      "point": 232,
+      "commit": "e0c53051f1798efdf4adbc507323765842db44be",
+      "shortCommit": "e0c5305",
+      "date": "2026-11-28",
+      "type": "other",
+      "scope": "",
+      "summary": "Release v8.9.0 (#530)",
+      "breaking": false,
+      "files": [
+        ".docs-ledger.json",
+        ".github/workflows/ci.yml",
+        ".skillspector-baseline.yaml",
+        "CHANGELOG.md",
+        "CREDITS.md",
+        "README.md",
+        "RELEASE_NOTES.md",
+        "docs/ARCHITECTURE.md",
+        "docs/CHANGELOG.md",
+        "docs/credits.html",
+        "llms.txt",
+        "package.json",
+        "routing-baseline.json",
+        "routing-coverage.json",
+        "scripts/cut-release.ts",
+        "scripts/eval-routing.ts",
+        "scripts/export-commands.ts",
+        "scripts/gen-banner.ts",
+        "scripts/install.sh",
+        "scripts/sync-skill-surface.ts",
+        "skills.json",
+        "skills/agency-delivery/accounts/references/tax-compliance.md",
+        "skills/agency-delivery/content/references/blog.md",
+        "skills/agency-delivery/content/references/email.md",
+        "skills/agency-delivery/database/references/vector-search.md",
+        "skills/agency-delivery/design/README.md",
+        "skills/agency-delivery/design/SKILL.md",
+        "skills/agency-delivery/design/agents/openai.yaml",
+        "skills/agency-delivery/design/references/branding.md",
+        "skills/agency-delivery/design/references/prototype.md",
+        "skills/agency-delivery/design/references/scope.md",
+        "skills/agency-delivery/design/references/ui.md",
+        "skills/agency-delivery/design/references/uikit.md",
+        "skills/agency-delivery/design/scripts/scope/check_contrast.py",
+        "skills/agency-delivery/design/scripts/scope/extract_css_vars.py",
+        "skills/agency-delivery/design/scripts/scope/lint_design_md.py",
+        "skills/agency-delivery/design/scripts/scope/token_fence.ts",
+        "skills/agency-delivery/design/scripts/scope/verify_design.py",
+        "skills/agency-delivery/gtm/references/handover.md",
+        "skills/agency-delivery/gtm/references/list.md",
+        "skills/agency-delivery/mobile/references/android.md",
+        "skills/agency-delivery/mobile/references/pwa.md",
+        "skills/agency-delivery/ops/references/onboarding.md",
+        "skills/agency-delivery/ops/references/proposal.md",
+        "skills/agency-delivery/smm/references/content.md",
+        "skills/agency-delivery/webdev/SKILL.md",
+        "skills/agency-delivery/webdev/agents/openai.yaml",
+        "skills/context-orchestration/coupling-router/SKILL.md",
+        "skills/context-orchestration/coupling-router/references/skill-compatibility-matrix.md",
+        "skills/context-orchestration/secretary/references/dispatch.md",
+        "skills/context-orchestration/secretary/references/mode-signals.json",
+        "skills/context-orchestration/secretary/references/routing-signals.json",
+        "skills/context-orchestration/secretary/scripts/routing-defaults.ts",
+        "skills/context-orchestration/secretary/scripts/secretary.ts",
+        "skills/core-engine/new-project/SKILL.md",
+        "skills/core-engine/updatedocs/references/LEDGER.md",
+        "skills/core-engine/updatedocs/references/PIPELINE.md",
+        "skills/design-interface/animate/SKILL.md",
+        "skills/design-interface/animate/agents/openai.yaml",
+        "skills/design-interface/designscope/LICENSE",
+        "skills/design-interface/designscope/README.md",
+        "skills/design-interface/designscope/SKILL.md",
+        "skills/design-interface/designscope/agents/openai.yaml",
+        "skills/design-interface/designscope/references/analysis-framework.md",
+        "skills/design-interface/designscope/references/audit.md",
+        "skills/design-interface/designscope/references/capture-flows.md",
+        "skills/design-interface/designscope/references/element-copy.md",
+        "skills/design-interface/designscope/references/layout-tree-extraction.md",
+        "skills/design-interface/designscope/references/output-template.md",
+        "skills/design-interface/designscope/references/token-extraction.md",
+        "skills/design-interface/refactor/SKILL.md",
+        "skills/design-interface/refactor/agents/openai.yaml",
+        "skills/design-interface/refactor/examples/sample-5-state-refactor.md",
+        "skills/quality-review/code-review/references/receiving-feedback.md",
+        "skills/references/audit-mode-guidance.md",
+        "tests/ci-hardening.test.ts",
+        "tests/export-commands.test.ts",
+        "tests/fixtures/agency-simulation/README.md",
+        "tests/fixtures/agency-simulation/productized-agency.json",
+        "tests/fixtures/routing-eval/heldout-v10.json",
+        "tests/fixtures/routing-eval/heldout-v11.json",
+        "tests/fixtures/routing-eval/heldout-v14.json",
+        "tests/fixtures/routing-eval/heldout-v15.json",
+        "tests/fixtures/routing-eval/heldout-v6.json",
+        "tests/fixtures/routing-eval/heldout-v8.json",
+        "tests/fixtures/routing-eval/heldout-v9.json",
+        "tests/fixtures/routing-eval/regressions-v2.json",
+        "tests/portable-doctor.test.ts",
+        "tests/routing-eval.test.ts",
+        "tests/routing-regressions.test.ts",
+        "tests/security-coverage.test.ts",
+        "tests/security-guidance.test.ts",
+        "tests/setup-end-to-end.test.ts",
+        "tests/simulation-workflows.test.ts",
+        "tests/skill-consistency.test.ts",
+        "tests/skills.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"release\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v8.9.0",
+      "createdAt": "2026-12-04T14:05:57.002Z"
+    },
+    {
+      "id": "DP-0233",
+      "point": 233,
+      "commit": "b1a10f6427ac41898a3dbbc7e0284cab411b61d0",
+      "shortCommit": "b1a10f6",
+      "date": "2026-11-29",
+      "type": "feat",
+      "scope": "evals",
+      "summary": "start local evaluation federation (#531)",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "package.json",
+        "skills/agency-delivery/qa-launch/references/evals.md",
+        "skills/agency-delivery/qa-launch/scripts/federation-eval.ts",
+        "tests/federation-eval.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"local evaluation\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"local evaluation\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/roadmap.md"],
+          "evidence": "phrase \"evaluation federation\" found in .agents/context/roadmap.md"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v8.10.0",
+      "createdAt": "2026-12-04T14:05:57.002Z"
+    },
+    {
+      "id": "DP-0234",
+      "point": 234,
+      "commit": "1e5a64be5a0d4d4c9a3a1d69b5e6f582c8708030",
+      "shortCommit": "1e5a64b",
+      "date": "2026-11-30",
+      "type": "fix",
+      "scope": "updateagents",
+      "summary": "single-hop rule pointers, portable tooling, enforced size gate",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "skills.json",
+        "skills/core-engine/updateagents/README.md",
+        "skills/core-engine/updateagents/SKILL.md",
+        "skills/core-engine/updateagents/references/memory-file-priorities.md",
+        "skills/core-engine/updateagents/scripts/agents-template.ts",
+        "skills/core-engine/updateagents/scripts/tool-audit.ts",
+        "skills/core-engine/updateagents/scripts/updateagents.ts",
+        "skills/core-engine/updateagents/scripts/validate-memory-file.sh",
+        "skills/core-engine/updateagents/templates/.agents/standards/execution-kernel.md",
+        "skills/core-engine/updateagents/templates/.agents/terrain/habits.md",
+        "skills/core-engine/updateagents/templates/AGENTS.md",
+        "tests/updateagents-next-3-template.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"rule pointers\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"rule pointers\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"single-hop rule pointers\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v8.10.0",
+      "createdAt": "2026-12-04T14:05:57.002Z"
+    },
+    {
+      "id": "DP-0235",
+      "point": 235,
+      "commit": "99010ce5bfc4c8542175bf0fb39b673f86ca297a",
+      "shortCommit": "99010ce",
+      "date": "2026-12-03",
+      "type": "chore",
+      "scope": "routing",
+      "summary": "drop ten redundant per-version scripts",
+      "breaking": false,
+      "files": ["CHANGELOG.md", "docs/SKILL-CHANGE-PLAYBOOK.md", "package.json"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["RELEASE_NOTES.md"],
+          "evidence": "phrase \"version scripts\" found in RELEASE_NOTES.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["RELEASE_NOTES.md"],
+          "evidence": "phrase \"version scripts\" found in RELEASE_NOTES.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"ten redundant per-version routing scripts\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v8.10.0",
+      "createdAt": "2026-12-04T14:05:57.002Z"
+    },
+    {
+      "id": "DP-0236",
+      "point": 236,
+      "commit": "dd098e6bc155c59fc40eea039820597462e81b8e",
+      "shortCommit": "dd098e6",
+      "date": "2026-12-03",
+      "type": "fix",
+      "scope": "",
+      "summary": "stop two temp-directory leaks found while auditing the helper",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "skills/core-engine/new-project/scripts/new-project.ts",
+        "tests/swarm-mesh-dispatch.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"temp directory\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"temp directory\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"two temp-directory leaks\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v8.10.0",
+      "createdAt": "2026-12-04T14:05:57.002Z"
+    },
+    {
+      "id": "DP-0237",
+      "point": 237,
+      "commit": "573aefebe6cebcef340aa292d9bb7176701d8b26",
+      "shortCommit": "573aefe",
+      "date": "2026-12-03",
+      "type": "chore",
+      "scope": "ci",
+      "summary": "add a gate against production temp-directory leaks",
+      "breaking": false,
+      "files": [
+        ".github/workflows/ci.yml",
+        "CHANGELOG.md",
+        "package.json",
+        "scripts/audit-temp-dirs.ts",
+        "tests/audit-temp-dirs.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"gate against\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"gate against\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"production temp-directory leak gate\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v8.10.0",
+      "createdAt": "2026-12-04T14:05:57.002Z"
+    },
+    {
+      "id": "DP-0238",
+      "point": 238,
+      "commit": "5b62f5379a899232f6d14f9f6492d3728bacfd8a",
+      "shortCommit": "5b62f53",
+      "date": "2026-12-03",
+      "type": "chore",
+      "scope": "test",
+      "summary": "make the default test script match CI",
+      "breaking": false,
+      "files": ["CHANGELOG.md", "package.json"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"test script\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"test script\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"default test script now matches CI\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v8.10.0",
+      "createdAt": "2026-12-04T14:05:57.002Z"
+    },
+    {
+      "id": "DP-0239",
+      "point": 239,
+      "commit": "af9e3c9902929d59e90ea7e2003e93ed23a3bde7",
+      "shortCommit": "af9e3c9",
+      "date": "2026-12-03",
+      "type": "chore",
+      "scope": "deps",
+      "summary": "bump @biomejs/biome 2.6.9 -> 2.6.10",
+      "breaking": false,
+      "files": ["bun.lock", "package.json"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"bump biomejs\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"bump biomejs\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"bump biomejs\" found in .agents/context/current.md"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v8.10.0",
+      "createdAt": "2026-12-04T14:05:57.002Z"
+    },
+    {
+      "id": "DP-0240",
+      "point": 240,
+      "commit": "1b07caf15b7b8e0b88212a9ea7cf5e297b706bea",
+      "shortCommit": "1b07caf",
+      "date": "2026-12-03",
+      "type": "feat",
+      "scope": "obliterate",
+      "summary": "add complete application removal and trace verification skill (#541)",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "README.md",
+        "llms.txt",
+        "package.json",
+        "routing-baseline.json",
+        "routing-coverage.json",
+        "scripts/cut-release.ts",
+        "scripts/eval-routing.ts",
+        "scripts/export-commands.ts",
+        "scripts/gen-banner.ts",
+        "skills.json",
+        "skills/context-orchestration/secretary/references/dispatch.md",
+        "skills/context-orchestration/secretary/references/mode-signals.json",
+        "skills/context-orchestration/secretary/references/routing-signals.json",
+        "skills/context-orchestration/secretary/scripts/routing-defaults.ts",
+        "skills/reflection-maintenance/obliterate/README.md",
+        "skills/reflection-maintenance/obliterate/SKILL.md",
+        "skills/reflection-maintenance/obliterate/agents/openai.yaml",
+        "skills/reflection-maintenance/obliterate/references/audit.md",
+        "skills/reflection-maintenance/obliterate/references/remove.md",
+        "skills/reflection-maintenance/obliterate/references/verify.md",
+        "tests/export-commands.test.ts",
+        "tests/fixtures/agency-simulation/productized-agency.json",
+        "tests/routing-eval.test.ts",
+        "tests/setup-end-to-end.test.ts",
+        "tests/skills.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"complete application\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"complete application\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"complete application removal and trace verification skill\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v8.10.0",
+      "createdAt": "2026-12-04T14:05:57.003Z"
+    },
+    {
+      "id": "DP-0241",
+      "point": 241,
+      "commit": "dae675150a9fa0b062c16841b307b65e0b93d014",
+      "shortCommit": "dae6751",
+      "date": "2026-12-04",
+      "type": "feat",
+      "scope": "git",
+      "summary": "add tiered release notes template (#542)",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "skills.json",
+        "skills/core-engine/git/README.md",
+        "skills/core-engine/git/RELEASE-NOTES.md",
+        "skills/core-engine/git/SKILL.md"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"tiered release\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"release notes\" found in .agents/context/current.md"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v8.10.0",
+      "createdAt": "2026-12-04T14:05:57.003Z"
     }
   ]
 }

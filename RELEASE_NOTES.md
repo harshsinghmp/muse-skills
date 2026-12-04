@@ -1,3 +1,54 @@
+# 🏛️ Muse Skills v8.10.0 — Less Residue, More Proof
+
+**Release date:** 2026-12-04 · **Channel:** stable · **Tag:** `v8.10.0`
+
+The suite gains a complete application-removal skill and a production gate against temp-directory leaks, while the default test run becomes roughly twice as fast. The same cut removes eighteen dead scripts and closes the two leaks that had accumulated 2.1 GB on the development machine.
+
+**Surface:** 46 skills · 408 modes · 464 commands per harness.
+
+## ✨ Highlights
+### 🧹 Removal with evidence
+- The new `obliterate` skill removes an app across 13 package managers, inventories every copy first, and proves the result with command output by @harshsinghmp in #541
+### 🧪 A faster, cleaner suite
+- `bun run test` now matches CI and runs in 86s instead of 176s, backed by a shared temp-directory helper and a gate that fails on new production leaks by @harshsinghmp in #536, #539, #540
+### 🏗️ Eighteen fewer scripts
+- Ten redundant routing scripts and eight dead report generators (7,402 lines) are gone, with no loss of coverage by @harshsinghmp in #534, #537
+### 🧠 Local evaluation federation
+- Golden-set evaluation shards across local workers with deterministic dual-judge consensus and fail-closed merging by @harshsinghmp in #531
+
+## 🛠️ What's Changed
+### ✨ Features
+- Add `obliterate` with `remove`, `audit`, and `verify` modes by @harshsinghmp in #541
+- Add sharded local evaluation federation by @harshsinghmp in #531
+### 🐛 Fixes
+- Stop the Instatic staging leak and the swarm test's mid-flight sandbox deletion, reclaiming 2.1 GB by @harshsinghmp in #538
+- Collapse `updateagents` rule pointers to single hops and enforce the 12KB router ceiling by @harshsinghmp in #532
+### ⚡ Performance
+- Make the default test script match CI's parallel run: 86s versus 176s serial by @harshsinghmp in #540
+### 🧪 Tests
+- Add the shared temp-directory helper and pin its throw and async-reject cleanup paths by @harshsinghmp in #536
+### 🏗️ Infrastructure
+- Add the `check:temp-dirs` gate for production `mkdtempSync` without matching cleanup by @harshsinghmp in #539
+- Remove ten redundant per-version routing scripts and eight dead report generators by @harshsinghmp in #534, #537
+- Cover the extracted tool-audit module with duplicate, pairing, and partition invariants by @harshsinghmp in #533
+- Add the tiered release-notes template with major, minor, and hotfix worked examples by @harshsinghmp in #542, #543, #544
+- Refresh Biome to 2.6.10 (af9e3c9) — @harshsinghmp
+
+## 📊 Verification
+| Metric | v8.9.0 | v8.10.0 |
+| :--- | :--- | :--- |
+| Automated tests | 924 | **950** |
+| Test files | 78 | **82** |
+| Test failures | 0 | **0** |
+| Secret leaks | 0 | **0** |
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v8.9.0...v8.10.0
+
+### 🚀 Install
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
 # 🏛️ Muse Skills v8.9.0 — Design Scope Consolidation
 
 > **Minor release: `designscope` becomes one `design:scope` mode, the surface and artifact debt is cleared, and the bounded incident/evidence routing batch lands.** 924 automated tests. 78 test files. 45 production-grade skills. 460 slash commands per harness. Zero failures. Zero credential leaks.

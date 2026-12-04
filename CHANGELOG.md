@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [8.10.0] - 2026-12-04
+
 ### Changed
 
 - **`bun run test` now runs the same command CI does** (`bun test --parallel --timeout 30000`): measured 86s parallel vs 176s serial on this repo, so the default is both ~2× faster and an exact match for CI. The previous serial path is preserved as `test:serial` for reproducing ordering-sensitive failures. Verified stable across three consecutive parallel runs (946 pass, 0 fail each).
@@ -35,6 +37,8 @@ All notable changes to this project are documented in this file.
 - **updateagents: cover the extracted tool-audit module** (tests): `checkModernToolsAvailability` moved to `scripts/tool-audit.ts` in 2.7.1 but shipped with no test. `tests/updateagents-tool-audit.test.ts` now pins the invariants that matter: no duplicate tool entries (a duplicated pair silently reports the same tool twice in `--audit`), every pair names both a modern tool and the legacy command it replaces, and the installed/missing buckets form a complete, disjoint partition of the declared set. The duplicate guard was verified to fail against an injected duplicate rather than passing vacuously.
 - **Local evaluation federation (C start)** (`qa-launch/evals`): `federation-eval.ts` shards a golden set across local worker processes, evaluates each shard with the deterministic dual-judge consensus, and merges the verdicts. Duplicate, missing, or unknown samples fail closed; no network transport yet.
 - **updateagents: single-hop rule pointers, portable tooling, enforced size gate** (2.7.1): The generated `AGENTS.md` router now points each of its 18 rules straight at the standard that owns it (`language-policy.md`, `execution-kernel.md` §10-§13, `landing-gate.md`, `test-failure-audit.md`, `dox-hierarchy.md`) instead of routing through an intermediate catch-all file, so no rule body is duplicated and nothing can drift. Tool guidance is now a portability rule — prefer the modern binary when installed, fall back to the legacy one otherwise — rather than a list of tools detected on the scaffolding machine, which was wrong for any other device or CI runner. The rendered router fell from 15,391 to ~10.2KB and now passes `validate-memory-file.sh`, which it had been failing. The size ceiling is calibrated to 12KB (8KB warning) with the script as its single source of truth; the regression test runs the real validator rather than restating the threshold, so CI enforces it. `checkModernToolsAvailability` moved to `scripts/tool-audit.ts` since scaffolding no longer uses it.
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v8.9.0...v8.10.0
 
 ## [8.9.0] - 2026-11-28
 
