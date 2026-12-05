@@ -19,7 +19,7 @@ import {
 } from "../skills/reflection-maintenance/muse-coach/scripts/wisdom-updater";
 
 const REPO_ROOT = process.cwd();
-const UPDATEAGENTS_SCRIPT = join(REPO_ROOT, "skills", "core-engine", "updateagents", "scripts", "updateagents.ts");
+const UPDATEAGENTS_SCRIPT = join(REPO_ROOT, "skills", "core-engine", "muse-updateagents", "scripts", "updateagents.ts");
 const TEST_SANDBOX = join(REPO_ROOT, ".agents", "artifacts", "scratch", "wave23-test-sandbox");
 
 describe("🛡️ Wave 23 Terrain Engine & Absolute Sovereignty Test Suite", () => {
@@ -169,7 +169,7 @@ describe("🛡️ Wave 23 Terrain Engine & Absolute Sovereignty Test Suite", () 
       const targetDir = join(TEST_SANDBOX, "new-project-terrain");
       if (existsSync(targetDir)) rmSync(targetDir, { recursive: true, force: true });
 
-      const newProjScript = join(REPO_ROOT, "skills", "core-engine", "new-project", "scripts", "new-project.ts");
+      const newProjScript = join(REPO_ROOT, "skills", "core-engine", "muse-new-project", "scripts", "new-project.ts");
       const res = spawnSync(
         "bun",
         [

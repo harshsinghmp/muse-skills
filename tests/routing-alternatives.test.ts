@@ -17,7 +17,7 @@ describe("close-call alternatives", () => {
     // The route itself is still a single department and mode.
     expect(typeof withAlternatives.department).toBe("string");
     expect(typeof withAlternatives.mode).toBe("string");
-    expect(withAlternatives.department).toBe("code-review");
+    expect(withAlternatives.department).toBe("muse-code-review");
   });
 
   test("alternatives are strictly weaker than the winner, and capped at two", () => {

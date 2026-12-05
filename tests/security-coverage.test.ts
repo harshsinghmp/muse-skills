@@ -81,7 +81,9 @@ describe("audit coverage gaps (#397)", () => {
   });
 
   test("e2e scaffold collects browser errors and fails the test", () => {
-    const { scaffoldJourney } = require(path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch/scripts/e2e-runner.ts"));
+    const { scaffoldJourney } = require(
+      path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch/scripts/e2e-runner.ts"),
+    );
     const code = scaffoldJourney("coverage");
     expect(code).toContain("consoleErrors");
     expect(code).toContain("page.on('pageerror'");

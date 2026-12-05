@@ -79,14 +79,14 @@ describe("muse doctor", () => {
       spawnSync("bun", [SETUP, "--setup"], { cwd: workspace, encoding: "utf8", env: { ...process.env, HOME: home } });
 
       const skillsRoot = join(home, ".agents", "skills");
-      const victim = join(skillsRoot, "webdev", "references", "audit.md");
+      const victim = join(skillsRoot, "muse-webdev", "references", "audit.md");
       expect(existsSync(victim)).toBe(true);
       rmSync(victim, { force: true });
 
       const report = runDoctor({ home, workspace });
       const dispatch = report.checks.find((check) => check.id === "dispatch-resolves");
       expect(dispatch?.ok).toBe(false);
-      expect(dispatch?.detail).toContain("webdev:audit");
+      expect(dispatch?.detail).toContain("muse-webdev:audit");
       expect(report.ok).toBe(false);
     } finally {
       rmSync(join(home, ".."), { recursive: true, force: true });

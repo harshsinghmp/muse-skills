@@ -1,5 +1,8 @@
 import { describe, expect, test } from "bun:test";
-import { checkModernToolsAvailability, MODERN_TOOL_PAIRS } from "../skills/core-engine/muse-updateagents/scripts/tool-audit";
+import {
+  checkModernToolsAvailability,
+  MODERN_TOOL_PAIRS,
+} from "../skills/core-engine/muse-updateagents/scripts/tool-audit";
 
 describe("updateagents tool-audit: modern CLI inventory", () => {
   test("declares no duplicate tools", () => {

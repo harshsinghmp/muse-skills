@@ -2032,10 +2032,14 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
     expect(res.status).toBe(0);
     expect(res.stdout).toContain("Context Lint Passed");
 
-    const rulesRes = spawnSync("bun", ["skills/core-engine/muse-updateagents/scripts/updateagents.ts", "--lint-rules"], {
-      encoding: "utf8",
-      cwd: REPO_ROOT,
-    });
+    const rulesRes = spawnSync(
+      "bun",
+      ["skills/core-engine/muse-updateagents/scripts/updateagents.ts", "--lint-rules"],
+      {
+        encoding: "utf8",
+        cwd: REPO_ROOT,
+      },
+    );
     expect(rulesRes.status).toBe(0);
     expect(rulesRes.stdout).toContain("Rule-to-Dependency Lint Passed");
   });
@@ -2057,7 +2061,11 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 2. Test auditContextBudget on subapp
       const budgetRes = spawnSync(
         "bun",
-        ["skills/core-engine/muse-updateagents/scripts/updateagents.ts", path.join(tempDir, "apps/web-portal"), "--budget"],
+        [
+          "skills/core-engine/muse-updateagents/scripts/updateagents.ts",
+          path.join(tempDir, "apps/web-portal"),
+          "--budget",
+        ],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(budgetRes.status).toBe(0);
@@ -2184,10 +2192,14 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       );
 
       // 2. Test --env-audit
-      const envRes = spawnSync("bun", ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", tempDir, "--env-audit"], {
-        encoding: "utf8",
-        cwd: REPO_ROOT,
-      });
+      const envRes = spawnSync(
+        "bun",
+        ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", tempDir, "--env-audit"],
+        {
+          encoding: "utf8",
+          cwd: REPO_ROOT,
+        },
+      );
       expect(envRes.status).toBe(0);
       expect(envRes.stdout).toContain("Env Var Health Score:        100%");
 
@@ -2224,10 +2236,14 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       expect(creditsContent).not.toContain("MIT / Open Source");
 
       // 6. Test --audit & fast-skip
-      const auditRes = spawnSync("bun", ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", tempDir, "--audit"], {
-        encoding: "utf8",
-        cwd: REPO_ROOT,
-      });
+      const auditRes = spawnSync(
+        "bun",
+        ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", tempDir, "--audit"],
+        {
+          encoding: "utf8",
+          cwd: REPO_ROOT,
+        },
+      );
       expect(auditRes.status).toBe(0);
       expect(fs.existsSync(path.join(tempDir, ".docs.hash"))).toBe(true);
 
@@ -2691,7 +2707,13 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
 
       const rollbackRes = spawnSync(
         "bun",
-        ["skills/context-orchestration/muse-context-anchor/scripts/anchor.ts", tempDir, "--rollback", "--yes", "--json"],
+        [
+          "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts",
+          tempDir,
+          "--rollback",
+          "--yes",
+          "--json",
+        ],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(rollbackRes.status).toBe(0);
@@ -2933,10 +2955,14 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
 
   test("🛠️ webdev skill: technical resilience (port probe, package guard, SSR boundary scan)", () => {
     // 1. Port probe checks default ports
-    const portRes = spawnSync("bun", ["skills/agency-delivery/muse-webdev/scripts/webdev.ts", "--port-check", "--json"], {
-      encoding: "utf8",
-      cwd: REPO_ROOT,
-    });
+    const portRes = spawnSync(
+      "bun",
+      ["skills/agency-delivery/muse-webdev/scripts/webdev.ts", "--port-check", "--json"],
+      {
+        encoding: "utf8",
+        cwd: REPO_ROOT,
+      },
+    );
     expect(portRes.status).toBe(0);
     const portData = JSON.parse(portRes.stdout);
     expect(Array.isArray(portData.ports)).toBe(true);

@@ -500,13 +500,16 @@ Custom billing engine for healthcare providers.
       expect(handoffContent).toContain("where were we");
       expect(handoffContent).toContain("directory-boundary");
       expect(handoffContent).not.toContain(".claude/");
-      expect(existsSync(join(REPO_ROOT, "skills/context-orchestration/muse-relay/references/resumption-protocol.md"))).toBe(
-        true,
-      );
+      expect(
+        existsSync(join(REPO_ROOT, "skills/context-orchestration/muse-relay/references/resumption-protocol.md")),
+      ).toBe(true);
     });
 
     it("gauntlet-loop contains 'The Bar is the Whole Trick' and blind A/B critique", () => {
-      const gauntletContent = readFileSync(join(REPO_ROOT, "skills/quality-review/muse-gauntlet-loop/SKILL.md"), "utf8");
+      const gauntletContent = readFileSync(
+        join(REPO_ROOT, "skills/quality-review/muse-gauntlet-loop/SKILL.md"),
+        "utf8",
+      );
       expect(gauntletContent).toContain("The Bar is the Whole Trick");
       expect(gauntletContent).toContain("Blind A/B");
       expect(gauntletContent).toContain("Prompt Synthesizer Mode");
@@ -1410,7 +1413,10 @@ Custom billing engine for healthcare providers.
     });
 
     it("templates/.agents/standards/workflows.md scopes memory update in Phase 5 to tooling/CLI and provides fallback to .memory", () => {
-      const workflowsPath = join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates/.agents/standards/workflows.md");
+      const workflowsPath = join(
+        REPO_ROOT,
+        "skills/core-engine/muse-updateagents/templates/.agents/standards/workflows.md",
+      );
       const content = readFileSync(workflowsPath, "utf8");
       expect(content).toContain(
         "Record session state only through the project's memory tooling or CLI, never by editing store files directly, and skip the step entirely where the project has no memory system",
@@ -1456,7 +1462,10 @@ Custom billing engine for healthcare providers.
     });
 
     it("templates/.agents/standards/dox-hierarchy.md includes memory state and harness independence in closeout checklist", () => {
-      const doxPath = join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates/.agents/standards/dox-hierarchy.md");
+      const doxPath = join(
+        REPO_ROOT,
+        "skills/core-engine/muse-updateagents/templates/.agents/standards/dox-hierarchy.md",
+      );
       const content = readFileSync(doxPath, "utf8");
       expect(content).toContain("Memory & Session State");
       expect(content).toContain("Harness Independence & Install Paths");

@@ -18,7 +18,10 @@ import {
 
 const REPO_ROOT = path.resolve(__dirname, "..");
 const FIXTURES = path.join(__dirname, "fixtures", "agency-simulation");
-const WORKTREE_LEASE = path.join(REPO_ROOT, "skills/context-orchestration/muse-coupling-router/scripts/worktree-lease.ts");
+const WORKTREE_LEASE = path.join(
+  REPO_ROOT,
+  "skills/context-orchestration/muse-coupling-router/scripts/worktree-lease.ts",
+);
 
 interface ScenarioTask extends SwarmTask {
   skill: string;

@@ -16,7 +16,7 @@ const LEASE_SCRIPT = path.join(
   ROOT,
   "skills",
   "context-orchestration",
-  "coupling-router",
+  "muse-coupling-router",
   "scripts",
   "worktree-lease.ts",
 );

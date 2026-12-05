@@ -34,15 +34,15 @@ describe("secretary routing surface", () => {
   });
 
   test("the two former phantom routes are gone", () => {
-    // #before: code-review:audit and updateagents:sync had no references/<mode>.md
-    expect(routes.has("code-review:audit")).toBe(false);
-    expect(routes.has("updateagents:sync")).toBe(false);
+    // #before: muse-code-review:audit and muse-updateagents:sync had no references/<mode>.md
+    expect(routes.has("muse-code-review:audit")).toBe(false);
+    expect(routes.has("muse-updateagents:sync")).toBe(false);
     expect(triagePrompt("run lint and fix type-check errors")).toMatchObject({
-      department: "code-review",
+      department: "muse-code-review",
       mode: "triage-matrix",
     });
     expect(triagePrompt("sync context and update memory")).toMatchObject({
-      department: "updateagents",
+      department: "muse-updateagents",
       mode: "memory-file-priorities",
     });
   });
@@ -108,7 +108,7 @@ describe("routing quality gate", () => {
 
   test("explainRouting reports the candidate modes for a routed prompt", () => {
     const explanation = explainRouting("generate a logo and brand identity");
-    expect(explanation.department).toBe("design");
+    expect(explanation.department).toBe("muse-design");
     expect(explanation.modes[0].mode).toBe("logo");
     expect(explanation.departmentScore).toBeGreaterThan(0);
   });

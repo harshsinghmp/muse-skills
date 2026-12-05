@@ -40,6 +40,6 @@ describe("routing regressions from the P1 baseline", () => {
     const prompt = "reads like a press release from a company that doesn't exist yet";
     const result = triagePrompt(prompt);
     expect(result.fastPath).toBe(false);
-    expect(`${result.department}:${result.mode}`).toBe("humanize:audit");
+    expect(`${result.department}:${result.mode}`).toBe("muse-humanize:audit");
   });
 });

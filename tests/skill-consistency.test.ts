@@ -13,7 +13,8 @@ describe("skill documentation consistency (#380)", () => {
     expect(read("skills/agency-delivery/muse-design/references/scope.md")).not.toContain("5 analysis layers");
 
     const relay =
-      read("skills/context-orchestration/muse-relay/SKILL.md") + read("skills/context-orchestration/muse-relay/README.md");
+      read("skills/context-orchestration/muse-relay/SKILL.md") +
+      read("skills/context-orchestration/muse-relay/README.md");
     expect(relay).not.toContain("7-section");
     expect(relay).not.toContain("7 outbound");
     expect(relay).not.toContain("All 7");
@@ -25,7 +26,8 @@ describe("skill documentation consistency (#380)", () => {
   });
 
   test("updatedocs and updateagents report the real step/asset counts", () => {
-    const updatedocs = read("skills/core-engine/muse-updatedocs/SKILL.md") + read("skills/core-engine/muse-updatedocs/README.md");
+    const updatedocs =
+      read("skills/core-engine/muse-updatedocs/SKILL.md") + read("skills/core-engine/muse-updatedocs/README.md");
     expect(updatedocs).not.toContain("20-Step");
     expect(updatedocs).not.toContain("All 20");
     expect(updatedocs).not.toContain("all 20");

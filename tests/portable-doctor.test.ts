@@ -71,12 +71,12 @@ describe("portable doctor (installed skill, no repo)", () => {
   test("detects a mixed-version install where dispatch advertises a missing mode", () => {
     const { root, home, workspace, skillsRoot } = device();
     try {
-      rmSync(join(skillsRoot, "webdev", "references", "audit.md"), { force: true });
+      rmSync(join(skillsRoot, "muse-webdev", "references", "audit.md"), { force: true });
       const result = run(home, workspace, "--json");
       const report = JSON.parse(result.stdout);
       const dispatch = report.checks.find((check: { id: string }) => check.id === "dispatch-resolves");
       expect(dispatch.ok).toBe(false);
-      expect(dispatch.detail).toContain("webdev:audit");
+      expect(dispatch.detail).toContain("muse-webdev:audit");
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

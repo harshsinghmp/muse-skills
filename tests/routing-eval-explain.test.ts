@@ -38,9 +38,9 @@ afterAll(() => rmSync(TMP_DIR, { recursive: true, force: true }));
 // a FAST_PATH_RULES regex short-circuits. Both targets are routable, so they
 // surface as `failures` rather than as invalid predictions.
 const MISS_PROMPT = "generate a logo and brand identity";
-const MISS_EXPECT = "database:query";
+const MISS_EXPECT = "muse-database:query";
 const FAST_PATH_PROMPT = "run the tests for the checkout flow";
-const FAST_PATH_EXPECT = "webdev:backend";
+const FAST_PATH_EXPECT = "muse-webdev:backend";
 
 const routeOf = (prompt: string): string => {
   const result = triagePrompt(prompt);
@@ -141,11 +141,11 @@ describe("eval-routing explanation records", () => {
     const explanation = explainFailure(mismatch);
     expect(explanation.expected).toBe(MISS_EXPECT);
     expect(explanation.actual).toBe(routeOf(MISS_PROMPT));
-    expect(explanation.expectedDepartment).toBe("database");
-    expect(explanation.actualDepartment).toBe("design");
+    expect(explanation.expectedDepartment).toBe("muse-database");
+    expect(explanation.actualDepartment).toBe("muse-design");
     expect(explanation.hint).toBe("department miss");
     expect(explanation.fastPath).toBe(false);
-    expect(explanation.winner.department).toBe("design");
+    expect(explanation.winner.department).toBe("muse-design");
     expect(explanation.winner.score).toBeGreaterThan(0);
     expect(explanation.modes.length).toBeGreaterThan(0);
     expect(explanation.modes.length).toBeLessThanOrEqual(3);
@@ -170,12 +170,12 @@ describe("eval-routing explanation records", () => {
     const explanation = explainFailure({
       id: "synthetic-mode-miss",
       prompt: MISS_PROMPT,
-      expected: "design:ui",
+      expected: "muse-design:ui",
       actual: routeOf(MISS_PROMPT),
       reason: "mode",
     });
     expect(explanation.hint).toBe("mode miss");
-    expect(explanation.hintDetail).toContain("right skill (design)");
+    expect(explanation.hintDetail).toContain("right skill (muse-design)");
   });
 });
 
@@ -250,7 +250,9 @@ describe("a failing gate explains itself without --verbose", () => {
     const fixture = join(TMP_DIR, "failing.json");
     writeFileSync(
       fixture,
-      JSON.stringify([{ id: "force-fail", prompt: "generate a logo and brand identity", expect: "webdev:backend" }]),
+      JSON.stringify([
+        { id: "force-fail", prompt: "generate a logo and brand identity", expect: "muse-webdev:backend" },
+      ]),
     );
 
     // Thresholds that cannot pass, no --verbose flag.

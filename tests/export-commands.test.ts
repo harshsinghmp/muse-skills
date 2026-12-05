@@ -129,7 +129,7 @@ describe("📦 export-commands: installed tree is the source of truth", () => {
 
     // The motivating examples land with the skill prefix intact.
     const commands = new Set(SKILL_MODE_COMMANDS.map((e) => e.command));
-    for (const want of ["webdev-audit", "git-audit", "smm-carousel", "git-pr-checks"]) {
+    for (const want of ["muse-webdev-audit", "muse-git-audit", "muse-smm-carousel", "muse-git-pr-checks"]) {
       expect(commands.has(want)).toBe(true);
     }
   });
@@ -199,18 +199,18 @@ describe("📦 export-commands: installed tree is the source of truth", () => {
     exportGeminiCommands(geminiDest, skills);
     const geminiFiles = fs.readdirSync(geminiDest);
     expect(geminiFiles.every((file) => file.endsWith(".toml"))).toBe(true);
-    const toml = fs.readFileSync(path.join(geminiDest, "webdev-audit.toml"), "utf8");
+    const toml = fs.readFileSync(path.join(geminiDest, "muse-webdev-audit.toml"), "utf8");
     // Gemini CLI reads `prompt` and `description` only; markdown frontmatter is invisible to it.
     expect(toml.startsWith('description = "')).toBe(true);
     expect(toml).toContain('prompt = """');
     expect(toml.trimEnd().endsWith('"""')).toBe(true);
-    expect(toml).toContain("~/.agents/skills/webdev/references/audit.md");
+    expect(toml).toContain("~/.agents/skills/muse-webdev/references/audit.md");
 
     // Migration: a previous release wrote markdown here; only our own names go.
-    fs.writeFileSync(path.join(geminiDest, "webdev-audit.md"), "# stale markdown\n");
+    fs.writeFileSync(path.join(geminiDest, "muse-webdev-audit.md"), "# stale markdown\n");
     fs.writeFileSync(path.join(geminiDest, "my-own-note.md"), "# user file\n");
     exportGeminiCommands(geminiDest, skills);
-    expect(fs.existsSync(path.join(geminiDest, "webdev-audit.md"))).toBe(false);
+    expect(fs.existsSync(path.join(geminiDest, "muse-webdev-audit.md"))).toBe(false);
     expect(fs.existsSync(path.join(geminiDest, "my-own-note.md"))).toBe(true);
 
     const copilotDest = path.join(sandbox, "format-copilot");
@@ -221,9 +221,9 @@ describe("📦 export-commands: installed tree is the source of truth", () => {
     exportContinuePrompts(continueDest, skills);
     const continueFiles = fs.readdirSync(continueDest);
     expect(continueFiles.every((file) => file.endsWith(".prompt"))).toBe(true);
-    const prompt = fs.readFileSync(path.join(continueDest, "webdev-audit.prompt"), "utf8");
+    const prompt = fs.readFileSync(path.join(continueDest, "muse-webdev-audit.prompt"), "utf8");
     expect(prompt).toContain("invokable: true");
-    expect(prompt).toContain("name: webdev-audit");
+    expect(prompt).toContain("name: muse-webdev-audit");
   });
 
   it("windsurf alias workflows point at a real references/<mode>.md in the installed tree", () => {
@@ -274,7 +274,7 @@ describe("🔗 SUBMODE_ALIASES: no command may ship without a real mode referenc
 });
 
 describe("🏛️ wireSecretaryIntoAgentsMd: one router, markdown dialect", () => {
-  const CANONICAL = `# AGENTS.md\n\n[//]: # (muse-secretary-router:start)\n## Secretary Protocol\n\nActivate \\\`secretary:dispatch\\\` on every task.\n[//]: # (muse-secretary-router:end)\n`;
+  const CANONICAL = `# AGENTS.md\n\n[//]: # (muse-secretary-router:start)\n## Secretary Protocol\n\nActivate \\\`muse-secretary:dispatch\\\` on every task.\n[//]: # (muse-secretary-router:end)\n`;
 
   it("returns false and leaves a markdown-dialect AGENTS.md byte-identical (no duplicate router)", () => {
     const target = path.join(sandbox, "AGENTS.md");
@@ -305,7 +305,7 @@ describe("🏛️ wireSecretaryIntoAgentsMd: one router, markdown dialect", () =
 
     expect(wired).toContain("[//]: # (muse-secretary-router:start)");
     expect(wired).toContain("[//]: # (muse-secretary-router:end)");
-    expect(wired).toContain("secretary:dispatch");
+    expect(wired).toContain("muse-secretary:dispatch");
     expect(wired).not.toContain("<!--");
     expect(wired.startsWith("# AGENTS.md\n\nSome rule.\n")).toBe(true);
 
