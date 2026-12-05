@@ -1,3 +1,32 @@
+# 🏛️ Muse Skills v8.10.1 — <one line for humans>
+
+> **<Patch|Minor> release: <what changed and why it matters>.** <N> automated tests. <F> test files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## 🛠️ What Changed in v8.10.1
+
+- **publish only the curated release body (#546)** (`52deb12`, fix(release)): see the CHANGELOG entry for the detailed evidence.
+- **verify the published body matches the curated note (#547)** (`1f37426`, feat(release)): see the CHANGELOG entry for the detailed evidence.
+- **Bump github/codeql-action/upload-sarif (#535)** (`fad9d39`, chore(deps)): see the CHANGELOG entry for the detailed evidence.
+
+## 📊 Verification
+
+| Metric | v8.10.0 | v8.10.1 |
+|:---|:---|:---|
+| Automated Tests | <n> | **<n>** |
+| Test Files | <n> | **<n>** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v8.10.0...v8.10.1
+
 # 🏛️ Muse Skills v8.10.0 — Less Residue, More Proof
 
 **Release date:** 2026-12-04 · **Channel:** stable · **Tag:** `v8.10.0`
