@@ -8,6 +8,10 @@ All notable changes to this project are documented in this file.
 
 - **Published release body parity check** (`release:smoke`): the smoke now extracts the tag's section from `RELEASE_NOTES.md` and fails when the published GitHub body differs beyond trailing whitespace, so a workflow that appends generated notes can no longer ship unnoticed. ([#547](https://github.com/harshsinghmp/muse-skills/pull/547))
 
+### Changed
+
+- **Biome schema version** (`biome.json`): the `$schema` URL now matches the installed 2.6.10 CLI, removing the schema-mismatch notice from every lint run. ([#549](https://github.com/harshsinghmp/muse-skills/pull/549))
+
 ### Fixed
 
 - **Release workflow duplicated the curated body** (`.github/workflows/release.yml`): `generate_release_notes` was still `true` alongside `body_path`, so the published release appended a raw PR list and a second compare link after the curated note. It is now `false`; the v8.10.0 body was corrected in place. ([#546](https://github.com/harshsinghmp/muse-skills/pull/546))
