@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
-const ANCHOR = path.join(REPO_ROOT, "skills/context-orchestration/context-anchor/scripts/anchor.ts");
+const ANCHOR = path.join(REPO_ROOT, "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts");
 
 function git(cwd: string, args: string[]) {
   return spawnSync("git", args, { cwd, encoding: "utf8" });

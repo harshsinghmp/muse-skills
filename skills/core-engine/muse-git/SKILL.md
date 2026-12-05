@@ -11,8 +11,8 @@ platforms: [macos, linux, windows]
 category: core-engine
 metadata:
   skill_orchestration:
-    pre: ["updatedocs", "code-review"]
-    optional: ["gauntlet-loop"]
+    pre: ["muse-updatedocs", "muse-code-review"]
+    optional: ["muse-gauntlet-loop"]
   category: core-engine
   priority: 3
   aliases: ["git-flow","git-lifecycle","github-workflow","git-workflow","github-release","git"]
@@ -130,7 +130,7 @@ Run before reporting completion:
 - [ ] Release notes follow the tier template: concrete title, human lead, attributed changes, compare link, no placeholders
 - [ ] `.agents/artifacts/WORKTREE-LEASE.md` released (if held)
 
-For shared-worktree safety: `bun skills/context-orchestration/coupling-router/scripts/worktree-lease.ts probe` checks `WORKTREE-LEASE.md` before git mutations.
+For shared-worktree safety: `bun skills/context-orchestration/muse-coupling-router/scripts/worktree-lease.ts probe` checks `WORKTREE-LEASE.md` before git mutations.
 
 Full audit-mode spec: `skills/references/audit-mode-guidance.md`.
 
@@ -172,9 +172,9 @@ Full audit-mode spec: `skills/references/audit-mode-guidance.md`.
 Before executing any Git operations or staging commits, verify context synchronization and repository hygiene:
 
 1. **Pre-Flight Context & Doc Freshness Gate (Zero Token Waste)**:
-   - Check if `updateagents` and `updatedocs` are already fresh from the current turn or last message (`bun skills/core-engine/git/scripts/git-preflight.ts --preflight-check`).
+   - Check if `updateagents` and `updatedocs` are already fresh from the current turn or last message (`bun skills/core-engine/muse-git/scripts/git-preflight.ts --preflight-check`).
    - If fresh (`CACHE_HIT`), skip execution immediately to avoid burning 10,000–30,000 tokens on redundant passes.
-   - If drift is detected, run `bun skills/core-engine/git/scripts/git-preflight.ts --preflight-run` to synchronize context (`updateagents`) first, then documentation (`updatedocs`), and record cache receipts before staging commits.
+   - If drift is detected, run `bun skills/core-engine/muse-git/scripts/git-preflight.ts --preflight-run` to synchronize context (`updateagents`) first, then documentation (`updatedocs`), and record cache receipts before staging commits.
 
 2. **Dynamic `.gitignore` Seeding**:
    ```bash
@@ -214,10 +214,10 @@ EOF
 3. **`.gitignore` Wildcard Trap & Tracked Index Cache Audit**:
    Audit `.gitignore` rules for negative parent directory exclusion traps (`dir/` pruning `!dir/file`) and index cache leaks:
    ```bash
-   bun skills/core-engine/git/scripts/gitignore-audit.ts --audit
-   bun skills/core-engine/git/scripts/gitignore-audit.ts --check-tracked
+   bun skills/core-engine/muse-git/scripts/gitignore-audit.ts --audit
+   bun skills/core-engine/muse-git/scripts/gitignore-audit.ts --check-tracked
    ```
-   If parent traps exist, automatically fix them with `bun skills/core-engine/git/scripts/gitignore-audit.ts --fix`.
+   If parent traps exist, automatically fix them with `bun skills/core-engine/muse-git/scripts/gitignore-audit.ts --fix`.
 
 ### Phase 1: Issue Intake & Anti-Slop Triage
 1. View issue details using GitHub CLI:
@@ -389,7 +389,7 @@ mint a reviewer-facing branch with only code commits so the PR diff stays clean.
    - **Synthetic ADE/IDE Artifact Sweep**: Audit for and unwrap any synthetic ADE/IDE placeholders before release:
      ```bash
      if rg "\[\[ORCA_RICH_MD|<antArtifact|\[cursor:|<<<windsurf" . --exclude-dir={.git,node_modules,dist,.worktrees}; then
-       echo "🚨 Synthetic ADE/IDE artifacts detected! Run 'bun skills/core-engine/updateagents/scripts/updateagents.ts . --sanitize' before release."
+       echo "🚨 Synthetic ADE/IDE artifacts detected! Run 'bun skills/core-engine/muse-updateagents/scripts/updateagents.ts . --sanitize' before release."
        exit 1
      fi
      ```

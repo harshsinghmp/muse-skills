@@ -23,9 +23,9 @@ import {
   LOCK_LEVEL_SEVERITY,
   scanUnindexedForeignKeys,
   splitSqlStatements,
-} from "../skills/agency-delivery/database/scripts/migration-guard";
+} from "../skills/agency-delivery/muse-database/scripts/migration-guard";
 
-const SCRIPT_PATH = path.resolve(__dirname, "../skills/agency-delivery/database/scripts/migration-guard.ts");
+const SCRIPT_PATH = path.resolve(__dirname, "../skills/agency-delivery/muse-database/scripts/migration-guard.ts");
 
 describe("🗄️ Database Migration Guard — Core Engine", () => {
   test("Lock levels are ordered correctly and compared accurately", () => {

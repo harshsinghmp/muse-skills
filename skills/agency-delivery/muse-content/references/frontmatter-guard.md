@@ -56,8 +56,8 @@ description: "The 80: 20 rule in modern software"
 
 ```bash
 # Lint markdown and MDX files for frontmatter syntax violations
-bun skills/agency-delivery/content/scripts/frontmatter-guard.ts --lint ./content
+bun skills/agency-delivery/muse-content/scripts/frontmatter-guard.ts --lint ./content
 
 # Automatically sanitize and quote illegal unquoted scalars in place
-bun skills/agency-delivery/content/scripts/frontmatter-guard.ts --fix ./content
+bun skills/agency-delivery/muse-content/scripts/frontmatter-guard.ts --fix ./content
 ```

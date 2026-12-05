@@ -11,7 +11,7 @@ import {
   type RoutingFixture,
 } from "../scripts/eval-routing";
 import { getSkillModeCommands, getSkills } from "../scripts/export-commands";
-import { triagePrompt } from "../skills/context-orchestration/secretary/scripts/secretary";
+import { triagePrompt } from "../skills/context-orchestration/muse-secretary/scripts/secretary";
 
 const REPO_ROOT = join(import.meta.dir, "..");
 const routes = new Set(getSkillModeCommands(getSkills()).map((entry) => `${entry.skill}:${entry.mode}`));
@@ -280,7 +280,7 @@ describe("a failing gate explains itself without --verbose", () => {
 describe("fast-path confidence", () => {
   test("a hint-level rule informs scoring instead of short-circuiting it", async () => {
     const { FAST_PATH_RULES, triagePrompt } = await import(
-      "../skills/context-orchestration/secretary/scripts/secretary"
+      "../skills/context-orchestration/muse-secretary/scripts/secretary"
     );
     const hint = FAST_PATH_RULES.find((rule) => rule.confidence === "hint");
     const strong = FAST_PATH_RULES.find((rule) => (rule.confidence ?? "strong") === "strong");

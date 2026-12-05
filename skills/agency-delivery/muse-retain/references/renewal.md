@@ -55,11 +55,11 @@ flowchart LR
 Run the retainer renewal engine:
 ```bash
 # Scaffold renewal pack with ROI ledger and 3-tier proposal
-bun skills/agency-delivery/retain/scripts/renewal-engine.ts --scaffold-renewal --client "Acme Corp" --current-mrr 6000 --out renewal-pack.md
+bun skills/agency-delivery/muse-retain/scripts/renewal-engine.ts --scaffold-renewal --client "Acme Corp" --current-mrr 6000 --out renewal-pack.md
 
 # Audit contract health, EHR, and scope creep margin impact
-bun skills/agency-delivery/retain/scripts/renewal-engine.ts --audit-contract --contract-mrr 6000 --delivered-hours 120 --out-of-scope-hours 25
+bun skills/agency-delivery/muse-retain/scripts/renewal-engine.ts --audit-contract --contract-mrr 6000 --delivered-hours 120 --out-of-scope-hours 25
 
 # Generate ROI receipts ledger
-bun skills/agency-delivery/retain/scripts/renewal-engine.ts --roi-ledger --cost 72000 --value-generated 285000
+bun skills/agency-delivery/muse-retain/scripts/renewal-engine.ts --roi-ledger --cost 72000 --value-generated 285000
 ```

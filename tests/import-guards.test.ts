@@ -7,10 +7,10 @@ import path from "node:path";
 const REPO_ROOT = path.resolve(__dirname, "..");
 
 const IMPORT_CLEAN = [
-  "skills/core-engine/updatedocs/scripts/updatedocs.ts",
-  "skills/core-engine/new-project/scripts/new-project.ts",
-  "skills/agency-delivery/devops/scripts/tunnel.ts",
-  "skills/agency-delivery/research/scripts/sample-size.ts",
+  "skills/core-engine/muse-updatedocs/scripts/updatedocs.ts",
+  "skills/core-engine/muse-new-project/scripts/new-project.ts",
+  "skills/agency-delivery/muse-devops/scripts/tunnel.ts",
+  "skills/agency-delivery/muse-research/scripts/sample-size.ts",
 ];
 
 describe("import-safe script entry points", () => {
@@ -35,7 +35,7 @@ describe("import-safe script entry points", () => {
   }
 
   test("helpers remain exported for programmatic use", async () => {
-    const sample = await import(path.join(REPO_ROOT, "skills/agency-delivery/research/scripts/sample-size.ts"));
+    const sample = await import(path.join(REPO_ROOT, "skills/agency-delivery/muse-research/scripts/sample-size.ts"));
     expect(typeof sample.sampleSize).toBe("function");
     expect(sample.sampleSize(0.5, 0.05, 1.96, 0)).toBeGreaterThanOrEqual(380);
   });

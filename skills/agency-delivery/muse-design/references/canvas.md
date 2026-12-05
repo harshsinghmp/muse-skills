@@ -104,25 +104,25 @@ Rendering dynamic HTML poses security and data leakage risks:
 
 ```bash
 # 1. Generate live responsive preview for a component (desktop defaults to 1440px modern widescreen)
-bun skills/agency-delivery/design/scripts/canvas-relay.ts \
+bun skills/agency-delivery/muse-design/scripts/canvas-relay.ts \
   --preview-component \
   --input hero-section.html \
   --viewport desktop \
   --output preview.html
 
 # 2. Audit an OKLCH color palette for WCAG contrast compliance
-bun skills/agency-delivery/design/scripts/canvas-relay.ts \
+bun skills/agency-delivery/muse-design/scripts/canvas-relay.ts \
   --audit-palette \
   --input palette.json
 
 # 3. Validate and export an interactive Mermaid architectural diagram
-bun skills/agency-delivery/design/scripts/canvas-relay.ts \
+bun skills/agency-delivery/muse-design/scripts/canvas-relay.ts \
   --export-mermaid \
   --input architecture.mmd \
   --output graph-viewer.html
 
 # 4. Audit an exported canvas page for CSP fences and credential leaks
-bun skills/agency-delivery/design/scripts/canvas-relay.ts \
+bun skills/agency-delivery/muse-design/scripts/canvas-relay.ts \
   --audit-sandbox \
   --input preview.html
 ```

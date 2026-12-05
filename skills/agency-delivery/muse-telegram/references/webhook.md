@@ -77,7 +77,7 @@ Store the config outside the repository at `~/.config/muse-skills/telegram-confi
 ### 2. Stand Up Webhook Receiver Listener
 Start the pure-runtime receiver using `webhook-receiver.ts` CLI:
 ```bash
-bun skills/agency-delivery/telegram/scripts/webhook-receiver.ts --listen-webhook --port 8080 \
+bun skills/agency-delivery/muse-telegram/scripts/webhook-receiver.ts --listen-webhook --port 8080 \
   --config ~/.config/muse-skills/telegram-config.json
 ```
 Endpoints exposed:
@@ -151,24 +151,24 @@ curl -s -X GET "https://api.telegram.org/bot<BOT_TOKEN>/getWebhookInfo" | jq .
 
 ```bash
 # Start standalone webhook receiver (secret read from the mode-600 config)
-bun skills/agency-delivery/telegram/scripts/webhook-receiver.ts --listen-webhook --port 8080 \
+bun skills/agency-delivery/muse-telegram/scripts/webhook-receiver.ts --listen-webhook --port 8080 \
   --config ~/.config/muse-skills/telegram-config.json
 
 # Audit webhook configuration and secret entropy
-bun skills/agency-delivery/telegram/scripts/webhook-receiver.ts --audit-config \
+bun skills/agency-delivery/muse-telegram/scripts/webhook-receiver.ts --audit-config \
   --config ~/.config/muse-skills/telegram-config.json
 
 # Test secret token verification (reads secret_token from the config)
-bun skills/agency-delivery/telegram/scripts/webhook-receiver.ts --verify-secret \
+bun skills/agency-delivery/muse-telegram/scripts/webhook-receiver.ts --verify-secret \
   --config ~/.config/muse-skills/telegram-config.json --header "$HEADER"
 
 # Generate setWebhook curl command and registration payload
-bun skills/agency-delivery/telegram/scripts/webhook-receiver.ts --register-webhook \
+bun skills/agency-delivery/muse-telegram/scripts/webhook-receiver.ts --register-webhook \
   --url "https://api.agency.com/telegram/webhook" \
   --config ~/.config/muse-skills/telegram-config.json
 
 # Scaffold a production webhook receiver server
-bun skills/agency-delivery/telegram/scripts/webhook-receiver.ts --scaffold-receiver --output ./src/telegram-receiver
+bun skills/agency-delivery/muse-telegram/scripts/webhook-receiver.ts --scaffold-receiver --output ./src/telegram-receiver
 ```
 
 ---

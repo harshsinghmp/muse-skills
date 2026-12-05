@@ -47,16 +47,16 @@ The `design` skill includes `scripts/brand-assets.ts` to scaffold and audit bran
 
 ```bash
 # Scaffold complete brand immersion assets into target project
-bun skills/agency-delivery/design/scripts/brand-assets.ts --project-dir ./my-app --scaffold
+bun skills/agency-delivery/muse-design/scripts/brand-assets.ts --project-dir ./my-app --scaffold
 
 # Generate brand immersion micro-interactions CSS only
-bun skills/agency-delivery/design/scripts/brand-assets.ts --project-dir ./my-app --scaffold-css
+bun skills/agency-delivery/muse-design/scripts/brand-assets.ts --project-dir ./my-app --scaffold-css
 
 # Generate dark/light adaptive SVG favicon and site.webmanifest
-bun skills/agency-delivery/design/scripts/brand-assets.ts --project-dir ./my-app --scaffold-favicon
+bun skills/agency-delivery/muse-design/scripts/brand-assets.ts --project-dir ./my-app --scaffold-favicon
 
 # Audit project directory for brand immersion standards
-bun skills/agency-delivery/design/scripts/brand-assets.ts --project-dir ./my-app --audit
+bun skills/agency-delivery/muse-design/scripts/brand-assets.ts --project-dir ./my-app --audit
 ```
 
 ## How it works

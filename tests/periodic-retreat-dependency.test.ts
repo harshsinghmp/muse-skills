@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
-const SHIM = path.join(REPO_ROOT, "skills/reflection-maintenance/periodic-retreat/scripts/wisdom-updater.ts");
+const SHIM = path.join(REPO_ROOT, "skills/reflection-maintenance/muse-periodic-retreat/scripts/wisdom-updater.ts");
 
 describe("periodic-retreat coach dependency", () => {
   test("fails with an actionable install hint when coach is absent", () => {

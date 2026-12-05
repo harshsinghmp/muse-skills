@@ -11,9 +11,9 @@ platforms: [macos, linux, windows]
 category: reflection-maintenance
 metadata:
   skill_orchestration:
-    pre: ["context-anchor"]
-    post: ["dead-letter", "updatedocs"]
-    optional: ["updateagents", "evidence-ledger"]
+    pre: ["muse-context-anchor"]
+    post: ["muse-dead-letter", "muse-updatedocs"]
+    optional: ["muse-updateagents", "muse-evidence-ledger"]
   category: reflection-maintenance
   priority: 18
   aliases: ["brain-audit","memory-audit","knowledge-audit","audit"]

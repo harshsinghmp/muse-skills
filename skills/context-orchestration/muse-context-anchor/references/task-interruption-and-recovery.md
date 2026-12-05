@@ -22,7 +22,7 @@ Whenever an active task is interrupted:
 ### A. Checkpointing (Stashing)
 Before switching focus to an interruption or subtask, snapshot the active state into `.agents/artifacts/task-stashes/<task-id>.json`:
 ```bash
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --stash-task <task-id> --goal "Implement auth flow" --next-step "Add JWT verification test"
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --stash-task <task-id> --goal "Implement auth flow" --next-step "Add JWT verification test"
 ```
 The task stash records:
 - `taskId`: Unique slug or identifier.
@@ -35,7 +35,7 @@ The task stash records:
 ### B. Resumption (Unstashing)
 When returning to the primary task:
 ```bash
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --unstash-task <task-id>
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --unstash-task <task-id>
 ```
 The anchor engine prints an instant, high-bandwidth resumption brief and re-verifies git state consistency.
 
@@ -45,7 +45,7 @@ The anchor engine prints an instant, high-bandwidth resumption brief and re-veri
 
 To avoid blind context compaction or sudden out-of-context crashes, run the context health gauge:
 ```bash
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --health-check
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --health-check
 ```
 The health check verifies:
 1. Active task anchor exists and is not stale (>2 hours without touch).

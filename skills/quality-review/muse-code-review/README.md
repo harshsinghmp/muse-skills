@@ -27,7 +27,7 @@ Install via `npx skills` shorthand:
 npx skills add harshsinghmp/muse-skills --skill code-review
 ```
 
-*(Direct URL syntax `npx skills add https://github.com/harshsinghmp/muse-skills/tree/main/skills/quality-review/code-review` is also supported).*
+*(Direct URL syntax `npx skills add https://github.com/harshsinghmp/muse-skills/tree/main/skills/quality-review/muse-code-review` is also supported).*
 
 ---
 

@@ -67,11 +67,11 @@ Brand asset governance, font license isolation, vector SVG sanitization, and col
 
 ```bash
 # Audit an entire incoming brand assets directory
-bun skills/agency-delivery/brand/scripts/asset-auditor.ts --audit-dir ./raw-assets --client acme-corp --json
+bun skills/agency-delivery/muse-brand/scripts/asset-auditor.ts --audit-dir ./raw-assets --client acme-corp --json
 
 # Sanitize an SVG file
-bun skills/agency-delivery/brand/scripts/asset-auditor.ts --sanitize-svg logo.svg --out clean-logo.svg
+bun skills/agency-delivery/muse-brand/scripts/asset-auditor.ts --sanitize-svg logo.svg --out clean-logo.svg
 
 # Calculate WCAG contrast between two hex colors
-bun skills/agency-delivery/brand/scripts/asset-auditor.ts --contrast "#1E293B" "#F8FAFC"
+bun skills/agency-delivery/muse-brand/scripts/asset-auditor.ts --contrast "#1E293B" "#F8FAFC"
 ```

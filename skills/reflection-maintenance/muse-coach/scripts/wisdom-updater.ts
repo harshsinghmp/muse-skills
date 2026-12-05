@@ -10,9 +10,9 @@
  *   - Local project constraints: ./.memory/ & CURRENT.md
  *
  * Usage:
- *   bun skills/reflection-maintenance/coach/scripts/wisdom-updater.ts --domain communication --observation "Client prefers table summaries" --type principle
- *   bun skills/reflection-maintenance/coach/scripts/wisdom-updater.ts --weekly-retrospective
- *   bun skills/reflection-maintenance/coach/scripts/wisdom-updater.ts --domain development --observation "Never mock database calls in integration tests" --type anti-pattern
+ *   bun skills/reflection-maintenance/muse-coach/scripts/wisdom-updater.ts --domain communication --observation "Client prefers table summaries" --type principle
+ *   bun skills/reflection-maintenance/muse-coach/scripts/wisdom-updater.ts --weekly-retrospective
+ *   bun skills/reflection-maintenance/muse-coach/scripts/wisdom-updater.ts --domain development --observation "Never mock database calls in integration tests" --type anti-pattern
  */
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";

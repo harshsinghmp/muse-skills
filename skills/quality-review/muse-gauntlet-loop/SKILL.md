@@ -11,9 +11,9 @@ platforms: [macos, linux, windows]
 category: quality-review
 metadata:
   skill_orchestration:
-    pre: ["code-review"]
-    post: ["git"]
-    optional: ["secretary"]
+    pre: ["muse-code-review"]
+    post: ["muse-git"]
+    optional: ["muse-secretary"]
   category: quality-review
   priority: 9
   aliases: ["gauntlet","quality-loop","verification-loop","gauntlet-loop"]

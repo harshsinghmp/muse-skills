@@ -69,56 +69,61 @@ function renderLead(skill: SkillItem): string {
 export const SUBMODE_ALIASES: Array<{ command: string; skill: string; mode: string; desc: string }> = [
   {
     command: "carousel",
-    skill: "smm",
+    skill: "muse-smm",
     mode: "carousel",
     desc: "Autonomous 6-slide viral TikTok/Instagram carousel generator",
   },
-  { command: "funnel", skill: "webdev", mode: "funnel", desc: "High-converting sales funnel and checkout engineering" },
+  {
+    command: "funnel",
+    skill: "muse-webdev",
+    mode: "funnel",
+    desc: "High-converting sales funnel and checkout engineering",
+  },
   {
     command: "obsidian",
-    skill: "ops",
+    skill: "muse-ops",
     mode: "obsidian",
     desc: "Obsidian PKM vault notes, OFM syntax, and JSON Canvas builder",
   },
   {
     command: "wrangler",
-    skill: "devops",
+    skill: "muse-devops",
     mode: "cloudflare",
     desc: "Cloudflare Workers, Pages, and declarative wrangler.jsonc bindings",
   },
   {
     command: "pr",
-    skill: "growth",
+    skill: "muse-growth",
     mode: "pr",
     desc: "Media outreach, press release distribution, and crisis communications",
   },
   {
     command: "aso",
-    skill: "mobile",
+    skill: "muse-mobile",
     mode: "aso",
     desc: "App Store Optimization, keyword clustering, and screenshot conversion",
   },
   {
     command: "delight",
-    skill: "animate",
+    skill: "muse-animate",
     mode: "delight",
     desc: "Micro-delight physics, canvas confetti, and Easter eggs",
   },
   {
     command: "podcast",
-    skill: "content",
+    skill: "muse-content",
     mode: "podcast",
     desc: "Broadcast podcast audio engineering and voice-first scripts",
   },
   {
     command: "aeo",
-    skill: "seo",
+    skill: "muse-seo",
     mode: "aeo",
     desc: "AI Engine Optimization for Perplexity, ChatGPT, and Gemini Overviews",
   },
   {
     command: "dispatch",
-    skill: "secretary",
+    skill: "muse-secretary",
     mode: "dispatch",
     desc: "Universal Agency Department Directory & Autonomous Dispatcher",
   },
@@ -430,7 +435,7 @@ export function exportWindsurfWorkflows(destDir: string, skills: SkillItem[]): n
 
 /**
  * Resolve a skill's on-disk source directory from its skills.json `path`
- * (e.g. "skills/core-engine/updatedocs/SKILL.md" → "skills/core-engine/updatedocs").
+ * (e.g. "skills/core-engine/muse-updatedocs/SKILL.md" → "skills/core-engine/muse-updatedocs").
  * Skills never live at REPO_ROOT/<name>; resolving by bare name installs nothing.
  */
 export function resolveSkillSourceDir(skill: SkillItem): string {
@@ -541,7 +546,7 @@ export function wireSecretaryIntoAgentsMd(targetAgentsMdPath: string): boolean {
   const hookBlock = `
 ${SECRETARY_ROUTER_START}
 ## 🏛️ Autonomous Agency Orchestration (Secretary Protocol)
-- **Default Session Orchestrator**: On session start or when receiving non-trivial agency tasks (coding, design, marketing, operations, reviews), immediately activate **\`secretary:dispatch\`** (\`view_file ~/.agents/skills/secretary/references/dispatch.md\`).
+- **Default Session Orchestrator**: On session start or when receiving non-trivial agency tasks (coding, design, marketing, operations, reviews), immediately activate **\`muse-secretary:dispatch\`** (\`view_file ~/.agents/skills/muse-secretary/references/dispatch.md\`).
 - **Autonomous Routing**: Triage user intent against the 46 canonical Muse departments, adopt the designated Council Lead persona (**Sol**, **Jasper**, **Crew**, **Nexus**), and selectively load only the matching \`references/<mode>.md\` before writing code.
 - **Verification Gate**: All work must pass the pre-merge contract (\`bun test\`, lint, zero secret exposure) before claiming completion.
 ${SECRETARY_ROUTER_END}
@@ -669,7 +674,7 @@ if (import.meta.main) {
 
   if (args.includes("--onboard") || args.includes("--interview")) {
     const isGlobal = !args.includes("--project");
-    const updateagentsScript = path.join(REPO_ROOT, "skills/core-engine/updateagents/scripts/updateagents.ts");
+    const updateagentsScript = path.join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/updateagents.ts");
     spawnSync("bun", [updateagentsScript, "--onboard", isGlobal ? "--global" : ""].filter(Boolean), {
       stdio: "inherit",
     });

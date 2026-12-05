@@ -91,7 +91,7 @@ Read every **Always required** standard before work, plus any **Required when de
 
 ## Secretary Protocol
 
-At the first prompt and every new task, activate `secretary:dispatch` by reading `~/.agents/skills/secretary/references/dispatch.md` (or the project copy at `.agents/skills/secretary/references/dispatch.md`). Triage the request, select the department and mode, read the selected skill's `SKILL.md` and mode reference, then act. Route through configured Council roles. Secretary dispatches by instruction; it is not a background process.
+At the first prompt and every new task, activate `muse-secretary:dispatch` by reading `~/.agents/skills/muse-secretary/references/dispatch.md` (or the project copy at `.agents/skills/muse-secretary/references/dispatch.md`). Triage the request, select the department and mode, read the selected skill's `SKILL.md` and mode reference, then act. Route through configured Council roles. Secretary dispatches by instruction; it is not a background process.
 
 Route Coach when its coaching modes fit; it is not a background process and does not replace task closeout.
 

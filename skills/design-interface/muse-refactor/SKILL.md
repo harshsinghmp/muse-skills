@@ -11,9 +11,9 @@ platforms: [macos, linux, windows]
 category: design-interface
 metadata:
   skill_orchestration:
-    pre: ["design"]
-    post: ["code-review"]
-    optional: ["animate", "gauntlet-loop"]
+    pre: ["muse-design"]
+    post: ["muse-code-review"]
+    optional: ["muse-animate", "muse-gauntlet-loop"]
   category: design-interface
   priority: 10
   aliases: ["refactor-ui", "refactoring", "code-refactor", "ui-polish", "ui-audit", "architecture-refactor", "perf-refactor", "database-refactor", "refactor-anything", "refactor"]
@@ -125,8 +125,8 @@ When executing the `ui` or `sweep` mode, adhere strictly to the 10 atomic heuris
 ## Automated Tooling
 
 Ships zero-dependency Bun scripts under `scripts/`:
-- **Anti-Pattern Scanner**: `bun skills/design-interface/refactor/scripts/audit-ui.ts <file_or_dir>`
-- **WCAG Contrast Checker**: `bun skills/design-interface/refactor/scripts/check-contrast.ts "#3b82f6" "#ffffff" [--large|--ui] [--aaa]`
+- **Anti-Pattern Scanner**: `bun skills/design-interface/muse-refactor/scripts/audit-ui.ts <file_or_dir>`
+- **WCAG Contrast Checker**: `bun skills/design-interface/muse-refactor/scripts/check-contrast.ts "#3b82f6" "#ffffff" [--large|--ui] [--aaa]`
 
 ---
 

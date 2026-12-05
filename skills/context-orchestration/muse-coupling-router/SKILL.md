@@ -11,8 +11,8 @@ platforms: [macos, linux, windows]
 category: context-orchestration
 metadata:
   skill_orchestration:
-    post: ["relay"]
-    optional: ["secretary", "gauntlet-loop"]
+    post: ["muse-relay"]
+    optional: ["muse-secretary", "muse-gauntlet-loop"]
   category: context-orchestration
   priority: 12
   aliases: ["task-router","skill-router","coupling-analysis","worktree-lease","coupling-router"]

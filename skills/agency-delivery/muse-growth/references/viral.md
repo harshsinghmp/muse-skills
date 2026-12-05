@@ -92,14 +92,14 @@ Run Jasper's viral mechanics and loop simulation CLI directly:
 
 ```bash
 # Calculate K-factor and acquisition multiplier
-bun skills/agency-delivery/growth/scripts/viral-engine.ts --calc-k --invites 3.2 --conversion 0.18 --json
+bun skills/agency-delivery/muse-growth/scripts/viral-engine.ts --calc-k --invites 3.2 --conversion 0.18 --json
 
 # Run 90-day viral loop simulation across cohort horizons
-bun skills/agency-delivery/growth/scripts/viral-engine.ts --simulate-loop --users 1000 --k 0.45 --cycle-days 3 --horizon-days 90 --json
+bun skills/agency-delivery/muse-growth/scripts/viral-engine.ts --simulate-loop --users 1000 --k 0.45 --cycle-days 3 --horizon-days 90 --json
 
 # Audit referral program configuration against VIR-001 - VIR-004
-bun skills/agency-delivery/growth/scripts/viral-engine.ts --audit-referral config/referral.json --json
+bun skills/agency-delivery/muse-growth/scripts/viral-engine.ts --audit-referral config/referral.json --json
 
 # Scaffold tailored double-sided incentive schedule
-bun skills/agency-delivery/growth/scripts/viral-engine.ts --scaffold-incentives --model saas --output docs/referral-spec.md
+bun skills/agency-delivery/muse-growth/scripts/viral-engine.ts --scaffold-incentives --model saas --output docs/referral-spec.md
 ```

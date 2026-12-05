@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { evaluateRouting, type RoutingFixture } from "../scripts/eval-routing";
 import { getSkillModeCommands, getSkills } from "../scripts/export-commands";
-import { triagePrompt } from "../skills/context-orchestration/secretary/scripts/secretary";
+import { triagePrompt } from "../skills/context-orchestration/muse-secretary/scripts/secretary";
 
 const REPO_ROOT = join(import.meta.dir, "..");
 const REGRESSIONS = JSON.parse(

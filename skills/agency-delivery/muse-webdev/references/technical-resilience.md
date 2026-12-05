@@ -54,13 +54,13 @@ Browser globals **MUST NEVER** be accessed during top-level component render. Th
 
 ```bash
 # 1. Check and sanitize dev ports (3000, 4321, 5173, 8080)
-bun skills/agency-delivery/webdev/scripts/webdev.ts --port-check
-bun skills/agency-delivery/webdev/scripts/webdev.ts --port-clean 3000
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --port-check
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --port-clean 3000
 
 # 2. Verify package safety before install
-bun skills/agency-delivery/webdev/scripts/webdev.ts --verify-package drizzle-orm
-bun skills/agency-delivery/webdev/scripts/webdev.ts --verify-package drizzle-orm-pg
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --verify-package drizzle-orm
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --verify-package drizzle-orm-pg
 
 # 3. Scan codebase for SSR hydration boundary violations
-bun skills/agency-delivery/webdev/scripts/webdev.ts --ssr-boundary-scan ./src
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --ssr-boundary-scan ./src
 ```

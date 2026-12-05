@@ -66,51 +66,51 @@ npx skills add harshsinghmp/muse-skills --skill context-anchor
 
 ```bash
 # Drop a <=15-line focus micro-anchor
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --drop \
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --drop \
   --workstream "feature-auth" \
   --next "src/auth/service.ts:45 — implement JWT token verification"
 
 # Park active workstream to named anchor
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --park "client-acme-redesign"
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --park "client-acme-redesign"
 
 # Switch workstreams (auto-parks active context and restores target with freshness check)
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --switch "client-acme-redesign"
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --switch "client-acme-redesign"
 
 # List all active and parked workstream anchors
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --list
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --list
 
 # Pin verbatim AST interface/type contract (<=30 lines) to avoid orientation burn
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --pin "src/auth/types.ts:SessionEnvelope"
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --pin "src/auth/types.ts:SessionEnvelope"
 
 # Verify physical disk & git evidence before claiming task complete (Ghost Task Detection)
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --verify
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --verify
 
 # Observation Masking: offload verbose command outputs (>=15 lines) to disk & emit 2-line receipt
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --mask-output \
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --mask-output \
   --cmd "bun test" --raw "$OUTPUT" --exit 0
 
 # Prompt-Cache-Aware Partitioning: split into static prefix and dynamic tail
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --partition
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --partition
 
 # Outcome streak tracking & Deadlock detection (halts on >=3 consecutive failures)
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --record-outcome \
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --record-outcome \
   --cmd "bun test" --success false --summary "AssertionError on line 42"
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --deadlock-check
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --deadlock-check
 
 # Snapshotted rollback: patch first, then revert tracked changes (requires --yes)
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --rollback --yes
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --rollback --yes
 # Limit the revert to specific paths
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --rollback --yes --scope src/api,src/auth
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --rollback --yes --scope src/api,src/auth
 
 # Interruption Recovery: Stash active in-flight task during urgent human interrupts
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --stash-task "api-refactor" \
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --stash-task "api-refactor" \
   --goal "Migrate user auth to JWT" --next-step "Implement token refresh route"
 
 # Resumption: Restore stashed task state and emit structured recovery context
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --unstash-task "api-refactor"
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --unstash-task "api-refactor"
 
 # Context Health Gauge: Proactively detect stale anchors and stash accumulation
-bun skills/context-orchestration/context-anchor/scripts/anchor.ts --health-check
+bun skills/context-orchestration/muse-context-anchor/scripts/anchor.ts --health-check
 ```
 
 ---

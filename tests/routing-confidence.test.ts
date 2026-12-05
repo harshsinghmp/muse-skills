@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { triagePrompt } from "../skills/context-orchestration/secretary/scripts/secretary";
+import { triagePrompt } from "../skills/context-orchestration/muse-secretary/scripts/secretary";
 
 const CONFIDENT_CAP = 0.8;
 

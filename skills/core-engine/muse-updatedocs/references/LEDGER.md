@@ -23,23 +23,23 @@ Core commands:
 
 ```bash
 # Catch up every commit since the documented watermark (forgotten-session safe)
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --ledger
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --ledger
 
 # CI gate: fail on pending points or HEAD ahead of the watermark
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --check-points
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --check-points
 
 # Advance only when every required audience is documented
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --checkpoint
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --checkpoint
 
 # Manual coverage when the phrase heuristic is too strict
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --mark DP-0007 --audience user --docs CHANGELOG.md
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --mark DP-0007 --audience user --docs CHANGELOG.md
 
 # Shipped state + human what's-new
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --release v1.2.0
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --whats-new --audience user
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --release v1.2.0
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --whats-new --audience user
 
 # Optional: auto-capture every commit as a point (post-commit hook)
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --install-hook
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --install-hook
 ```
 
 - The `.docs.hash` fast-skip cannot hide a pending point; `--check` disables the fast path when the ledger has debt.

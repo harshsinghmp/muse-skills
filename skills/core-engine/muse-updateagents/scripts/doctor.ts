@@ -6,7 +6,7 @@
  * installed with the skills, so any machine can answer "is my install current?"
  * with no repo and no network:
  *
- *   bun ~/.agents/skills/updateagents/scripts/doctor.ts [--json] [--fix]
+ *   bun ~/.agents/skills/muse-updateagents/scripts/doctor.ts [--json] [--fix]
  *
  * It validates the installed tree against itself: every skill present, every
  * installed mode reachable from its SKILL.md, the installed dispatch directory
@@ -169,7 +169,7 @@ export function runPortableDoctor(options: { home?: string; workspace?: string; 
   });
 
   // Installed dispatch must describe the installed tree, not a different release.
-  const dispatchPath = path.join(skillsRoot, "secretary", "references", "dispatch.md");
+  const dispatchPath = path.join(skillsRoot, "muse-secretary", "references", "dispatch.md");
   if (fs.existsSync(dispatchPath)) {
     const text = fs.readFileSync(dispatchPath, "utf8");
     const start = text.indexOf("<!-- agency-directory:start -->");
@@ -204,7 +204,7 @@ export function runPortableDoctor(options: { home?: string; workspace?: string; 
     checks.push({
       id: "dispatch-resolves",
       ok: false,
-      detail: `secretary/references/dispatch.md is not installed — ${
+      detail: `muse-secretary/references/dispatch.md is not installed — ${
         repairHint(canReexport, repairedSurfaces) ?? "reinstall: the dispatch generator is not shipped"
       }`,
     });

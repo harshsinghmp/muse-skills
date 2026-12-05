@@ -21,6 +21,37 @@ function readRealRegistry(): SkillsRegistry {
   return JSON.parse(readFileSync(join(REPO_ROOT, "skills.json"), "utf8")) as SkillsRegistry;
 }
 
+function restorePreMigrationSkillMd(content: string, oldName: string, newName: string): string {
+  const realManifest = loadManifest(join(REPO_ROOT, "skills-migration.json"));
+  const reverseEntries = Object.entries(realManifest.renames)
+    .map(([oldN, newN]) => [newN, oldN] as const)
+    .sort((a, b) => b[0].length - a[0].length);
+  let out = content.replace(new RegExp(`^name: ${newName}$`, "m"), `name: ${oldName}`);
+  // Remove the appended oldName alias in top-level and metadata aliases
+  out = out.replace(new RegExp(`(aliases: \\[.*?),\\s*"${oldName}"\\]`, "g"), "$1]");
+  out = out.replace(new RegExp(`^aliases: \\["${oldName}"\\]\\n`, "m"), "");
+  out = out.replace(new RegExp(`^ {2}aliases: \\["${oldName}"\\]\\n`, "m"), "");
+  for (const [newN, oldN] of reverseEntries) {
+    out = out.replaceAll(`"${newN}"`, `"${oldN}"`).replaceAll(newN, oldN);
+  }
+  return out;
+}
+
+function restorePreMigrationOpenAiYaml(content: string, oldName: string, newName: string): string {
+  const realManifest = loadManifest(join(REPO_ROOT, "skills-migration.json"));
+  const reverseEntries = Object.entries(realManifest.renames)
+    .map(([oldN, newN]) => [newN, oldN] as const)
+    .sort((a, b) => b[0].length - a[0].length);
+  let out = content
+    .replace(new RegExp(`^name: ${newName}$`, "m"), `name: ${oldName}`)
+    .replace(new RegExp(`^ {2}name: ${newName}$`, "m"), `  name: ${oldName}`)
+    .replace(`  path: ${newName}/SKILL.md`, `  path: ${oldName}/SKILL.md`);
+  for (const [newN, oldN] of reverseEntries) {
+    out = out.replaceAll(newN, oldN);
+  }
+  return out;
+}
+
 function buildMinimalFixture(
   dir: string,
   options: { withGit?: boolean; customBody?: string } = {},
@@ -28,20 +59,41 @@ function buildMinimalFixture(
   manifest: MigrationManifest;
 } {
   const realRegistry = readRealRegistry();
-  const gitSkill = realRegistry.skills.find((s) => s.name === "git");
-  const updatedocsSkill = realRegistry.skills.find((s) => s.name === "updatedocs");
+  const gitSkill = realRegistry.skills.find((s) => s.name === "muse-git");
+  const updatedocsSkill = realRegistry.skills.find((s) => s.name === "muse-updatedocs");
   if (!gitSkill || !updatedocsSkill) {
-    throw new Error("Expected git and updatedocs in skills.json");
+    throw new Error("Expected muse-git and muse-updatedocs in skills.json");
   }
 
   mkdirSync(join(dir, "skills/core-engine"), { recursive: true });
-  cpSync(join(REPO_ROOT, "skills/core-engine/git"), join(dir, "skills/core-engine/git"), { recursive: true });
-  cpSync(join(REPO_ROOT, "skills/core-engine/updatedocs"), join(dir, "skills/core-engine/updatedocs"), {
+  cpSync(join(REPO_ROOT, "skills/core-engine/muse-git"), join(dir, "skills/core-engine/git"), { recursive: true });
+  cpSync(join(REPO_ROOT, "skills/core-engine/muse-updatedocs"), join(dir, "skills/core-engine/updatedocs"), {
     recursive: true,
   });
 
+  const gitMdPath = join(dir, "skills/core-engine/git/SKILL.md");
+  writeFileSync(gitMdPath, restorePreMigrationSkillMd(readFileSync(gitMdPath, "utf8"), "git", "muse-git"), "utf8");
+  const gitYamlPath = join(dir, "skills/core-engine/git/agents/openai.yaml");
+  writeFileSync(
+    gitYamlPath,
+    restorePreMigrationOpenAiYaml(readFileSync(gitYamlPath, "utf8"), "git", "muse-git"),
+    "utf8",
+  );
+
+  const updMdPath = join(dir, "skills/core-engine/updatedocs/SKILL.md");
+  writeFileSync(
+    updMdPath,
+    restorePreMigrationSkillMd(readFileSync(updMdPath, "utf8"), "updatedocs", "muse-updatedocs"),
+    "utf8",
+  );
+  const updYamlPath = join(dir, "skills/core-engine/updatedocs/agents/openai.yaml");
+  writeFileSync(
+    updYamlPath,
+    restorePreMigrationOpenAiYaml(readFileSync(updYamlPath, "utf8"), "updatedocs", "muse-updatedocs"),
+    "utf8",
+  );
+
   if (options.customBody) {
-    const gitMdPath = join(dir, "skills/core-engine/git/SKILL.md");
     const original = readFileSync(gitMdPath, "utf8");
     const fmEnd = original.indexOf("\n---\n", 4);
     const frontmatter = original.slice(0, fmEnd + 5);
@@ -52,10 +104,16 @@ function buildMinimalFixture(
     skills: [
       {
         ...structuredClone(updatedocsSkill),
+        name: "updatedocs",
+        path: "skills/core-engine/updatedocs/SKILL.md",
+        aliases: (updatedocsSkill.aliases ?? []).filter((a) => a !== "updatedocs"),
         suggested_skills: ["git", "code-review"],
       },
       {
         ...structuredClone(gitSkill),
+        name: "git",
+        path: "skills/core-engine/git/SKILL.md",
+        aliases: (gitSkill.aliases ?? []).filter((a) => a !== "git"),
         suggested_skills: ["updatedocs"],
       },
     ],
@@ -106,8 +164,25 @@ describe("skill namespace migration manifest and tooling", () => {
       expect(newName).toBe(`muse-${oldName}`);
     }
 
-    const result = validateManifest(manifest, registry);
+    const newToOld = new Map(Object.entries(manifest.renames).map(([oldN, newN]) => [newN, oldN]));
+    const preMigrationRegistry: SkillsRegistry = {
+      ...registry,
+      skills: registry.skills.map((s) => {
+        const oldN = newToOld.get(s.name);
+        if (!oldN) return s;
+        return {
+          ...s,
+          name: oldN,
+          aliases: (s.aliases ?? []).filter((a) => a !== oldN),
+        };
+      }),
+    };
+
+    const result = validateManifest(manifest, preMigrationRegistry);
     expect(result).toEqual({ valid: true, errors: [] });
+
+    const realPlan = planMigration(REPO_ROOT, manifest);
+    expect(realPlan.hasDrift).toBe(false);
   });
 
   test("name validity, uniqueness, and collision checks", () => {
@@ -344,7 +419,11 @@ describe("skill namespace migration manifest and tooling", () => {
         database: "muse-database",
       },
     };
-    const databaseYaml = readFileSync(join(REPO_ROOT, "skills/agency-delivery/database/agents/openai.yaml"), "utf8");
+    const databaseYaml = restorePreMigrationOpenAiYaml(
+      readFileSync(join(REPO_ROOT, "skills/agency-delivery/muse-database/agents/openai.yaml"), "utf8"),
+      "database",
+      "muse-database",
+    );
     const { nextContent, changes } = transformOpenAiYaml(databaseYaml, "database", "muse-database", manifest);
     expect(changes).toEqual([
       "openai.yaml skill.name: database -> muse-database",
@@ -376,7 +455,11 @@ describe("skill namespace migration manifest and tooling", () => {
       },
     };
 
-    const auditYaml = readFileSync(join(REPO_ROOT, "skills/quality-review/audit/agents/openai.yaml"), "utf8");
+    const auditYaml = restorePreMigrationOpenAiYaml(
+      readFileSync(join(REPO_ROOT, "skills/quality-review/muse-audit/agents/openai.yaml"), "utf8"),
+      "audit",
+      "muse-audit",
+    );
     const auditRes = transformOpenAiYaml(auditYaml, "audit", "muse-audit", manifest);
     expect(auditRes.nextContent).toMatch(/^name: muse-audit$/m);
     expect(auditRes.nextContent).toContain("      name: bash\n");
@@ -390,7 +473,11 @@ describe("skill namespace migration manifest and tooling", () => {
     );
     expect(transformOpenAiYaml(auditRes.nextContent, "audit", "muse-audit", manifest).changes).toEqual([]);
 
-    const animateYaml = readFileSync(join(REPO_ROOT, "skills/design-interface/animate/agents/openai.yaml"), "utf8");
+    const animateYaml = restorePreMigrationOpenAiYaml(
+      readFileSync(join(REPO_ROOT, "skills/design-interface/muse-animate/agents/openai.yaml"), "utf8"),
+      "animate",
+      "muse-animate",
+    );
     const animateRes = transformOpenAiYaml(animateYaml, "animate", "muse-animate", {
       ...manifest,
       renames: { ...manifest.renames, animate: "muse-animate" },
@@ -399,7 +486,11 @@ describe("skill namespace migration manifest and tooling", () => {
       "Three.js). Cooperate with\n  suggested skills: refactor-ui, muse-design, muse-code-review, gauntlet-loop. Always enforce",
     );
 
-    const telegramYaml = readFileSync(join(REPO_ROOT, "skills/agency-delivery/telegram/agents/openai.yaml"), "utf8");
+    const telegramYaml = restorePreMigrationOpenAiYaml(
+      readFileSync(join(REPO_ROOT, "skills/agency-delivery/muse-telegram/agents/openai.yaml"), "utf8"),
+      "telegram",
+      "muse-telegram",
+    );
     const telegramRes = transformOpenAiYaml(telegramYaml, "telegram", "muse-telegram", {
       version: 1,
       namespace: "muse-",
@@ -535,20 +626,53 @@ describe("skill namespace migration manifest and tooling", () => {
     withTempDir((dir) => {
       const realRegistry = readRealRegistry();
       const secSkill = realRegistry.skills.find((s) => s.name === "muse-security");
-      const devopsSkill = realRegistry.skills.find((s) => s.name === "devops");
-      if (!secSkill || !devopsSkill) throw new Error("Missing muse-security or devops in skills.json");
+      const devopsSkill = realRegistry.skills.find((s) => s.name === "muse-devops");
+      if (!secSkill || !devopsSkill) throw new Error("Missing muse-security or muse-devops in skills.json");
 
       mkdirSync(join(dir, "skills/quality-review"), { recursive: true });
       mkdirSync(join(dir, "skills/agency-delivery"), { recursive: true });
       cpSync(join(REPO_ROOT, "skills/quality-review/muse-security"), join(dir, "skills/quality-review/muse-security"), {
         recursive: true,
       });
-      cpSync(join(REPO_ROOT, "skills/agency-delivery/devops"), join(dir, "skills/agency-delivery/devops"), {
+      cpSync(join(REPO_ROOT, "skills/agency-delivery/muse-devops"), join(dir, "skills/agency-delivery/devops"), {
         recursive: true,
       });
 
+      const secMdPath = join(dir, "skills/quality-review/muse-security/SKILL.md");
+      writeFileSync(
+        secMdPath,
+        restorePreMigrationSkillMd(readFileSync(secMdPath, "utf8"), "muse-security", "muse-security"),
+        "utf8",
+      );
+      const secYamlPath = join(dir, "skills/quality-review/muse-security/agents/openai.yaml");
+      writeFileSync(
+        secYamlPath,
+        restorePreMigrationOpenAiYaml(readFileSync(secYamlPath, "utf8"), "muse-security", "muse-security"),
+        "utf8",
+      );
+      const devopsMdPath = join(dir, "skills/agency-delivery/devops/SKILL.md");
+      writeFileSync(
+        devopsMdPath,
+        restorePreMigrationSkillMd(readFileSync(devopsMdPath, "utf8"), "devops", "muse-devops"),
+        "utf8",
+      );
+      const devopsYamlPath = join(dir, "skills/agency-delivery/devops/agents/openai.yaml");
+      writeFileSync(
+        devopsYamlPath,
+        restorePreMigrationOpenAiYaml(readFileSync(devopsYamlPath, "utf8"), "devops", "muse-devops"),
+        "utf8",
+      );
+
       const fixtureRegistry: SkillsRegistry = {
-        skills: [structuredClone(secSkill), structuredClone(devopsSkill)],
+        skills: [
+          structuredClone(secSkill),
+          {
+            ...structuredClone(devopsSkill),
+            name: "devops",
+            path: "skills/agency-delivery/devops/SKILL.md",
+            aliases: (devopsSkill.aliases ?? []).filter((a) => a !== "devops"),
+          },
+        ],
       };
       writeFileSync(join(dir, "skills.json"), `${JSON.stringify(fixtureRegistry, null, 2)}\n`, "utf8");
 

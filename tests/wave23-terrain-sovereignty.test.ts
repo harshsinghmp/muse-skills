@@ -6,17 +6,17 @@ import {
   detectCommitmentsFromText,
   evaluateCommitmentBucket,
   parseDate,
-} from "../skills/context-orchestration/evidence-ledger/scripts/commitment-sweep";
-import { auditTerrain, CANONICAL_TERRAIN_MAPS } from "../skills/core-engine/updateagents/scripts/terrain-audit";
+} from "../skills/context-orchestration/muse-evidence-ledger/scripts/commitment-sweep";
+import { auditTerrain, CANONICAL_TERRAIN_MAPS } from "../skills/core-engine/muse-updateagents/scripts/terrain-audit";
 import { isPlaceholderCredential, nativeRegexScan } from "../skills/quality-review/muse-security/scripts/secret-scan";
 import {
   formatHostVitalsMarkdown,
   getHostVitals,
-} from "../skills/reflection-maintenance/clean-system-cache/scripts/host-vitals";
+} from "../skills/reflection-maintenance/muse-clean-system-cache/scripts/host-vitals";
 import {
   synthesizeWeeklyWisdom,
   updateWisdomFrame,
-} from "../skills/reflection-maintenance/coach/scripts/wisdom-updater";
+} from "../skills/reflection-maintenance/muse-coach/scripts/wisdom-updater";
 
 const REPO_ROOT = process.cwd();
 const UPDATEAGENTS_SCRIPT = join(REPO_ROOT, "skills", "core-engine", "updateagents", "scripts", "updateagents.ts");
@@ -301,10 +301,10 @@ describe("🛡️ Wave 23 Terrain Engine & Absolute Sovereignty Test Suite", () 
   describe("Part 6: Memory Dual-Scope Architecture Interop", () => {
     it("confirms memory-aware skills document the dual-scope contract and zero YAML edits", () => {
       const memorySkills = [
-        "skills/context-orchestration/evidence-ledger/SKILL.md",
-        "skills/context-orchestration/context-anchor/SKILL.md",
-        "skills/context-orchestration/secretary/SKILL.md",
-        "skills/context-orchestration/relay/SKILL.md",
+        "skills/context-orchestration/muse-evidence-ledger/SKILL.md",
+        "skills/context-orchestration/muse-context-anchor/SKILL.md",
+        "skills/context-orchestration/muse-secretary/SKILL.md",
+        "skills/context-orchestration/muse-relay/SKILL.md",
       ];
 
       for (const skillFile of memorySkills) {

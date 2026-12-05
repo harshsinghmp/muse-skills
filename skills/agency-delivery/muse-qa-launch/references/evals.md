@@ -106,7 +106,7 @@ Every agency pipeline maintains a curated **Golden Test Set** representing canon
 The first slice of distributed evaluation federation is local and deterministic: it shards a golden set across worker processes, runs the existing dual-judge consensus per shard, and merges the verdicts. It refuses duplicate, missing, or unknown samples instead of silently passing.
 
 ```bash
-bun skills/agency-delivery/qa-launch/scripts/federation-eval.ts \
+bun skills/agency-delivery/muse-qa-launch/scripts/federation-eval.ts \
   --input golden.json --workers 2 --json
 ```
 
@@ -115,17 +115,17 @@ No network or model calls are made in this slice. A remote transport can sit beh
 
 ```bash
 # 1. Generate synthetic edge test suite from task spec
-bun skills/agency-delivery/qa-launch/scripts/eval-runner.ts \
+bun skills/agency-delivery/muse-qa-launch/scripts/eval-runner.ts \
   --generate-edge \
   --input spec.json
 
 # 2. Evaluate agent output sample using dual-model consensus
-bun skills/agency-delivery/qa-launch/scripts/eval-runner.ts \
+bun skills/agency-delivery/muse-qa-launch/scripts/eval-runner.ts \
   --evaluate-sample \
   --input sample.json
 
 # 2b. Same gate, but both judges run through provider adapters (local, cloud, or split)
-bun skills/agency-delivery/qa-launch/scripts/eval-runner.ts \
+bun skills/agency-delivery/muse-qa-launch/scripts/eval-runner.ts \
   --evaluate-sample \
   --input sample.json \
   --judge-a ollama --judge-a-model llama3.2 \
@@ -133,13 +133,13 @@ bun skills/agency-delivery/qa-launch/scripts/eval-runner.ts \
   --seed 42 --telemetry --json
 
 # 3. Scaffold an isolated minimal failing repro pack
-bun skills/agency-delivery/qa-launch/scripts/eval-runner.ts \
+bun skills/agency-delivery/muse-qa-launch/scripts/eval-runner.ts \
   --scaffold-repro \
   --input failure.json \
   --output-dir ./repro-failure-001
 
 # 4. Run regression audit comparing current test run to golden baseline
-bun skills/agency-delivery/qa-launch/scripts/eval-runner.ts \
+bun skills/agency-delivery/muse-qa-launch/scripts/eval-runner.ts \
   --regression-audit \
   --current test-results.json \
   --baseline golden-baseline.json
@@ -163,11 +163,11 @@ bun skills/agency-delivery/qa-launch/scripts/eval-runner.ts \
 
 ```bash
 # Judge with a local Ollama model (no network)
-bun skills/agency-delivery/qa-launch/scripts/eval-provider.ts \
+bun skills/agency-delivery/muse-qa-launch/scripts/eval-provider.ts \
   --provider ollama --model llama3.2 --seed 42 --prompt "Score this output" --json
 
 # Same contract against vLLM or a cloud endpoint
-bun skills/agency-delivery/qa-launch/scripts/eval-provider.ts \
+bun skills/agency-delivery/muse-qa-launch/scripts/eval-provider.ts \
   --provider vllm --base-url http://127.0.0.1:8000/v1 --prompt "Score this output"
 ```
 

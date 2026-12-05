@@ -121,14 +121,14 @@ $$\text{NRR} = \frac{\text{Starting ARR} + \text{Expansion ARR} - \text{Contract
 
 ```bash
 # 1. Calculate tri-vector health score for an account
-bun skills/agency-delivery/retain/scripts/client-health-telemetry.ts \
+bun skills/agency-delivery/muse-retain/scripts/client-health-telemetry.ts \
   --calc-health \
   --telemetry 92 \
   --sentiment 85 \
   --financial 95
 
 # 2. Audit a single account with risk factors and expansion eligibility
-bun skills/agency-delivery/retain/scripts/client-health-telemetry.ts \
+bun skills/agency-delivery/muse-retain/scripts/client-health-telemetry.ts \
   --audit-account \
   --account "Acme Corp" \
   --revenue 18000 \
@@ -139,7 +139,7 @@ bun skills/agency-delivery/retain/scripts/client-health-telemetry.ts \
   --overdue-days 18
 
 # 3. Scaffold a 48h Stop-the-Clock Corrective Action Plan
-bun skills/agency-delivery/retain/scripts/client-health-telemetry.ts \
+bun skills/agency-delivery/muse-retain/scripts/client-health-telemetry.ts \
   --scaffold-cap \
   --account "Acme Corp" \
   --revenue 18000 \
@@ -149,12 +149,12 @@ bun skills/agency-delivery/retain/scripts/client-health-telemetry.ts \
   --out cap-plan.md
 
 # 4. Generate portfolio health scorecard across accounts (portfolio file is required)
-bun skills/agency-delivery/retain/scripts/client-health-telemetry.ts \
+bun skills/agency-delivery/muse-retain/scripts/client-health-telemetry.ts \
   --scorecard --in portfolio.json \
   --json
 
 # 5. Model agency Net Retention Rate (NRR) and Gross Retention Rate (GRR)
-bun skills/agency-delivery/retain/scripts/client-health-telemetry.ts \
+bun skills/agency-delivery/muse-retain/scripts/client-health-telemetry.ts \
   --calc-nrr \
   --starting-arr 600000 \
   --expansion-arr 120000 \

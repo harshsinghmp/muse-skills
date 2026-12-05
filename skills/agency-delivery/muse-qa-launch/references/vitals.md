@@ -71,7 +71,7 @@ Web fonts cause Flash of Unstyled Text (FOUC) or Flash of Invisible Text (FOIT) 
    - Subset fonts to the exact unicode range required (e.g., Latin basic: `U+0000-00FF`).
    - Font payload ceiling: maximum **100KB** total across all font files loaded on first page paint.
 3. **Automated Vitals Guard Verification**:
-   - Run `bun skills/agency-delivery/qa-launch/scripts/vitals-guard.ts --audit-vitals <target>` to verify all HTML, CSS, and TS/JS assets before release sign-off.
+   - Run `bun skills/agency-delivery/muse-qa-launch/scripts/vitals-guard.ts --audit-vitals <target>` to verify all HTML, CSS, and TS/JS assets before release sign-off.
 
 ---
 
@@ -94,17 +94,17 @@ Run Nexus's static Core Web Vitals auditor directly from the terminal:
 
 ```bash
 # Full vitals audit across workspace or build directory
-bun skills/agency-delivery/qa-launch/scripts/vitals-guard.ts --audit-vitals dist/ --json
+bun skills/agency-delivery/muse-qa-launch/scripts/vitals-guard.ts --audit-vitals dist/ --json
 
 # Targeted CLS layout shift scan (missing width/height or aspect-ratio)
-bun skills/agency-delivery/qa-launch/scripts/vitals-guard.ts --check-cls src/
+bun skills/agency-delivery/muse-qa-launch/scripts/vitals-guard.ts --check-cls src/
 
 # Targeted INP long-task & unthrottled event listener scan
-bun skills/agency-delivery/qa-launch/scripts/vitals-guard.ts --check-inp src/
+bun skills/agency-delivery/muse-qa-launch/scripts/vitals-guard.ts --check-inp src/
 
 # Targeted LCP hero element and lazy-loading anti-pattern scan
-bun skills/agency-delivery/qa-launch/scripts/vitals-guard.ts --check-lcp src/
+bun skills/agency-delivery/muse-qa-launch/scripts/vitals-guard.ts --check-lcp src/
 
 # Web font format & FOUC/FOIT declaration audit
-bun skills/agency-delivery/qa-launch/scripts/vitals-guard.ts --check-fonts src/styles/
+bun skills/agency-delivery/muse-qa-launch/scripts/vitals-guard.ts --check-fonts src/styles/
 ```

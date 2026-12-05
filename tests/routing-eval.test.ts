@@ -9,7 +9,7 @@ import {
   FAST_PATH_RULES,
   loadAgencyDirectory,
   triagePrompt,
-} from "../skills/context-orchestration/secretary/scripts/secretary";
+} from "../skills/context-orchestration/muse-secretary/scripts/secretary";
 
 const REPO_ROOT = join(import.meta.dir, "..");
 const FIXTURES = JSON.parse(

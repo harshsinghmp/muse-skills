@@ -14,10 +14,10 @@
  *   6. Unindexed Foreign Keys: Scans foreign key constraints lacking supporting indexes on child tables.
  *
  * Usage:
- *   bun skills/agency-delivery/database/scripts/migration-guard.ts <file|dir|sql> [options]
- *   bun skills/agency-delivery/database/scripts/migration-guard.ts ./migrations/001_add_users.sql
- *   bun skills/agency-delivery/database/scripts/migration-guard.ts --schema ./schema.sql
- *   bun skills/agency-delivery/database/scripts/migration-guard.ts --json
+ *   bun skills/agency-delivery/muse-database/scripts/migration-guard.ts <file|dir|sql> [options]
+ *   bun skills/agency-delivery/muse-database/scripts/migration-guard.ts ./migrations/001_add_users.sql
+ *   bun skills/agency-delivery/muse-database/scripts/migration-guard.ts --schema ./schema.sql
+ *   bun skills/agency-delivery/muse-database/scripts/migration-guard.ts --json
  */
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";

@@ -6,16 +6,16 @@ import path from "node:path";
 import {
   checkDeliverableExpiry,
   scaffoldLivingDeliverable,
-} from "../skills/agency-delivery/devops/scripts/living-deliverable";
-import { partitionDagIntoWaves } from "../skills/context-orchestration/coupling-router/scripts/swarm-dispatcher";
+} from "../skills/agency-delivery/muse-devops/scripts/living-deliverable";
+import { partitionDagIntoWaves } from "../skills/context-orchestration/muse-coupling-router/scripts/swarm-dispatcher";
 import {
   parsePorcelainWorktrees,
   spawnFederatedWorktree,
   sweepFederatedWorktrees,
-} from "../skills/context-orchestration/coupling-router/scripts/worktree-federation";
+} from "../skills/context-orchestration/muse-coupling-router/scripts/worktree-federation";
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
-const LEASE_SCRIPT = path.join(REPO_ROOT, "skills/context-orchestration/coupling-router/scripts/worktree-lease.ts");
+const LEASE_SCRIPT = path.join(REPO_ROOT, "skills/context-orchestration/muse-coupling-router/scripts/worktree-lease.ts");
 
 function git(repo: string, args: string[]) {
   return spawnSync("git", ["-c", "user.name=T", "-c", "user.email=t@example.com", ...args], {

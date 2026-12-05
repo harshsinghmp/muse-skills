@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { FAST_PATH_RULES, triagePrompt } from "../skills/context-orchestration/secretary/scripts/secretary";
+import { FAST_PATH_RULES, triagePrompt } from "../skills/context-orchestration/muse-secretary/scripts/secretary";
 
 /**
  * Every strong rule needs a positive probe (the action it exists for) and a

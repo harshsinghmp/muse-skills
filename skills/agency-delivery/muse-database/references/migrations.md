@@ -66,17 +66,17 @@ A comprehensive Zero-Downtime Migration Verification Report:
 1. **Pre-Migration Safety Audit**:
    Run the autonomous migration guard against your SQL files:
    ```bash
-   bun skills/agency-delivery/database/scripts/migration-guard.ts ./migrations/001_add_feature.sql
+   bun skills/agency-delivery/muse-database/scripts/migration-guard.ts ./migrations/001_add_feature.sql
    ```
 2. **Schema Foreign Key Scan**:
    Audit the entire database schema DDL for unindexed foreign key share-lock hazards:
    ```bash
-   bun skills/agency-delivery/database/scripts/migration-guard.ts --schema ./schema.sql
+   bun skills/agency-delivery/muse-database/scripts/migration-guard.ts --schema ./schema.sql
    ```
 3. **Automated CI/CD Gating**:
    Add migration validation to pre-commit or CI pull-request checks:
    ```bash
-   bun skills/agency-delivery/database/scripts/migration-guard.ts ./migrations/ --fail-on-critical
+   bun skills/agency-delivery/muse-database/scripts/migration-guard.ts ./migrations/ --fail-on-critical
    ```
 4. **Expansion/Contraction Execution Steps**:
    When altering existing tables, generate the phased SQL migration scripts:
@@ -103,7 +103,7 @@ A comprehensive Zero-Downtime Migration Verification Report:
 - [ ] Zero in-place column type alterations (`ALTER COLUMN TYPE`).
 - [ ] Zero volatile column defaults on existing tables.
 - [ ] All foreign key columns on child tables verified indexed.
-- [ ] `bun skills/agency-delivery/database/scripts/migration-guard.ts` exits with code 0.
+- [ ] `bun skills/agency-delivery/muse-database/scripts/migration-guard.ts` exits with code 0.
 
 ---
 

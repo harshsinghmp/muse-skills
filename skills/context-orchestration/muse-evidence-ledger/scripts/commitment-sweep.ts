@@ -10,9 +10,9 @@
  *   3. 48h clock-stop triggers with overdue warning stamps
  *
  * Usage:
- *   bun skills/context-orchestration/evidence-ledger/scripts/commitment-sweep.ts [dir]
- *   bun skills/context-orchestration/evidence-ledger/scripts/commitment-sweep.ts --json
- *   bun skills/context-orchestration/evidence-ledger/scripts/commitment-sweep.ts --dry-run
+ *   bun skills/context-orchestration/muse-evidence-ledger/scripts/commitment-sweep.ts [dir]
+ *   bun skills/context-orchestration/muse-evidence-ledger/scripts/commitment-sweep.ts --json
+ *   bun skills/context-orchestration/muse-evidence-ledger/scripts/commitment-sweep.ts --dry-run
  */
 
 import { spawnSync } from "node:child_process";

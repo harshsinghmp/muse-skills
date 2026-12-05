@@ -64,7 +64,7 @@ Execute this skill when:
 6. **Stale Local Package & Desktop Caches**: AUR helper build caches (`~/.cache/yay`, `~/.cache/Shelly`), the `tracker3` file index, thumbnail/fontconfig/AppStream/KDE caches, Flatpak HTTP caches, or GPU shader caches quietly grow to gigabytes.
 7. **Dormant Project Artifacts**: `.next`, `.turbo`, `.parcel-cache`, `__pycache__`, `.pytest_cache`, `.mypy_cache`, `node_modules`, Rust `target/`, abandoned virtualenvs, Go `vendor/`, and .NET `obj/bin` sit untouched in project folders for weeks. Detection requires the artifact's manifest, and staleness is measured by the newest file inside.
 8. **Package Archives & Trash**: `/var/cache/pacman/pkg`, `/var/cache/apt/archives`, `/var/cache/dnf`, or `~/.local/share/Trash` dominate the disk — these are confirmation-gated, never automatic.
-9. **Host Vitals & Machine Inventory (`host-vitals`)**: Deterministically inspecting hardware vitals (CPU cores, GPU PCIe bus, kernel version, display resolution, RAM) via `bun skills/reflection-maintenance/clean-system-cache/scripts/host-vitals.ts`.
+9. **Host Vitals & Machine Inventory (`host-vitals`)**: Deterministically inspecting hardware vitals (CPU cores, GPU PCIe bus, kernel version, display resolution, RAM) via `bun skills/reflection-maintenance/muse-clean-system-cache/scripts/host-vitals.ts`.
 
 ### Anti-Triggers
 Do **NOT** use this skill for:
@@ -272,7 +272,7 @@ or irreversible is a decision the user made with the paths in front of them.
 
 - **Linux & macOS**:
   ```bash
-  skills/reflection-maintenance/clean-system-cache/scripts/clean-cache.sh --discover           # full scan, nothing deleted
+  skills/reflection-maintenance/muse-clean-system-cache/scripts/clean-cache.sh --discover           # full scan, nothing deleted
   clean-system-cache/scripts/clean-cache.sh --browse app:mpv     # exact files, largest first
   clean-system-cache/scripts/clean-cache.sh --interactive        # grouped menu, then confirm
   clean-system-cache/scripts/clean-cache.sh --only ask-pacman,ask-tmp --dry-run
@@ -297,7 +297,7 @@ Before modifying disk contents, run an inspection to calculate reclaimable space
 
 - **Linux & macOS**:
   ```bash
-  skills/reflection-maintenance/clean-system-cache/scripts/clean-cache.sh --dry-run
+  skills/reflection-maintenance/muse-clean-system-cache/scripts/clean-cache.sh --dry-run
   ```
 - **Windows CMD**:
   ```cmd
@@ -313,7 +313,7 @@ running sessions, and reports the rest:
 
 - **Linux & macOS**:
   ```bash
-  skills/reflection-maintenance/clean-system-cache/scripts/clean-cache.sh
+  skills/reflection-maintenance/muse-clean-system-cache/scripts/clean-cache.sh
   ```
 - **Windows CMD**:
   ```cmd
@@ -353,7 +353,7 @@ When disk capacity requires purging capability-coupled caches, use the explicit 
 
 - **Linux & macOS**:
   ```bash
-  skills/reflection-maintenance/clean-system-cache/scripts/clean-cache.sh --include-coupled
+  skills/reflection-maintenance/muse-clean-system-cache/scripts/clean-cache.sh --include-coupled
   ```
 - **Windows CMD**:
   ```cmd
@@ -365,15 +365,15 @@ Target specific subsystems (e.g. only browsers, agent runtimes, or package manag
 
 - **Web Browsers Only**:
   ```bash
-  skills/reflection-maintenance/clean-system-cache/scripts/clean-cache.sh --tool browser
+  skills/reflection-maintenance/muse-clean-system-cache/scripts/clean-cache.sh --tool browser
   ```
 - **Agent Runtimes Only**:
   ```bash
-  skills/reflection-maintenance/clean-system-cache/scripts/clean-cache.sh --tool agents
+  skills/reflection-maintenance/muse-clean-system-cache/scripts/clean-cache.sh --tool agents
   ```
 - **Specific Tools**:
   ```bash
-  skills/reflection-maintenance/clean-system-cache/scripts/clean-cache.sh --tool uv,npm,firefox,zen,docker,adobe
+  skills/reflection-maintenance/muse-clean-system-cache/scripts/clean-cache.sh --tool uv,npm,firefox,zen,docker,adobe
   ```
 
 ### Phase 7: Dormant `node_modules` Audit
@@ -381,7 +381,7 @@ Scan project directories for abandoned node_modules folders consuming massive di
 
 - **Linux & macOS**:
   ```bash
-  skills/reflection-maintenance/clean-system-cache/scripts/clean-cache.sh --scan-node-modules ~/Projects
+  skills/reflection-maintenance/muse-clean-system-cache/scripts/clean-cache.sh --scan-node-modules ~/Projects
   ```
 - **Windows CMD**:
   ```cmd

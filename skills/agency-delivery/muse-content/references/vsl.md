@@ -52,11 +52,11 @@ All script deliverables must be formatted in a strict Two-Column A/V Production 
 Generate or audit VSL production packets:
 ```bash
 # Scaffold a new 6-beat VSL script
-bun skills/agency-delivery/content/scripts/vsl-generator.ts --scaffold-vsl --product "CloudEdge D1" --target "SaaS Founders" --mechanism "Sub-15ms Edge Ingestion" --out vsl-script.md
+bun skills/agency-delivery/muse-content/scripts/vsl-generator.ts --scaffold-vsl --product "CloudEdge D1" --target "SaaS Founders" --mechanism "Sub-15ms Edge Ingestion" --out vsl-script.md
 
 # Audit an existing VSL script for pacing, invariants, and buzzwords
-bun skills/agency-delivery/content/scripts/vsl-generator.ts --audit-script vsl-script.md --duration-seconds 300
+bun skills/agency-delivery/muse-content/scripts/vsl-generator.ts --audit-script vsl-script.md --duration-seconds 300
 
 # Compute exact scene-by-scene timing and word count
-bun skills/agency-delivery/content/scripts/vsl-generator.ts --timing vsl-script.md
+bun skills/agency-delivery/muse-content/scripts/vsl-generator.ts --timing vsl-script.md
 ```

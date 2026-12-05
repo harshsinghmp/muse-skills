@@ -154,7 +154,7 @@ describe("Worktree lease gate (coupling-router/scripts/worktree-lease.ts)", () =
   });
 
   test("new-project generator writes no static placeholder secrets (audit F1)", () => {
-    const src = fs.readFileSync(path.join(ROOT, "skills/core-engine/new-project/scripts/new-project.ts"), "utf8");
+    const src = fs.readFileSync(path.join(ROOT, "skills/core-engine/muse-new-project/scripts/new-project.ts"), "utf8");
     expect(src).not.toMatch(/supersecret/);
   });
 

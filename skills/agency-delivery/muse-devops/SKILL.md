@@ -102,8 +102,8 @@ Rule: the simplest target that meets the SLA. Cargo-culting Kubernetes for a bro
 
 ### Dockerfile & Container Optimization Tooling
 
-- **Audit Dockerfile**: `bun skills/agency-delivery/devops/scripts/docker-audit.ts --audit [Dockerfile|dir] [--json]`
-- **Scaffold Hardened Dockerfile**: `bun skills/agency-delivery/devops/scripts/docker-audit.ts --scaffold <nextjs|node|bun>`
+- **Audit Dockerfile**: `bun skills/agency-delivery/muse-devops/scripts/docker-audit.ts --audit [Dockerfile|dir] [--json]`
+- **Scaffold Hardened Dockerfile**: `bun skills/agency-delivery/muse-devops/scripts/docker-audit.ts --scaffold <nextjs|node|bun>`
 
 
 ---

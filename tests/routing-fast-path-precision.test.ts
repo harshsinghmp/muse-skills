@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { triagePrompt } from "../skills/context-orchestration/secretary/scripts/secretary";
+import { triagePrompt } from "../skills/context-orchestration/muse-secretary/scripts/secretary";
 
 describe("fast-path rules match intent, not vocabulary", () => {
   test("naming Expo routes to the Expo mode, not the generic cross-platform one", () => {

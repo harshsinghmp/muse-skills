@@ -14,7 +14,7 @@ import { join } from "node:path";
  */
 
 const REPO_ROOT = join(import.meta.dir, "..");
-const UPDATEAGENTS_SCRIPT = join(REPO_ROOT, "skills/core-engine/updateagents/scripts/updateagents.ts");
+const UPDATEAGENTS_SCRIPT = join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/updateagents.ts");
 const TEST_SANDBOX = join("/tmp", `ua-safety-${Date.now()}`);
 
 function sha256(content: string): string {

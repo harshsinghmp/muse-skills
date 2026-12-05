@@ -125,7 +125,7 @@ export function runPreflightSync(workspaceRoot = process.cwd(), options: { force
 
   // Execute updateagents if stale or forced
   if (!check.updateagentsFresh || options.force) {
-    const updateagentsScript = join(workspaceRoot, "skills/core-engine/updateagents/scripts/updateagents.ts");
+    const updateagentsScript = join(workspaceRoot, "skills/core-engine/muse-updateagents/scripts/updateagents.ts");
     if (existsSync(updateagentsScript)) {
       try {
         const result = spawnSync("bun", [updateagentsScript, "--stack-guard"], {
@@ -146,7 +146,7 @@ export function runPreflightSync(workspaceRoot = process.cwd(), options: { force
 
   // Execute updatedocs if stale or forced
   if (!check.updatedocsFresh || options.force) {
-    const updatedocsScript = join(workspaceRoot, "skills/core-engine/updatedocs/scripts/updatedocs.ts");
+    const updatedocsScript = join(workspaceRoot, "skills/core-engine/muse-updatedocs/scripts/updatedocs.ts");
     if (existsSync(updatedocsScript)) {
       try {
         const result = spawnSync("bun", [updatedocsScript, "--fast-skip"], { cwd: workspaceRoot, encoding: "utf8" });
@@ -164,7 +164,7 @@ export function runPreflightSync(workspaceRoot = process.cwd(), options: { force
 
   // Public-surface safety: never push tracked agent/harness state to a remote.
   let publicSurfaceOk = false;
-  const hygieneScript = join(workspaceRoot, "skills/core-engine/updateagents/scripts/updateagents.ts");
+  const hygieneScript = join(workspaceRoot, "skills/core-engine/muse-updateagents/scripts/updateagents.ts");
   if (existsSync(hygieneScript)) {
     const res = spawnSync("bun", [hygieneScript, workspaceRoot, "--hygiene", "--check-public"], {
       cwd: workspaceRoot,

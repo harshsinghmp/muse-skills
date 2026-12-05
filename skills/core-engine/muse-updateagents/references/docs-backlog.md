@@ -27,16 +27,16 @@ It is the recovery path for **forgotten sessions**: the ledger remembers the las
 
 ```bash
 # Consume all ready points since agentWatermark
-bun skills/core-engine/updateagents/scripts/updateagents.ts . --docs-backlog
+bun skills/core-engine/muse-updateagents/scripts/updateagents.ts . --docs-backlog
 
 # Cap context growth on a long backlog
-bun skills/core-engine/updateagents/scripts/updateagents.ts . --docs-backlog --docs-backlog-limit 20
+bun skills/core-engine/muse-updateagents/scripts/updateagents.ts . --docs-backlog --docs-backlog-limit 20
 
 # Preview only
-bun skills/core-engine/updateagents/scripts/updateagents.ts . --docs-backlog --dry-run
+bun skills/core-engine/muse-updateagents/scripts/updateagents.ts . --docs-backlog --dry-run
 
 # Machine-readable result
-bun skills/core-engine/updateagents/scripts/updateagents.ts . --docs-backlog --json
+bun skills/core-engine/muse-updateagents/scripts/updateagents.ts . --docs-backlog --json
 ```
 
 | Flag | Behavior |

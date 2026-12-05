@@ -3,7 +3,7 @@
 > **Operating Role**: Nexus (Technical Director) & Jasper (Growth Mastermind)  
 > **Direct Triggers**: "attribution graph", "shapley value", "multi-touch attribution", "identity stitching", "cross-device attribution", "haircut deduplication", "budget reallocation advisor"  
 > **Core Directives**: ATB-001 through ATB-004  
-> **Primary Tooling**: `skills/agency-delivery/analytics/scripts/attribution-graph.ts`
+> **Primary Tooling**: `skills/agency-delivery/muse-analytics/scripts/attribution-graph.ts`
 
 The `attribution-graph` mode eliminates single-touch bias (first-click / last-click) and self-reported ad network over-crediting. By combining cooperative game theory (Shapley Value formulation), cross-device identity stitching, haircut penalties, and algorithmic budget reallocation, it delivers the single source of truth for paid and organic marketing efficiency across the agency client portfolio.
 
@@ -67,6 +67,6 @@ flowchart TD
 4. **Apply Haircut Penalties**: Discount platform-reported conversion numbers against backend transactional truth.
 5. **Generate Budget Shift Plan**:
    ```bash
-   bun skills/agency-delivery/analytics/scripts/attribution-graph.ts
+   bun skills/agency-delivery/muse-analytics/scripts/attribution-graph.ts
    ```
 6. **Delivery**: Export markdown report to `.agents/artifacts/attribution/attribution-report.md` for client marketing leads and C-suite executives.

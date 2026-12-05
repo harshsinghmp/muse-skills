@@ -11,8 +11,8 @@ platforms: [macos, linux, windows]
 category: quality-review
 metadata:
   skill_orchestration:
-    post: ["git"]
-    optional: ["dead-letter", "pua"]
+    post: ["muse-git"]
+    optional: ["muse-dead-letter", "muse-pua"]
   category: quality-review
   priority: 4
   aliases: ["code-review-linus-torvalds-style","linus-review","rigorous-review","code-review"]
@@ -390,10 +390,10 @@ src/db.ts:9 / NI — `tmp` shadows outer loop var / rename to `cursor`
 
 ### Senior Auditor & EDR Safety CLI Tooling
 
-- **Audit EDR & Execution Safety**: `bun skills/quality-review/code-review/scripts/code-review.ts --audit-edr-safety [path] [--json]`
-- **Audit Runtime Pitfalls**: `bun skills/quality-review/code-review/scripts/code-review.ts --audit-runtime-pitfalls [path] [--json]`
-- **Audit Conventional Comments**: `bun skills/quality-review/code-review/scripts/code-review.ts --audit-conventional-comments <file.md> [--json]`
-- **Audit Lockfile Supply Chain**: `bun skills/quality-review/code-review/scripts/code-review.ts --audit-lockfile [path] [--json]`
+- **Audit EDR & Execution Safety**: `bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-edr-safety [path] [--json]`
+- **Audit Runtime Pitfalls**: `bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-runtime-pitfalls [path] [--json]`
+- **Audit Conventional Comments**: `bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-conventional-comments <file.md> [--json]`
+- **Audit Lockfile Supply Chain**: `bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-lockfile [path] [--json]`
 
 ---
 

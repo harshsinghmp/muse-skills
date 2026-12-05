@@ -98,22 +98,22 @@ Real-time sentiment analysis running on transcribed caller utterances triggers i
 
 ```bash
 # 1. Benchmark conversational round-trip latency budget (VOC-001)
-bun skills/agency-delivery/automation/scripts/voice-bridge.ts --test-latency \
+bun skills/agency-delivery/muse-automation/scripts/voice-bridge.ts --test-latency \
   --stt-ms 120 --llm-ms 220 --tts-ms 110 [--json]
 
 # 2. Audit telephony compliance and TCPA 5-second consent disclosures (VOC-002)
-bun skills/agency-delivery/automation/scripts/voice-bridge.ts --audit-telephony \
+bun skills/agency-delivery/muse-automation/scripts/voice-bridge.ts --audit-telephony \
   --phone "+18005550199" --consent-disclosure "Recorded and AI assisted" [--json]
 
 # 3. Simulate multi-provider failover switch under 1,200ms (VOC-003)
-bun skills/agency-delivery/automation/scripts/voice-bridge.ts --simulate-failover \
+bun skills/agency-delivery/muse-automation/scripts/voice-bridge.ts --simulate-failover \
   --simulate-failure [--json]
 
 # 4. Evaluate caller sentiment and trigger TwiML <Dial> warm transfer (VOC-004)
-bun skills/agency-delivery/automation/scripts/voice-bridge.ts --evaluate-sentiment \
+bun skills/agency-delivery/muse-automation/scripts/voice-bridge.ts --evaluate-sentiment \
   --transcript "I want to speak with a human right now" --transfer-phone "+18005550199" [--json]
 
 # 5. Scaffold production TwiML media stream response for Twilio webhook
-bun skills/agency-delivery/automation/scripts/voice-bridge.ts --scaffold-twiml \
+bun skills/agency-delivery/muse-automation/scripts/voice-bridge.ts --scaffold-twiml \
   --stream-url "wss://voice.agency.internal/media-stream" --out twiml.xml
 ```

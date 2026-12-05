@@ -93,7 +93,7 @@ export const IS_ENTRY_POINT = detectEntryPoint();
 export const SECRETARY_ROUTER_BLOCK = `[//]: # (muse-secretary-router:start)
 ## Secretary Protocol
 
-At the first prompt and every new task, activate \`secretary:dispatch\` by reading \`~/.agents/skills/secretary/references/dispatch.md\` (or the project copy at \`.agents/skills/secretary/references/dispatch.md\`). Triage the request, select the department and mode, read the selected skill's \`SKILL.md\` and mode reference, then act. Route through configured Council roles. Secretary dispatches by instruction; it is not a background process.
+At the first prompt and every new task, activate \`muse-secretary:dispatch\` by reading \`~/.agents/skills/muse-secretary/references/dispatch.md\` (or the project copy at \`.agents/skills/muse-secretary/references/dispatch.md\`). Triage the request, select the department and mode, read the selected skill's \`SKILL.md\` and mode reference, then act. Route through configured Council roles. Secretary dispatches by instruction; it is not a background process.
 
 Route Coach when its coaching modes fit; it is not a background process and does not replace task closeout.
 [//]: # (muse-secretary-router:end)`;
@@ -1703,12 +1703,12 @@ echo "🛡️ [updateagents] Running pre-commit validation..."
 
 # 1. Stack Drift Guard (Verify dependencies against stack.md allowlist)
 if command -v bun >/dev/null 2>&1; then
-  bun skills/core-engine/updateagents/scripts/updateagents.ts --stack-guard || {
+  bun skills/core-engine/muse-updateagents/scripts/updateagents.ts --stack-guard || {
     echo "❌ Git Commit Blocked: Stack Drift detected. Check .agents/context/stack.md"
     exit 1
   }
   # 2. Context Freshness Check (Sub-50ms hash check)
-  bun skills/core-engine/updateagents/scripts/updateagents.ts --check >/dev/null 2>&1 || true
+  bun skills/core-engine/muse-updateagents/scripts/updateagents.ts --check >/dev/null 2>&1 || true
 fi
 
 echo "✅ Pre-commit verification passed."
@@ -2262,7 +2262,7 @@ if (values.check) {
 
 // Early handler: Canon-drift check (--check-canon)
 // Compares the project's .agents/standards/ against the master canon in
-// skills/core-engine/updateagents/templates/.agents/standards/ WITHOUT modifying
+// skills/core-engine/muse-updateagents/templates/.agents/standards/ WITHOUT modifying
 // anything. Exits 0 when every canon standard present is byte-identical (and no
 // canon standard is missing locally); exits 1 with a classified per-file report
 // otherwise. Detection half of the canon-refresh capability.
@@ -3686,7 +3686,7 @@ if (IS_ENTRY_POINT) {
   const hasGlobalIdentity = existsSync(join(globalIdentityDir, "user.md"));
   if (!hasGlobalIdentity) {
     console.log(
-      "  💡 Notice: Global identity not detected (~/.agents/identity/). Run 'bun updateagents.ts --onboard --global' or 'secretary:onboard' in chat to configure your principal profile.",
+      "  💡 Notice: Global identity not detected (~/.agents/identity/). Run 'bun updateagents.ts --onboard --global' or 'muse-secretary:onboard' in chat to configure your principal profile.",
     );
   } else {
     console.log("  🧭 Global identity active: ~/.agents/identity/ (Cascade inherits baseline rules)");

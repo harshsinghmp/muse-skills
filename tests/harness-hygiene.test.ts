@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const REPO_ROOT = join(import.meta.dir, "..");
-const UPDATEAGENTS = join(REPO_ROOT, "skills/core-engine/updateagents/scripts/updateagents.ts");
+const UPDATEAGENTS = join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/updateagents.ts");
 const SANDBOX = join(tmpdir(), `harness-hygiene-test-${Date.now()}`);
 
 function run(target: string, args: string[], env: Record<string, string> = {}) {

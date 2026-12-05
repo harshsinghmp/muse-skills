@@ -3,7 +3,7 @@
 Multimodal brand narrative genesis, founder archetype synthesis, OKLCH visual color resonance, tagline and elevator pitch matrices, and brand voice constitution linting. Transforms raw client intake and founder origin stories into a cohesive, defensible brand identity with zero AI-slop and verifiable emotional resonance.
 
 Council Lead: **Jasper** (Creative Technologist & Growth Mastermind)  
-Tooling: `skills/agency-delivery/brand/scripts/story-engine.ts`
+Tooling: `skills/agency-delivery/muse-brand/scripts/story-engine.ts`
 
 ---
 

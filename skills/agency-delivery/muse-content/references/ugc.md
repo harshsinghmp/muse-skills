@@ -75,7 +75,7 @@ Every UGC campaign deliverable must include an exportable production brief for e
 
 ```bash
 # 1. Scaffold a full 5-beat direct-response UGC script with 4-hook matrix
-bun skills/agency-delivery/content/scripts/ugc-generator.ts \
+bun skills/agency-delivery/muse-content/scripts/ugc-generator.ts \
   --scaffold-ugc \
   --product "FlowEngine" \
   --target "Growth Marketers" \
@@ -85,18 +85,18 @@ bun skills/agency-delivery/content/scripts/ugc-generator.ts \
   --out ugc-script.md
 
 # 2. Audit script compliance against UGC-001–UGC-004 invariants
-bun skills/agency-delivery/content/scripts/ugc-generator.ts \
+bun skills/agency-delivery/muse-content/scripts/ugc-generator.ts \
   --audit-script ugc-script.md \
   --duration-seconds 30
 
 # 3. Analyze spoken cadence, visual cut frequency, and drop-off risks
-bun skills/agency-delivery/content/scripts/ugc-generator.ts \
+bun skills/agency-delivery/muse-content/scripts/ugc-generator.ts \
   --score-pacing \
   --product "FlowEngine" \
   --duration-seconds 30
 
 # 4. Export creator production brief with technical specifications and DOs/DON'Ts
-bun skills/agency-delivery/content/scripts/ugc-generator.ts \
+bun skills/agency-delivery/muse-content/scripts/ugc-generator.ts \
   --export-brief \
   --product "FlowEngine" \
   --creator "Alex" \

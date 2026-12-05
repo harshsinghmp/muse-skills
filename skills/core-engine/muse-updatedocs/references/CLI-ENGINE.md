@@ -4,45 +4,45 @@ The `updatedocs` skill ships with a high-performance Bun CLI (`scripts/updatedoc
 
 ```bash
 # Run comprehensive 21-point documentation audit
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts --audit
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts --audit
 
 # Fast pre-commit / CI gate with sub-10ms fast-skip (0 token waste)
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts --check
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts --check
 
 # Audit code environment variables vs .env.example vs README
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts --env-audit
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts --env-audit
 
 # Validate relative markdown links and internal #heading-anchors
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts --link-lint
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts --link-lint
 
 # Check and auto-quote syntax in Mermaid diagram node labels
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts --mermaid-guard
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts --mermaid-guard
 
 # Test syntax of fenced TypeScript, JavaScript, and JSON code snippets
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts --test-snippets
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts --test-snippets
 
 # Score answer-first information density and detect conversational AI filler
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts --density-check
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts --density-check
 
 # Verify zero-drift parity between README.md, llms.txt, and AGENTS.md
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts --sync-audience
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts --sync-audience
 
 # Generate a non-technical, client-branded CLIENT_HANDOFF.md guide
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts --client-manual
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts --client-manual
 
 # Sanitize internal tickets (PROJ-123) and secrets from client docs
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts --sanitize-jargon
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts --sanitize-jargon
 
 # Synchronize open source licenses in CREDITS.md with package.json
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts --credits-sync
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts --credits-sync
 
 # Documentation point ledger: catch up, gate, checkpoint, ship, publish
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --ledger
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --check-points
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --checkpoint
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --release v1.2.0
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --whats-new --audience user
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --write-changelog --write-client-changelog
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --ledger
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --check-points
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --checkpoint
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --release v1.2.0
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --whats-new --audience user
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --write-changelog --write-client-changelog
 ```
 
 ### The 21 Documentation Quality Invariants

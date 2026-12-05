@@ -60,7 +60,7 @@ Execute this skill when:
 2. **Client Scope-Creep or Anxiety Flare (`coach:client`)**: A client asks for "just one small change", becomes anxious about progress, delays critical assets, or requires an executive progress digest.
 3. **Founder Burnout & Bottleneck Review (`coach:founder`)**: The agency principal is overwhelmed with tactical code fires, revenue feast-or-famine cycles occur, or deals require founder presence to close.
 4. **Hygiene & Verification Audit (`coach:audit`)**: Verifying that standup artifacts, evidence links, and effort logs remain pristine and secret-free.
-5. **Weekly Wisdom Compounding & Retrospective Synthesis**: Compounding durable insights across engineering and agency domains directly into Muse Memory's `~/.memory/wiki/` and `~/.memory/USER.md` (`bun skills/reflection-maintenance/coach/scripts/wisdom-updater.ts --weekly-retrospective`).
+5. **Weekly Wisdom Compounding & Retrospective Synthesis**: Compounding durable insights across engineering and agency domains directly into Muse Memory's `~/.memory/wiki/` and `~/.memory/USER.md` (`bun skills/reflection-maintenance/muse-coach/scripts/wisdom-updater.ts --weekly-retrospective`).
 
 ### Anti-Triggers
 Do NOT use this skill when:
@@ -90,10 +90,10 @@ Do NOT use this skill when:
 
 | Vector | Mode Flag | Core CLI Command |
 | :--- | :--- | :--- |
-| **Team Mode** | `coach:team` | `bun skills/reflection-maintenance/coach/scripts/coach.ts --standup` |
-| **Client Mode** | `coach:client` | `bun skills/reflection-maintenance/coach/scripts/coach.ts --scope-check "<request>" --client-digest` |
-| **Founder Mode**| `coach:founder`| `bun skills/reflection-maintenance/coach/scripts/coach.ts --founder-audit` |
-| **Audit Mode**  | `coach:audit`  | `bun skills/reflection-maintenance/coach/scripts/coach.ts --audit` |
+| **Team Mode** | `coach:team` | `bun skills/reflection-maintenance/muse-coach/scripts/coach.ts --standup` |
+| **Client Mode** | `coach:client` | `bun skills/reflection-maintenance/muse-coach/scripts/coach.ts --scope-check "<request>" --client-digest` |
+| **Founder Mode**| `coach:founder`| `bun skills/reflection-maintenance/muse-coach/scripts/coach.ts --founder-audit` |
+| **Audit Mode**  | `coach:audit`  | `bun skills/reflection-maintenance/muse-coach/scripts/coach.ts --audit` |
 
 ---
 

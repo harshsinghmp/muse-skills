@@ -117,7 +117,7 @@ The directory in `references/dispatch.md` is the router; the agent is the one ap
 5. **Nothing fits** → ask one question instead of guessing.
 6. **State the route** as `department:mode` before starting.
 
-`bun skills/context-orchestration/secretary/scripts/secretary.ts --triage "<request>"` remains available as a deterministic fallback for scripts, CI, and non-agent callers — it is not the preferred path when an agent is present.
+`bun skills/context-orchestration/muse-secretary/scripts/secretary.ts --triage "<request>"` remains available as a deterministic fallback for scripts, CI, and non-agent callers — it is not the preferred path when an agent is present.
 
 ### Delegation Control Gates (subagent dispatch)
 

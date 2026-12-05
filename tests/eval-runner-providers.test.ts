@@ -7,17 +7,17 @@ import {
   EvalTelemetry,
   type ProviderConfig,
   resolveProviderConfig,
-} from "../skills/agency-delivery/qa-launch/scripts/eval-provider";
+} from "../skills/agency-delivery/muse-qa-launch/scripts/eval-provider";
 import {
   buildJudgeMessages,
   type EvaluationSample,
   evaluateDualModelConsensus,
   evaluateDualModelWithProviders,
   parseJudgeScores,
-} from "../skills/agency-delivery/qa-launch/scripts/eval-runner";
+} from "../skills/agency-delivery/muse-qa-launch/scripts/eval-runner";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
-const EVAL_RUNNER = path.join(REPO_ROOT, "skills/agency-delivery/qa-launch/scripts/eval-runner.ts");
+const EVAL_RUNNER = path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch/scripts/eval-runner.ts");
 
 interface JudgePayload {
   model: string;

@@ -73,7 +73,7 @@ const isModeRefFile = (file: string) => file.endsWith(".md") && /^[a-z0-9-]+\.md
 // documents are loaded by a mode (e.g. clean-system-cache:select), so they must
 // not be appended to the Modes table or counted in the mode surface.
 const SUPPORT_REFERENCES: Record<string, string[]> = {
-  "clean-system-cache": ["candidate-catalog.md"],
+  "muse-clean-system-cache": ["candidate-catalog.md"],
 };
 
 function skills(): SkillEntry[] {

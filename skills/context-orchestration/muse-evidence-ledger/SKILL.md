@@ -16,22 +16,22 @@ metadata:
   suggested_skills: ["muse-secretary","muse-updatedocs","muse-audit","muse-coupling-router","muse-context-anchor","muse-relay","muse-dead-letter","muse-updateagents","muse-coach","muse-periodic-retreat"]
   skill_orchestration:
     evidence_onboard:
-      post: ["audit"]
-      optional: ["updateagents"]
+      post: ["muse-audit"]
+      optional: ["muse-updateagents"]
     evidence_status:
-      optional: ["coach","periodic-retreat"]
+      optional: ["muse-coach","muse-periodic-retreat"]
     evidence_decide:
-      post: ["secretary"]
-      optional: ["updatedocs"]
+      post: ["muse-secretary"]
+      optional: ["muse-updatedocs"]
     evidence_commit:
-      optional: ["updatedocs"]
+      optional: ["muse-updatedocs"]
     evidence_audit:
-      pre: ["context-anchor"]
-      post: ["dead-letter"]
-      optional: ["updatedocs","coupling-router"]
+      pre: ["muse-context-anchor"]
+      post: ["muse-dead-letter"]
+      optional: ["muse-updatedocs","muse-coupling-router"]
     evidence_brief:
-      pre: ["context-anchor"]
-      post: ["relay"]
+      pre: ["muse-context-anchor"]
+      post: ["muse-relay"]
   hermes:
     tags: [evidence, verification, citation, fact-checking, claims, research-gate, provenance, academic-research, citation-synthesis, receipt-audit, doi, empirical-verification, project-tracking, decisions, commitments, agency-workflow, context-switch, evidence-dashboard, staleness-detection]
     related_skills: [muse-secretary, muse-updatedocs, muse-audit, muse-coupling-router, muse-context-anchor, muse-relay, muse-dead-letter, muse-updateagents, muse-coach, muse-periodic-retreat]
@@ -75,7 +75,7 @@ Execute this skill when:
 5. **Auditing Technical & Statistical Claims** (`/evidence audit`): Verifying documentation, proposals, or deliverables for ungrounded assertions, hallucinated benchmarks, or missing citations.
 6. **Context-Switching Between Projects** (`/evidence brief`): Generating a structured briefing to quickly understand a project's current factual state before diving in.
 
-7. **Sweeping Commitments & Deadlines** (`/evidence sweep`): Running autonomous sweeps over project artifacts and issues to auto-detect client commitments, 48h clock-stop triggers, and stamp overdue alerts (`bun skills/context-orchestration/evidence-ledger/scripts/commitment-sweep.ts`).
+7. **Sweeping Commitments & Deadlines** (`/evidence sweep`): Running autonomous sweeps over project artifacts and issues to auto-detect client commitments, 48h clock-stop triggers, and stamp overdue alerts (`bun skills/context-orchestration/muse-evidence-ledger/scripts/commitment-sweep.ts`).
 
 ### Anti-Triggers
 Do NOT use this skill when:

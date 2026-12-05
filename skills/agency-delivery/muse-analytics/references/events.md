@@ -114,11 +114,11 @@ export function scrubPii(value: unknown): unknown {
 Run the event collector engine:
 ```bash
 # Validate event schema and taxonomy
-bun skills/agency-delivery/analytics/scripts/event-collector.ts --validate event.json
+bun skills/agency-delivery/muse-analytics/scripts/event-collector.ts --validate event.json
 
 # Test PII scrubbing against payload
-bun skills/agency-delivery/analytics/scripts/event-collector.ts --scrub payload.json
+bun skills/agency-delivery/muse-analytics/scripts/event-collector.ts --scrub payload.json
 
 # Generate compliant event template with deterministic ID
-bun skills/agency-delivery/analytics/scripts/event-collector.ts --generate-payload --event user_signed_up --user-id usr_123
+bun skills/agency-delivery/muse-analytics/scripts/event-collector.ts --generate-payload --event user_signed_up --user-id usr_123
 ```

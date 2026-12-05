@@ -28,7 +28,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { triagePrompt } from "../skills/context-orchestration/secretary/scripts/secretary";
+import { triagePrompt } from "../skills/context-orchestration/muse-secretary/scripts/secretary";
 
 const ROOT = path.resolve(import.meta.dir, "..");
 const FIXTURES = path.join(ROOT, "tests/fixtures/routing-eval");
@@ -52,7 +52,7 @@ interface Pair {
 
 export function buildPairs(): Pair[] {
   const signals = JSON.parse(
-    fs.readFileSync(path.join(ROOT, "skills/context-orchestration/secretary/references/mode-signals.json"), "utf8"),
+    fs.readFileSync(path.join(ROOT, "skills/context-orchestration/muse-secretary/references/mode-signals.json"), "utf8"),
   ) as Record<string, Record<string, unknown>>;
   const allModes = Object.entries(signals).flatMap(([department, modes]) =>
     Object.keys(modes).map((mode) => `${department}:${mode}`),

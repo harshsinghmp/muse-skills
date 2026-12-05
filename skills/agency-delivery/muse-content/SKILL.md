@@ -116,13 +116,13 @@ Rule: no piece ships without a named reader, one action, and at least one verifi
 
 ### AEO Schema & Quotability Tooling
 
-- **Generate Structured Schema**: `bun skills/agency-delivery/content/scripts/aeo-schema.ts --generate-schema <faq|article|organization> [--title "..." --author "..."]`
-- **Audit Quotability & Schema**: `bun skills/agency-delivery/content/scripts/aeo-schema.ts --audit-quotability <file.md> [--json]`
+- **Generate Structured Schema**: `bun skills/agency-delivery/muse-content/scripts/aeo-schema.ts --generate-schema <faq|article|organization> [--title "..." --author "..."]`
+- **Audit Quotability & Schema**: `bun skills/agency-delivery/muse-content/scripts/aeo-schema.ts --audit-quotability <file.md> [--json]`
 
 ### Frontmatter Syntax Guard & Sanitizer Tooling
 
-- **Lint Frontmatter**: `bun skills/agency-delivery/content/scripts/frontmatter-guard.ts --lint <path> [--json]`
-- **Auto-Fix Frontmatter**: `bun skills/agency-delivery/content/scripts/frontmatter-guard.ts --fix <path>`
+- **Lint Frontmatter**: `bun skills/agency-delivery/muse-content/scripts/frontmatter-guard.ts --lint <path> [--json]`
+- **Auto-Fix Frontmatter**: `bun skills/agency-delivery/muse-content/scripts/frontmatter-guard.ts --fix <path>`
 
 ---
 

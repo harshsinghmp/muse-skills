@@ -6,12 +6,12 @@ import { join } from "node:path";
 import {
   auditProjectArchetypePruning,
   selectGitHubWorkflowTemplates,
-} from "../skills/core-engine/updateagents/scripts/github-scaffold";
+} from "../skills/core-engine/muse-updateagents/scripts/github-scaffold";
 
 const REPO_ROOT = join(import.meta.dir, "..");
-const UPDATEAGENTS_TEMPLATES = join(REPO_ROOT, "skills/core-engine/updateagents/templates");
-const NEW_PROJECT_SCRIPT = join(REPO_ROOT, "skills/core-engine/new-project/scripts/new-project.ts");
-const UPDATEAGENTS_SCRIPT = join(REPO_ROOT, "skills/core-engine/updateagents/scripts/updateagents.ts");
+const UPDATEAGENTS_TEMPLATES = join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates");
+const NEW_PROJECT_SCRIPT = join(REPO_ROOT, "skills/core-engine/muse-new-project/scripts/new-project.ts");
+const UPDATEAGENTS_SCRIPT = join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/updateagents.ts");
 const TEST_SANDBOX = join("/tmp", `agent-engine-test-sandbox-${Date.now()}`);
 
 async function spawnProject(args: string[]): Promise<{ status: number | null; stdout: string; stderr: string }> {
@@ -495,24 +495,24 @@ Custom billing engine for healthcare providers.
 
   describe("Part D: handoff & gauntlet-loop Upgrades", () => {
     it("handoff contains session resumption and zero .claude references", () => {
-      const handoffContent = readFileSync(join(REPO_ROOT, "skills/context-orchestration/relay/SKILL.md"), "utf8");
+      const handoffContent = readFileSync(join(REPO_ROOT, "skills/context-orchestration/muse-relay/SKILL.md"), "utf8");
       expect(handoffContent).toContain("Inbound Session Resumption");
       expect(handoffContent).toContain("where were we");
       expect(handoffContent).toContain("directory-boundary");
       expect(handoffContent).not.toContain(".claude/");
-      expect(existsSync(join(REPO_ROOT, "skills/context-orchestration/relay/references/resumption-protocol.md"))).toBe(
+      expect(existsSync(join(REPO_ROOT, "skills/context-orchestration/muse-relay/references/resumption-protocol.md"))).toBe(
         true,
       );
     });
 
     it("gauntlet-loop contains 'The Bar is the Whole Trick' and blind A/B critique", () => {
-      const gauntletContent = readFileSync(join(REPO_ROOT, "skills/quality-review/gauntlet-loop/SKILL.md"), "utf8");
+      const gauntletContent = readFileSync(join(REPO_ROOT, "skills/quality-review/muse-gauntlet-loop/SKILL.md"), "utf8");
       expect(gauntletContent).toContain("The Bar is the Whole Trick");
       expect(gauntletContent).toContain("Blind A/B");
       expect(gauntletContent).toContain("Prompt Synthesizer Mode");
       expect(
         existsSync(
-          join(REPO_ROOT, "skills/quality-review/gauntlet-loop/references/bar-selection-and-blind-critique.md"),
+          join(REPO_ROOT, "skills/quality-review/muse-gauntlet-loop/references/bar-selection-and-blind-critique.md"),
         ),
       ).toBe(true);
     });
@@ -1396,7 +1396,7 @@ Custom billing engine for healthcare providers.
 
   describe("Part G: Scoped Memory Closeout & Harness Independence Invariants", () => {
     it("updateagents/templates/AGENTS.md encodes scoped closeout and harness independence rules", () => {
-      const templatePath = join(REPO_ROOT, "skills/core-engine/updateagents/templates/AGENTS.md");
+      const templatePath = join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates/AGENTS.md");
       const content = readFileSync(templatePath, "utf8");
       expect(content).toContain(
         "record session state only through the project's memory tooling or CLI, never by editing store files directly, and skip the step entirely where the project has no memory system",
@@ -1410,7 +1410,7 @@ Custom billing engine for healthcare providers.
     });
 
     it("templates/.agents/standards/workflows.md scopes memory update in Phase 5 to tooling/CLI and provides fallback to .memory", () => {
-      const workflowsPath = join(REPO_ROOT, "skills/core-engine/updateagents/templates/.agents/standards/workflows.md");
+      const workflowsPath = join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates/.agents/standards/workflows.md");
       const content = readFileSync(workflowsPath, "utf8");
       expect(content).toContain(
         "Record session state only through the project's memory tooling or CLI, never by editing store files directly, and skip the step entirely where the project has no memory system",
@@ -1422,7 +1422,7 @@ Custom billing engine for healthcare providers.
     it("templates/.agents/standards/memory-context.md encodes store protection invariant", () => {
       const memoryContextPath = join(
         REPO_ROOT,
-        "skills/core-engine/updateagents/templates/.agents/standards/memory-context.md",
+        "skills/core-engine/muse-updateagents/templates/.agents/standards/memory-context.md",
       );
       const content = readFileSync(memoryContextPath, "utf8");
       expect(content).toContain(
@@ -1434,7 +1434,7 @@ Custom billing engine for healthcare providers.
     it("templates/.agents/standards/execution-kernel.md encodes layout hierarchy and harness independence", () => {
       const kernelPath = join(
         REPO_ROOT,
-        "skills/core-engine/updateagents/templates/.agents/standards/execution-kernel.md",
+        "skills/core-engine/muse-updateagents/templates/.agents/standards/execution-kernel.md",
       );
       const content = readFileSync(kernelPath, "utf8");
       expect(content).toContain("## 13. Harness Independence & Install Path Layout Hierarchy");
@@ -1448,7 +1448,7 @@ Custom billing engine for healthcare providers.
     it("templates/.agents/standards/system-design.md encodes harness-independent architecture", () => {
       const systemDesignPath = join(
         REPO_ROOT,
-        "skills/core-engine/updateagents/templates/.agents/standards/system-design.md",
+        "skills/core-engine/muse-updateagents/templates/.agents/standards/system-design.md",
       );
       const content = readFileSync(systemDesignPath, "utf8");
       expect(content).toContain("## 7. Harness-Independent Tooling & Configuration Architecture");
@@ -1456,7 +1456,7 @@ Custom billing engine for healthcare providers.
     });
 
     it("templates/.agents/standards/dox-hierarchy.md includes memory state and harness independence in closeout checklist", () => {
-      const doxPath = join(REPO_ROOT, "skills/core-engine/updateagents/templates/.agents/standards/dox-hierarchy.md");
+      const doxPath = join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates/.agents/standards/dox-hierarchy.md");
       const content = readFileSync(doxPath, "utf8");
       expect(content).toContain("Memory & Session State");
       expect(content).toContain("Harness Independence & Install Paths");
@@ -1464,7 +1464,7 @@ Custom billing engine for healthcare providers.
 
     it("new-project baselineCurrent and onboarding instructions encode scoped memory invariants", () => {
       const newProjectScript = readFileSync(
-        join(REPO_ROOT, "skills/core-engine/new-project/scripts/new-project.ts"),
+        join(REPO_ROOT, "skills/core-engine/muse-new-project/scripts/new-project.ts"),
         "utf8",
       );
       expect(newProjectScript).toContain(

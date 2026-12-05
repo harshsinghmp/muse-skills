@@ -80,24 +80,24 @@ Run the automated review analyzer:
 
 ```bash
 # 1. Audit EDR & execution safety triggers across a target directory
-bun skills/quality-review/code-review/scripts/code-review.ts --audit-edr-safety [path]
+bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-edr-safety [path]
 
 # 2. Audit runtime pitfalls (Math.random, floating-point math, eval, floating promises)
-bun skills/quality-review/code-review/scripts/code-review.ts --audit-runtime-pitfalls [path]
+bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-runtime-pitfalls [path]
 
 # 3. Audit Edge runtime and SSR boundary violations (Node built-ins, window leakage)
-bun skills/quality-review/code-review/scripts/code-review.ts --audit-edge-ssr [path]
+bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-edge-ssr [path]
 
 # 4. Audit package.json lifecycle scripts for dropper / malicious command execution
-bun skills/quality-review/code-review/scripts/code-review.ts --audit-lifecycle-scripts [path]
+bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-lifecycle-scripts [path]
 
 # 5. Audit Conventional Comments compliance in a review document or PR body
-bun skills/quality-review/code-review/scripts/code-review.ts --audit-conventional-comments <file.md>
+bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-conventional-comments <file.md>
 
 # 6. Audit lockfiles for poisoned or non-standard package registry URLs
-bun skills/quality-review/code-review/scripts/code-review.ts --audit-lockfile [path]
+bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-lockfile [path]
 
 # 7. Run consolidated audit across all 5 dimensions
-bun skills/quality-review/code-review/scripts/code-review.ts --audit-all [path]
+bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-all [path]
 ```
 

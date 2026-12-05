@@ -946,7 +946,7 @@ export function installLedgerHook(targetDir: string): { ok: boolean; hookPath: s
   const end = "# <<< updatedocs ledger <<<";
   const block = `${start}
 if command -v bun >/dev/null 2>&1; then
-  for p in "skills/core-engine/updatedocs/scripts/updatedocs.ts" ".agents/skills/updatedocs/scripts/updatedocs.ts" "$HOME/.agents/skills/updatedocs/scripts/updatedocs.ts"; do
+  for p in "skills/core-engine/muse-updatedocs/scripts/updatedocs.ts" ".agents/skills/muse-updatedocs/scripts/updatedocs.ts" "$HOME/.agents/skills/muse-updatedocs/scripts/updatedocs.ts"; do
     if [ -f "$p" ]; then bun "$p" . --ledger >/dev/null 2>&1 || true; break; fi
   done
 fi

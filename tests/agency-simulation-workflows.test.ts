@@ -8,17 +8,17 @@ import {
   calculateCost,
   generateClientComputeReport,
   recordTokenUsage,
-} from "../skills/agency-delivery/accounts/scripts/token-ledger";
+} from "../skills/agency-delivery/muse-accounts/scripts/token-ledger";
 import {
   dispatchSwarmPlan,
   partitionDagIntoWaves,
   type SwarmPlan,
   type SwarmTask,
-} from "../skills/context-orchestration/coupling-router/scripts/swarm-dispatcher";
+} from "../skills/context-orchestration/muse-coupling-router/scripts/swarm-dispatcher";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
 const FIXTURES = path.join(__dirname, "fixtures", "agency-simulation");
-const WORKTREE_LEASE = path.join(REPO_ROOT, "skills/context-orchestration/coupling-router/scripts/worktree-lease.ts");
+const WORKTREE_LEASE = path.join(REPO_ROOT, "skills/context-orchestration/muse-coupling-router/scripts/worktree-lease.ts");
 
 interface ScenarioTask extends SwarmTask {
   skill: string;

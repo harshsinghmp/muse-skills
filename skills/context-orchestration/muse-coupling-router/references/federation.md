@@ -67,30 +67,30 @@ The accompanying CLI tool manages worktree fleets across multiple client reposit
 
 ```bash
 # 1. Discover all active worktrees across client workspaces
-bun skills/context-orchestration/coupling-router/scripts/worktree-federation.ts list [--json]
+bun skills/context-orchestration/muse-coupling-router/scripts/worktree-federation.ts list [--json]
 
 # 2. Spawn an isolated worktree for a specific client branch (or allocate namespaced worker branch on collision)
-bun skills/context-orchestration/coupling-router/scripts/worktree-federation.ts spawn \
+bun skills/context-orchestration/muse-coupling-router/scripts/worktree-federation.ts spawn \
   --repo ~/Projects/clients/acme-corp \
   --branch feat/payment-v2 \
   --base dev \
   [--namespaced]
 
 # 3. Pulse active heartbeat daemon to maintain lease possession
-bun skills/context-orchestration/coupling-router/scripts/worktree-federation.ts pulse \
+bun skills/context-orchestration/muse-coupling-router/scripts/worktree-federation.ts pulse \
   --path ~/Projects/clients/acme-corp/.worktrees/feat-payment-v2 \
   --owner subagent-sol-8291
 
 # 4. Check health and active lease status across all federated worktrees
-bun skills/context-orchestration/coupling-router/scripts/worktree-federation.ts status [--json]
+bun skills/context-orchestration/muse-coupling-router/scripts/worktree-federation.ts status [--json]
 
 # 5. Quarantine uncommitted dirty changes into refs/quarantine/* and ledger
-bun skills/context-orchestration/coupling-router/scripts/worktree-federation.ts quarantine \
+bun skills/context-orchestration/muse-coupling-router/scripts/worktree-federation.ts quarantine \
   --path ~/Projects/clients/acme-corp/.worktrees/feat-payment-v2 \
   --reason "stale subagent timeout"
 
 # 6. Safely sweep and prune stale worktrees (with optional automated quarantine)
-bun skills/context-orchestration/coupling-router/scripts/worktree-federation.ts sweep \
+bun skills/context-orchestration/muse-coupling-router/scripts/worktree-federation.ts sweep \
   --prune \
   --max-age 7 \
   [--quarantine-stale]

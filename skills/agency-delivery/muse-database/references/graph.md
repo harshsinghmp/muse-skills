@@ -76,19 +76,19 @@ In a multi-client agency environment, cross-client data leakage is fatal:
 
 ```bash
 # 1. Ingest triples from an architectural Markdown doc or JSON facts file
-bun skills/agency-delivery/database/scripts/cognitive-graph.ts \
+bun skills/agency-delivery/muse-database/scripts/cognitive-graph.ts \
   --ingest architecture-decisions.md \
   --tenant client-alpha
 
 # 2. Query 2-hop entity neighborhood for context injection
-bun skills/agency-delivery/database/scripts/cognitive-graph.ts \
+bun skills/agency-delivery/muse-database/scripts/cognitive-graph.ts \
   --query "BetterAuth" \
   --tenant client-alpha \
   --depth 2 \
   --json
 
 # 3. Mark an outdated architectural pattern superseded by a new standard
-bun skills/agency-delivery/database/scripts/cognitive-graph.ts \
+bun skills/agency-delivery/muse-database/scripts/cognitive-graph.ts \
   --supersede "TRP-CLIENT-ALPHA-old1" \
   --with "TRP-CLIENT-ALPHA-new2"
 ```

@@ -27,7 +27,7 @@
 
 import { readFileSync } from "node:fs";
 import { isAbsolute, join, resolve } from "node:path";
-import { explainRouting, triagePrompt } from "../skills/context-orchestration/secretary/scripts/secretary";
+import { explainRouting, triagePrompt } from "../skills/context-orchestration/muse-secretary/scripts/secretary";
 import { getSkillModeCommands, getSkills } from "./export-commands";
 
 const REPO_ROOT = join(import.meta.dir, "..");

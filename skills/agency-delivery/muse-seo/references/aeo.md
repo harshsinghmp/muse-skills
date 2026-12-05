@@ -49,14 +49,14 @@ AEO plan: entity definition fixes (about/schema/sameAs), fact-extraction restruc
 
 ## Tooling & Verification CLI
 
-The `seo:aeo` mode is backed by `skills/agency-delivery/seo/scripts/aeo-audit.ts`:
+The `seo:aeo` mode is backed by `skills/agency-delivery/muse-seo/scripts/aeo-audit.ts`:
 - **Content Citability Audit**:
   ```bash
-  bun skills/agency-delivery/seo/scripts/aeo-audit.ts --audit <file|dir> [--extract-quotables] [--json]
+  bun skills/agency-delivery/muse-seo/scripts/aeo-audit.ts --audit <file|dir> [--extract-quotables] [--json]
   ```
 - **Robots.txt AI Retrieval Crawler Verification**:
   ```bash
-  bun skills/agency-delivery/seo/scripts/aeo-audit.ts --robots-check <robots.txt> [--json]
+  bun skills/agency-delivery/muse-seo/scripts/aeo-audit.ts --robots-check <robots.txt> [--json]
   ```
 Evaluates 18-token standalone quotability, answer-first definition in the opening 100 words, Schema entity linkage, and verifies that `OAI-SearchBot`, `PerplexityBot`, and `Claude-Web` are never blocked by blanket wildcard disallows.
 

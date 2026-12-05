@@ -6,11 +6,11 @@ import path from "node:path";
 import {
   detectAgentTemplateProfile,
   renderAgentsTemplate,
-} from "../skills/core-engine/updateagents/scripts/agents-template";
+} from "../skills/core-engine/muse-updateagents/scripts/agents-template";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
-const TEMPLATE_PATH = path.join(REPO_ROOT, "skills/core-engine/updateagents/templates/AGENTS.md");
-const UPDATEAGENTS_SCRIPT = path.join(REPO_ROOT, "skills/core-engine/updateagents/scripts/updateagents.ts");
+const TEMPLATE_PATH = path.join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates/AGENTS.md");
+const UPDATEAGENTS_SCRIPT = path.join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/updateagents.ts");
 
 function withTempDir<T>(fn: (dir: string) => T): T {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "updateagents-next3-"));
@@ -53,8 +53,8 @@ describe("updateagents template: Next 3 follow-ups", () => {
   });
 });
 
-const STANDARDS_DIR = path.join(REPO_ROOT, "skills/core-engine/updateagents/templates/.agents/standards");
-const VALIDATOR = path.join(REPO_ROOT, "skills/core-engine/updateagents/scripts/validate-memory-file.sh");
+const STANDARDS_DIR = path.join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates/.agents/standards");
+const VALIDATOR = path.join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/validate-memory-file.sh");
 
 describe("updateagents template: size ceiling and instruction integrity", () => {
   test("scaffolded AGENTS.md passes the skill's own validator (single source of truth for the ceiling)", () => {

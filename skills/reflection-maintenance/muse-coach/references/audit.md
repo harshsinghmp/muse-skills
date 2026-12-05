@@ -24,7 +24,7 @@ In alignment with `skills/references/audit-mode-guidance.md`, `coach:audit` exec
 
 ```bash
 # Run standalone coach audit check
-bun skills/reflection-maintenance/coach/scripts/coach.ts --audit
+bun skills/reflection-maintenance/muse-coach/scripts/coach.ts --audit
 ```
 
 ### Action Severity Tiers

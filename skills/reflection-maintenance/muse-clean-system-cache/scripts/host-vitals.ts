@@ -11,8 +11,8 @@
  *   - Memory & system capacity
  *
  * Usage:
- *   bun skills/reflection-maintenance/clean-system-cache/scripts/host-vitals.ts
- *   bun skills/reflection-maintenance/clean-system-cache/scripts/host-vitals.ts --json
+ *   bun skills/reflection-maintenance/muse-clean-system-cache/scripts/host-vitals.ts
+ *   bun skills/reflection-maintenance/muse-clean-system-cache/scripts/host-vitals.ts --json
  */
 
 import { spawnSync } from "node:child_process";

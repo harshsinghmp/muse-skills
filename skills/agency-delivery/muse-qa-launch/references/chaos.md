@@ -3,7 +3,7 @@
 > **Operating Role**: Nexus (Technical Director & Review Head — The Quality Gate)  
 > **Direct Triggers**: "chaos test", "fault injection", "resilience testing", "latency jitter", "upstream blackout", "service drop", "database throttling", "connection exhaustion", "zero data loss audit"  
 > **Core Directives**: CHS-001 through CHS-004  
-> **Primary Tooling**: `skills/agency-delivery/qa-launch/scripts/chaos-runner.ts`
+> **Primary Tooling**: `skills/agency-delivery/muse-qa-launch/scripts/chaos-runner.ts`
 
 The `chaos` mode enforces Nexus's mandatory resilience verification before any release goes live. Production systems never fail cleanly in isolation—they suffer network latency jitter, partial upstream drops, connection pool exhaustion, and abrupt client disconnects. The `chaos-runner` actively injects synthetic failure states into mock and staging infrastructure to certify graceful degradation and mathematically prove zero data loss.
 
@@ -77,7 +77,7 @@ flowchart TD
 1. **Target Configuration**: Define endpoints, pool limits, and mutation vectors to test.
 2. **Execute Fault Battery (`chaos-runner.ts`)**: Run the automated simulation:
    ```bash
-   bun skills/agency-delivery/qa-launch/scripts/chaos-runner.ts
+   bun skills/agency-delivery/muse-qa-launch/scripts/chaos-runner.ts
    ```
 3. **Audit Results**: Verify all 4 invariants pass. If any invariant fails, extract the failure traces and route to `webdev` (for frontend error boundaries / caching) or `devops` (for circuit breaker & connection pool tuning).
 4. **Final Gate**: Block release candidate until the chaos resilience report achieves 100% passing status.

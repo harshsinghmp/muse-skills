@@ -2,14 +2,14 @@
 
 ```bash
 # Interactive Mode (Prompts for Purpose -> Hierarchical Tree -> Stack)
-bun skills/core-engine/new-project/scripts/new-project.ts
+bun skills/core-engine/muse-new-project/scripts/new-project.ts
 
 # 1-Click Agency Golden Presets
-bun skills/core-engine/new-project/scripts/new-project.ts <targetPath> --preset=powerhouse
-bun skills/core-engine/new-project/scripts/new-project.ts <targetPath> --preset=astro-mobile
+bun skills/core-engine/muse-new-project/scripts/new-project.ts <targetPath> --preset=powerhouse
+bun skills/core-engine/muse-new-project/scripts/new-project.ts <targetPath> --preset=astro-mobile
 
 # Granular Non-Interactive Mode
-bun skills/core-engine/new-project/scripts/new-project.ts <targetPath> \
+bun skills/core-engine/muse-new-project/scripts/new-project.ts <targetPath> \
   --intent=ecommerce \
   --type=nextjs \
   --styling=hybrid \
@@ -25,13 +25,13 @@ bun skills/core-engine/new-project/scripts/new-project.ts <targetPath> \
   --non-interactive
 
 # Full client onboarding (interactive interview, docs generated in tandem)
-bun skills/core-engine/new-project/scripts/new-project.ts <targetPath> --onboard-client
+bun skills/core-engine/muse-new-project/scripts/new-project.ts <targetPath> --onboard-client
 
 # Full client onboarding from a JSON or Markdown intake file
-bun skills/core-engine/new-project/scripts/new-project.ts <targetPath> --intake=./client-answers.json --non-interactive
+bun skills/core-engine/muse-new-project/scripts/new-project.ts <targetPath> --intake=./client-answers.json --non-interactive
 
 # Granular client flags (answers prefill the intake docs and brand/context)
-bun skills/core-engine/new-project/scripts/new-project.ts <targetPath> \
+bun skills/core-engine/muse-new-project/scripts/new-project.ts <targetPath> \
   --client-name="Acme Health LLC" \
   --client-brand="Acme Health" \
   --client-contact="Dana Lee" --client-email="dana@acme.health" \

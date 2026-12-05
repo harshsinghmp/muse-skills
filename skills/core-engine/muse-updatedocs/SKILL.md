@@ -11,8 +11,8 @@ platforms: [macos, linux, windows]
 category: core-engine
 metadata:
   skill_orchestration:
-    post: ["git"]
-    optional: ["updateagents"]
+    post: ["muse-git"]
+    optional: ["muse-updateagents"]
   category: core-engine
   priority: 1
   aliases: ["sync-docs","doc-sync","docs-audit","updatedocs"]

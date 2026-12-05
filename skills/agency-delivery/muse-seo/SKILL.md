@@ -105,13 +105,13 @@ AI engines cite what they can parse as entities and facts: clear entity definiti
 
 ### OpenGraph & Social Preview Tooling
 
-- **Audit OpenGraph & Social Cards**: `bun skills/agency-delivery/seo/scripts/og-audit.ts --audit [dir|file] [--json]`
-- **Generate OpenGraph Tags**: `bun skills/agency-delivery/seo/scripts/og-audit.ts --generate-meta [--title "..." --desc "..." --url "..." --image "..."]`
+- **Audit OpenGraph & Social Cards**: `bun skills/agency-delivery/muse-seo/scripts/og-audit.ts --audit [dir|file] [--json]`
+- **Generate OpenGraph Tags**: `bun skills/agency-delivery/muse-seo/scripts/og-audit.ts --generate-meta [--title "..." --desc "..." --url "..." --image "..."]`
 
 ### AEO & AI Crawler Citability Tooling
 
-- **Audit Content Citability**: `bun skills/agency-delivery/seo/scripts/aeo-audit.ts --audit <file|dir> [--extract-quotables] [--json]`
-- **Audit Robots.txt for AI Search Retrieval**: `bun skills/agency-delivery/seo/scripts/aeo-audit.ts --robots-check <robots.txt> [--json]`
+- **Audit Content Citability**: `bun skills/agency-delivery/muse-seo/scripts/aeo-audit.ts --audit <file|dir> [--extract-quotables] [--json]`
+- **Audit Robots.txt for AI Search Retrieval**: `bun skills/agency-delivery/muse-seo/scripts/aeo-audit.ts --robots-check <robots.txt> [--json]`
 
 ---
 

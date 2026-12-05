@@ -8,7 +8,7 @@ import {
   isProviderKind,
   type ProviderConfig,
   resolveProviderConfig,
-} from "../skills/agency-delivery/qa-launch/scripts/eval-provider";
+} from "../skills/agency-delivery/muse-qa-launch/scripts/eval-provider";
 
 interface MockRequestBody {
   model: string;

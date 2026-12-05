@@ -66,19 +66,19 @@ The `gitignore-audit.ts` utility automates audit and remediation:
 
 ```bash
 # 1. Audit .gitignore files for parent directory traps and syntax flaws
-bun skills/core-engine/git/scripts/gitignore-audit.ts --audit
+bun skills/core-engine/muse-git/scripts/gitignore-audit.ts --audit
 
 # 2. Check for tracked files that match .gitignore rules (Index Cache Trap)
-bun skills/core-engine/git/scripts/gitignore-audit.ts --check-tracked
+bun skills/core-engine/muse-git/scripts/gitignore-audit.ts --check-tracked
 
 # 3. Automatically fix parent directory traps in .gitignore (converts dir/ to dir/* for negated children)
-bun skills/core-engine/git/scripts/gitignore-audit.ts --fix
+bun skills/core-engine/muse-git/scripts/gitignore-audit.ts --fix
 
 # 4. Safely untrack cached files from git index without deleting local files
-bun skills/core-engine/git/scripts/gitignore-audit.ts --untrack-cached
+bun skills/core-engine/muse-git/scripts/gitignore-audit.ts --untrack-cached
 
 # 5. Output structured JSON for CI/CD gates
-bun skills/core-engine/git/scripts/gitignore-audit.ts --audit --json
+bun skills/core-engine/muse-git/scripts/gitignore-audit.ts --audit --json
 ```
 
 ---

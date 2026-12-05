@@ -6,7 +6,7 @@ set -euo pipefail
 
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null || echo "$PWD")"
 LEASE="$ROOT/.agents/artifacts/WORKTREE-LEASE.md"
-COUPLER="$ROOT/skills/context-orchestration/coupling-router/scripts/worktree-lease.ts"
+COUPLER="$ROOT/skills/context-orchestration/muse-coupling-router/scripts/worktree-lease.ts"
 
 [ ! -f "$LEASE" ] && exit 0
 

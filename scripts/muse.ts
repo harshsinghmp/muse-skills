@@ -74,8 +74,8 @@ function readInstalledVersion(skillsRoot: string): string | null {
  * catches a stale dispatch.md shipped next to newer (or older) skills.
  */
 function checkDispatchResolves(skillsRoot: string): { ok: boolean; detail: string } {
-  const dispatch = path.join(skillsRoot, "secretary", "references", "dispatch.md");
-  if (!fs.existsSync(dispatch)) return { ok: false, detail: "secretary/references/dispatch.md is not installed" };
+  const dispatch = path.join(skillsRoot, "muse-secretary", "references", "dispatch.md");
+  if (!fs.existsSync(dispatch)) return { ok: false, detail: "muse-secretary/references/dispatch.md is not installed" };
   const text = fs.readFileSync(dispatch, "utf8");
   const start = text.indexOf("<!-- agency-directory:start -->");
   const end = text.indexOf("<!-- agency-directory:end -->");

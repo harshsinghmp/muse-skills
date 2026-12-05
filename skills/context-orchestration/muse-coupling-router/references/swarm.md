@@ -85,17 +85,17 @@ When a foundation task fails, continuing downstream tasks burns tokens for broke
 
 ```bash
 # 1. Topologically partition and dispatch a task DAG
-bun skills/context-orchestration/coupling-router/scripts/swarm-dispatcher.ts \
+bun skills/context-orchestration/muse-coupling-router/scripts/swarm-dispatcher.ts \
   --plan tasks.json
 
 # 2. Enforce a custom token ceiling and quorum requirement
-bun skills/context-orchestration/coupling-router/scripts/swarm-dispatcher.ts \
+bun skills/context-orchestration/muse-coupling-router/scripts/swarm-dispatcher.ts \
   --plan tasks.json \
   --max-tokens 150000 \
   --quorum 3
 
 # 3. Simulate swarm execution and emit JSON ledger
-bun skills/context-orchestration/coupling-router/scripts/swarm-dispatcher.ts \
+bun skills/context-orchestration/muse-coupling-router/scripts/swarm-dispatcher.ts \
   --plan tasks.json \
   --simulate \
   --json

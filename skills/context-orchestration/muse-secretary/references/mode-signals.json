@@ -1,5 +1,5 @@
 {
-  "updatedocs": {
+  "muse-updatedocs": {
     "audit": {
       "heading": "audit — updatedocs audit mode",
       "anchors": [
@@ -29,7 +29,7 @@
       "text": "Captures one decision, the options rejected beside it, and a resolvable pointer to who approved it, so the choice can be re-audited months later without asking anyone. - A choice had real alternatives and someone will ask \"why not X?\" after the people in the room have moved on. - A rejected option must survive in writing next to the chosen one: vendor, hosting model, schema shape, dependency, protocol. - An approval "
     }
   },
-  "updateagents": {
+  "muse-updateagents": {
     "advanced-audit-passes": {
       "heading": "Deep-Audit Passes",
       "anchors": [
@@ -227,7 +227,7 @@
       "text": "> **Executive Scope**: Authoring agent skills as deterministic, test-driven systems. Translates the `writing-skills` Red-Green-Refactor loop into rigorous engineering practice for LLM instructions, prompt architecture, and behavioral boundary enforcement. --- Writing agent skills is not commercial copywriting; it is **instruction engineering**. Natural language in an agent skill is source code compiled by an LLM at i"
     }
   },
-  "git": {
+  "muse-git": {
     "anti-slop-triage": {
       "heading": "Anti-Slop Issue & PR Triage Guide",
       "anchors": [
@@ -425,7 +425,7 @@
       "text": "A deterministic operational guide for executing parallel agent workflows in isolated Git worktrees without context switching, lock collisions, or dev-server disruptions. --- When multiple AI agents or human developers collaborate on the same repository: - **In-Place Branch Churn Collides with Running Processes**: Running `git checkout -b` inside a repo running `bun dev`, Vite, Webpack, or continuous test watchers inv"
     }
   },
-  "code-review": {
+  "muse-code-review": {
     "agreement-review": {
       "heading": "Agreement Review — the cross-boundary falsification engine",
       "anchors": [
@@ -693,7 +693,7 @@
       "text": "Optional lightweight aid, loaded on demand by any review mode (diff, audit, security, contract) when the reviewer wants one-pass coverage over the five classical axes before going deep. Adds nothing new to the theme catalog — every axis here points at an existing deeper mechanism; use this to make sure one pass did not silently skip an axis. Findings still enter the Steps 4–6 protocol (forcing-violation proof, Torval"
     }
   },
-  "new-project": {
+  "muse-new-project": {
     "audit": {
       "heading": "audit — new-project audit mode",
       "anchors": [
@@ -765,7 +765,7 @@
       "text": "> **Purpose**: Standard operating procedure for capturing verified, recurring problem-solving patterns into universal, RFC-compliant Agent Skills. > **Inspiration**: Self-learning agent workflows and deterministic pattern promotion. --- When an AI agent repeatedly solves a non-trivial issue across multiple tasks, that knowledge should not remain trapped in session transcripts or ephemeral notes. Instead, it must be e"
     }
   },
-  "relay": {
+  "muse-relay": {
     "ambient-handoff": {
       "heading": "Ambient Continuity & Live Handoff File Contract",
       "anchors": [
@@ -809,7 +809,7 @@
       "text": "This reference governs how agents safely resume interrupted work or pick up context from previous sessions without cross-project hallucination or context bleed. --- When matching previous sessions from memory or artifact logs, **never use naive string prefix checks**: ### ❌ Anti-Pattern (Raw Prefix Check) ### ✅ Correct Pattern (Boundary Safe Check) This guarantees that sibling directories, staging clones, and similar"
     }
   },
-  "context-anchor": {
+  "muse-context-anchor": {
     "ast-pinning-guide": {
       "heading": "AST Attention Pinning Guide — Combating Orientation Burn & Attention Loss",
       "anchors": [
@@ -909,7 +909,7 @@
       "text": "This reference codifies stateful task interruption handling, context compaction survival, and cognitive resumption protocols for autonomous developer agents. --- In modern agent workflows (2025–2026), developers and orchestrators frequently interrupt long-running coding agents to inject hotfixes, clarify requirements, or prioritize urgent client requests. Without deterministic state checkpointing, interruptions cause"
     }
   },
-  "gauntlet-loop": {
+  "muse-gauntlet-loop": {
     "bar-selection-and-blind-critique": {
       "heading": "The Bar Selection & Blind Critique Protocol",
       "anchors": [
@@ -953,7 +953,7 @@
       "text": "> Protocol for the Automated Gate role in `gauntlet-loop` when evaluating web applications, API services, and user interfaces. Enforces OWASP-aligned security headers and multi-breakpoint visual overflow checks before admitting work to the Integrator. --- In web application workflows, unit and integration tests passing is necessary but **not sufficient**. The Automated Gate enforces two additional non-negotiable chec"
     }
   },
-  "refactor": {
+  "muse-refactor": {
     "01-visual-hierarchy": {
       "heading": "01 — Establish Visual Hierarchy",
       "anchors": [
@@ -1249,7 +1249,7 @@
       "text": "> **Executive Scope**: Visual hierarchy, atomic design heuristics, contrast parity, spacing scales, and typography refinement based on Wathan & Schoger's *Refactoring UI* and modern CSS container queries. --- Every UI refactoring pass verifies these 10 invariants: 1. **Visual Hierarchy & Weight**: Primary actions stand out clearly; secondary elements are de-emphasized. Do not rely on color alone—use size, weight, con"
     }
   },
-  "coupling-router": {
+  "muse-coupling-router": {
     "coupling-matrix": {
       "heading": "Coupling Analysis Matrix Reference",
       "anchors": [
@@ -1334,7 +1334,7 @@
       "text": "> Multi-session mutual exclusion for a shared git checkout. Two independent > agent sessions (or an agent + a human) working in **one clone** — same branch > pointer, same index, same stash stack — must not mutate git state > concurrently. This protocol makes the contention visible before it becomes a > collision. Companion reference for `coupling-router`; enforces one line of > defense so the other session's work su"
     }
   },
-  "secretary": {
+  "muse-secretary": {
     "dispatch": {
       "heading": "dispatch — Universal Agency Department Directory & Autonomous Dispatcher",
       "anchors": [
@@ -1406,7 +1406,7 @@
       "text": "1. **Staff officers do not ask what to do**: They work out all details, consult with stakeholders, and present a complete single action ready for signature or rejection. 2. **Socratic Adversarial Challenge (Devil's Advocate)**: Every proposal must withstand 3 mandatory counter-arguments (Architectural Fragility, Operational/Rollback Burden, Hidden Assumptions) before computing a hash. 3. **Dissent is an asset**: If t"
     }
   },
-  "evidence-ledger": {
+  "muse-evidence-ledger": {
     "academic-citation-protocol": {
       "heading": "Academic Citation & Claim Receipt Protocol",
       "anchors": [
@@ -1492,7 +1492,7 @@
       "text": "> Automatic staleness detection and flagging rules for evidence-ledger entries. --- | Category | Condition | Auto-Flag | Action | | :--- | :--- | :--- | :--- | | **COMMITMENT** | Past `Deadline` date with no `Delivery Evidence` | `OVERDUE` | Surface in dashboard \"Attention Required\" section. Prompt agent to ask for delivery proof or extend deadline. | | **CLAIM** | >30 days since `Date` recorded, status still not `VE"
     }
   },
-  "dead-letter": {
+  "muse-dead-letter": {
     "circuit-breaker": {
       "heading": "Toxic Task Circuit Breaker & Concurrency Safety",
       "anchors": [
@@ -1536,7 +1536,7 @@
       "text": "Loaded by: the `dead-letter status` sweep and any scheduled sweep (`nightly failure triage`). The capture procedure in SKILL.md is not needed for a sweep — this file plus the taxonomy table in SKILL.md is the full context. Scan all open dead-letter records and emit a **cluster triage report** in three passes: List every open record: failure code, task, retry count, age, escalation deadline. Highlight any record with "
     }
   },
-  "pua": {
+  "muse-pua": {
     "audit": {
       "heading": "audit — pua audit mode (Performance Improvement Plan audit)",
       "anchors": [
@@ -1580,7 +1580,7 @@
       "text": "Loaded by: `pua` audit, evaluation, and recovery procedures when auditing agent execution, verifying completion receipts, or detecting evasive thrashing. --- Any agent claim of completion, fix verification, or test passing is considered unverified hearsay until backed by deterministic proof. ### Strict Verification Rules: 1. **Verbatim Execution Receipt**: Every claim of success (\"all tests pass\", \"lint passed cleanl"
     }
   },
-  "coach": {
+  "muse-coach": {
     "audit": {
       "heading": "Coach Integrity & Reflection Audit Mode (`coach:audit`)",
       "anchors": [
@@ -1652,7 +1652,7 @@
       "text": "> **Council Lead**: **Crew** (Operations & Delivery Lead) & **Nexus** (Quality Gate) > **Target Scope**: Internal agency delivery squads, autonomous AI subagents, and lead engineers. > **Core Objective**: Optimize controllable execution inputs, prevent context fragmentation, eliminate silent blockers, and enforce vertical tracer slices with verified test gates. --- | # | Pain Point | Core Failure Mechanism | Coach Au"
     }
   },
-  "audit": {
+  "muse-audit": {
     "hygiene-rules": {
       "heading": "Knowledge Hygiene Rules Reference",
       "anchors": [
@@ -1682,7 +1682,7 @@
       "text": "Companion reference for `audit` v1.1.0. Maps every audit checkpoint to a severity, a default remediation action class, and its hard boundaries. The SKILL.md carries the summary; this file carries the full mapping. --- | Checkpoint | Finding | Severity | Default Class | Notes | |:---|:---|:---|:---|:---| | 1. Link Integrity | Dead relative link to a moved/renamed file | ⚠️ Warning | `AUTO-REPAIR` | Resolve the real ta"
     }
   },
-  "periodic-retreat": {
+  "muse-periodic-retreat": {
     "audit": {
       "heading": "audit — periodic-retreat audit mode",
       "anchors": [
@@ -1726,7 +1726,7 @@
       "text": "Loaded by: `periodic-retreat` when facilitating quarterly retrospectives, architecture debt purges, founder vitality reviews, and OKR formulations. --- A strategic retreat begins with unvarnished, data-driven truth. ### Forensic Retrospective Checklist: - [ ] **Commit & Release Audit**: Extract all shipped releases and PRs across the prior 90 days. - [ ] **Stall & Abandonment Diagnosis**: Enumerate every ticket, bran"
     }
   },
-  "obliterate": {
+  "muse-obliterate": {
     "audit": {
       "heading": "audit — Pre-removal inventory and safe plan",
       "anchors": [
@@ -1770,7 +1770,7 @@
       "text": "> **Council Lead**: **Nexus** (Technical Director & Quality Review Head) > **Target**: A named app, package, CLI, or service the user believes is removed. > **Contract**: Prove the state with command output. A removal without evidence is an unverified claim. --- - After `remove` finishes, before the agent reports success. - The user asks \"is X really gone?\", \"prove it\", or \"check for leftovers\". - A reinstall still b"
     }
   },
-  "clean-system-cache": {
+  "muse-clean-system-cache": {
     "audit": {
       "heading": "audit — clean-system-cache audit mode",
       "anchors": [
@@ -1800,7 +1800,7 @@
       "text": "The script's registry is the source of truth. This file explains the entries so a user (or an agent presenting a menu) can describe them without guessing. List live entries with sizes before quoting any number: | Tier | Meaning | When deleted | |:---|:---|:---| | `T1` | Regenerable on next tool use | Automatically on a normal run | | `ASK` | Regenerable but expensive, or needs `sudo` | Only when selected via `--only`"
     }
   },
-  "humanize": {
+  "muse-humanize": {
     "ast-shield-and-cadence": {
       "heading": "Structural AST Shield & Rhythm Dispersion Protocol",
       "anchors": [
@@ -1872,7 +1872,7 @@
       "text": "Verification is a quality gate, not a contest to reach zero AI signals. ### Claim preservation Compare source and rewrite for: - names - numbers - dates - URLs - citations - quotations - technical claims - legal or policy scope - uncertainty - promises Any unsupported addition is a defect. Any lost qualifier that changes meaning is a defect. ### Voice preservation Check whether: - the author's vocabulary remains reco"
     }
   },
-  "animate": {
+  "muse-animate": {
     "accessibility": {
       "heading": "Accessibility — Motion Safety",
       "anchors": [
@@ -2056,7 +2056,7 @@
       "text": "Complete playbook for high-performance 3D web experiences, creative WebGL moments, PBR materials, custom GLSL shaders, GLTF/Draco asset pipelines, and GPU memory lifecycle management. --- - **Real 3D Interactive UI**: Product configurators, 3D showcases, hero visual anchors, interactive globes/data-viz, cursor-driven particle systems, and creative landing page centerpieces. - **When NOT to use**: Simple 2.5D card til"
     }
   },
-  "design": {
+  "muse-design": {
     "3d": {
       "heading": "3d — Interactive 3D Web Scenes, Spline & Asset Optimization",
       "anchors": [
@@ -2282,7 +2282,7 @@
       "text": "- Approved UX flows / page inventory - Content inventory (what copy/assets exist vs TBD) - Priority per block (goal of the page) - Device targets Wireframe set (grayscale, no styling): annotated blocks with content priority, layout intent per section, responsive notes, and a content plan per block. Explicit approval gate before hi-fi. 1. One page at a time; restate its single goal. 2. Place blocks in grayscale: nav, "
     }
   },
-  "paidads": {
+  "muse-paidads": {
     "audit": {
       "heading": "audit — Account audit: structure, tracking, creative, budget — findings with evidence.",
       "anchors": [
@@ -2452,7 +2452,7 @@
       "text": "- Video assets or production plan (hook < 5s) - Objective (awareness vs consideration vs conversion) - Audience and placement strategy - CPV vs conversion bid model Campaign plan: formats (skippable, non-skippable, shorts, discovery), audience strategy (custom segments, remarketing, in-market), hook-first creative brief per video, bid model per objective, and the measurement split (view-through vs click-through). 1. "
     }
   },
-  "seo": {
+  "muse-seo": {
     "aeo": {
       "heading": "aeo — AEO/GEO: entity clarity, extractable facts, and AI-citability testing.",
       "anchors": [
@@ -2566,7 +2566,7 @@
       "text": "- Domain(s) and staging vs production URLs - Search Console (or equivalent) access/export - Platform (server, CMS, framework) — determines fix path - Known symptoms (pages not indexed, wrong URLs ranking) - Default stack: Screaming Frog, open-seo tools, RustySEO, PageSpeed Insights (or proprietary equivalent). Technical findings doc: crawl report, index-coverage issues with causes, canonical/robots/sitemap correction"
     }
   },
-  "webdev": {
+  "muse-webdev": {
     "accessibility": {
       "heading": "webdev:accessibility — WCAG 2.2 AA Auditing, Engineering & Remediation",
       "anchors": [
@@ -2823,7 +2823,7 @@
       "heading": "realtime-bus — Distributed WebSockets & Server-Sent Events Engine",
       "anchors": [
         "> Council Lead: Sol (Product Architect & Full-Stack Automator)",
-        "> Tooling: bun skills/agency-delivery/webdev/scripts/realtime-bus.ts",
+        "> Tooling: bun skills/agency-delivery/muse-webdev/scripts/realtime-bus.ts",
         "> Mode Command: /webdev realtime-bus",
         "> Standards: Cloudflare Durable Objects / Redis Pub/Sub, Monotonic Sequence IDs, 45s…",
         "⚡ Purpose & Problem Statement",
@@ -2831,7 +2831,7 @@
         "However, naive WebSocket implementations suffer from silent connection dropouts,…",
         "The webdev:realtime-bus engine provides a distributed pub/sub backplane across Cloudflare…"
       ],
-      "text": "> **Council Lead**: **Sol** (Product Architect & Full-Stack Automator) > **Tooling**: `bun skills/agency-delivery/webdev/scripts/realtime-bus.ts` > **Mode Command**: `/webdev realtime-bus` > **Standards**: Cloudflare Durable Objects / Redis Pub/Sub, Monotonic Sequence IDs, 45s Heartbeat Pruning, Sub-50ms Fanout SLA --- Modern collaborative web apps, live agent streaming, real-time dashboards, and multiplayer canvases"
+      "text": "> **Council Lead**: **Sol** (Product Architect & Full-Stack Automator) > **Tooling**: `bun skills/agency-delivery/muse-webdev/scripts/realtime-bus.ts` > **Mode Command**: `/webdev realtime-bus` > **Standards**: Cloudflare Durable Objects / Redis Pub/Sub, Monotonic Sequence IDs, 45s Heartbeat Pruning, Sub-50ms Fanout SLA --- Modern collaborative web apps, live agent streaming, real-time dashboards, and multiplayer can"
     },
     "security-headers": {
       "heading": "Security Headers",
@@ -2890,7 +2890,7 @@
       "text": "This reference codifies three critical technical safeguards for agency web engineering: 1. **Subprocess Zombie & Port Locking Sanitizer (`EADDRINUSE`)**: Safely detects and terminates dangling child processes before launching development servers. 2. **Package Typosquatting & Hallucination Guard**: Audits requested npm/bun dependencies against hallucinated names and malicious packages before installation. 3. **SSR Hyd"
     }
   },
-  "mobile": {
+  "muse-mobile": {
     "android": {
       "heading": "android — Android: Jetpack Compose, Material 3, Play Store release discipline.",
       "anchors": [
@@ -2990,7 +2990,7 @@
       "text": "- Existing web app (framework, routes, data sources) - Offline expectations (full offline? read-only cache? offline-first?) - Install surfaces targeted (mobile home screen, desktop) - Push needs (web push opt-in strategy) An installable PWA: valid manifest, service worker with an explicit caching strategy per route/asset class, offline fallback page, install prompts, and (optionally) web push. 1. Audit the app: route"
     }
   },
-  "smm": {
+  "muse-smm": {
     "analytics": {
       "heading": "analytics — Analytics: platform metrics, reporting, and the iteration loop.",
       "anchors": [
@@ -3174,7 +3174,7 @@
       "text": "- Account state: follower count, posting history, niche, Premium status (free / Premium / Premium+) - Goal: audience growth, authority/IP building, lead generation, or direct monetization - Niche and the reader's \"job to be done\" (what the audience is trying to accomplish) - Capacity: posts per day, minutes per day for engagement - Current baselines: impressions, engagement rate, bookmark rate, follower net-growth (f"
     }
   },
-  "content": {
+  "muse-content": {
     "audit": {
       "heading": "audit — content audit mode",
       "anchors": [
@@ -3291,7 +3291,7 @@
       "heading": "podcast — AI Audio Showrunner & Dialogue Synthesis Engine",
       "anchors": [
         "> Council Lead: Jasper (Creative Technologist & Growth Mastermind) & Crew (Client Delivery…",
-        "> Tooling: bun skills/agency-delivery/content/scripts/podcast-showrunner.ts",
+        "> Tooling: bun skills/agency-delivery/muse-content/scripts/podcast-showrunner.ts",
         "> Mode Command: /content podcast",
         "> Standards: Broadcast Audio (-16.0 LUFS), SSML Prosody, 18-Token Standalone Quotability…",
         "🎙️ Purpose & Problem Statement",
@@ -3299,7 +3299,7 @@
         "However, manual podcast scripting, balancing host dynamics, and post-production show notes…",
         "The content:podcast engine automates the generation of dialectical multi-host audio…"
       ],
-      "text": "> **Council Lead**: **Jasper** (Creative Technologist & Growth Mastermind) & **Crew** (Client Delivery Specialist) > **Tooling**: `bun skills/agency-delivery/content/scripts/podcast-showrunner.ts` > **Mode Command**: `/content podcast` > **Standards**: Broadcast Audio (-16.0 LUFS), SSML Prosody, 18-Token Standalone Quotability Gate --- Agency clients demand high-engagement audio thought leadership and technical debat"
+      "text": "> **Council Lead**: **Jasper** (Creative Technologist & Growth Mastermind) & **Crew** (Client Delivery Specialist) > **Tooling**: `bun skills/agency-delivery/muse-content/scripts/podcast-showrunner.ts` > **Mode Command**: `/content podcast` > **Standards**: Broadcast Audio (-16.0 LUFS), SSML Prosody, 18-Token Standalone Quotability Gate --- Agency clients demand high-engagement audio thought leadership and technical "
     },
     "thumbnails": {
       "heading": "content:thumbnails — High-CTR YouTube Thumbnail Generation & Prompt Engineering",
@@ -3372,7 +3372,7 @@
       "text": "Jasper Creative Division high-converting Video Sales Letter (VSL) script architecture for B2B tech, SaaS, high-ticket services, and productized agencies. --- Every Video Sales Letter script authored under this skill must satisfy four core engineering and conversion invariants: ### VSL-001: The 3-Second Retention Law & Pattern Interrupt - **Tri-Layer Hook**: Hook the viewer simultaneously across three distinct cogniti"
     }
   },
-  "analytics": {
+  "muse-analytics": {
     "attribution": {
       "heading": "attribution — Attribution: channel contribution with honest limits, not last-click alone.",
       "anchors": [
@@ -3393,13 +3393,13 @@
         "> Operating Role: Nexus (Technical Director) & Jasper (Growth Mastermind)",
         "> Direct Triggers: \"attribution graph\", \"shapley value\", \"multi-touch attribution\",…",
         "> Core Directives: ATB-001 through ATB-004",
-        "> Primary Tooling: skills/agency-delivery/analytics/scripts/attribution-graph.ts",
+        "> Primary Tooling: skills/agency-delivery/muse-analytics/scripts/attribution-graph.ts",
         "The attribution-graph mode eliminates single-touch bias (first-click / last-click) and…",
         "By combining cooperative game theory (Shapley Value formulation), cross-device identity…",
         "The 4 Core Invariants (ATB-001 – ATB-004)",
         "RawTouchpoints[\"Raw Multi-Device Touchpoints<br/>(Cookies, UTMs, Clicks, Forms)\"] -->…"
       ],
-      "text": "> **Operating Role**: Nexus (Technical Director) & Jasper (Growth Mastermind) > **Direct Triggers**: \"attribution graph\", \"shapley value\", \"multi-touch attribution\", \"identity stitching\", \"cross-device attribution\", \"haircut deduplication\", \"budget reallocation advisor\" > **Core Directives**: ATB-001 through ATB-004 > **Primary Tooling**: `skills/agency-delivery/analytics/scripts/attribution-graph.ts` The `attributio"
+      "text": "> **Operating Role**: Nexus (Technical Director) & Jasper (Growth Mastermind) > **Direct Triggers**: \"attribution graph\", \"shapley value\", \"multi-touch attribution\", \"identity stitching\", \"cross-device attribution\", \"haircut deduplication\", \"budget reallocation advisor\" > **Core Directives**: ATB-001 through ATB-004 > **Primary Tooling**: `skills/agency-delivery/muse-analytics/scripts/attribution-graph.ts` The `attri"
     },
     "audit": {
       "heading": "audit — analytics audit mode",
@@ -3486,7 +3486,7 @@
       "text": "- Questions the data must answer and their decisions - Platform (GA4, GTM, product analytics) and access - Key user actions across the funnel - Consent/privacy requirements (GDPR/CCPA) - Default stack: GA4 plus PostHog/Openpanel for product events, warehouse BigQuery/ClickHouse; else any event collector plus a SQL warehouse. A tracking plan: a table of events with parameters, trigger conditions, owning funnel step, a"
     }
   },
-  "automation": {
+  "muse-automation": {
     "agents": {
       "heading": "agents — Agents: bounded tool-using agents with guardrails and traceability.",
       "anchors": [
@@ -3642,7 +3642,7 @@
       "text": "- The manual process step by step, with time/error cost - Trigger events and systems involved - Owner and the success metric - Failure modes and what should happen on error - Default stack: self-hosted n8n as orchestrator (or current automation platform); secrets in Bitwarden (or current secret store). A working automation: a trigger, the ordered steps (with mappings), failure/retry handling, an owner, and a runbook "
     }
   },
-  "devops": {
+  "muse-devops": {
     "audit": {
       "heading": "audit — devops audit mode",
       "anchors": [
@@ -3717,7 +3717,7 @@
       "heading": "edge-mesh — Distributed Cloudflare Workers Anycast Routing Mesh",
       "anchors": [
         "> Council Lead: Sol (Product Architect & Full-Stack Automator)",
-        "> Tooling: bun skills/agency-delivery/devops/scripts/edge-mesh.ts",
+        "> Tooling: bun skills/agency-delivery/muse-devops/scripts/edge-mesh.ts",
         "> Mode Command: /devops edge-mesh",
         "> Standards: Geographic Anycast Proximity, Edge SWR Caching ($\\ge 90\\%$), Sub-500ms…",
         "🌐 Purpose & Problem Statement",
@@ -3725,7 +3725,7 @@
         "Furthermore, regional cloud outages result in downtime if traffic cannot be automatically…",
         "The devops:edge-mesh engine models and scaffolds a distributed Anycast routing mesh across…"
       ],
-      "text": "> **Council Lead**: **Sol** (Product Architect & Full-Stack Automator) > **Tooling**: `bun skills/agency-delivery/devops/scripts/edge-mesh.ts` > **Mode Command**: `/devops edge-mesh` > **Standards**: Geographic Anycast Proximity, Edge SWR Caching ($\\ge 90\\%$), Sub-500ms Failover, Declarative IaC Manifests --- Global software users and AI agent workloads experience high latency when routed to centralized backend serve"
+      "text": "> **Council Lead**: **Sol** (Product Architect & Full-Stack Automator) > **Tooling**: `bun skills/agency-delivery/muse-devops/scripts/edge-mesh.ts` > **Mode Command**: `/devops edge-mesh` > **Standards**: Geographic Anycast Proximity, Edge SWR Caching ($\\ge 90\\%$), Sub-500ms Failover, Declarative IaC Manifests --- Global software users and AI agent workloads experience high latency when routed to centralized backend "
     },
     "hosting": {
       "heading": "hosting — Hosting: reproducible, reversible deployment on the simplest viable target.",
@@ -3798,7 +3798,7 @@
       "text": "- Assets to protect (data, systems, keys) - Current exposure (public endpoints, roles, deps) - Compliance requirements (GDPR/SOC2/PCI) - Threat model: what an attacker wants A hardening plan applied: least-privilege roles, security headers (CSP, HSTS, etc.), secrets in a manager, dependency updates, network rules, and audit logging — with before/after evidence. 1. Model the threats: what an attacker would target and "
     }
   },
-  "ops": {
+  "muse-ops": {
     "audit": {
       "heading": "audit — ops audit mode",
       "anchors": [
@@ -4024,7 +4024,7 @@
       "text": "- Active vendors/subcontractors/freelancers and what they were hired to do - Spend per vendor and the contract/MSA terms - Service level / delivery expectations and recent outcomes - Tooling subscriptions and what each contributes A vendor scorecard (reliability, quality, speed, cost, SLA compliance), a spend view by categorized spend, and a consolidation/exit recommendation per vendor — with the tools rationalized a"
     }
   },
-  "growth": {
+  "muse-growth": {
     "affiliates-referrals": {
       "heading": "growth:affiliates-referrals — Partner Programs & Viral Referral Architectures",
       "anchors": [
@@ -4169,7 +4169,7 @@
       "heading": "programmatic-cro — Multi-Armed Bandit Dynamic Optimization Engine",
       "anchors": [
         "> Council Lead: Jasper (Creative Technologist & Growth Mastermind) & Nexus (Technical…",
-        "> Tooling: bun skills/agency-delivery/growth/scripts/bandit-cro.ts",
+        "> Tooling: bun skills/agency-delivery/muse-growth/scripts/bandit-cro.ts",
         "> Mode Command: /growth programmatic-cro",
         "> Standards: Bayesian Thompson Sampling, Zero-CLS Fences ($CLS \\le 0.05$), Statistical…",
         "🎯 Purpose & Problem Statement",
@@ -4177,7 +4177,7 @@
         "Furthermore, ad hoc client-side testing scripts frequently inject severe Cumulative Layout…",
         "The growth:programmatic-cro engine deploys Bayesian Multi-Armed Bandit (MAB) Thompson…"
       ],
-      "text": "> **Council Lead**: **Jasper** (Creative Technologist & Growth Mastermind) & **Nexus** (Technical Director & Review Head) > **Tooling**: `bun skills/agency-delivery/growth/scripts/bandit-cro.ts` > **Mode Command**: `/growth programmatic-cro` > **Standards**: Bayesian Thompson Sampling, Zero-CLS Fences ($CLS \\le 0.05$), Statistical Significance ($P \\ge 95\\%$) --- Traditional static A/B testing wastes marketing budget "
+      "text": "> **Council Lead**: **Jasper** (Creative Technologist & Growth Mastermind) & **Nexus** (Technical Director & Review Head) > **Tooling**: `bun skills/agency-delivery/muse-growth/scripts/bandit-cro.ts` > **Mode Command**: `/growth programmatic-cro` > **Standards**: Bayesian Thompson Sampling, Zero-CLS Fences ($CLS \\le 0.05$), Statistical Significance ($P \\ge 95\\%$) --- Traditional static A/B testing wastes marketing bu"
     },
     "referral": {
       "heading": "referral — Referral, affiliate, and co-marketing growth programs.",
@@ -4222,7 +4222,7 @@
       "text": "> **Operating Role**: Jasper (Agency Council Creative Technologist & Growth Mastermind) > **Direct Triggers**: \"viral loop\", \"viral coefficient\", \"k factor\", \"referral loop\", \"viral mechanics\", \"cycle time compression\", \"invitation rate\", \"viral growth model\", \"k-factor calculator\" > **Core Directives**: VIR-001 through VIR-004 The `viral` mode establishes Jasper's mathematical Viral Loop and Referral Engine. It form"
     }
   },
-  "qa-launch": {
+  "muse-qa-launch": {
     "audit": {
       "heading": "audit — qa-launch audit mode",
       "anchors": [
@@ -4243,13 +4243,13 @@
         "> Operating Role: Nexus (Technical Director & Review Head — The Quality Gate)",
         "> Direct Triggers: \"chaos test\", \"fault injection\", \"resilience testing\", \"latency…",
         "> Core Directives: CHS-001 through CHS-004",
-        "> Primary Tooling: skills/agency-delivery/qa-launch/scripts/chaos-runner.ts",
+        "> Primary Tooling: skills/agency-delivery/muse-qa-launch/scripts/chaos-runner.ts",
         "The chaos mode enforces Nexus's mandatory resilience verification before any release goes…",
         "Production systems never fail cleanly in isolation—they suffer network latency jitter,…",
         "The chaos-runner actively injects synthetic failure states into mock and staging…",
         "The 4 Core Invariants (CHS-001 – CHS-004)"
       ],
-      "text": "> **Operating Role**: Nexus (Technical Director & Review Head — The Quality Gate) > **Direct Triggers**: \"chaos test\", \"fault injection\", \"resilience testing\", \"latency jitter\", \"upstream blackout\", \"service drop\", \"database throttling\", \"connection exhaustion\", \"zero data loss audit\" > **Core Directives**: CHS-001 through CHS-004 > **Primary Tooling**: `skills/agency-delivery/qa-launch/scripts/chaos-runner.ts` The `"
+      "text": "> **Operating Role**: Nexus (Technical Director & Review Head — The Quality Gate) > **Direct Triggers**: \"chaos test\", \"fault injection\", \"resilience testing\", \"latency jitter\", \"upstream blackout\", \"service drop\", \"database throttling\", \"connection exhaustion\", \"zero data loss audit\" > **Core Directives**: CHS-001 through CHS-004 > **Primary Tooling**: `skills/agency-delivery/muse-qa-launch/scripts/chaos-runner.ts` "
     },
     "e2e": {
       "heading": "e2e — Synthetic User Journey & Headless Playwright Smoke Suite",
@@ -4364,7 +4364,7 @@
       "text": "> **Operating Role**: Nexus (Technical Director & Review Head — The Quality Gate) > **Direct Triggers**: \"core web vitals\", \"inp audit\", \"cls layout shift\", \"lcp optimization\", \"web font founc\", \"vitals guard\", \"rum budget\", \"sub-200ms inp\", \"vitals check\" > **Core Directives**: VIT-001 through VIT-004 The `vitals` mode enforces Nexus's uncompromising Core Web Vitals quality gate across Interaction to Next Paint (INP"
     }
   },
-  "client-comms": {
+  "muse-client-comms": {
     "audit": {
       "heading": "audit — client-comms audit mode",
       "anchors": [
@@ -4397,7 +4397,7 @@
       "heading": "executive-pulse — Autonomous C-Suite Weekly Briefing Generator",
       "anchors": [
         "> Council Lead: Crew (Client Delivery Specialist) & Jasper (Creative Technologist &…",
-        "> Tooling: bun skills/agency-delivery/client-comms/scripts/executive-pulse.ts",
+        "> Tooling: bun skills/agency-delivery/muse-client-comms/scripts/executive-pulse.ts",
         "> Mode Command: /client-comms executive-pulse",
         "> Standards: Layman Impact Translation (Zero Jargon), Velocity & Runway Tracking, 48h Risk…",
         "💼 Purpose & Problem Statement",
@@ -4405,7 +4405,7 @@
         "When engineers communicate using internal acronyms (e.g.",
         "ORM, mTLS, SWR, DAG), C-suite executives struggle to perceive actual business ROI, leading…"
       ],
-      "text": "> **Council Lead**: **Crew** (Client Delivery Specialist) & **Jasper** (Creative Technologist & Copywriting Lead) > **Tooling**: `bun skills/agency-delivery/client-comms/scripts/executive-pulse.ts` > **Mode Command**: `/client-comms executive-pulse` > **Standards**: Layman Impact Translation (Zero Jargon), Velocity & Runway Tracking, 48h Risk Radar, Print-Ready HTML/PDF --- Agency clients and enterprise stakeholders "
+      "text": "> **Council Lead**: **Crew** (Client Delivery Specialist) & **Jasper** (Creative Technologist & Copywriting Lead) > **Tooling**: `bun skills/agency-delivery/muse-client-comms/scripts/executive-pulse.ts` > **Mode Command**: `/client-comms executive-pulse` > **Standards**: Layman Impact Translation (Zero Jargon), Velocity & Runway Tracking, 48h Risk Radar, Print-Ready HTML/PDF --- Agency clients and enterprise stakehol"
     },
     "factual-reporting": {
       "heading": "factual-reporting — Factual Daily, Sprint & Milestone Progress Reporting",
@@ -4506,7 +4506,7 @@
       "text": "- What shipped since last update, what is in flight, blockers and owners - Git log or PR summaries from the release period - Upcoming milestones and client review dates - Client's preferred channel (Slack, email, Loom, or Looker Studio dashboard) 1. **Client Status Report**: Executive summary in client language: outcomes shipped, in-flight focus, blocked items (with single clear need), and upcoming milestone dates. 2"
     }
   },
-  "gtm": {
+  "muse-gtm": {
     "audit": {
       "heading": "audit — gtm audit mode",
       "anchors": [
@@ -4634,7 +4634,7 @@
       "text": "- Lead or account list with available fields — default: score on fit signals present, mark missing fields as unscored, proceed. - ICP and the conversion event being optimized (reply, meeting, close). - Any historical conversion data — default: none; use equal-weighted fit plus intent, state it. - Default stack: spreadsheet log for the scored list where available, else a markdown table. A ranked lead list with scores,"
     }
   },
-  "incident-response": {
+  "muse-incident-response": {
     "audit": {
       "heading": "audit — incident-response audit mode",
       "anchors": [
@@ -4706,7 +4706,7 @@
       "text": "Default stack: self-hosted status page + Docker logs + Cloudflare analytics (fallbacks: any uptime monitor, `docker logs --tail`, any traffic graph). - What is broken, who is affected, when it started (defaults: assume user-facing until proven otherwise; start time = first report minus 10 min, marked assumption) - Blast radius estimate: % users, revenue paths, regions (default: worst plausible, narrow down with evide"
     }
   },
-  "database": {
+  "muse-database": {
     "analytical": {
       "heading": "analytical — Analytical query modes (columnar/DuckDB), autoscaling, and zero-downtime migrations (Neon/Supabase).",
       "anchors": [
@@ -4890,7 +4890,7 @@
       "text": "Default stack: Qdrant as the dedicated vector store (named for user's stack), with `pgvector` as the in-Postgres fallback when you already live in Postgres and volume is modest. Defaults: HNSW index, cosine for normalized embeddings, payload filters applied as prefilter scalar conditions, exact search (`SearchParams.exact = true`) for upfront recall verification. Tool-independent — the mechanisms are the same in any "
     }
   },
-  "telegram": {
+  "muse-telegram": {
     "approve": {
       "heading": "approve — Pause a long-running task and wait for Telegram button approval.",
       "anchors": [
@@ -4990,7 +4990,7 @@
       "text": "Operating Division: **Sol (Product Architect & Full-Stack Automator)** Zero-dependency, production-grade Telegram webhook ingress infrastructure with timing-safe header verification, replay protection, deduplication fences, and sub-200ms asynchronous event dispatching. --- ### Invariants: - **WBK-001 (Pure-Runtime Webhook Listener & Health Probe)**: Zero-dependency Node.js/Bun HTTP listener with `/webhook` receiver, "
     }
   },
-  "research": {
+  "muse-research": {
     "audit": {
       "heading": "audit — Source and citation audit of a research artifact.",
       "anchors": [
@@ -5062,7 +5062,7 @@
       "text": "- The decision the research serves (fix, validate, prioritize, name, segment). - The product/audience and the gap that triggered it. - Constraints: budget, timeline, access to users, NDA. - Default stack: screener + calls/notes via any meeting/note tool; surveys via a free form tool; synthesis in a shared doc. Solo operator: same, one practitioner owns the study end-to-end. Match the method to the goal — never defaul"
     }
   },
-  "sales-enablement": {
+  "muse-sales-enablement": {
     "audit": {
       "heading": "audit — Audit sales-enablement assets for buyer truth and consistency.",
       "anchors": [
@@ -5134,7 +5134,7 @@
       "text": "- The buyer, stages, and the offers/demos the team sells. - Real deal history (win/loss, calls, objections). - Team size and rep experience. A playbook: the sale stages, per-stage scripts and asks, disqualify rules, pitch paths by buyer type, and objection callouts — so every rep sells the same honest story. 1. Map the sale: stages from first contact to close, with the ask at each. 2. Capture real deal history: what "
     }
   },
-  "retain": {
+  "muse-retain": {
     "audit": {
       "heading": "audit — retain audit mode",
       "anchors": [
@@ -5404,7 +5404,7 @@
       "text": "> **Operating Role**: Nexus (Technical Director) & Sol (Product Architect) > **Direct Triggers**: \"zero trust\", \"spiffe\", \"spire\", \"subagent attestation\", \"mtls\", \"capability scope\", \"least privilege\", \"tamper evident audit\" > **Core Directives**: ZTR-001 through ZTR-004 > **Primary Tooling**: `skills/quality-review/muse-security/scripts/zero-trust.ts` The `zero-trust` mode establishes cryptographic identity attestat"
     }
   },
-  "accounts": {
+  "muse-accounts": {
     "audit": {
       "heading": "audit — Comprehensive financial hygiene, revenue leakage detection, and cost optimization.",
       "anchors": [
@@ -5423,7 +5423,7 @@
       "heading": "billing-engine — Sovereign Usage-Based Metering & Automated Dunning Engine",
       "anchors": [
         "> Council Lead: Crew (Client Delivery Specialist) & Sol (Product Architect & Full-Stack…",
-        "> Tooling: bun skills/agency-delivery/accounts/scripts/metering-engine.ts",
+        "> Tooling: bun skills/agency-delivery/muse-accounts/scripts/metering-engine.ts",
         "> Mode Command: /accounts billing-engine",
         "> Standards: SHA-256 Idempotency, Graduated Tiered Pricing, Automated Circuit Breakers,…",
         "💰 Purpose & Problem Statement",
@@ -5431,7 +5431,7 @@
         "However, ad hoc billing pipelines suffer from duplicate event ingestion (double-billing),…",
         "The accounts:billing-engine automates sovereign, idempotent telemetry ingestion,…"
       ],
-      "text": "> **Council Lead**: **Crew** (Client Delivery Specialist) & **Sol** (Product Architect & Full-Stack Automator) > **Tooling**: `bun skills/agency-delivery/accounts/scripts/metering-engine.ts` > **Mode Command**: `/accounts billing-engine` > **Standards**: SHA-256 Idempotency, Graduated Tiered Pricing, Automated Circuit Breakers, Stripe Tax Sync, 3-Tier Dunning ($\\ge 70\\%$ Recovery) --- Modern software agencies and Saa"
+      "text": "> **Council Lead**: **Crew** (Client Delivery Specialist) & **Sol** (Product Architect & Full-Stack Automator) > **Tooling**: `bun skills/agency-delivery/muse-accounts/scripts/metering-engine.ts` > **Mode Command**: `/accounts billing-engine` > **Standards**: SHA-256 Idempotency, Graduated Tiered Pricing, Automated Circuit Breakers, Stripe Tax Sync, 3-Tier Dunning ($\\ge 70\\%$ Recovery) --- Modern software agencies an"
     },
     "bookkeeping": {
       "heading": "bookkeeping — Chart of Accounts, double-entry classification, and monthly closing.",
@@ -5532,7 +5532,7 @@
       "text": "- Statutory tax compliance for agency services and client digital products (distilling cross-border rules from `openaccountants`). - Place of supply, export zero-rating, Letter of Undertaking (LUT), and B2B reverse charge mechanisms. - International and domestic contractor compliance (Form W-9, Form W-8BEN, 1099-NEC, TDS). A cross-border digital service tax decision matrix, compliant export invoice disclaimer text, a"
     }
   },
-  "brand": {
+  "muse-brand": {
     "accounts-access": {
       "heading": "brand:accounts-access — Client Credentials & Logins Intake Workflow",
       "anchors": [
@@ -5679,7 +5679,7 @@
         "Multimodal brand narrative genesis, founder archetype synthesis, OKLCH visual color…",
         "Transforms raw client intake and founder origin stories into a cohesive, defensible brand…",
         "Council Lead: Jasper (Creative Technologist & Growth Mastermind)",
-        "Tooling: skills/agency-delivery/brand/scripts/story-engine.ts",
+        "Tooling: skills/agency-delivery/muse-brand/scripts/story-engine.ts",
         "Triggers & Scope",
         "Invocation Triggers: \"brand genesis\", \"story engine\", \"founder story\", \"brand narrative\",…",
         "Brand name, founder name, industry vertical, and target ICP.",
@@ -5688,7 +5688,7 @@
       "text": "Multimodal brand narrative genesis, founder archetype synthesis, OKLCH visual color resonance, tagline and elevator pitch matrices, and brand voice constitution linting. Transforms raw client intake and founder origin stories into a cohesive, defensible brand identity with zero AI-slop and verifiable emotional resonance. Council Lead: **Jasper** (Creative Technologist & Growth Mastermind) Tooling: `skills/agency-deli"
     }
   },
-  "crm": {
+  "muse-crm": {
     "abandon": {
       "heading": "abandon — Cart, Browse & Checkout Abandonment Recovery Engine",
       "anchors": [

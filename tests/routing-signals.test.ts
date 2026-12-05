@@ -6,7 +6,7 @@ import { getSkillModeCommands, getSkills } from "../scripts/export-commands";
 
 const REPO_ROOT = join(import.meta.dir, "..");
 const SIGNALS = JSON.parse(
-  readFileSync(join(REPO_ROOT, "skills/context-orchestration/secretary/references/routing-signals.json"), "utf8"),
+  readFileSync(join(REPO_ROOT, "skills/context-orchestration/muse-secretary/references/routing-signals.json"), "utf8"),
 ) as {
   councilLeads: Record<string, string>;
   defaultModes: Record<string, string>;

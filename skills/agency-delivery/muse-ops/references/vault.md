@@ -87,13 +87,13 @@ Run the vault boundary audit across all client repositories:
 
 ```bash
 # Verify workspace isolation and detect cross-client bleed
-bun skills/agency-delivery/ops/scripts/multi-client.ts --verify-boundary ~/Projects/clients/acme-corp
+bun skills/agency-delivery/muse-ops/scripts/multi-client.ts --verify-boundary ~/Projects/clients/acme-corp
 
 # Audit environment URLs and staging leakage
-bun skills/agency-delivery/ops/scripts/multi-client.ts --check-urls ~/Projects/clients/acme-corp --env prod
+bun skills/agency-delivery/muse-ops/scripts/multi-client.ts --check-urls ~/Projects/clients/acme-corp --env prod
 
 # Validate asset naming hygiene
-bun skills/agency-delivery/ops/scripts/multi-client.ts --audit-assets ~/Projects/clients/acme-corp/creative
+bun skills/agency-delivery/muse-ops/scripts/multi-client.ts --audit-assets ~/Projects/clients/acme-corp/creative
 ```
 
 ---

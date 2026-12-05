@@ -116,16 +116,16 @@ Run Crew's ROAS attribution and pacing calculator CLI:
 
 ```bash
 # 1. Calculate Marketing Efficiency Ratio (MER) and Blended CAC
-bun skills/agency-delivery/paidads/scripts/roas-calculator.ts --calc-mer --revenue 45000 --spend 10000 --customers 250 --json
+bun skills/agency-delivery/muse-paidads/scripts/roas-calculator.ts --calc-mer --revenue 45000 --spend 10000 --customers 250 --json
 
 # 2. Triangulate multi-channel ROAS with platform haircut discounts
-bun skills/agency-delivery/paidads/scripts/roas-calculator.ts --triangulate-roas --meta-spend 5000 --meta-roas 3.8 --google-spend 3500 --google-roas 4.2 --tiktok-spend 1500 --tiktok-roas 2.9 --total-rev 42000 --json
+bun skills/agency-delivery/muse-paidads/scripts/roas-calculator.ts --triangulate-roas --meta-spend 5000 --meta-roas 3.8 --google-spend 3500 --google-roas 4.2 --tiktok-spend 1500 --tiktok-roas 2.9 --total-rev 42000 --json
 
 # 3. Audit ad spend configuration file against ROAS-001 through ROAS-004
-bun skills/agency-delivery/paidads/scripts/roas-calculator.ts --audit-spend ad-spend-config.json --json
+bun skills/agency-delivery/muse-paidads/scripts/roas-calculator.ts --audit-spend ad-spend-config.json --json
 
 # 4. Scaffold budget pacing schedule with 4-tier scaling gates
-bun skills/agency-delivery/paidads/scripts/roas-calculator.ts --scaffold-pacing --budget 25000 --target-mer 4.5 --output .agents/artifacts/ad-pacing-schedule.md
+bun skills/agency-delivery/muse-paidads/scripts/roas-calculator.ts --scaffold-pacing --budget 25000 --target-mer 4.5 --output .agents/artifacts/ad-pacing-schedule.md
 ```
 
 ---

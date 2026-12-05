@@ -192,17 +192,17 @@ The `webdev` CLI includes automated generators and auditors for the hydration po
 
 ```bash
 # Generate anti-FOUC blocking script tag
-bun skills/agency-delivery/webdev/scripts/webdev.ts --anti-fouc-scaffold
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --anti-fouc-scaffold
 
 # Generate zero-CLS font metric override for custom font
-bun skills/agency-delivery/webdev/scripts/webdev.ts --font-metric-override Inter Arial
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --font-metric-override Inter Arial
 
 # Generate clean print stylesheet
-bun skills/agency-delivery/webdev/scripts/webdev.ts --print-css-scaffold
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --print-css-scaffold
 
 # Generate sticky anchor offset rule
-bun skills/agency-delivery/webdev/scripts/webdev.ts --anchor-offset-scaffold 5rem
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --anchor-offset-scaffold 5rem
 
 # Audit target project directory for hydration and polish standards (0-100 score)
-bun skills/agency-delivery/webdev/scripts/webdev.ts --polish-audit ./my-app
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --polish-audit ./my-app
 ```

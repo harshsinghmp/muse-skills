@@ -54,7 +54,7 @@ const REPO_ROOT = resolve(SCRIPT_DIR, "../../..");
 function resolveTemplatesDir(): string {
   const sibling = join(SCRIPT_DIR, "../updateagents/templates");
   if (existsSync(sibling)) return sibling;
-  const fromRepo = join(REPO_ROOT, "skills/core-engine/updateagents/templates");
+  const fromRepo = join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates");
   if (existsSync(fromRepo)) return fromRepo;
   const legacy = join(REPO_ROOT, "updateagents/templates");
   if (existsSync(legacy)) return legacy;
@@ -63,7 +63,7 @@ function resolveTemplatesDir(): string {
 const TEMPLATES_DIR = resolveTemplatesDir();
 
 function installAgentExcludes(targetDir: string): boolean {
-  const script = join(REPO_ROOT, "skills/core-engine/updateagents/scripts/updateagents.ts");
+  const script = join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/updateagents.ts");
   if (!existsSync(script)) return false;
   const result = spawnSync("bun", [script, targetDir, "--install-excludes"], { encoding: "utf8" });
   return result.status === 0;

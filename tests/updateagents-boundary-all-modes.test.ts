@@ -11,7 +11,7 @@ import { join } from "node:path";
  */
 
 const REPO_ROOT = join(import.meta.dir, "..");
-const UPDATEAGENTS_SCRIPT = join(REPO_ROOT, "skills/core-engine/updateagents/scripts/updateagents.ts");
+const UPDATEAGENTS_SCRIPT = join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/updateagents.ts");
 const TEST_SANDBOX = join("/tmp", `ua-allmodes-${Date.now()}`);
 // Built at runtime so the repository's own sanitizer never treats this test
 // fixture as a real synthetic artifact and rewrites it.

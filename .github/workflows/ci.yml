@@ -125,7 +125,7 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           set -euo pipefail
-          bash -n skills/reflection-maintenance/clean-system-cache/scripts/clean-cache.sh
+          bash -n skills/reflection-maintenance/muse-clean-system-cache/scripts/clean-cache.sh
           bun test tests/clean-system-cache.test.ts
 
       # End-to-end Windows path: the PowerShell discovery helper (matchers,
@@ -388,8 +388,8 @@ jobs:
 
       - name: Lifecycle and lockfile supply-chain audit
         run: |
-          bun skills/quality-review/code-review/scripts/code-review.ts --audit-edr-safety .
-          bun skills/quality-review/code-review/scripts/code-review.ts --audit-lockfile .
+          bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-edr-safety .
+          bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-lockfile .
 
   landing-gate:
     name: landing-gate

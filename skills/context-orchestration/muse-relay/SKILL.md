@@ -11,8 +11,8 @@ platforms: [macos, linux, windows]
 category: context-orchestration
 metadata:
   skill_orchestration:
-    pre: ["context-anchor"]
-    optional: ["coupling-router", "dead-letter"]
+    pre: ["muse-context-anchor"]
+    optional: ["muse-coupling-router", "muse-dead-letter"]
   category: context-orchestration
   priority: 6
   aliases: ["handoff","agent-handoff","subagent-handoff","context-packet","resume","where-were-we","relay"]

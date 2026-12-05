@@ -139,7 +139,7 @@ Run Sol's Expo scaffolding, configuration audit, and deep link verification CLI 
 
 ```bash
 # 1. Scaffold a fresh Expo project structure
-bun skills/agency-delivery/mobile/scripts/expo-scaffold.ts \
+bun skills/agency-delivery/muse-mobile/scripts/expo-scaffold.ts \
   --scaffold-app \
   --name "Nova App" \
   --slug "nova-app" \
@@ -149,12 +149,12 @@ bun skills/agency-delivery/mobile/scripts/expo-scaffold.ts \
   --json
 
 # 2. Audit an existing app directory or app.json against EXP-001 - EXP-004
-bun skills/agency-delivery/mobile/scripts/expo-scaffold.ts \
+bun skills/agency-delivery/muse-mobile/scripts/expo-scaffold.ts \
   --audit-app ./apps/nova-app \
   --json
 
 # 3. Verify deep links, universal links, and Android app links
-bun skills/agency-delivery/mobile/scripts/expo-scaffold.ts \
+bun skills/agency-delivery/muse-mobile/scripts/expo-scaffold.ts \
   --verify-deep-links ./apps/nova-app/app.json \
   --json
 ```

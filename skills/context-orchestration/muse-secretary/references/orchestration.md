@@ -157,7 +157,7 @@ flowchart TD
   W3 --> W4["Wave 4 (Nexus)<br>Hardening Audit & Secret Scan"]
 ```
 
-- **Short-Circuit Invariant**: If any wave fails tests or review, all downstream dependent waves are automatically marked `SKIP` and routed to **`dead-letter`** (`skills/quality-review/dead-letter/`).
+- **Short-Circuit Invariant**: If any wave fails tests or review, all downstream dependent waves are automatically marked `SKIP` and routed to **`dead-letter`** (`skills/quality-review/muse-dead-letter/`).
 
 ---
 
@@ -167,10 +167,10 @@ Secretary **never** duplicates the responsibilities of companion skills. It dele
 
 | Responsibility | Delegated Canonical Skill | Command / Protocol |
 | :--- | :--- | :--- |
-| **Coupling & File Locking** | `coupling-router` | `bun skills/context-orchestration/coupling-router/scripts/worktree-lease.ts` |
+| **Coupling & File Locking** | `coupling-router` | `bun skills/context-orchestration/muse-coupling-router/scripts/worktree-lease.ts` |
 | **Failure Sweeping** | `dead-letter` | Route to `dead-letter/references/sweep-protocol.md` |
-| **Context Hygiene & Hashing** | `updateagents` | `bun skills/core-engine/updateagents/scripts/updateagents.ts --check` |
-| **Milestone Archiving** | `updateagents` | `bun skills/core-engine/updateagents/scripts/updateagents.ts --archive-sprints` |
+| **Context Hygiene & Hashing** | `updateagents` | `bun skills/core-engine/muse-updateagents/scripts/updateagents.ts --check` |
+| **Milestone Archiving** | `updateagents` | `bun skills/core-engine/muse-updateagents/scripts/updateagents.ts --archive-sprints` |
 | **Adversarial Hardening** | `gauntlet-loop` | "The Bar is the Whole Trick" blind critique |
 | **Multi-Client Isolation** | `ops:multi-client` | Sub-app workspace air-gapping rules |
 | **Persistent Claim Ledger** | `evidence-ledger` | Append to `.agents/context/evidence-ledger.md` |
@@ -222,20 +222,20 @@ When multiple specialized autonomous agents collaborate concurrently (e.g. backe
 
 ```bash
 # Acquire lease
-bun skills/context-orchestration/secretary/scripts/secretary.ts [path] --lease-acquire "agent-sol:src/api/auth.ts,src/models/user.ts"
+bun skills/context-orchestration/muse-secretary/scripts/secretary.ts [path] --lease-acquire "agent-sol:src/api/auth.ts,src/models/user.ts"
 
 # Check active leases
-bun skills/context-orchestration/secretary/scripts/secretary.ts [path] --lease-status
+bun skills/context-orchestration/muse-secretary/scripts/secretary.ts [path] --lease-status
 
 # Release lease on completion
-bun skills/context-orchestration/secretary/scripts/secretary.ts [path] --lease-release "agent-sol"
+bun skills/context-orchestration/muse-secretary/scripts/secretary.ts [path] --lease-release "agent-sol"
 ```
 
 ### B. Typed Inter-Agent Handoff Verification (`--verify-handoff`)
 When Agent A completes a phase (e.g. database schema) and hands over to Agent B (e.g. API frontend), it produces an immutable, cryptographically verifiable `HandoffPacket`:
 
 ```bash
-bun skills/context-orchestration/secretary/scripts/secretary.ts [path] --verify-handoff packet.json
+bun skills/context-orchestration/muse-secretary/scripts/secretary.ts [path] --verify-handoff packet.json
 ```
 
 Required invariants:

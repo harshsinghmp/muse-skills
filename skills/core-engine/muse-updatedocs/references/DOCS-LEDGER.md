@@ -96,34 +96,34 @@ releaseTag           latest tag the ledger observed / the tag passed to --releas
 
 ```bash
 # Catch up every code change since the last documented point
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --ledger
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --ledger
 
 # Same, machine-readable
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --catch-up --json
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --catch-up --json
 
 # CI gate: fail when points are pending or HEAD moved past the watermark
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --check-points
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --check-points
 
 # Advance only when fully documented
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --checkpoint
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --checkpoint
 
 # Mark a manual audience coverage (phrase heuristic too strict)
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --mark DP-0007 --audience user --docs CHANGELOG.md
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --mark DP-0007 --audience user --docs CHANGELOG.md
 
 # Mark complete points as shipped in a release
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --release v1.2.0
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --release v1.2.0
 
 # Human-facing what's new
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --whats-new --audience user
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --whats-new --audience user
 
 # Write managed blocks (surgical, idempotent, never rewrites history)
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --write-changelog --write-client-changelog
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --write-changelog --write-client-changelog
 
 # Print optional harness-memory hints (never writes .memory/)
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --ledger --memory-hint
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --ledger --memory-hint
 
 # Auto-capture every commit as a point (idempotent post-commit hook)
-bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --install-hook
+bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --install-hook
 ```
 
 ### Flags
@@ -182,7 +182,7 @@ Both writers are idempotent and history-preserving:
 `updateagents` owns `.agents/context/`. After the agent-facing docs for a point are complete, it consumes the ledger:
 
 ```bash
-bun skills/core-engine/updateagents/scripts/updateagents.ts . --docs-backlog
+bun skills/core-engine/muse-updateagents/scripts/updateagents.ts . --docs-backlog
 ```
 
 - Reads `.docs-ledger.json` from `agentWatermark.point` forward.

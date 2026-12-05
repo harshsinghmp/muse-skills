@@ -93,7 +93,7 @@ Delivery is not complete until verified by receipts:
 
 ```bash
 # 1. Scaffold a new productized SKU in the operations catalog
-bun skills/agency-delivery/ops/scripts/sku-packager.ts \
+bun skills/agency-delivery/muse-ops/scripts/sku-packager.ts \
   --scaffold-sku \
   --name "AI Lead Engine" \
   --category "ai-automation" \
@@ -102,19 +102,19 @@ bun skills/agency-delivery/ops/scripts/sku-packager.ts \
   --price 7500
 
 # 2. Triangulate value-based pricing from client ROI and agency direct cost
-bun skills/agency-delivery/ops/scripts/sku-packager.ts \
+bun skills/agency-delivery/muse-ops/scripts/sku-packager.ts \
   --calc-pricing \
   --value 120000 \
   --cost 2000
 
 # 3. Generate a client-ready SOW and intake questionnaire
-bun skills/agency-delivery/ops/scripts/sku-packager.ts \
+bun skills/agency-delivery/muse-ops/scripts/sku-packager.ts \
   --generate-sow \
   --name "Aria Visual Builder" \
   --client "Vanguard Media"
 
 # 4. Verify deliverable receipts for milestone sign-off
-bun skills/agency-delivery/ops/scripts/sku-packager.ts \
+bun skills/agency-delivery/muse-ops/scripts/sku-packager.ts \
   --verify-milestone \
   --sku sku.json \
   --receipts receipts.json

@@ -60,22 +60,22 @@ The `webdev` CLI includes tools to generate anti-FOUC theme hydrators, zero-CLS 
 
 ```bash
 # Generate inline blocking script for root <head> to eliminate theme flickering
-bun skills/agency-delivery/webdev/scripts/webdev.ts --anti-fouc-scaffold
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --anti-fouc-scaffold
 
 # Generate @font-face fallback metric overrides to prevent Cumulative Layout Shift
-bun skills/agency-delivery/webdev/scripts/webdev.ts --font-metric-override Inter Arial
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --font-metric-override Inter Arial
 
 # Generate ink-safe print-to-PDF stylesheet
-bun skills/agency-delivery/webdev/scripts/webdev.ts --print-css-scaffold
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --print-css-scaffold
 
 # Generate sticky navigation anchor scroll offset rule
-bun skills/agency-delivery/webdev/scripts/webdev.ts --anchor-offset-scaffold 5rem
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --anchor-offset-scaffold 5rem
 
 # Audit project directory for front-end polish standards (0-100 score)
-bun skills/agency-delivery/webdev/scripts/webdev.ts --polish-audit ./my-app
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --polish-audit ./my-app
 
 # Scaffold complete hydration & polish suite into target project
-bun skills/agency-delivery/webdev/scripts/webdev.ts --scaffold-polish-suite ./my-app
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --scaffold-polish-suite ./my-app
 ```
 
 ## Technical Resilience Suite
@@ -84,16 +84,16 @@ The `webdev` CLI includes utilities to prevent subprocess zombie port-locking, d
 
 ```bash
 # Probe dev ports (3000, 4321, 5173, 8080) for active occupancy
-bun skills/agency-delivery/webdev/scripts/webdev.ts --port-check
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --port-check
 
 # Release occupied dev port by cleanly terminating orphaned zombie processes
-bun skills/agency-delivery/webdev/scripts/webdev.ts --port-clean 3000
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --port-clean 3000
 
 # Verify package safety against hallucinated or typosquatted package names
-bun skills/agency-delivery/webdev/scripts/webdev.ts --verify-package drizzle-orm
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --verify-package drizzle-orm
 
 # Scan codebase for unquarantined top-level browser globals (window, localStorage)
-bun skills/agency-delivery/webdev/scripts/webdev.ts --ssr-boundary-scan ./src
+bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --ssr-boundary-scan ./src
 ```
 
 ## How it works

@@ -26,7 +26,7 @@ Analyzes the last N commits using structured delimiters:
 - Emits structured JSON or human-readable statistics.
 
 ```bash
-bun skills/core-engine/git/scripts/pr-convention-miner.ts --mine [path] [--limit 100]
+bun skills/core-engine/muse-git/scripts/pr-convention-miner.ts --mine [path] [--limit 100]
 ```
 
 ### Operation 2: Guideline Synthesis (`--synthesize`)
@@ -35,7 +35,7 @@ Generates actionable documentation (e.g. for `AGENTS.md`, `CONTRIBUTING.md`, or 
 - Generates team-specific rules for autonomous agents.
 
 ```bash
-bun skills/core-engine/git/scripts/pr-convention-miner.ts --synthesize [path] [--output conventions.md]
+bun skills/core-engine/muse-git/scripts/pr-convention-miner.ts --synthesize [path] [--output conventions.md]
 ```
 
 ### Operation 3: Commit Message Auditing (`--audit-commit`)
@@ -45,5 +45,5 @@ Validates a candidate commit message before staging or committing:
 - Emits actionable suggestions for fixing non-conforming messages.
 
 ```bash
-bun skills/core-engine/git/scripts/pr-convention-miner.ts --audit-commit "feat(git): add convention miner"
+bun skills/core-engine/muse-git/scripts/pr-convention-miner.ts --audit-commit "feat(git): add convention miner"
 ```
