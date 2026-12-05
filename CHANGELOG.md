@@ -10,7 +10,7 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
-- **Biome schema version** (`biome.json`): the `$schema` URL now matches the installed 2.6.10 CLI, removing the schema-mismatch notice from every lint run.
+- **Biome schema version** (`biome.json`): the `$schema` URL now matches the installed 2.6.10 CLI, removing the schema-mismatch notice from every lint run. ([#549](https://github.com/harshsinghmp/muse-skills/pull/549))
 
 ### Fixed
 
