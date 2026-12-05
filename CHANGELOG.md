@@ -6,7 +6,7 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
-- **Published release body parity check** (`release:smoke`): the smoke now extracts the tag's section from `RELEASE_NOTES.md` and fails when the published GitHub body differs beyond trailing whitespace, so a workflow that appends generated notes can no longer ship unnoticed.
+- **Published release body parity check** (`release:smoke`): the smoke now extracts the tag's section from `RELEASE_NOTES.md` and fails when the published GitHub body differs beyond trailing whitespace, so a workflow that appends generated notes can no longer ship unnoticed. ([#547](https://github.com/harshsinghmp/muse-skills/pull/547))
 
 ### Fixed
 
