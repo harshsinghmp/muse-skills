@@ -144,7 +144,7 @@ saveState(state);
 // ── 1. Dependency freshness ──────────────────────────────────────────────────
 step(state, "deps", () => {
   console.log("Checking direct dependencies before creating the release branch…");
-  const result = Bun.spawnSync(["bun", "run", "check:deps"], {
+  const result = Bun.spawnSync(["bun", "run", "check:deps", "--strict"], {
     cwd: ROOT,
     stdout: "pipe",
     stderr: "pipe",
