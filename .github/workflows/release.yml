@@ -149,7 +149,9 @@ jobs:
       - name: Create GitHub release
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
         with:
-          generate_release_notes: true
+          # The curated RELEASE_NOTES.md section is the whole body; generated
+          # notes would append a raw PR list and duplicate the compare link.
+          generate_release_notes: false
           tag_name: ${{ steps.target.outputs.tag }}
           name: "muse-skills v${{ steps.version.outputs.VERSION }}"
           body_path: release-body.md
