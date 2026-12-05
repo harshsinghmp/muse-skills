@@ -149,6 +149,14 @@ describe("CI and supply-chain hardening (#395)", () => {
     expect(release).toContain("^v[0-9]+\\.[0-9]+\\.[0-9]+$");
   });
 
+  test("release publishes only the curated body", () => {
+    const release = read(".github/workflows/release.yml");
+    expect(release).toContain("body_path: release-body.md");
+    expect(release).toContain("generate_release_notes: false");
+    expect(release).not.toContain("generate_release_notes: true");
+    expect(read("scripts/release-smoke.ts")).toContain("checkReleaseBodyParity");
+  });
+
   test("one authoritative lockfile and a latest-tracked runtime dependency", () => {
     expect(fs.existsSync(path.join(REPO_ROOT, "bun.lock"))).toBe(true);
     expect(fs.existsSync(path.join(REPO_ROOT, "package-lock.json"))).toBe(false);
