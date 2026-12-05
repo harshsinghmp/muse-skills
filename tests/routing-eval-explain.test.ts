@@ -66,7 +66,12 @@ function failureById(id: string): RoutingFailure {
 }
 
 function runEval(args: string[]): { status: number | null; output: string } {
-  const result = spawnSync("bun", ["scripts/eval-routing.ts", ...args], { cwd: REPO_ROOT, encoding: "utf8" });
+  const { FORCE_COLOR: _forceColor, ...env } = process.env;
+  const result = spawnSync("bun", ["scripts/eval-routing.ts", ...args], {
+    cwd: REPO_ROOT,
+    encoding: "utf8",
+    env: { ...env, NO_COLOR: "1" },
+  });
   return { status: result.status, output: `${result.stdout ?? ""}${result.stderr ?? ""}` };
 }
 
