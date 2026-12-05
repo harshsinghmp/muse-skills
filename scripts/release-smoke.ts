@@ -3,9 +3,10 @@
  * release-smoke — verify a published release is installable and reproducible.
  *
  * Checks: tag exists, tag commit matches the release checksum asset, the
- * installer default ref matches the package version, the release is public, and
- * — the part that matters to a user — this exact tag installs into a sandbox
- * and passes the portable doctor.
+ * published body matches the curated RELEASE_NOTES.md section, the installer
+ * default ref matches the package version, the release is public, and — the
+ * part that matters to a user — this exact tag installs into a sandbox and
+ * passes the portable doctor.
  *
  * Usage:
  *   bun scripts/release-smoke.ts [tag]
@@ -27,6 +28,113 @@ function run(command: string, args: string[]) {
 function fail(message: string): never {
   console.error(`❌ release smoke failed: ${message}`);
   process.exit(1);
+}
+
+/**
+ * Extract the curated section for one version from RELEASE_NOTES.md using the
+ * same boundaries as the Release workflow: a `# ` heading containing
+ * "Muse Skills vX.Y.Z " starts the section, and the next `# ` heading
+ * containing "Muse Skills " ends it. Trailing blank lines and `---` rules are
+ * dropped exactly as the workflow does before publishing.
+ */
+export function extractReleaseSection(notes: string, version: string): string {
+  const marker = `Muse Skills ${version} `;
+  const section: string[] = [];
+  let capturing = false;
+  for (const line of notes.split(/\r?\n/)) {
+    if (line.startsWith("# ") && line.includes("Muse Skills ")) {
+      if (capturing) break;
+      if (line.includes(marker)) capturing = true;
+    }
+    if (capturing) section.push(line);
+  }
+  while (section.length > 0) {
+    const last = section[section.length - 1].trim();
+    if (last !== "" && last !== "---") break;
+    section.pop();
+  }
+  return section.join("\n");
+}
+
+/**
+ * Normalize a release body the way `diff -u -Z` does: ignore CRLF, trailing
+ * whitespace on each line, and trailing blank lines. Everything else is
+ * significant — a generated PR list or a second compare link must fail.
+ */
+export function normalizeReleaseBody(body: string): string {
+  return body
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .map((line) => line.replace(/[ \t]+$/, ""))
+    .join("\n")
+    .replace(/\n+$/, "");
+}
+
+export function compareReleaseBodies(expected: string, published: string): { ok: boolean; reason: string } {
+  const want = normalizeReleaseBody(expected);
+  const got = normalizeReleaseBody(published);
+  if (want === got) return { ok: true, reason: "published body matches the curated section" };
+
+  const wantLines = want.split("\n");
+  const gotLines = got.split("\n");
+  let line = 1;
+  while (line <= Math.min(wantLines.length, gotLines.length) && wantLines[line - 1] === gotLines[line - 1]) {
+    line++;
+  }
+
+  if (line > wantLines.length) {
+    const extra = gotLines.slice(wantLines.length).find((value) => value.trim() !== "");
+    return {
+      ok: false,
+      reason: `published body has ${gotLines.length - wantLines.length} extra line(s) after the curated section${
+        extra ? `, starting with ${JSON.stringify(extra)}` : ""
+      }`,
+    };
+  }
+  if (line > gotLines.length) {
+    const missing = wantLines.slice(gotLines.length).find((value) => value.trim() !== "");
+    return {
+      ok: false,
+      reason: `published body ends ${wantLines.length - gotLines.length} line(s) early${
+        missing ? `, missing ${JSON.stringify(missing)}` : ""
+      }`,
+    };
+  }
+  return {
+    ok: false,
+    reason: `first difference at line ${line}: expected ${JSON.stringify(
+      wantLines[line - 1],
+    )}, published ${JSON.stringify(gotLines[line - 1])}`,
+  };
+}
+
+export interface ReleaseBodyCheck {
+  ok: boolean;
+  status: string;
+  reason: string;
+}
+
+/**
+ * Historical tags predate RELEASE_NOTES.md, so a missing section is a skip
+ * rather than a failure. A present section must match the published body.
+ */
+export function checkReleaseBodyParity(notes: string, version: string, published: string): ReleaseBodyCheck {
+  const expected = extractReleaseSection(notes, version);
+  if (expected === "") {
+    return {
+      ok: true,
+      status: "no curated section in RELEASE_NOTES.md (skipped)",
+      reason: "",
+    };
+  }
+  const comparison = compareReleaseBodies(expected, published);
+  return comparison.ok
+    ? { ok: true, status: `matches RELEASE_NOTES.md ${version} section`, reason: "" }
+    : {
+        ok: false,
+        status: "published body differs from RELEASE_NOTES.md",
+        reason: comparison.reason,
+      };
 }
 
 export function installSmoke(): { version: string; destinations: number; skills: number } {
@@ -84,7 +192,7 @@ function main(): void {
   if (tagCommit.code !== 0) fail(`tag ${tag} is not present locally: ${tagCommit.err.trim()}`);
   const commit = tagCommit.out.trim();
 
-  const release = run("gh", ["release", "view", tag, "--json", "tagName,isDraft,isPrerelease,assets,url"]);
+  const release = run("gh", ["release", "view", tag, "--json", "tagName,isDraft,isPrerelease,assets,url,body"]);
   if (release.code !== 0) fail(`GitHub release ${tag} not found: ${release.err.trim()}`);
   let releaseData: {
     tagName: string;
@@ -92,6 +200,7 @@ function main(): void {
     isPrerelease: boolean;
     assets: Array<{ name: string }>;
     url: string;
+    body: string;
   };
   try {
     releaseData = JSON.parse(release.out);
@@ -101,6 +210,20 @@ function main(): void {
   if (releaseData.isDraft) fail(`release ${tag} is still a draft`);
   if (!releaseData.assets.some((asset) => asset.name === "checksums.txt")) {
     fail(`release ${tag} has no checksums.txt asset`);
+  }
+
+  // The published body must be exactly the curated section. This catches a
+  // workflow that still appends GitHub's generated PR list and compare link.
+  const bodyCheck = checkReleaseBodyParity(
+    readFileSync(join(REPO_ROOT, "RELEASE_NOTES.md"), "utf8"),
+    tag,
+    releaseData.body,
+  );
+  if (!bodyCheck.ok) {
+    fail(
+      `${bodyCheck.status} — ${bodyCheck.reason}\n` +
+        "   The Release workflow must publish body_path with generate_release_notes: false.",
+    );
   }
 
   const checksums = run("gh", ["release", "download", tag, "--pattern", "checksums.txt", "--output", "-"]);
@@ -137,6 +260,7 @@ function main(): void {
       `✅ release smoke passed`,
       `   tag:      ${tag} (${commit.slice(0, 12)})`,
       `   release:  ${releaseData.url}`,
+      `   body:     ${bodyCheck.status}`,
       `   asset:    checksums.txt (source-commit verified)`,
       `   installer default: latest release (fallback ${tag})`,
       `   install smoke: ${installed.skills} skills, ${installed.destinations} harness destinations, doctor green (${installed.version})`,
