@@ -1,3 +1,33 @@
+# 🏛️ Muse Skills v8.10.1 — Releases That Verify Themselves
+
+**Release date:** 2026-12-05 · **Channel:** stable · **Tag:** `v8.10.1`
+
+The release pipeline now publishes exactly the curated announcement and checks the live result. A workflow setting had appended GitHub's generated PR list and a duplicate compare link to v8.10.0; that is fixed on both branches, and `release:smoke` now fails on any body drift. No skill behavior changes.
+
+## 🛠️ What's Changed
+### 🐛 Fixes
+- Publish only the curated release body by setting `generate_release_notes: false` alongside `body_path` by @harshsinghmp in #546, #548
+- Verify the published body against the curated `RELEASE_NOTES.md` section, with 14 new tests by @harshsinghmp in #547
+
+### 🏗️ Infrastructure
+- Bump `github/codeql-action/upload-sarif` from 4.39.4 to 4.39.5 by @harshsinghmp via Dependabot in #535
+- Align the Biome config schema with the installed 2.6.10 CLI by @harshsinghmp in #549
+
+## 📊 Verification
+| Check | Result |
+| :--- | :--- |
+| Automated tests | 965 pass, 0 fail (83 files) |
+| Published-body parity | v8.10.0 body matches the curated section |
+| Release repair dispatch | run 47490307005 succeeded |
+| Secret scan | 0 findings |
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v8.10.0...v8.10.1
+
+### 🚀 Install
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
 # 🏛️ Muse Skills v8.10.0 — Less Residue, More Proof
 
 **Release date:** 2026-12-04 · **Channel:** stable · **Tag:** `v8.10.0`
