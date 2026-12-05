@@ -5,7 +5,7 @@ The agency operations department head: one skill, sixteen modes — onboarding, 
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill ops
+npx skills add harshsinghmp/muse-skills --skill muse-ops
 ```
 
 ## Use

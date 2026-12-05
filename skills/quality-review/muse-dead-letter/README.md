@@ -22,7 +22,7 @@ Install via `npx skills` shorthand:
 
 ```bash
 # Recommended shorthand
-npx skills add harshsinghmp/muse-skills --skill dead-letter
+npx skills add harshsinghmp/muse-skills --skill muse-dead-letter
 ```
 
 *(Direct URL syntax `npx skills add https://github.com/harshsinghmp/muse-skills/tree/main/skills/quality-review/muse-dead-letter` is also supported).*

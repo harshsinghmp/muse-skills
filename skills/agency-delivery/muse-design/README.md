@@ -5,7 +5,7 @@ The design department head: one skill, sixteen modes — ui, ux, wireframe, logo
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill design
+npx skills add harshsinghmp/muse-skills --skill muse-design
 ```
 
 ## Use

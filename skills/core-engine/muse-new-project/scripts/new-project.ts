@@ -45,18 +45,18 @@ import {
   detectAgentTemplateProfile,
   readConfiguredAgentName,
   renderAgentsTemplate,
-} from "../../updateagents/scripts/agents-template";
-import { scaffoldGitHubAssets } from "../../updateagents/scripts/github-scaffold";
+} from "../../muse-updateagents/scripts/agents-template";
+import { scaffoldGitHubAssets } from "../../muse-updateagents/scripts/github-scaffold";
 
-// Template source of truth located in updateagents/templates/
+// Template source of truth located in muse-updateagents/templates/
 const SCRIPT_DIR = resolve(import.meta.dir, "..");
 const REPO_ROOT = resolve(SCRIPT_DIR, "../../..");
 function resolveTemplatesDir(): string {
-  const sibling = join(SCRIPT_DIR, "../updateagents/templates");
+  const sibling = join(SCRIPT_DIR, "../muse-updateagents/templates");
   if (existsSync(sibling)) return sibling;
   const fromRepo = join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates");
   if (existsSync(fromRepo)) return fromRepo;
-  const legacy = join(REPO_ROOT, "updateagents/templates");
+  const legacy = join(REPO_ROOT, "muse-updateagents/templates");
   if (existsSync(legacy)) return legacy;
   return sibling;
 }

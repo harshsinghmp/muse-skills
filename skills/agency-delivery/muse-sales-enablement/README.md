@@ -8,4 +8,4 @@ Sales assets that help a client's team win deals: outcome-led demo scripts, hone
 - **playbook** — sale stages, scripts, disqualify rules, and pitch paths.
 - **audit** — audit existing assets for buyer truth and consistency.
 
-Install: `npx skills add harshsinghmp/muse-skills --skill sales-enablement`
+Install: `npx skills add harshsinghmp/muse-skills --skill muse-sales-enablement`

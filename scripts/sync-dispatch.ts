@@ -318,7 +318,9 @@ if (import.meta.main) {
       );
       process.exit(1);
     } else {
-      console.log("✅ muse-secretary/references/dispatch.md is in perfect sync with skills.json and reference directories.");
+      console.log(
+        "✅ muse-secretary/references/dispatch.md is in perfect sync with skills.json and reference directories.",
+      );
       process.exit(0);
     }
   }

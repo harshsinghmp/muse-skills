@@ -385,4 +385,4 @@ docker pull acme/api:2.4.1
 
 - 🌳 [Branching, Commits & Release Matrix](references/branching-and-release-matrix.md) — SemVer rules and release branch flow
 - 📦 [Monorepo Tagging & Pre-Release Sanitization Protocol](references/monorepo-and-sanitization.md) — scoped tags and pre-release hygiene
-- 📜 [Changelog Policy & High-Signal Craft Standard](../updatedocs/references/CHANGELOG-POLICY.md) — changelog entry rules
+- 📜 [Changelog Policy & High-Signal Craft Standard](../muse-updatedocs/references/CHANGELOG-POLICY.md) — changelog entry rules

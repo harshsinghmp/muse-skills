@@ -14,7 +14,7 @@
 
 ```bash
 # Install humanize skill directly
-npx skills add harshsinghmp/muse-skills --skill humanize
+npx skills add harshsinghmp/muse-skills --skill muse-humanize
 
 ```
 

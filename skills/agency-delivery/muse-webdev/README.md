@@ -5,7 +5,7 @@ The web engineering department head: one skill across twenty-three modes — fro
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill webdev
+npx skills add harshsinghmp/muse-skills --skill muse-webdev
 ```
 
 ## Use

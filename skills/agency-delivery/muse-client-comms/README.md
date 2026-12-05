@@ -5,7 +5,7 @@ The client communication department head: one skill across ten modes — status,
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill client-comms
+npx skills add harshsinghmp/muse-skills --skill muse-client-comms
 ```
 
 ## Use

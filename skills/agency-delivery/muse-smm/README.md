@@ -5,7 +5,7 @@ The organic social department head: one skill, thirteen modes — strategy, cale
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill smm
+npx skills add harshsinghmp/muse-skills --skill muse-smm
 ```
 
 ## Use

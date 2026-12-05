@@ -64,7 +64,7 @@ Execute this skill when:
 
 ### Anti-Triggers
 Do NOT use this skill when:
-- Conducting long-term quarterly strategy retreats (use [`periodic-retreat`](../periodic-retreat/SKILL.md)).
+- Conducting long-term quarterly strategy retreats (use [`muse-periodic-retreat`](../muse-periodic-retreat/SKILL.md)).
 - Triaging an active P0 production incident or system breach (use [`incident-response`](../../agency-delivery/incident-response/SKILL.md)).
 - Executing routine pull-request code reviews (use [`code-review`](../../quality-review/code-review/SKILL.md)).
 

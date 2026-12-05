@@ -23,7 +23,7 @@ Agencies fail when controllable engineering execution collides with chaotic exte
 ## ⚡ Installation
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill coach
+npx skills add harshsinghmp/muse-skills --skill muse-coach
 ```
 
 ---

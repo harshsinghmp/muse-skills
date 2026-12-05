@@ -5,7 +5,7 @@ The pre-launch quality gate: one skill, ten modes — matrix, functional, perfor
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill qa-launch
+npx skills add harshsinghmp/muse-skills --skill muse-qa-launch
 ```
 
 ## Use

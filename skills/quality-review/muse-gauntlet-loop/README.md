@@ -26,7 +26,7 @@ Autonomous agents frequently fail during iterative refinement in three catastrop
 ## ⚡ Installation
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill gauntlet-loop
+npx skills add harshsinghmp/muse-skills --skill muse-gauntlet-loop
 ```
 
 ---

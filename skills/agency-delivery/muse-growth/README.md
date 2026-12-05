@@ -5,7 +5,7 @@ The strategy and scaling department head: one skill across fourteen modes — po
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill growth
+npx skills add harshsinghmp/muse-skills --skill muse-growth
 ```
 
 ## Use

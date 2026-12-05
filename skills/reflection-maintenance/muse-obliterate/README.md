@@ -20,7 +20,7 @@ It is careful about two things:
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill obliterate
+npx skills add harshsinghmp/muse-skills --skill muse-obliterate
 ```
 
 ## How to use it

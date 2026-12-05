@@ -155,11 +155,15 @@ export function installSmoke(): { version: string; destinations: number; skills:
     });
     if (setup.status !== 0) fail(`install into a clean sandbox failed: ${setup.stderr.trim() || setup.stdout.trim()}`);
 
-    const doctor = spawnSync("bun", [join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/doctor.ts"), "--json"], {
-      cwd: workspace,
-      encoding: "utf8",
-      env,
-    });
+    const doctor = spawnSync(
+      "bun",
+      [join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/doctor.ts"), "--json"],
+      {
+        cwd: workspace,
+        encoding: "utf8",
+        env,
+      },
+    );
     let report: {
       ok: boolean;
       version: string | null;

@@ -94,7 +94,7 @@ Scoped shortcuts (see `SKILL.md` Modes table): `triage`, `branch`, `pr`, `releas
 - 🕘 [Session-Linked Commit History](references/history.md)
 - 🩺 [Troubleshooting](references/TROUBLESHOOTING.md)
 - 🧾 [Run Report Template](references/report-template.md)
-- 📜 [Changelog Policy & High-Signal Craft Standard](../updatedocs/references/CHANGELOG-POLICY.md)
+- 📜 [Changelog Policy & High-Signal Craft Standard](../muse-updatedocs/references/CHANGELOG-POLICY.md)
 
 ---
 

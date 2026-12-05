@@ -9,7 +9,7 @@
 Install via `npx skills` shorthand:
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill pua
+npx skills add harshsinghmp/muse-skills --skill muse-pua
 ```
 
 *(Direct URL syntax `npx skills add https://github.com/harshsinghmp/muse-skills/tree/main/skills/quality-review/muse-pua` is also supported).*

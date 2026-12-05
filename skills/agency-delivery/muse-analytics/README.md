@@ -5,7 +5,7 @@ The data and analytics department head: one skill, eight modes — tracking, das
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill analytics
+npx skills add harshsinghmp/muse-skills --skill muse-analytics
 ```
 
 ## Use

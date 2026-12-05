@@ -27,7 +27,7 @@ As repositories evolve, documentation and memory banks decay:
 ## ⚡ Installation
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill audit
+npx skills add harshsinghmp/muse-skills --skill muse-audit
 ```
 
 ---

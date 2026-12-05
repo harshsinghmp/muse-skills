@@ -1,8 +1,8 @@
-# relay Skill
+# muse-relay Skill
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Type: Agent Skill](https://img.shields.io/badge/Type-Agent%20Skill-blue.svg?style=for-the-badge)](#)
-[![Triggers: /relay](https://img.shields.io/badge/Triggers-%2Frelay%20%7C%20%2Fresume-purple.svg?style=for-the-badge)](#)
+[![Triggers: /muse-relay](https://img.shields.io/badge/Triggers-%2Fmuse--relay%20%7C%20%2Fresume-purple.svg?style=for-the-badge)](#)
 
 Bidirectional agent handoff, session resumption, and ambient continuity engine. Resume previous agent sessions with strict directory-boundary matching and unanswered questions leading, generate structured outbound context packets before dispatching subagents, and keep an always-current live-state file so any new conversation continues prior work — even after abrupt endings, with no explicit handoff requested.
 
@@ -30,7 +30,7 @@ Install via `npx skills` shorthand:
 
 ```bash
 # Recommended shorthand
-npx skills add harshsinghmp/muse-skills --skill relay
+npx skills add harshsinghmp/muse-skills --skill muse-relay
 ```
 
 ---
@@ -47,7 +47,7 @@ npx skills add harshsinghmp/muse-skills --skill relay
 
 ### 2. Outbound Subagent Dispatch
 ```bash
-/relay
+/muse-relay
 "prepare a handoff for the subagent"
 "generate a handoff packet for backend auth refactor"
 "handoff this task to worker agent"

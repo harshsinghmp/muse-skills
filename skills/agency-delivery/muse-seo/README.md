@@ -5,7 +5,7 @@ The search department head: one skill, eight modes — technical, onpage, conten
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill seo
+npx skills add harshsinghmp/muse-skills --skill muse-seo
 ```
 
 ## Use

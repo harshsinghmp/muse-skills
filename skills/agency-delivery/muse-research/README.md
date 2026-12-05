@@ -7,4 +7,4 @@ Research for a client's product, market, and counterparties. Method-matched user
 - **entity-dossier** — hypothesis-forced due-diligence dossier: verdict, 12-month timeline, red flags, provenance audit.
 - **audit** — source/citation audit of any research artifact; BLOCK/REJECT/PROPOSE-DIFF findings.
 
-Install: `npx skills add harshsinghmp/muse-skills --skill research`
+Install: `npx skills add harshsinghmp/muse-skills --skill muse-research`

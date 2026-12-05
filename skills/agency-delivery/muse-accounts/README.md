@@ -28,7 +28,7 @@ bun skills/agency-delivery/muse-accounts/scripts/reconcile-gateways.ts
 
 ```bash
 # Install
-npx skills add harshsinghmp/muse-skills --skill accounts
+npx skills add harshsinghmp/muse-skills --skill muse-accounts
 
 # Then ask: invoicing "Send milestone 2 invoice to Acme Corp"
 ```

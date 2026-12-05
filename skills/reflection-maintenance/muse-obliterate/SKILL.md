@@ -61,7 +61,7 @@ Execute this skill when the user wants an application **gone**, not merely clean
 
 Do **NOT** use this skill for:
 
-- **Cache-only cleanup** — route to [`clean-system-cache`](../clean-system-cache/SKILL.md); it is safer and reversible by re-download.
+- **Cache-only cleanup** — route to [`muse-clean-system-cache`](../muse-clean-system-cache/SKILL.md); it is safer and reversible by re-download.
 - **System upgrades or package-manager repair** — use the distro's own tooling.
 - **Removing a library that other packages depend on** — the dependency guard must refuse it.
 - **Deleting data on mounted or external drives** (`/media`, `/mnt`, backups) — that is user data, not an install artifact; ask first.

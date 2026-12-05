@@ -5,7 +5,7 @@ Live incident command: one skill, five modes — triage, mitigate, communicate, 
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill incident-response
+npx skills add harshsinghmp/muse-skills --skill muse-incident-response
 ```
 
 ## Use

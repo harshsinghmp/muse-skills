@@ -10,7 +10,7 @@
 
 ```bash
 # Install this skill
-npx skills add harshsinghmp/muse-skills --skill refactor
+npx skills add harshsinghmp/muse-skills --skill muse-refactor
 
 ```
 

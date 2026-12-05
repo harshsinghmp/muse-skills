@@ -94,8 +94,8 @@ Loadable by topic; also routable as `/animate-<file>` commands (not separate rou
 ### Anti-Triggers
 
 - Building a *component* (toast, drawer, dropdown, command menu) rather than an animation → that is a UI-library decision, not motion.
-- Pure **layout/visual design** without motion → [`refactor`](../refactor/SKILL.md).
-- Extracting a **design system / design tokens** → [`design`](../design/SKILL.md).
+- Pure **layout/visual design** without motion → [`muse-refactor`](../muse-refactor/SKILL.md).
+- Extracting a **design system / design tokens** → [`muse-design`](../../agency-delivery/muse-design/SKILL.md).
 - Native mobile animation is **explicit-ask-only**; do not reach for `references/mobile.md` unless the user names a mobile platform.
 
 ---

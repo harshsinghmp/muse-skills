@@ -5,7 +5,7 @@ The content studio department head: one skill, fourteen modes — blog, copy, em
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill content
+npx skills add harshsinghmp/muse-skills --skill muse-content
 ```
 
 ## Use

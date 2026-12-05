@@ -28,7 +28,7 @@ Developer and designer workstations accumulate massive disk bloat over time:
 ## ⚡ Installation
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill clean-system-cache
+npx skills add harshsinghmp/muse-skills --skill muse-clean-system-cache
 ```
 
 ---

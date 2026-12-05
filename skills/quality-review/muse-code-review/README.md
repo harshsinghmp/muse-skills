@@ -24,7 +24,7 @@ Install via `npx skills` shorthand:
 
 ```bash
 # Recommended shorthand
-npx skills add harshsinghmp/muse-skills --skill code-review
+npx skills add harshsinghmp/muse-skills --skill muse-code-review
 ```
 
 *(Direct URL syntax `npx skills add https://github.com/harshsinghmp/muse-skills/tree/main/skills/quality-review/muse-code-review` is also supported).*

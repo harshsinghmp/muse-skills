@@ -23,7 +23,7 @@ Autonomous agents often suffer from **authority leakage** (executing unreviewed 
 ## ⚡ Installation
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill secretary
+npx skills add harshsinghmp/muse-skills --skill muse-secretary
 ```
 
 ---

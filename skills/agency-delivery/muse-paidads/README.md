@@ -5,7 +5,7 @@ The paid advertising department head: one skill, twelve channel, ops, and attrib
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill paidads
+npx skills add harshsinghmp/muse-skills --skill muse-paidads
 ```
 
 ## Use

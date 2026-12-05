@@ -5,7 +5,7 @@ The automation and AI services department head: one skill across eleven modes â€
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill automation
+npx skills add harshsinghmp/muse-skills --skill muse-automation
 ```
 
 ## Use

@@ -5,7 +5,7 @@ The post-delivery retention department head: one skill, ten modes — check-in, 
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill retain
+npx skills add harshsinghmp/muse-skills --skill muse-retain
 ```
 
 ## Use

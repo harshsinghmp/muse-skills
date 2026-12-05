@@ -25,7 +25,7 @@ Agencies add a second failure mode: **parallel client workstreams**. Parking one
 
 ```bash
 # Recommended shorthand
-npx skills add harshsinghmp/muse-skills --skill context-anchor
+npx skills add harshsinghmp/muse-skills --skill muse-context-anchor
 ```
 
 ---

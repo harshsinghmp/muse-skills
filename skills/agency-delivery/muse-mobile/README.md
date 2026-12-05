@@ -5,7 +5,7 @@ The mobile department head: one skill, seven modes — ios, android, cross, pwa,
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill mobile
+npx skills add harshsinghmp/muse-skills --skill muse-mobile
 ```
 
 ## Use

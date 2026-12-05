@@ -17,7 +17,7 @@ Customer relationship management and event-driven marketing flow engine: audienc
 
 ```bash
 # Install
-npx skills add harshsinghmp/muse-skills --skill crm
+npx skills add harshsinghmp/muse-skills --skill muse-crm
 
 # Then ask: onboard "Build 5-day welcome sequence for SaaS signups"
 # Then ask: abandon "Create 3-step abandoned cart recovery flow"

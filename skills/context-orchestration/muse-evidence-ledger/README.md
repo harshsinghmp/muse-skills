@@ -25,7 +25,7 @@ When your agency switches between 10+ client projects, no one can answer: *"What
 ## ⚡ Installation
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill evidence-ledger
+npx skills add harshsinghmp/muse-skills --skill muse-evidence-ledger
 ```
 
 ---

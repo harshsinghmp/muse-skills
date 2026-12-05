@@ -5,7 +5,7 @@ The outbound and developer GTM department head: one skill, nine modes — resear
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill gtm
+npx skills add harshsinghmp/muse-skills --skill muse-gtm
 ```
 
 ## Use

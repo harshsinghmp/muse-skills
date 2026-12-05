@@ -55,7 +55,7 @@ Execute this skill when:
 
 ### Anti-Triggers
 Do NOT use this skill when:
-- Conducting daily or weekly standup reflections (use [`coach`](../coach/SKILL.md)).
+- Conducting daily or weekly standup reflections (use [`muse-coach`](../muse-coach/SKILL.md)).
 - Debugging a localized performance bottleneck or test failure.
 
 ---

@@ -21,7 +21,7 @@ Grounded in the Emil Kowalski design-engineering bar (animations.dev): strong cu
 ## ⚡ Installation
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill animate
+npx skills add harshsinghmp/muse-skills --skill muse-animate
 ```
 
 ---

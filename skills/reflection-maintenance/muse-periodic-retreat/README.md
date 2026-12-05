@@ -21,7 +21,7 @@ Without recurring strategic pauses, software repositories and personal systems a
 ## ⚡ Installation
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill periodic-retreat
+npx skills add harshsinghmp/muse-skills --skill muse-periodic-retreat
 ```
 
 ---

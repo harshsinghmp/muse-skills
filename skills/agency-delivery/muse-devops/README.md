@@ -5,7 +5,7 @@ The infrastructure and reliability department head: one skill, eleven modes — 
 ## Install
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill devops
+npx skills add harshsinghmp/muse-skills --skill muse-devops
 ```
 
 ## Use

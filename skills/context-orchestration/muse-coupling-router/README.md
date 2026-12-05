@@ -21,7 +21,7 @@ When an orchestrator agent breaks a project into subtasks or loads multiple skil
 ## ⚡ Installation
 
 ```bash
-npx skills add harshsinghmp/muse-skills --skill coupling-router
+npx skills add harshsinghmp/muse-skills --skill muse-coupling-router
 ```
 
 ---

@@ -19,7 +19,7 @@ Client and brand lifecycle engine: comprehensive brand intake, autonomous web re
 
 ```bash
 # Install
-npx skills add harshsinghmp/muse-skills --skill brand
+npx skills add harshsinghmp/muse-skills --skill muse-brand
 
 # Then ask: intake "Onboard client Acme Corp"
 ```
