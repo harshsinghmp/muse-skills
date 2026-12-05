@@ -20,9 +20,9 @@ skills/<division>/<skill>/
 skills.json                  generated (version/description) ← sync_registry
 llms.txt                     generated  ← sync:surface
 README.md                    mixed: catalog rows generated, counts partly manual
-skills/context-orchestration/secretary/references/dispatch.md      generated ← sync-dispatch
-skills/context-orchestration/secretary/references/mode-signals.json generated ← sync-dispatch
-skills/context-orchestration/secretary/scripts/routing-defaults.ts  generated ← sync-dispatch
+skills/context-orchestration/muse-secretary/references/dispatch.md      generated ← sync-dispatch
+skills/context-orchestration/muse-secretary/references/mode-signals.json generated ← sync-dispatch
+skills/context-orchestration/muse-secretary/scripts/routing-defaults.ts  generated ← sync-dispatch
 routing-signals.json         generated ← sync:routing:signals
 routing-coverage.json        generated ← sync:routing:coverage
 routing-baseline.json        measured  ← sync:routing:baseline
@@ -104,13 +104,13 @@ This repository ships the skills that do its own work. Use them in this order ra
 
 | Step | Skill | Mode |
 | :--- | :--- | :--- |
-| Decide what the change even is | `secretary` | `dispatch` — read the directory, not a keyword |
-| Write or rewrite the mode playbook | `updateagents` | `skill-authoring` |
-| Sync docs and the ledger after behaviour changes | `updatedocs` | `audit`, `ledger` |
-| Branch, gate, PR, release | `git` | `branch`, `pr`, `release` |
-| Review the diff before merging | `code-review` | `diff` |
-| Check a change did not weaken tests | `code-review` | `triage-matrix` |
-| Ship a release | `git` | `release` (or `bun run release:cut`) |
+| Decide what the change even is | `muse-secretary` | `dispatch` — read the directory, not a keyword |
+| Write or rewrite the mode playbook | `muse-updateagents` | `skill-authoring` |
+| Sync docs and the ledger after behaviour changes | `muse-updatedocs` | `audit`, `ledger` |
+| Branch, gate, PR, release | `muse-git` | `branch`, `pr`, `release` |
+| Review the diff before merging | `muse-code-review` | `diff` |
+| Check a change did not weaken tests | `muse-code-review` | `triage-matrix` |
+| Ship a release | `muse-git` | `release` (or `bun run release:cut`) |
 
 ---
 
@@ -121,7 +121,7 @@ This repository ships the skills that do its own work. Use them in this order ra
 | `check:surface` — "15 file(s) drift" | generator ran before its input changed | run `bun run sync` then `bun run sync:surface`, in that order |
 | `check:routing:coverage` — stale | a mode was added/removed | `bun run sync:routing:coverage` |
 | `check:routing:docs` — README table | baseline moved | `bun run sync:routing:baseline` then `sync:routing:docs` |
-| `check:ledger` — points owing docs | commits without doc coverage | `updatedocs --ledger`, then `--mark` or write the docs |
+| `check:ledger` — points owing docs | commits without doc coverage | `muse-updatedocs --ledger`, then `--mark` or write the docs |
 | capability sweep — "documented nowhere" | a new script/asset has no README mention | name the file path in README, not just the command |
 | `check:install` — destination mismatch | a harness gained/lost a surface | `bun run sync:harness`, or fix `harness.json` |
 | routing matrix — a distribution dropped | the change altered scoring | improve it, or justify the baseline move in the PR diff |

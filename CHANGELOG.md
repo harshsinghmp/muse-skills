@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- **Skill namespace migration (`muse-*`)**: migrated all 45 non-prefixed skill directories, frontmatter `name` fields, `skills.json` entries, `llms.txt`, generated routing surfaces, and live consumers into the uniform `muse-*` namespace (alongside `muse-security`, 46 skills total) via `scripts/migrate-skill-names.ts` and `skills-migration.json`, preserving legacy bare names as aliases.
+
 ## [8.10.1] - 2026-12-05
 
 ### Added

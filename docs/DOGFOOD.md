@@ -32,8 +32,8 @@ External dogfooding specifically exercises three cross-boundary capabilities:
 | Capability | What It Exercises | Why Foreign Repositories Are Required |
 |:---|:---|:---|
 | **`/evidence brief` Context Switching** | Project-specific facts, decisions, and constraints | Requires 2+ distinct repositories with conflicting client states. |
-| **`context-anchor` Workstream Parking** | Clean context isolation during sudden interruptions | Simulates switching between unrelated client tasks without cross-polluting memory. |
-| **`coupling-router` Shared Lease** | File-lock arbitration across concurrent agent sessions | Requires multiple agent instances entering the same git working directory. |
+| **`muse-context-anchor` Workstream Parking** | Clean context isolation during sudden interruptions | Simulates switching between unrelated client tasks without cross-polluting memory. |
+| **`muse-coupling-router` Shared Lease** | File-lock arbitration across concurrent agent sessions | Requires multiple agent instances entering the same git working directory. |
 
 ---
 
@@ -41,25 +41,25 @@ External dogfooding specifically exercises three cross-boundary capabilities:
 
 Execute these 8 chronological steps on the target repository. A step **passes** only when the output artifact exists, complies with stated line/token budgets, and required zero manual correction.
 
-### Step 1: Baseline AI-Readiness Audit (`updateagents --audit`) — ~3 min
+### Step 1: Baseline AI-Readiness Audit (`muse-updateagents --audit`) — ~3 min
 
 ```bash
-bun <skills-dir>/updateagents/scripts/updateagents.ts --audit
+bun <skills-dir>/muse-updateagents/scripts/updateagents.ts --audit
 ```
 
 - **Expect**: An objective compliance score (typically <13/13 on foreign client repos) and a gap analysis.
 - **Pass Criteria**: Output accurately identifies missing assets (e.g., confirms missing `llms.txt` or `.mcp.json`).
 - **Follow-up**: Run `--scaffold` and re-audit. Verify assets are provisioned with **zero clobber** of existing client code.
 
-### Step 2: Instruction Synchronization (`updateagents`) — ~5 min
+### Step 2: Instruction Synchronization (`muse-updateagents`) — ~5 min
 
-Ask your agent: *"run updateagents"*.
+Ask your agent: *"run muse-updateagents"*.
 - **Expect**: A concise root `AGENTS.md` (<50 lines), an isolated `.agents/context/` pack, and a change summary.
 - **Pass Criteria**: Existing test suite passes, and `git diff` shows zero application code alterations.
 
 ### Step 3: Evidence Onboarding (`/evidence onboard`) — ~5 min
 
-Run `/evidence onboard` or invoke the `evidence-ledger` skill.
+Run `/evidence onboard` or invoke the `muse-evidence-ledger` skill.
 - **Expect**: `.agents/context/evidence-ledger.md` generated with `[IMPORTED]` entries mined from repository truth.
 - **Pass Criteria**: Zero invented claims; every imported entry maps to a verified file or commit in the target repository.
 
@@ -68,23 +68,23 @@ Run `/evidence onboard` or invoke the `evidence-ledger` skill.
 Record one real technical decision ("Selected Drizzle over Prisma due to cold start overhead") and one concrete milestone commitment.
 - **Pass Criteria**: Decision entry documents ≥2 alternatives considered; commitment carries an ISO deadline; evidence dashboard calculates health.
 
-### Step 5: Park & Switch Workstreams (`context-anchor`) — ~5 min
+### Step 5: Park & Switch Workstreams (`muse-context-anchor`) — ~5 min
 
 Park the active task under a slug (`/park auth-migration`), switch to a second trivial task, then resume (`/switch-task auth-migration`).
 - **Pass Criteria**: Resumption emits a ≤3-line re-entry summary; `workstream:` headers match; zero leakage from task B into task A.
 
-### Step 6: Ambient Session Continuity (`relay`) — ~5 min (Signature Test)
+### Step 6: Ambient Session Continuity (`muse-relay`) — ~5 min (Signature Test)
 
 **Kill the agent session mid-task** (force-close terminal or terminate process). Open a fresh terminal and launch an agent with zero prompt input.
 - **Expect**: The fresh agent automatically probes `HANDOFF.md`, parses live state, and emits a ≤5-line resumption block.
 - **Pass Criteria**: Agent resumes the exact interrupted task without asking the user what it was working on.
 
-### Step 7: Shared-Checkout Lease Protection (`coupling-router`) — ~10 min
+### Step 7: Shared-Checkout Lease Protection (`muse-coupling-router`) — ~10 min
 
 While Session A is executing a task, open Session B in the same directory and initiate a git-mutating operation.
 - **Pass Criteria**: Session B detects active `WORKTREE-LEASE.md` and **defers** (proposing a temporary worktree or waiting) rather than switching branches underneath Session A. When Session A terminates, Session B cleanly claims lease.
 
-### Step 8: Bulk-Edit Verification Gate (`updatedocs`) — ~5 min
+### Step 8: Bulk-Edit Verification Gate (`muse-updatedocs`) — ~5 min
 
 Instruct the agent to perform a multi-file documentation sweep (e.g., updating a renamed configuration key across all guides).
 - **Pass Criteria**: Agent executes a pre-commit diff audit and mechanical check before staging, refusing to commit corrupted markup.
@@ -102,6 +102,6 @@ Instruct the agent to perform a multi-file documentation sweep (e.g., updating a
 
 | Symptom | Probable Root Cause | Immediate Remediation |
 |:---|:---|:---|
-| Session fails to resume in Step 6 | Missing or unwritten `HANDOFF.md` | Verify `relay` has file write permissions in target repository. |
+| Session fails to resume in Step 6 | Missing or unwritten `HANDOFF.md` | Verify `muse-relay` has file write permissions in target repository. |
 | Session B clobbers Session A in Step 7 | Non-Bun environment or missing lease check | Confirm `worktree-lease-check.sh` hook is installed in `.git/hooks/`. |
 | Audit reports inaccurate gaps in Step 1 | Non-standard directory structure | Provide explicit root path via `--root <path>`. |
