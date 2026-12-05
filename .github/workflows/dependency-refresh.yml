@@ -36,7 +36,7 @@ jobs:
         id: deps
         run: |
           set +e
-          bun run check:deps > deps-audit.txt 2>&1
+          bun run check:deps --strict > deps-audit.txt 2>&1
           CODE=$?
           set -e
           cat deps-audit.txt
