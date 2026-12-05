@@ -1,9 +1,9 @@
 {
   "skills": [
     {
-      "name": "updatedocs",
+      "name": "muse-updatedocs",
       "description": "Project-wide documentation synchronization, drift detection, and governance engine. Traces code, schema, API, and configuration changes to all affected documentation (README, changelogs, architecture, APIs, contributing, client docs), enforces strict .memory/ no-touch boundary, .agents/artifacts/ working-state boundary, and .agents/ DOX permission gates, audits for semantic drift, mandates a verify-after-bulk-edit gate (diff audit + mechanical re-check) for sd/sed/scripted sweeps, and applies minimal, evidence-backed updates. Maintains a session-proof .docs-ledger.json point system with developer/user/agent coverage watermarks, shipped-state tracking, what's-new generation, and an updateagents --docs-backlog handoff so forgotten sessions catch up from the last documented point. Use when asked to sync docs, update changelogs, or audit documentation drift.",
-      "path": "skills/core-engine/updatedocs/SKILL.md",
+      "path": "skills/core-engine/muse-updatedocs/SKILL.md",
       "version": "2.8.0",
       "category": "core-engine",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"],
@@ -19,16 +19,16 @@
         "dox",
         "governance"
       ],
-      "suggested_skills": ["updateagents", "new-project", "git", "code-review"],
-      "aliases": ["docs-sync", "doc-sync", "documentation-sync", "doc-update", "docs-update"],
+      "suggested_skills": ["muse-updateagents", "muse-new-project", "muse-git", "muse-code-review"],
+      "aliases": ["updatedocs", "docs-sync", "doc-sync", "documentation-sync", "doc-update", "docs-update"],
       "scope": "global",
       "councilLead": "Sol",
       "defaultMode": "audit"
     },
     {
-      "name": "updateagents",
+      "name": "muse-updateagents",
       "description": "Universal agent context synchronization and repository AI-readiness engine. Audits 14 tracked assets across AI Context, Dev Workflow, and Governance with a 4-tier grading matrix and sub-100ms Stage-0 Fast-Skip Gate. Houses master Agent Engine DOX templates, sanitizes synthetic ADE artifacts, retrofits legacy instructions, preserves human-authored rules, and continuously synchronizes modular standards. Consumes the updatedocs documentation-point ledger with --docs-backlog, folding every agent-relevant code change since the last agent watermark into .agents/context/current.md so forgotten sessions recover without re-reading Git history. Enforces harness hygiene with --hygiene: detects IDE/ADE/CLI artifacts at the project root, consolidates non-active ones into .agents/<category>, skips the running harness, installs local-only .git/info/exclude patterns, and blocks tracked agent state from public remotes. Use when asked to sync agent instructions, audit AI-readiness, or clean harness artifacts.",
-      "path": "skills/core-engine/updateagents/SKILL.md",
+      "path": "skills/core-engine/muse-updateagents/SKILL.md",
       "version": "2.7.1",
       "category": "core-engine",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"],
@@ -48,8 +48,9 @@
         "repository-audit",
         "fast-skip-gate"
       ],
-      "suggested_skills": ["updatedocs", "new-project", "relay"],
+      "suggested_skills": ["muse-updatedocs", "muse-new-project", "muse-relay"],
       "aliases": [
+        "updateagents",
         "agent-sync",
         "sync-agents",
         "sync-agent-instructions",
@@ -64,9 +65,9 @@
       "defaultMode": "audit"
     },
     {
-      "name": "git",
+      "name": "muse-git",
       "description": "Autonomous end-to-end Git & GitHub release engine: 9-tier anti-slop issue triage, strict 4-phase branching (dev/master/release/feat, optionally production), surgical test gating, automated doc sync, PR review gates, GitHub SEO & Open Graph asset tuning, production release cuts with semver tagging, and branch cleanup. Trigger when asked to: 'manage git workflow', 'triage issues', 'create PR', 'release project', 'cut release', 'run git', 'sync github seo', or 'execute release lifecycle'.",
-      "path": "skills/core-engine/git/SKILL.md",
+      "path": "skills/core-engine/muse-git/SKILL.md",
       "version": "1.4.2",
       "category": "core-engine",
       "tools": [
@@ -93,16 +94,16 @@
         "anti-slop",
         "release-lifecycle"
       ],
-      "suggested_skills": ["code-review", "updatedocs", "devops", "qa-launch"],
-      "aliases": ["git-flow", "git-lifecycle", "github-workflow", "git-workflow", "github-release"],
+      "suggested_skills": ["muse-code-review", "muse-updatedocs", "muse-devops", "muse-qa-launch"],
+      "aliases": ["git", "git-flow", "git-lifecycle", "github-workflow", "git-workflow", "github-release"],
       "scope": "local",
       "councilLead": "Nexus",
       "defaultMode": "branching-and-release-matrix"
     },
     {
-      "name": "code-review",
+      "name": "muse-code-review",
       "description": "A language-agnostic code review method derived from Linus Torvalds' review corpus. Enforces correctness, eliminates special cases, and demands evidence over assertion. Trigger when: (1) reviewing PRs, diffs, patches, or commits; (2) auditing data structures, memory safety, concurrency, or API stability; (3) refactoring edge cases and special cases into clean representations; (4) demanding proof, benchmarks, or reproducer evidence for code changes; (5) user requests a Linus Torvalds style, no-nonsense, or rigorous code review; (6) reviewing diffs that touch tests, specs, or snapshots to confirm the spec stayed authoritative and tests were never weakened to match broken behavior; (7) security review of a diff or module (OWASP-style control pass); (8) receiving or acting on code review feedback; (9) turning review findings into verified fixes; (10) auditing how a whole codebase's pieces are coupled (the couple mode) — hidden links, needless links, surplus, and special cases — before a structural refactor.",
-      "path": "skills/quality-review/code-review/SKILL.md",
+      "path": "skills/quality-review/muse-code-review/SKILL.md",
       "version": "1.8.0",
       "category": "quality-review",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"],
@@ -122,16 +123,23 @@
         "memory-safety",
         "concurrency"
       ],
-      "suggested_skills": ["git", "webdev", "audit", "pua"],
-      "aliases": ["review", "code-review-skill", "linus-style-review", "rigorous-review", "torvalds-review"],
+      "suggested_skills": ["muse-git", "muse-webdev", "muse-audit", "muse-pua"],
+      "aliases": [
+        "code-review",
+        "review",
+        "code-review-skill",
+        "linus-style-review",
+        "rigorous-review",
+        "torvalds-review"
+      ],
       "scope": "local",
       "councilLead": "Nexus",
       "defaultMode": "pr-context"
     },
     {
-      "name": "new-project",
+      "name": "muse-new-project",
       "description": "Project creator, client onboarding engine, companion configurator, DOX Engine, and Agent Engine provisioner. 7-stage pipeline: identity, hierarchical decision tree (archetype → framework → CMS/commerce → DB/auth → styling/motion → palette → deployment), official installs and companion wiring, OKLCH/BEM tokens, a client onboarding interview (contacts, business model, ICP, objections, competitors, offerings, scope, terms, access, integrations) rendering every Client-Intake doc plus start-here.md from real answers, context compilation, and closeout. Bootstraps Agents-First architecture (AGENTS.md, 9-folder .agents/ container, standards, brand tokens, cognitive memory) for Next.js 16, Astro, Instatic, Roots Bedrock, Expo, plus Payload/Puck, StudioCMS, Emdash, Keystatic, WollyCMS, Medusa v2, Stripe/Razorpay/Vendure, Drizzle/Neon/Supabase/Postgres/SQLite, and Capacitor. Trigger on 'new-project', 'Agent Engine', 'DOX Engine', 'onboard a client project', 'scaffold Project OS', or 'agent-governed workspace'.",
-      "path": "skills/core-engine/new-project/SKILL.md",
+      "path": "skills/core-engine/muse-new-project/SKILL.md",
       "version": "2.8.0",
       "category": "core-engine",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"],
@@ -162,16 +170,24 @@
         "project-os",
         "agents-first"
       ],
-      "suggested_skills": ["webdev", "design", "devops", "updatedocs"],
-      "aliases": ["project-scaffold", "scaffold", "create-project", "init-project", "agent-engine", "dox-engine"],
+      "suggested_skills": ["muse-webdev", "muse-design", "muse-devops", "muse-updatedocs"],
+      "aliases": [
+        "new-project",
+        "project-scaffold",
+        "scaffold",
+        "create-project",
+        "init-project",
+        "agent-engine",
+        "dox-engine"
+      ],
       "scope": "local",
       "councilLead": "Sol",
       "defaultMode": "project-os-architecture"
     },
     {
-      "name": "relay",
+      "name": "muse-relay",
       "description": "Bidirectional agent handoff and session resumption engine with ambient continuity. Generates lean, bounded context packets before dispatching subagents, resumes previous sessions with boundary-safe directory matching and unanswered questions leading, and maintains an always-current HANDOFF.md live-state file with a state-source ladder (live file, memory recall, project context, git forensics) probed on every workspace entry so any new conversation or agent continues prior work at lowest token cost — even after abrupt endings, with no explicit handoff requested. Dispatches embed the worktree-lease gate for shared checkouts. Use when asked to hand off work, resume a session, or write a context packet.",
-      "path": "skills/context-orchestration/relay/SKILL.md",
+      "path": "skills/context-orchestration/muse-relay/SKILL.md",
       "version": "2.2.1",
       "category": "context-orchestration",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"],
@@ -187,16 +203,16 @@
         "cross-session",
         "state-source-ladder"
       ],
-      "suggested_skills": ["secretary", "context-anchor", "coupling-router"],
-      "aliases": ["handoff", "session-handoff", "context-handoff", "agent-handoff", "resume-session"],
+      "suggested_skills": ["muse-secretary", "muse-context-anchor", "muse-coupling-router"],
+      "aliases": ["relay", "handoff", "session-handoff", "context-handoff", "agent-handoff", "resume-session"],
       "scope": "global",
       "councilLead": "Sol",
       "defaultMode": "ambient-handoff"
     },
     {
-      "name": "context-anchor",
+      "name": "muse-context-anchor",
       "description": "Drop a working reference anchor at any point in a session to prevent cascading context drift, and park parallel client workstreams under named anchors for instant switching. The intra-session focus layer that folds into handoff's HANDOFF.md for cross-session continuity. Use when switching tasks, parking a client workstream, or refocusing mid-session.",
-      "path": "skills/context-orchestration/context-anchor/SKILL.md",
+      "path": "skills/context-orchestration/muse-context-anchor/SKILL.md",
       "version": "1.4.0",
       "category": "context-orchestration",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search"],
@@ -211,16 +227,16 @@
         "context-drift",
         "named-anchors"
       ],
-      "suggested_skills": ["relay", "secretary", "coupling-router"],
-      "aliases": ["anchor", "focus-anchor", "park-workstream", "context-park"],
+      "suggested_skills": ["muse-relay", "muse-secretary", "muse-coupling-router"],
+      "aliases": ["context-anchor", "anchor", "focus-anchor", "park-workstream", "context-park"],
       "scope": "global",
       "councilLead": "Sol",
       "defaultMode": "layering-protocol"
     },
     {
-      "name": "gauntlet-loop",
+      "name": "muse-gauntlet-loop",
       "description": "Bounded multi-agent quality improvement loop that prevents infinite iterations, self-grading delusions, and regression churn. Orchestrates Builder, Fresh Critic, Automated Gate (with web application security headers and visual breakpoint audit), and Integrator roles with strict stop conditions (proof of passing, 2-round score plateau, regression, or max iteration budget). Generates GAUNTLET_JOB_CONTRACT.md, ITERATION_LEDGER.md, and ACCEPTANCE_PACKET.md. Use when asked to run a bounded quality loop, blind critique, or multi-round refinement.",
-      "path": "skills/quality-review/gauntlet-loop/SKILL.md",
+      "path": "skills/quality-review/muse-gauntlet-loop/SKILL.md",
       "version": "1.6.0",
       "category": "quality-review",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search"],
@@ -240,16 +256,16 @@
         "score-plateau",
         "regression"
       ],
-      "suggested_skills": ["code-review", "webdev", "coupling-router", "dead-letter"],
-      "aliases": ["gauntlet", "quality-gauntlet", "improvement-loop", "agent-loop"],
+      "suggested_skills": ["muse-code-review", "muse-webdev", "muse-coupling-router", "muse-dead-letter"],
+      "aliases": ["gauntlet-loop", "gauntlet", "quality-gauntlet", "improvement-loop", "agent-loop"],
       "scope": "global",
       "councilLead": "Nexus",
       "defaultMode": "gauntlet-protocol"
     },
     {
-      "name": "refactor",
+      "name": "muse-refactor",
       "description": "Universal refactoring engine: systematically evaluate, modernize, and refactor user interfaces, application code, software architecture, runtime performance, database schemas, and multi-page consistency — routed through twenty-one execution modes. Use when asked to refactor UI components or layouts, clean up code smells and reduce cyclomatic complexity, decouple architectural modules and boundaries, optimize runtime performance and bundle sizes, refactor database schemas with zero downtime, sweep consistency across an entire app, or run a pre-release polish pass. Not for novel feature creation from scratch (new-project/webdev) or full security vulnerability exploitation (muse-security).",
-      "path": "skills/design-interface/refactor/SKILL.md",
+      "path": "skills/design-interface/muse-refactor/SKILL.md",
       "version": "1.2.0",
       "category": "design-interface",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "run_command"],
@@ -272,8 +288,9 @@
         "ui-sweep",
         "polish"
       ],
-      "suggested_skills": ["design", "animate", "code-review", "database"],
+      "suggested_skills": ["muse-design", "muse-animate", "muse-code-review", "muse-database"],
       "aliases": [
+        "refactor",
         "refactor-ui",
         "refactoring",
         "code-refactor",
@@ -289,9 +306,9 @@
       "defaultMode": "code"
     },
     {
-      "name": "coupling-router",
+      "name": "muse-coupling-router",
       "description": "Coupling-aware architectural delegation and skill-stack compatibility router for multi-agent workflows. Evaluates routing plans against a pre-execution gate (spec alignment, verifiable acceptance criteria, DAG integrity, scope overlap, evidence-backed assumptions) with multi-perspective review for plans of 5+ tasks, analyzes task dependency graphs, shared mutable state, type definitions, and active skill interactions to deterministically route tasks to sequential builders or parallel fan-out workers, and manages multi-tenant worktree federation and lease arbitration across concurrent subagent fleets. Completion claims require verification receipts. Use when asked to route multi-agent work, plan task DAGs, or arbitrate worktree leases.",
-      "path": "skills/context-orchestration/coupling-router/SKILL.md",
+      "path": "skills/context-orchestration/muse-coupling-router/SKILL.md",
       "version": "1.7.0",
       "category": "context-orchestration",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"],
@@ -318,16 +335,16 @@
         "lease-heartbeat",
         "ledger-reconciliation"
       ],
-      "suggested_skills": ["relay", "secretary", "dead-letter", "pua"],
-      "aliases": ["coupling_router", "couplingrouter", "dependency-router", "task-router"],
+      "suggested_skills": ["muse-relay", "muse-secretary", "muse-dead-letter", "muse-pua"],
+      "aliases": ["coupling-router", "coupling_router", "couplingrouter", "dependency-router", "task-router"],
       "scope": "global",
       "councilLead": "Sol & Nexus",
       "defaultMode": "coupling-matrix"
     },
     {
-      "name": "secretary",
+      "name": "muse-secretary",
       "description": "Evidence-grounded staff-work controller, approval gate, and universal agency dispatcher. On session launch or incoming work, triages user intent across 46 canonical agency departments, maps Council Leads (Sol, Jasper, Crew, Nexus), and selectively loads mode playbooks with minimal token overhead. Enforces judgment over authority, Socratic adversarial stress-testing (3-prong devil's advocate challenge), explicit dissent preservation, frozen evidence snapshots, and single-use SHA-256 hash approvals before any filesystem or external mutation. Extends to delegation control: subagent dispatch with teachback confirmation and two-stage review gates, DAG wave dispatch that skips dependents on parent failure, intake triage with WIP limits, blast-radius replan protocol, orientation briefings, a persistent task ledger, and structured session handover with three-tier harvest. Use when asked to dispatch a request, triage intake, or coordinate subagents.",
-      "path": "skills/context-orchestration/secretary/SKILL.md",
+      "path": "skills/context-orchestration/muse-secretary/SKILL.md",
       "version": "1.9.0",
       "category": "context-orchestration",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"],
@@ -351,16 +368,16 @@
         "task-ledger",
         "session-handover"
       ],
-      "suggested_skills": ["evidence-ledger", "coupling-router", "relay", "dead-letter"],
-      "aliases": ["staff-work", "approval-gate", "executive-brief", "delegation-controller"],
+      "suggested_skills": ["muse-evidence-ledger", "muse-coupling-router", "muse-relay", "muse-dead-letter"],
+      "aliases": ["secretary", "staff-work", "approval-gate", "executive-brief", "delegation-controller"],
       "scope": "global",
       "councilLead": "Nexus & Sol",
       "defaultMode": "dispatch"
     },
     {
-      "name": "evidence-ledger",
+      "name": "muse-evidence-ledger",
       "description": "Persistent per-project evidence tracking system and source-cited claim verification gate for multi-client agency workflows. Maintains an append-only evidence-ledger.md per project tracking decisions (with options considered and evidence trail), client commitments (with deadlines and delivery proof), verified claims (with confidence taxonomy and receipts), and status facts (with blocker tracking). Six commands: /evidence onboard, /evidence status, /evidence decide, /evidence commit, /evidence audit, /evidence brief. Enforces the doctrine: 'No source, no claim. No verification path, no release.' Uses a 4-tier confidence taxonomy ([RAW], [FETCH], [SEARCH], [INFER]), academic DOI receipts, empirical vs speculative classification, and automatic staleness detection. Use when asked to record a decision, verify a claim, or audit evidence.",
-      "path": "skills/context-orchestration/evidence-ledger/SKILL.md",
+      "path": "skills/context-orchestration/muse-evidence-ledger/SKILL.md",
       "version": "2.0.0",
       "category": "context-orchestration",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "web_search"],
@@ -382,16 +399,16 @@
         "append-only",
         "multi-client"
       ],
-      "suggested_skills": ["secretary", "coupling-router", "updatedocs"],
-      "aliases": ["evidence", "claim-tracking", "source-tracking", "confidence-ledger"],
+      "suggested_skills": ["muse-secretary", "muse-coupling-router", "muse-updatedocs"],
+      "aliases": ["evidence-ledger", "evidence", "claim-tracking", "source-tracking", "confidence-ledger"],
       "scope": "global",
       "councilLead": "Crew & Nexus",
       "defaultMode": "evidence-entry-schema"
     },
     {
-      "name": "dead-letter",
+      "name": "muse-dead-letter",
       "description": "Capture a failed or blocked task before it disappears. Categorizes the failure mode, distinguishes transient from permanent failures, verifies actual state before any retry, preserves partial work and orphaned resources, and generates either a bounded autonomous retry packet with the root cause fixed or an escalation message with a specific decision question. Recovery follows a strict ordered sequence with baseline regression comparison against the last-known-good state, close-out can generate a repro test pack (exact reproduction steps, preconditions, expected-vs-actual, minimal failing test) for Dev/QA handoff, and the status sweep clusters open records by root cause so repeated failures across tasks surface as one systemic finding with one fix — with a findings ledger that deduplicates recurring sweeps and measures convergence. Use when a task fails, is blocked, or needs a retry or escalation record.",
-      "path": "skills/quality-review/dead-letter/SKILL.md",
+      "path": "skills/quality-review/muse-dead-letter/SKILL.md",
       "version": "1.5.0",
       "category": "quality-review",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"],
@@ -412,16 +429,16 @@
         "findings-ledger",
         "convergence"
       ],
-      "suggested_skills": ["pua", "coupling-router", "secretary", "evidence-ledger"],
-      "aliases": ["dead_letter", "failure_capture", "blocked-task", "retry-handler"],
+      "suggested_skills": ["muse-pua", "muse-coupling-router", "muse-secretary", "muse-evidence-ledger"],
+      "aliases": ["dead-letter", "dead_letter", "failure_capture", "blocked-task", "retry-handler"],
       "scope": "global",
       "councilLead": "Nexus",
       "defaultMode": "record-schema"
     },
     {
-      "name": "pua",
+      "name": "muse-pua",
       "description": "Put your AI on a Performance Improvement Plan. Forces exhaustive problem-solving with Western big-tech performance culture rhetoric and structured debugging. Trigger when: (1) task failed 2+ times or stuck tweaking same approach; (2) about to say 'I cannot', suggest manual work, or blame environment without verifying; (3) being passive—not searching, not reading source, just waiting; (4) user frustration: 'try harder', 'stop giving up', 'figure it out', 'again???', or similar. Also for complex debugging, env issues, config/deployment failures. All task types: code, config, research, writing, deployment, infra, API. Do NOT trigger on first-attempt failures or when a known fix is executing.",
-      "path": "skills/quality-review/pua/SKILL.md",
+      "path": "skills/quality-review/muse-pua/SKILL.md",
       "version": "1.1.0",
       "category": "quality-review",
       "tools": [
@@ -449,16 +466,16 @@
         "try-harder",
         "figure-it-out"
       ],
-      "suggested_skills": ["dead-letter", "coupling-router", "code-review"],
-      "aliases": ["pip", "performance-improvement-plan", "exhaustive-debugging", "performance-plan"],
+      "suggested_skills": ["muse-dead-letter", "muse-coupling-router", "muse-code-review"],
+      "aliases": ["pua", "pip", "performance-improvement-plan", "exhaustive-debugging", "performance-plan"],
       "scope": "global",
       "councilLead": "Sol",
       "defaultMode": "audit"
     },
     {
-      "name": "coach",
+      "name": "muse-coach",
       "description": "Tri-vector autonomous agency coach and reflective check-in engine for developers, delivery squads, and agency principals. Resolves the top 50 agency pain points across five operating modes: internal team optimization (git-grounded standups, TDD seam gates, 60-minute blocker escalation, atomic diff ceilings), client boundary defense (scope creep change-order interceptor, 48h stop-the-clock memos, proactive evidence digests, shared DoD), and founder leverage calibration (the 70/30 leverage rule, feast-or-famine pipeline cadence, delegation matrix). Evaluates controllable inputs on a 1-10 effort rubric. Generates daily-standup.md. Use when asked for coaching, a standup check-in, or founder leverage calibration.",
-      "path": "skills/reflection-maintenance/coach/SKILL.md",
+      "path": "skills/reflection-maintenance/muse-coach/SKILL.md",
       "version": "1.2.0",
       "category": "reflection-maintenance",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search"],
@@ -479,8 +496,9 @@
         "client-boundaries",
         "founder-leverage"
       ],
-      "suggested_skills": ["periodic-retreat", "dead-letter", "evidence-ledger", "client-comms"],
+      "suggested_skills": ["muse-periodic-retreat", "muse-dead-letter", "muse-evidence-ledger", "muse-client-comms"],
       "aliases": [
+        "coach",
         "daily-coach",
         "standup",
         "effort-check",
@@ -494,9 +512,9 @@
       "defaultMode": "team"
     },
     {
-      "name": "audit",
+      "name": "muse-audit",
       "description": "Knowledge hygiene and referential integrity auditor for AI agent memory banks, documentation trees, and knowledge bases. Audits memory stores, .memory/wiki/, and project documentation for dead links, broken symbol references, orphaned notes, leaked credentials, and stale contradictions, then remediates through a severity-routed repair loop with per-step progress reporting and companion-skill routing. Generates brain-audit-report.md. Use when asked to audit memory banks, documentation links, or knowledge-base integrity.",
-      "path": "skills/quality-review/audit/SKILL.md",
+      "path": "skills/quality-review/muse-audit/SKILL.md",
       "version": "1.1.1",
       "category": "quality-review",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"],
@@ -516,16 +534,16 @@
         "companion-skill-routing",
         "brain-audit-report"
       ],
-      "suggested_skills": ["updatedocs", "evidence-ledger", "coach"],
-      "aliases": ["knowledge-audit", "memory-audit", "doc-audit", "integrity-audit"],
+      "suggested_skills": ["muse-updatedocs", "muse-evidence-ledger", "muse-coach"],
+      "aliases": ["audit", "knowledge-audit", "memory-audit", "doc-audit", "integrity-audit"],
       "scope": "global",
       "councilLead": "Nexus",
       "defaultMode": "hygiene-rules"
     },
     {
-      "name": "periodic-retreat",
+      "name": "muse-periodic-retreat",
       "description": "Quarterly personal and project strategic retreat facilitator. Conducts multi-scale deep audits of project health, architecture debt, dead-code purges via automated scan, founder vitality & purpose alignment, and binary next-quarter OKRs with Monday launchpads across the agency ecosystem. Generates quarterly-retreat.md. Use when asked for a quarterly retreat, project-health review, or next-quarter OKRs.",
-      "path": "skills/reflection-maintenance/periodic-retreat/SKILL.md",
+      "path": "skills/reflection-maintenance/muse-periodic-retreat/SKILL.md",
       "version": "1.1.0",
       "category": "reflection-maintenance",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search"],
@@ -541,16 +559,16 @@
         "strategic-alignment",
         "next-quarter"
       ],
-      "suggested_skills": ["coach", "audit", "updatedocs"],
-      "aliases": ["quarterly", "retreat", "strategic-retreat", "quarterly-review"],
+      "suggested_skills": ["muse-coach", "muse-audit", "muse-updatedocs"],
+      "aliases": ["periodic-retreat", "quarterly", "retreat", "strategic-retreat", "quarterly-review"],
       "scope": "global",
       "councilLead": "Sol & Crew",
       "defaultMode": "retreat-protocol"
     },
     {
-      "name": "obliterate",
+      "name": "muse-obliterate",
       "description": "Completely remove an app, package, CLI, or service from Linux or macOS and prove no traces remain. Covers pacman, apt/dpkg, dnf/rpm, zypper, apk, xbps, emerge, Nix, Flatpak, Snap, AppImage, and Homebrew. Inventories every copy before deleting, stops services, purges user data, config, caches, launcher entries, downloads, and logs, then verifies with command output. Never removes shared dependencies or files that pre-existed the install. Use when asked to obliterate X, remove X completely, nuke X, uninstall X and delete everything, or purge every trace of X. Modes: remove (default), audit, verify.",
-      "path": "skills/reflection-maintenance/obliterate/SKILL.md",
+      "path": "skills/reflection-maintenance/muse-obliterate/SKILL.md",
       "version": "1.0.0",
       "category": "reflection-maintenance",
       "tools": ["bash", "run_command", "view_file", "write_to_file", "grep_search"],
@@ -583,16 +601,16 @@
         "trace-verification",
         "complete-removal"
       ],
-      "suggested_skills": ["clean-system-cache", "audit", "devops", "periodic-retreat"],
-      "aliases": ["nuke", "purge-app", "remove-completely", "uninstall-everything"],
+      "suggested_skills": ["muse-clean-system-cache", "muse-audit", "muse-devops", "muse-periodic-retreat"],
+      "aliases": ["obliterate", "nuke", "purge-app", "remove-completely", "uninstall-everything"],
       "scope": "global",
       "councilLead": "Sol",
       "defaultMode": "remove"
     },
     {
-      "name": "clean-system-cache",
+      "name": "muse-clean-system-cache",
       "description": "Self-learning cross-platform cache cleaner for Windows, Linux, and macOS. On every run it scans for and removes safe-to-delete caches: XDG cache dirs, exact editor/app cache dirs (Cache, GPUCache, CachedData, Code Cache), AUR helper and desktop index caches, package-manager and browser-automation caches, and dormant project artifacts (node_modules, Cargo target, Python venvs, Go vendor, .NET obj/bin, .next, .turbo, .parcel-cache, __pycache__, pytest/mypy/ruff caches). Detection pairs names with manifests (target needs Cargo.toml, venvs pyvenv.cfg), staleness uses the newest file, risky locations are report-only, and discoveries are re-validated before deletion. Session-, config-, and data-affecting paths are skipped and offered as numbered per-app/per-project options. Decisions are remembered per app and project. Trash, Downloads, /tmp strays, and data folders ALWAYS require explicit confirmation. Protects active sessions. Use when asked to clean caches, free disk space, or purge build layers.",
-      "path": "skills/reflection-maintenance/clean-system-cache/SKILL.md",
+      "path": "skills/reflection-maintenance/muse-clean-system-cache/SKILL.md",
       "version": "1.1.0",
       "category": "reflection-maintenance",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"],
@@ -643,16 +661,16 @@
         "session-protection",
         "cache-only"
       ],
-      "suggested_skills": ["coach", "periodic-retreat"],
-      "aliases": ["clean-cache", "cache-cleaner", "system-cache", "purge-cache"],
+      "suggested_skills": ["muse-coach", "muse-periodic-retreat"],
+      "aliases": ["clean-system-cache", "clean-cache", "cache-cleaner", "system-cache", "purge-cache"],
       "scope": "global",
       "councilLead": "Sol",
       "defaultMode": "audit"
     },
     {
-      "name": "humanize",
+      "name": "muse-humanize",
       "description": "Editorial review and prose humanization system that detects and eliminates AI-generated writing artifacts, formulaic patterns, significance inflation, and robotic cadence without altering facts, claims, or the author's authentic voice. Trigger on 'humanize this text', 'make this read naturally', 'remove AI writing patterns', 'de-ai this article', 'audit this copy for chatbot slop', 'polish this prose', or whenever technical, documentation, blog, or marketing copy sounds robotic or template-driven.",
-      "path": "skills/quality-review/humanize/SKILL.md",
+      "path": "skills/quality-review/muse-humanize/SKILL.md",
       "version": "2.0.0",
       "category": "quality-review",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search"],
@@ -672,16 +690,16 @@
         "prose-polishing",
         "chatbot-slop"
       ],
-      "suggested_skills": ["content", "code-review", "updatedocs"],
-      "aliases": ["humanize_text", "de_ai", "remove_ai_writing", "prose_humanizer"],
+      "suggested_skills": ["muse-content", "muse-code-review", "muse-updatedocs"],
+      "aliases": ["humanize", "humanize_text", "de_ai", "remove_ai_writing", "prose_humanizer"],
       "scope": "global",
       "councilLead": "Jasper",
       "defaultMode": "style-guide"
     },
     {
-      "name": "animate",
+      "name": "muse-animate",
       "description": "Design, build, review, and improve web UI animation and motion: library selection, easing/timing, and correct code for entrances, exits, micro-interactions, scroll, page transitions, hover/press states, and layout shifts. Use when asked to animate something, add motion, build a transition, make a component feel alive, review/audit/improve existing motion, or find places that should animate. Defaults to Motion (motion.dev, formerly Framer Motion) for React and CSS for quick fixes; uses any animation library already present in the project first; GSAP, WebGL, and native-mobile (Reanimated/SwiftUI/Compose/Flutter) are loaded only on explicit request.",
-      "path": "skills/design-interface/animate/SKILL.md",
+      "path": "skills/design-interface/muse-animate/SKILL.md",
       "version": "1.0.0",
       "category": "design-interface",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "web_fetch"],
@@ -711,16 +729,16 @@
         "native-mobile",
         "react"
       ],
-      "suggested_skills": ["design", "refactor-ui", "code-review"],
-      "aliases": ["animation", "motion-design", "ui-animation", "add-motion", "animate_this"],
+      "suggested_skills": ["muse-design", "refactor-ui", "muse-code-review"],
+      "aliases": ["animate", "animation", "motion-design", "ui-animation", "add-motion", "animate_this"],
       "scope": "local",
       "councilLead": "Jasper",
       "defaultMode": "principles"
     },
     {
-      "name": "design",
+      "name": "muse-design",
       "description": "Full website design department: creates original visual design from a brief, idea, or reference — UI design, UX flows, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, dynamic visual canvas previews, and interactive 3D web scenes — routed through sixteen modes. Use when asked to design a website, page, or dashboard, create a wireframe or mockup, design a logo or brand identity, build social media templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, stream live component canvas previews, integrate 3D Spline/Three.js assets, or extract a design system from a screenshot, URL, or Figma file. Not for refactoring existing UI (refactor-ui) or animation (animate).",
-      "path": "skills/agency-delivery/design/SKILL.md",
+      "path": "skills/agency-delivery/muse-design/SKILL.md",
       "version": "1.3.0",
       "category": "agency-delivery",
       "tools": [
@@ -753,8 +771,9 @@
         "narrative-arc",
         "data-storytelling"
       ],
-      "suggested_skills": ["refactor-ui", "design", "animate", "new-project"],
+      "suggested_skills": ["refactor-ui", "muse-design", "muse-animate", "muse-new-project"],
       "aliases": [
+        "design",
         "web-design",
         "ui-design",
         "ux-design",
@@ -771,9 +790,9 @@
       "defaultMode": "ui"
     },
     {
-      "name": "paidads",
+      "name": "muse-paidads",
       "description": "Full paid advertising department: builds and manages campaigns across Google, Meta (Facebook/Instagram), LinkedIn, Reddit, TikTok, Snapchat, YouTube, and programmatic — plus cross-channel retargeting, ROAS attribution and blended CAC pacing, and account audits — routed through twelve modes. Use when asked to create or optimize ad campaigns, write ad copy, plan budgets or bids, set up tracking pixels and conversion events, build retargeting funnels, or audit ad account performance. Not for organic social strategy (smm), SEO, or analytics dashboards (analytics).",
-      "path": "skills/agency-delivery/paidads/SKILL.md",
+      "path": "skills/agency-delivery/muse-paidads/SKILL.md",
       "version": "1.1.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "web_search", "web_fetch", "grep_search"],
@@ -799,16 +818,16 @@
         "tracking-pixels",
         "ad-campaigns"
       ],
-      "suggested_skills": ["analytics", "content", "smm", "evidence-ledger"],
-      "aliases": ["paid-ads", "advertising", "google-ads", "meta-ads", "ad-campaigns"],
+      "suggested_skills": ["muse-analytics", "muse-content", "muse-smm", "muse-evidence-ledger"],
+      "aliases": ["paidads", "paid-ads", "advertising", "google-ads", "meta-ads", "ad-campaigns"],
       "scope": "local",
       "councilLead": "Crew & Jasper",
       "defaultMode": "google"
     },
     {
-      "name": "seo",
+      "name": "muse-seo",
       "description": "Full SEO and AEO department: technical SEO, on-page optimization, content strategy, local SEO, link building, answer-engine optimization (AEO/GEO for AI search), programmatic SEO landing page scaling, and full audits — routed through eight modes. Use when asked to improve organic search visibility, generate programmatic comparison or directory pages, fix crawlability or indexing issues, optimize pages or content for search, build or disavow links, optimize for local/maps visibility, or make a site citable by AI answer engines (ChatGPT, Perplexity, AI Overviews). Not for paid ads (paidads) or analytics setup (analytics).",
-      "path": "skills/agency-delivery/seo/SKILL.md",
+      "path": "skills/agency-delivery/muse-seo/SKILL.md",
       "version": "1.4.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "web_search", "web_fetch", "grep_search"],
@@ -833,16 +852,16 @@
         "seo-audit",
         "keyword-strategy"
       ],
-      "suggested_skills": ["content", "analytics", "webdev", "evidence-ledger"],
-      "aliases": ["search-engine-optimization", "seo-audit", "technical-seo", "local-seo", "aeo"],
+      "suggested_skills": ["muse-content", "muse-analytics", "muse-webdev", "muse-evidence-ledger"],
+      "aliases": ["seo", "search-engine-optimization", "seo-audit", "technical-seo", "local-seo", "aeo"],
       "scope": "local",
       "councilLead": "Jasper",
       "defaultMode": "content"
     },
     {
-      "name": "webdev",
-      "description": "Full web engineering department: frontend, backend, fullstack builds with layered security, e-commerce, CMS integration, web performance, accessibility, migrations, developer onboarding, funnel pipelines, edge runtime architecture, edge rate limiting, offline-first PWA caching and background sync, real-time pub/sub bus, deploy, and responsive audits \u2014 routed through twenty-three modes. Use when asked to build or refactor web features or apps, design APIs or data models, deploy Hono edge micro-APIs, enforce sliding-window rate limiting, implement offline PWA service workers and mutation queues, deploy WebSockets and pub/sub messaging, implement e-commerce or CMS functionality, build funnel and checkout flows, fix performance or accessibility issues, audit mobile responsiveness, migrate sites and stacks, reverse-engineer legacy codebases into specs, orient developers on unfamiliar repositories, or ship builds. Not for design (design, refactor-ui, design), animation (animate), or mobile apps (mobile).",
-      "path": "skills/agency-delivery/webdev/SKILL.md",
+      "name": "muse-webdev",
+      "description": "Full web engineering department: frontend, backend, fullstack builds with layered security, e-commerce, CMS integration, web performance, accessibility, migrations, developer onboarding, funnel pipelines, edge runtime architecture, edge rate limiting, offline-first PWA caching and background sync, real-time pub/sub bus, deploy, and responsive audits — routed through twenty-three modes. Use when asked to build or refactor web features or apps, design APIs or data models, deploy Hono edge micro-APIs, enforce sliding-window rate limiting, implement offline PWA service workers and mutation queues, deploy WebSockets and pub/sub messaging, implement e-commerce or CMS functionality, build funnel and checkout flows, fix performance or accessibility issues, audit mobile responsiveness, migrate sites and stacks, reverse-engineer legacy codebases into specs, orient developers on unfamiliar repositories, or ship builds. Not for design (design, refactor-ui, design), animation (animate), or mobile apps (mobile).",
+      "path": "skills/agency-delivery/muse-webdev/SKILL.md",
       "version": "1.9.0",
       "category": "agency-delivery",
       "tools": [
@@ -876,16 +895,16 @@
         "ecommerce-platforms",
         "cms-platforms"
       ],
-      "suggested_skills": ["new-project", "code-review", "gauntlet-loop", "relay"],
-      "aliases": ["web-development", "frontend-dev", "backend-dev", "fullstack-dev", "web-engineering"],
+      "suggested_skills": ["muse-new-project", "muse-code-review", "muse-gauntlet-loop", "muse-relay"],
+      "aliases": ["webdev", "web-development", "frontend-dev", "backend-dev", "fullstack-dev", "web-engineering"],
       "scope": "local",
       "councilLead": "Sol",
       "defaultMode": "implement"
     },
     {
-      "name": "mobile",
+      "name": "muse-mobile",
       "description": "Full mobile app department: iOS (SwiftUI), Android (Compose), cross-platform (React Native/Expo, Flutter), Universal Expo, progressive web apps, and app store optimization — routed through seven modes. Use when asked to build, refactor, or ship mobile apps, build universal Expo apps with New Architecture and NativeWind, convert web apps to native/PWA, implement native features (camera, push, offline), or improve app store visibility. Not for websites (webdev) or UI motion (animate mobile refs).",
-      "path": "skills/agency-delivery/mobile/SKILL.md",
+      "path": "skills/agency-delivery/muse-mobile/SKILL.md",
       "version": "1.1.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "web_fetch", "grep_search"],
@@ -912,16 +931,16 @@
         "ios-app",
         "android-app"
       ],
-      "suggested_skills": ["new-project", "webdev", "design", "code-review"],
-      "aliases": ["mobile-apps", "ios", "android", "react-native", "flutter"],
+      "suggested_skills": ["muse-new-project", "muse-webdev", "muse-design", "muse-code-review"],
+      "aliases": ["mobile", "mobile-apps", "ios", "android", "react-native", "flutter"],
       "scope": "local",
       "councilLead": "Sol",
       "defaultMode": "cross"
     },
     {
-      "name": "smm",
+      "name": "muse-smm",
       "description": "Full organic social department: platform strategy, editorial calendars, post and caption writing, community management, influencer collaboration, UGC pipelines, automated multi-channel dispatch via Postiz, autonomous 6-slide viral carousel generation via Gemini and Upload-Post, X (Twitter) account growth, and social analytics — routed through thirteen modes. Use when asked to grow an organic social presence, plan a posting calendar, write social posts, schedule posts across 28+ channels via Postiz API/CLI, generate viral TikTok/Instagram carousels from website URLs, manage comments and community, run an influencer or UGC program, grow an X account from cold start to monetization, or report on social performance. Not for paid ads (paidads) or blog/email content (content).",
-      "path": "skills/agency-delivery/smm/SKILL.md",
+      "path": "skills/agency-delivery/muse-smm/SKILL.md",
       "version": "1.4.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "web_search", "web_fetch", "grep_search"],
@@ -953,8 +972,9 @@
         "tiktok-carousel",
         "instagram-carousel"
       ],
-      "suggested_skills": ["content", "design", "analytics", "paidads"],
+      "suggested_skills": ["muse-content", "muse-design", "muse-analytics", "muse-paidads"],
       "aliases": [
+        "smm",
         "social-media",
         "organic-social",
         "social-marketing",
@@ -968,9 +988,9 @@
       "defaultMode": "content"
     },
     {
-      "name": "content",
+      "name": "muse-content",
       "description": "Full content studio: SEO-aware blog posts, conversion and brand copy, email campaigns, video scripts, podcast episodes, customer case studies, prose humanization, high-converting video sales letters, and direct-response UGC video scripts — routed through fourteen modes. Use when asked to write a blog post or article, draft website or landing copy, build an email sequence, script a video, produce a podcast, document a customer story, script a VSL, draft UGC scripts and creator briefs, or remove AI-sounding prose from a draft. Not for organic social posts (smm) or ad copy (paidads).",
-      "path": "skills/agency-delivery/content/SKILL.md",
+      "path": "skills/agency-delivery/muse-content/SKILL.md",
       "version": "1.4.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "web_search", "web_fetch", "grep_search"],
@@ -993,16 +1013,16 @@
         "content-writing",
         "ai-slop-removal"
       ],
-      "suggested_skills": ["seo", "design", "humanize", "smm"],
-      "aliases": ["content-studio", "copywriting", "content-creation", "blog-writing", "content-marketing"],
+      "suggested_skills": ["muse-seo", "muse-design", "muse-humanize", "muse-smm"],
+      "aliases": ["content", "content-studio", "copywriting", "content-creation", "blog-writing", "content-marketing"],
       "scope": "local",
       "councilLead": "Jasper",
       "defaultMode": "copy"
     },
     {
-      "name": "analytics",
+      "name": "muse-analytics",
       "description": "Full data and analytics department: measurement tracking, dashboards, marketing attribution, performance reporting, conversion-rate optimization, server-side event ingestion, and multi-touch Shapley attribution graphs — routed through eight modes. Use when asked to set up analytics or event tracking, build a KPI dashboard, work out which channel drives conversions, calculate game theory Shapley attribution, report on marketing performance, run a CRO audit, or ingest server-side events. Not for ad platform management (paidads) or content performance alone (smm analytics).",
-      "path": "skills/agency-delivery/analytics/SKILL.md",
+      "path": "skills/agency-delivery/muse-analytics/SKILL.md",
       "version": "1.3.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "web_fetch", "grep_search"],
@@ -1025,16 +1045,16 @@
         "event-tracking",
         "marketing-performance"
       ],
-      "suggested_skills": ["seo", "paidads", "webdev", "growth"],
+      "suggested_skills": ["muse-seo", "muse-paidads", "muse-webdev", "muse-growth"],
       "aliases": ["analytics", "data-analytics", "measurement", "dashboards", "kpi"],
       "scope": "local",
       "councilLead": "Nexus",
       "defaultMode": "reporting"
     },
     {
-      "name": "automation",
+      "name": "muse-automation",
       "description": "Full automation and AI services department: workflow automation, chatbots, AI agents, retrieval-augmented generation, third-party integrations, prompt engineering, conversational voice AI agents, real-time event streaming, and multi-channel alert routing — routed through eleven modes. Use when asked to automate a manual process, build a chatbot or AI assistant, design an agent or RAG pipeline, stream real-time events via WebSockets/SSE, route real-time alerts across Slack/Discord/Telegram, connect systems via APIs/webhooks, engineer prompts, or deploy voice AI agents with telephony. Not for hosting/CI (devops) or data tracking (analytics).",
-      "path": "skills/agency-delivery/automation/SKILL.md",
+      "path": "skills/agency-delivery/muse-automation/SKILL.md",
       "version": "1.3.0",
       "category": "agency-delivery",
       "tools": [
@@ -1066,16 +1086,16 @@
         "third-party-integrations",
         "prompt-design"
       ],
-      "suggested_skills": ["webdev", "analytics", "devops", "new-project"],
+      "suggested_skills": ["muse-webdev", "muse-analytics", "muse-devops", "muse-new-project"],
       "aliases": ["automation", "workflow-automation", "ai-agents", "chatbot", "rag-pipeline"],
       "scope": "local",
       "councilLead": "Sol",
       "defaultMode": "workflow"
     },
     {
-      "name": "devops",
+      "name": "muse-devops",
       "description": "Full infrastructure and reliability department: hosting and deployment, CI/CD pipelines, domains and DNS, Cloudflare edge and Workers, distributed Anycast routing mesh, security hardening, monitoring and alerting, incident response, and living deliverable preview sandboxes — routed through eleven modes. Use when asked to deploy or host an app, set up a CI/CD pipeline, configure a domain or DNS, deploy to Cloudflare Workers or Pages, model edge Anycast routing and SWR caching, harden security, add monitoring and alerts, respond to an outage, or scaffold an ephemeral client review portal with token gating. Not for writing application code (webdev) or release/versioning workflows (git).",
-      "path": "skills/agency-delivery/devops/SKILL.md",
+      "path": "skills/agency-delivery/muse-devops/SKILL.md",
       "version": "1.4.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"],
@@ -1100,16 +1120,16 @@
         "reversible",
         "wrangler"
       ],
-      "suggested_skills": ["git", "webdev", "automation", "code-review"],
-      "aliases": ["infrastructure", "deployment", "ci-cd", "hosting", "security-hardening", "wrangler"],
+      "suggested_skills": ["muse-git", "muse-webdev", "muse-automation", "muse-code-review"],
+      "aliases": ["devops", "infrastructure", "deployment", "ci-cd", "hosting", "security-hardening", "wrangler"],
       "scope": "local",
       "councilLead": "Sol",
       "defaultMode": "hosting"
     },
     {
-      "name": "ops",
+      "name": "muse-ops",
       "description": "Internal agency operations department: client onboarding, proposals, statements of work, productized agency SKU packaging and value triangulation, shaping an ambiguous ask and setting its appetite, milestone tracking, project retrospectives, multi-client portfolio management, multi-client context vault and asset fencing, vendor management, Obsidian PKM vault workflows, and agency legal templates (MSAs, subcontractor IP, NDAs, and AI disclosures) — routed through sixteen modes. Use when asked to onboard a new client, write a proposal or SOW, package productized agency service SKUs, triangulate outcome-based pricing, shape an unsized or grab-bag ask before it is priced, track project milestones and scope, run a project retro, manage across multiple client engagements, enforce client context vault isolation, manage vendors, interact with Obsidian knowledge vaults, or draft agency legal agreements. Not for client-facing delivery work (design/webdev/seo) or session handoffs between agents (handoff).",
-      "path": "skills/agency-delivery/ops/SKILL.md",
+      "path": "skills/agency-delivery/muse-ops/SKILL.md",
       "version": "1.8.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search"],
@@ -1137,8 +1157,9 @@
         "knowledge-management",
         "pkm"
       ],
-      "suggested_skills": ["relay", "context-anchor", "secretary", "evidence-ledger", "git"],
+      "suggested_skills": ["muse-relay", "muse-context-anchor", "muse-secretary", "muse-evidence-ledger", "muse-git"],
       "aliases": [
+        "ops",
         "agency-ops",
         "client-ops",
         "project-ops",
@@ -1154,9 +1175,9 @@
       "defaultMode": "onboarding"
     },
     {
-      "name": "growth",
+      "name": "muse-growth",
       "description": "Full strategy and scaling department: positioning, marketing funnels, pricing, product launch, competitor analysis, referral/partnership growth, churn prevention, public relations, community building, conversion rate optimization (CRO), viral loop coefficient engineering (K-factor), and growth audits — routed through fourteen modes. Use when asked to sharpen positioning or a value proposition, map an acquisition/conversion funnel, set or test pricing, plan a product or feature launch, analyze competitors and the market, audit landing page conversion rates, model viral loops and K-factors, build a referral or affiliate program, reduce churn and drive renewals, draft press releases and media pitches, architect and engage Discord/Skool/Slack communities, or audit growth experiments. Not for executing channels (paidads/seo/smm) or measuring results (analytics).",
-      "path": "skills/agency-delivery/growth/SKILL.md",
+      "path": "skills/agency-delivery/muse-growth/SKILL.md",
       "version": "1.3.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "web_search", "web_fetch", "grep_search"],
@@ -1177,16 +1198,16 @@
         "growth-strategy",
         "scaling-strategy"
       ],
-      "suggested_skills": ["analytics", "content", "paidads", "seo"],
-      "aliases": ["growth-strategy", "scaling", "positioning", "pricing-strategy", "product-launch"],
+      "suggested_skills": ["muse-analytics", "muse-content", "muse-paidads", "muse-seo"],
+      "aliases": ["growth", "growth-strategy", "scaling", "positioning", "pricing-strategy", "product-launch"],
       "scope": "local",
       "councilLead": "Jasper & Crew",
       "defaultMode": "positioning"
     },
     {
-      "name": "qa-launch",
+      "name": "muse-qa-launch",
       "description": "Pre-launch quality gate: cross-browser and device matrix planning, critical-path functional verification, front-end performance checklist (budgets), Core Web Vitals audit and production gate (INP/CLS/LCP/fonts), AI agent evaluation and synthetic edge testing (dual-model consensus, repro packs, regression scorecards, local Ollama/vLLM adapters), chaos fault injection and resilience testing (latency jitter, 502/504 drops, DB throttling, zero data loss), release-gate checklist with Block-or-Ship verdict, post-fix regression, and Playwright smoke suites — routed through ten modes. Use when asked to QA a site before launch, verify a release candidate, audit Core Web Vitals (INP/CLS/LCP/fonts), evaluate AI agent pipelines, run synthetic edge tests, scaffold repro packs, test chaos/resilience, plan browser/device coverage, run Playwright smoke tests, or re-verify fixes. Not for fixing code (webdev), auditing UI visuals (refactor-ui), or deploying (devops).",
-      "path": "skills/agency-delivery/qa-launch/SKILL.md",
+      "path": "skills/agency-delivery/muse-qa-launch/SKILL.md",
       "version": "1.8.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search"],
@@ -1208,16 +1229,16 @@
         "release-candidate",
         "post-fix"
       ],
-      "suggested_skills": ["webdev", "mobile", "refactor-ui", "devops"],
-      "aliases": ["qa", "quality-assurance", "launch-qa", "pre-launch-qa", "release-gate"],
+      "suggested_skills": ["muse-webdev", "muse-mobile", "refactor-ui", "muse-devops"],
+      "aliases": ["qa-launch", "qa", "quality-assurance", "launch-qa", "pre-launch-qa", "release-gate"],
       "scope": "local",
       "councilLead": "Nexus",
       "defaultMode": "gate"
     },
     {
-      "name": "client-comms",
+      "name": "muse-client-comms",
       "description": "Client-facing communication: status reporting, change-request triage with scoping and approval, project handover with docs and training, client feedback intake, B2B proposals with stop-the-clock terms, automated onboarding intake with scope boundaries, and autonomous C-suite executive pulse briefings — routed through ten modes. Use when asked to write a client status update, triage a scope-change request, hand over a finished project, generate a high-converting client proposal, collect client feedback, generate an executive pulse one-pager, or ingest a new client intake form. Not for internal agency ops (ops) or pricing strategy (growth).",
-      "path": "skills/agency-delivery/client-comms/SKILL.md",
+      "path": "skills/agency-delivery/muse-client-comms/SKILL.md",
       "version": "1.6.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search"],
@@ -1236,16 +1257,16 @@
         "client-feedback",
         "feedback-intake"
       ],
-      "suggested_skills": ["ops", "growth", "analytics"],
-      "aliases": ["client-communication", "client-status", "client-handover", "client-feedback"],
+      "suggested_skills": ["muse-ops", "muse-growth", "muse-analytics"],
+      "aliases": ["client-comms", "client-communication", "client-status", "client-handover", "client-feedback"],
       "scope": "local",
       "councilLead": "Crew",
       "defaultMode": "status"
     },
     {
-      "name": "gtm",
+      "name": "muse-gtm",
       "description": "Outbound and developer GTM department: account research, lead scoring, cold email sequencing, list hygiene, sales handover, developer customer discovery (TAB), champion enablement, and founder-led sales, routed through nine modes. Use when asked to research target accounts, score leads, build a prospect list, run cold outbound, interview users via TAB, arm developer champions, or close early deals. Not for paid ads (paidads), launch strategy (growth), email copy craft (content), social outreach (smm), CRM plumbing (automation), or metrics (analytics).",
-      "path": "skills/agency-delivery/gtm/SKILL.md",
+      "path": "skills/agency-delivery/muse-gtm/SKILL.md",
       "version": "1.1.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "web_search", "web_fetch", "grep_search"],
@@ -1271,16 +1292,16 @@
         "prospect-list",
         "qualified-pipeline"
       ],
-      "suggested_skills": ["growth", "content", "ops", "analytics"],
-      "aliases": ["go-to-market", "outbound-gtm", "lead-generation", "cold-outreach"],
+      "suggested_skills": ["muse-growth", "muse-content", "muse-ops", "muse-analytics"],
+      "aliases": ["gtm", "go-to-market", "outbound-gtm", "lead-generation", "cold-outreach"],
       "scope": "local",
       "councilLead": "Crew",
       "defaultMode": "outreach"
     },
     {
-      "name": "incident-response",
+      "name": "muse-incident-response",
       "description": "Live incident command: severity triage with first-15-minutes checklist, stop-the-bleeding mitigation playbooks for outage breach data-loss and perf-collapse, severity-linked status-page and client communication, and blameless postmortem with tracked actions, routed through five modes. Use when production is down, breached, losing data, or collapsing in performance. Not for planned QA (qa-launch), security audits (audit/code-review), routine client status (client-comms), or infra builds (devops).",
-      "path": "skills/agency-delivery/incident-response/SKILL.md",
+      "path": "skills/agency-delivery/muse-incident-response/SKILL.md",
       "version": "1.0.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"],
@@ -1300,16 +1321,24 @@
         "data-loss",
         "perf-collapse"
       ],
-      "suggested_skills": ["devops", "webdev", "mobile", "client-comms", "qa-launch"],
-      "aliases": ["incident", "incident-command", "oncall", "severity-triage", "postmortem", "incident-management"],
+      "suggested_skills": ["muse-devops", "muse-webdev", "muse-mobile", "muse-client-comms", "muse-qa-launch"],
+      "aliases": [
+        "incident-response",
+        "incident",
+        "incident-command",
+        "oncall",
+        "severity-triage",
+        "postmortem",
+        "incident-management"
+      ],
       "scope": "local",
       "councilLead": "Nexus",
       "defaultMode": "triage"
     },
     {
-      "name": "database",
+      "name": "muse-database",
       "description": "Unified database department: read-only query execution with defense-in-depth safety, schema exploration, slow-query triage with EXPLAIN ANALYZE and pg_stat_statements, missing and covering index design, RLS policy authoring with verification tests, performance optimization with memory and query tuning, zero-downtime migration locking guards, and production operations with pooling partitioning and monitoring — handles Postgres, MySQL, MSSQL, and SQLite through thirteen modes. Use when asked to run a read-only query, explore a schema, diagnose a slow query, design an index, optimize database performance, write or verify an RLS policy, tune vacuuming, size connection pooling, guard database migrations, or operate a database. Not for backend app code (webdev), infra and deploy pipelines (devops), or platform operations.",
-      "path": "skills/agency-delivery/database/SKILL.md",
+      "path": "skills/agency-delivery/muse-database/SKILL.md",
       "version": "1.1.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"],
@@ -1337,16 +1366,16 @@
         "read-only",
         "query-execution"
       ],
-      "suggested_skills": ["webdev", "devops", "qa-launch"],
-      "aliases": ["db", "database-skill", "sql-query", "db-performance", "db-tuning"],
+      "suggested_skills": ["muse-webdev", "muse-devops", "muse-qa-launch"],
+      "aliases": ["database", "db", "database-skill", "sql-query", "db-performance", "db-tuning"],
       "scope": "local",
       "councilLead": "Sol",
       "defaultMode": "operate"
     },
     {
-      "name": "telegram",
+      "name": "muse-telegram",
       "description": "Telegram messaging department: pure-bash bot alerts and approval boards via curl + jq, zero pip installs, config-file multi-bot/multi-target routing with mode-600 protection, Kafka-event routing for alert → ack → dispatch, Claude Code hook integration for session start/end/tool-use/error notices, and production webhook ingress receiver with timing-safe token verification and deduplication. Use when asked to notify a Telegram chat, build a notification bot, dimension approval buttons for a long-running task, integrate Claude Code hooks, route events to Telegram, stand up a bot with a config-file token, or deploy a webhook receiver. Not for Instagram/social content posting (social-media), Notion sync (content-creator), or Google passkey OAuth (use telegram bot token only).",
-      "path": "skills/agency-delivery/telegram/SKILL.md",
+      "path": "skills/agency-delivery/muse-telegram/SKILL.md",
       "version": "1.1.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content"],
@@ -1365,16 +1394,16 @@
         "claude-code-hook",
         "bash"
       ],
-      "suggested_skills": ["automation", "coupling-router", "sentry", "user-onboarding"],
-      "aliases": ["tg", "telegram-bot", "telegram-skill", "telegram-notify"],
+      "suggested_skills": ["muse-automation", "muse-coupling-router", "sentry", "user-onboarding"],
+      "aliases": ["telegram", "tg", "telegram-bot", "telegram-skill", "telegram-notify"],
       "scope": "local",
       "councilLead": "Sol",
       "defaultMode": "notify"
     },
     {
-      "name": "research",
+      "name": "muse-research",
       "description": "Client-serving research department: user research on a client's product, market and competitive intelligence, and due-diligence dossiers — routed through five modes. Use when asked to plan or run user research on a client's product, size or analyze a market, build a competitive teardown or battle cards, monitor what is being said in a category, or investigate a company or person. Not for publishing content (content/smm) or analytics dashboards (analytics).",
-      "path": "skills/agency-delivery/research/SKILL.md",
+      "path": "skills/agency-delivery/muse-research/SKILL.md",
       "version": "1.0.0",
       "category": "agency-delivery",
       "scope": "local",
@@ -1389,24 +1418,26 @@
         "due-diligence"
       ],
       "councilLead": "Sol & Jasper",
-      "defaultMode": "user-research"
+      "defaultMode": "user-research",
+      "aliases": ["research"]
     },
     {
-      "name": "sales-enablement",
+      "name": "muse-sales-enablement",
       "description": "Pre-sale sales enablement department: demo scripts and narration, objection-handling handbooks, one-pagers, and sales playbooks — routed through five modes. Use when asked to write a sales demo script, draft objection-handling answers, build a one-pager or leave-behind, or assemble a sales playbook for a client's sales team. Not for proposals or deal terms (ops), outbound pipeline (gtm), or marketing content (content).",
-      "path": "skills/agency-delivery/sales-enablement/SKILL.md",
+      "path": "skills/agency-delivery/muse-sales-enablement/SKILL.md",
       "version": "1.0.0",
       "category": "agency-delivery",
       "scope": "local",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"],
       "tags": ["sales", "sales-enablement", "demo", "objection-handling", "one-pager", "playbook", "pitch", "closing"],
       "councilLead": "Crew",
-      "defaultMode": "demo"
+      "defaultMode": "demo",
+      "aliases": ["sales-enablement"]
     },
     {
-      "name": "retain",
+      "name": "muse-retain",
       "description": "Post-delivery retention loop: scheduled check-ins, monthly value notes, quarterly business reviews, delight-peak review asks, referral and repurchase offers, churn-watch signals, retainer SLAs, proactive 60-day contract renewals, and client health telemetry — routed through ten modes. Use when asked to follow up after delivery, prove ongoing value, run a QBR, ask for a review, win a referral, manage client retainer SLAs, audit account health scores, or execute a 60-day retainer contract renewal with 3-tier expansion. Not for churn strategy itself (growth retention mode) or status reporting (client-comms).",
-      "path": "skills/agency-delivery/retain/SKILL.md",
+      "path": "skills/agency-delivery/muse-retain/SKILL.md",
       "version": "1.2.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"],
@@ -1423,8 +1454,8 @@
         "renewal",
         "churn-watch"
       ],
-      "suggested_skills": ["growth", "client-comms", "ops", "analytics"],
-      "aliases": ["retention-loop", "client-retention", "renewals", "qbr", "review-ask", "referrals"],
+      "suggested_skills": ["muse-growth", "muse-client-comms", "muse-ops", "muse-analytics"],
+      "aliases": ["retain", "retention-loop", "client-retention", "renewals", "qbr", "review-ask", "referrals"],
       "scope": "local",
       "councilLead": "Crew",
       "defaultMode": "check-in"
@@ -1449,16 +1480,22 @@
         "zero-secret",
         "quality-gate"
       ],
-      "suggested_skills": ["code-review", "devops", "webdev", "incident-response", "evidence-ledger"],
+      "suggested_skills": [
+        "muse-code-review",
+        "muse-devops",
+        "muse-webdev",
+        "muse-incident-response",
+        "muse-evidence-ledger"
+      ],
       "aliases": ["security", "secops", "cve", "waf", "vulnerability-audit", "sast", "clawsec"],
       "scope": "local",
       "councilLead": "Nexus",
       "defaultMode": "audit"
     },
     {
-      "name": "accounts",
+      "name": "muse-accounts",
       "description": "Agency and client financial operations engine: milestone invoicing, value-based pricing models, recurring retainer billing, Chart of Accounts bookkeeping, client profitability and P&L modeling, cash flow runway forecasting, automated dunning escalation ladders, sovereign usage-based metering, and cross-border digital tax compliance — routed through nine modes. Use when asked to calculate value-based pricing proposals, compare sprint retainer vs fixed-scope contracts, send or schedule an invoice, execute automated dunning for overdue accounts, reconcile agency or client books, calculate client gross margins and effective hourly rates, forecast runway and cash buffers, evaluate GST/VAT digital services tax rules, or audit financial leakages. Not for general project management (ops) or payment code integration (webdev).",
-      "path": "skills/agency-delivery/accounts/SKILL.md",
+      "path": "skills/agency-delivery/muse-accounts/SKILL.md",
       "version": "1.6.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"],
@@ -1476,16 +1513,16 @@
         "vat",
         "financial-audit"
       ],
-      "suggested_skills": ["ops", "retain", "client-comms", "growth", "gtm", "webdev"],
-      "aliases": ["finance", "invoicing", "billing", "bookkeeping", "cfo", "agency-accounts"],
+      "suggested_skills": ["muse-ops", "muse-retain", "muse-client-comms", "muse-growth", "muse-gtm", "muse-webdev"],
+      "aliases": ["accounts", "finance", "invoicing", "billing", "bookkeeping", "cfo", "agency-accounts"],
       "scope": "local",
       "councilLead": "Crew",
       "defaultMode": "invoicing"
     },
     {
-      "name": "brand",
+      "name": "muse-brand",
       "description": "Client and brand lifecycle engine: comprehensive brand intake, autonomous web research, sales pipeline qualification, ad and payment account access, cross-department brief synthesis, cross-border e-commerce operations, offboarding, brand asset fencing/font auditing, and multimodal story engine genesis — routed through eleven modes. Use when onboarding a new client or brand, scraping brand assets and web signals, qualifying sales leads, gathering ad account and payment credentials, synthesizing cross-department briefs, scaling cross-border e-commerce, generating brand narrative archetypes and OKLCH story matrices, auditing brand asset fencing and font licenses, offboarding an account, or auditing brand readiness checklists. Not for designing brand marks (design) or negotiating contracts (ops).",
-      "path": "skills/agency-delivery/brand/SKILL.md",
+      "path": "skills/agency-delivery/muse-brand/SKILL.md",
       "version": "1.2.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"],
@@ -1510,8 +1547,17 @@
         "fba",
         "logistics"
       ],
-      "suggested_skills": ["design", "webdev", "content", "paidads", "ops", "client-comms", "accounts"],
+      "suggested_skills": [
+        "muse-design",
+        "muse-webdev",
+        "muse-content",
+        "muse-paidads",
+        "muse-ops",
+        "muse-client-comms",
+        "muse-accounts"
+      ],
       "aliases": [
+        "brand",
         "brand-onboarding",
         "client-intake",
         "brand-research",
@@ -1528,9 +1574,9 @@
       "defaultMode": "assets"
     },
     {
-      "name": "crm",
+      "name": "muse-crm",
       "description": "Customer relationship management and event-driven marketing flow engine: audience segmentation, RFM scoring, welcome and activation onboarding drips, cart and checkout recovery flows, lead nurture journeys, churn winback sequences, bulk deliverability infrastructure (SPF, DKIM, DMARC, BIMI, warming curves), and transactional SMS triggers — routed through eight modes. Use when managing client customer databases, building automated email/SMS flows in Klaviyo, Customer.io, Resend, or Postmark, rescuing abandoned carts, setting up DNS deliverability records, or segmenting user cohorts. Not for writing standalone editorial blog content (content) or agency-to-client retention QBRs (retain).",
-      "path": "skills/agency-delivery/crm/SKILL.md",
+      "path": "skills/agency-delivery/muse-crm/SKILL.md",
       "version": "1.0.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"],
@@ -1551,8 +1597,23 @@
         "winback",
         "segmentation"
       ],
-      "suggested_skills": ["content", "webdev", "brand", "analytics", "growth", "accounts"],
-      "aliases": ["flows", "customer-flows", "lifecycle-flows", "email-flows", "retention-flows", "customer-journeys"],
+      "suggested_skills": [
+        "muse-content",
+        "muse-webdev",
+        "muse-brand",
+        "muse-analytics",
+        "muse-growth",
+        "muse-accounts"
+      ],
+      "aliases": [
+        "crm",
+        "flows",
+        "customer-flows",
+        "lifecycle-flows",
+        "email-flows",
+        "retention-flows",
+        "customer-journeys"
+      ],
       "scope": "local",
       "councilLead": "Sol & Jasper",
       "defaultMode": "nurture"
@@ -1621,7 +1682,7 @@
     },
     "minimal": {
       "description": "Smallest useful set: docs sync, session continuity, failure triage, orchestration.",
-      "resolve": "names:updatedocs,relay,dead-letter,secretary"
+      "resolve": "names:muse-updatedocs,muse-relay,muse-dead-letter,muse-secretary"
     },
     "agency": {
       "description": "All agency-delivery department heads.",
