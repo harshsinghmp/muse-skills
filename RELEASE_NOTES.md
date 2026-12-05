@@ -1,31 +1,32 @@
-# 🏛️ Muse Skills v8.10.1 — <one line for humans>
+# 🏛️ Muse Skills v8.10.1 — Releases That Verify Themselves
 
-> **<Patch|Minor> release: <what changed and why it matters>.** <N> automated tests. <F> test files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.
+**Release date:** 2026-12-05 · **Channel:** stable · **Tag:** `v8.10.1`
 
----
+The release pipeline now publishes exactly the curated announcement and checks the live result. A workflow setting had appended GitHub's generated PR list and a duplicate compare link to v8.10.0; that is fixed on both branches, and `release:smoke` now fails on any body drift. No skill behavior changes.
 
-## 🛠️ What Changed in v8.10.1
+## 🛠️ What's Changed
+### 🐛 Fixes
+- Publish only the curated release body by setting `generate_release_notes: false` alongside `body_path` by @harshsinghmp in #546, #548
+- Verify the published body against the curated `RELEASE_NOTES.md` section, with 14 new tests by @harshsinghmp in #547
 
-- **publish only the curated release body (#546)** (`52deb12`, fix(release)): see the CHANGELOG entry for the detailed evidence.
-- **verify the published body matches the curated note (#547)** (`1f37426`, feat(release)): see the CHANGELOG entry for the detailed evidence.
-- **Bump github/codeql-action/upload-sarif (#535)** (`fad9d39`, chore(deps)): see the CHANGELOG entry for the detailed evidence.
+### 🏗️ Infrastructure
+- Bump `github/codeql-action/upload-sarif` from 4.39.4 to 4.39.5 by @harshsinghmp via Dependabot in #535
+- Align the Biome config schema with the installed 2.6.10 CLI by @harshsinghmp in #549
 
 ## 📊 Verification
+| Check | Result |
+| :--- | :--- |
+| Automated tests | 965 pass, 0 fail (83 files) |
+| Published-body parity | v8.10.0 body matches the curated section |
+| Release repair dispatch | run 47490307005 succeeded |
+| Secret scan | 0 findings |
 
-| Metric | v8.10.0 | v8.10.1 |
-|:---|:---|:---|
-| Automated Tests | <n> | **<n>** |
-| Test Files | <n> | **<n>** |
-| Test Failures | 0 | **0** |
-| Secret Leaks | 0 | **0** |
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v8.10.0...v8.10.1
 
-## 🚀 Install
-
+### 🚀 Install
 ```bash
 npx skills add harshsinghmp/muse-skills
 ```
-
-**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v8.10.0...v8.10.1
 
 # 🏛️ Muse Skills v8.10.0 — Less Residue, More Proof
 
