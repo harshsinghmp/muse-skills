@@ -225,74 +225,321 @@ export function validateManifest(manifest: MigrationManifest, registry: SkillsRe
   return { valid: errors.length === 0, errors };
 }
 
-function parseInlineYamlStringArray(raw: string): { items: string[]; separator: string } | null {
+interface InlineYamlArrayItem {
+  value: string;
+  quote: '"' | "'" | "";
+}
+
+interface InlineYamlArray {
+  items: InlineYamlArrayItem[];
+  separator: string;
+  leadPad: string;
+  trailPad: string;
+}
+
+interface BlockYamlSequenceItem {
+  lineIdx: number;
+  prefix: string;
+  quote: '"' | "'" | "";
+  value: string;
+  suffix: string;
+}
+
+function isMigrationManifest(value: unknown): value is MigrationManifest {
+  return (
+    isPlainObject(value) &&
+    typeof value.version === "number" &&
+    typeof value.namespace === "string" &&
+    Array.isArray(value.unchanged) &&
+    isPlainObject(value.renames)
+  );
+}
+
+function resolveRenamesMap(
+  manifestOrRenames: MigrationManifest | Record<string, string> | undefined,
+  oldName: string,
+  newName: string,
+): Record<string, string> {
+  if (manifestOrRenames) {
+    return isMigrationManifest(manifestOrRenames) ? manifestOrRenames.renames : manifestOrRenames;
+  }
+  return oldName !== newName ? { [oldName]: newName } : {};
+}
+
+function formatYamlScalar(value: string, quote: '"' | "'" | ""): string {
+  if (quote === '"') return JSON.stringify(value);
+  if (quote === "'") return `'${value.replace(/'/g, "''")}'`;
+  return /^[a-zA-Z0-9._/-]+$/.test(value) ? value : JSON.stringify(value);
+}
+
+function parseInlineYamlToken(token: string): InlineYamlArrayItem | null {
+  const trimmed = token.trim();
+  if (trimmed.length === 0) return null;
+  if (trimmed.startsWith('"') && trimmed.endsWith('"') && trimmed.length >= 2) {
+    try {
+      const parsed: unknown = JSON.parse(trimmed);
+      if (typeof parsed === "string") return { value: parsed, quote: '"' };
+    } catch {
+      return { value: trimmed.slice(1, -1).replace(/\\(["\\])/g, "$1"), quote: '"' };
+    }
+  }
+  if (trimmed.startsWith("'") && trimmed.endsWith("'") && trimmed.length >= 2) {
+    return { value: trimmed.slice(1, -1).replace(/''/g, "'"), quote: "'" };
+  }
+  return { value: trimmed, quote: "" };
+}
+
+function parseInlineYamlStringArray(raw: string): InlineYamlArray | null {
   const trimmed = raw.trim();
   if (!trimmed.startsWith("[") || !trimmed.endsWith("]")) return null;
   const separator = trimmed.includes(", ") ? ", " : ",";
-  try {
-    const parsed: unknown = JSON.parse(trimmed);
-    if (Array.isArray(parsed) && parsed.every((item) => typeof item === "string")) {
-      return { items: parsed, separator };
-    }
-  } catch {
-    // Fall back to simple single-quoted or unquoted YAML inline array parsing.
+  const inner = trimmed.slice(1, -1);
+  if (inner.trim().length === 0) {
+    return { items: [], separator: ", ", leadPad: "", trailPad: "" };
   }
 
-  const inner = trimmed.slice(1, -1).trim();
-  if (inner.length === 0) return { items: [], separator };
-  const items: string[] = [];
+  const leadPad = inner.match(/^\s*/)?.[0] ?? "";
+  const trailPad = inner.match(/\s*$/)?.[0] ?? "";
+  const body = inner.trim();
+
+  const tokens: string[] = [];
   let current = "";
   let quote: '"' | "'" | null = null;
-  for (let i = 0; i < inner.length; i++) {
-    const ch = inner[i];
+  for (let i = 0; i < body.length; i++) {
+    const ch = body[i];
     if (quote) {
-      if (ch === "\\" && i + 1 < inner.length) {
-        current += inner[i + 1];
-        i++;
+      current += ch;
+      if (quote === '"' && ch === "\\" && i + 1 < body.length) {
+        current += body[++i];
+      } else if (quote === "'" && ch === "'" && body[i + 1] === "'") {
+        current += body[++i];
       } else if (ch === quote) {
         quote = null;
-      } else {
-        current += ch;
       }
     } else if (ch === '"' || ch === "'") {
       quote = ch;
+      current += ch;
     } else if (ch === ",") {
-      const token = current.trim();
-      if (token.length > 0) items.push(token);
+      tokens.push(current);
       current = "";
     } else {
       current += ch;
     }
   }
-  const tail = current.trim();
-  if (tail.length > 0) items.push(tail);
-  return { items, separator };
+  tokens.push(current);
+
+  const items: InlineYamlArrayItem[] = [];
+  for (const token of tokens) {
+    const item = parseInlineYamlToken(token);
+    if (item) items.push(item);
+  }
+
+  return { items, separator, leadPad, trailPad };
 }
 
-function formatInlineYamlStringArray(items: string[], separator: string): string {
-  return `[${items.map((item) => JSON.stringify(item)).join(separator)}]`;
+function formatInlineYamlStringArray(parsed: InlineYamlArray): string {
+  const formatted = parsed.items.map((item) => formatYamlScalar(item.value, item.quote)).join(parsed.separator);
+  return `[${parsed.leadPad}${formatted}${parsed.trailPad}]`;
 }
 
-function parseScalarYamlLine(line: string, indentPrefix: string): { quote: string; value: string } | null {
+function parseYamlBlockSequence(
+  lines: string[],
+  keyLineIdx: number,
+  endIdx: number,
+  keyIndent: number,
+): { items: BlockYamlSequenceItem[]; lastItemIdx: number } {
+  const items: BlockYamlSequenceItem[] = [];
+  let lastItemIdx = keyLineIdx;
+  let expectedDashIndent: number | null = null;
+
+  for (let j = keyLineIdx + 1; j < endIdx; j++) {
+    const line = lines[j];
+    if (/^\s*(?:#.*)?$/.test(line)) {
+      continue;
+    }
+    const itemMatch = /^(\s*)(-\s*)(?:"([^"\n]*)"|'([^'\n]*)'|([^\s#\n]+))(\s*(?:#.*)?)?$/.exec(line);
+    if (!itemMatch) break;
+
+    const dashIndent = itemMatch[1].length;
+    if (expectedDashIndent === null) {
+      if (dashIndent < keyIndent) break;
+      expectedDashIndent = dashIndent;
+    } else if (dashIndent !== expectedDashIndent) {
+      break;
+    }
+
+    const quote: '"' | "'" | "" = itemMatch[3] !== undefined ? '"' : itemMatch[4] !== undefined ? "'" : "";
+    const value = itemMatch[3] ?? itemMatch[4] ?? itemMatch[5] ?? "";
+    items.push({
+      lineIdx: j,
+      prefix: `${itemMatch[1]}${itemMatch[2]}`,
+      quote,
+      value,
+      suffix: itemMatch[6] ?? "",
+    });
+    lastItemIdx = j;
+  }
+
+  return { items, lastItemIdx };
+}
+
+function appendAliasInline(
+  lines: string[],
+  lineIdx: number,
+  oldName: string,
+  changes: string[],
+  label: string,
+): boolean {
+  const inlineMatch = /^(\s*aliases:\s*)(\[.*\])(\s*(?:#.*)?)$/.exec(lines[lineIdx]);
+  if (!inlineMatch) return false;
+  const parsedArr = parseInlineYamlStringArray(inlineMatch[2]);
+  if (!parsedArr) return true;
+  if (!parsedArr.items.some((item) => item.value === oldName)) {
+    const quote = parsedArr.items.at(-1)?.quote ?? '"';
+    const updated: InlineYamlArray = {
+      ...parsedArr,
+      items: [...parsedArr.items, { value: oldName, quote }],
+    };
+    lines[lineIdx] = `${inlineMatch[1]}${formatInlineYamlStringArray(updated)}${inlineMatch[3]}`;
+    changes.push(`${label}: append "${oldName}"`);
+  }
+  return true;
+}
+
+function appendAliasBlock(
+  lines: string[],
+  keyLineIdx: number,
+  endIdx: number,
+  keyIndent: number,
+  oldName: string,
+  changes: string[],
+  label: string,
+): { matched: boolean; deltaEnd: number; nextIndex: number } {
+  if (!/^\s*aliases:\s*(?:#.*)?$/.test(lines[keyLineIdx])) {
+    return { matched: false, deltaEnd: 0, nextIndex: keyLineIdx };
+  }
+
+  const { items, lastItemIdx } = parseYamlBlockSequence(lines, keyLineIdx, endIdx, keyIndent);
+  if (items.some((item) => item.value === oldName)) {
+    return { matched: true, deltaEnd: 0, nextIndex: lastItemIdx };
+  }
+
+  const last = items.at(-1);
+  const newItemLine = last
+    ? `${last.prefix}${formatYamlScalar(oldName, last.quote)}`
+    : `${" ".repeat(keyIndent + 2)}- ${oldName}`;
+  lines.splice(lastItemIdx + 1, 0, newItemLine);
+  changes.push(`${label}: append "${oldName}"`);
+  return { matched: true, deltaEnd: 1, nextIndex: lastItemIdx + 1 };
+}
+
+function rewriteSkillReferenceArrayAtLine(
+  lines: string[],
+  lineIdx: number,
+  endIdx: number,
+  renames: Record<string, string>,
+  changes: string[],
+  changePrefix: string,
+): { matched: boolean; nextIndex: number } {
+  const line = lines[lineIdx];
+  const inlineMatch = /^(\s*)(suggested_skills|related_skills):(\s*)(\[.*\])(\s*(?:#.*)?)$/.exec(line);
+  if (inlineMatch) {
+    const key = inlineMatch[2];
+    const parsedArr = parseInlineYamlStringArray(inlineMatch[4]);
+    if (!parsedArr) return { matched: true, nextIndex: lineIdx };
+
+    let changed = false;
+    const mappedItems = parsedArr.items.map((item) => {
+      if (Object.hasOwn(renames, item.value)) {
+        changed = true;
+        return { value: renames[item.value], quote: item.quote };
+      }
+      return item;
+    });
+    if (changed) {
+      lines[lineIdx] =
+        `${inlineMatch[1]}${key}:${inlineMatch[3]}${formatInlineYamlStringArray({ ...parsedArr, items: mappedItems })}${inlineMatch[5]}`;
+      changes.push(`${changePrefix}${key} updated`);
+    }
+    return { matched: true, nextIndex: lineIdx };
+  }
+
+  const blockMatch = /^(\s*)(suggested_skills|related_skills):\s*(?:#.*)?$/.exec(line);
+  if (!blockMatch) return { matched: false, nextIndex: lineIdx };
+
+  const keyIndent = blockMatch[1].length;
+  const key = blockMatch[2];
+  const { items, lastItemIdx } = parseYamlBlockSequence(lines, lineIdx, endIdx, keyIndent);
+  let changed = false;
+  for (const item of items) {
+    if (Object.hasOwn(renames, item.value)) {
+      changed = true;
+      lines[item.lineIdx] = `${item.prefix}${formatYamlScalar(renames[item.value], item.quote)}${item.suffix}`;
+    }
+  }
+  if (changed) {
+    changes.push(`${changePrefix}${key} updated`);
+  }
+  return { matched: true, nextIndex: lastItemIdx };
+}
+
+function parseScalarYamlLine(
+  line: string,
+  expectedKey: string,
+  indentPrefix: string,
+): { quote: '"' | "'" | ""; value: string; suffix: string } | null {
   if (!line.startsWith(indentPrefix)) return null;
   const rest = line.slice(indentPrefix.length);
-  const match = /^name:\s*(?:"([^"\n]*)"|'([^'\n]*)'|([^\s#\n]+))\s*$/.exec(rest);
+  const match = new RegExp(`^${expectedKey}:\\s*(?:"([^"\\n]*)"|'([^'\\n]*)'|([^\\s#\\n]+))(\\s*(?:#.*)?)?$`).exec(
+    rest,
+  );
   if (!match) return null;
-  if (match[1] !== undefined) return { quote: '"', value: match[1] };
-  if (match[2] !== undefined) return { quote: "'", value: match[2] };
-  return { quote: "", value: match[3] ?? "" };
+  const suffix = match[4] ?? "";
+  if (match[1] !== undefined) return { quote: '"', value: match[1], suffix };
+  if (match[2] !== undefined) return { quote: "'", value: match[2], suffix };
+  return { quote: "", value: match[3] ?? "", suffix };
+}
+
+function rewriteCooperateSuggestedSkills(
+  text: string,
+  renames: Record<string, string>,
+): { nextText: string; changed: boolean } {
+  let changed = false;
+  const nextText = text.replace(
+    /(\bCooperate\s+with\s+suggested\s+skills:\s*)([a-z0-9-]+(?:\s*,\s*[a-z0-9-]+)*)/g,
+    (full, prefix: string, listBody: string) => {
+      const parts = listBody.split(",");
+      let localChanged = false;
+      const mapped = parts.map((part) => {
+        const m = /^(\s*)([^\s,]+)(\s*)$/.exec(part);
+        if (!m) return part;
+        const [, lead, token, trail] = m;
+        if (Object.hasOwn(renames, token)) {
+          localChanged = true;
+          return `${lead}${renames[token]}${trail}`;
+        }
+        return part;
+      });
+      if (!localChanged) return full;
+      changed = true;
+      return `${prefix}${mapped.join(",")}`;
+    },
+  );
+  return { nextText, changed };
 }
 
 /**
- * Rewrite only exact frontmatter identifier lines in SKILL.md:
+ * Rewrite structured frontmatter identifiers and skill references in SKILL.md:
  * - top-level `name: <old>` -> `name: <new>`
- * - `metadata.aliases`: append `<old>` if not already present (preserving existing aliases)
- * Body prose is never touched.
+ * - top-level `aliases` and `metadata.aliases`: append `<old>` if absent (preserving style)
+ * - every `suggested_skills` and `related_skills` array (inline or block, any depth): map through `manifest`
+ * Tags, requires_tools, primary_triggers, compatibility, tools, and body prose are never touched.
  */
 export function transformSkillMd(
   content: string,
   oldName: string,
   newName: string,
+  manifestOrRenames?: MigrationManifest | Record<string, string>,
 ): { nextContent: string; changes: string[] } {
   const eol = content.includes("\r\n") ? "\r\n" : "\n";
   const lines = content.split(/\r?\n/);
@@ -304,107 +551,232 @@ export function transformSkillMd(
     return { nextContent: content, changes: [] };
   }
 
+  const renames = resolveRenamesMap(manifestOrRenames, oldName, newName);
+  const isRenamed = oldName !== newName;
   const nextLines = [...lines];
   const changes: string[] = [];
+
   let inMetadata = false;
   let metadataIdx = -1;
+  let metaChildIndent: number | null = null;
+  let nameIdx = -1;
+  let foundTopAliases = false;
   let foundMetaAliases = false;
+  let blockScalarIndent: number | null = null;
 
   for (let i = 1; i < endIdx; i++) {
     const line = nextLines[i];
-    if (/^\S/.test(line)) {
-      inMetadata = /^metadata:\s*$/.test(line);
-      if (inMetadata) {
-        metadataIdx = i;
-      } else {
-        const parsedName = parseScalarYamlLine(line, "");
-        if (parsedName && parsedName.value === oldName) {
-          nextLines[i] = `name: ${parsedName.quote}${newName}${parsedName.quote}`;
-          changes.push(`frontmatter name: ${oldName} -> ${newName}`);
-        }
-      }
+    if (/^\s*(?:#.*)?$/.test(line)) {
       continue;
     }
 
-    if (inMetadata) {
-      const inlineMatch = /^(\s{2}aliases:\s*)(\[.*\])\s*$/.exec(line);
-      if (inlineMatch) {
-        foundMetaAliases = true;
-        const parsedArr = parseInlineYamlStringArray(inlineMatch[2]);
-        if (parsedArr && !parsedArr.items.includes(oldName)) {
-          const updated = [...parsedArr.items, oldName];
-          nextLines[i] = `${inlineMatch[1]}${formatInlineYamlStringArray(updated, parsedArr.separator)}`;
-          changes.push(`metadata.aliases: append "${oldName}"`);
+    const indent = line.match(/^(\s*)/)?.[1].length ?? 0;
+    if (blockScalarIndent !== null) {
+      if (indent > blockScalarIndent) continue;
+      blockScalarIndent = null;
+    }
+
+    if (indent === 0) {
+      inMetadata = /^metadata:\s*(?:#.*)?$/.test(line);
+      metaChildIndent = null;
+      if (inMetadata) {
+        metadataIdx = i;
+        continue;
+      }
+
+      if (/^name:\s*/.test(line)) {
+        nameIdx = i;
+        if (isRenamed) {
+          const parsedName = parseScalarYamlLine(line, "name", "");
+          if (parsedName && parsedName.value === oldName) {
+            nextLines[i] = `name: ${parsedName.quote}${newName}${parsedName.quote}${parsedName.suffix}`;
+            changes.push(`frontmatter name: ${oldName} -> ${newName}`);
+          }
         }
         continue;
       }
 
-      if (/^\s{2}aliases:\s*$/.test(line)) {
-        foundMetaAliases = true;
-        const items: string[] = [];
-        let lastItemIdx = i;
-        for (let j = i + 1; j < endIdx; j++) {
-          const itemMatch = /^\s{4}-\s*(?:"([^"\n]*)"|'([^'\n]*)'|([^\s#\n]+))\s*$/.exec(nextLines[j]);
-          if (!itemMatch) break;
-          items.push(itemMatch[1] ?? itemMatch[2] ?? itemMatch[3] ?? "");
-          lastItemIdx = j;
+      if (isRenamed) {
+        if (appendAliasInline(nextLines, i, oldName, changes, "aliases")) {
+          foundTopAliases = true;
+          continue;
         }
-        if (!items.includes(oldName)) {
-          nextLines.splice(lastItemIdx + 1, 0, `    - ${oldName}`);
-          endIdx++;
-          changes.push(`metadata.aliases: append "${oldName}"`);
+        const topAliasBlock = appendAliasBlock(nextLines, i, endIdx, 0, oldName, changes, "aliases");
+        if (topAliasBlock.matched) {
+          foundTopAliases = true;
+          endIdx += topAliasBlock.deltaEnd;
+          i = topAliasBlock.nextIndex;
+          continue;
+        }
+      }
+    } else if (inMetadata) {
+      if (metaChildIndent === null) {
+        metaChildIndent = indent;
+      }
+      if (isRenamed && indent === metaChildIndent) {
+        if (appendAliasInline(nextLines, i, oldName, changes, "metadata.aliases")) {
+          foundMetaAliases = true;
+          continue;
+        }
+        const metaAliasBlock = appendAliasBlock(nextLines, i, endIdx, indent, oldName, changes, "metadata.aliases");
+        if (metaAliasBlock.matched) {
+          foundMetaAliases = true;
+          endIdx += metaAliasBlock.deltaEnd;
+          i = metaAliasBlock.nextIndex;
+          continue;
         }
       }
     }
+
+    const refRes = rewriteSkillReferenceArrayAtLine(nextLines, i, endIdx, renames, changes, "frontmatter ");
+    if (refRes.matched) {
+      i = refRes.nextIndex;
+      continue;
+    }
+
+    if (/^\s*[A-Za-z0-9_-]+:\s*[|>][+-]?\s*(?:#.*)?$/.test(line)) {
+      blockScalarIndent = indent;
+    }
   }
 
-  if (!foundMetaAliases) {
-    if (metadataIdx !== -1) {
-      nextLines.splice(metadataIdx + 1, 0, `  aliases: [${JSON.stringify(oldName)}]`);
-    } else {
-      nextLines.splice(endIdx, 0, "metadata:", `  aliases: [${JSON.stringify(oldName)}]`);
+  if (isRenamed) {
+    if (!foundTopAliases) {
+      const insertAt = nameIdx !== -1 ? nameIdx + 1 : endIdx;
+      nextLines.splice(insertAt, 0, `aliases: [${JSON.stringify(oldName)}]`);
+      endIdx++;
+      if (metadataIdx !== -1 && insertAt <= metadataIdx) {
+        metadataIdx++;
+      }
+      changes.push(`aliases: add ["${oldName}"]`);
     }
-    changes.push(`metadata.aliases: add ["${oldName}"]`);
+
+    if (!foundMetaAliases) {
+      if (metadataIdx !== -1) {
+        nextLines.splice(metadataIdx + 1, 0, `  aliases: [${JSON.stringify(oldName)}]`);
+        endIdx++;
+      } else {
+        nextLines.splice(endIdx, 0, "metadata:", `  aliases: [${JSON.stringify(oldName)}]`);
+        endIdx += 2;
+      }
+      changes.push(`metadata.aliases: add ["${oldName}"]`);
+    }
   }
 
   return { nextContent: nextLines.join(eol), changes };
 }
 
 /**
- * Rewrite only the skill's `name:` identifier line in agents/openai.yaml
- * (supports top-level `name:` and `skill:\n  name:`).
+ * Rewrite structured skill identifiers and references in agents/openai.yaml:
+ * - top-level `name:` or `skill.name` (`<old>` -> `<new>`)
+ * - `skill.path` (`<old>/SKILL.md` -> `<new>/SKILL.md`)
+ * - `suggested_skills` / `related_skills` arrays (if present)
+ * - `Cooperate with suggested skills: <comma list>` inside `instructions`
+ * Never touches `agent.name` or tool names.
  */
 export function transformOpenAiYaml(
   content: string,
   oldName: string,
   newName: string,
+  manifestOrRenames?: MigrationManifest | Record<string, string>,
 ): { nextContent: string; changes: string[] } {
   const eol = content.includes("\r\n") ? "\r\n" : "\n";
   const lines = content.split(/\r?\n/);
+  const renames = resolveRenamesMap(manifestOrRenames, oldName, newName);
+  const isRenamed = oldName !== newName;
   const nextLines = [...lines];
   const changes: string[] = [];
+
   let inSkillBlock = false;
+  let skillChildIndent: number | null = null;
+  let blockScalarIndent: number | null = null;
+  let blockScalarIsInstructions = false;
+  let blockScalarStartIdx = -1;
+  const instructionBlockRanges: Array<{ start: number; end: number }> = [];
 
   for (let i = 0; i < nextLines.length; i++) {
     const line = nextLines[i];
-    if (/^\S/.test(line)) {
-      inSkillBlock = /^skill:\s*$/.test(line);
-      if (!inSkillBlock) {
-        const parsed = parseScalarYamlLine(line, "");
-        if (parsed && parsed.value === oldName) {
-          nextLines[i] = `name: ${parsed.quote}${newName}${parsed.quote}`;
-          changes.push(`openai.yaml name: ${oldName} -> ${newName}`);
-        }
-      }
+    if (/^\s*(?:#.*)?$/.test(line)) {
       continue;
     }
 
-    if (inSkillBlock && /^\s{2}\S/.test(line)) {
-      const parsed = parseScalarYamlLine(line, "  ");
-      if (parsed && parsed.value === oldName) {
-        nextLines[i] = `  name: ${parsed.quote}${newName}${parsed.quote}`;
-        changes.push(`openai.yaml skill.name: ${oldName} -> ${newName}`);
+    const indent = line.match(/^(\s*)/)?.[1].length ?? 0;
+    if (blockScalarIndent !== null) {
+      if (indent > blockScalarIndent) continue;
+      if (blockScalarIsInstructions && blockScalarStartIdx !== -1) {
+        instructionBlockRanges.push({ start: blockScalarStartIdx, end: i });
       }
+      blockScalarIndent = null;
+      blockScalarIsInstructions = false;
+      blockScalarStartIdx = -1;
+    }
+
+    if (indent === 0) {
+      inSkillBlock = /^skill:\s*(?:#.*)?$/.test(line);
+      skillChildIndent = null;
+      if (!inSkillBlock && isRenamed) {
+        const parsedName = parseScalarYamlLine(line, "name", "");
+        if (parsedName && parsedName.value === oldName) {
+          nextLines[i] = `name: ${parsedName.quote}${newName}${parsedName.quote}${parsedName.suffix}`;
+          changes.push(`openai.yaml name: ${oldName} -> ${newName}`);
+          continue;
+        }
+      }
+    } else if (inSkillBlock) {
+      if (skillChildIndent === null) {
+        skillChildIndent = indent;
+      }
+      if (isRenamed && indent === skillChildIndent) {
+        const indentPrefix = " ".repeat(indent);
+        const parsedName = parseScalarYamlLine(line, "name", indentPrefix);
+        if (parsedName && parsedName.value === oldName) {
+          nextLines[i] = `${indentPrefix}name: ${parsedName.quote}${newName}${parsedName.quote}${parsedName.suffix}`;
+          changes.push(`openai.yaml skill.name: ${oldName} -> ${newName}`);
+          continue;
+        }
+        const parsedPath = parseScalarYamlLine(line, "path", indentPrefix);
+        if (parsedPath && parsedPath.value === `${oldName}/SKILL.md`) {
+          const nextPath = `${newName}/SKILL.md`;
+          nextLines[i] = `${indentPrefix}path: ${parsedPath.quote}${nextPath}${parsedPath.quote}${parsedPath.suffix}`;
+          changes.push(`openai.yaml skill.path: ${parsedPath.value} -> ${nextPath}`);
+          continue;
+        }
+      }
+    }
+
+    const refRes = rewriteSkillReferenceArrayAtLine(nextLines, i, nextLines.length, renames, changes, "openai.yaml ");
+    if (refRes.matched) {
+      i = refRes.nextIndex;
+      continue;
+    }
+
+    const scalarMatch = /^(\s*)([A-Za-z0-9_-]+):\s*[|>][+-]?\s*(?:#.*)?$/.exec(line);
+    if (scalarMatch) {
+      blockScalarIndent = indent;
+      blockScalarIsInstructions = scalarMatch[2] === "instructions";
+      blockScalarStartIdx = i + 1;
+      continue;
+    }
+
+    if (/^\s*instructions:\s*\S/.test(line)) {
+      const { nextText, changed } = rewriteCooperateSuggestedSkills(line, renames);
+      if (changed) {
+        nextLines[i] = nextText;
+        changes.push("openai.yaml instructions suggested skills updated");
+      }
+    }
+  }
+
+  if (blockScalarIndent !== null && blockScalarIsInstructions && blockScalarStartIdx !== -1) {
+    instructionBlockRanges.push({ start: blockScalarStartIdx, end: nextLines.length });
+  }
+
+  for (const range of instructionBlockRanges) {
+    const slice = nextLines.slice(range.start, range.end).join(eol);
+    const { nextText, changed } = rewriteCooperateSuggestedSkills(slice, renames);
+    if (changed) {
+      const updatedSlice = nextText.split(eol);
+      nextLines.splice(range.start, range.end - range.start, ...updatedSlice);
+      changes.push("openai.yaml instructions suggested skills updated");
     }
   }
 
@@ -559,9 +931,9 @@ export function planMigration(root: string = REPO_ROOT, manifest?: MigrationMani
     let newName: string | null = null;
 
     if (unchangedSet.has(skill.name)) {
-      continue;
-    }
-    if (Object.hasOwn(resolvedManifest.renames, skill.name)) {
+      oldName = skill.name;
+      newName = skill.name;
+    } else if (Object.hasOwn(resolvedManifest.renames, skill.name)) {
       oldName = skill.name;
       newName = resolvedManifest.renames[oldName];
     } else if (newToOld.has(skill.name)) {
@@ -578,20 +950,26 @@ export function planMigration(root: string = REPO_ROOT, manifest?: MigrationMani
     const toDir = `${categoryDir}/${newName}`;
     const absFrom = join(resolvedRoot, fromDir);
     const absTo = join(resolvedRoot, toDir);
+    const isRenamed = oldName !== newName;
 
-    const fromExists = existsSync(absFrom);
-    const toExists = existsSync(absTo);
+    let activeDir = toDir;
+    if (isRenamed) {
+      const fromExists = existsSync(absFrom);
+      const toExists = existsSync(absTo);
 
-    if (fromExists && toExists) {
-      throw new Error(`Both source "${fromDir}" and destination "${toDir}" already exist`);
-    }
-    if (!fromExists && !toExists) {
-      throw new Error(`Skill directory missing for "${skill.name}": neither "${fromDir}" nor "${toDir}" exists`);
-    }
+      if (fromExists && toExists) {
+        throw new Error(`Both source "${fromDir}" and destination "${toDir}" already exist`);
+      }
+      if (!fromExists && !toExists) {
+        throw new Error(`Skill directory missing for "${skill.name}": neither "${fromDir}" nor "${toDir}" exists`);
+      }
 
-    const activeDir = fromExists ? fromDir : toDir;
-    if (fromExists) {
-      moves.push({ oldName, newName, fromDir, toDir });
+      activeDir = fromExists ? fromDir : toDir;
+      if (fromExists) {
+        moves.push({ oldName, newName, fromDir, toDir });
+      }
+    } else if (!existsSync(absTo)) {
+      throw new Error(`Skill directory missing for "${skill.name}": "${toDir}" does not exist`);
     }
 
     const currentSkillMdRel = `${activeDir}/SKILL.md`;
@@ -599,7 +977,7 @@ export function planMigration(root: string = REPO_ROOT, manifest?: MigrationMani
     const absSkillMd = join(resolvedRoot, currentSkillMdRel);
     if (existsSync(absSkillMd)) {
       const original = readFileSync(absSkillMd, "utf8");
-      const { nextContent, changes } = transformSkillMd(original, oldName, newName);
+      const { nextContent, changes } = transformSkillMd(original, oldName, newName, resolvedManifest);
       if (changes.length > 0 && nextContent !== original) {
         updates.push({ file: targetSkillMdRel, kind: "skill-md", changes, nextContent });
       }
@@ -610,7 +988,7 @@ export function planMigration(root: string = REPO_ROOT, manifest?: MigrationMani
     const absOpenAi = join(resolvedRoot, currentOpenAiRel);
     if (existsSync(absOpenAi)) {
       const original = readFileSync(absOpenAi, "utf8");
-      const { nextContent, changes } = transformOpenAiYaml(original, oldName, newName);
+      const { nextContent, changes } = transformOpenAiYaml(original, oldName, newName, resolvedManifest);
       if (changes.length > 0 && nextContent !== original) {
         updates.push({ file: targetOpenAiRel, kind: "openai-yaml", changes, nextContent });
       }

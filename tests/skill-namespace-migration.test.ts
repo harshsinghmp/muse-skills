@@ -258,12 +258,21 @@ describe("skill namespace migration manifest and tooling", () => {
       const updatedGitMd = readFileSync(join(dir, "skills/core-engine/muse-git/SKILL.md"), "utf8");
       expect(updatedGitMd).toMatch(/^name: muse-git$/m);
       expect(updatedGitMd).toMatch(
+        /^aliases: \["git-flow","git-lifecycle","github-workflow","git-workflow","github-release","git"\]$/m,
+      );
+      expect(updatedGitMd).toMatch(
         /^ {2}aliases: \["git-flow","git-lifecycle","github-workflow","git-workflow","github-release","git"\]$/m,
+      );
+      expect(updatedGitMd).toMatch(
+        /^ {2}suggested_skills: \["code-review","muse-updatedocs","updateagents","gauntlet-loop"\]$/m,
       );
 
       const updatedGitYaml = readFileSync(join(dir, "skills/core-engine/muse-git/agents/openai.yaml"), "utf8");
       expect(updatedGitYaml).toMatch(/^name: muse-git$/m);
       expect(updatedGitYaml).toContain("name: bash");
+      expect(updatedGitYaml).toContain(
+        "Cooperate with suggested skills: code-review, muse-updatedocs, updateagents, gauntlet-loop.",
+      );
 
       const updatedReg = JSON.parse(readFileSync(join(dir, "skills.json"), "utf8")) as SkillsRegistry;
       const movedUpdatedocs = updatedReg.skills.find((s) => s.name === "muse-updatedocs");
@@ -316,51 +325,262 @@ describe("skill namespace migration manifest and tooling", () => {
       expect(afterDescription).toBe(beforeDescription);
 
       const afterYaml = readFileSync(join(dir, "skills/core-engine/muse-git/agents/openai.yaml"), "utf8");
-      expect(afterYaml.replace(/^name: muse-git$/m, "name: git")).toBe(beforeYaml);
+      const normalizedYaml = afterYaml
+        .replace(/^name: muse-git$/m, "name: git")
+        .replace(
+          "Cooperate with suggested skills: code-review, muse-updatedocs, updateagents, gauntlet-loop.",
+          "Cooperate with suggested skills: code-review, updatedocs, updateagents, gauntlet-loop.",
+        );
+      expect(normalizedYaml).toBe(beforeYaml);
     }, "muse-migration-prose-");
   });
 
-  test("transformOpenAiYaml updates nested skill.name without touching agent.name or tool names", () => {
+  test("transformOpenAiYaml updates nested skill.name and skill.path without touching agent.name or tool names", () => {
+    const manifest: MigrationManifest = {
+      version: 1,
+      namespace: "muse-",
+      unchanged: [],
+      renames: {
+        database: "muse-database",
+      },
+    };
     const databaseYaml = readFileSync(join(REPO_ROOT, "skills/agency-delivery/database/agents/openai.yaml"), "utf8");
-    const { nextContent, changes } = transformOpenAiYaml(databaseYaml, "database", "muse-database");
-    expect(changes).toEqual(["openai.yaml skill.name: database -> muse-database"]);
+    const { nextContent, changes } = transformOpenAiYaml(databaseYaml, "database", "muse-database", manifest);
+    expect(changes).toEqual([
+      "openai.yaml skill.name: database -> muse-database",
+      "openai.yaml skill.path: database/SKILL.md -> muse-database/SKILL.md",
+    ]);
     expect(nextContent).toContain("skill:\n  name: muse-database\n");
     expect(nextContent).toContain("  agent:\n    name: database-agent\n");
-    expect(nextContent).toContain("path: database/SKILL.md");
+    expect(nextContent).toContain("  path: muse-database/SKILL.md\n");
+    expect(nextContent).toContain("      - bash\n");
 
-    const idempotent = transformOpenAiYaml(nextContent, "database", "muse-database");
+    const idempotent = transformOpenAiYaml(nextContent, "database", "muse-database", manifest);
     expect(idempotent.changes).toEqual([]);
     expect(idempotent.nextContent).toBe(nextContent);
   });
 
-  test("transformSkillMd only modifies top-level name and metadata.aliases idempotently", () => {
-    const sample = [
+  test("transformOpenAiYaml rewrites Cooperate with suggested skills across single and wrapped lines", () => {
+    const manifest: MigrationManifest = {
+      version: 1,
+      namespace: "muse-",
+      unchanged: [],
+      renames: {
+        audit: "muse-audit",
+        updatedocs: "muse-updatedocs",
+        updateagents: "muse-updateagents",
+        "dead-letter": "muse-dead-letter",
+        "periodic-retreat": "muse-periodic-retreat",
+        design: "muse-design",
+        "code-review": "muse-code-review",
+      },
+    };
+
+    const auditYaml = readFileSync(join(REPO_ROOT, "skills/quality-review/audit/agents/openai.yaml"), "utf8");
+    const auditRes = transformOpenAiYaml(auditYaml, "audit", "muse-audit", manifest);
+    expect(auditRes.nextContent).toMatch(/^name: muse-audit$/m);
+    expect(auditRes.nextContent).toContain("      name: bash\n");
+    expect(auditRes.nextContent).toContain("      name: view_file\n");
+    expect(auditRes.nextContent).toContain(
+      [
+        "permission. Cooperate with",
+        "  suggested skills: muse-updatedocs, muse-updateagents, evidence-ledger, muse-dead-letter, coach,",
+        "  muse-periodic-retreat. Always enforce verification before completing any task.",
+      ].join("\n"),
+    );
+    expect(transformOpenAiYaml(auditRes.nextContent, "audit", "muse-audit", manifest).changes).toEqual([]);
+
+    const animateYaml = readFileSync(join(REPO_ROOT, "skills/design-interface/animate/agents/openai.yaml"), "utf8");
+    const animateRes = transformOpenAiYaml(animateYaml, "animate", "muse-animate", {
+      ...manifest,
+      renames: { ...manifest.renames, animate: "muse-animate" },
+    });
+    expect(animateRes.nextContent).toContain(
+      "Three.js). Cooperate with\n  suggested skills: refactor-ui, muse-design, muse-code-review, gauntlet-loop. Always enforce",
+    );
+
+    const telegramYaml = readFileSync(join(REPO_ROOT, "skills/agency-delivery/telegram/agents/openai.yaml"), "utf8");
+    const telegramRes = transformOpenAiYaml(telegramYaml, "telegram", "muse-telegram", {
+      version: 1,
+      namespace: "muse-",
+      unchanged: [],
+      renames: {
+        telegram: "muse-telegram",
+        automation: "muse-automation",
+        "coupling-router": "muse-coupling-router",
+      },
+    });
+    expect(telegramRes.nextContent).toContain("skill:\n  name: muse-telegram\n");
+    expect(telegramRes.nextContent).toContain("  path: muse-telegram/SKILL.md\n");
+    expect(telegramRes.nextContent).toContain("    name: telegram-agent\n");
+    expect(telegramRes.nextContent).toContain(
+      '    suggested_skills: ["muse-automation", "muse-coupling-router", "sentry", "user-onboarding"]',
+    );
+  });
+
+  test("transformSkillMd updates top-level and metadata aliases (inline and block) and nested suggested_skills/related_skills without touching other fields", () => {
+    const manifest: MigrationManifest = {
+      version: 1,
+      namespace: "muse-",
+      unchanged: ["muse-security"],
+      renames: {
+        demo: "muse-demo",
+        git: "muse-git",
+        webdev: "muse-webdev",
+        automation: "muse-automation",
+      },
+    };
+
+    const inlineSample = [
       "---",
       "name: demo",
-      'aliases: ["d"]',
-      'description: "Use demo to run demo workflows."',
+      'aliases: ["d", "legacy-d"]',
+      'description: "Use demo to run git and webdev workflows."',
+      "tags: [demo, git, webdev]",
+      "requires_tools: [bash, demo]",
+      "primary_triggers: [demo, git]",
+      "compatibility: [hermes, openclaw, demo]",
+      "tools: [bash, git]",
       "metadata:",
       "  category: core-engine",
       '  aliases: ["d"]',
-      '  suggested_skills: ["demo", "git"]',
+      '  suggested_skills: ["demo", "git", "external-skill"]',
+      "  hermes:",
+      "    tags: [git, webdev]",
+      "    related_skills: [git, external-skill, automation]",
+      '    suggested_skills: ["webdev", "unknown-skill"]',
+      "    requires_tools: [bash, git]",
+      "  openclaw:",
+      "    suggested_skills: [demo, webdev, external-skill]",
+      "    primary_triggers: [git, webdev]",
+      "    requires_tools: [bash]",
       "---",
       "",
       "# demo",
       "",
-      "Mention demo in prose.",
+      "Mention demo, git, and suggested_skills: [git] in prose.",
       "",
     ].join("\n");
 
-    const first = transformSkillMd(sample, "demo", "muse-demo");
-    expect(first.changes).toEqual(["frontmatter name: demo -> muse-demo", 'metadata.aliases: append "demo"']);
+    const first = transformSkillMd(inlineSample, "demo", "muse-demo", manifest);
     expect(first.nextContent).toContain("\nname: muse-demo\n");
+    expect(first.nextContent).toContain('\naliases: ["d", "legacy-d", "demo"]\n');
     expect(first.nextContent).toContain('\n  aliases: ["d","demo"]\n');
-    expect(first.nextContent).toContain('\naliases: ["d"]\n');
-    expect(first.nextContent).toContain('\n  suggested_skills: ["demo", "git"]\n');
-    expect(first.nextContent).toContain("\nMention demo in prose.\n");
+    expect(first.nextContent).toContain('\n  suggested_skills: ["muse-demo", "muse-git", "external-skill"]\n');
+    expect(first.nextContent).toContain("\n    related_skills: [muse-git, external-skill, muse-automation]\n");
+    expect(first.nextContent).toContain('\n    suggested_skills: ["muse-webdev", "unknown-skill"]\n');
+    expect(first.nextContent).toContain("\n    suggested_skills: [muse-demo, muse-webdev, external-skill]\n");
+    // Unchanged fields & body prose:
+    expect(first.nextContent).toContain('\ndescription: "Use demo to run git and webdev workflows."\n');
+    expect(first.nextContent).toContain("\ntags: [demo, git, webdev]\n");
+    expect(first.nextContent).toContain("\nrequires_tools: [bash, demo]\n");
+    expect(first.nextContent).toContain("\nprimary_triggers: [demo, git]\n");
+    expect(first.nextContent).toContain("\ncompatibility: [hermes, openclaw, demo]\n");
+    expect(first.nextContent).toContain("\ntools: [bash, git]\n");
+    expect(first.nextContent).toContain("\n    tags: [git, webdev]\n");
+    expect(first.nextContent).toContain("\n    requires_tools: [bash, git]\n");
+    expect(first.nextContent).toContain("\n    primary_triggers: [git, webdev]\n");
+    expect(first.nextContent).toContain("\n    requires_tools: [bash]\n");
+    expect(first.nextContent).toContain("\nMention demo, git, and suggested_skills: [git] in prose.\n");
 
-    const second = transformSkillMd(first.nextContent, "demo", "muse-demo");
+    const second = transformSkillMd(first.nextContent, "demo", "muse-demo", manifest);
     expect(second.changes).toEqual([]);
     expect(second.nextContent).toBe(first.nextContent);
+
+    const blockSample = [
+      "---",
+      "name: demo",
+      "aliases:",
+      "  - d",
+      "metadata:",
+      "  aliases:",
+      '    - "d"',
+      "  suggested_skills:",
+      "    - git",
+      "    - external-skill",
+      "  hermes:",
+      "    related_skills:",
+      '      - "webdev"',
+      '      - "unchanged-ref"',
+      "    suggested_skills:",
+      "      - automation",
+      "    tags:",
+      "      - git",
+      "  openclaw:",
+      "    suggested_skills:",
+      "      - demo",
+      "      - external-skill",
+      "---",
+      "",
+      "Body stays untouched.",
+      "",
+    ].join("\n");
+
+    const blockFirst = transformSkillMd(blockSample, "demo", "muse-demo", manifest);
+    expect(blockFirst.nextContent).toContain("\nname: muse-demo\n");
+    expect(blockFirst.nextContent).toContain("\naliases:\n  - d\n  - demo\n");
+    expect(blockFirst.nextContent).toContain('\n  aliases:\n    - "d"\n    - "demo"\n');
+    expect(blockFirst.nextContent).toContain("\n  suggested_skills:\n    - muse-git\n    - external-skill\n");
+    expect(blockFirst.nextContent).toContain('\n    related_skills:\n      - "muse-webdev"\n      - "unchanged-ref"\n');
+    expect(blockFirst.nextContent).toContain("\n    suggested_skills:\n      - muse-automation\n");
+    expect(blockFirst.nextContent).toContain("\n    tags:\n      - git\n");
+    expect(blockFirst.nextContent).toContain("\n    suggested_skills:\n      - muse-demo\n      - external-skill\n");
+
+    const blockSecond = transformSkillMd(blockFirst.nextContent, "demo", "muse-demo", manifest);
+    expect(blockSecond.changes).toEqual([]);
+    expect(blockSecond.nextContent).toBe(blockFirst.nextContent);
+  });
+
+  test("unchanged skill updates structured cross-references without directory move or self-alias", () => {
+    withTempDir((dir) => {
+      const realRegistry = readRealRegistry();
+      const secSkill = realRegistry.skills.find((s) => s.name === "muse-security");
+      const devopsSkill = realRegistry.skills.find((s) => s.name === "devops");
+      if (!secSkill || !devopsSkill) throw new Error("Missing muse-security or devops in skills.json");
+
+      mkdirSync(join(dir, "skills/quality-review"), { recursive: true });
+      mkdirSync(join(dir, "skills/agency-delivery"), { recursive: true });
+      cpSync(join(REPO_ROOT, "skills/quality-review/muse-security"), join(dir, "skills/quality-review/muse-security"), {
+        recursive: true,
+      });
+      cpSync(join(REPO_ROOT, "skills/agency-delivery/devops"), join(dir, "skills/agency-delivery/devops"), {
+        recursive: true,
+      });
+
+      const fixtureRegistry: SkillsRegistry = {
+        skills: [structuredClone(secSkill), structuredClone(devopsSkill)],
+      };
+      writeFileSync(join(dir, "skills.json"), `${JSON.stringify(fixtureRegistry, null, 2)}\n`, "utf8");
+
+      const manifest: MigrationManifest = {
+        version: 1,
+        namespace: "muse-",
+        unchanged: ["muse-security"],
+        renames: { devops: "muse-devops" },
+      };
+      writeFileSync(join(dir, "skills-migration.json"), `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
+
+      const res = applyMigration(dir, manifest);
+      expect(res.applied).toBe(true);
+      expect(res.movedDirs).toBe(1);
+
+      const secMd = readFileSync(join(dir, "skills/quality-review/muse-security/SKILL.md"), "utf8");
+      expect(secMd).toMatch(/^name: muse-security$/m);
+      expect(secMd).not.toContain('"muse-security"');
+      expect(secMd).toContain(
+        '  suggested_skills: ["code-review", "muse-devops", "webdev", "incident-response", "evidence-ledger"]',
+      );
+      expect(secMd).toContain(
+        '    related_skills: ["code-review", "muse-devops", "webdev", "incident-response", "evidence-ledger"]',
+      );
+
+      const secYaml = readFileSync(join(dir, "skills/quality-review/muse-security/agents/openai.yaml"), "utf8");
+      expect(secYaml).toContain(
+        "Cooperate with suggested skills: code-review, muse-devops, webdev, incident-response, evidence-ledger.",
+      );
+
+      const second = applyMigration(dir, manifest);
+      expect(second.applied).toBe(false);
+    }, "muse-migration-unchanged-");
   });
 });
