@@ -4,7 +4,7 @@ aliases: ["finance", "invoicing", "billing", "bookkeeping", "cfo", "agency-accou
 description: "Agency and client financial operations engine: milestone invoicing, value-based pricing models, recurring retainer billing, Chart of Accounts bookkeeping, client profitability and P&L modeling, cash flow runway forecasting, automated dunning escalation ladders, sovereign usage-based metering, and cross-border digital tax compliance — routed through nine modes. Use when asked to calculate value-based pricing proposals, compare sprint retainer vs fixed-scope contracts, send or schedule an invoice, execute automated dunning for overdue accounts, reconcile agency or client books, calculate client gross margins and effective hourly rates, forecast runway and cash buffers, evaluate GST/VAT digital services tax rules, or audit financial leakages. Not for general project management (ops) or payment code integration (webdev)."
 argument-hint: "[invoicing|pricing|dunning|bookkeeping|client-pnl|cashflow|tax-compliance|billing-engine|audit]"
 user-invocable: true
-version: 1.6.0
+version: 2.0.0
 author: Harsh Singh
 license: MIT
 platforms: [macos, linux, windows]

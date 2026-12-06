@@ -4,7 +4,7 @@ aliases: ["outbound", "cold-email", "lead-gen", "prospecting", "sales-handover",
 description: "Outbound and developer GTM department: account research, lead scoring, cold email sequencing, list hygiene, sales handover, developer customer discovery (TAB), champion enablement, and founder-led sales, routed through nine modes. Use when asked to research target accounts, score leads, build a prospect list, run cold outbound, interview users via TAB, arm developer champions, or close early deals. Not for paid ads (paidads), launch strategy (growth), email copy craft (content), social outreach (smm), CRM plumbing (automation), or metrics (analytics)."
 argument-hint: "[research|score|outreach|list|handover|audit|discovery|dev-to-buyer|founder-sales]"
 user-invocable: true
-version: 1.1.0
+version: 2.0.0
 author: Harsh Singh
 license: MIT
 platforms: [macos, linux, windows]

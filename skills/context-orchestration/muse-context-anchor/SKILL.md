@@ -4,7 +4,7 @@ aliases: ["anchor","session-anchor","working-reference","park","switch-task","co
 description: "Drop a working reference anchor at any point in a session to prevent cascading context drift, and park parallel client workstreams under named anchors for instant switching. The intra-session focus layer that folds into handoff's HANDOFF.md for cross-session continuity. Use when switching tasks, parking a client workstream, or refocusing mid-session."
 argument-hint: "[anchor|park|switch|pin|verify|mask|partition|rollback|stash|unstash|health]"
 user-invocable: true
-version: 1.4.0
+version: 2.0.0
 author: Harsh Singh
 license: MIT
 platforms: [macos, linux, windows]

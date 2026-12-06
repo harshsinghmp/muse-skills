@@ -4,9 +4,23 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [9.0.0] - 2026-12-06
+
+### Breaking Changes
+
+- **Uniform `muse-*` skill namespace** (`scripts/migrate-skill-names.ts`, `skills-migration.json`): renamed all 45 bare skill directories, `SKILL.md` frontmatter `name` fields, `agents/openai.yaml` definitions, `skills.json` entries, `llms.txt`, generated routing tables (`dispatch.md`, `mode-signals.json`, `routing-defaults.ts`, `routing-signals.json`), and live consumers into the `muse-*` namespace (46 skills total alongside `muse-security`, which stays at `1.1.0`). Every renamed skill received a major version bump. This resolves `[SKILLS_CATEGORY_DIR_CONFLICT]` in `npx skills` when generic category folders (such as `devops/` or `research/`) contain nested skills. Because `npx skills` installs by frontmatter `name:` and ignores `aliases:`, direct skill paths and slash commands now use `muse-*` names.
+
+### Added
+
+- **Legacy install backup/prune & doctor drift check** (`scripts/muse.ts`, `scripts/export-commands.ts`): added `pruneLegacyArtifacts` (`export-commands.ts --prune-legacy`, `muse.ts prune`, and post-install cleanup in `muse.ts update`) plus a `legacy-artifacts` drift check and `--fix` repair in `muse.ts doctor`. Verified bare-name skill directories, matching mirror directories, and content-proven legacy slash-command files are moved to `~/.agents/skill-backups/<UTC-timestamp>/` (or `./.agents/skill-backups/` for project installs) strictly outside `<skillsRoot>`, dangling mirror symlinks are removed, category directories and unrelated user commands are never touched, and `--dry-run` previews without mutating disk.
+- **Namespace migration & troubleshooting guide** (`docs/MIGRATION-muse-namespace.md`, `README.md`): documented the `[SKILLS_CATEGORY_DIR_CONFLICT]` root cause, upgrade paths for `npx skills`, `muse.ts update`, and project-scoped installs, alias compatibility, rollback instructions, and the full 46-skill old→new mapping table.
+
 ### Changed
 
-- **Skill namespace migration (`muse-*`)**: migrated all 45 non-prefixed skill directories, frontmatter `name` fields, `skills.json` entries, `llms.txt`, generated routing surfaces, and live consumers into the uniform `muse-*` namespace (alongside `muse-security`, 46 skills total) via `scripts/migrate-skill-names.ts` and `skills-migration.json`, preserving legacy bare names as aliases.
+- **Legacy bare names preserved as routing aliases**: all 45 renamed skills retain their legacy bare names in `SKILL.md` and `skills.json` `aliases:` for `muse-secretary` routing continuity, and `scripts/select-skills.ts` resolves legacy aliases via `skills-migration.json`.
+- **CI dependency drift policy** (`scripts/check-deps.ts`, `CONTRIBUTING.md`): PRs warn on `devDependencies`-only patch drift while `--strict` enforces zero drift on release cuts and scheduled dependency refreshes (#551).
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v8.10.1...v9.0.0
 
 ## [8.10.1] - 2026-12-05
 

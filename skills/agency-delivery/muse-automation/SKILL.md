@@ -4,7 +4,7 @@ aliases: ["ai-services", "ai-automation", "workflow-automation", "chatbots", "ag
 description: "Full automation and AI services department: workflow automation, chatbots, AI agents, retrieval-augmented generation, third-party integrations, prompt engineering, conversational voice AI agents, real-time event streaming, and multi-channel alert routing — routed through eleven modes. Use when asked to automate a manual process, build a chatbot or AI assistant, design an agent or RAG pipeline, stream real-time events via WebSockets/SSE, route real-time alerts across Slack/Discord/Telegram, connect systems via APIs/webhooks, engineer prompts, or deploy voice AI agents with telephony. Not for hosting/CI (devops) or data tracking (analytics)."
 argument-hint: "[workflow|chatbot|agents|rag|integrations|prompt|voice|realtime|alerts|audit|browser-relay]"
 user-invocable: true
-version: 1.3.0
+version: 2.0.0
 author: Harsh Singh
 license: MIT
 platforms: [macos, linux, windows]

@@ -4,7 +4,7 @@ aliases: ["nuke","purge-app","remove-completely","uninstall-everything","obliter
 description: "Completely remove an app, package, CLI, or service from Linux or macOS and prove no traces remain. Covers pacman, apt/dpkg, dnf/rpm, zypper, apk, xbps, emerge, Nix, Flatpak, Snap, AppImage, and Homebrew. Inventories every copy before deleting, stops services, purges user data, config, caches, launcher entries, downloads, and logs, then verifies with command output. Never removes shared dependencies or files that pre-existed the install. Use when asked to obliterate X, remove X completely, nuke X, uninstall X and delete everything, or purge every trace of X. Modes: remove (default), audit, verify."
 argument-hint: "[audit|verify|remove]"
 user-invocable: true
-version: 1.0.0
+version: 2.0.0
 author: Harsh Singh
 license: MIT
 platforms: [linux, macos]

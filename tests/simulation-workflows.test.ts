@@ -3700,7 +3700,7 @@ window.alert('Blocking modal');`,
       );
       expect(paidadsSkill).toContain("| **roas** |");
       expect(paidadsSkill).toContain("references/roas.md");
-      expect(paidadsSkill).toContain("version: 1.1.0");
+      expect(paidadsSkill).toContain("version: 2.0.0");
 
       const roasRef = fs.readFileSync(
         path.join(REPO_ROOT, "skills/agency-delivery/muse-paidads", "references", "roas.md"),
@@ -4420,7 +4420,7 @@ NextApp relies on RedisCache
 
       const brandSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency-delivery/muse-brand", "SKILL.md"), "utf8");
       expect(brandSkill).toContain("story-engine");
-      expect(brandSkill).toContain("version: 1.2.0");
+      expect(brandSkill).toContain("version: 2.0.0");
       expect(brandSkill).toContain(
         "[intake|research|pipeline|accounts-access|brief|ecommerce|offboard|assets|story-engine|audit|persona]",
       );
@@ -4692,7 +4692,7 @@ NextApp relies on RedisCache
         "utf8",
       );
       expect(anSkill).toContain("attribution-graph");
-      expect(anSkill).toContain("version: 1.3.0");
+      expect(anSkill).toContain("version: 2.0.0");
       expect(anSkill).toContain("[tracking|dashboards|attribution|reporting|cro|events|attribution-graph|audit]");
 
       const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-analytics/scripts/attribution-graph.ts");
@@ -4800,7 +4800,7 @@ NextApp relies on RedisCache
         path.join(REPO_ROOT, "skills/agency-delivery/muse-content/SKILL.md"),
         "utf8",
       );
-      expect(contentSkill).toContain("version: 1.4.0");
+      expect(contentSkill).toContain("version: 2.0.0");
       expect(contentSkill).toContain("| **podcast** |");
 
       const podcastRef = fs.readFileSync(
@@ -4874,7 +4874,7 @@ NextApp relies on RedisCache
 
     test("Jasper & Nexus: growth programmatic-cro mode implements Bayesian Thompson sampling, significance gate, zero-CLS fences, and revenue triangulation", () => {
       const growthSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency-delivery/muse-growth/SKILL.md"), "utf8");
-      expect(growthSkill).toContain("version: 1.3.0");
+      expect(growthSkill).toContain("version: 2.0.0");
       expect(growthSkill).toContain("| **programmatic-cro** |");
 
       const croRef = fs.readFileSync(
@@ -4987,7 +4987,7 @@ NextApp relies on RedisCache
         path.join(REPO_ROOT, "skills/agency-delivery/muse-accounts/SKILL.md"),
         "utf8",
       );
-      expect(accountsSkill).toContain("version: 1.6.0");
+      expect(accountsSkill).toContain("version: 2.0.0");
       expect(accountsSkill).toContain("| **billing-engine** |");
 
       const billingRef = fs.readFileSync(
@@ -5107,7 +5107,7 @@ NextApp relies on RedisCache
 
     test("Sol: webdev realtime-bus mode implements distributed pub-sub backplane, monotonic sequence IDs, 45s heartbeat pruning, and sub-50ms fanout", () => {
       const webdevSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev/SKILL.md"), "utf8");
-      expect(webdevSkill).toContain("version: 1.9.0");
+      expect(webdevSkill).toContain("version: 2.0.0");
       expect(webdevSkill).toContain("| **realtime-bus** |");
 
       const busRef = fs.readFileSync(
@@ -5185,7 +5185,7 @@ NextApp relies on RedisCache
 
     test("Sol: devops edge-mesh mode implements geographic Anycast proximity routing, SWR edge caching, sub-500ms failover, and IaC scaffolding", () => {
       const devopsSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency-delivery/muse-devops/SKILL.md"), "utf8");
-      expect(devopsSkill).toContain("version: 1.4.0");
+      expect(devopsSkill).toContain("version: 2.0.0");
       expect(devopsSkill).toContain("| **edge-mesh** |");
 
       const meshRef = fs.readFileSync(
@@ -5265,7 +5265,7 @@ NextApp relies on RedisCache
         path.join(REPO_ROOT, "skills/agency-delivery/muse-client-comms/SKILL.md"),
         "utf8",
       );
-      expect(commsSkill).toContain("version: 1.6.0");
+      expect(commsSkill).toContain("version: 2.0.0");
       expect(commsSkill).toContain("| **executive-pulse** |");
 
       const pulseRef = fs.readFileSync(

@@ -4,7 +4,7 @@ aliases: ["paid-ads", "ads", "advertising", "ppc", "sem", "google-ads", "meta-ad
 description: "Full paid advertising department: builds and manages campaigns across Google, Meta (Facebook/Instagram), LinkedIn, Reddit, TikTok, Snapchat, YouTube, and programmatic — plus cross-channel retargeting, ROAS attribution and blended CAC pacing, and account audits — routed through twelve modes. Use when asked to create or optimize ad campaigns, write ad copy, plan budgets or bids, set up tracking pixels and conversion events, build retargeting funnels, or audit ad account performance. Not for organic social strategy (smm), SEO, or analytics dashboards (analytics)."
 argument-hint: "[google|meta|linkedin|reddit|tiktok|snapchat|youtube|programmatic|retargeting|roas|audit|extra-platforms]"
 user-invocable: true
-version: 1.1.0
+version: 2.0.0
 author: Harsh Singh
 license: MIT
 platforms: [macos, linux, windows]

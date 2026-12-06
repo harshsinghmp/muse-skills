@@ -4,7 +4,7 @@ aliases: ["client-communication", "status-update", "change-request", "project-ha
 description: "Client-facing communication: status reporting, change-request triage with scoping and approval, project handover with docs and training, client feedback intake, B2B proposals with stop-the-clock terms, automated onboarding intake with scope boundaries, and autonomous C-suite executive pulse briefings — routed through ten modes. Use when asked to write a client status update, triage a scope-change request, hand over a finished project, generate a high-converting client proposal, collect client feedback, generate an executive pulse one-pager, or ingest a new client intake form. Not for internal agency ops (ops) or pricing strategy (growth)."
 argument-hint: "[status|change|handover|feedback|proposal|intake|executive-pulse|audit|inbox-triage|factual-reporting]"
 user-invocable: true
-version: 1.6.0
+version: 2.0.0
 author: Harsh Singh
 license: MIT
 platforms: [macos, linux, windows]

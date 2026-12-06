@@ -4,7 +4,7 @@ aliases: ["sync-docs","doc-sync","docs-audit","updatedocs"]
 description: "Project-wide documentation synchronization, drift detection, and governance engine. Traces code, schema, API, and configuration changes to all affected documentation (README, changelogs, architecture, APIs, contributing, client docs), enforces strict .memory/ no-touch boundary, .agents/artifacts/ working-state boundary, and .agents/ DOX permission gates, audits for semantic drift, mandates a verify-after-bulk-edit gate (diff audit + mechanical re-check) for sd/sed/scripted sweeps, and applies minimal, evidence-backed updates. Maintains a session-proof .docs-ledger.json point system with developer/user/agent coverage watermarks, shipped-state tracking, what's-new generation, and an updateagents --docs-backlog handoff so forgotten sessions catch up from the last documented point. Use when asked to sync docs, update changelogs, or audit documentation drift."
 argument-hint: "[Quick|Change|Release|Sprint|audit|Ledger]"
 user-invocable: true
-version: 2.8.0
+version: 3.0.0
 author: Agency Council
 license: MIT
 platforms: [macos, linux, windows]

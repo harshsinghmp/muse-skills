@@ -4,7 +4,7 @@ aliases: ["db", "database-skill", "sql-query", "db-performance", "db-tuning", "d
 description: "Unified database department: read-only query execution with defense-in-depth safety, schema exploration, slow-query triage with EXPLAIN ANALYZE and pg_stat_statements, missing and covering index design, RLS policy authoring with verification tests, performance optimization with memory and query tuning, zero-downtime migration locking guards, and production operations with pooling partitioning and monitoring — handles Postgres, MySQL, MSSQL, and SQLite through thirteen modes. Use when asked to run a read-only query, explore a schema, diagnose a slow query, design an index, optimize database performance, write or verify an RLS policy, tune vacuuming, size connection pooling, guard database migrations, or operate a database. Not for backend app code (webdev), infra and deploy pipelines (devops), or platform operations."
 argument-hint: "[query|diagnose|index|guard|operate|optimize|migrations|graph|audit|analytical|tuning|vector-search|invariant-review]"
 user-invocable: true
-version: 1.1.0
+version: 2.0.0
 author: Harsh Singh
 license: MIT
 platforms: [macos, linux, windows]

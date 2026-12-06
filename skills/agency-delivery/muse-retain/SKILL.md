@@ -4,7 +4,7 @@ aliases: ["retention-loop", "client-retention", "renewals", "qbr", "review-ask",
 description: "Post-delivery retention loop: scheduled check-ins, monthly value notes, quarterly business reviews, delight-peak review asks, referral and repurchase offers, churn-watch signals, retainer SLAs, proactive 60-day contract renewals, and client health telemetry — routed through ten modes. Use when asked to follow up after delivery, prove ongoing value, run a QBR, ask for a review, win a referral, manage client retainer SLAs, audit account health scores, or execute a 60-day retainer contract renewal with 3-tier expansion. Not for churn strategy itself (growth retention mode) or status reporting (client-comms)."
 argument-hint: "[check-in|value-note|qbr|review-ask|referral-rebuy|churn-watch|sla|renewal|health|audit]"
 user-invocable: true
-version: 1.2.0
+version: 2.0.0
 author: Harsh Singh
 license: MIT
 platforms: [macos, linux, windows]

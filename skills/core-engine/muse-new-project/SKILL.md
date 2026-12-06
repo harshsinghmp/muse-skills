@@ -4,7 +4,7 @@ aliases: ["Agent Engine","DOX Engine","agent-engine","dox-engine","new-project"]
 description: "Project creator, client onboarding engine, companion configurator, DOX Engine, and Agent Engine provisioner. 7-stage pipeline: identity, hierarchical decision tree (archetype → framework → CMS/commerce → DB/auth → styling/motion → palette → deployment), official installs and companion wiring, OKLCH/BEM tokens, a client onboarding interview (contacts, business model, ICP, objections, competitors, offerings, scope, terms, access, integrations) rendering every Client-Intake doc plus start-here.md from real answers, context compilation, and closeout. Bootstraps Agents-First architecture (AGENTS.md, 9-folder .agents/ container, standards, brand tokens, cognitive memory) for Next.js 16, Astro, Instatic, Roots Bedrock, Expo, plus Payload/Puck, StudioCMS, Emdash, Keystatic, WollyCMS, Medusa v2, Stripe/Razorpay/Vendure, Drizzle/Neon/Supabase/Postgres/SQLite, and Capacitor. Trigger on 'new-project', 'Agent Engine', 'DOX Engine', 'onboard a client project', 'scaffold Project OS', or 'agent-governed workspace'."
 argument-hint: "[scaffold|new-project|Agent-Engine|DOX-Engine|client-onboarding]"
 user-invocable: true
-version: 2.8.0
+version: 3.0.0
 author: DOX Engine Provisioner
 license: MIT
 platforms: [macos, linux, windows]

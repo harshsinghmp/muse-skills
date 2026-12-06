@@ -4,7 +4,7 @@ aliases: ["git-flow","git-lifecycle","github-workflow","git-workflow","github-re
 description: "Autonomous end-to-end Git & GitHub release engine: 9-tier anti-slop issue triage, strict 4-phase branching (dev/master/release/feat, optionally production), surgical test gating, automated doc sync, PR review gates, GitHub SEO & Open Graph asset tuning, production release cuts with semver tagging, and branch cleanup. Trigger when asked to: 'manage git workflow', 'triage issues', 'create PR', 'release project', 'cut release', 'run git', 'sync github seo', or 'execute release lifecycle'."
 argument-hint: "[triage|branch|pr|pr-check|release|cleanup|resolve|history|audit|mine]"
 user-invocable: true
-version: 1.4.2
+version: 2.0.0
 author: Harsh Singh
 license: MIT
 platforms: [macos, linux, windows]

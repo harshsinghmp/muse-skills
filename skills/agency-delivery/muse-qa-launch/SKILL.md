@@ -4,7 +4,7 @@ aliases: ["launch-qa", "pre-launch-qa", "release-qa", "qa-gate", "browser-matrix
 description: "Pre-launch quality gate: cross-browser and device matrix planning, critical-path functional verification, front-end performance checklist (budgets), Core Web Vitals audit and production gate (INP/CLS/LCP/fonts), AI agent evaluation and synthetic edge testing (dual-model consensus, repro packs, regression scorecards, local Ollama/vLLM adapters), chaos fault injection and resilience testing (latency jitter, 502/504 drops, DB throttling, zero data loss), release-gate checklist with Block-or-Ship verdict, post-fix regression, and Playwright smoke suites — routed through ten modes. Use when asked to QA a site before launch, verify a release candidate, audit Core Web Vitals (INP/CLS/LCP/fonts), evaluate AI agent pipelines, run synthetic edge tests, scaffold repro packs, test chaos/resilience, plan browser/device coverage, run Playwright smoke tests, or re-verify fixes. Not for fixing code (webdev), auditing UI visuals (refactor-ui), or deploying (devops)."
 argument-hint: "[matrix|functional|performance|gate|regression|e2e|vitals|evals|chaos|audit]"
 user-invocable: true
-version: 1.8.0
+version: 2.0.0
 author: Harsh Singh
 license: MIT
 platforms: [macos, linux, windows]

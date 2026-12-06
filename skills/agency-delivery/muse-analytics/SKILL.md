@@ -4,7 +4,7 @@ aliases: ["data-analytics", "measurement", "tracking", "dashboards", "attributio
 description: "Full data and analytics department: measurement tracking, dashboards, marketing attribution, performance reporting, conversion-rate optimization, server-side event ingestion, and multi-touch Shapley attribution graphs — routed through eight modes. Use when asked to set up analytics or event tracking, build a KPI dashboard, work out which channel drives conversions, calculate game theory Shapley attribution, report on marketing performance, run a CRO audit, or ingest server-side events. Not for ad platform management (paidads) or content performance alone (smm analytics)."
 argument-hint: "[tracking|dashboards|attribution|reporting|cro|events|attribution-graph|audit]"
 user-invocable: true
-version: 1.3.0
+version: 2.0.0
 author: Harsh Singh
 license: MIT
 platforms: [macos, linux, windows]

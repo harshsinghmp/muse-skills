@@ -4,7 +4,7 @@ aliases: ["clean-cache","purge-cache","cache-cleaner","disk-cleanup","clean-syst
 description: "Self-learning cross-platform cache cleaner for Windows, Linux, and macOS. On every run it scans for and removes safe-to-delete caches: XDG cache dirs, exact editor/app cache dirs (Cache, GPUCache, CachedData, Code Cache), AUR helper and desktop index caches, package-manager and browser-automation caches, and dormant project artifacts (node_modules, Cargo target, Python venvs, Go vendor, .NET obj/bin, .next, .turbo, .parcel-cache, __pycache__, pytest/mypy/ruff caches). Detection pairs names with manifests (target needs Cargo.toml, venvs pyvenv.cfg), staleness uses the newest file, risky locations are report-only, and discoveries are re-validated before deletion. Session-, config-, and data-affecting paths are skipped and offered as numbered per-app/per-project options. Decisions are remembered per app and project. Trash, Downloads, /tmp strays, and data folders ALWAYS require explicit confirmation. Protects active sessions. Use when asked to clean caches, free disk space, or purge build layers."
 argument-hint: "clean cache, free disk space, purge build layers"
 user-invocable: true
-version: 1.1.0
+version: 2.0.0
 author: Harsh Singh
 license: MIT
 platforms: [macos, linux, windows]
