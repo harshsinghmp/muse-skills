@@ -15,9 +15,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const REPO_ROOT = join(import.meta.dir, "..");
-const SCRIPT_PATH = join(REPO_ROOT, "skills/core-engine/new-project/scripts/new-project.ts");
-const SKILL_PATH = join(REPO_ROOT, "skills/core-engine/new-project/references/CLI.md");
-const README_PATH = join(REPO_ROOT, "skills/core-engine/new-project/README.md");
+const SCRIPT_PATH = join(REPO_ROOT, "skills/core-engine/muse-new-project/scripts/new-project.ts");
+const SKILL_PATH = join(REPO_ROOT, "skills/core-engine/muse-new-project/references/CLI.md");
+const README_PATH = join(REPO_ROOT, "skills/core-engine/muse-new-project/README.md");
 
 /** Values declared in the script's help text: `-c, --cms <cms>  CMS: a | b | ...` */
 function extractScriptDeclaredCms(source: string): string[] {

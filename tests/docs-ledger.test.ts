@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const REPO_ROOT = join(import.meta.dir, "..");
-const UPDATEDOCS = join(REPO_ROOT, "skills/core-engine/updatedocs/scripts/updatedocs.ts");
-const UPDATEAGENTS = join(REPO_ROOT, "skills/core-engine/updateagents/scripts/updateagents.ts");
+const UPDATEDOCS = join(REPO_ROOT, "skills/core-engine/muse-updatedocs/scripts/updatedocs.ts");
+const UPDATEAGENTS = join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/updateagents.ts");
 const SANDBOX = join(tmpdir(), `docs-ledger-test-${Date.now()}`);
 
 function runUpdatedocs(target: string, args: string[]) {

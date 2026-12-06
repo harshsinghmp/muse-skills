@@ -1,0 +1,159 @@
+---
+name: muse-content
+aliases: ["content-studio", "copywriting", "blogging", "email-marketing", "video-scripting", "podcast", "editorial", "vsl", "vsl-scripting", "ugc", "ugc-scripts", "creator-brief", "content"]
+description: "Full content studio: SEO-aware blog posts, conversion and brand copy, email campaigns, video scripts, podcast episodes, customer case studies, prose humanization, high-converting video sales letters, and direct-response UGC video scripts — routed through fourteen modes. Use when asked to write a blog post or article, draft website or landing copy, build an email sequence, script a video, produce a podcast, document a customer story, script a VSL, draft UGC scripts and creator briefs, or remove AI-sounding prose from a draft. Not for organic social posts (smm) or ad copy (paidads)."
+argument-hint: "[blog|copy|email|video|podcast|case-study|humanize|thumbnails|launch|vsl|ugc|audit|frontmatter-guard|voice-archetypes]"
+user-invocable: true
+version: 2.0.0
+author: Harsh Singh
+license: MIT
+platforms: [macos, linux, windows]
+category: agency-delivery
+metadata:
+  category: agency-delivery
+  priority: 29
+  aliases: ["content-studio", "copywriting", "blogging", "email-marketing", "video-scripting", "podcast", "editorial", "content"]
+  suggested_skills: ["muse-seo", "muse-design", "muse-humanize", "muse-smm"]
+  hermes:
+    tags: ["content", "blog", "copywriting", "email", "video", "podcast", "case-study", "humanize", "seo-writing", "landing-page", "newsletter", "editorial", "prose", "frontmatter-guard", "yaml-linter"]
+    related_skills: ["muse-seo", "muse-design", "muse-humanize", "muse-smm"]
+    suggested_skills: ["muse-seo", "muse-design", "muse-humanize", "muse-smm"]
+    requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
+  openclaw:
+    category: agency-delivery
+    suggested_skills: ["muse-seo", "muse-design", "muse-humanize", "muse-smm"]
+    primary_triggers: ["write a blog post", "landing page copy", "email sequence", "video script", "podcast script", "podcast episode", "case study", "humanize this", "remove AI writing", "content calendar writing", "lint frontmatter", "fix frontmatter", "yaml frontmatter error"]
+    requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
+  compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
+---
+
+# ✍️ content — Content Studio Department
+
+One head skill for content. Every piece starts from a source of truth — a keyword, a customer outcome, a product fact — and ends with a specific reader taking a specific action. Generic prose ranks nowhere and converts nobody. Facts before adjectives; clarity before cleverness.
+
+**Universal Copywriting & SEO/AEO Mandate**: All copy creation across every mode (landing pages, emails, blogs, video scripts, launches) must strictly follow an appropriate battle-tested copywriting formula from `copy.md` (e.g. AIDA, PAS, QUEST, ACCA, 4 Ps, Star-Story-Solution). All public-facing content MUST be dual-optimized for traditional Search Engine Optimization (SEO) and modern AI Engine Optimization (AEO: ChatGPT Search, Perplexity, Gemini AI Overviews, Claude) enforcing CORE-EEAT, 18-token standalone quotability, and answer-first structuring.
+
+---
+
+## Modes
+
+Every invocation resolves to exactly **one** mode. Match the request, then load only the matched reference:
+
+| Mode | Trigger phrases | Behavior | Reference |
+|:---|:---|:---|:---|
+| **blog** | "blog post", "article", "pillar page", "write an SEO article" | SEO-aware blog post from a keyword brief and search intent | [references/blog.md](references/blog.md) |
+| **copy** | "landing page copy", "website copy", "product copy", "hero copy" | Conversion-focused website, landing, and product copy with frontmatter syntax protection | [references/copy.md](references/copy.md) & [references/frontmatter-guard.md](references/frontmatter-guard.md) |
+| **email** | "email sequence", "welcome email", "newsletter", "lifecycle email" | Lifecycle and campaign email sequences | [references/email.md](references/email.md) |
+| **video** | "video script", "youtube script", "explainer video", "reel script", "heyframes" | Video creation & editing: short-form Reels/Shorts/TikTok, long-form YouTube essays, HeyFrames reframing/clipping, hooks, and shot direction | [references/video.md](references/video.md) |
+| **podcast** | "podcast", "podcast script", "show notes", "guest interview", "podcast episode" | Full podcast lifecycle: show concept, guest prep, interview & solo scripting, audio specs (-16 LUFS), show notes, and chaptering | [references/podcast.md](references/podcast.md) |
+| **case-study** | "case study", "success story", "customer story" | Customer case study: outcome, proof, and narrative | [references/case-study.md](references/case-study.md) |
+| **humanize** | "humanize this", "remove AI writing", "make it sound natural", "de-slop" | Editorial pass removing AI-sounding prose without changing facts or voice | [references/humanize.md](references/humanize.md) |
+| **thumbnails** | "youtube thumbnail", "thumbnail prompt", "high-CTR thumbnail" | High-CTR YouTube thumbnail generation and prompt engineering | [references/thumbnails.md](references/thumbnails.md) |
+| **launch** | "product launch", "launch announcement", "feature release", "launch copy" | Launch copy kit: headline, offer, key messages, and channel-ready assets | [references/launch.md](references/launch.md) |
+| **vsl** | "vsl script", "video sales letter", "vsl storyboard", "vsl framework", "sales script", "6-beat script" | High-converting Video Sales Letter (VSL) scripts, 6-beat narrative spine, and two-column A/V storyboards | [references/vsl.md](references/vsl.md) |
+| **ugc** | "ugc script", "ugc creator brief", "user generated content", "ugc storyboard", "tiktok ad script", "reels ad script" | Direct-response UGC video scripts, 4-hook variations, 5-beat narrative storyboards, and creator briefs | [references/ugc.md](references/ugc.md) |
+| **audit** | "audit content", "content audit", "fact check", "slop audit", "style guide audit" | Content-quality audit (anti-slop scan, fact verification, brand voice, readability) | [references/audit.md](references/audit.md) |
+| **frontmatter-guard** | "frontmatter-guard" | Unquoted YAML Syntax Protection & Frontmatter Sanitizer | [references/frontmatter-guard.md](references/frontmatter-guard.md) |
+| **voice-archetypes** | "voice-archetypes" | Newsletter Archetype Defaults | [references/voice-archetypes.md](references/voice-archetypes.md) |
+
+Only the resolved mode's reference is loaded — the rest stay on disk, saving tokens on every run.
+
+---
+
+
+### Support references (load on topic)
+
+Loadable by topic; also routable as `/content-<file>` commands (not separate routed modes):
+
+- [voice-archetypes.md](references/voice-archetypes.md)
+
+## When to Use
+
+- Writing SEO-aware blog posts, articles, or pillar pages.
+- Drafting website, landing page, or product copy.
+- Building email campaigns and lifecycle sequences.
+- Scripting video content for YouTube, social, or product, or editing with HeyFrames.
+- Producing podcasts: guest prep, show notes, audio specs (-16 LUFS), and episode scripting.
+- Documenting a customer case study or success story.
+- Editing a draft to remove AI-sounding prose.
+- Announcing a product or feature launch.
+
+### Anti-Triggers
+
+- Organic social posts, captions, and calendars → `smm`.
+- Paid ad copy and hooks → `paidads`.
+- Keyword research and technical SEO → `seo`.
+- Visual design of the page the copy sits on → `design`.
+
+---
+
+## Quick Reference
+
+### Source-first ladder (decide before any mode)
+
+| Situation | Anchor the piece to |
+|:---|:---|
+| SEO/blog | A keyword cluster and the searcher's intent (`seo` provides the brief) |
+| Landing/product copy | A verified product fact and the objection it removes |
+| Email | A lifecycle moment and the one action it earns |
+| Video | A hook and the single payoff the viewer came for |
+| Case study | A named customer outcome with numbers and a quote |
+
+Rule: no piece ships without a named reader, one action, and at least one verifiable source fact.
+
+### Verification gate (every mode)
+
+- Reader, action, and source facts are explicit.
+- Claims are real, sourced, and not inflated.
+- The mode's own quality gate passed.
+- A humanize pass run on any AI-drafted prose before delivery.
+
+### Suite contracts
+
+- Keyword briefs and intent → `seo` (content mode).
+- Layout the copy lives in → `design` (ui mode).
+- Post-AI-slop editorial pass → `humanize` (or content's humanize mode).
+
+### AEO Schema & Quotability Tooling
+
+- **Generate Structured Schema**: `bun skills/agency-delivery/muse-content/scripts/aeo-schema.ts --generate-schema <faq|article|organization> [--title "..." --author "..."]`
+- **Audit Quotability & Schema**: `bun skills/agency-delivery/muse-content/scripts/aeo-schema.ts --audit-quotability <file.md> [--json]`
+
+### Frontmatter Syntax Guard & Sanitizer Tooling
+
+- **Lint Frontmatter**: `bun skills/agency-delivery/muse-content/scripts/frontmatter-guard.ts --lint <path> [--json]`
+- **Auto-Fix Frontmatter**: `bun skills/agency-delivery/muse-content/scripts/frontmatter-guard.ts --fix <path>`
+
+---
+
+## Procedure
+
+1. **Intake.** identify the single reader, the one action the piece must drive, and the source facts available — before writing; content without a reader and a source is filler.
+2. **Resolve the mode.** Match the request against the mode table; exactly one mode. Ambiguous → ask one question, then proceed.
+3. **Execute the mode playbook.** Load `references/<mode>.md` and follow its Intake → Deliverable → Procedure → Quality gate in order.
+4. **Gate and deliver.** Pass this file's Verification checklist plus the mode's quality gate, then deliver the artifact where the client expects it.
+
+---
+
+## Pitfalls
+
+- Writing to a topic instead of a reader — no anchor, no traction.
+- Leading with the brand instead of the reader's problem.
+- Unverified or inflated claims ('revolutionary', 'world-class').
+- SEO keyword stuffing that destroys readability.
+- Shipping AI-drafted prose with tell-tale formulaic patterns.
+- One CTA too many — decide the single action per piece.
+- Ignoring the format (a 2,000-word blog as an email, a skimmable page as a wall of text).
+
+---
+
+## Verification
+
+- [ ] Reader, action, and source facts stated before writing.
+- [ ] Every claim traceable to a fact or source.
+- [ ] No inflated significance language.
+- [ ] Humanize pass run on any AI-drafted text.
+- [ ] Frontmatter syntax verified (`frontmatter-guard.ts --lint`) with colons, curly braces, and symbols properly quoted in YAML frontmatter.
+- [ ] One primary CTA per piece.
+- [ ] Structure and length match the format.
+- [ ] Internal links / references included where relevant (SEO modes).

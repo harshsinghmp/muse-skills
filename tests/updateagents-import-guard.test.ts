@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
-const UPDATEAGENTS_SCRIPT = path.join(REPO_ROOT, "skills/core-engine/updateagents/scripts/updateagents.ts");
+const UPDATEAGENTS_SCRIPT = path.join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/updateagents.ts");
 
 function makeSandbox(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), "updateagents-import-"));

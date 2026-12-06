@@ -25,11 +25,22 @@ import { join } from "node:path";
 
 const ROOT = join(import.meta.dir, "..");
 const REG_PATH = join(ROOT, "skills.json");
+const MIGRATION_PATH = join(ROOT, "skills-migration.json");
 
 // biome-ignore lint/suspicious/noExplicitAny: skills.json is untyped JSON registry
 function load(): any {
   if (!existsSync(REG_PATH)) fail(`registry not found: ${REG_PATH}`);
   return JSON.parse(readFileSync(REG_PATH, "utf8"));
+}
+
+function loadMigrationRenames(): Record<string, string> {
+  if (!existsSync(MIGRATION_PATH)) return {};
+  try {
+    const parsed = JSON.parse(readFileSync(MIGRATION_PATH, "utf8")) as { renames?: Record<string, string> };
+    return parsed.renames && typeof parsed.renames === "object" ? parsed.renames : {};
+  } catch {
+    return {};
+  }
 }
 
 function fail(msg: string): never {
@@ -38,12 +49,32 @@ function fail(msg: string): never {
 }
 
 interface SkillReg {
-  skills?: Array<{ scope?: string; category?: string; name?: string }>;
+  skills?: Array<{ scope?: string; category?: string; name?: string; aliases?: string[] }>;
   selections?: Record<string, { resolve?: string }>;
   categories?: Array<{ id: string }>;
 }
 
-function resolveSelection(reg: SkillReg, sel: string): string[] {
+function resolveSkillIdentifier(
+  skills: Array<{ scope?: string; category?: string; name?: string; aliases?: string[] }>,
+  renames: Record<string, string>,
+  token: string,
+): string | null {
+  const direct = skills.find((s) => s.name === token);
+  if (direct?.name) return direct.name;
+
+  if (Object.hasOwn(renames, token)) {
+    const mapped = renames[token];
+    const migrated = skills.find((s) => s.name === mapped);
+    if (migrated?.name) return migrated.name;
+  }
+
+  const byAlias = skills.find((s) => Array.isArray(s.aliases) && s.aliases.includes(token));
+  if (byAlias?.name) return byAlias.name;
+
+  return null;
+}
+
+function resolveSelection(reg: SkillReg, sel: string, renames: Record<string, string> = {}): string[] {
   const skills = reg.skills ?? [];
   const named = reg.selections?.[sel];
   if (named) {
@@ -55,7 +86,8 @@ function resolveSelection(reg: SkillReg, sel: string): string[] {
       return arg
         .split(",")
         .map((n) => n.trim())
-        .filter(Boolean);
+        .filter(Boolean)
+        .map((n) => resolveSkillIdentifier(skills, renames, n) ?? n);
     fail(`selection "${sel}" has unknown resolve rule: ${rule}`);
   }
   if (sel === "all") return skills.map((s) => s.name ?? "");
@@ -64,8 +96,8 @@ function resolveSelection(reg: SkillReg, sel: string): string[] {
   }
   const cat = (reg.categories ?? []).find((c) => c.id === sel);
   if (cat) return skills.filter((s) => s.category === cat.id).map((s) => s.name ?? "");
-  const single = skills.find((s) => s.name === sel);
-  if (single) return [single.name ?? ""];
+  const resolved = resolveSkillIdentifier(skills, renames, sel);
+  if (resolved) return [resolved];
   fail(`unknown selection "${sel}". Run: bun scripts/select-skills.ts list`);
 }
 
@@ -75,6 +107,7 @@ function main(): void {
   const format = formatIdx >= 0 && argv[formatIdx + 1] ? argv[formatIdx + 1] : "names";
   const positional = argv.filter((a, i) => a !== "--format" && !(formatIdx >= 0 && i === formatIdx + 1));
   const reg = load();
+  const renames = loadMigrationRenames();
   const sel = positional[0] ?? "all";
 
   if (sel === "list") {
@@ -87,7 +120,7 @@ function main(): void {
     return;
   }
 
-  const names = resolveSelection(reg, sel);
+  const names = resolveSelection(reg, sel, renames);
   if (!names.length) fail(`selection "${sel}" resolved to zero skills`);
 
   if (format === "json") {

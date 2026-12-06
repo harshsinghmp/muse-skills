@@ -28,7 +28,7 @@ task needs. Code and skill frontmatter are canonical when docs drift.
   source in `.agents/dump/<category>/<descriptive-file-name>` → route to the
   owning department/mode. Full workflow: `.agents/workflows/url-intake.md`.
   Never put dumps in the repo tree or `.memory/`.
-- Canonical aliases: "Agent Engine" and "DOX Engine" = `new-project`
+- Canonical aliases: "Agent Engine" and "DOX Engine" = `muse-new-project`
   Progressive Disclosure DOX scaffolding engine.
 - Modern Tool Primacy: call installed modern CLI tools by binary name,
   modern-first with `|| legacy` fallback (`rg` > `grep`, `fd` > `find`,
@@ -42,7 +42,7 @@ task needs. Code and skill frontmatter are canonical when docs drift.
 - Clean Package Syntax: in `<owner>/<repo>#<ref>` specs, never append
   raw commit hashes; keep install commands clean (`npx skills add
   <owner>/<repo>`).
-- Universal Copywriting & SEO/AEO Mandate: every piece of agency copy (social, email, lifecycle, newsletter, blog, landing, VSL, sales collateral) must follow the formula selector and frameworks in `content:copy` (`content/references/copy.md`). All public-facing content must also optimize for both Search Engine Optimization (SEO) and modern AI Engine Optimization (AEO: Perplexity, ChatGPT Search, Gemini AI Overviews, Claude) enforcing CORE-EEAT, the 18-token standalone quotability rule, answer-first density under headers, and structured semantic markup.
+- Universal Copywriting & SEO/AEO Mandate: every piece of agency copy (social, email, lifecycle, newsletter, blog, landing, VSL, sales collateral) must follow the formula selector and frameworks in `muse-content:copy` (`muse-content/references/copy.md`). All public-facing content must also optimize for both Search Engine Optimization (SEO) and modern AI Engine Optimization (AEO: Perplexity, ChatGPT Search, Gemini AI Overviews, Claude) enforcing CORE-EEAT, the 18-token standalone quotability rule, answer-first density under headers, and structured semantic markup.
 - Test gate: `bun test` must pass before any merge.
 - Test-Failure Audit (core invariant): when the same test/failure fails on 2+ consecutive runs, stop editing, self-audit own outputs (did edit land? test exercising it? pre-existing on clean tree? flaky/env?), triage root cause, then apply targeted fix and re-run full suite. Verdicts: SELF-AUDIT COMPLETE / SELF-AUDIT PENDING. Full standard: `.agents/standards/test-failure-audit.md`.
 - Landing Gate (core invariant): a commit is not a delivery. Work is LANDED only when reachable from the integration branch (`dev`) on the remote; until then it is LOCAL. Forbidden words (landed/shipped/merged/released/deployed/"verified on <branch>") only after the gate exits 0. Verdicts: LANDED/LOCAL, REVIEWABLE/NOT REVIEWABLE. Full standard: `.agents/standards/landing-gate.md`. Gate: `bun run check:landed`.
@@ -70,7 +70,7 @@ matters. Keep them concrete; do not pad to three with filler.
 
 - **Hooks** (15 shell hooks): `bash scripts/hooks/install-hooks.sh` — detects agent runtimes, installs into existing dirs only
 - **CI/CD**: push/PR → `bun test` + lint + secret-scan; tag push → GitHub release (npx skills add fetches from GitHub — no npm publish). Jobs cache and pin the Bun runtime (`1.4.4`) and avoid downloading each release asset on a warm cache; one cold-start retry remains.
-- **Import safety**: `updateagents` is entry-point gated (`import.meta.main`), so importing the module never runs a sync or rewrites curated standards.
+- **Import safety**: `muse-updateagents` is entry-point gated (`import.meta.main`), so importing the module never runs a sync or rewrites curated standards.
 - **Audit modes**: 39 skills have a dedicated `audit` mode with `references/audit.md`; canonical spec at `skills/references/audit-mode-guidance.md`
 - **Evidence ledger**: `.agents/context/evidence-ledger.md` — persistent decision/commitment/claim tracking
 - **Session reports**: `.agents/archive/reports/` — auto-archived via `gen-repo-report-on-close.sh` or startup safety net
@@ -87,7 +87,7 @@ matters. Keep them concrete; do not pad to three with filler.
 [//]: # (muse-secretary-router:start)
 ## Secretary Protocol
 
-At the first prompt and every new task, activate `secretary:dispatch` by reading `~/.agents/skills/secretary/references/dispatch.md` (or the project copy at `.agents/skills/secretary/references/dispatch.md`). Triage the request, select the department and mode, read the selected skill's `SKILL.md` and mode reference, then act. Route through configured Council roles. Secretary dispatches by instruction; it is not a background process.
+At the first prompt and every new task, activate `muse-secretary:dispatch` by reading `~/.agents/skills/muse-secretary/references/dispatch.md` (or the project copy at `.agents/skills/muse-secretary/references/dispatch.md`). Triage the request, select the department and mode, read the selected skill's `SKILL.md` and mode reference, then act. Route through configured Council roles. Secretary dispatches by instruction; it is not a background process.
 
 Route Coach when its coaching modes fit; it is not a background process and does not replace task closeout.
 [//]: # (muse-secretary-router:end)

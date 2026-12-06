@@ -2,13 +2,13 @@ import { describe, expect, test } from "bun:test";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { auditPwaReadiness, generateServiceWorker } from "../skills/agency-delivery/webdev/scripts/sw-generator";
+import { auditPwaReadiness, generateServiceWorker } from "../skills/agency-delivery/muse-webdev/scripts/sw-generator";
 import {
   releasePort,
   scaffoldPresignedUpload,
   scanSsrBoundaries,
   verifyPackageHealth,
-} from "../skills/agency-delivery/webdev/scripts/webdev";
+} from "../skills/agency-delivery/muse-webdev/scripts/webdev";
 
 describe("webdev security hardening", () => {
   test("service worker never precaches '/' and guards credentialed responses", () => {

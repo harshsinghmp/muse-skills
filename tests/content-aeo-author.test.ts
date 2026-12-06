@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import path from "node:path";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
-const SCRIPT = path.join(REPO_ROOT, "skills/agency-delivery/content/scripts/aeo-schema.ts");
+const SCRIPT = path.join(REPO_ROOT, "skills/agency-delivery/muse-content/scripts/aeo-schema.ts");
 
 function schema(args: string[]): { author?: { name?: string } } {
   const res = spawnSync("bun", [SCRIPT, "--generate-schema", "article", ...args], { encoding: "utf8" });

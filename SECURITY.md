@@ -10,7 +10,7 @@ The highest-risk surfaces are not runtime skills; they are the installer, the cl
 | :--- | :--- | :--- |
 | `curl …/install.sh \| bash` | A moved tag or compromised branch runs arbitrary code as the user | The installer clones a **pinned tag**, verifies the cloned commit against the release `checksums.txt` asset (`source-commit`), and refuses unverified tags unless `MUSE_SKILLS_ALLOW_UNVERIFIED=1` is set loudly |
 | `git clone` of a tag | Force-moved tag changes the code under a fixed version | Tag protection + release checksum verification; `MUSE_SKILLS_COMMIT` pins an exact SHA |
-| Scaffold execution (`new-project`, `updateagents`) | Generated code or dependency installs execute with the user's privileges | Run only from a verified tag; generated `.env.example` holds placeholders only; scaffolds commit the lockfile and install from it |
+| Scaffold execution (`muse-new-project`, `muse-updateagents`) | Generated code or dependency installs execute with the user's privileges | Run only from a verified tag; generated `.env.example` holds placeholders only; scaffolds commit the lockfile and install from it |
 | Generated CI | Third-party actions or PR-controlled scripts gain repository/OIDC access | Actions are SHA-pinned in every template; release jobs require a protected environment and `main` ancestry; `sync-gate` runs the checker from the base ref; workflow-level `id-token: write` is not granted |
 | Secrets | Tokens land in argv, logs, generated files, or client artifacts | Mode-600 config/files, env indirection, redaction at the tool that detects a secret, and a `git grep` secret scan that fails closed |
 

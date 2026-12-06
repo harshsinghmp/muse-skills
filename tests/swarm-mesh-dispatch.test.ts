@@ -5,12 +5,12 @@ import {
   dispatchSwarmPlan,
   dispatchSwarmPlanOnMesh,
   type SwarmPlan,
-} from "../skills/context-orchestration/coupling-router/scripts/swarm-dispatcher";
-import { type MeshLedger, meshStatus } from "../skills/context-orchestration/coupling-router/scripts/swarm-mesh";
+} from "../skills/context-orchestration/muse-coupling-router/scripts/swarm-dispatcher";
+import { type MeshLedger, meshStatus } from "../skills/context-orchestration/muse-coupling-router/scripts/swarm-mesh";
 import { withTempDir } from "./helpers";
 
 const REPO_ROOT = join(import.meta.dir, "..");
-const DISPATCHER = join(REPO_ROOT, "skills/context-orchestration/coupling-router/scripts/swarm-dispatcher.ts");
+const DISPATCHER = join(REPO_ROOT, "skills/context-orchestration/muse-coupling-router/scripts/swarm-dispatcher.ts");
 
 type Ledger = {
   completedTasks: number;

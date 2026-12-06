@@ -2,7 +2,11 @@
   "scenarioId": "ecommerce-launch",
   "client": "Northwind Supply Co.",
   "profile": "E-commerce",
-  "billing": { "model": "claude-3-7-sonnet", "inputTokens": 1850000, "outputTokens": 420000 },
+  "billing": {
+    "model": "claude-3-7-sonnet",
+    "inputTokens": 1850000,
+    "outputTokens": 420000
+  },
   "planId": "northwind-ecommerce-launch",
   "maxTokenCeiling": 200000,
   "requiredQuorum": 3,
@@ -10,7 +14,7 @@
     {
       "id": "brand-intake",
       "name": "Brand intake and offer extraction",
-      "skill": "brand",
+      "skill": "muse-brand",
       "mode": "intake",
       "assignedDivision": "Crew",
       "estimatedTokens": 9000
@@ -18,7 +22,7 @@
     {
       "id": "design-ui",
       "name": "Storefront UI direction",
-      "skill": "design",
+      "skill": "muse-design",
       "mode": "ui",
       "assignedDivision": "Jasper",
       "dependsOn": ["brand-intake"],
@@ -27,7 +31,7 @@
     {
       "id": "design-motion",
       "name": "Product motion and micro-interactions",
-      "skill": "animate",
+      "skill": "muse-animate",
       "mode": "css-animations",
       "assignedDivision": "Jasper",
       "dependsOn": ["design-ui"],
@@ -36,7 +40,7 @@
     {
       "id": "content-copy",
       "name": "Product and landing copy",
-      "skill": "content",
+      "skill": "muse-content",
       "mode": "copy",
       "assignedDivision": "Jasper",
       "dependsOn": ["brand-intake"],
@@ -45,7 +49,7 @@
     {
       "id": "content-humanize",
       "name": "De-slop product prose",
-      "skill": "humanize",
+      "skill": "muse-humanize",
       "mode": "patterns",
       "assignedDivision": "Jasper",
       "dependsOn": ["content-copy"],
@@ -54,7 +58,7 @@
     {
       "id": "seo-aeo",
       "name": "Answer-engine product page optimization",
-      "skill": "seo",
+      "skill": "muse-seo",
       "mode": "aeo",
       "assignedDivision": "Nexus",
       "dependsOn": ["content-copy"],
@@ -63,7 +67,7 @@
     {
       "id": "webdev-funnel",
       "name": "Checkout funnel implementation",
-      "skill": "webdev",
+      "skill": "muse-webdev",
       "mode": "funnel",
       "assignedDivision": "Sol",
       "dependsOn": ["design-ui", "content-copy"],
@@ -73,7 +77,7 @@
     {
       "id": "paidads-google",
       "name": "Google Shopping campaign build",
-      "skill": "paidads",
+      "skill": "muse-paidads",
       "mode": "google",
       "assignedDivision": "Nexus",
       "dependsOn": ["content-copy"],
@@ -82,7 +86,7 @@
     {
       "id": "analytics-tracking",
       "name": "Conversion tracking and events",
-      "skill": "analytics",
+      "skill": "muse-analytics",
       "mode": "tracking",
       "assignedDivision": "Nexus",
       "dependsOn": ["webdev-funnel"],
@@ -91,7 +95,7 @@
     {
       "id": "crm-abandon",
       "name": "Abandoned-cart recovery flow",
-      "skill": "crm",
+      "skill": "muse-crm",
       "mode": "abandon",
       "assignedDivision": "Crew",
       "dependsOn": ["analytics-tracking"],
@@ -100,7 +104,7 @@
     {
       "id": "automation-alerts",
       "name": "Order and stock alert automation",
-      "skill": "automation",
+      "skill": "muse-automation",
       "mode": "alerts",
       "assignedDivision": "Sol",
       "dependsOn": ["analytics-tracking"],
@@ -109,7 +113,7 @@
     {
       "id": "telegram-notify",
       "name": "Ops notification routing",
-      "skill": "telegram",
+      "skill": "muse-telegram",
       "mode": "notify",
       "assignedDivision": "Sol",
       "dependsOn": ["automation-alerts"],
@@ -118,7 +122,7 @@
     {
       "id": "mobile-pwa",
       "name": "Mobile storefront PWA shell",
-      "skill": "mobile",
+      "skill": "muse-mobile",
       "mode": "pwa",
       "assignedDivision": "Sol",
       "dependsOn": ["webdev-funnel"],
@@ -127,7 +131,7 @@
     {
       "id": "qa-e2e",
       "name": "End-to-end purchase regression",
-      "skill": "qa-launch",
+      "skill": "muse-qa-launch",
       "mode": "e2e",
       "assignedDivision": "Nexus",
       "dependsOn": ["webdev-funnel", "analytics-tracking"],
@@ -136,7 +140,7 @@
     {
       "id": "client-handover",
       "name": "Launch handover pack",
-      "skill": "client-comms",
+      "skill": "muse-client-comms",
       "mode": "handover",
       "assignedDivision": "Crew",
       "dependsOn": ["qa-e2e"],
@@ -145,7 +149,7 @@
     {
       "id": "accounts-invoicing",
       "name": "Milestone invoice and dunning setup",
-      "skill": "accounts",
+      "skill": "muse-accounts",
       "mode": "invoicing",
       "assignedDivision": "Crew",
       "dependsOn": ["client-handover"],

@@ -8,7 +8,7 @@ import {
   renderGitHubTemplate,
   scaffoldGitHubAssets,
   selectGitHubWorkflowTemplates,
-} from "../skills/core-engine/updateagents/scripts/github-scaffold";
+} from "../skills/core-engine/muse-updateagents/scripts/github-scaffold";
 
 const tempDirs: string[] = [];
 function fixture(): string {

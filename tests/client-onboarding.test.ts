@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const REPO_ROOT = join(import.meta.dir, "..");
-const NEW_PROJECT = join(REPO_ROOT, "skills/core-engine/new-project/scripts/new-project.ts");
-const INTAKE_REF = join(REPO_ROOT, "skills/core-engine/new-project/references/client-onboarding.md");
+const NEW_PROJECT = join(REPO_ROOT, "skills/core-engine/muse-new-project/scripts/new-project.ts");
+const INTAKE_REF = join(REPO_ROOT, "skills/core-engine/muse-new-project/references/client-onboarding.md");
 const SANDBOX = join(tmpdir(), `client-onboarding-test-${Date.now()}`);
 
 function run(args: string[]) {

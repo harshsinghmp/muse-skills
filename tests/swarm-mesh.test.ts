@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const REPO_ROOT = join(import.meta.dir, "..");
-const SKILL_DIR = join(REPO_ROOT, "skills/context-orchestration/coupling-router");
+const SKILL_DIR = join(REPO_ROOT, "skills/context-orchestration/muse-coupling-router");
 const MESH = join(SKILL_DIR, "scripts/swarm-mesh.ts");
 
 type TaskClaim = {

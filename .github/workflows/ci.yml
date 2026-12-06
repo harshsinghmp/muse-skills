@@ -125,7 +125,7 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           set -euo pipefail
-          bash -n skills/reflection-maintenance/clean-system-cache/scripts/clean-cache.sh
+          bash -n skills/reflection-maintenance/muse-clean-system-cache/scripts/clean-cache.sh
           bun test tests/clean-system-cache.test.ts
 
       # End-to-end Windows path: the PowerShell discovery helper (matchers,
@@ -168,7 +168,7 @@ jobs:
           New-Item -ItemType Junction -Path $linked -Target $target | Out-Null
           if (-not (Test-Path -LiteralPath $linked)) { throw "junction was not created" }
 
-          $discover = "skills\reflection-maintenance\clean-system-cache\scripts\discover-projects.ps1"
+          $discover = "skills\reflection-maintenance\muse-clean-system-cache\scripts\discover-projects.ps1"
           $text = (& powershell -NoProfile -ExecutionPolicy Bypass -File $discover -Roots $projects -DormantDays 14 | Out-String)
           if ($LASTEXITCODE -ne 0) { throw "discover-projects.ps1 failed" }
           if (-not $text.Contains($target)) { throw "Rust target not discovered: $text" }
@@ -190,7 +190,7 @@ jobs:
           Set-Content -LiteralPath (Join-Path $stateDir "config.txt") -Value "PROJECT_ROOTS=$projects`nDORMANT_DAYS=14"
           $env:LOCALAPPDATA = $stateRoot
 
-          $cmd = "skills\reflection-maintenance\clean-system-cache\scripts\clean-cache.cmd"
+          $cmd = "skills\reflection-maintenance\muse-clean-system-cache\scripts\clean-cache.cmd"
           & cmd /c "$cmd /discover"
           if ($LASTEXITCODE -ne 0) { throw "/discover failed" }
           $discovered = Get-Content -Raw (Join-Path $stateDir "discovered.txt")
@@ -388,8 +388,8 @@ jobs:
 
       - name: Lifecycle and lockfile supply-chain audit
         run: |
-          bun skills/quality-review/code-review/scripts/code-review.ts --audit-edr-safety .
-          bun skills/quality-review/code-review/scripts/code-review.ts --audit-lockfile .
+          bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-edr-safety .
+          bun skills/quality-review/muse-code-review/scripts/code-review.ts --audit-lockfile .
 
   landing-gate:
     name: landing-gate

@@ -22,5 +22,5 @@ tools:
 instructions: |
   You are the muse-security agent specialist (Category: quality-review, Priority #44).
   Execute the deterministic procedure defined in SKILL.md.
-  Cooperate with suggested skills: code-review, devops, webdev, incident-response, evidence-ledger.
+  Cooperate with suggested skills: muse-code-review, muse-devops, muse-webdev, muse-incident-response, muse-evidence-ledger.
   Always enforce verification before completing any task.

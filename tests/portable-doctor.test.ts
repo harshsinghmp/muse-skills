@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { exportSkills, getSkills, SUBMODE_ALIASES } from "../scripts/export-commands";
 
 const REPO_ROOT = join(import.meta.dir, "..");
-const DOCTOR = join(REPO_ROOT, "skills/core-engine/updateagents/scripts/doctor.ts");
+const DOCTOR = join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/doctor.ts");
 
 /** Install a believable device: canonical skills + one harness command dir. */
 function device() {
@@ -71,12 +71,12 @@ describe("portable doctor (installed skill, no repo)", () => {
   test("detects a mixed-version install where dispatch advertises a missing mode", () => {
     const { root, home, workspace, skillsRoot } = device();
     try {
-      rmSync(join(skillsRoot, "webdev", "references", "audit.md"), { force: true });
+      rmSync(join(skillsRoot, "muse-webdev", "references", "audit.md"), { force: true });
       const result = run(home, workspace, "--json");
       const report = JSON.parse(result.stdout);
       const dispatch = report.checks.find((check: { id: string }) => check.id === "dispatch-resolves");
       expect(dispatch.ok).toBe(false);
-      expect(dispatch.detail).toContain("webdev:audit");
+      expect(dispatch.detail).toContain("muse-webdev:audit");
     } finally {
       rmSync(root, { recursive: true, force: true });
     }

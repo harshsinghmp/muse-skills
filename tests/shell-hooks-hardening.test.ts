@@ -33,7 +33,7 @@ describe("shell hook hardening", () => {
 
   test("worktree lease hook fails closed and points at the real probe", () => {
     const hook = fs.readFileSync(path.join(HOOKS, "worktree-lease-check.sh"), "utf8");
-    expect(hook).toContain("skills/context-orchestration/coupling-router/scripts/worktree-lease.ts");
+    expect(hook).toContain("skills/context-orchestration/muse-coupling-router/scripts/worktree-lease.ts");
     expect(hook).toContain("probe --owner");
     expect(hook).not.toContain("|| true");
     expect(hook).toContain("exit 1");

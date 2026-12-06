@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
-const SCRIPT = path.join(REPO_ROOT, "skills/agency-delivery/retain/scripts/client-health-telemetry.ts");
+const SCRIPT = path.join(REPO_ROOT, "skills/agency-delivery/muse-retain/scripts/client-health-telemetry.ts");
 
 describe("retain scorecard requires a real portfolio", () => {
   test("refuses to run without --in and does not fabricate a demo portfolio", () => {

@@ -3,8 +3,8 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { recordTokenUsage } from "../skills/agency-delivery/accounts/scripts/token-ledger";
-import { quarantineWorktree } from "../skills/context-orchestration/coupling-router/scripts/worktree-federation";
+import { recordTokenUsage } from "../skills/agency-delivery/muse-accounts/scripts/token-ledger";
+import { quarantineWorktree } from "../skills/context-orchestration/muse-coupling-router/scripts/worktree-federation";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
 const SECRET_SCAN = path.join(REPO_ROOT, "skills/quality-review/muse-security/scripts/secret-scan.ts");
@@ -152,9 +152,9 @@ describe("security regressions: data loss", () => {
 });
 
 describe("security regressions: fail-closed gates and path containment", () => {
-  const ANCHOR = path.join(REPO_ROOT, "skills/context-orchestration/context-anchor/scripts/anchor.ts");
-  const SWARM = path.join(REPO_ROOT, "skills/context-orchestration/coupling-router/scripts/swarm-dispatcher.ts");
-  const WISDOM = path.join(REPO_ROOT, "skills/reflection-maintenance/coach/scripts/wisdom-updater.ts");
+  const ANCHOR = path.join(REPO_ROOT, "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts");
+  const SWARM = path.join(REPO_ROOT, "skills/context-orchestration/muse-coupling-router/scripts/swarm-dispatcher.ts");
+  const WISDOM = path.join(REPO_ROOT, "skills/reflection-maintenance/muse-coach/scripts/wisdom-updater.ts");
 
   test("anchor refuses to pin a file outside the workspace", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "anchor-escape-"));
@@ -171,7 +171,7 @@ describe("security regressions: fail-closed gates and path containment", () => {
   });
 
   test("updateagents rejects sub-app names that traverse directories", async () => {
-    const { sliceSubAppContext } = await import("../skills/core-engine/updateagents/scripts/updateagents");
+    const { sliceSubAppContext } = await import("../skills/core-engine/muse-updateagents/scripts/updateagents");
     expect(() => sliceSubAppContext("/tmp/workspace", "../../escape")).toThrow(/Invalid sub-app name/);
   });
 
@@ -184,7 +184,7 @@ describe("security regressions: fail-closed gates and path containment", () => {
   });
 
   test("living-deliverable rejects a traversal slug", async () => {
-    const { checkDeliverableExpiry } = await import("../skills/agency-delivery/devops/scripts/living-deliverable");
+    const { checkDeliverableExpiry } = await import("../skills/agency-delivery/muse-devops/scripts/living-deliverable");
     expect(() => checkDeliverableExpiry("/tmp/workspace", "../../etc")).toThrow(/Invalid deliverable slug/);
   });
 
@@ -226,14 +226,14 @@ describe("security regressions: fail-closed gates and path containment", () => {
   });
 
   test("lockfile audit fails closed when the lockfile is missing", async () => {
-    const { auditLockfile } = await import("../skills/quality-review/code-review/scripts/code-review");
+    const { auditLockfile } = await import("../skills/quality-review/muse-code-review/scripts/code-review");
     const result = auditLockfile(path.join(os.tmpdir(), "does-not-exist-lock.json"));
     expect(result.passed).toBe(false);
     expect(result.suspiciousRegistries.join(" ")).toContain("missing");
   });
 
   test("telegram payload escapes HTML in alert text", async () => {
-    const { formatTelegramPayload } = await import("../skills/agency-delivery/automation/scripts/alert-router");
+    const { formatTelegramPayload } = await import("../skills/agency-delivery/muse-automation/scripts/alert-router");
     const payload = formatTelegramPayload({
       tier: "P1",
       title: "<script>alert(1)</script>",
@@ -255,7 +255,7 @@ describe("security regressions: fail-closed gates and path containment", () => {
   test("worktree lease strips CR/LF from owner and scope", () => {
     const dir = makeRepo();
     try {
-      const lease = path.join(REPO_ROOT, "skills/context-orchestration/coupling-router/scripts/worktree-lease.ts");
+      const lease = path.join(REPO_ROOT, "skills/context-orchestration/muse-coupling-router/scripts/worktree-lease.ts");
       const res = spawnSync(
         "bun",
         [lease, "probe", "--owner", "evil\nheartbeat: forged", "--scope", "a\nnotes: forged"],

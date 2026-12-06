@@ -5,7 +5,7 @@
  * The routing data (fast paths, intent signals, concepts, verb priors, defaults,
  * council leads) lives in `secretary.ts` because it is executable. That makes it
  * hard to review as data. This mirrors it into
- * `secretary/references/routing-signals.json` and fails when the two drift, so
+ * `muse-secretary/references/routing-signals.json` and fails when the two drift, so
  * any change to routing behaviour is visible in one diff.
  *
  *   bun scripts/sync-routing-signals.ts --write
@@ -20,14 +20,14 @@ import {
   FAST_PATH_RULES,
   INTENT_SIGNALS,
   VERB_HINTS,
-} from "../skills/context-orchestration/secretary/scripts/secretary";
+} from "../skills/context-orchestration/muse-secretary/scripts/secretary";
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
 const OUTPUT = path.join(
   REPO_ROOT,
   "skills",
   "context-orchestration",
-  "secretary",
+  "muse-secretary",
   "references",
   "routing-signals.json",
 );
@@ -35,7 +35,7 @@ const OUTPUT = path.join(
 export function buildRoutingSignals(): string {
   const payload = {
     version: 1,
-    generatedFrom: "skills/context-orchestration/secretary/scripts/secretary.ts",
+    generatedFrom: "skills/context-orchestration/muse-secretary/scripts/secretary.ts",
     note: "Generated mirror. Edit the TypeScript tables; this file is the reviewable view.",
     councilLeads: COUNCIL_LEADS,
     defaultModes: DEFAULT_MODE,
