@@ -255,18 +255,21 @@ npx skills add harshsinghmp/muse-skills --scope project
 Skills, native commands, and hooks are three separate surfaces — updating one without the others is how a device drifts. One command does all three and proves it:
 
 ```bash
-bun scripts/muse.ts update          # resolve latest tag → pinned install → doctor
+bun scripts/muse.ts update          # resolve latest tag → pinned install → prune legacy → doctor
 bun scripts/muse.ts update --check  # exit 1 when behind (cron/CI friendly)
 bun scripts/muse.ts doctor          # inspect what is actually installed
-bun scripts/muse.ts doctor --fix    # re-export a drifted command surface in place
+bun scripts/muse.ts doctor --fix    # re-export commands and prune legacy bare-name artifacts
+bun scripts/muse.ts prune --dry-run # preview legacy backup/prune without moving files
 
 # Without a clone, the doctor that ships with the install covers the same question:
 bun ~/.agents/skills/muse-updateagents/scripts/doctor.ts [--json] [--fix]
 ```
 
-The workflow, in order: `update` resolves the latest release tag and re-runs the checksum-pinned installer for it (skills, command surfaces, version marker), then runs `doctor`. `doctor` checks the disk, not the log: all 46 skills present, each detected harness carrying the expected command count **in its own format**, the installed `muse-secretary/references/dispatch.md` resolving to references that actually exist, and git boundary hooks in place. A device is current only when `doctor` exits 0.
+The workflow, in order: `update` resolves the latest release tag and re-runs the checksum-pinned installer for it (skills, command surfaces, version marker), moves any verified legacy bare-name installs and slash commands to `~/.agents/skill-backups/<timestamp>/` outside `~/.agents/skills/`, then runs `doctor`. `doctor` checks the disk, not the log: all 46 skills present, zero legacy bare-name drift, each detected harness carrying the expected command count **in its own format**, the installed `muse-secretary/references/dispatch.md` resolving to references that actually exist, and git boundary hooks in place. A device is current only when `doctor` exits 0.
 
 Why not just re-run `npx skills add`? That refreshes skills only. Native slash commands live in per-harness directories (`.claude/commands`, `~/.codex/prompts`, `.gemini/commands`, …), so they need the export pass too — `update` is what makes a refresh immediate on every device.
+
+**Upgrading to `muse-*` (v9.0.0) & Troubleshooting `[SKILLS_CATEGORY_DIR_CONFLICT]`:** See [`docs/MIGRATION-muse-namespace.md`](docs/MIGRATION-muse-namespace.md) for the full 46-skill old→new mapping, project-scoped upgrade commands, and rollback instructions. If `npx skills` reports `[SKILLS_CATEGORY_DIR_CONFLICT]` on an existing generic folder (such as `devops/` or `research/` containing nested skills), **move or rename that category directory outside the skills root—never delete nested skills**, then re-run `npx skills add harshsinghmp/muse-skills`. `bun scripts/muse.ts prune` (`scripts/export-commands.ts --prune-legacy`) also backs up only verified legacy Muse installs and skips category directories automatically.
 
 ### Option 2: Multi-Harness Native Slash Commands
 
