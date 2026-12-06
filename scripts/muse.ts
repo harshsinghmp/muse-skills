@@ -2,16 +2,19 @@
 /**
  * muse — one command to verify or refresh an installed muse-skills surface.
  *
- *   bun scripts/muse.ts doctor   [--json] [--fix]   # is this device consistent?
- *   bun scripts/muse.ts update  [--check] [--ref vX.Y.Z] [--project]
+ *   bun scripts/muse.ts doctor   [--json] [--fix] [--dry-run]  # is this device consistent?
+ *   bun scripts/muse.ts update   [--check] [--ref vX.Y.Z] [--project] [--dry-run]
+ *   bun scripts/muse.ts prune    [--dry-run] [--json]          # back up & prune legacy bare-name installs
  *   bun scripts/muse.ts version
  *
  * `doctor` inspects what is actually installed (~/.agents/skills or
- * ./.agents/skills, every detected harness command surface, hooks, and the
- * installed dispatch directory) instead of trusting a green setup log.
+ * ./.agents/skills, every detected harness command surface, hooks, legacy
+ * bare-name drift, and the installed dispatch directory) instead of trusting a
+ * green setup log.
  *
  * `update` resolves the latest release tag, re-runs the pinned, checksum-
- * verified installer for it, then runs `doctor` so "updated" is proven.
+ * verified installer for it, prunes legacy bare-name artifacts to an external
+ * backup root, then runs `doctor` so "updated" is proven.
  */
 
 import { spawnSync } from "node:child_process";
@@ -20,9 +23,12 @@ import os from "node:os";
 import path from "node:path";
 import {
   commandSurfaceCounts,
+  formatLegacyPruneReport,
   getSkillModeCommands,
   getSkills,
+  type LegacyPruneReport,
   MUSE_VERSION_MARKER,
+  pruneLegacyArtifacts,
   SUBMODE_ALIASES,
 } from "./export-commands";
 import { commandDestinations, expandHarnessPath, loadHarnessRegistry } from "./harness-registry";
@@ -53,12 +59,40 @@ export interface DoctorReport {
     legacy: boolean;
   }>;
   checks: DoctorCheck[];
+  legacyPrune?: LegacyPruneReport;
 }
 
-function resolveSkillsRoot(home: string, workspace: string): string {
+export interface MusePathOptions {
+  home?: string;
+  workspace?: string;
+  skillsRoot?: string;
+  backupRoot?: string;
+  dryRun?: boolean;
+}
+
+export function resolveSkillsRoot(home: string, workspace: string, skillsRootOverride?: string): string {
+  if (skillsRootOverride) return path.resolve(skillsRootOverride);
   const project = path.join(workspace, ".agents", "skills");
   if (fs.existsSync(project)) return project;
   return path.join(home, ".agents", "skills");
+}
+
+/**
+ * Post-update legacy prune helper: moves legacy bare-name skill directories,
+ * mirror entries, and generated legacy slash commands into an external backup
+ * tree without touching unrelated user skills or category directories.
+ */
+export function pruneAfterUpdate(options: MusePathOptions = {}): LegacyPruneReport {
+  const home = options.home ?? process.env.HOME ?? os.homedir();
+  const workspace = options.workspace ?? process.cwd();
+  const skillsRoot = resolveSkillsRoot(home, workspace, options.skillsRoot);
+  return pruneLegacyArtifacts({
+    home,
+    workspace,
+    skillsRoot,
+    backupRoot: options.backupRoot,
+    dryRun: options.dryRun,
+  });
 }
 
 function readInstalledVersion(skillsRoot: string): string | null {
@@ -106,17 +140,66 @@ function checkDispatchResolves(skillsRoot: string): { ok: boolean; detail: strin
   };
 }
 
-export function runDoctor(options: { home?: string; workspace?: string; fix?: boolean } = {}): DoctorReport {
+function summarizeLegacyDrift(
+  legacy: LegacyPruneReport,
+  dryRun: boolean,
+): { ok: boolean; detail: string; fixable: boolean } {
+  const skillDirs = legacy.moved.filter((item) => item.kind === "skill-dir").length;
+  const mirrorDirs = legacy.moved.filter((item) => item.kind === "mirror-dir").length;
+  const mirrorLinks = legacy.removedSymlinks.length;
+  const commandFiles = legacy.moved.filter((item) => item.kind === "command-file").length;
+  const pending = legacy.pendingUpgrade.length;
+  const ambiguous = legacy.skipped.filter((item) => item.kind !== "category-dir");
+  const driftCount = skillDirs + mirrorDirs + mirrorLinks + commandFiles + pending;
+
+  if (driftCount === 0) {
+    if (ambiguous.length > 0) {
+      const sample = ambiguous
+        .slice(0, 3)
+        .map((item) => `${item.oldName} (${item.reason})`)
+        .join("; ");
+      return {
+        ok: true,
+        detail: `no prunable legacy artifacts; skipped ${ambiguous.length} ambiguous dir(s): ${sample}`,
+        fixable: false,
+      };
+    }
+    return { ok: true, detail: "no legacy bare-name artifacts", fixable: false };
+  }
+
+  const parts: string[] = [];
+  if (skillDirs > 0) parts.push(`${skillDirs} legacy skill dir(s)`);
+  if (mirrorDirs + mirrorLinks > 0) parts.push(`${mirrorDirs + mirrorLinks} legacy mirror entry(s)`);
+  if (commandFiles > 0) parts.push(`${commandFiles} legacy command file(s)`);
+  if (pending > 0) parts.push(`${pending} legacy item(s) awaiting muse-* install`);
+  if (ambiguous.length > 0) parts.push(`${ambiguous.length} ambiguous dir(s) skipped`);
+
+  const suffix = dryRun ? ` (dry-run; backup target: ${legacy.backupRoot})` : " — run with --fix to back up and prune";
+  return { ok: false, detail: `${parts.join(", ")}${suffix}`, fixable: true };
+}
+
+export function runDoctor(
+  options: {
+    home?: string;
+    workspace?: string;
+    skillsRoot?: string;
+    fix?: boolean;
+    dryRun?: boolean;
+    backupRoot?: string;
+    quiet?: boolean;
+  } = {},
+): DoctorReport {
   const home = options.home ?? process.env.HOME ?? os.homedir();
   const workspace = options.workspace ?? process.cwd();
   const skills = getSkills();
-  const skillsRoot = resolveSkillsRoot(home, workspace);
+  const skillsRoot = resolveSkillsRoot(home, workspace, options.skillsRoot);
   const expected = commandSurfaceCounts(skills).total;
   const checks: DoctorCheck[] = [];
+  const dryRun = options.dryRun === true;
 
   // Repair first, then inspect: the report must describe the post-fix state.
   let fixResult: { ok: boolean; detail: string } | undefined;
-  if (options.fix) {
+  if (options.fix && !dryRun) {
     // Remove only files we generated into surfaces the vendor no longer reads.
     const known = new Set([
       ...skills.map((skill) => skill.name),
@@ -135,17 +218,40 @@ export function runDoctor(options: { home?: string; workspace?: string; fix?: bo
         }
       }
     }
-    if (pruned > 0) console.log(`🧹 removed ${pruned} stale file(s) from retired harness surfaces`);
-    const setup = spawnSync("bun", [path.join(REPO_ROOT, "scripts", "export-commands.ts"), "--setup"], {
-      cwd: workspace,
-      encoding: "utf8",
-      env: { ...process.env, HOME: home },
-    });
+    if (pruned > 0 && !options.quiet) {
+      console.log(`🧹 removed ${pruned} stale file(s) from retired harness surfaces`);
+    }
+    const setup = spawnSync(
+      "bun",
+      [path.join(REPO_ROOT, "scripts", "export-commands.ts"), "--setup", "--skills-dest", skillsRoot],
+      {
+        cwd: workspace,
+        encoding: "utf8",
+        env: { ...process.env, HOME: home },
+      },
+    );
+    let legacyNote = "";
+    if (setup.status === 0) {
+      const legacyReport = pruneLegacyArtifacts({
+        home,
+        workspace,
+        skillsRoot,
+        backupRoot: options.backupRoot,
+        dryRun: false,
+      });
+      const movedCount = legacyReport.moved.length;
+      const symlinkCount = legacyReport.removedSymlinks.length;
+      if (movedCount > 0 || symlinkCount > 0) {
+        legacyNote = `; moved ${movedCount} legacy artifact(s) to ${legacyReport.backupRoot}${
+          symlinkCount > 0 ? ` and removed ${symlinkCount} mirror symlink(s)` : ""
+        }`;
+      }
+    }
     fixResult = {
       ok: setup.status === 0,
       detail:
         setup.status === 0
-          ? "re-exported the command surface into detected harnesses"
+          ? `re-exported the command surface into detected harnesses${legacyNote}`
           : `--fix failed: ${setup.stderr.trim()}`,
     };
   }
@@ -259,7 +365,24 @@ export function runDoctor(options: { home?: string; workspace?: string; fix?: bo
           : `${missingHooks.length} project(s) missing hooks: ${missingHooks.join(", ")}`,
   });
 
+  const legacy = pruneLegacyArtifacts({
+    home,
+    workspace,
+    skillsRoot,
+    backupRoot: options.backupRoot,
+    dryRun: true,
+  });
+  const legacySummary = summarizeLegacyDrift(legacy, dryRun);
+  checks.push({ id: "legacy-artifacts", ...legacySummary });
+
   if (fixResult) checks.push({ id: "fix-applied", ...fixResult });
+
+  const hasLegacyDetails =
+    dryRun ||
+    legacy.moved.length > 0 ||
+    legacy.removedSymlinks.length > 0 ||
+    legacy.pendingUpgrade.length > 0 ||
+    legacy.skipped.some((item) => item.kind !== "category-dir");
 
   return {
     ok: checks.every((check) => check.ok || check.id === "version-marker"),
@@ -268,6 +391,7 @@ export function runDoctor(options: { home?: string; workspace?: string; fix?: bo
     expectedCommands: expected,
     harnesses,
     checks,
+    ...(hasLegacyDetails ? { legacyPrune: legacy } : {}),
   };
 }
 
@@ -326,24 +450,46 @@ function main(): void {
   const args = Bun.argv.slice(2);
   const command = args[0] ?? "doctor";
   const json = args.includes("--json");
+  const dryRun = args.includes("--dry-run");
   const argValue = (flag: string): string | undefined => {
     const index = args.indexOf(flag);
     return index === -1 ? undefined : args[index + 1];
   };
+  const home = argValue("--home") ?? process.env.HOME ?? os.homedir();
+  const workspace = argValue("--workspace") ?? process.cwd();
+  const skillsRootArg = argValue("--skills-root");
+  const backupRootArg = argValue("--backup-dir");
 
   if (command === "doctor") {
     const reportValue = runDoctor({
       fix: args.includes("--fix"),
-      home: argValue("--home"),
-      workspace: argValue("--workspace"),
+      dryRun,
+      home,
+      workspace,
+      skillsRoot: skillsRootArg,
+      backupRoot: backupRootArg,
+      quiet: json,
     });
     if (json) console.log(JSON.stringify(reportValue, null, 2));
     else report(reportValue);
     process.exit(reportValue.ok ? 0 : 1);
   }
 
+  if (command === "prune") {
+    const pruneReport = pruneAfterUpdate({
+      home,
+      workspace,
+      skillsRoot: skillsRootArg,
+      backupRoot: backupRootArg,
+      dryRun,
+    });
+    if (json) console.log(JSON.stringify(pruneReport, null, 2));
+    else console.log(formatLegacyPruneReport(pruneReport));
+    process.exit(pruneReport.ok ? 0 : 1);
+  }
+
   if (command === "version") {
-    const skillsRoot = resolveSkillsRoot(process.env.HOME ?? os.homedir(), process.cwd());
+    const skillsRoot = resolveSkillsRoot(home, workspace, skillsRootArg);
     const installed = readInstalledVersion(skillsRoot);
     const latest = resolveLatestVersion();
     console.log(`installed: ${installed ?? "unversioned"}${latest ? ` · latest: ${latest}` : ""}`);
@@ -352,8 +498,27 @@ function main(): void {
 
   if (command === "update") {
     const check = args.includes("--check");
-    const skillsRoot = resolveSkillsRoot(process.env.HOME ?? os.homedir(), process.cwd());
+    const isProject = args.includes("--project");
+    const skillsRoot = resolveSkillsRoot(
+      home,
+      workspace,
+      skillsRootArg ?? (isProject ? path.join(workspace, ".agents", "skills") : undefined),
+    );
     const installed = readInstalledVersion(skillsRoot);
+
+    if (dryRun) {
+      const pruneReport = pruneAfterUpdate({
+        home,
+        workspace,
+        skillsRoot,
+        backupRoot: backupRootArg,
+        dryRun: true,
+      });
+      if (json) console.log(JSON.stringify(pruneReport, null, 2));
+      else console.log(formatLegacyPruneReport(pruneReport));
+      process.exit(pruneReport.ok ? 0 : 1);
+    }
+
     const latest = resolveLatestVersion();
     if (!latest) {
       console.error("❌ Could not resolve the latest release (network or gh unavailable).");
@@ -364,32 +529,49 @@ function main(): void {
     if (check) process.exit(upToDate ? 0 : 1);
     if (upToDate && !args.includes("--force")) {
       console.log("✅ Already current.");
-      const reportValue = runDoctor({});
+      const reportValue = runDoctor({ home, workspace, skillsRoot, backupRoot: backupRootArg, quiet: json });
+      if (json) console.log(JSON.stringify(reportValue, null, 2));
+      else report(reportValue);
       process.exit(reportValue.ok ? 0 : 1);
     }
 
-    const target = args.includes("--project") ? "--project" : "--global";
+    const target = isProject ? "--project" : "--global";
     const ref = argValue("--ref") ?? latest;
     console.log(`\n⬆️  Installing ${ref} (${target}) with the pinned, checksum-verified installer…`);
     const install = spawnSync(
       "bash",
       [path.join(REPO_ROOT, "scripts", "install.sh"), "--non-interactive", "--all", target],
       {
+        cwd: workspace,
         stdio: "inherit",
-        env: { ...process.env, MUSE_SKILLS_REF: ref },
+        env: { ...process.env, HOME: home, MUSE_SKILLS_REF: ref },
       },
     );
     if (install.status !== 0) {
       console.error("❌ Update failed; the previous installation is untouched.");
       process.exit(install.status ?? 1);
     }
-    const reportValue = runDoctor({});
-    if (!json) report(reportValue);
+    const pruneReport = pruneAfterUpdate({
+      home,
+      workspace,
+      skillsRoot,
+      backupRoot: backupRootArg,
+      dryRun: false,
+    });
+    if (
+      !json &&
+      (pruneReport.moved.length > 0 || pruneReport.removedSymlinks.length > 0 || pruneReport.skipped.length > 0)
+    ) {
+      console.log(`\n🧹 Legacy cleanup:\n${formatLegacyPruneReport(pruneReport)}`);
+    }
+    const reportValue = runDoctor({ home, workspace, skillsRoot, backupRoot: backupRootArg, quiet: json });
+    if (json) console.log(JSON.stringify(reportValue, null, 2));
+    else report(reportValue);
     process.exit(reportValue.ok ? 0 : 1);
   }
 
   console.error(
-    "Usage: bun scripts/muse.ts <doctor|update|version> [--json] [--fix] [--check] [--ref vX.Y.Z] [--project]",
+    "Usage: bun scripts/muse.ts <doctor|update|prune|version> [--json] [--fix] [--dry-run] [--check] [--ref vX.Y.Z] [--project]",
   );
   process.exit(2);
 }

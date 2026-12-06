@@ -20,10 +20,11 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { commandDestinations, type HarnessFormat, loadHarnessRegistry } from "./harness-registry";
+import { commandDestinations, expandHarnessPath, type HarnessFormat, loadHarnessRegistry } from "./harness-registry";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
 const SKILLS_JSON_PATH = path.join(REPO_ROOT, "skills.json");
+const MIGRATION_MANIFEST_PATH = path.join(REPO_ROOT, "skills-migration.json");
 
 interface SkillItem {
   name: string;
@@ -645,8 +646,558 @@ export function runSetup(options: SetupOptions = {}): void {
   );
 }
 
+export interface MigrationManifest {
+  version: number;
+  namespace: string;
+  unchanged: string[];
+  renames: Record<string, string>;
+}
+
+export interface LegacyPruneOptions {
+  home?: string;
+  workspace?: string;
+  skillsRoot?: string;
+  backupRoot?: string;
+  dryRun?: boolean;
+  manifestPath?: string;
+  registryPath?: string;
+}
+
+export interface LegacyPruneItem {
+  kind: "skill-dir" | "mirror-dir" | "mirror-symlink" | "command-file";
+  oldName: string;
+  newName: string;
+  sourcePath: string;
+  backupPath?: string;
+  detail: string;
+}
+
+export interface LegacySkippedItem {
+  kind: "skill-dir" | "mirror-dir" | "category-dir";
+  oldName: string;
+  sourcePath: string;
+  reason: string;
+}
+
+export interface LegacyPruneReport {
+  ok: boolean;
+  dryRun: boolean;
+  skillsRoot: string;
+  backupRoot: string;
+  moved: LegacyPruneItem[];
+  removedSymlinks: LegacyPruneItem[];
+  skipped: LegacySkippedItem[];
+  pendingUpgrade: Array<{ oldName: string; newName: string; sourcePath: string }>;
+}
+
+const SKILL_SUPPORT_SUBDIRS = new Set([
+  "references",
+  "scripts",
+  "agents",
+  "examples",
+  "templates",
+  "assets",
+  "fixtures",
+  "node_modules",
+  ".git",
+]);
+
+/** Load the legacy-to-muse rename manifest from skills-migration.json. */
+export function loadMigrationManifest(manifestPath: string = MIGRATION_MANIFEST_PATH): MigrationManifest {
+  if (!fs.existsSync(manifestPath)) {
+    throw new Error(`Migration manifest not found at ${manifestPath}`);
+  }
+  const parsed = JSON.parse(fs.readFileSync(manifestPath, "utf8")) as Partial<MigrationManifest>;
+  if (!parsed || typeof parsed.renames !== "object" || parsed.renames === null) {
+    throw new Error(`Invalid migration manifest at ${manifestPath}`);
+  }
+  return {
+    version: typeof parsed.version === "number" ? parsed.version : 1,
+    namespace: typeof parsed.namespace === "string" ? parsed.namespace : "muse-",
+    unchanged: Array.isArray(parsed.unchanged) ? parsed.unchanged : [],
+    renames: parsed.renames,
+  };
+}
+
+function resolvePhysicalPath(target: string): string {
+  const abs = path.resolve(target);
+  if (fs.existsSync(abs)) {
+    try {
+      return fs.realpathSync(abs);
+    } catch {
+      return abs;
+    }
+  }
+  const parent = path.dirname(abs);
+  if (parent === abs) return abs;
+  return path.join(resolvePhysicalPath(parent), path.basename(abs));
+}
+
+function isSameOrInside(candidate: string, parent: string): boolean {
+  const rel = path.relative(parent, candidate);
+  return rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel));
+}
+
+/** Ensure backups never land at or inside skillsRoot where tools re-discover them. */
+export function assertBackupOutsideSkillsRoot(backupRoot: string, skillsRoot: string): void {
+  const lexicalBackup = path.resolve(backupRoot);
+  const lexicalSkills = path.resolve(skillsRoot);
+  const physicalBackup = resolvePhysicalPath(backupRoot);
+  const physicalSkills = resolvePhysicalPath(skillsRoot);
+  if (isSameOrInside(lexicalBackup, lexicalSkills) || isSameOrInside(physicalBackup, physicalSkills)) {
+    throw new Error(
+      `Refusing to write legacy backups inside skills root (backup="${backupRoot}", skillsRoot="${skillsRoot}")`,
+    );
+  }
+}
+
+function utcBackupTimestamp(): string {
+  return new Date().toISOString().replace(/[:.]/g, "-");
+}
+
+function safeLstat(target: string): fs.Stats | null {
+  try {
+    return fs.lstatSync(target);
+  } catch {
+    return null;
+  }
+}
+
+function readSkillFrontmatterName(skillMdPath: string): string | null {
+  if (!fs.existsSync(skillMdPath)) return null;
+  const text = fs.readFileSync(skillMdPath, "utf8");
+  const fm = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(text);
+  if (!fm) return null;
+  const match = /^name:\s*(?:"([^"\r\n]+)"|'([^'\r\n]+)'|([^\s#\r\n]+))\s*(?:#.*)?$/m.exec(fm[1]);
+  const raw = match?.[1] ?? match?.[2] ?? match?.[3] ?? "";
+  return raw.trim() || null;
+}
+
+function findNestedSkillChildren(dirPath: string): string[] {
+  const nested: string[] = [];
+  let entries: fs.Dirent[];
+  try {
+    entries = fs.readdirSync(dirPath, { withFileTypes: true });
+  } catch {
+    return nested;
+  }
+  for (const entry of entries) {
+    if (SKILL_SUPPORT_SUBDIRS.has(entry.name) || entry.name.startsWith(".")) continue;
+    const child = path.join(dirPath, entry.name);
+    let isDir = entry.isDirectory();
+    if (entry.isSymbolicLink()) {
+      try {
+        isDir = fs.statSync(child).isDirectory();
+      } catch {
+        isDir = false;
+      }
+    }
+    if (isDir && fs.existsSync(path.join(child, "SKILL.md"))) {
+      nested.push(entry.name);
+    }
+  }
+  return nested.sort();
+}
+
+type LegacyDirClassification =
+  | { kind: "missing" }
+  | { kind: "not-dir" }
+  | { kind: "legacy-skill" }
+  | { kind: "category-dir"; nestedChildren: string[] }
+  | { kind: "ambiguous"; reason: string };
+
+function classifyLegacySkillDir(dirPath: string, expectedName: string): LegacyDirClassification {
+  const lstat = safeLstat(dirPath);
+  if (!lstat) return { kind: "missing" };
+  let isDir = lstat.isDirectory();
+  if (lstat.isSymbolicLink()) {
+    try {
+      isDir = fs.statSync(dirPath).isDirectory();
+    } catch {
+      return { kind: "not-dir" };
+    }
+  }
+  if (!isDir) return { kind: "not-dir" };
+
+  const skillMdPath = path.join(dirPath, "SKILL.md");
+  const nestedChildren = findNestedSkillChildren(dirPath);
+  if (!fs.existsSync(skillMdPath)) {
+    if (nestedChildren.length > 0) return { kind: "category-dir", nestedChildren };
+    return { kind: "not-dir" };
+  }
+
+  const fmName = readSkillFrontmatterName(skillMdPath);
+  if (fmName !== expectedName) {
+    return {
+      kind: "ambiguous",
+      reason: `SKILL.md frontmatter name is ${fmName ? `"${fmName}"` : "missing"}, expected "${expectedName}"`,
+    };
+  }
+  if (nestedChildren.length > 0) {
+    return {
+      kind: "ambiguous",
+      reason: `contains both SKILL.md and nested skill dir(s): ${nestedChildren.join(", ")}`,
+    };
+  }
+  return { kind: "legacy-skill" };
+}
+
+function uniqueBackupPath(target: string): string {
+  if (!safeLstat(target)) return target;
+  const dir = path.dirname(target);
+  const base = path.basename(target);
+  for (let i = 1; i < 1000; i += 1) {
+    const candidate = path.join(dir, `${base}-${i}`);
+    if (!safeLstat(candidate)) return candidate;
+  }
+  return `${target}-${process.pid}`;
+}
+
+function moveToBackup(src: string, desiredDest: string, dryRun: boolean): string {
+  const dest = dryRun ? desiredDest : uniqueBackupPath(desiredDest);
+  if (dryRun) return dest;
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  try {
+    fs.renameSync(src, dest);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "EXDEV") throw error;
+    const stat = fs.lstatSync(src);
+    if (stat.isSymbolicLink()) {
+      fs.symlinkSync(fs.readlinkSync(src), dest);
+      fs.unlinkSync(src);
+    } else {
+      fs.cpSync(src, dest, { recursive: true });
+      fs.rmSync(src, { recursive: true, force: true });
+    }
+  }
+  return dest;
+}
+
+/** Check whether a command file's content proves it was generated for a legacy bare skill name. */
+export function isGeneratedLegacyCommandContent(content: string, oldName: string): boolean {
+  if (content.includes(`Autonomous Agency Execution: \`${oldName}\``)) return true;
+  if (content.includes(`~/.agents/skills/${oldName}/`)) return true;
+  if (content.includes(`# Workflow: ${oldName}`) && content.includes(`${oldName}/SKILL.md`)) return true;
+  return false;
+}
+
+function symlinkTargetsLegacyDir(symlinkPath: string, legacyDir: string, legacyDirPhysical: string): boolean {
+  let rawTarget: string;
+  try {
+    rawTarget = fs.readlinkSync(symlinkPath);
+  } catch {
+    return false;
+  }
+  const resolvedTarget = path.resolve(path.dirname(symlinkPath), rawTarget);
+  if (isSameOrInside(resolvedTarget, path.resolve(legacyDir))) return true;
+  if (isSameOrInside(resolvedTarget, legacyDirPhysical)) return true;
+  if (fs.existsSync(symlinkPath)) {
+    try {
+      const physicalTarget = fs.realpathSync(symlinkPath);
+      if (isSameOrInside(physicalTarget, legacyDirPhysical)) return true;
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+
+function resolveDefaultSkillsRoot(home: string, workspace: string): string {
+  const project = path.join(workspace, ".agents", "skills");
+  return fs.existsSync(project) ? project : path.join(home, ".agents", "skills");
+}
+
+function collectLegacyCommandTargets(
+  registry: ReturnType<typeof loadHarnessRegistry>,
+  context: { home: string; workspace: string },
+): Array<{ dir: string; extension: string; label: string }> {
+  const targets: Array<{ dir: string; extension: string; label: string }> = [];
+  const seen = new Set<string>();
+  const add = (dir: string, extension: string, label: string) => {
+    const key = `${path.resolve(dir)}::${extension}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    targets.push({ dir, extension, label });
+  };
+
+  for (const dest of commandDestinations(registry, context)) {
+    add(dest.dir, dest.extension, `${dest.harness.id}-${dest.scope}`);
+  }
+  for (const harness of registry.harnesses) {
+    for (const template of harness.retiredPaths ?? []) {
+      add(expandHarnessPath(template, context), ".md", `${harness.id}-retired`);
+    }
+  }
+  return targets;
+}
+
+/**
+ * Inspect and (unless `dryRun: true`) safely move legacy bare-name skill
+ * directories, matching mirror directories, and proven legacy slash-command
+ * files into an external timestamped backup root. Mirror symlinks pointing
+ * into a pruned or missing legacy dir are removed so no dangling links remain.
+ */
+export function pruneLegacyArtifacts(options: LegacyPruneOptions = {}): LegacyPruneReport {
+  const home = options.home ?? process.env.HOME ?? os.homedir();
+  const workspace = options.workspace ?? process.cwd();
+  const skillsRoot = path.resolve(options.skillsRoot ?? resolveDefaultSkillsRoot(home, workspace));
+  const backupRoot = path.resolve(
+    options.backupRoot ?? path.join(path.dirname(skillsRoot), "skill-backups", utcBackupTimestamp()),
+  );
+  const dryRun = options.dryRun === true;
+
+  assertBackupOutsideSkillsRoot(backupRoot, skillsRoot);
+
+  const manifest = loadMigrationManifest(options.manifestPath);
+  const registry = loadHarnessRegistry(options.registryPath);
+  const renames = Object.entries(manifest.renames).sort((a, b) => b[0].length - a[0].length);
+  const physicalSkillsRoot = resolvePhysicalPath(skillsRoot);
+
+  const moved: LegacyPruneItem[] = [];
+  const removedSymlinks: LegacyPruneItem[] = [];
+  const skipped: LegacySkippedItem[] = [];
+  const pendingUpgrade: Array<{ oldName: string; newName: string; sourcePath: string }> = [];
+  const prunedOrMissingLegacy = new Set<string>();
+
+  // 1. Canonical skills root: move <skillsRoot>/<old> only when <old>/SKILL.md
+  //    declares `name: <old>`, has no nested child skills, and <new>/SKILL.md exists.
+  for (const [oldName, newName] of renames) {
+    const legacyDir = path.join(skillsRoot, oldName);
+    const hasNew = fs.existsSync(path.join(skillsRoot, newName, "SKILL.md"));
+    const classification = classifyLegacySkillDir(legacyDir, oldName);
+
+    if (classification.kind === "missing") {
+      prunedOrMissingLegacy.add(oldName);
+      continue;
+    }
+    if (classification.kind === "category-dir") {
+      skipped.push({
+        kind: "category-dir",
+        oldName,
+        sourcePath: legacyDir,
+        reason: `category directory containing nested skill(s): ${classification.nestedChildren.join(", ")}`,
+      });
+      continue;
+    }
+    if (classification.kind === "ambiguous") {
+      skipped.push({
+        kind: "skill-dir",
+        oldName,
+        sourcePath: legacyDir,
+        reason: classification.reason,
+      });
+      continue;
+    }
+    if (classification.kind !== "legacy-skill") continue;
+
+    if (!hasNew) {
+      pendingUpgrade.push({ oldName, newName, sourcePath: legacyDir });
+      continue;
+    }
+
+    const backupPath = moveToBackup(legacyDir, path.join(backupRoot, oldName), dryRun);
+    moved.push({
+      kind: "skill-dir",
+      oldName,
+      newName,
+      sourcePath: legacyDir,
+      backupPath,
+      detail: `${legacyDir} -> ${backupPath}`,
+    });
+    prunedOrMissingLegacy.add(oldName);
+  }
+
+  // 2. Harness mirrors (e.g. ~/.claude/skills/<old>, <project>/.claude/skills/<old>).
+  const mirrorTemplates = registry.skillRoots?.mirrors ?? ["~/.claude/skills", "<project>/.claude/skills"];
+  const seenMirrors = new Set<string>();
+  for (const template of mirrorTemplates) {
+    const mirrorRoot = expandHarnessPath(template, { home, workspace });
+    const mirrorKey = path.resolve(mirrorRoot);
+    if (seenMirrors.has(mirrorKey) || !fs.existsSync(mirrorRoot)) continue;
+    seenMirrors.add(mirrorKey);
+
+    const mirrorLabel = isSameOrInside(mirrorKey, path.resolve(home))
+      ? `home-${path.basename(path.dirname(mirrorKey))}`
+      : `project-${path.basename(path.dirname(mirrorKey))}`;
+
+    for (const [oldName, newName] of renames) {
+      const mirrorEntry = path.join(mirrorRoot, oldName);
+      const lstat = safeLstat(mirrorEntry);
+      if (!lstat) continue;
+
+      const hasNew = fs.existsSync(path.join(skillsRoot, newName, "SKILL.md"));
+      if (lstat.isSymbolicLink()) {
+        const legacyDir = path.join(skillsRoot, oldName);
+        const legacyDirPhysical = path.join(physicalSkillsRoot, oldName);
+        if (!symlinkTargetsLegacyDir(mirrorEntry, legacyDir, legacyDirPhysical)) continue;
+        if (!prunedOrMissingLegacy.has(oldName)) continue;
+
+        if (!dryRun) fs.unlinkSync(mirrorEntry);
+        removedSymlinks.push({
+          kind: "mirror-symlink",
+          oldName,
+          newName,
+          sourcePath: mirrorEntry,
+          detail: `removed mirror symlink ${mirrorEntry}`,
+        });
+        continue;
+      }
+
+      if (!lstat.isDirectory()) continue;
+      const classification = classifyLegacySkillDir(mirrorEntry, oldName);
+      if (classification.kind === "category-dir") {
+        skipped.push({
+          kind: "category-dir",
+          oldName,
+          sourcePath: mirrorEntry,
+          reason: `mirror category directory containing nested skill(s): ${classification.nestedChildren.join(", ")}`,
+        });
+        continue;
+      }
+      if (classification.kind === "ambiguous") {
+        skipped.push({
+          kind: "mirror-dir",
+          oldName,
+          sourcePath: mirrorEntry,
+          reason: classification.reason,
+        });
+        continue;
+      }
+      if (classification.kind !== "legacy-skill") continue;
+      if (!hasNew) {
+        pendingUpgrade.push({ oldName, newName, sourcePath: mirrorEntry });
+        continue;
+      }
+
+      const backupPath = moveToBackup(mirrorEntry, path.join(backupRoot, "mirrors", mirrorLabel, oldName), dryRun);
+      moved.push({
+        kind: "mirror-dir",
+        oldName,
+        newName,
+        sourcePath: mirrorEntry,
+        backupPath,
+        detail: `${mirrorEntry} -> ${backupPath}`,
+      });
+    }
+  }
+
+  // 3. Legacy slash-command files across all harness command destinations.
+  for (const target of collectLegacyCommandTargets(registry, { home, workspace })) {
+    if (!fs.existsSync(target.dir)) continue;
+    let entries: fs.Dirent[];
+    try {
+      entries = fs.readdirSync(target.dir, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+
+    for (const entry of entries) {
+      if (!entry.name.endsWith(target.extension)) continue;
+      const fullPath = path.join(target.dir, entry.name);
+      if (!entry.isFile()) {
+        if (!entry.isSymbolicLink()) continue;
+        try {
+          if (!fs.statSync(fullPath).isFile()) continue;
+        } catch {
+          continue;
+        }
+      }
+
+      const commandName = entry.name.slice(0, -target.extension.length);
+      const matched = renames.find(
+        ([oldName]) =>
+          commandName === oldName ||
+          (commandName.startsWith(`${oldName}-`) && /^[a-z0-9-]+$/.test(commandName.slice(oldName.length + 1))),
+      );
+      if (!matched) continue;
+      const [oldName, newName] = matched;
+
+      let content: string;
+      try {
+        content = fs.readFileSync(fullPath, "utf8");
+      } catch {
+        continue;
+      }
+      if (!isGeneratedLegacyCommandContent(content, oldName)) continue;
+
+      if (!fs.existsSync(path.join(skillsRoot, newName, "SKILL.md"))) {
+        pendingUpgrade.push({ oldName, newName, sourcePath: fullPath });
+        continue;
+      }
+
+      const backupPath = moveToBackup(fullPath, path.join(backupRoot, "commands", target.label, entry.name), dryRun);
+      moved.push({
+        kind: "command-file",
+        oldName,
+        newName,
+        sourcePath: fullPath,
+        backupPath,
+        detail: `${fullPath} -> ${backupPath}`,
+      });
+    }
+  }
+
+  return {
+    ok: true,
+    dryRun,
+    skillsRoot,
+    backupRoot,
+    moved,
+    removedSymlinks,
+    skipped,
+    pendingUpgrade,
+  };
+}
+
+export function formatLegacyPruneReport(report: LegacyPruneReport): string {
+  const lines: string[] = [];
+  const verb = report.dryRun ? "Would move" : "Moved";
+  const symlinkVerb = report.dryRun ? "Would remove" : "Removed";
+  if (report.moved.length === 0 && report.removedSymlinks.length === 0) {
+    lines.push("No legacy bare-name artifacts to prune.");
+  } else {
+    lines.push(`${verb} ${report.moved.length} legacy artifact(s) to ${report.backupRoot}`);
+    for (const item of report.moved) lines.push(`  - [${item.kind}] ${item.detail}`);
+    if (report.removedSymlinks.length > 0) {
+      lines.push(`${symlinkVerb} ${report.removedSymlinks.length} legacy mirror symlink(s):`);
+      for (const item of report.removedSymlinks) lines.push(`  - ${item.sourcePath}`);
+    }
+  }
+  if (report.pendingUpgrade.length > 0) {
+    lines.push(
+      `Pending upgrade (${report.pendingUpgrade.length} item(s) kept because target muse-* skill is not installed yet).`,
+    );
+  }
+  if (report.skipped.length > 0) {
+    lines.push(`Skipped ${report.skipped.length} non-legacy or ambiguous item(s):`);
+    for (const item of report.skipped) lines.push(`  - [${item.kind}] ${item.sourcePath}: ${item.reason}`);
+  }
+  return lines.join("\n");
+}
+
 if (import.meta.main) {
   const args = process.argv.slice(2);
+  const argValue = (flag: string): string | undefined => {
+    const idx = args.indexOf(flag);
+    return idx !== -1 && args[idx + 1] ? args[idx + 1] : undefined;
+  };
+  const pruneLegacy = args.includes("--prune-legacy");
+  const dryRun = args.includes("--dry-run");
+  const json = args.includes("--json");
+
+  if (pruneLegacy && !args.includes("--setup")) {
+    const report = pruneLegacyArtifacts({
+      home: argValue("--home"),
+      workspace: argValue("--workspace"),
+      skillsRoot: argValue("--skills-dest"),
+      backupRoot: argValue("--backup-dir"),
+      dryRun,
+    });
+    if (json) console.log(JSON.stringify(report, null, 2));
+    else console.log(formatLegacyPruneReport(report));
+    process.exit(report.ok ? 0 : 1);
+  }
+
   const opts: SetupOptions = {
     installSkills: true,
     exportCommands: true,
@@ -665,12 +1216,24 @@ if (import.meta.main) {
     opts.wireAgentsMd = false;
   }
 
-  const destIdx = args.indexOf("--skills-dest");
-  if (destIdx !== -1 && args[destIdx + 1]) {
-    opts.skillsDest = path.resolve(args[destIdx + 1]);
+  const destArg = argValue("--skills-dest");
+  if (destArg) {
+    opts.skillsDest = path.resolve(destArg);
   }
 
   runSetup(opts);
+
+  if (pruneLegacy) {
+    const report = pruneLegacyArtifacts({
+      home: argValue("--home"),
+      workspace: argValue("--workspace"),
+      skillsRoot: opts.skillsDest,
+      backupRoot: argValue("--backup-dir"),
+      dryRun,
+    });
+    if (json) console.log(JSON.stringify(report, null, 2));
+    else console.log(`\n${formatLegacyPruneReport(report)}`);
+  }
 
   if (args.includes("--onboard") || args.includes("--interview")) {
     const isGlobal = !args.includes("--project");
