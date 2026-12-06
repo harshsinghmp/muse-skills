@@ -4,10 +4,10 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
-const SH_PATH = path.join(REPO_ROOT, "skills/reflection-maintenance/clean-system-cache/scripts/clean-cache.sh");
-const CMD_PATH = path.join(REPO_ROOT, "skills/reflection-maintenance/clean-system-cache/scripts/clean-cache.cmd");
-const SKILL_MD_PATH = path.join(REPO_ROOT, "skills/reflection-maintenance/clean-system-cache/SKILL.md");
-const README_PATH = path.join(REPO_ROOT, "skills/reflection-maintenance/clean-system-cache/README.md");
+const SH_PATH = path.join(REPO_ROOT, "skills/reflection-maintenance/muse-clean-system-cache/scripts/clean-cache.sh");
+const CMD_PATH = path.join(REPO_ROOT, "skills/reflection-maintenance/muse-clean-system-cache/scripts/clean-cache.cmd");
+const SKILL_MD_PATH = path.join(REPO_ROOT, "skills/reflection-maintenance/muse-clean-system-cache/SKILL.md");
+const README_PATH = path.join(REPO_ROOT, "skills/reflection-maintenance/muse-clean-system-cache/README.md");
 
 function walkTree(dir: string, fn: (p: string, stat: fs.Stats) => void) {
   for (const entry of fs.readdirSync(dir)) {

@@ -296,15 +296,15 @@ metadata:
   category: ${category}
   priority: ${priority}
   aliases: ["${opts.name}"]
-  suggested_skills: ["updatedocs", "updateagents", "git"]
+  suggested_skills: ["muse-updatedocs", "muse-updateagents", "muse-git"]
   hermes:
     tags: [${tags.join(", ")}]
-    related_skills: [updatedocs, updateagents, git]
-    suggested_skills: [updatedocs, updateagents, git]
+    related_skills: [muse-updatedocs, muse-updateagents, muse-git]
+    suggested_skills: [muse-updatedocs, muse-updateagents, muse-git]
     requires_tools: [${tools.join(", ")}]
   openclaw:
     category: ${category}
-    suggested_skills: ["updatedocs", "updateagents", "git"]
+    suggested_skills: ["muse-updatedocs", "muse-updateagents", "muse-git"]
     primary_triggers: ["execute ${opts.name}", "run ${opts.name}"]
     requires_tools: [${tools.join(", ")}]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]

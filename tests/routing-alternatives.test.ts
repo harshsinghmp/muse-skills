@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { triagePrompt } from "../skills/context-orchestration/secretary/scripts/secretary";
+import { triagePrompt } from "../skills/context-orchestration/muse-secretary/scripts/secretary";
 
 describe("close-call alternatives", () => {
   test("an ambiguous prompt names the near-tie instead of hiding it", () => {
@@ -17,7 +17,7 @@ describe("close-call alternatives", () => {
     // The route itself is still a single department and mode.
     expect(typeof withAlternatives.department).toBe("string");
     expect(typeof withAlternatives.mode).toBe("string");
-    expect(withAlternatives.department).toBe("code-review");
+    expect(withAlternatives.department).toBe("muse-code-review");
   });
 
   test("alternatives are strictly weaker than the winner, and capped at two", () => {

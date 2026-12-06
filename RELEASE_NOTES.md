@@ -1,3 +1,45 @@
+# 🏛️ Muse Skills v9.0.0 — Uniform `muse-*` Namespace
+
+**Release date:** 2026-12-06 · **Channel:** stable · **Tag:** `v9.0.0`
+
+Muse Skills v9.0.0 moves all 45 bare-name skills into the uniform `muse-*` namespace alongside `muse-security` (46 skills total). Prefixing skills eliminates `[SKILLS_CATEGORY_DIR_CONFLICT]` collisions in `npx skills` when a user's skills root contains generic category directories such as `devops/` or `research/`. Existing devices upgrade cleanly through `bun scripts/muse.ts update` or `npx skills add harshsinghmp/muse-skills`, with automatic backup-and-prune support for legacy bare-name directories and slash commands.
+
+**Surface:** 46 skills · 408 modes · 464 commands per harness.
+
+> [!IMPORTANT]
+> Skill directory names and direct slash commands now use `muse-*` (for example `/muse-webdev`, `/muse-git`). Legacy bare names remain as routing aliases in `SKILL.md` and `skills.json` for `muse-secretary`, though `npx skills` ignores aliases during installation. See [`docs/MIGRATION-muse-namespace.md`](docs/MIGRATION-muse-namespace.md) before upgrading.
+
+## ⚠️ Breaking Changes
+| What changed | Who is affected | Action |
+| :--- | :--- | :--- |
+| 45 bare skill names renamed to `muse-*` (major version bump per renamed skill; `muse-security` unchanged at `1.1.0`) | All `npx skills`, `muse.ts`, and slash-command users | Upgrade via `bun scripts/muse.ts update` or `npx skills add harshsinghmp/muse-skills` |
+| Installed skill paths and generated `/<skill>` / `/<skill>-<mode>` commands use `muse-*` | Users with pre-9.0.0 bare installs or scripts referencing `~/.agents/skills/<old>/` | Run `bun scripts/muse.ts doctor --fix` or `bun scripts/muse.ts prune` to back up legacy artifacts to `~/.agents/skill-backups/` |
+
+## 🛠️ What's Changed
+### ✨ Features
+- Add uniform `muse-*` namespace migration tooling (`scripts/migrate-skill-names.ts`, `skills-migration.json`) and migrate all 45 non-prefixed skills, registries, routing surfaces, and live docs
+- Add post-update legacy artifact backup/prune (`scripts/muse.ts update`, `scripts/muse.ts prune`, `scripts/export-commands.ts --prune-legacy`) and `doctor` `legacy-artifacts` drift detection with `--dry-run` and category-dir safety guards
+- Add the migration and `[SKILLS_CATEGORY_DIR_CONFLICT]` troubleshooting guide (`docs/MIGRATION-muse-namespace.md`, `README.md`)
+
+### 🏗️ Infrastructure
+- Warn on `devDependencies`-only patch drift in PR `check:deps` runs while keeping `--strict` on release cuts and scheduled refreshes (#551)
+
+## 📊 Verification
+| Metric | v8.10.1 | v9.0.0 |
+| :--- | :--- | :--- |
+| Skills | 46 | **46** (`muse-*` namespace) |
+| Routable Modes | 408 | **408** |
+| Commands Per Harness | 464 | **464** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v8.10.1...v9.0.0
+
+### 🚀 Install / Upgrade
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
 # 🏛️ Muse Skills v8.10.1 — Releases That Verify Themselves
 
 **Release date:** 2026-12-05 · **Channel:** stable · **Tag:** `v8.10.1`

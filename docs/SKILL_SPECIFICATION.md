@@ -31,7 +31,7 @@ Imagine authoring a complex engineering workflow—such as Cloudflare edge deplo
 Once authored:
 - Any AI agent instantly discovers it via natural language triggers.
 - Multi-harness exporters automatically compile it into native slash commands (`/<skill>`, `/<skill>:<mode>`).
-- Central dispatchers (`secretary:dispatch`) automatically route tasks to it without user prompt gymnastics.
+- Central dispatchers (`muse-secretary:dispatch`) automatically route tasks to it without user prompt gymnastics.
 - Verification gates enforce that the agent cannot claim completion until real tests pass.
 
 ---
@@ -127,4 +127,4 @@ Every pull request is automatically verified by `tests/skills.test.ts` against t
 - **Byte-Parity Assertion**: The `description` in `SKILL.md`, `skills.json`, and `llms.txt` must match byte-for-byte.
 - **Section Integrity**: Every `SKILL.md` must contain `## When to Use`, `## Quick Reference`, and `## Verification`.
 - **Mode Resolution**: Every mode listed in a skill's Quick Reference table must have a corresponding file in `references/<mode>.md`.
-- **Zero-Drift Dispatch**: `secretary/references/dispatch.md` must remain in exact synchronization with the catalog.
+- **Zero-Drift Dispatch**: `muse-secretary/references/dispatch.md` must remain in exact synchronization with the catalog.

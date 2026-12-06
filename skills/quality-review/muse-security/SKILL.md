@@ -13,15 +13,15 @@ metadata:
   category: quality-review
   priority: 44
   aliases: ["security", "secops", "cve", "waf", "vulnerability-audit", "sast", "clawsec"]
-  suggested_skills: ["code-review", "devops", "webdev", "incident-response", "evidence-ledger"]
+  suggested_skills: ["muse-code-review", "muse-devops", "muse-webdev", "muse-incident-response", "muse-evidence-ledger"]
   hermes:
     tags: ["security", "cve", "waf", "vulnerability", "cloud-armor", "sast", "mitre-attack", "ansible", "patching", "zero-secret", "quality-gate"]
-    related_skills: ["code-review", "devops", "webdev", "incident-response", "evidence-ledger"]
-    suggested_skills: ["code-review", "devops", "webdev", "incident-response", "evidence-ledger"]
+    related_skills: ["muse-code-review", "muse-devops", "muse-webdev", "muse-incident-response", "muse-evidence-ledger"]
+    suggested_skills: ["muse-code-review", "muse-devops", "muse-webdev", "muse-incident-response", "muse-evidence-ledger"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
     category: quality-review
-    suggested_skills: ["code-review", "devops", "webdev", "incident-response", "evidence-ledger"]
+    suggested_skills: ["muse-code-review", "muse-devops", "muse-webdev", "muse-incident-response", "muse-evidence-ledger"]
     primary_triggers: ["security audit", "cve lookup", "cloud waf audit", "remediate vulnerability", "sast review", "cloud armor", "harden infrastructure"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]

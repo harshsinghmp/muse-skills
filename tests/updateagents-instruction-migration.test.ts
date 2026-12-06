@@ -8,10 +8,10 @@ import {
   discoverAgentInstructionSources,
   migrateAgentInstructions,
   promoteLegacyInstructionWrite,
-} from "../skills/core-engine/updateagents/scripts/instruction-migration";
+} from "../skills/core-engine/muse-updateagents/scripts/instruction-migration";
 
 const ROOT = join("/tmp", `updateagents-instructions-${Date.now()}`);
-const UPDATEAGENTS_SCRIPT = join(import.meta.dir, "../skills/core-engine/updateagents/scripts/updateagents.ts");
+const UPDATEAGENTS_SCRIPT = join(import.meta.dir, "../skills/core-engine/muse-updateagents/scripts/updateagents.ts");
 
 afterEach(() => {
   rmSync(ROOT, { recursive: true, force: true });
@@ -342,7 +342,7 @@ describe("updateagents instruction migration", () => {
       const res2 = promoteLegacyInstructionWrite(ROOT, ".agents/standards/test.md", { content: "# Rules" });
       expect(res2.status).toBe("untouched");
 
-      const res3 = promoteLegacyInstructionWrite(ROOT, "skills/core-engine/updateagents/templates/CLAUDE.md", {
+      const res3 = promoteLegacyInstructionWrite(ROOT, "skills/core-engine/muse-updateagents/templates/CLAUDE.md", {
         content: "@AGENTS.md",
       });
       expect(res3.status).toBe("untouched");

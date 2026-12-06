@@ -232,12 +232,12 @@ export function runInstallMatrix(): MatrixReport {
 
     // Claude Code reads its own skill root; Amp falls back to it as well. The
     // mirror must resolve to the canonical tree, not be a stale copy.
-    const mirrored = fs.existsSync(path.join(home, ".claude", "skills", "webdev", "SKILL.md"));
+    const mirrored = fs.existsSync(path.join(home, ".claude", "skills", "muse-webdev", "SKILL.md"));
     const resolves = (() => {
       try {
         return (
-          fs.realpathSync(path.join(home, ".claude", "skills", "webdev")) ===
-          fs.realpathSync(path.join(skillsDest, "webdev"))
+          fs.realpathSync(path.join(home, ".claude", "skills", "muse-webdev")) ===
+          fs.realpathSync(path.join(skillsDest, "muse-webdev"))
         );
       } catch {
         return false;
@@ -248,9 +248,9 @@ export function runInstallMatrix(): MatrixReport {
       mirrored && resolves,
       mirrored
         ? resolves
-          ? "~/.claude/skills/webdev resolves to the canonical tree"
+          ? "~/.claude/skills/muse-webdev resolves to the canonical tree"
           : "mirror is a copy, not a link"
-        : "~/.claude/skills/webdev is missing",
+        : "~/.claude/skills/muse-webdev is missing",
     );
     // .muse/ and .muse-version live beside the skills; a skill is a dir with SKILL.md.
     const installed = fs.existsSync(skillsDest)

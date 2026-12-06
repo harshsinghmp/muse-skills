@@ -1,0 +1,2247 @@
+{
+  "version": 1,
+  "generatedFrom": "skills/context-orchestration/muse-secretary/scripts/secretary.ts",
+  "note": "Generated mirror. Edit the TypeScript tables; this file is the reviewable view.",
+  "councilLeads": {
+    "muse-accounts": "Crew",
+    "muse-analytics": "Nexus",
+    "muse-animate": "Jasper",
+    "muse-audit": "Nexus",
+    "muse-automation": "Sol",
+    "muse-brand": "Crew & Jasper",
+    "muse-clean-system-cache": "Sol",
+    "muse-client-comms": "Crew",
+    "muse-coach": "Crew",
+    "muse-code-review": "Nexus",
+    "muse-content": "Jasper",
+    "muse-context-anchor": "Sol",
+    "muse-coupling-router": "Sol & Nexus",
+    "muse-crm": "Sol & Jasper",
+    "muse-database": "Sol",
+    "muse-dead-letter": "Nexus",
+    "muse-design": "Jasper",
+    "muse-devops": "Sol",
+    "muse-evidence-ledger": "Crew & Nexus",
+    "muse-gauntlet-loop": "Nexus",
+    "muse-git": "Nexus",
+    "muse-growth": "Jasper & Crew",
+    "muse-gtm": "Crew",
+    "muse-humanize": "Jasper",
+    "muse-incident-response": "Nexus",
+    "muse-mobile": "Sol",
+    "muse-new-project": "Sol",
+    "muse-obliterate": "Sol",
+    "muse-ops": "Crew",
+    "muse-paidads": "Crew & Jasper",
+    "muse-periodic-retreat": "Sol & Crew",
+    "muse-pua": "Sol",
+    "muse-qa-launch": "Nexus",
+    "muse-refactor": "Nexus & Sol",
+    "muse-relay": "Sol",
+    "muse-research": "Sol & Jasper",
+    "muse-retain": "Crew",
+    "muse-sales-enablement": "Crew",
+    "muse-secretary": "Nexus & Sol",
+    "muse-security": "Nexus",
+    "muse-seo": "Jasper",
+    "muse-smm": "Jasper",
+    "muse-telegram": "Sol",
+    "muse-updateagents": "Nexus",
+    "muse-updatedocs": "Sol",
+    "muse-webdev": "Sol"
+  },
+  "defaultModes": {
+    "muse-accounts": "invoicing",
+    "muse-analytics": "reporting",
+    "muse-animate": "principles",
+    "muse-audit": "hygiene-rules",
+    "muse-automation": "workflow",
+    "muse-brand": "assets",
+    "muse-clean-system-cache": "audit",
+    "muse-client-comms": "status",
+    "muse-coach": "team",
+    "muse-code-review": "pr-context",
+    "muse-content": "copy",
+    "muse-context-anchor": "layering-protocol",
+    "muse-coupling-router": "coupling-matrix",
+    "muse-crm": "nurture",
+    "muse-database": "operate",
+    "muse-dead-letter": "record-schema",
+    "muse-design": "ui",
+    "muse-devops": "hosting",
+    "muse-evidence-ledger": "evidence-entry-schema",
+    "muse-gauntlet-loop": "gauntlet-protocol",
+    "muse-git": "branching-and-release-matrix",
+    "muse-growth": "positioning",
+    "muse-gtm": "outreach",
+    "muse-humanize": "style-guide",
+    "muse-incident-response": "triage",
+    "muse-mobile": "cross",
+    "muse-new-project": "project-os-architecture",
+    "muse-obliterate": "remove",
+    "muse-ops": "onboarding",
+    "muse-paidads": "google",
+    "muse-periodic-retreat": "retreat-protocol",
+    "muse-pua": "audit",
+    "muse-qa-launch": "gate",
+    "muse-refactor": "code",
+    "muse-relay": "ambient-handoff",
+    "muse-research": "user-research",
+    "muse-retain": "check-in",
+    "muse-sales-enablement": "demo",
+    "muse-secretary": "dispatch",
+    "muse-security": "audit",
+    "muse-seo": "content",
+    "muse-smm": "content",
+    "muse-telegram": "notify",
+    "muse-updateagents": "audit",
+    "muse-updatedocs": "audit",
+    "muse-webdev": "implement"
+  },
+  "fastPaths": [
+    {
+      "pattern": "^(bun\\s+)?test\\b|run\\s+(the\\s+)?tests?|test\\s+suite|verify\\s+all|add\\s+unit\\s+tests?|write\\s+tests?\\s+for",
+      "flags": "i",
+      "department": "muse-qa-launch",
+      "mode": "gate",
+      "reason": "Direct test verification match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "\\b(review|audit|go\\s+through|look\\s+at|check)\\b[^.!?]{0,40}\\b(pr|pull\\s+request|diff|patch)\\b|\\breview\\s+this\\s+(pr|diff|patch)\\b",
+      "flags": "i",
+      "department": "muse-code-review",
+      "mode": "pr-context",
+      "reason": "Pull-request review match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "statement\\s+of\\s+work|\\bsow\\b",
+      "flags": "i",
+      "department": "muse-ops",
+      "mode": "sow",
+      "reason": "Statement-of-work match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "\\b(write|draft|prepare|issue|send|publish)\\b[^.!?]{0,30}\\bpress\\s+release\\b|\\bpublic\\s+relations\\b",
+      "flags": "i",
+      "department": "muse-growth",
+      "mode": "pr",
+      "reason": "Public relations match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "p&l|profit\\s+and\\s+loss|client\\s+pnl",
+      "flags": "i",
+      "department": "muse-accounts",
+      "mode": "client-pnl",
+      "reason": "Client P&L reporting match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "^lint\\b|run\\s+lint|type-check|biome\\s+check",
+      "flags": "i",
+      "department": "muse-code-review",
+      "mode": "triage-matrix",
+      "reason": "Direct lint/type-check hygiene match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "ai[-\\s]readiness|ai-ready|readiness\\s+score",
+      "flags": "i",
+      "department": "muse-updateagents",
+      "mode": "audit",
+      "reason": "Direct AI readiness audit match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "sync\\s+context|update\\s+agents|update\\s+memory",
+      "flags": "i",
+      "department": "muse-updateagents",
+      "mode": "memory-file-priorities",
+      "reason": "Direct context synchronization match",
+      "confidence": "hint"
+    },
+    {
+      "pattern": "checkout\\s+(page|funnel)|stripe\\s+payments|payment\\s+integration|funnel\\s+page",
+      "flags": "i",
+      "department": "muse-webdev",
+      "mode": "funnel",
+      "reason": "E-Commerce checkout and payments match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "\\bexpo\\b",
+      "flags": "i",
+      "department": "muse-mobile",
+      "mode": "expo",
+      "reason": "Expo project match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "\\breact\\s+native\\b|\\bflutter\\b",
+      "flags": "i",
+      "department": "muse-mobile",
+      "mode": "cross",
+      "reason": "Cross-platform mobile framework match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "bundle\\s+size|page\\s+load|lighthouse\\s+score",
+      "flags": "i",
+      "department": "muse-webdev",
+      "mode": "performance",
+      "reason": "Web performance budget match",
+      "confidence": "hint"
+    },
+    {
+      "pattern": "competitor\\s+(analysis|dossier)|competitive\\s+landscape",
+      "flags": "i",
+      "department": "muse-research",
+      "mode": "competitor-analysis",
+      "reason": "Competitor analysis match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "\\bretrospective\\b|\\bretro\\b",
+      "flags": "i",
+      "department": "muse-ops",
+      "mode": "retro",
+      "reason": "Project retrospective match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "system\\s+cache|free\\s+disk\\s+space|clean\\s+(the\\s+)?cache",
+      "flags": "i",
+      "department": "muse-clean-system-cache",
+      "mode": "audit",
+      "reason": "System cache cleanup match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "buyer\\s+persona|customer\\s+persona",
+      "flags": "i",
+      "department": "muse-brand",
+      "mode": "persona",
+      "reason": "Buyer persona match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "broken\\s+links?|link\\s+integrity",
+      "flags": "i",
+      "department": "muse-audit",
+      "mode": "hygiene-rules",
+      "reason": "Documentation link-integrity match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "swarm\\s+mesh|task\\s+claim|mesh\\s+protocol",
+      "flags": "i",
+      "department": "muse-coupling-router",
+      "mode": "mesh",
+      "reason": "Swarm mesh claim-protocol match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "agent\\s+swarm|swarm\\s+dispatcher|\\bdag\\b|multi-agent\\s+quorum",
+      "flags": "i",
+      "department": "muse-coupling-router",
+      "mode": "swarm",
+      "reason": "Agent swarm dispatcher match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "ci\\/cd|cicd|github\\s+actions|deploy\\s+pipeline",
+      "flags": "i",
+      "department": "muse-devops",
+      "mode": "cicd",
+      "reason": "CI/CD pipeline match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "nurture\\s+(email|sequence|campaign)|drip\\s+campaign",
+      "flags": "i",
+      "department": "muse-crm",
+      "mode": "nurture",
+      "reason": "Nurture sequence match",
+      "confidence": "hint"
+    },
+    {
+      "pattern": "^refactor\\b|clean\\s+up\\s+and\\s+refactor",
+      "flags": "i",
+      "department": "muse-refactor",
+      "mode": "code",
+      "reason": "Explicit refactoring request match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "carousel|postiz|viral\\s+social|linkedin\\s+carousel",
+      "flags": "i",
+      "department": "muse-smm",
+      "mode": "carousel",
+      "reason": "Social carousel growth match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "onboard\\s+identity|onboarding\\s+interview|setup\\s+profile",
+      "flags": "i",
+      "department": "muse-secretary",
+      "mode": "onboard",
+      "reason": "Identity onboarding interview match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "morning\\s+(briefing|status)|^briefing\\b|session\\s+wakeup",
+      "flags": "i",
+      "department": "muse-secretary",
+      "mode": "orchestration",
+      "reason": "Morning executive orientation match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "daily\\s+standup|\\bstandup\\s+(notes?|call|meeting|report)\\b|effort\\s+scorecard|eod\\s+check-?in",
+      "flags": "i",
+      "department": "muse-coach",
+      "mode": "team",
+      "reason": "Daily standup and controllable effort check-in match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "scope\\s+creep|change\\s+order|client\\s+boundary|client\\s+digest",
+      "flags": "i",
+      "department": "muse-coach",
+      "mode": "client",
+      "reason": "Client boundary and change-order defense match",
+      "confidence": "strong"
+    },
+    {
+      "pattern": "founder\\s+leverage|70\\/30\\s+rule|founder\\s+bottleneck",
+      "flags": "i",
+      "department": "muse-coach",
+      "mode": "founder",
+      "reason": "Founder leverage diagnostic match",
+      "confidence": "strong"
+    }
+  ],
+  "intents": [
+    {
+      "pattern": "land(s)? in spam|spam folder|deliverability|\\bspf\\b|\\bdkim\\b|open rates?|unsubscribe",
+      "flags": "i",
+      "department": "muse-crm",
+      "mode": "deliverability",
+      "boost": 12
+    },
+    {
+      "pattern": "conversion|signup form drops|a\\/b test|experiment",
+      "flags": "i",
+      "department": "muse-analytics",
+      "mode": "cro",
+      "boost": 10
+    },
+    {
+      "pattern": "\\b(footer|header|menu|banner|hero|layout|modal|button|overlaps?|misaligned)\\b",
+      "flags": "i",
+      "department": "muse-webdev",
+      "mode": "frontend",
+      "boost": 8
+    },
+    {
+      "pattern": "\\b(api|endpoint|backend|server|sso|login|auth)\\b",
+      "flags": "i",
+      "department": "muse-webdev",
+      "mode": "backend",
+      "boost": 8
+    },
+    {
+      "pattern": "\\b(crash(es|ed)?|broken|doesn'?t|does not|errors?|500|slow|faster)\\b",
+      "flags": "i",
+      "department": "muse-webdev",
+      "boost": 6
+    },
+    {
+      "pattern": "\\b(release notes|launch sequence|launch plan)\\b",
+      "flags": "i",
+      "department": "muse-growth",
+      "mode": "launch",
+      "boost": 10
+    },
+    {
+      "pattern": "\\b(social posts|social calendar|schedule .*posts)\\b",
+      "flags": "i",
+      "department": "muse-smm",
+      "mode": "calendar",
+      "boost": 10
+    },
+    {
+      "pattern": "\\b(contract|legal|liability|clauses?)\\b",
+      "flags": "i",
+      "department": "muse-ops",
+      "mode": "legal",
+      "boost": 10
+    },
+    {
+      "pattern": "\\b(testimonials?|case stud(y|ies))\\b",
+      "flags": "i",
+      "department": "muse-content",
+      "mode": "case-study",
+      "boost": 8
+    },
+    {
+      "pattern": "\\b(health score|churn)\\b",
+      "flags": "i",
+      "department": "muse-retain",
+      "boost": 8
+    },
+    {
+      "pattern": "\\b(reduce|cut|lower)\\b.*\\b(bill|cost|spend)\\b",
+      "flags": "i",
+      "department": "muse-devops",
+      "mode": "hosting",
+      "boost": 10
+    },
+    {
+      "pattern": "\\b(app store|aso|screenshots?)\\b",
+      "flags": "i",
+      "department": "muse-mobile",
+      "mode": "aso",
+      "boost": 8
+    },
+    {
+      "pattern": "\\b(sitemap|canonical|schema markup)\\b",
+      "flags": "i",
+      "department": "muse-seo",
+      "mode": "technical",
+      "boost": 8
+    }
+  ],
+  "verbHints": [
+    {
+      "pattern": "^(write|draft|compose|rewrite)\\b",
+      "flags": "i",
+      "departments": [
+        "muse-content"
+      ]
+    },
+    {
+      "pattern": "^(design|wireframe|sketch)\\b",
+      "flags": "i",
+      "departments": [
+        "muse-design"
+      ]
+    },
+    {
+      "pattern": "^(build|implement|add|create|make)\\b",
+      "flags": "i",
+      "departments": [
+        "muse-webdev",
+        "muse-automation"
+      ]
+    },
+    {
+      "pattern": "^(fix|repair|debug|resolve)\\b",
+      "flags": "i",
+      "departments": [
+        "muse-webdev",
+        "muse-code-review"
+      ]
+    },
+    {
+      "pattern": "^(audit|review)\\b",
+      "flags": "i",
+      "departments": [
+        "muse-audit",
+        "muse-code-review"
+      ]
+    },
+    {
+      "pattern": "^(set up|configure|install)\\b",
+      "flags": "i",
+      "departments": [
+        "muse-devops",
+        "muse-automation"
+      ]
+    },
+    {
+      "pattern": "^(plan|strategise|strategize|forecast)\\b",
+      "flags": "i",
+      "departments": [
+        "muse-growth",
+        "muse-ops"
+      ]
+    },
+    {
+      "pattern": "^(analyse|analyze|measure|report)\\b",
+      "flags": "i",
+      "departments": [
+        "muse-analytics"
+      ]
+    },
+    {
+      "pattern": "^(reduce|improve|optimi[sz]e|speed up)\\b",
+      "flags": "i",
+      "departments": [
+        "muse-analytics",
+        "muse-devops"
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "department": "muse-webdev",
+      "mode": "frontend",
+      "boost": 8,
+      "tokens": [
+        "navbar",
+        "header",
+        "footer",
+        "dropdown",
+        "carousel",
+        "grid",
+        "css",
+        "layout",
+        "modal",
+        "button",
+        "viewport",
+        "responsive",
+        "sticky",
+        "anchor",
+        "tablet",
+        "safari",
+        "hero",
+        "blurry",
+        "retina",
+        "toggle",
+        "form",
+        "table"
+      ]
+    },
+    {
+      "department": "muse-webdev",
+      "mode": "backend",
+      "boost": 8,
+      "tokens": [
+        "webhook",
+        "endpoint",
+        "payload",
+        "jwt",
+        "pagination",
+        "serverless",
+        "rest",
+        "http",
+        "json",
+        "api",
+        "session",
+        "cookie",
+        "middleware"
+      ]
+    },
+    {
+      "department": "muse-webdev",
+      "mode": "accessibility",
+      "boost": 10,
+      "tokens": [
+        "wcag",
+        "contrast",
+        "aria",
+        "keyboard",
+        "screenreader",
+        "a11y"
+      ]
+    },
+    {
+      "department": "muse-webdev",
+      "mode": "performance",
+      "boost": 9,
+      "tokens": [
+        "vitals",
+        "bundle",
+        "cold",
+        "latency",
+        "lcp",
+        "cls",
+        "jank",
+        "janky",
+        "load",
+        "slow"
+      ]
+    },
+    {
+      "department": "muse-webdev",
+      "mode": "security-headers",
+      "boost": 10,
+      "tokens": [
+        "csp",
+        "xss",
+        "csrf",
+        "cors",
+        "iframe",
+        "headers"
+      ]
+    },
+    {
+      "department": "muse-database",
+      "mode": "index",
+      "boost": 7,
+      "tokens": [
+        "btree",
+        "composite"
+      ]
+    },
+    {
+      "department": "muse-database",
+      "mode": "migrations",
+      "boost": 9,
+      "tokens": [
+        "migration",
+        "migrations",
+        "backfill",
+        "schema",
+        "column",
+        "table"
+      ]
+    },
+    {
+      "department": "muse-database",
+      "mode": "tuning",
+      "boost": 9,
+      "tokens": [
+        "planner",
+        "explain",
+        "tuning",
+        "vacuum",
+        "slow",
+        "query"
+      ]
+    },
+    {
+      "department": "muse-database",
+      "mode": "guard",
+      "boost": 8,
+      "tokens": [
+        "constraint",
+        "unique",
+        "foreign",
+        "cascade",
+        "rls"
+      ]
+    },
+    {
+      "department": "muse-database",
+      "mode": "operate",
+      "boost": 7,
+      "tokens": [
+        "postgres",
+        "postgresql",
+        "connection",
+        "connections",
+        "backup",
+        "restore",
+        "replica"
+      ]
+    },
+    {
+      "department": "muse-analytics",
+      "mode": "tracking",
+      "boost": 9,
+      "tokens": [
+        "event",
+        "tracking",
+        "ga4",
+        "segment",
+        "pixel",
+        "payload"
+      ]
+    },
+    {
+      "department": "muse-analytics",
+      "mode": "attribution",
+      "boost": 9,
+      "tokens": [
+        "attribution",
+        "touch",
+        "channel",
+        "shapley"
+      ]
+    },
+    {
+      "department": "muse-analytics",
+      "mode": "dashboards",
+      "boost": 9,
+      "tokens": [
+        "dashboard",
+        "cohort",
+        "retention",
+        "kpi",
+        "chart"
+      ]
+    },
+    {
+      "department": "muse-analytics",
+      "mode": "cro",
+      "boost": 9,
+      "tokens": [
+        "conversion",
+        "signup",
+        "experiment",
+        "ab",
+        "test",
+        "funnel",
+        "hero"
+      ]
+    },
+    {
+      "department": "muse-crm",
+      "mode": "deliverability",
+      "boost": 10,
+      "tokens": [
+        "spam",
+        "bounce",
+        "bounces",
+        "deliverability",
+        "spf",
+        "dkim",
+        "dmarc",
+        "dns",
+        "unsubscribe"
+      ]
+    },
+    {
+      "department": "muse-crm",
+      "mode": "contacts",
+      "boost": 8,
+      "tokens": [
+        "contacts",
+        "segment",
+        "segmentation",
+        "import",
+        "suppression"
+      ]
+    },
+    {
+      "department": "muse-crm",
+      "mode": "abandon",
+      "boost": 9,
+      "tokens": [
+        "abandoned",
+        "cart",
+        "browse"
+      ]
+    },
+    {
+      "department": "muse-crm",
+      "mode": "nurture",
+      "boost": 9,
+      "tokens": [
+        "nurture",
+        "drip",
+        "trial",
+        "sequence",
+        "welcome"
+      ]
+    },
+    {
+      "department": "muse-crm",
+      "mode": "winback",
+      "boost": 9,
+      "tokens": [
+        "winback",
+        "churned",
+        "cancelled",
+        "cancellation"
+      ]
+    },
+    {
+      "department": "muse-smm",
+      "mode": "strategy",
+      "boost": 8,
+      "tokens": [
+        "organic",
+        "influencer",
+        "influencers",
+        "social"
+      ]
+    },
+    {
+      "department": "muse-accounts",
+      "mode": "bookkeeping",
+      "boost": 9,
+      "tokens": [
+        "ledger",
+        "payout",
+        "reconcile",
+        "reconciliation",
+        "books",
+        "entry",
+        "entries"
+      ]
+    },
+    {
+      "department": "muse-accounts",
+      "mode": "client-pnl",
+      "boost": 9,
+      "tokens": [
+        "margin",
+        "pnl",
+        "profit",
+        "loss"
+      ]
+    },
+    {
+      "department": "muse-accounts",
+      "mode": "dunning",
+      "boost": 9,
+      "tokens": [
+        "dunning",
+        "overdue",
+        "late",
+        "reminder",
+        "unpaid"
+      ]
+    },
+    {
+      "department": "muse-retain",
+      "mode": "qbr",
+      "boost": 10,
+      "tokens": [
+        "qbr",
+        "deck"
+      ]
+    },
+    {
+      "department": "muse-retain",
+      "mode": "churn-watch",
+      "boost": 9,
+      "tokens": [
+        "churn",
+        "at-risk",
+        "atrisk",
+        "inactive",
+        "login"
+      ]
+    },
+    {
+      "department": "muse-retain",
+      "mode": "renewal",
+      "boost": 9,
+      "tokens": [
+        "renewal",
+        "renew",
+        "increase",
+        "offer"
+      ]
+    },
+    {
+      "department": "muse-growth",
+      "mode": "referral",
+      "boost": 9,
+      "tokens": [
+        "referral",
+        "rewards",
+        "codes",
+        "affiliate"
+      ]
+    },
+    {
+      "department": "muse-growth",
+      "mode": "launch",
+      "boost": 8,
+      "tokens": [
+        "launch",
+        "announcement"
+      ]
+    },
+    {
+      "department": "muse-growth",
+      "mode": "pricing",
+      "boost": 8,
+      "tokens": [
+        "pricing",
+        "tiers",
+        "price",
+        "discount"
+      ]
+    },
+    {
+      "department": "muse-design",
+      "mode": "slides",
+      "boost": 9,
+      "tokens": [
+        "slide",
+        "slides",
+        "deck",
+        "presentation"
+      ]
+    },
+    {
+      "department": "muse-design",
+      "mode": "branding",
+      "boost": 8,
+      "tokens": [
+        "icon",
+        "icons",
+        "typography",
+        "palette",
+        "brand",
+        "identity"
+      ]
+    },
+    {
+      "department": "muse-client-comms",
+      "mode": "executive-pulse",
+      "boost": 10,
+      "tokens": [
+        "executive",
+        "pulse",
+        "summaries",
+        "weekly"
+      ]
+    },
+    {
+      "department": "muse-client-comms",
+      "mode": "status",
+      "boost": 7,
+      "tokens": [
+        "status",
+        "update",
+        "macro",
+        "macros"
+      ]
+    },
+    {
+      "department": "muse-client-comms",
+      "mode": "feedback",
+      "boost": 9,
+      "tokens": [
+        "feedback",
+        "survey",
+        "csat",
+        "nps"
+      ]
+    },
+    {
+      "department": "muse-client-comms",
+      "mode": "handover",
+      "boost": 9,
+      "tokens": [
+        "handover",
+        "successor",
+        "offboarding"
+      ]
+    },
+    {
+      "department": "muse-ops",
+      "mode": "meeting-notes",
+      "boost": 9,
+      "tokens": [
+        "call",
+        "transcript",
+        "meeting",
+        "minutes"
+      ]
+    },
+    {
+      "department": "muse-ops",
+      "mode": "sow",
+      "boost": 10,
+      "tokens": [
+        "sow",
+        "statement",
+        "work",
+        "schedule"
+      ]
+    },
+    {
+      "department": "muse-paidads",
+      "mode": "meta",
+      "boost": 9,
+      "tokens": [
+        "meta",
+        "facebook",
+        "instagram"
+      ]
+    },
+    {
+      "department": "muse-paidads",
+      "mode": "retargeting",
+      "boost": 9,
+      "tokens": [
+        "retargeting",
+        "audience",
+        "audiences",
+        "stale"
+      ]
+    },
+    {
+      "department": "muse-updatedocs",
+      "mode": "audit",
+      "boost": 14,
+      "tokens": [
+        "changelog",
+        "release",
+        "notes",
+        "documentation",
+        "stale changelog",
+        "version drift",
+        "docs drift",
+        "tagged releases"
+      ]
+    },
+    {
+      "department": "muse-context-anchor",
+      "mode": "task-interruption-and-recovery",
+      "boost": 10,
+      "tokens": [
+        "interruption",
+        "interrupted",
+        "paused",
+        "derive",
+        "drift",
+        "resume-session",
+        "where was i",
+        "context window",
+        "switch context",
+        "park"
+      ]
+    },
+    {
+      "department": "muse-relay",
+      "mode": "resumption-protocol",
+      "boost": 10,
+      "tokens": [
+        "laptop",
+        "handoff",
+        "resumption",
+        "resume",
+        "handover-doc"
+      ]
+    },
+    {
+      "department": "muse-evidence-ledger",
+      "mode": "staleness-rules",
+      "boost": 10,
+      "tokens": [
+        "stale",
+        "staleness",
+        "outdated",
+        "aged",
+        "decayed"
+      ]
+    },
+    {
+      "department": "muse-dead-letter",
+      "mode": "sweep-protocol",
+      "boost": 10,
+      "tokens": [
+        "blocked",
+        "orphaned",
+        "cluster",
+        "dead-letter",
+        "sweep"
+      ]
+    },
+    {
+      "department": "muse-pua",
+      "mode": "receipt-verification",
+      "boost": 14,
+      "tokens": [
+        "receipt",
+        "receipts",
+        "flaky",
+        "unverified"
+      ]
+    },
+    {
+      "department": "muse-secretary",
+      "mode": "socratic-adversarial-gate",
+      "boost": 10,
+      "tokens": [
+        "adversarial",
+        "dissent",
+        "critique",
+        "tear"
+      ]
+    },
+    {
+      "department": "muse-coupling-router",
+      "mode": "worktree-lease-protocol",
+      "boost": 10,
+      "tokens": [
+        "subagent",
+        "subagents",
+        "worktree",
+        "lease",
+        "overwriting",
+        "same file",
+        "overwrote",
+        "edit conflict",
+        "lease conflict"
+      ]
+    },
+    {
+      "department": "muse-git",
+      "mode": "issue-to-pr-discipline",
+      "boost": 10,
+      "tokens": [
+        "repro",
+        "reproducer",
+        "scoped",
+        "issue-to-pr"
+      ]
+    },
+    {
+      "department": "muse-git",
+      "mode": "convention-mining",
+      "boost": 10,
+      "tokens": [
+        "convention",
+        "commit",
+        "commits",
+        "commitlog"
+      ]
+    },
+    {
+      "department": "muse-code-review",
+      "mode": "intended-vs-implemented",
+      "boost": 10,
+      "tokens": [
+        "diff",
+        "title",
+        "claims",
+        "mismatch"
+      ]
+    },
+    {
+      "department": "muse-refactor",
+      "mode": "sweep",
+      "boost": 9,
+      "tokens": [
+        "inconsistent",
+        "styled",
+        "duplicate",
+        "sweep",
+        "consistent"
+      ]
+    },
+    {
+      "department": "muse-updateagents",
+      "mode": "harness-hygiene",
+      "boost": 10,
+      "tokens": [
+        "copilot",
+        "cursor",
+        "droppings",
+        "hygiene",
+        "harness"
+      ]
+    },
+    {
+      "department": "muse-devops",
+      "mode": "domains",
+      "boost": 10,
+      "tokens": [
+        "dns",
+        "nameserver",
+        "bounced",
+        "domain"
+      ]
+    },
+    {
+      "department": "muse-webdev",
+      "mode": "offline",
+      "boost": 10,
+      "tokens": [
+        "offline",
+        "basement",
+        "signal",
+        "disconnected",
+        "reconnect"
+      ]
+    },
+    {
+      "department": "muse-database",
+      "mode": "graph",
+      "boost": 10,
+      "tokens": [
+        "recursive",
+        "hierarchy",
+        "orgchart"
+      ]
+    },
+    {
+      "department": "muse-analytics",
+      "mode": "audit",
+      "boost": 9,
+      "tokens": [
+        "ga4",
+        "gtag",
+        "measurement",
+        "property"
+      ]
+    },
+    {
+      "department": "muse-growth",
+      "mode": "retention",
+      "boost": 10,
+      "tokens": [
+        "retention",
+        "cohort"
+      ]
+    },
+    {
+      "department": "muse-growth",
+      "mode": "community",
+      "boost": 10,
+      "tokens": [
+        "discord",
+        "community",
+        "slack-community"
+      ]
+    },
+    {
+      "department": "muse-seo",
+      "mode": "programmatic",
+      "boost": 10,
+      "tokens": [
+        "combinations",
+        "combination",
+        "city",
+        "locality"
+      ]
+    },
+    {
+      "department": "muse-seo",
+      "mode": "onpage",
+      "boost": 10,
+      "tokens": [
+        "h1",
+        "onpage",
+        "metatags"
+      ]
+    },
+    {
+      "department": "muse-smm",
+      "mode": "x",
+      "boost": 9,
+      "tokens": [
+        "followers",
+        "monetisation",
+        "monetization",
+        "tweets"
+      ]
+    },
+    {
+      "department": "muse-smm",
+      "mode": "postiz",
+      "boost": 10,
+      "tokens": [
+        "postiz",
+        "bluesky",
+        "threads",
+        "crosspost"
+      ]
+    },
+    {
+      "department": "muse-content",
+      "mode": "vsl",
+      "boost": 10,
+      "tokens": [
+        "vsl",
+        "salesletter",
+        "programme",
+        "webinar-pitch"
+      ]
+    },
+    {
+      "department": "muse-retain",
+      "mode": "check-in",
+      "boost": 9,
+      "tokens": [
+        "silent",
+        "checkin",
+        "touchpoint",
+        "quiet"
+      ]
+    },
+    {
+      "department": "muse-design",
+      "mode": "scope",
+      "boost": 10,
+      "tokens": [
+        "screenshot",
+        "spacing",
+        "palette"
+      ]
+    },
+    {
+      "department": "muse-ops",
+      "mode": "shape",
+      "boost": 10,
+      "tokens": [
+        "viral",
+        "ambiguous",
+        "shape",
+        "unscoped",
+        "vague"
+      ]
+    },
+    {
+      "department": "muse-ops",
+      "mode": "vendor",
+      "boost": 10,
+      "tokens": [
+        "contractor",
+        "ghosted",
+        "vendor",
+        "vendors"
+      ]
+    },
+    {
+      "department": "muse-accounts",
+      "mode": "billing-engine",
+      "boost": 10,
+      "tokens": [
+        "metered",
+        "metering",
+        "usage-based"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "dev-to-buyer",
+      "boost": 10,
+      "tokens": [
+        "changelogs",
+        "engineers",
+        "developers",
+        "technical-buyers"
+      ]
+    },
+    {
+      "department": "muse-research",
+      "mode": "entity-dossier",
+      "boost": 10,
+      "tokens": [
+        "dossier",
+        "prospect",
+        "founder",
+        "background"
+      ]
+    },
+    {
+      "department": "muse-sales-enablement",
+      "mode": "playbook",
+      "boost": 9,
+      "tokens": [
+        "demoed",
+        "playbook",
+        "demo",
+        "pitch"
+      ]
+    },
+    {
+      "department": "muse-qa-launch",
+      "mode": "chaos",
+      "boost": 10,
+      "tokens": [
+        "chaos",
+        "failover",
+        "resilience",
+        "disappears"
+      ]
+    },
+    {
+      "department": "muse-client-comms",
+      "mode": "change",
+      "boost": 10,
+      "tokens": [
+        "tweaks",
+        "pushback",
+        "timeline",
+        "extra"
+      ]
+    },
+    {
+      "department": "muse-humanize",
+      "mode": "audit",
+      "boost": 14,
+      "tokens": [
+        "reads like",
+        "sounds like",
+        "robotic",
+        "ai-sounding",
+        "tone-deaf"
+      ]
+    },
+    {
+      "department": "muse-content",
+      "mode": "ugc",
+      "boost": 9,
+      "tokens": [
+        "ugc",
+        "creators",
+        "creator"
+      ]
+    },
+    {
+      "department": "muse-analytics",
+      "mode": "reporting",
+      "boost": 14,
+      "tokens": [
+        "month over month",
+        "last month"
+      ]
+    },
+    {
+      "department": "muse-analytics",
+      "mode": "attribution-graph",
+      "boost": 10,
+      "tokens": [
+        "last-click",
+        "last click",
+        "credit split"
+      ]
+    },
+    {
+      "department": "muse-growth",
+      "mode": "viral",
+      "boost": 10,
+      "tokens": [
+        "refer-a-friend",
+        "refer a friend",
+        "viral loop"
+      ]
+    },
+    {
+      "department": "muse-git",
+      "mode": "conflict-resolution-and-recovery",
+      "boost": 10,
+      "tokens": [
+        "merge conflict",
+        "resolved the merge",
+        "conflict resolution"
+      ]
+    },
+    {
+      "department": "muse-code-review",
+      "mode": "triage-matrix",
+      "boost": 10,
+      "tokens": [
+        "block the merge",
+        "blocking comments",
+        "triage comments"
+      ]
+    },
+    {
+      "department": "muse-database",
+      "mode": "optimize",
+      "boost": 14,
+      "tokens": [
+        "query plan",
+        "slow query",
+        "explain analyze",
+        "plan"
+      ]
+    },
+    {
+      "department": "muse-accounts",
+      "mode": "audit",
+      "boost": 9,
+      "tokens": [
+        "under-billed",
+        "underbilled",
+        "revenue leak",
+        "money leaks"
+      ]
+    },
+    {
+      "department": "muse-devops",
+      "mode": "audit",
+      "boost": 14,
+      "tokens": [
+        "whole shape",
+        "infrastructure audit",
+        "hosting audit"
+      ]
+    },
+    {
+      "department": "muse-relay",
+      "mode": "audit",
+      "boost": 14,
+      "tokens": [
+        "handoff quality",
+        "handoff reads",
+        "trust the handoff",
+        "trust"
+      ]
+    },
+    {
+      "department": "muse-mobile",
+      "mode": "audit",
+      "boost": 9,
+      "tokens": [
+        "app audit",
+        "app quality",
+        "any good"
+      ]
+    },
+    {
+      "department": "muse-updateagents",
+      "mode": "audit",
+      "boost": 10,
+      "tokens": [
+        "agents md",
+        "agent instructions",
+        "instruction budget"
+      ]
+    },
+    {
+      "department": "muse-code-review",
+      "mode": "cross-file-invariants",
+      "boost": 10,
+      "tokens": [
+        "cross-file",
+        "retry path",
+        "partial failure"
+      ]
+    },
+    {
+      "department": "muse-new-project",
+      "mode": "project-os-architecture",
+      "boost": 10,
+      "tokens": [
+        "empty repo",
+        "repository layout",
+        "greenfield"
+      ]
+    },
+    {
+      "department": "muse-context-anchor",
+      "mode": "attention-hygiene",
+      "boost": 10,
+      "tokens": [
+        "reread",
+        "rereading",
+        "task boundaries",
+        "long session"
+      ]
+    },
+    {
+      "department": "muse-dead-letter",
+      "mode": "sweep-protocol",
+      "boost": 10,
+      "tokens": [
+        "stuck",
+        "retries",
+        "background jobs"
+      ]
+    },
+    {
+      "department": "muse-audit",
+      "mode": "remediation-matrix",
+      "boost": 10,
+      "tokens": [
+        "remediation",
+        "fix cost",
+        "user harm"
+      ]
+    },
+    {
+      "department": "muse-periodic-retreat",
+      "mode": "retreat-protocol",
+      "boost": 10,
+      "tokens": [
+        "quarterly reset",
+        "what to kill",
+        "next bets"
+      ]
+    },
+    {
+      "department": "muse-humanize",
+      "mode": "style-guide",
+      "boost": 10,
+      "tokens": [
+        "voice guide",
+        "style guide"
+      ]
+    },
+    {
+      "department": "muse-crm",
+      "mode": "deliverability",
+      "boost": 10,
+      "tokens": [
+        "spam",
+        "dkim",
+        "spf",
+        "dmarc",
+        "authentication"
+      ]
+    },
+    {
+      "department": "muse-brand",
+      "mode": "assets",
+      "boost": 10,
+      "tokens": [
+        "brand kit",
+        "font files",
+        "logo files"
+      ]
+    },
+    {
+      "department": "muse-retain",
+      "mode": "health",
+      "boost": 10,
+      "tokens": [
+        "silent risk",
+        "health score",
+        "renewal quarter"
+      ]
+    },
+    {
+      "department": "muse-webdev",
+      "mode": "accessibility",
+      "boost": 10,
+      "tokens": [
+        "keyboard",
+        "screen reader",
+        "focus trap"
+      ]
+    },
+    {
+      "department": "muse-mobile",
+      "mode": "cross",
+      "boost": 10,
+      "tokens": [
+        "ios and android",
+        "same screen"
+      ]
+    },
+    {
+      "department": "muse-mobile",
+      "mode": "pwa",
+      "boost": 10,
+      "tokens": [
+        "offline",
+        "sync when signal"
+      ]
+    },
+    {
+      "department": "muse-seo",
+      "mode": "links",
+      "boost": 10,
+      "tokens": [
+        "link profile",
+        "backlink",
+        "outranking"
+      ]
+    },
+    {
+      "department": "muse-paidads",
+      "mode": "google",
+      "boost": 10,
+      "tokens": [
+        "brand terms",
+        "non-brand",
+        "google ads"
+      ]
+    },
+    {
+      "department": "muse-content",
+      "mode": "blog",
+      "boost": 10,
+      "tokens": [
+        "technical blog",
+        "postmortem",
+        "timeline"
+      ]
+    },
+    {
+      "department": "muse-automation",
+      "mode": "alerts",
+      "boost": 10,
+      "tokens": [
+        "page us",
+        "error rate",
+        "threshold"
+      ]
+    },
+    {
+      "department": "muse-devops",
+      "mode": "monitoring",
+      "boost": 10,
+      "tokens": [
+        "outages",
+        "signals",
+        "monitoring"
+      ]
+    },
+    {
+      "department": "muse-qa-launch",
+      "mode": "evals",
+      "boost": 10,
+      "tokens": [
+        "eval set",
+        "evals",
+        "confidently"
+      ]
+    },
+    {
+      "department": "muse-ops",
+      "mode": "legal",
+      "boost": 10,
+      "tokens": [
+        "msa",
+        "liability cap",
+        "auto-renews"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "founder-sales",
+      "boost": 10,
+      "tokens": [
+        "founder",
+        "repeatable sales motion"
+      ]
+    },
+    {
+      "department": "muse-telegram",
+      "mode": "notify",
+      "boost": 10,
+      "tokens": [
+        "deploy finished",
+        "ping"
+      ]
+    },
+    {
+      "department": "muse-telegram",
+      "mode": "hook",
+      "boost": 10,
+      "tokens": [
+        "deploy bot",
+        "threaded summary"
+      ]
+    },
+    {
+      "department": "muse-telegram",
+      "mode": "route",
+      "boost": 10,
+      "tokens": [
+        "on-call channel",
+        "route alerts",
+        "account channel"
+      ]
+    },
+    {
+      "department": "muse-crm",
+      "mode": "onboard",
+      "boost": 10,
+      "tokens": [
+        "welcome email",
+        "first fourteen days"
+      ]
+    },
+    {
+      "department": "muse-brand",
+      "mode": "intake",
+      "boost": 10,
+      "tokens": [
+        "founder's voice",
+        "proof points",
+        "rebrand"
+      ]
+    },
+    {
+      "department": "muse-brand",
+      "mode": "persona",
+      "boost": 10,
+      "tokens": [
+        "buyer is",
+        "ops director"
+      ]
+    },
+    {
+      "department": "muse-security",
+      "mode": "sast",
+      "boost": 10,
+      "tokens": [
+        "injection",
+        "deserialization",
+        "static analysis"
+      ]
+    },
+    {
+      "department": "muse-sales-enablement",
+      "mode": "playbook",
+      "boost": 10,
+      "tokens": [
+        "discovery-to-close",
+        "playbook",
+        "mid-market"
+      ]
+    },
+    {
+      "department": "muse-retain",
+      "mode": "churn-watch",
+      "boost": 10,
+      "tokens": [
+        "went quiet",
+        "champion left"
+      ]
+    },
+    {
+      "department": "muse-database",
+      "mode": "audit",
+      "boost": 10,
+      "tokens": [
+        "unused indexes",
+        "audit the schema",
+        "schema audit"
+      ]
+    },
+    {
+      "department": "muse-database",
+      "mode": "analytical",
+      "boost": 10,
+      "tokens": [
+        "cohort revenue",
+        "production primary",
+        "analytical"
+      ]
+    },
+    {
+      "department": "muse-webdev",
+      "mode": "rate-limit",
+      "boost": 10,
+      "tokens": [
+        "per-tenant limits",
+        "rate limit",
+        "hammering"
+      ]
+    },
+    {
+      "department": "muse-mobile",
+      "mode": "audit",
+      "boost": 10,
+      "tokens": [
+        "app navigation",
+        "reviewed the navigation",
+        "mobile audit"
+      ]
+    },
+    {
+      "department": "muse-seo",
+      "mode": "technical",
+      "boost": 10,
+      "tokens": [
+        "staging domain",
+        "canonical",
+        "crawl"
+      ]
+    },
+    {
+      "department": "muse-seo",
+      "mode": "onpage",
+      "boost": 10,
+      "tokens": [
+        "heading structure",
+        "category page",
+        "h1"
+      ]
+    },
+    {
+      "department": "muse-smm",
+      "mode": "analytics",
+      "boost": 10,
+      "tokens": [
+        "which posts",
+        "drive clicks",
+        "likes but no traffic"
+      ]
+    },
+    {
+      "department": "muse-content",
+      "mode": "copy",
+      "boost": 10,
+      "tokens": [
+        "homepage hero",
+        "one line",
+        "rewrite"
+      ]
+    },
+    {
+      "department": "muse-content",
+      "mode": "launch",
+      "boost": 10,
+      "tokens": [
+        "launch sequence",
+        "announcement",
+        "feature is ready"
+      ]
+    },
+    {
+      "department": "muse-analytics",
+      "mode": "audit",
+      "boost": 10,
+      "tokens": [
+        "warehouse",
+        "audit the property"
+      ]
+    },
+    {
+      "department": "muse-automation",
+      "mode": "workflow",
+      "boost": 10,
+      "tokens": [
+        "typeform",
+        "create the deal",
+        "schedule the follow-up"
+      ]
+    },
+    {
+      "department": "muse-automation",
+      "mode": "chatbot",
+      "boost": 10,
+      "tokens": [
+        "faq bot",
+        "ground it",
+        "refund questions"
+      ]
+    },
+    {
+      "department": "muse-devops",
+      "mode": "cicd",
+      "boost": 10,
+      "tokens": [
+        "rebuilds the world",
+        "split the pipeline"
+      ]
+    },
+    {
+      "department": "muse-devops",
+      "mode": "hosting",
+      "boost": 10,
+      "tokens": [
+        "egress",
+        "idle instances",
+        "bill doubled"
+      ]
+    },
+    {
+      "department": "muse-qa-launch",
+      "mode": "e2e",
+      "boost": 10,
+      "tokens": [
+        "passes alone",
+        "fails in the suite",
+        "shared state"
+      ]
+    },
+    {
+      "department": "muse-ops",
+      "mode": "shape",
+      "boost": 10,
+      "tokens": [
+        "scoped engagement",
+        "make us faster",
+        "turn it into"
+      ]
+    },
+    {
+      "department": "muse-client-comms",
+      "mode": "feedback",
+      "boost": 10,
+      "tokens": [
+        "feels slow",
+        "collect the specifics",
+        "without getting defensive"
+      ]
+    },
+    {
+      "department": "muse-client-comms",
+      "mode": "handover",
+      "boost": 10,
+      "tokens": [
+        "account manager is leaving",
+        "hand the relationship",
+        "handover"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "research",
+      "boost": 10,
+      "tokens": [
+        "match the icp",
+        "trigger event",
+        "fifty accounts"
+      ]
+    },
+    {
+      "department": "muse-accounts",
+      "mode": "invoicing",
+      "boost": 10,
+      "tokens": [
+        "overdue",
+        "wrong po",
+        "billing run"
+      ]
+    },
+    {
+      "department": "muse-git",
+      "mode": "audit",
+      "boost": 10,
+      "tokens": [
+        "force-push",
+        "rewrote a release",
+        "audit the damage"
+      ]
+    },
+    {
+      "department": "muse-code-review",
+      "mode": "security-controls",
+      "boost": 10,
+      "tokens": [
+        "timing-unsafe",
+        "token comparison",
+        "auth change"
+      ]
+    },
+    {
+      "department": "muse-new-project",
+      "mode": "client-onboarding",
+      "boost": 10,
+      "tokens": [
+        "new client signed",
+        "capture the stack",
+        "launch constraints"
+      ]
+    },
+    {
+      "department": "muse-gauntlet-loop",
+      "mode": "web-security-visual-gate",
+      "boost": 10,
+      "tokens": [
+        "adversarial pass",
+        "pen test",
+        "upload flow"
+      ]
+    },
+    {
+      "department": "muse-refactor",
+      "mode": "perf",
+      "boost": 10,
+      "tokens": [
+        "re-renders",
+        "render performance",
+        "keystroke"
+      ]
+    },
+    {
+      "department": "muse-design",
+      "mode": "scope",
+      "boost": 10,
+      "tokens": [
+        "capture the onboarding flow",
+        "prototype into steps",
+        "edge cases"
+      ]
+    },
+    {
+      "department": "muse-secretary",
+      "mode": "socratic-adversarial-gate",
+      "boost": 10,
+      "tokens": [
+        "strongest case against",
+        "case against",
+        "tear it apart"
+      ]
+    },
+    {
+      "department": "muse-dead-letter",
+      "mode": "record-schema",
+      "boost": 10,
+      "tokens": [
+        "retry queue",
+        "owner field",
+        "record schema"
+      ]
+    },
+    {
+      "department": "muse-pua",
+      "mode": "audit",
+      "boost": 10,
+      "tokens": [
+        "completion report",
+        "audit the claims",
+        "screenshots"
+      ]
+    },
+    {
+      "department": "muse-coach",
+      "mode": "team",
+      "boost": 10,
+      "tokens": [
+        "never retros",
+        "build the habit",
+        "team retro"
+      ]
+    },
+    {
+      "department": "muse-periodic-retreat",
+      "mode": "retreat-framework",
+      "boost": 10,
+      "tokens": [
+        "retreat agenda",
+        "quarterly retreat",
+        "three decisions"
+      ]
+    },
+    {
+      "department": "muse-humanize",
+      "mode": "patterns",
+      "boost": 10,
+      "tokens": [
+        "ai tells",
+        "without changing the facts"
+      ]
+    },
+    {
+      "department": "muse-animate",
+      "mode": "accessibility",
+      "boost": 10,
+      "tokens": [
+        "reduced-motion",
+        "reduced motion",
+        "hard to follow"
+      ]
+    },
+    {
+      "department": "muse-design",
+      "mode": "ux",
+      "boost": 10,
+      "tokens": [
+        "redesign the flow",
+        "same address",
+        "checkout flow"
+      ]
+    },
+    {
+      "department": "muse-paidads",
+      "mode": "tiktok",
+      "boost": 10,
+      "tokens": [
+        "short-form demand"
+      ]
+    },
+    {
+      "department": "muse-smm",
+      "mode": "influencer",
+      "boost": 10,
+      "tokens": [
+        "influencer",
+        "unbox",
+        "creators"
+      ]
+    },
+    {
+      "department": "muse-content",
+      "mode": "vsl",
+      "boost": 10,
+      "tokens": [
+        "sales video script",
+        "ninety-second",
+        "video script"
+      ]
+    },
+    {
+      "department": "muse-automation",
+      "mode": "rag",
+      "boost": 10,
+      "tokens": [
+        "retrieval with citations",
+        "internal assistant",
+        "old docs"
+      ]
+    },
+    {
+      "department": "muse-ops",
+      "mode": "sku",
+      "boost": 10,
+      "tokens": [
+        "repeatable service",
+        "scope and price"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "outreach",
+      "boost": 10,
+      "tokens": [
+        "first touch",
+        "gets a reply",
+        "accounts"
+      ]
+    },
+    {
+      "department": "muse-incident-response",
+      "mode": "retro",
+      "boost": 10,
+      "tokens": [
+        "outage is over",
+        "systemic fix",
+        "run the retro"
+      ]
+    },
+    {
+      "department": "muse-research",
+      "mode": "user-research",
+      "boost": 10,
+      "tokens": [
+        "why trial users leave",
+        "run the interviews",
+        "user interviews"
+      ]
+    },
+    {
+      "department": "muse-devops",
+      "mode": "incident",
+      "boost": 10,
+      "tokens": [
+        "incident bridge",
+        "took down checkout",
+        "deploy took down"
+      ]
+    },
+    {
+      "department": "muse-incident-response",
+      "mode": "mitigate",
+      "boost": 10,
+      "tokens": [
+        "stop the bleeding",
+        "before the rca",
+        "duplicate-charge"
+      ]
+    },
+    {
+      "department": "muse-evidence-ledger",
+      "mode": "claim-verification-taxonomy",
+      "boost": 10,
+      "tokens": [
+        "evidence strength",
+        "classify these claims",
+        "claim verification"
+      ]
+    },
+    {
+      "department": "muse-periodic-retreat",
+      "mode": "audit",
+      "boost": 10,
+      "tokens": [
+        "last quarter's bets",
+        "decide what to stop",
+        "review last quarter"
+      ]
+    }
+  ]
+}

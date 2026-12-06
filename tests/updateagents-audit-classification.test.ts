@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from "bun:test";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { discoverAgentInstructionSources } from "../skills/core-engine/updateagents/scripts/instruction-migration";
+import { discoverAgentInstructionSources } from "../skills/core-engine/muse-updateagents/scripts/instruction-migration";
 
 /**
  * Asset 1 counted generated destinations and Syncthing backups as unpromoted
@@ -12,7 +12,7 @@ import { discoverAgentInstructionSources } from "../skills/core-engine/updateage
  */
 
 const REPO_ROOT = join(import.meta.dir, "..");
-const UPDATEAGENTS_SCRIPT = join(REPO_ROOT, "skills/core-engine/updateagents/scripts/updateagents.ts");
+const UPDATEAGENTS_SCRIPT = join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/updateagents.ts");
 const TEST_SANDBOX = join("/tmp", `ua-classify-${Date.now()}`);
 
 function auditAssetOne(target: string): { passed: boolean; details: string } {

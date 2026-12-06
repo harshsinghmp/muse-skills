@@ -87,19 +87,19 @@ for (const m of matches) {
 
 // Add implicit skill→artifact edges from SKILL.md audit references
 const auditSkills = [
-  "database",
-  "git",
-  "smm",
-  "ops",
-  "gtm",
-  "animate",
-  "analytics",
-  "seo",
-  "qa-launch",
-  "content",
-  "pua",
-  "growth",
-  "mobile",
+  "muse-database",
+  "muse-git",
+  "muse-smm",
+  "muse-ops",
+  "muse-gtm",
+  "muse-animate",
+  "muse-analytics",
+  "muse-seo",
+  "muse-qa-launch",
+  "muse-content",
+  "muse-pua",
+  "muse-growth",
+  "muse-mobile",
 ];
 for (const s of auditSkills) {
   const auditPath = resolve(ROOT, s, "references", "audit.md");

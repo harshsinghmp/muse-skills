@@ -22,7 +22,7 @@ import {
   DEFAULT_MODE,
   FAST_PATH_RULES,
   INTENT_SIGNALS,
-} from "../skills/context-orchestration/secretary/scripts/secretary";
+} from "../skills/context-orchestration/muse-secretary/scripts/secretary";
 import { getSkillModeCommands, getSkills } from "./export-commands";
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");

@@ -6,7 +6,7 @@ import path from "node:path";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
 const WORKFLOWS = path.join(REPO_ROOT, ".github", "workflows");
-const TEMPLATE_WORKFLOWS = path.join(REPO_ROOT, "skills/core-engine/updateagents/templates/github/workflows");
+const TEMPLATE_WORKFLOWS = path.join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates/github/workflows");
 
 function read(file: string): string {
   return fs.readFileSync(path.join(REPO_ROOT, file), "utf8");

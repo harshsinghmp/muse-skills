@@ -3,7 +3,7 @@
  * sync-dispatch.ts — Automatic Secretary Directory & Multi-Harness Sync Engine
  *
  * Ensures that whenever any skill, mode, or feature is updated in muse-skills:
- * 1. The 46-Department Agency Directory in secretary/references/dispatch.md is auto-updated.
+ * 1. The 46-Department Agency Directory in muse-secretary/references/dispatch.md is auto-updated.
  * 2. All exported slash commands across harnesses (.opencode, .gemini, etc.) are refreshed.
  * 3. The --check flag enforces zero-drift in CI and test suites.
  */
@@ -24,7 +24,7 @@ const DISPATCH_MD_PATH = path.join(
   REPO_ROOT,
   "skills",
   "context-orchestration",
-  "secretary",
+  "muse-secretary",
   "references",
   "dispatch.md",
 );
@@ -32,7 +32,7 @@ const ROUTING_DEFAULTS_PATH = path.join(
   REPO_ROOT,
   "skills",
   "context-orchestration",
-  "secretary",
+  "muse-secretary",
   "scripts",
   "routing-defaults.ts",
 );
@@ -40,7 +40,7 @@ const MODE_SIGNALS_PATH = path.join(
   REPO_ROOT,
   "skills",
   "context-orchestration",
-  "secretary",
+  "muse-secretary",
   "references",
   "mode-signals.json",
 );
@@ -314,11 +314,13 @@ if (import.meta.main) {
     const hasDrift = syncDispatchMarkdown(true) || syncModeSignals(true) || syncRoutingDefaults(true);
     if (hasDrift) {
       console.error(
-        "❌ Drift detected in secretary/references/dispatch.md, mode-signals.json, or routing-defaults.ts! Run 'bun scripts/sync-dispatch.ts' to synchronize.",
+        "❌ Drift detected in muse-secretary/references/dispatch.md, mode-signals.json, or routing-defaults.ts! Run 'bun scripts/sync-dispatch.ts' to synchronize.",
       );
       process.exit(1);
     } else {
-      console.log("✅ secretary/references/dispatch.md is in perfect sync with skills.json and reference directories.");
+      console.log(
+        "✅ muse-secretary/references/dispatch.md is in perfect sync with skills.json and reference directories.",
+      );
       process.exit(0);
     }
   }

@@ -15,52 +15,52 @@ const REQUIRED_SECTIONS = ["## When to Use", "## Quick Reference", "## Procedure
 const REQUIRED_FRONTMATTER_KEYS = ["name", "description", "version", "author", "license", "platforms", "metadata"];
 
 const EXPECTED_ORDERED_SKILLS = [
-  "updatedocs",
-  "updateagents",
-  "git",
-  "code-review",
-  "new-project",
-  "relay",
-  "context-anchor",
-  "gauntlet-loop",
-  "refactor",
-  "coupling-router",
-  "secretary",
-  "evidence-ledger",
-  "dead-letter",
-  "pua",
-  "coach",
-  "audit",
-  "periodic-retreat",
-  "obliterate",
-  "clean-system-cache",
-  "humanize",
-  "animate",
-  "design",
-  "paidads",
-  "seo",
-  "webdev",
-  "mobile",
-  "smm",
-  "content",
-  "analytics",
-  "automation",
-  "devops",
-  "ops",
-  "growth",
-  "qa-launch",
-  "client-comms",
-  "gtm",
-  "incident-response",
-  "database",
-  "telegram",
-  "research",
-  "sales-enablement",
-  "retain",
+  "muse-updatedocs",
+  "muse-updateagents",
+  "muse-git",
+  "muse-code-review",
+  "muse-new-project",
+  "muse-relay",
+  "muse-context-anchor",
+  "muse-gauntlet-loop",
+  "muse-refactor",
+  "muse-coupling-router",
+  "muse-secretary",
+  "muse-evidence-ledger",
+  "muse-dead-letter",
+  "muse-pua",
+  "muse-coach",
+  "muse-audit",
+  "muse-periodic-retreat",
+  "muse-obliterate",
+  "muse-clean-system-cache",
+  "muse-humanize",
+  "muse-animate",
+  "muse-design",
+  "muse-paidads",
+  "muse-seo",
+  "muse-webdev",
+  "muse-mobile",
+  "muse-smm",
+  "muse-content",
+  "muse-analytics",
+  "muse-automation",
+  "muse-devops",
+  "muse-ops",
+  "muse-growth",
+  "muse-qa-launch",
+  "muse-client-comms",
+  "muse-gtm",
+  "muse-incident-response",
+  "muse-database",
+  "muse-telegram",
+  "muse-research",
+  "muse-sales-enablement",
+  "muse-retain",
   "muse-security",
-  "accounts",
-  "brand",
-  "crm",
+  "muse-accounts",
+  "muse-brand",
+  "muse-crm",
 ];
 
 describe("Muse Skills Registry & Catalog Integrity (TDD)", () => {
@@ -79,7 +79,7 @@ describe("Muse Skills Registry & Catalog Integrity (TDD)", () => {
     expect(parsed).toHaveProperty("name", "@harshsinghmp/muse-skills");
   });
 
-  test("skills.json preserves canonical ordering (updatedocs through crm)", () => {
+  test("skills.json preserves canonical ordering (muse-updatedocs through muse-crm)", () => {
     const { skills } = JSON.parse(fs.readFileSync(SKILLS_JSON_PATH, "utf8"));
     expect(skills.length).toBe(46);
     for (let i = 0; i < EXPECTED_ORDERED_SKILLS.length; i++) {
@@ -197,7 +197,7 @@ describe("Invocation UX & conventions", () => {
     }
   });
 
-  test("secretary/references/dispatch.md stays in zero-drift synchronization with skills.json and reference modes", () => {
+  test("muse-secretary/references/dispatch.md stays in zero-drift synchronization with skills.json and reference modes", () => {
     const res = spawnSync("bun", ["scripts/sync-dispatch.ts", "--check"], { encoding: "utf8", cwd: REPO_ROOT });
     expect(res.status).toBe(0);
     expect(res.stdout).toContain("perfect sync");
@@ -320,8 +320,8 @@ describe("Invocation UX & conventions", () => {
     expect(problems).toEqual([]);
   });
 
-  test("secretary/references/orchestration.md exists and encodes delegation, fast-path, and message contracts", () => {
-    const orchPath = path.join(REPO_ROOT, "skills/context-orchestration/secretary/references/orchestration.md");
+  test("muse-secretary/references/orchestration.md exists and encodes delegation, fast-path, and message contracts", () => {
+    const orchPath = path.join(REPO_ROOT, "skills/context-orchestration/muse-secretary/references/orchestration.md");
     expect(fs.existsSync(orchPath)).toBe(true);
     const content = fs.readFileSync(orchPath, "utf8");
     expect(content).toContain("Sub-Token Heuristic Fast-Path");
@@ -338,7 +338,7 @@ describe("Invocation UX & conventions", () => {
   });
 
   test("secretary CLI supports --triage, --briefing, and --switch flags", () => {
-    const scriptPath = "skills/context-orchestration/secretary/scripts/secretary.ts";
+    const scriptPath = "skills/context-orchestration/muse-secretary/scripts/secretary.ts";
     const helpRes = spawnSync("bun", [scriptPath, "--help"], { encoding: "utf8", cwd: REPO_ROOT });
     expect(helpRes.status).toBe(0);
     expect(helpRes.stdout).toContain("--triage");
@@ -357,7 +357,7 @@ describe("Invocation UX & conventions", () => {
     expect(triageRes.stdout).toContain("funnel");
 
     // Test switch mode
-    const switchRes = spawnSync("bun", [scriptPath, "--switch", "smm:carousel"], {
+    const switchRes = spawnSync("bun", [scriptPath, "--switch", "muse-smm:carousel"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
     });
@@ -444,7 +444,7 @@ describe("Invocation UX & conventions", () => {
   });
 
   test("coach skill implements tri-vector architecture (team, client, founder, audit) and CLI engine", () => {
-    const coachDir = path.join(REPO_ROOT, "skills/reflection-maintenance/coach");
+    const coachDir = path.join(REPO_ROOT, "skills/reflection-maintenance/muse-coach");
     const skillPath = path.join(coachDir, "SKILL.md");
     const scriptPath = path.join(coachDir, "scripts/coach.ts");
     const teamRef = path.join(coachDir, "references/team.md");
@@ -540,7 +540,7 @@ describe("Invocation UX & conventions", () => {
     expect(auditRes.stdout).toContain("passed audit with zero defects");
 
     // Test secretary triage fast-path integration for coach
-    const secScript = "skills/context-orchestration/secretary/scripts/secretary.ts";
+    const secScript = "skills/context-orchestration/muse-secretary/scripts/secretary.ts";
     const triageCoachRes = spawnSync("bun", [secScript, "--triage", "run daily standup effort scorecard"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
@@ -551,8 +551,8 @@ describe("Invocation UX & conventions", () => {
   });
 
   test("client-comms feedback and status modes encode translation matrix and client changelogs", () => {
-    const feedbackPath = path.join(REPO_ROOT, "skills/agency-delivery/client-comms/references/feedback.md");
-    const statusPath = path.join(REPO_ROOT, "skills/agency-delivery/client-comms/references/status.md");
+    const feedbackPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-client-comms/references/feedback.md");
+    const statusPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-client-comms/references/status.md");
     expect(fs.existsSync(feedbackPath)).toBe(true);
     expect(fs.existsSync(statusPath)).toBe(true);
 
@@ -574,7 +574,7 @@ describe("Invocation UX & conventions", () => {
   });
 
   test("client-comms CLI supports --translate-feedback and --changelog", () => {
-    const scriptPath = "skills/agency-delivery/client-comms/scripts/client-comms.ts";
+    const scriptPath = "skills/agency-delivery/muse-client-comms/scripts/client-comms.ts";
     const res = spawnSync(
       "bun",
       [scriptPath, "--translate-feedback", "The mobile header feels clunky and make it pop", "--json"],
@@ -617,8 +617,8 @@ describe("Invocation UX & conventions", () => {
   });
 
   test("webdev backend and onboard modes encode webhook guardian and brownfield shield", () => {
-    const backendPath = path.join(REPO_ROOT, "skills/agency-delivery/webdev/references/backend.md");
-    const onboardPath = path.join(REPO_ROOT, "skills/agency-delivery/webdev/references/onboard.md");
+    const backendPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev/references/backend.md");
+    const onboardPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev/references/onboard.md");
     expect(fs.existsSync(backendPath)).toBe(true);
     expect(fs.existsSync(onboardPath)).toBe(true);
 
@@ -635,7 +635,7 @@ describe("Invocation UX & conventions", () => {
   });
 
   test("webdev CLI supports --brownfield-scan, --webhook-scaffold, --form-shield-scaffold, --migration-check, and --edge-scan", () => {
-    const scriptPath = "skills/agency-delivery/webdev/scripts/webdev.ts";
+    const scriptPath = "skills/agency-delivery/muse-webdev/scripts/webdev.ts";
     const scanRes = spawnSync("bun", [scriptPath, "--brownfield-scan"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
@@ -686,7 +686,7 @@ describe("Invocation UX & conventions", () => {
     expect(riskyRes.stdout).toContain("DROP COLUMN");
 
     // Test edge scan
-    const edgeScanRes = spawnSync("bun", [scriptPath, "--edge-scan", "skills/agency-delivery/webdev"], {
+    const edgeScanRes = spawnSync("bun", [scriptPath, "--edge-scan", "skills/agency-delivery/muse-webdev"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
     });
@@ -735,10 +735,10 @@ describe("Invocation UX & conventions", () => {
   });
 
   test("webdev cms, backend, and migrations reference modes encode CMS cohesion, spam shield, and non-destructive migrations", () => {
-    const cmsPath = path.join(REPO_ROOT, "skills/agency-delivery/webdev/references/cms.md");
-    const backendPath = path.join(REPO_ROOT, "skills/agency-delivery/webdev/references/backend.md");
-    const migrationsPath = path.join(REPO_ROOT, "skills/agency-delivery/webdev/references/migrations.md");
-    const frontendPath = path.join(REPO_ROOT, "skills/agency-delivery/webdev/references/frontend.md");
+    const cmsPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev/references/cms.md");
+    const backendPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev/references/backend.md");
+    const migrationsPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev/references/migrations.md");
+    const frontendPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev/references/frontend.md");
 
     const cmsContent = fs.readFileSync(cmsPath, "utf8");
     expect(cmsContent).toContain("The CMS-First Cohesion Invariant");
@@ -764,14 +764,14 @@ describe("Invocation UX & conventions", () => {
   });
 
   test("design scope mode and token_fence CLI enforce design token fence and bracket filter", () => {
-    const tokenExtPath = path.join(REPO_ROOT, "skills/agency-delivery/design/references/scope.md");
+    const tokenExtPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-design/references/scope.md");
     expect(fs.existsSync(tokenExtPath)).toBe(true);
     const content = fs.readFileSync(tokenExtPath, "utf8");
     expect(content).toContain("The Design Token Fence & Strict Arbitrary Bracket Filter");
     expect(content).toContain("The 4-Tier Token Snapping Invariant");
     expect(content).toContain("The Fluid Typography & Spacing Fallback");
 
-    const scriptPath = "skills/agency-delivery/design/scripts/scope/token_fence.ts";
+    const scriptPath = "skills/agency-delivery/muse-design/scripts/scope/token_fence.ts";
     const tempFile = path.join(REPO_ROOT, "tmp-test-bracket.html");
     try {
       fs.writeFileSync(tempFile, '<div class="w-[375px] bg-[#1e293b] p-[17px] rounded-[7px]">Test</div>', "utf8");
@@ -832,7 +832,7 @@ describe("Invocation UX & conventions", () => {
   });
 
   test("accounts client-pnl mode and token-ledger CLI attribute AI compute costs", () => {
-    const pnlPath = path.join(REPO_ROOT, "skills/agency-delivery/accounts/references/client-pnl.md");
+    const pnlPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-accounts/references/client-pnl.md");
     expect(fs.existsSync(pnlPath)).toBe(true);
     const content = fs.readFileSync(pnlPath, "utf8");
     expect(content).toContain("The Client AI Compute & Token Ledger Protocol");
@@ -842,7 +842,7 @@ describe("Invocation UX & conventions", () => {
     expect(content).toContain("Sliding Time-Window Budget & Circuit-Breaker");
     expect(content).toContain("Context Window Pruning & Compaction Invariant");
 
-    const scriptPath = "skills/agency-delivery/accounts/scripts/token-ledger.ts";
+    const scriptPath = "skills/agency-delivery/muse-accounts/scripts/token-ledger.ts";
     const tempContextFile = path.join(REPO_ROOT, "tmp-test-context.json");
     try {
       const recordRes = spawnSync(
@@ -898,7 +898,7 @@ describe("Invocation UX & conventions", () => {
       );
 
       // Verify invoicing reference standards
-      const invoicePath = path.join(REPO_ROOT, "skills/agency-delivery/accounts/references/invoicing.md");
+      const invoicePath = path.join(REPO_ROOT, "skills/agency-delivery/muse-accounts/references/invoicing.md");
       expect(fs.existsSync(invoicePath)).toBe(true);
       const invoiceContent = fs.readFileSync(invoicePath, "utf8");
       expect(invoiceContent).toContain("The Deposit-Before-Code Invariant");
@@ -927,14 +927,14 @@ describe("Invocation UX & conventions", () => {
   });
 
   test("ops multi-client mode and multi-client CLI verify boundaries and context switches", () => {
-    const multiClientPath = path.join(REPO_ROOT, "skills/agency-delivery/ops/references/multi-client.md");
+    const multiClientPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-ops/references/multi-client.md");
     expect(fs.existsSync(multiClientPath)).toBe(true);
     const content = fs.readFileSync(multiClientPath, "utf8");
     expect(content).toContain("Two-Tier Memory Isolation Standard");
     expect(content).toContain("The 5-Checkpoint Cross-Client Context Firewall");
     expect(content).toContain("The 5-Line Context Switch Audit Log");
 
-    const scriptPath = "skills/agency-delivery/ops/scripts/multi-client.ts";
+    const scriptPath = "skills/agency-delivery/muse-ops/scripts/multi-client.ts";
     const boundaryRes = spawnSync("bun", [scriptPath, "--verify-boundary", REPO_ROOT, "--json"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
@@ -1027,14 +1027,14 @@ describe("Invocation UX & conventions", () => {
   });
 
   test("qa-launch regression mode and visual-audit CLI verify multi-viewport safety", () => {
-    const regrPath = path.join(REPO_ROOT, "skills/agency-delivery/qa-launch/references/regression.md");
+    const regrPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch/references/regression.md");
     expect(fs.existsSync(regrPath)).toBe(true);
     const content = fs.readFileSync(regrPath, "utf8");
     expect(content).toContain("Multi-Viewport Visual Regression & Layout Overflow Protocol");
     expect(content).toContain("The 3-Tier Viewport Verification Standard");
     expect(content).toContain("Zero Horizontal Layout Shift (X-Overflow)");
 
-    const scriptPath = "skills/agency-delivery/qa-launch/scripts/visual-audit.ts";
+    const scriptPath = "skills/agency-delivery/muse-qa-launch/scripts/visual-audit.ts";
     const tempHtml = path.join(REPO_ROOT, "tmp-test-overflow.html");
     try {
       fs.writeFileSync(tempHtml, '<div class="w-[600px] z-[99999]"><button class="h-4">Click</button></div>', "utf8");
@@ -1053,7 +1053,7 @@ describe("Invocation UX & conventions", () => {
   });
 
   test("content studio aeo-schema CLI generates JSON-LD and audits AEO quotability", () => {
-    const scriptPath = "skills/agency-delivery/content/scripts/aeo-schema.ts";
+    const scriptPath = "skills/agency-delivery/muse-content/scripts/aeo-schema.ts";
 
     // Test --generate-schema faq
     const faqRes = spawnSync(
@@ -1106,7 +1106,7 @@ describe("Invocation UX & conventions", () => {
   });
 
   test("content studio frontmatter-guard CLI detects YAML mapping separator collisions and auto-fixes them", () => {
-    const scriptPath = "skills/agency-delivery/content/scripts/frontmatter-guard.ts";
+    const scriptPath = "skills/agency-delivery/muse-content/scripts/frontmatter-guard.ts";
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "content-fm-"));
 
     try {
@@ -1157,13 +1157,13 @@ tags: [ai, dev]
   });
 
   test("seo onpage mode and og-audit CLI enforce OpenGraph metadata and detect placeholder cards", () => {
-    const onpagePath = path.join(REPO_ROOT, "skills/agency-delivery/seo/references/onpage.md");
+    const onpagePath = path.join(REPO_ROOT, "skills/agency-delivery/muse-seo/references/onpage.md");
     expect(fs.existsSync(onpagePath)).toBe(true);
     const content = fs.readFileSync(onpagePath, "utf8");
     expect(content).toContain("OpenGraph & Social Share Preview Invariant");
     expect(content).toContain("Strictly ban any `og:image` pointing to unverified placeholder URLs");
 
-    const scriptPath = "skills/agency-delivery/seo/scripts/og-audit.ts";
+    const scriptPath = "skills/agency-delivery/muse-seo/scripts/og-audit.ts";
 
     // Test --generate-meta
     const metaRes = spawnSync(
@@ -1224,13 +1224,13 @@ tags: [ai, dev]
   });
 
   test("seo technical mode and breadcrumb-schema CLI generate BreadcrumbList JSON-LD and normalize trailing slashes", () => {
-    const techPath = path.join(REPO_ROOT, "skills/agency-delivery/seo/references/technical.md");
+    const techPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-seo/references/technical.md");
     expect(fs.existsSync(techPath)).toBe(true);
     const content = fs.readFileSync(techPath, "utf8");
     expect(content).toContain("Trailing-Slash Normalization & BreadcrumbList Schema");
     expect(content).toContain("breadcrumb-schema.ts");
 
-    const scriptPath = "skills/agency-delivery/seo/scripts/breadcrumb-schema.ts";
+    const scriptPath = "skills/agency-delivery/muse-seo/scripts/breadcrumb-schema.ts";
     const helpRes = spawnSync("bun", [scriptPath, "--help"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
@@ -1288,13 +1288,13 @@ tags: [ai, dev]
   });
 
   test("seo aeo mode and aeo-audit CLI evaluate 18-token quotability and robots.txt crawler segregation", () => {
-    const aeoRefPath = path.join(REPO_ROOT, "skills/agency-delivery/seo/references/aeo.md");
+    const aeoRefPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-seo/references/aeo.md");
     expect(fs.existsSync(aeoRefPath)).toBe(true);
     const content = fs.readFileSync(aeoRefPath, "utf8");
     expect(content).toContain("aeo-audit.ts");
     expect(content).toContain("18-token");
 
-    const scriptPath = "skills/agency-delivery/seo/scripts/aeo-audit.ts";
+    const scriptPath = "skills/agency-delivery/muse-seo/scripts/aeo-audit.ts";
 
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "aeo-audit-test-"));
     try {
@@ -1418,13 +1418,13 @@ Disallow: /
   });
 
   test("smm carousel mode and aspect-ratio-guard CLI enforce 9:16 vs 1:1 and mobile UI safe zones", () => {
-    const carouselPath = path.join(REPO_ROOT, "skills/agency-delivery/smm/references/carousel.md");
+    const carouselPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-smm/references/carousel.md");
     expect(fs.existsSync(carouselPath)).toBe(true);
     const content = fs.readFileSync(carouselPath, "utf8");
     expect(content).toContain("Aspect Ratio Enforcement & Mobile UI Safe Zone Guard");
     expect(content).toContain("aspect-ratio-guard.ts");
 
-    const scriptPath = "skills/agency-delivery/smm/scripts/aspect-ratio-guard.ts";
+    const scriptPath = "skills/agency-delivery/muse-smm/scripts/aspect-ratio-guard.ts";
     const helpRes = spawnSync("bun", [scriptPath, "--help"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
@@ -1478,13 +1478,13 @@ Disallow: /
   });
 
   test("analytics tracking mode and utm-sanitizer CLI build canonical URLs and scrub PII", () => {
-    const trackingPath = path.join(REPO_ROOT, "skills/agency-delivery/analytics/references/tracking.md");
+    const trackingPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-analytics/references/tracking.md");
     expect(fs.existsSync(trackingPath)).toBe(true);
     const content = fs.readFileSync(trackingPath, "utf8");
     expect(content).toContain("UTM Parameter Hygiene & Anti-Fragmentation Standards");
     expect(content).toContain("utm-sanitizer.ts");
 
-    const scriptPath = "skills/agency-delivery/analytics/scripts/utm-sanitizer.ts";
+    const scriptPath = "skills/agency-delivery/muse-analytics/scripts/utm-sanitizer.ts";
     const helpRes = spawnSync("bun", [scriptPath, "--help"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
@@ -1557,13 +1557,13 @@ Disallow: /
   });
 
   test("automation integrations mode and webhook-guard CLI enforce inbound byte ceiling and scaffold receivers", () => {
-    const integrationsPath = path.join(REPO_ROOT, "skills/agency-delivery/automation/references/integrations.md");
+    const integrationsPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-automation/references/integrations.md");
     expect(fs.existsSync(integrationsPath)).toBe(true);
     const content = fs.readFileSync(integrationsPath, "utf8");
     expect(content).toContain("Webhook Inbound Byte-Size Ceiling (Payload Limiter)");
     expect(content).toContain("webhook-guard.ts");
 
-    const scriptPath = "skills/agency-delivery/automation/scripts/webhook-guard.ts";
+    const scriptPath = "skills/agency-delivery/muse-automation/scripts/webhook-guard.ts";
     const helpRes = spawnSync("bun", [scriptPath, "--help"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
@@ -1632,14 +1632,14 @@ Disallow: /
   });
 
   test("devops hosting mode and docker-audit CLI enforce multi-stage builds and layer cache order", () => {
-    const hostingPath = path.join(REPO_ROOT, "skills/agency-delivery/devops/references/hosting.md");
+    const hostingPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-devops/references/hosting.md");
     expect(fs.existsSync(hostingPath)).toBe(true);
     const content = fs.readFileSync(hostingPath, "utf8");
     expect(content).toContain("Multi-Stage Zero-DevDep Docker Pattern & Layer Cache Invariant");
     expect(content).toContain("Deterministic Layer Cache Ordering");
     expect(content).toContain("Mandatory `.dockerignore`");
 
-    const scriptPath = "skills/agency-delivery/devops/scripts/docker-audit.ts";
+    const scriptPath = "skills/agency-delivery/muse-devops/scripts/docker-audit.ts";
 
     // Test --scaffold
     const scaffoldRes = spawnSync("bun", [scriptPath, "--scaffold", "bun"], {
@@ -1676,14 +1676,14 @@ Disallow: /
   });
 
   test("devops cloudflare mode and living-deliverable CLI scaffold workerd preview containers and client review links", () => {
-    const cfRefPath = path.join(REPO_ROOT, "skills/agency-delivery/devops/references/cloudflare.md");
+    const cfRefPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-devops/references/cloudflare.md");
     expect(fs.existsSync(cfRefPath)).toBe(true);
     const content = fs.readFileSync(cfRefPath, "utf8");
     expect(content).toContain("Cloudflare OS Living Deliverables & Ephemeral Client Review Tunnels");
     expect(content).toContain("`workerd` Runtime");
     expect(content).toContain("Ephemeral Quick Tunnels with Token Gating");
 
-    const scriptPath = "skills/agency-delivery/devops/scripts/living-deliverable.ts";
+    const scriptPath = "skills/agency-delivery/muse-devops/scripts/living-deliverable.ts";
     const helpRes = spawnSync("bun", [scriptPath, "--help"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
@@ -1743,14 +1743,14 @@ Disallow: /
   });
 
   test("gauntlet-loop protocol and anti-drift CLI detect duplicate utilities and scope expansion", async () => {
-    const protoPath = path.join(REPO_ROOT, "skills/quality-review/gauntlet-loop/references/gauntlet-protocol.md");
+    const protoPath = path.join(REPO_ROOT, "skills/quality-review/muse-gauntlet-loop/references/gauntlet-protocol.md");
     expect(fs.existsSync(protoPath)).toBe(true);
     const content = fs.readFileSync(protoPath, "utf8");
     expect(content).toContain("Anti-Drift Architecture & Duplicate Utility Guard");
     expect(content).toContain("Zero Duplicate Helpers");
     expect(content).toContain("Refactor Scope Boundary (The Rule of 3 Files)");
 
-    const scriptPath = "skills/quality-review/gauntlet-loop/scripts/anti-drift.ts";
+    const scriptPath = "skills/quality-review/muse-gauntlet-loop/scripts/anti-drift.ts";
     const tempDir = fs.mkdtempSync(path.join(REPO_ROOT, "tmp-test-drift-"));
     try {
       fs.writeFileSync(path.join(tempDir, "a.ts"), "export function cn(...args: any[]) { return ''; }\n", "utf8");
@@ -1907,7 +1907,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
   });
 
   test("updateagents AGENTS.md template encodes Two-Tier Identity Cascade and vision.md", () => {
-    const templatePath = path.join(REPO_ROOT, "skills/core-engine/updateagents/templates/AGENTS.md");
+    const templatePath = path.join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates/AGENTS.md");
     const content = fs.readFileSync(templatePath, "utf8");
     expect(content).toContain("Two-Tier Identity & Context Resolution Cascade");
     expect(content).toContain("~/.agents/identity/");
@@ -1915,14 +1915,14 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
   });
 
   test("updateagents and secretary onboard references exist", () => {
-    const updateagentsOnboard = path.join(REPO_ROOT, "skills/core-engine/updateagents/references/onboard.md");
-    const secretaryOnboard = path.join(REPO_ROOT, "skills/context-orchestration/secretary/references/onboard.md");
+    const updateagentsOnboard = path.join(REPO_ROOT, "skills/core-engine/muse-updateagents/references/onboard.md");
+    const secretaryOnboard = path.join(REPO_ROOT, "skills/context-orchestration/muse-secretary/references/onboard.md");
     expect(fs.existsSync(updateagentsOnboard)).toBe(true);
     expect(fs.existsSync(secretaryOnboard)).toBe(true);
   });
 
   test("updateagents CLI supports --onboard and --global flags", () => {
-    const res = spawnSync("bun", ["skills/core-engine/updateagents/scripts/updateagents.ts", "--help"], {
+    const res = spawnSync("bun", ["skills/core-engine/muse-updateagents/scripts/updateagents.ts", "--help"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
     });
@@ -1934,7 +1934,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
   test("stack.md Golden Stack Fence template exists with allowlist, blacklist, and Council Lead", () => {
     const stackTemplatePath = path.join(
       REPO_ROOT,
-      "skills/core-engine/updateagents/templates/.agents/context/stack.md",
+      "skills/core-engine/muse-updateagents/templates/.agents/context/stack.md",
     );
     expect(fs.existsSync(stackTemplatePath)).toBe(true);
     const content = fs.readFileSync(stackTemplatePath, "utf8");
@@ -1948,7 +1948,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
   test("context index.md template references stack.md and global identity baseline", () => {
     const indexTemplatePath = path.join(
       REPO_ROOT,
-      "skills/core-engine/updateagents/templates/.agents/context/index.md",
+      "skills/core-engine/muse-updateagents/templates/.agents/context/index.md",
     );
     const content = fs.readFileSync(indexTemplatePath, "utf8");
     expect(content).toContain("stack.md");
@@ -1957,7 +1957,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
   });
 
   test("updateagents CLI supports --stack-guard, --closeout, and --check flags", () => {
-    const res = spawnSync("bun", ["skills/core-engine/updateagents/scripts/updateagents.ts", "--help"], {
+    const res = spawnSync("bun", ["skills/core-engine/muse-updateagents/scripts/updateagents.ts", "--help"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
     });
@@ -1968,7 +1968,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
   });
 
   test("checkStackDrift passes on clean repository", () => {
-    const res = spawnSync("bun", ["skills/core-engine/updateagents/scripts/updateagents.ts", "--stack-guard"], {
+    const res = spawnSync("bun", ["skills/core-engine/muse-updateagents/scripts/updateagents.ts", "--stack-guard"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
     });
@@ -1977,7 +1977,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
   });
 
   test("anti-patterns.md and visual-inspection.md standards templates exist with required invariants", () => {
-    const standardsDir = path.join(REPO_ROOT, "skills/core-engine/updateagents/templates/.agents/standards");
+    const standardsDir = path.join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates/.agents/standards");
     const antiPatternsPath = path.join(standardsDir, "anti-patterns.md");
     const visualInspectionPath = path.join(standardsDir, "visual-inspection.md");
 
@@ -1996,7 +1996,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
   });
 
   test("updateagents CLI supports --budget, --install-hook, --subapp, and --lint-context flags", () => {
-    const res = spawnSync("bun", ["skills/core-engine/updateagents/scripts/updateagents.ts", "--help"], {
+    const res = spawnSync("bun", ["skills/core-engine/muse-updateagents/scripts/updateagents.ts", "--help"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
     });
@@ -2013,7 +2013,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
   test("anti-patterns.md contains code-fenced Anti-Deltas", () => {
     const antiPatternsPath = path.join(
       REPO_ROOT,
-      "skills/core-engine/updateagents/templates/.agents/standards/anti-patterns.md",
+      "skills/core-engine/muse-updateagents/templates/.agents/standards/anti-patterns.md",
     );
     const content = fs.readFileSync(antiPatternsPath, "utf8");
     expect(content).toContain("Anti-Delta: Client-Side Data Fetching vs Server Component");
@@ -2025,17 +2025,21 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
   });
 
   test("lintContextLinks and lintRulesAgainstDependencies pass on repository context", () => {
-    const res = spawnSync("bun", ["skills/core-engine/updateagents/scripts/updateagents.ts", "--lint-context"], {
+    const res = spawnSync("bun", ["skills/core-engine/muse-updateagents/scripts/updateagents.ts", "--lint-context"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
     });
     expect(res.status).toBe(0);
     expect(res.stdout).toContain("Context Lint Passed");
 
-    const rulesRes = spawnSync("bun", ["skills/core-engine/updateagents/scripts/updateagents.ts", "--lint-rules"], {
-      encoding: "utf8",
-      cwd: REPO_ROOT,
-    });
+    const rulesRes = spawnSync(
+      "bun",
+      ["skills/core-engine/muse-updateagents/scripts/updateagents.ts", "--lint-rules"],
+      {
+        encoding: "utf8",
+        cwd: REPO_ROOT,
+      },
+    );
     expect(rulesRes.status).toBe(0);
     expect(rulesRes.stdout).toContain("Rule-to-Dependency Lint Passed");
   });
@@ -2048,7 +2052,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 1. Test sliceSubAppContext
       const sliceRes = spawnSync(
         "bun",
-        ["skills/core-engine/updateagents/scripts/updateagents.ts", tempDir, "--subapp", "web-portal"],
+        ["skills/core-engine/muse-updateagents/scripts/updateagents.ts", tempDir, "--subapp", "web-portal"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(sliceRes.status).toBe(0);
@@ -2057,7 +2061,11 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 2. Test auditContextBudget on subapp
       const budgetRes = spawnSync(
         "bun",
-        ["skills/core-engine/updateagents/scripts/updateagents.ts", path.join(tempDir, "apps/web-portal"), "--budget"],
+        [
+          "skills/core-engine/muse-updateagents/scripts/updateagents.ts",
+          path.join(tempDir, "apps/web-portal"),
+          "--budget",
+        ],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(budgetRes.status).toBe(0);
@@ -2067,7 +2075,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       fs.mkdirSync(path.join(tempDir, ".git"), { recursive: true });
       const hookRes = spawnSync(
         "bun",
-        ["skills/core-engine/updateagents/scripts/updateagents.ts", tempDir, "--install-hook"],
+        ["skills/core-engine/muse-updateagents/scripts/updateagents.ts", tempDir, "--install-hook"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(hookRes.status).toBe(0);
@@ -2076,7 +2084,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 4. Test syncIdeAdapters
       const ideRes = spawnSync(
         "bun",
-        ["skills/core-engine/updateagents/scripts/updateagents.ts", tempDir, "--sync-ide"],
+        ["skills/core-engine/muse-updateagents/scripts/updateagents.ts", tempDir, "--sync-ide"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(ideRes.status).toBe(0);
@@ -2092,7 +2100,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       );
       const archiveRes = spawnSync(
         "bun",
-        ["skills/core-engine/updateagents/scripts/updateagents.ts", tempDir, "--archive-sprints"],
+        ["skills/core-engine/muse-updateagents/scripts/updateagents.ts", tempDir, "--archive-sprints"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(archiveRes.status).toBe(0);
@@ -2102,7 +2110,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       const reportRes = spawnSync(
         "bun",
         [
-          "skills/core-engine/updateagents/scripts/updateagents.ts",
+          "skills/core-engine/muse-updateagents/scripts/updateagents.ts",
           tempDir,
           "--report-html",
           "--report-out",
@@ -2122,7 +2130,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
 
   test("new-project provisions CONTENT_MAP.md and supports --cms-contract", () => {
     const blueprintDoc = fs.readFileSync(
-      path.join(REPO_ROOT, "skills/core-engine/new-project/references/integration-blueprints.md"),
+      path.join(REPO_ROOT, "skills/core-engine/muse-new-project/references/integration-blueprints.md"),
       "utf8",
     );
     expect(blueprintDoc).toContain("Zero-Hardcoded-Strings CMS Hand-Off Blueprint");
@@ -2130,7 +2138,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
 
     const templateContentMap = path.join(
       REPO_ROOT,
-      "skills/core-engine/updateagents/templates/.agents/brand/CONTENT_MAP.md",
+      "skills/core-engine/muse-updateagents/templates/.agents/brand/CONTENT_MAP.md",
     );
     expect(fs.existsSync(templateContentMap)).toBe(true);
 
@@ -2138,7 +2146,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
     try {
       const res = spawnSync(
         "bun",
-        ["skills/core-engine/new-project/scripts/new-project.ts", tempDir, "--cms-contract"],
+        ["skills/core-engine/muse-new-project/scripts/new-project.ts", tempDir, "--cms-contract"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(res.status).toBe(0);
@@ -2153,7 +2161,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
   });
 
   test("updatedocs CLI supports --audit, --check, --env-audit, --link-lint, and client handoffs", () => {
-    const helpRes = spawnSync("bun", ["skills/core-engine/updatedocs/scripts/updatedocs.ts", "--help"], {
+    const helpRes = spawnSync("bun", ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", "--help"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
     });
@@ -2184,17 +2192,21 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       );
 
       // 2. Test --env-audit
-      const envRes = spawnSync("bun", ["skills/core-engine/updatedocs/scripts/updatedocs.ts", tempDir, "--env-audit"], {
-        encoding: "utf8",
-        cwd: REPO_ROOT,
-      });
+      const envRes = spawnSync(
+        "bun",
+        ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", tempDir, "--env-audit"],
+        {
+          encoding: "utf8",
+          cwd: REPO_ROOT,
+        },
+      );
       expect(envRes.status).toBe(0);
       expect(envRes.stdout).toContain("Env Var Health Score:        100%");
 
       // 3. Test --link-lint
       const linkRes = spawnSync(
         "bun",
-        ["skills/core-engine/updatedocs/scripts/updatedocs.ts", tempDir, "--link-lint"],
+        ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", tempDir, "--link-lint"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(linkRes.status).toBe(0);
@@ -2203,7 +2215,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 4. Test --client-manual
       const manualRes = spawnSync(
         "bun",
-        ["skills/core-engine/updatedocs/scripts/updatedocs.ts", tempDir, "--client-manual"],
+        ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", tempDir, "--client-manual"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(manualRes.status).toBe(0);
@@ -2212,7 +2224,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 5. Test --credits-sync
       const creditsRes = spawnSync(
         "bun",
-        ["skills/core-engine/updatedocs/scripts/updatedocs.ts", tempDir, "--credits-sync"],
+        ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", tempDir, "--credits-sync"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(creditsRes.status).toBe(0);
@@ -2224,10 +2236,14 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       expect(creditsContent).not.toContain("MIT / Open Source");
 
       // 6. Test --audit & fast-skip
-      const auditRes = spawnSync("bun", ["skills/core-engine/updatedocs/scripts/updatedocs.ts", tempDir, "--audit"], {
-        encoding: "utf8",
-        cwd: REPO_ROOT,
-      });
+      const auditRes = spawnSync(
+        "bun",
+        ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", tempDir, "--audit"],
+        {
+          encoding: "utf8",
+          cwd: REPO_ROOT,
+        },
+      );
       expect(auditRes.status).toBe(0);
       expect(fs.existsSync(path.join(tempDir, ".docs.hash"))).toBe(true);
 
@@ -2235,7 +2251,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       const changelogPath = path.join(tempDir, "CLIENT_CHANGELOG.md");
       const changelogRes = spawnSync(
         "bun",
-        ["skills/core-engine/updatedocs/scripts/updatedocs.ts", tempDir, `--client-changelog=${changelogPath}`],
+        ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", tempDir, `--client-changelog=${changelogPath}`],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(changelogRes.status).toBe(0);
@@ -2246,7 +2262,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       const htmlReportPath = path.join(tempDir, "CLIENT_WORK_REPORT.html");
       const htmlRes = spawnSync(
         "bun",
-        ["skills/core-engine/updatedocs/scripts/updatedocs.ts", tempDir, `--html-report=${htmlReportPath}`],
+        ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", tempDir, `--html-report=${htmlReportPath}`],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(htmlRes.status).toBe(0);
@@ -2262,7 +2278,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 9. Test --check-freshness
       const freshRes = spawnSync(
         "bun",
-        ["skills/core-engine/updatedocs/scripts/updatedocs.ts", tempDir, "--check-freshness"],
+        ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", tempDir, "--check-freshness"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(freshRes.status).toBe(0);
@@ -2278,7 +2294,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
     // gap (exit 1); the moment its docs are written it passes (exit 0).
     const fixture = fs.mkdtempSync(path.join(os.tmpdir(), "cap-sweep-"));
     const run = (dir: string) =>
-      spawnSync("bun", ["skills/core-engine/updatedocs/scripts/updatedocs.ts", dir, "--capability-sweep"], {
+      spawnSync("bun", ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", dir, "--capability-sweep"], {
         encoding: "utf8",
         cwd: REPO_ROOT,
       });
@@ -2345,7 +2361,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
   });
 
   test("git pre-flight gate CLI supports --preflight-check and --preflight-run with token-saving skip", () => {
-    const helpRes = spawnSync("bun", ["skills/core-engine/git/scripts/git-preflight.ts", "--help"], {
+    const helpRes = spawnSync("bun", ["skills/core-engine/muse-git/scripts/git-preflight.ts", "--help"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
     });
@@ -2359,7 +2375,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 1. Initial check on unrecorded tempDir (should report sync required, exit 1)
       const checkRes = spawnSync(
         "bun",
-        ["skills/core-engine/git/scripts/git-preflight.ts", tempDir, "--preflight-check", "--json"],
+        ["skills/core-engine/muse-git/scripts/git-preflight.ts", tempDir, "--preflight-check", "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(checkRes.status).toBe(1);
@@ -2369,8 +2385,8 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 2. Run preflight (should succeed and write receipts). Provide no-op
       // syncer stubs: a missing syncer now fails closed instead of stamping a receipt.
       const stubs = [
-        ["skills/core-engine/updateagents/scripts", "updateagents.ts"],
-        ["skills/core-engine/updatedocs/scripts", "updatedocs.ts"],
+        ["skills/core-engine/muse-updateagents/scripts", "updateagents.ts"],
+        ["skills/core-engine/muse-updatedocs/scripts", "updatedocs.ts"],
       ] as const;
       for (const [dir, file] of stubs) {
         const fullDir = path.join(tempDir, dir);
@@ -2380,7 +2396,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
 
       const runRes = spawnSync(
         "bun",
-        ["skills/core-engine/git/scripts/git-preflight.ts", tempDir, "--preflight-run", "--json"],
+        ["skills/core-engine/muse-git/scripts/git-preflight.ts", tempDir, "--preflight-run", "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(runRes.status).toBe(0);
@@ -2392,7 +2408,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 3. Second check immediately after run (should be CACHE_HIT, exit 0)
       const secondCheckRes = spawnSync(
         "bun",
-        ["skills/core-engine/git/scripts/git-preflight.ts", tempDir, "--preflight-check", "--json"],
+        ["skills/core-engine/muse-git/scripts/git-preflight.ts", tempDir, "--preflight-check", "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(secondCheckRes.status).toBe(0);
@@ -2405,7 +2421,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
   });
 
   test("context-anchor CLI supports --drop, --park, --switch, --list, --pin, and --verify (ghost task detection)", () => {
-    const helpRes = spawnSync("bun", ["skills/context-orchestration/context-anchor/scripts/anchor.ts", "--help"], {
+    const helpRes = spawnSync("bun", ["skills/context-orchestration/muse-context-anchor/scripts/anchor.ts", "--help"], {
       encoding: "utf8",
       cwd: REPO_ROOT,
     });
@@ -2423,7 +2439,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       const dropRes = spawnSync(
         "bun",
         [
-          "skills/context-orchestration/context-anchor/scripts/anchor.ts",
+          "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts",
           tempDir,
           "--drop",
           "--workstream",
@@ -2447,7 +2463,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       const parkRes = spawnSync(
         "bun",
         [
-          "skills/context-orchestration/context-anchor/scripts/anchor.ts",
+          "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts",
           tempDir,
           "--park",
           "client-acme-flow",
@@ -2461,7 +2477,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 3. List anchors
       const listRes = spawnSync(
         "bun",
-        ["skills/context-orchestration/context-anchor/scripts/anchor.ts", tempDir, "--list", "--json"],
+        ["skills/context-orchestration/muse-context-anchor/scripts/anchor.ts", tempDir, "--list", "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(listRes.status).toBe(0);
@@ -2478,7 +2494,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       const switchRes = spawnSync(
         "bun",
         [
-          "skills/context-orchestration/context-anchor/scripts/anchor.ts",
+          "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts",
           tempDir,
           "--switch",
           "client-acme-flow",
@@ -2502,7 +2518,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       const pinRes = spawnSync(
         "bun",
         [
-          "skills/context-orchestration/context-anchor/scripts/anchor.ts",
+          "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts",
           tempDir,
           "--pin",
           "src/auth/types.ts:SessionEnvelope",
@@ -2525,7 +2541,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       spawnSync(
         "bun",
         [
-          "skills/context-orchestration/context-anchor/scripts/anchor.ts",
+          "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts",
           tempDir,
           "--drop",
           "--next",
@@ -2536,7 +2552,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       );
       const ghostRes = spawnSync(
         "bun",
-        ["skills/context-orchestration/context-anchor/scripts/anchor.ts", tempDir, "--verify", "--json"],
+        ["skills/context-orchestration/muse-context-anchor/scripts/anchor.ts", tempDir, "--verify", "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(ghostRes.status).toBe(1);
@@ -2551,7 +2567,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       spawnSync(
         "bun",
         [
-          "skills/context-orchestration/context-anchor/scripts/anchor.ts",
+          "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts",
           tempDir,
           "--drop",
           "--next",
@@ -2565,7 +2581,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
 
       const successRes = spawnSync(
         "bun",
-        ["skills/context-orchestration/context-anchor/scripts/anchor.ts", tempDir, "--verify", "--json"],
+        ["skills/context-orchestration/muse-context-anchor/scripts/anchor.ts", tempDir, "--verify", "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(successRes.status).toBe(0);
@@ -2578,7 +2594,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       const maskRes = spawnSync(
         "bun",
         [
-          "skills/context-orchestration/context-anchor/scripts/anchor.ts",
+          "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts",
           tempDir,
           "--mask-output",
           "--cmd",
@@ -2601,7 +2617,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       const partRes = spawnSync(
         "bun",
         [
-          "skills/context-orchestration/context-anchor/scripts/anchor.ts",
+          "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts",
           tempDir,
           "--partition",
           "--workstream",
@@ -2624,7 +2640,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       spawnSync(
         "bun",
         [
-          "skills/context-orchestration/context-anchor/scripts/anchor.ts",
+          "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts",
           tempDir,
           "--record-outcome",
           "--cmd",
@@ -2639,7 +2655,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       spawnSync(
         "bun",
         [
-          "skills/context-orchestration/context-anchor/scripts/anchor.ts",
+          "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts",
           tempDir,
           "--record-outcome",
           "--cmd",
@@ -2654,7 +2670,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       const deadlockRes = spawnSync(
         "bun",
         [
-          "skills/context-orchestration/context-anchor/scripts/anchor.ts",
+          "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts",
           tempDir,
           "--record-outcome",
           "--cmd",
@@ -2683,7 +2699,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
 
       const refusedRes = spawnSync(
         "bun",
-        ["skills/context-orchestration/context-anchor/scripts/anchor.ts", tempDir, "--rollback", "--json"],
+        ["skills/context-orchestration/muse-context-anchor/scripts/anchor.ts", tempDir, "--rollback", "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(refusedRes.status).toBe(1);
@@ -2691,7 +2707,13 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
 
       const rollbackRes = spawnSync(
         "bun",
-        ["skills/context-orchestration/context-anchor/scripts/anchor.ts", tempDir, "--rollback", "--yes", "--json"],
+        [
+          "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts",
+          tempDir,
+          "--rollback",
+          "--yes",
+          "--json",
+        ],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(rollbackRes.status).toBe(0);
@@ -2702,7 +2724,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
 
       const checkAfterRollback = spawnSync(
         "bun",
-        ["skills/context-orchestration/context-anchor/scripts/anchor.ts", tempDir, "--deadlock-check", "--json"],
+        ["skills/context-orchestration/muse-context-anchor/scripts/anchor.ts", tempDir, "--deadlock-check", "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(checkAfterRollback.status).toBe(0);
@@ -2714,7 +2736,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       const stashRes = spawnSync(
         "bun",
         [
-          "skills/context-orchestration/context-anchor/scripts/anchor.ts",
+          "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts",
           tempDir,
           "--stash-task",
           "billing-migration",
@@ -2737,7 +2759,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       const unstashRes = spawnSync(
         "bun",
         [
-          "skills/context-orchestration/context-anchor/scripts/anchor.ts",
+          "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts",
           tempDir,
           "--unstash-task",
           "billing-migration",
@@ -2754,7 +2776,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 12. Context Health Check
       const healthRes = spawnSync(
         "bun",
-        ["skills/context-orchestration/context-anchor/scripts/anchor.ts", tempDir, "--health-check", "--json"],
+        ["skills/context-orchestration/muse-context-anchor/scripts/anchor.ts", tempDir, "--health-check", "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       const healthData = JSON.parse(healthRes.stdout);
@@ -2771,7 +2793,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 1. Initial audit should fail on empty project
       const auditFailRes = spawnSync(
         "bun",
-        ["skills/agency-delivery/design/scripts/brand-assets.ts", "--project-dir", tempDir, "--audit", "--json"],
+        ["skills/agency-delivery/muse-design/scripts/brand-assets.ts", "--project-dir", tempDir, "--audit", "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(auditFailRes.status).toBe(1);
@@ -2783,7 +2805,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       const scaffoldRes = spawnSync(
         "bun",
         [
-          "skills/agency-delivery/design/scripts/brand-assets.ts",
+          "skills/agency-delivery/muse-design/scripts/brand-assets.ts",
           "--project-dir",
           tempDir,
           "--scaffold",
@@ -2829,7 +2851,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 3. Post-scaffold audit should pass with 100/100
       const auditPassRes = spawnSync(
         "bun",
-        ["skills/agency-delivery/design/scripts/brand-assets.ts", "--project-dir", tempDir, "--audit", "--json"],
+        ["skills/agency-delivery/muse-design/scripts/brand-assets.ts", "--project-dir", tempDir, "--audit", "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(auditPassRes.status).toBe(0);
@@ -2847,7 +2869,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 1. Initial audit on empty project should fail with < 100 score
       const auditFailRes = spawnSync(
         "bun",
-        ["skills/agency-delivery/webdev/scripts/webdev.ts", "--polish-audit", tempDir, "--json"],
+        ["skills/agency-delivery/muse-webdev/scripts/webdev.ts", "--polish-audit", tempDir, "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(auditFailRes.status).toBe(1);
@@ -2858,7 +2880,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 2. Individual CLI generators verify exact contracts
       const foucRes = spawnSync(
         "bun",
-        ["skills/agency-delivery/webdev/scripts/webdev.ts", "--anti-fouc-scaffold", "app-theme", "--json"],
+        ["skills/agency-delivery/muse-webdev/scripts/webdev.ts", "--anti-fouc-scaffold", "app-theme", "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(foucRes.status).toBe(0);
@@ -2868,7 +2890,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
 
       const fontRes = spawnSync(
         "bun",
-        ["skills/agency-delivery/webdev/scripts/webdev.ts", "--font-metric-override", "Inter", "Arial", "--json"],
+        ["skills/agency-delivery/muse-webdev/scripts/webdev.ts", "--font-metric-override", "Inter", "Arial", "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(fontRes.status).toBe(0);
@@ -2879,7 +2901,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
 
       const printRes = spawnSync(
         "bun",
-        ["skills/agency-delivery/webdev/scripts/webdev.ts", "--print-css-scaffold", "--json"],
+        ["skills/agency-delivery/muse-webdev/scripts/webdev.ts", "--print-css-scaffold", "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(printRes.status).toBe(0);
@@ -2889,7 +2911,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
 
       const anchorRes = spawnSync(
         "bun",
-        ["skills/agency-delivery/webdev/scripts/webdev.ts", "--anchor-offset-scaffold", "5rem", "--json"],
+        ["skills/agency-delivery/muse-webdev/scripts/webdev.ts", "--anchor-offset-scaffold", "5rem", "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(anchorRes.status).toBe(0);
@@ -2899,7 +2921,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 3. Full scaffold suite writes styles and hydrator
       const scaffoldRes = spawnSync(
         "bun",
-        ["skills/agency-delivery/webdev/scripts/webdev.ts", "--scaffold-polish-suite", tempDir, "--json"],
+        ["skills/agency-delivery/muse-webdev/scripts/webdev.ts", "--scaffold-polish-suite", tempDir, "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(scaffoldRes.status).toBe(0);
@@ -2915,7 +2937,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       // 4. Post-scaffold audit passes with 100/100
       const auditPassRes = spawnSync(
         "bun",
-        ["skills/agency-delivery/webdev/scripts/webdev.ts", "--polish-audit", tempDir, "--json"],
+        ["skills/agency-delivery/muse-webdev/scripts/webdev.ts", "--polish-audit", tempDir, "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(auditPassRes.status).toBe(0);
@@ -2933,10 +2955,14 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
 
   test("🛠️ webdev skill: technical resilience (port probe, package guard, SSR boundary scan)", () => {
     // 1. Port probe checks default ports
-    const portRes = spawnSync("bun", ["skills/agency-delivery/webdev/scripts/webdev.ts", "--port-check", "--json"], {
-      encoding: "utf8",
-      cwd: REPO_ROOT,
-    });
+    const portRes = spawnSync(
+      "bun",
+      ["skills/agency-delivery/muse-webdev/scripts/webdev.ts", "--port-check", "--json"],
+      {
+        encoding: "utf8",
+        cwd: REPO_ROOT,
+      },
+    );
     expect(portRes.status).toBe(0);
     const portData = JSON.parse(portRes.stdout);
     expect(Array.isArray(portData.ports)).toBe(true);
@@ -2945,7 +2971,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
     // 2. Package verification handles genuine, hallucinated, and typosquatted dependencies
     const validPkgRes = spawnSync(
       "bun",
-      ["skills/agency-delivery/webdev/scripts/webdev.ts", "--verify-package", "drizzle-orm", "--json"],
+      ["skills/agency-delivery/muse-webdev/scripts/webdev.ts", "--verify-package", "drizzle-orm", "--json"],
       { encoding: "utf8", cwd: REPO_ROOT },
     );
     expect(validPkgRes.status).toBe(0);
@@ -2954,7 +2980,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
 
     const hallucinatedPkgRes = spawnSync(
       "bun",
-      ["skills/agency-delivery/webdev/scripts/webdev.ts", "--verify-package", "drizzle-orm-pg", "--json"],
+      ["skills/agency-delivery/muse-webdev/scripts/webdev.ts", "--verify-package", "drizzle-orm-pg", "--json"],
       { encoding: "utf8", cwd: REPO_ROOT },
     );
     expect(hallucinatedPkgRes.status).toBe(1);
@@ -2965,7 +2991,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
 
     const typosquatPkgRes = spawnSync(
       "bun",
-      ["skills/agency-delivery/webdev/scripts/webdev.ts", "--verify-package", "lodahs", "--json"],
+      ["skills/agency-delivery/muse-webdev/scripts/webdev.ts", "--verify-package", "lodahs", "--json"],
       { encoding: "utf8", cwd: REPO_ROOT },
     );
     expect(typosquatPkgRes.status).toBe(1);
@@ -2987,7 +3013,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
 
       const ssrRes = spawnSync(
         "bun",
-        ["skills/agency-delivery/webdev/scripts/webdev.ts", "--ssr-boundary-scan", tempDir, "--json"],
+        ["skills/agency-delivery/muse-webdev/scripts/webdev.ts", "--ssr-boundary-scan", tempDir, "--json"],
         { encoding: "utf8", cwd: REPO_ROOT },
       );
       expect(ssrRes.status).toBe(1);
@@ -3001,7 +3027,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
   });
 
   test("devops docker scaffold emits a Node runtime template distinct from Next.js", () => {
-    const script = "skills/agency-delivery/devops/scripts/docker-audit.ts";
+    const script = "skills/agency-delivery/muse-devops/scripts/docker-audit.ts";
     const node = spawnSync("bun", [script, "--scaffold", "node"], { encoding: "utf8", cwd: REPO_ROOT });
     expect(node.status).toBe(0);
     expect(node.stdout).toContain("FROM node:20-alpine");
@@ -3014,7 +3040,7 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
   });
 
   test("🐙 git skill: gitignore-audit CLI detects parent directory traps and audits tracked-ignored files", () => {
-    const scriptPath = "skills/core-engine/git/scripts/gitignore-audit.ts";
+    const scriptPath = "skills/core-engine/muse-git/scripts/gitignore-audit.ts";
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "git-ignore-test-"));
 
     try {
@@ -3076,7 +3102,7 @@ build/
   });
 
   test("🐙 git skill: pr-convention-miner CLI mines commits, synthesizes conventions, and audits commit messages", () => {
-    const scriptPath = "skills/core-engine/git/scripts/pr-convention-miner.ts";
+    const scriptPath = "skills/core-engine/muse-git/scripts/pr-convention-miner.ts";
 
     // Seed a deterministic fixture repo. Mining the live checkout's history
     // made this assertion environment-shaped: squash merges ("Release vX (#n),
@@ -3155,7 +3181,7 @@ build/
   });
 
   test("🐧 code-review skill: senior auditor CLI audits EDR safety, runtime pitfalls, and Conventional Comments", () => {
-    const scriptPath = "skills/quality-review/code-review/scripts/code-review.ts";
+    const scriptPath = "skills/quality-review/muse-code-review/scripts/code-review.ts";
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "code-review-test-"));
 
     try {

@@ -2,7 +2,11 @@
   "scenarioId": "productized-agency-growth",
   "client": "Beacon Studio",
   "profile": "Turnkey productized agency",
-  "billing": { "model": "claude-3-5-haiku", "inputTokens": 1400000, "outputTokens": 900000 },
+  "billing": {
+    "model": "claude-3-5-haiku",
+    "inputTokens": 1400000,
+    "outputTokens": 900000
+  },
   "planId": "beacon-productized-growth",
   "maxTokenCeiling": 240000,
   "requiredQuorum": 3,
@@ -10,7 +14,7 @@
     {
       "id": "ops-onboarding",
       "name": "Client onboarding and vault setup",
-      "skill": "ops",
+      "skill": "muse-ops",
       "mode": "onboarding",
       "assignedDivision": "Crew",
       "estimatedTokens": 7000
@@ -18,7 +22,7 @@
     {
       "id": "new-project-workspace",
       "name": "Client workspace scaffold",
-      "skill": "new-project",
+      "skill": "muse-new-project",
       "mode": "client-onboarding",
       "assignedDivision": "Sol",
       "dependsOn": ["ops-onboarding"],
@@ -27,7 +31,7 @@
     {
       "id": "updateagents-sync",
       "name": "Agent context sync for client repo",
-      "skill": "updateagents",
+      "skill": "muse-updateagents",
       "mode": "onboard",
       "assignedDivision": "Sol",
       "dependsOn": ["new-project-workspace"],
@@ -36,7 +40,7 @@
     {
       "id": "updatedocs-audit",
       "name": "Client documentation audit",
-      "skill": "updatedocs",
+      "skill": "muse-updatedocs",
       "mode": "audit",
       "assignedDivision": "Crew",
       "dependsOn": ["updateagents-sync"],
@@ -45,7 +49,7 @@
     {
       "id": "clean-cache",
       "name": "Host and build cache hygiene",
-      "skill": "clean-system-cache",
+      "skill": "muse-clean-system-cache",
       "mode": "audit",
       "assignedDivision": "Sol",
       "dependsOn": ["ops-onboarding"],
@@ -54,7 +58,7 @@
     {
       "id": "obliterate-legacy-tool",
       "name": "Remove a legacy client tool and its traces",
-      "skill": "obliterate",
+      "skill": "muse-obliterate",
       "mode": "remove",
       "assignedDivision": "Sol",
       "dependsOn": ["clean-cache"],
@@ -63,7 +67,7 @@
     {
       "id": "secretary-dispatch",
       "name": "Multi-client dispatch plan",
-      "skill": "secretary",
+      "skill": "muse-secretary",
       "mode": "dispatch",
       "assignedDivision": "Crew",
       "dependsOn": ["ops-onboarding"],
@@ -72,7 +76,7 @@
     {
       "id": "coupling-swarm",
       "name": "Swarm worktree lease plan",
-      "skill": "coupling-router",
+      "skill": "muse-coupling-router",
       "mode": "swarm",
       "assignedDivision": "Sol",
       "dependsOn": ["secretary-dispatch"],
@@ -81,7 +85,7 @@
     {
       "id": "context-anchor",
       "name": "Cross-client context switching",
-      "skill": "context-anchor",
+      "skill": "muse-context-anchor",
       "mode": "task-interruption-and-recovery",
       "assignedDivision": "Sol",
       "dependsOn": ["coupling-swarm"],
@@ -90,7 +94,7 @@
     {
       "id": "relay-handoff",
       "name": "Session resumption packet",
-      "skill": "relay",
+      "skill": "muse-relay",
       "mode": "resumption-protocol",
       "assignedDivision": "Crew",
       "dependsOn": ["context-anchor"],
@@ -99,7 +103,7 @@
     {
       "id": "dead-letter-sweep",
       "name": "Failed-task sweep",
-      "skill": "dead-letter",
+      "skill": "muse-dead-letter",
       "mode": "sweep-protocol",
       "assignedDivision": "Sol",
       "dependsOn": ["coupling-swarm"],
@@ -108,7 +112,7 @@
     {
       "id": "brand-intake",
       "name": "Brand and offer intake",
-      "skill": "brand",
+      "skill": "muse-brand",
       "mode": "intake",
       "assignedDivision": "Crew",
       "dependsOn": ["ops-onboarding"],
@@ -117,7 +121,7 @@
     {
       "id": "design-scope-tokens",
       "name": "Client design token extraction",
-      "skill": "design",
+      "skill": "muse-design",
       "mode": "scope",
       "assignedDivision": "Jasper",
       "dependsOn": ["brand-intake"],
@@ -126,7 +130,7 @@
     {
       "id": "growth-positioning",
       "name": "Category positioning and offer ladder",
-      "skill": "growth",
+      "skill": "muse-growth",
       "mode": "positioning",
       "assignedDivision": "Jasper",
       "dependsOn": ["brand-intake"],
@@ -136,7 +140,7 @@
     {
       "id": "pua-audit",
       "name": "Persuasion and receipt audit",
-      "skill": "pua",
+      "skill": "muse-pua",
       "mode": "audit",
       "assignedDivision": "Jasper",
       "dependsOn": ["growth-positioning"],
@@ -145,7 +149,7 @@
     {
       "id": "content-blog",
       "name": "Pillar content batch",
-      "skill": "content",
+      "skill": "muse-content",
       "mode": "blog",
       "assignedDivision": "Jasper",
       "dependsOn": ["growth-positioning"],
@@ -154,7 +158,7 @@
     {
       "id": "gauntlet-loop",
       "name": "Deliverable quality gauntlet",
-      "skill": "gauntlet-loop",
+      "skill": "muse-gauntlet-loop",
       "mode": "gauntlet-protocol",
       "assignedDivision": "Nexus",
       "dependsOn": ["content-blog"],
@@ -163,7 +167,7 @@
     {
       "id": "smm-calendar",
       "name": "Multi-channel editorial calendar",
-      "skill": "smm",
+      "skill": "muse-smm",
       "mode": "calendar",
       "assignedDivision": "Jasper",
       "dependsOn": ["content-blog"],
@@ -172,7 +176,7 @@
     {
       "id": "analytics-dashboards",
       "name": "Attribution dashboard",
-      "skill": "analytics",
+      "skill": "muse-analytics",
       "mode": "dashboards",
       "assignedDivision": "Nexus",
       "dependsOn": ["content-blog"],
@@ -181,7 +185,7 @@
     {
       "id": "retain-checkin",
       "name": "Monthly value review",
-      "skill": "retain",
+      "skill": "muse-retain",
       "mode": "check-in",
       "assignedDivision": "Crew",
       "dependsOn": ["smm-calendar", "analytics-dashboards"],
@@ -190,7 +194,7 @@
     {
       "id": "accounts-pnl",
       "name": "Client P&L and margin review",
-      "skill": "accounts",
+      "skill": "muse-accounts",
       "mode": "client-pnl",
       "assignedDivision": "Crew",
       "dependsOn": ["retain-checkin"],
@@ -199,7 +203,7 @@
     {
       "id": "periodic-retreat",
       "name": "Quarterly portfolio retreat",
-      "skill": "periodic-retreat",
+      "skill": "muse-periodic-retreat",
       "mode": "retreat-protocol",
       "assignedDivision": "Crew",
       "dependsOn": ["accounts-pnl"],
@@ -208,7 +212,7 @@
     {
       "id": "coach-team",
       "name": "Team leverage coaching",
-      "skill": "coach",
+      "skill": "muse-coach",
       "mode": "team",
       "assignedDivision": "Crew",
       "dependsOn": ["periodic-retreat"],

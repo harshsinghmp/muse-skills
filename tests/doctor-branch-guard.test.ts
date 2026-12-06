@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { runPortableDoctor } from "../skills/core-engine/updateagents/scripts/doctor";
+import { runPortableDoctor } from "../skills/core-engine/muse-updateagents/scripts/doctor";
 import { makeTempDir, removeTempDir, withTempDir } from "./helpers";
 
 function workspaceWithHook(root: string, contents: string): string {

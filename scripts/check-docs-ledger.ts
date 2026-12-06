@@ -4,7 +4,7 @@
  *
  * Fails when a tracked change still owes audience docs, or when the ledger's
  * release tag does not match package.json. Stamp a release with:
- *   bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --release vX.Y.Z
+ *   bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --release vX.Y.Z
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -44,7 +44,7 @@ const expected = `v${pkg.version}`;
 const actual = ledger.watermark?.releaseTag;
 if (actual !== expected) {
   console.error(`❌ docs ledger releaseTag is ${actual ?? "<none>"}; expected ${expected}.`);
-  console.error(`   Run: bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --release ${expected}`);
+  console.error(`   Run: bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --release ${expected}`);
   process.exit(1);
 }
 

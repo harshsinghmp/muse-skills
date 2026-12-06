@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { triagePrompt } from "../skills/context-orchestration/secretary/scripts/secretary";
+import { triagePrompt } from "../skills/context-orchestration/muse-secretary/scripts/secretary";
 
 describe("fast-path rules match intent, not vocabulary", () => {
   test("naming Expo routes to the Expo mode, not the generic cross-platform one", () => {
@@ -7,7 +7,7 @@ describe("fast-path rules match intent, not vocabulary", () => {
       "expo sdk 49, still on old architecture, and the warehouse pilot needs barcode scanning plus push working in three weeks",
     );
     expect(result.fastPath).toBe(true);
-    expect(result.department).toBe("mobile");
+    expect(result.department).toBe("muse-mobile");
     expect(result.mode).toBe("expo");
   });
 
@@ -21,7 +21,7 @@ describe("fast-path rules match intent, not vocabulary", () => {
     for (const prompt of ["review this pr", "review the diff", "check the patch"]) {
       const result = triagePrompt(prompt);
       expect(result.fastPath).toBe(true);
-      expect(result.department).toBe("code-review");
+      expect(result.department).toBe("muse-code-review");
       expect(result.mode).toBe("pr-context");
     }
   });

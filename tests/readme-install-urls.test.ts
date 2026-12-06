@@ -50,10 +50,10 @@ describe("skill README install commands and repository URLs", () => {
     expect(offenders).toEqual([]);
   });
 
-  test("relay README uses the registered name", () => {
-    const relay = fs.readFileSync(path.join(SKILLS_ROOT, "context-orchestration/relay/README.md"), "utf8");
-    expect(relay.startsWith("# relay Skill")).toBe(true);
-    expect(relay).toContain("/relay");
+  test("muse-relay README uses the registered name", () => {
+    const relay = fs.readFileSync(path.join(SKILLS_ROOT, "context-orchestration/muse-relay/README.md"), "utf8");
+    expect(relay.startsWith("# muse-relay Skill")).toBe(true);
+    expect(relay).toContain("/muse-relay");
     expect(relay).not.toContain("/handoff");
   });
 });

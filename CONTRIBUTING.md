@@ -22,7 +22,7 @@ We operate under a strict **Evidence Over Claims** doctrine:
 Vanilla AI agent contributions frequently suffer from four fatal failure modes:
 1. **Chaotic Commit History**: Vague messages like `update files` or `fix stuff` destroy forensic traceability and break automated changelogs.
 2. **Monolithic Pull Requests**: Bundling multiple skill modifications into one giant PR creates merge conflicts, blocks releases, and hides regressions.
-3. **Documentation Drift**: Adding features without updating `skills.json`, `llms.txt`, and `dispatch.md` blinds agent discovery engines.
+3. **Documentation Drift**: Adding features without updating `skills.json`, `llms.txt`, and `muse-secretary/references/dispatch.md` blinds agent discovery engines.
 4. **Credential Exposure**: Accidentally committing `.env` files or hardcoded API keys compromises security across the entire ecosystem.
 
 In `muse-skills`, our protocols eliminate these risks at the root.
@@ -104,8 +104,8 @@ changes
 6. **Preflight before tagging**: run `bun run check:release-ready`. It refuses when HEAD is not `origin/main` (the tag would ship a commit that is not on production), when the tag already exists locally or remotely, or when `package.json`, the changelog, the release notes, and the docs ledger disagree on the version. Run it **before** `git tag` — runtime verification in the Release workflow cannot catch a tag that already exists.
 7. **Delivery**: tag `vX.Y.Z` on a commit reachable from `main`, publish the release, merge back into `dev`, then confirm `bun run check:landed` exits 0.
 8. **Release smoke**: run `bun run release:smoke` (also run by the `Release Smoke` workflow on publish). It verifies the tag commit against the release `checksums.txt` asset and the installer default ref; a failure means the published installer cannot verify itself.
-9. **Docs ledger**: stamp the release with `bun skills/core-engine/updatedocs/scripts/updatedocs.ts . --release vX.Y.Z`, then confirm `bun run check:ledger` passes. The Release workflow gates on this check, so a stale ledger blocks the tag.
-9. **Dependency smoke**: `bun run check:deps` fails when a direct dependency is behind the registry or the `musememory` MCP runtime cannot start. `musememory` is owned and on a fast cadence, so it tracks the `latest` dist-tag and is excluded from the behind-registry check; the runtime start check is its invariant. CI runs it in the lint job.
+9. **Docs ledger**: stamp the release with `bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --release vX.Y.Z`, then confirm `bun run check:ledger` passes. The Release workflow gates on this check, so a stale ledger blocks the tag.
+9. **Dependency smoke**: `bun run check:deps` fails when a production direct dependency is behind the registry, when a `devDependencies` package lags by a minor or major version (or any drift under `--strict`), or when the `musememory` MCP runtime cannot start. Patch-only `devDependencies` drift warns in default PR mode so unrelated PRs do not break mid-flight, while weekly `dependency-refresh` and `release:cut` run with `--strict`. `musememory` is owned and on a fast cadence, so it tracks the `latest` dist-tag and is excluded from the behind-registry check; the runtime start check is its invariant. CI runs `bun run check:deps` in the lint job.
 
 ---
 
@@ -166,7 +166,7 @@ metadata:
 When your pull request respects these standards:
 - **Instant Portability**: Your skill is immediately usable across 80+ agent harnesses (OpenCode, Antigravity, Cursor, Windsurf, Claude Code, Hermes).
 - **Universal Slash Commands**: It automatically compiles into native slash commands (`/<skill>`, `/<skill>:<mode>`) and the `muse` CLI runner.
-- **Autonomous Dispatch**: It gets indexed into `secretary:dispatch`, allowing agents to auto-route tasks to your skill without user prompt engineering.
+- **Autonomous Dispatch**: It gets indexed into `muse-secretary:dispatch`, allowing agents to auto-route tasks to your skill without user prompt engineering.
 - **Zero Regression Churn**: Automated test suites protect your code from being broken by future changes.
 
 ---
@@ -196,7 +196,7 @@ git pull origin dev
 git checkout -b feat/<skill-name>-<feature>
 
 # Keep agent/harness state local-only (never committed, never in public .gitignore)
-bun skills/core-engine/updateagents/scripts/updateagents.ts . --install-excludes
+bun skills/core-engine/muse-updateagents/scripts/updateagents.ts . --install-excludes
 
 # 2. Author or modify your skill assets
 # (SKILL.md, README.md, agents/openai.yaml, references/<mode>.md)
@@ -240,7 +240,7 @@ Add a `platform-smoke` matrix to `.github/workflows/ci.yml` when a change touche
 - Use `fail-fast: false`, a bounded `timeout-minutes`, and make the fixture hermetic (temp root, temp `LOCALAPPDATA`/`HOME`).
 - Assert the negative cases too: markerless directories, stale-vs-fresh timestamps, and reparse points (junctions/symlinks) must not be discovered or deleted.
 
-`clean-system-cache` is the reference implementation: the `platform-smoke` job in `ci.yml` and the fixture in `scripts/discover-projects.ps1` cover all of the above.
+`muse-clean-system-cache` is the reference implementation: the `platform-smoke` job in `ci.yml` and the fixture in `scripts/discover-projects.ps1` cover all of the above.
 
 ---
 

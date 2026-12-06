@@ -6,7 +6,7 @@ import {
   mergeFederation,
   partitionSamples,
   type WorkerResult,
-} from "../skills/agency-delivery/qa-launch/scripts/federation-eval";
+} from "../skills/agency-delivery/muse-qa-launch/scripts/federation-eval";
 
 const sample = (id: string) => ({ sampleId: id, taskPrompt: "p", agentOutput: "o" });
 
@@ -55,7 +55,7 @@ describe("local evaluation federation", () => {
       const result = Bun.spawnSync(
         [
           process.execPath,
-          "skills/agency-delivery/qa-launch/scripts/federation-eval.ts",
+          "skills/agency-delivery/muse-qa-launch/scripts/federation-eval.ts",
           "--input",
           input,
           "--workers",
