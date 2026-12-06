@@ -150,8 +150,10 @@ describe("skill reference integrity", () => {
 
     const tracked = ls.stdout.split("\n").filter(Boolean);
     const textExt = /\.(md|ts|tsx|js|mjs|py|sh|yaml|yml|json|txt|cmd|ps1|toml)$/;
+    // Both separators: POSIX docs use "/", Windows scripts (ci.yml PowerShell)
+    // use "\". A backslash path that no longer exists is just as broken.
     const skillPathRe =
-      /skills\/(?:agency-delivery|core-engine|context-orchestration|quality-review|design-interface|reflection-maintenance)\/([a-z0-9-]+)\//g;
+      /skills[\\/](?:agency-delivery|core-engine|context-orchestration|quality-review|design-interface|reflection-maintenance)[\\/]([a-z0-9-]+)[\\/]/g;
 
     const broken: string[] = [];
     for (const relPath of tracked) {
@@ -161,7 +163,7 @@ describe("skill reference integrity", () => {
       if (!fs.existsSync(fullPath)) continue;
       const content = fs.readFileSync(fullPath, "utf8");
       for (const match of content.matchAll(skillPathRe)) {
-        const dirRel = match[0].slice(0, -1);
+        const dirRel = match[0].slice(0, -1).split(/[\\/]/).join("/");
         if (!fs.existsSync(path.join(REPO_ROOT, dirRel))) {
           broken.push(`${relPath}: ${match[0]}`);
         }
