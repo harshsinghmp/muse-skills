@@ -28,6 +28,7 @@ const GATES: Array<{ name: string; cmd: string[]; network?: boolean }> = [
   { name: "secret-scan", cmd: ["bun", "run", "secret-scan", "."] },
   { name: "docs-commands", cmd: ["bun", "run", "check:docs-commands"] },
   { name: "mcp", cmd: ["bun", "run", "check:mcp"] },
+  { name: "audit-posture", cmd: ["bun", "run", "check:audit-posture"] },
   { name: "deps", cmd: ["bun", "run", "check:deps"], network: true },
 ];
 

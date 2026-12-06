@@ -49,11 +49,15 @@ git log -p -n 50 | rg -i "api[_-]?key|secret|token|password|sk-[a-zA-Z0-9]{20,}"
 4. **Purge from History Across Branches (If Pushed to Remote)**:
    Use `git-filter-repo` (modern standard replacing BFG / git filter-branch), then coordinate the rewrite:
    ```bash
-   # 1. Announce a push freeze first; every collaborator stops pushing.
+   # 1. Approval gate: written approval + a full mirror backup before any
+   #    rewrite. Announce a push freeze; every collaborator stops pushing.
+   #    git clone --mirror . /tmp/<repo>-pre-rewrite.git
    # 2. Rewrite the history.
    git filter-repo --path .env --invert-paths
    # 3. Push only the affected branches with a lease, never --all/--tags.
    git push origin --force-with-lease main dev
+   # Rollback: restore refs from /tmp/<repo>-pre-rewrite.git and push with a
+   # lease after announcing the second freeze.
    ```
    - **Rotate every credential exposed in the old history first**; a rewrite does not un-leak a key that was already reachable.
    - **Freeze shared branches** for the rewrite window and re-enable pushes only after the force-push lands.

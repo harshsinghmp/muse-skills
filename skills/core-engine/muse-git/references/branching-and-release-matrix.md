@@ -87,8 +87,10 @@ When multiple agents or tasks operate concurrently, or when running persistent d
 1. **Directory**: Always isolate worktrees in `.worktrees/` at repo root (guaranteed `.gitignore` entry).
 2. **Creation**: `git worktree add .worktrees/feat-<slug> -b feat/<slug> dev`
 3. **Bootstrap**: Install dependencies inside `.worktrees/feat-<slug>` prior to test runs.
-4. **Teardown**: Once PR is merged to `dev`, remove worktree and prune:
+4. **Teardown**: Once PR is merged to `dev`, audit and remove the worktree:
    ```bash
+   # Approval gate: classify the lane first (candidate-merged, not dirty).
+   # Refuses when dirty or untracked; never add --force.
    git worktree remove .worktrees/feat-<slug>
    git worktree prune
    ```

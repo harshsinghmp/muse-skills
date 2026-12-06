@@ -166,6 +166,18 @@ Full audit-mode spec: `skills/references/audit-mode-guidance.md`.
 
 ---
 
+## Operational Safety
+
+Git commands change state by default. Before any destructive, remote-changing,
+or history-rewriting action (`reset --hard`, `clean -fd`, `push --force*`,
+`push --delete`, `worktree remove`, `filter-repo`), follow the shared contract in
+[secure operations](../../references/secure-operations.md)
+(`skills/references/secure-operations.md`): state the blast radius, take a
+snapshot, get explicit approval, verify, and keep the rollback ready. Never hide
+a failure on a mutation step with `|| true` or `2>/dev/null`.
+
+---
+
 ## Procedure
 
 ### Phase 0: Pre-Flight Context & Doc Sync Gate, Dynamic `.gitignore` & Workspace Security
@@ -248,7 +260,7 @@ Protects running dev servers (`bun dev`), file watchers, and parallel subagents 
    ```
 3. **Bootstrap & Verify Clean Baseline**:
    ```bash
-   bun install || npm install || cargo check || true
+   if [ -f package.json ]; then bun install || npm install; elif [ -f Cargo.toml ]; then cargo check; fi
    bun test || npm test || cargo test
    ```
 *(For detailed worktree mechanics, see [Worktree Parallel Lanes](references/worktree-parallel-lanes.md)).*
@@ -276,8 +288,12 @@ Used when sandboxing restricts worktrees or for simple isolated edits:
    bun test
    # Run type checks
    tsc --noEmit
-   # Run pre-ship secret scan
-   bun run secret-scan . 2>/dev/null || rg -i "ghp_|sk-[a-zA-Z0-9]{20,}|PRIVATE KEY" . || grep -riE "ghp_|sk-[a-zA-Z0-9]{20,}|PRIVATE KEY" . --exclude-dir={.git,node_modules,dist}
+   # Run pre-ship secret scan. Fail closed: a scanner error is never a pass,
+   # and a finding is never echoed into the terminal or a report.
+   if ! bun run secret-scan .; then
+     echo "🚨 Secret scan found credentials or failed to run. Stop and remediate; never paste the match into chat or logs." >&2
+     exit 1
+   fi
    ```
 4. Commit using Conventional Commits format:
    ```bash
@@ -341,10 +357,12 @@ mint a reviewer-facing branch with only code commits so the PR diff stays clean.
    ```bash
    git checkout -b feat/<issue-id>-<slug>-pr <base>
    git log --reverse --format=%H <base>..feat/<issue-id>-<slug> | while read c; do
-     git cherry-pick -n "$c"                                   # stage each commit
-     git reset -q HEAD -- '.planning/*' 2>/dev/null || true   # drop scaffolding
-     git checkout -q -- '.planning' 2>/dev/null || true
-     git commit -C "$c" --allow-empty --allow-empty-message 2>/dev/null || git cherry-pick --skip
+     git cherry-pick -n "$c"                                  # stage each commit
+     if [ -d .planning ]; then
+       git reset -q HEAD -- '.planning'                       # disposable -pr branch only
+       git checkout -q -- '.planning'                         # discard GSD scaffolding edits
+     fi
+     git commit -C "$c" --allow-empty --allow-empty-message || git cherry-pick --skip
    done
    ```
    Open (or retarget) the PR from the `-pr` branch; keep the full branch as the
@@ -459,12 +477,23 @@ mint a reviewer-facing branch with only code commits so the PR diff stays clean.
    ```
 
 ### Phase 11: Safe Branch Pruning, Worktree Teardown & Issue Closure
-1. Delete local and remote feature/release branches safely:
+1. Delete local and remote feature/release branches safely. Snapshot first and
+   require approval; `git branch -d` refuses unmerged branches by design:
    ```bash
-   git branch -d feat/<issue-id>-<slug>
-   git push origin --delete feat/<issue-id>-<slug> 2>/dev/null || true
-   git branch -d release/vX.Y.Z
-   git push origin --delete release/vX.Y.Z 2>/dev/null || true
+   # Approval gate: quote the branches, confirm they are merged into dev, and
+   # keep a snapshot: git branch backup/cleanup-$(date +%Y%m%d-%H%M%S) <branch>
+   for BRANCH in "feat/<issue-id>-<slug>" "release/vX.Y.Z"; do
+     if git show-ref --verify --quiet "refs/heads/$BRANCH"; then
+       git branch -d "$BRANCH"
+     else
+       echo "Local branch already absent: $BRANCH"
+     fi
+     if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+       git push origin --delete "$BRANCH"
+     else
+       echo "Remote branch already absent: $BRANCH"
+     fi
+   done
    ```
 2. **Safe Bulk Branch Pruning** (Sweeps merged branches while protecting `dev`, `master`, and `main`):
    ```bash
@@ -474,7 +503,9 @@ mint a reviewer-facing branch with only code commits so the PR diff stays clean.
 3. **Worktree Teardown** (If feature lane was executed in a worktree):
    ```bash
    cd "$MAIN_REPO_ROOT"
-   git worktree remove .worktrees/feat-<slug> 2>/dev/null || true
+   # Approval gate: only after the Worktree Audit classifies this lane as
+   # candidate-merged. It refuses when dirty or untracked; never add --force.
+   git worktree remove .worktrees/feat-<slug>
    git worktree prune
    ```
 4. Close linked issues with release receipts:
