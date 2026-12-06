@@ -27,6 +27,7 @@ import {
   getSkillModeCommands,
   getSkills,
   type LegacyPruneReport,
+  loadMigrationManifest,
   MUSE_VERSION_MARKER,
   pruneLegacyArtifacts,
   SUBMODE_ALIASES,
@@ -54,6 +55,7 @@ export interface DoctorReport {
     dir: string;
     files: number;
     expected: number;
+    foreign: number;
     extension: string;
     ok: boolean;
     legacy: boolean;
@@ -178,6 +180,31 @@ function summarizeLegacyDrift(
   return { ok: false, detail: `${parts.join(", ")}${suffix}`, fixable: true };
 }
 
+/**
+ * Skill names installed beside ours that we do not own (another suite sharing
+ * the same skills root, e.g. designscope or paseo). Their exported commands
+ * live in the same harness directories and must never count as our drift.
+ */
+function discoverForeignSkillNames(skillsRoot: string, skills: ReturnType<typeof getSkills>): string[] {
+  const owned = new Set<string>();
+  for (const skill of skills) {
+    owned.add(skill.name);
+    for (const alias of skill.aliases ?? []) owned.add(alias);
+  }
+  for (const oldName of Object.keys(loadMigrationManifest().renames)) owned.add(oldName);
+
+  const foreign: string[] = [];
+  try {
+    for (const entry of fs.readdirSync(skillsRoot, { withFileTypes: true })) {
+      if (!entry.isDirectory() || entry.name.startsWith(".") || owned.has(entry.name)) continue;
+      if (fs.existsSync(path.join(skillsRoot, entry.name, "SKILL.md"))) foreign.push(entry.name);
+    }
+  } catch {
+    // A missing skills root is already reported by the skills-installed check.
+  }
+  return foreign;
+}
+
 export function runDoctor(
   options: {
     home?: string;
@@ -298,18 +325,26 @@ export function runDoctor(
   }
 
   const registry = loadHarnessRegistry();
+  const foreignSkillNames = discoverForeignSkillNames(skillsRoot, skills);
   const harnesses: DoctorReport["harnesses"] = [];
   for (const destination of commandDestinations(registry, { home, workspace })) {
     if (!fs.existsSync(destination.gate)) continue; // harness not installed on this device
-    const files = fs.existsSync(destination.dir)
-      ? fs.readdirSync(destination.dir).filter((file) => file.endsWith(destination.extension)).length
-      : 0;
+    const entries = fs.existsSync(destination.dir)
+      ? fs.readdirSync(destination.dir).filter((file) => file.endsWith(destination.extension))
+      : [];
+    const isForeign = (file: string) => {
+      const base = file.slice(0, -destination.extension.length);
+      return foreignSkillNames.some((name) => base === name || base.startsWith(`${name}-`));
+    };
+    const files = entries.filter((file) => !isForeign(file)).length;
+    const foreign = entries.length - files;
     const legacy = destination.harness.status === "legacy";
     harnesses.push({
       label: `${destination.harness.id} (${destination.scope}${legacy ? ", legacy" : ""})`,
       dir: destination.dir,
       files,
       expected,
+      foreign,
       extension: destination.extension,
       ok: files === expected,
       legacy,
@@ -336,6 +371,7 @@ export function runDoctor(
     fixable: retired.length > 0,
   });
 
+  const foreignCommands = harnesses.reduce((sum, harness) => sum + harness.foreign, 0);
   checks.push({
     id: "command-surfaces",
     ok: staleSurfaces.length === 0,
@@ -343,7 +379,9 @@ export function runDoctor(
       harnesses.length === 0
         ? "no harness command directory detected"
         : staleSurfaces.length === 0
-          ? `${harnesses.length} destination(s) current at ${expected} commands`
+          ? `${harnesses.length} destination(s) current at ${expected} commands${
+              foreignCommands > 0 ? ` (${foreignCommands} command(s) from other skills ignored)` : ""
+            }`
           : staleSurfaces.map((h) => `${h.label}: ${h.files}/${h.expected}`).join("; "),
     fixable: staleSurfaces.length > 0,
   });

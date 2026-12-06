@@ -18,6 +18,7 @@ All notable changes to this project are documented in this file.
 ### Changed
 
 - **Legacy bare names preserved as routing aliases**: all 45 renamed skills retain their legacy bare names in `SKILL.md` and `skills.json` `aliases:` for `muse-secretary` routing continuity, and `scripts/select-skills.ts` resolves legacy aliases via `skills-migration.json`.
+- **Doctor ignores other suites' commands** (`scripts/muse.ts`): the command-surface check now excludes slash commands owned by unrelated skills installed in the same skills root (for example `designscope`), so a healthy device is not reported as drifted; a regression test covers the foreign-skill case.
 - **CI dependency drift policy** (`scripts/check-deps.ts`, `CONTRIBUTING.md`): PRs warn on `devDependencies`-only patch drift while `--strict` enforces zero drift on release cuts and scheduled dependency refreshes (#551).
 
 **Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v8.10.1...v9.0.0

@@ -57,6 +57,31 @@ describe("muse doctor", () => {
     }
   }, 120_000);
 
+  test("ignores command files owned by another installed skill suite", () => {
+    const { home, workspace } = sandbox();
+    try {
+      mkdirSync(join(home, ".claude"), { recursive: true });
+      spawnSync("bun", [SETUP, "--setup"], { cwd: workspace, encoding: "utf8", env: { ...process.env, HOME: home } });
+
+      // A foreign skill installed beside ours, with its own exported commands.
+      const foreignRoot = join(home, ".agents", "skills", "designscope");
+      mkdirSync(foreignRoot, { recursive: true });
+      writeFileSync(join(foreignRoot, "SKILL.md"), "---\nname: designscope\ndescription: foreign skill\n---\n", "utf8");
+      const commandsDir = join(home, ".claude", "commands");
+      writeFileSync(join(commandsDir, "designscope.md"), "# designscope\n", "utf8");
+      writeFileSync(join(commandsDir, "designscope-audit.md"), "# designscope audit\n", "utf8");
+
+      const report = runDoctor({ home, workspace });
+      const failed = report.checks.filter((check) => !check.ok).map((check) => `${check.id}: ${check.detail}`);
+      expect(failed).toEqual([]);
+      expect(report.ok).toBe(true);
+      expect(report.harnesses.every((harness) => harness.files === EXPECTED)).toBe(true);
+      expect(report.harnesses.reduce((sum, harness) => sum + harness.foreign, 0)).toBe(2);
+    } finally {
+      rmSync(join(home, ".."), { recursive: true, force: true });
+    }
+  }, 120_000);
+
   test("detects a drifted harness surface and repairs it with --fix", () => {
     const { home, workspace } = sandbox();
     try {
