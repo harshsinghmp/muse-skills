@@ -113,7 +113,7 @@ bun skills/quality-review/muse-security/scripts/mcp-sanitizer.ts \
 bun skills/quality-review/muse-security/scripts/mcp-sanitizer.ts \
   --audit-payload \
   --tool "fetch_api" \
-  --args '{"token": "ghp_EXAMPLE_xxxxxxxxxxxxxxxxxxxxxxxxxxxx"}'
+  --args '{"token": "ghp_<REDACTED>"}'   # INERT sample: never a live credential
 ```
 
 ---

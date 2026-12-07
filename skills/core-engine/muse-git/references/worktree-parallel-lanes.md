@@ -137,7 +137,8 @@ Once the feature PR is merged into `dev`:
 # Return to main repo root
 cd "$MAIN_REPO_ROOT"
 
-# Safely remove the worktree
+# Approval gate: only after the Worktree Audit classifies this lane as
+# candidate-merged. Refuses when dirty or untracked; never add --force.
 git worktree remove "$WORKTREE_PATH"
 
 # Delete local branch if merged

@@ -14,7 +14,7 @@ describe("verify — one command for every gate", () => {
     const gates = JSON.parse(result.stdout) as Array<{ name: string; network: boolean }>;
     expect(gates.length).toBeGreaterThan(12);
     expect(gates.filter((gate) => gate.network).map((gate) => gate.name)).toEqual(["deps"]);
-    for (const name of ["lint", "type-check", "test", "routing-matrix", "ledger", "secret-scan"]) {
+    for (const name of ["lint", "type-check", "test", "routing-matrix", "ledger", "secret-scan", "audit-posture"]) {
       expect(gates.map((gate) => gate.name)).toContain(name);
     }
   }, 30_000);
@@ -36,6 +36,7 @@ describe("verify — one command for every gate", () => {
       "secret-scan",
       "docs-commands",
       "mcp",
+      "audit-posture",
     ];
     const args = ["--json"];
     for (const gate of gates) args.push("--skip", gate);
