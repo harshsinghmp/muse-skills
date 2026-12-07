@@ -250,6 +250,16 @@ Or install scoped specifically to your current project:
 npx skills add harshsinghmp/muse-skills --scope project
 ```
 
+### Standard vs. Full Selection
+
+All 46 skills are available by default, but three carry first-class destructive modes: `muse-database`, `muse-clean-system-cache`, and `muse-obliterate`. The `standard` selection covers the other 43:
+
+```bash
+bun scripts/select-skills.ts standard --format install
+```
+
+Install the full suite when you need schema migrations, cache purges, or complete application removal. The privilege map (`scripts/skill-privileges.ts`) powers both the selection and the `muse doctor` posture summary; the levels, the Snyk/Socket audit-response mapping, and the `--bypass-audit` policy are documented in [`docs/SECURITY-POSTURE.md`](docs/SECURITY-POSTURE.md).
+
 ### Keeping a Device Current
 
 Skills, native commands, and hooks are three separate surfaces — updating one without the others is how a device drifts. One command does all three and proves it:
