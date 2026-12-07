@@ -4,9 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [9.0.1] - 2026-12-07
+
 ### Added
 
 - **Audit-posture pilot** (`muse-git`, `muse-security`): added the shared safety contract `skills/references/secure-operations.md` (approval matrix, blast-radius → dry-run → snapshot → approval → verify → rollback protocol, secret redaction rules, third-party-input trust boundary, and the no-silent-failure rule) plus the `check:audit-posture` guardrail (`scripts/check-audit-posture.ts`), which fails on realistic token literals, unredacted or partially redacted secret output, destructive fenced commands without a nearby approval gate, and a missing Operational Safety section. The pilot swept both skills: destructive git examples now carry approval, snapshot, and rollback lines; suppressed errors were removed; the pre-ship secret scan fails closed; `mcp-sanitizer.ts` prints only redacted digests; and the MCP token example is inert.
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v9.0.0...v9.0.1
 
 ## [9.0.0] - 2026-12-06
 

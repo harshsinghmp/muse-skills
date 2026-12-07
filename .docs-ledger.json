@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-06T17:39:07.674Z",
-  "head": "ec4fabaa6c11d5dce08700355378e661fd0d9e58",
+  "updatedAt": "2026-12-07T05:54:26.178Z",
+  "head": "1cab26a6ba5f4b1f8009d17a5bde6d2f4b452beb",
   "watermark": {
     "point": 257,
     "commit": "ec4fabaa6c11d5dce08700355378e661fd0d9e58",
     "date": "2026-12-06T17:39:07.675Z",
-    "releaseTag": "v9.0.0"
+    "releaseTag": "v9.0.1"
   },
   "agentWatermark": {
     "point": 231,
@@ -12748,9 +12748,147 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v9.0.1",
       "createdAt": "2026-12-06T17:38:48.987Z"
+    },
+    {
+      "id": "DP-0258",
+      "point": 258,
+      "commit": "aeda2da2e4db8c68b0be1e1d33ef1d7bc392da19",
+      "shortCommit": "aeda2da",
+      "date": "2026-12-07",
+      "type": "feat",
+      "scope": "audit-posture",
+      "summary": "pilot safety contract, guardrail, and secret sweep (#555)",
+      "breaking": false,
+      "files": [
+        ".docs-ledger.json",
+        "CHANGELOG.md",
+        "package.json",
+        "scripts/check-audit-posture.ts",
+        "scripts/verify.ts",
+        "skills/core-engine/muse-git/SKILL.md",
+        "skills/core-engine/muse-git/references/branching-and-release-matrix.md",
+        "skills/core-engine/muse-git/references/conflict-resolution-and-recovery.md",
+        "skills/core-engine/muse-git/references/exposure-audit.md",
+        "skills/core-engine/muse-git/references/worktree-parallel-lanes.md",
+        "skills/quality-review/muse-security/SKILL.md",
+        "skills/quality-review/muse-security/references/mcp-guard.md",
+        "skills/quality-review/muse-security/scripts/mcp-sanitizer.ts",
+        "skills/references/secure-operations.md",
+        "tests/check-audit-posture.test.ts",
+        "tests/tooling-scripts.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"safety contract\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"safety contract\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"Audit-posture pilot\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.0.1",
+      "createdAt": "2026-12-07T05:53:52.400Z"
+    },
+    {
+      "id": "DP-0259",
+      "point": 259,
+      "commit": "aadbe27cbab922e8f4a803a0a9efb0bd819722e3",
+      "shortCommit": "aadbe27",
+      "date": "2026-12-07",
+      "type": "feat",
+      "scope": "audit-posture",
+      "summary": "enforce the safety contract across all skills (#556)",
+      "breaking": false,
+      "files": [
+        "scripts/check-audit-posture.ts",
+        "skills/agency-delivery/muse-accounts/SKILL.md",
+        "skills/agency-delivery/muse-analytics/SKILL.md",
+        "skills/agency-delivery/muse-automation/SKILL.md",
+        "skills/agency-delivery/muse-brand/SKILL.md",
+        "skills/agency-delivery/muse-client-comms/SKILL.md",
+        "skills/agency-delivery/muse-content/SKILL.md",
+        "skills/agency-delivery/muse-crm/SKILL.md",
+        "skills/agency-delivery/muse-database/SKILL.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-devops/SKILL.md",
+        "skills/agency-delivery/muse-growth/SKILL.md",
+        "skills/agency-delivery/muse-gtm/SKILL.md",
+        "skills/agency-delivery/muse-incident-response/SKILL.md",
+        "skills/agency-delivery/muse-mobile/SKILL.md",
+        "skills/agency-delivery/muse-ops/SKILL.md",
+        "skills/agency-delivery/muse-paidads/SKILL.md",
+        "skills/agency-delivery/muse-qa-launch/SKILL.md",
+        "skills/agency-delivery/muse-research/SKILL.md",
+        "skills/agency-delivery/muse-retain/SKILL.md",
+        "skills/agency-delivery/muse-sales-enablement/SKILL.md",
+        "skills/agency-delivery/muse-seo/SKILL.md",
+        "skills/agency-delivery/muse-smm/SKILL.md",
+        "skills/agency-delivery/muse-telegram/SKILL.md",
+        "skills/agency-delivery/muse-webdev/SKILL.md",
+        "skills/context-orchestration/muse-context-anchor/SKILL.md",
+        "skills/context-orchestration/muse-coupling-router/SKILL.md",
+        "skills/context-orchestration/muse-evidence-ledger/SKILL.md",
+        "skills/context-orchestration/muse-relay/SKILL.md",
+        "skills/context-orchestration/muse-secretary/SKILL.md",
+        "skills/core-engine/muse-new-project/SKILL.md",
+        "skills/core-engine/muse-updateagents/SKILL.md",
+        "skills/core-engine/muse-updatedocs/SKILL.md",
+        "skills/design-interface/muse-animate/SKILL.md",
+        "skills/design-interface/muse-refactor/SKILL.md",
+        "skills/quality-review/muse-audit/SKILL.md",
+        "skills/quality-review/muse-code-review/SKILL.md",
+        "skills/quality-review/muse-dead-letter/SKILL.md",
+        "skills/quality-review/muse-gauntlet-loop/SKILL.md",
+        "skills/quality-review/muse-humanize/SKILL.md",
+        "skills/quality-review/muse-pua/SKILL.md",
+        "skills/references/secure-operations.md",
+        "skills/reflection-maintenance/muse-clean-system-cache/SKILL.md",
+        "skills/reflection-maintenance/muse-coach/SKILL.md",
+        "skills/reflection-maintenance/muse-obliterate/SKILL.md",
+        "skills/reflection-maintenance/muse-obliterate/references/remove.md",
+        "skills/reflection-maintenance/muse-periodic-retreat/SKILL.md",
+        "tests/check-audit-posture.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"safety contract\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"safety contract\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"W3 sweep (#556)\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.0.1",
+      "createdAt": "2026-12-07T05:53:52.401Z"
     }
   ]
 }

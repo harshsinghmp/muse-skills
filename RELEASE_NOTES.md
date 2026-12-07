@@ -1,3 +1,32 @@
+# 🏛️ Muse Skills v9.0.1 — <one line for humans>
+
+> **<Patch|Minor> release: <what changed and why it matters>.** <N> automated tests. <F> test files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## 🛠️ What Changed in v9.0.1
+
+- **add safety contract, guardrail, and pilot sweep** (`ec4faba`, feat(audit-posture)): see the CHANGELOG entry for the detailed evidence.
+- **pilot safety contract, guardrail, and secret sweep (#555)** (`aeda2da`, feat(audit-posture)): see the CHANGELOG entry for the detailed evidence.
+- **enforce the safety contract across all skills (#556)** (`aadbe27`, feat(audit-posture)): see the CHANGELOG entry for the detailed evidence.
+
+## 📊 Verification
+
+| Metric | v9.0.0 | v9.0.1 |
+|:---|:---|:---|
+| Automated Tests | <n> | **<n>** |
+| Test Files | <n> | **<n>** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v9.0.0...v9.0.1
+
 # 🏛️ Muse Skills v9.0.0 — Uniform `muse-*` Namespace
 
 **Release date:** 2026-12-06 · **Channel:** stable · **Tag:** `v9.0.0`
