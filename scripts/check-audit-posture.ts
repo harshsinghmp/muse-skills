@@ -10,15 +10,13 @@
  *                                 partial prefix ending in [REDACTED].
  *   3. missing-approval-gate    - a destructive fenced command needs a nearby
  *                                 approval, blast-radius, snapshot, or rollback
- *                                 line (pilot skills by default).
- *   4. missing-operational-safety - every enforced SKILL.md carries the
+ *                                 line.
+ *   4. missing-operational-safety - every skill's SKILL.md carries the
  *                                 Operational Safety section and links the
  *                                 shared contract.
  *
  * Usage:
- *   bun scripts/check-audit-posture.ts [--strict] [--json] [root]
- *
- * --strict applies rules 3 and 4 to every skill instead of the pilot set.
+ *   bun scripts/check-audit-posture.ts [--json] [root]
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { extname, join, relative, resolve } from "node:path";
@@ -39,15 +37,10 @@ export interface AuditFinding {
 
 export interface AuditReport {
   root: string;
-  strict: boolean;
   filesScanned: number;
-  enforcedSkills: string[];
   findings: AuditFinding[];
   clean: boolean;
 }
-
-/** Pilot set for the audit-posture gate. W3 expands this after the pilot re-audit. */
-export const PILOT_SKILLS: readonly string[] = ["muse-git", "muse-security"];
 
 const SCAN_ROOTS = ["skills", "scripts"];
 const SCANNED_EXTS = new Set([".md", ".ts", ".tsx", ".js", ".mjs", ".json"]);
@@ -252,20 +245,12 @@ function collectFiles(dir: string, out: string[]): void {
   }
 }
 
-function skillNameFor(root: string, file: string): string | null {
-  const parts = toPosix(relative(root, file)).split("/");
-  if (parts[0] !== "skills" || parts.length < 4) return null;
-  return parts[2];
-}
-
 export interface AuditOptions {
   root: string;
-  strict?: boolean;
 }
 
 export function runAudit(options: AuditOptions): AuditReport {
   const root = resolve(options.root);
-  const strict = Boolean(options.strict);
   const files: string[] = [];
   for (const scanRoot of SCAN_ROOTS) collectFiles(join(root, scanRoot), files);
 
@@ -275,19 +260,14 @@ export function runAudit(options: AuditOptions): AuditReport {
     const content = readFileSync(absolute, "utf8");
     findings.push(...auditTokenLiterals(file, content));
     if (/\.(?:ts|tsx|js|mjs)$/.test(file)) findings.push(...auditSecretOutput(file, content));
-    if (file.endsWith(".md")) {
-      const skill = skillNameFor(root, absolute);
-      const enforced = strict || (skill !== null && PILOT_SKILLS.includes(skill));
-      if (enforced) findings.push(...auditApprovalGates(file, content));
-      if (enforced && file.endsWith("/SKILL.md")) findings.push(...auditOperationalSafety(file, content));
-    }
+    if (file.endsWith(".md")) findings.push(...auditApprovalGates(file, content));
+    // Only a skill's own SKILL.md, not scaffold templates nested under it.
+    if (/^skills\/[^/]+\/[^/]+\/SKILL\.md$/.test(file)) findings.push(...auditOperationalSafety(file, content));
   }
 
   return {
     root,
-    strict,
     filesScanned: files.length,
-    enforcedSkills: [...PILOT_SKILLS],
     findings,
     clean: findings.length === 0,
   };
@@ -297,7 +277,7 @@ export function formatReport(report: AuditReport): string {
   const lines = [
     "\n🛡️  Audit posture check",
     `   root:   ${report.root}`,
-    `   mode:   ${report.strict ? "strict (all skills)" : `pilot (${report.enforcedSkills.join(", ")})`}`,
+    `   scope:  all skills`,
     `   files:  ${report.filesScanned} scanned`,
   ];
   if (report.clean) {
@@ -314,19 +294,16 @@ export function formatReport(report: AuditReport): string {
 
 interface CliOptions {
   root: string;
-  strict: boolean;
   json: boolean;
 }
 
 function parseArgs(argv: string[]): CliOptions {
   let root = process.cwd();
-  let strict = false;
   let json = false;
   for (const arg of argv) {
-    if (arg === "--strict") strict = true;
-    else if (arg === "--json") json = true;
+    if (arg === "--json") json = true;
     else if (arg === "--help" || arg === "-h") {
-      console.log("Usage: bun scripts/check-audit-posture.ts [--strict] [--json] [root]");
+      console.log("Usage: bun scripts/check-audit-posture.ts [--json] [root]");
       process.exit(0);
     } else if (arg.startsWith("-")) {
       console.error(`Unknown flag: ${arg}`);
@@ -335,7 +312,7 @@ function parseArgs(argv: string[]): CliOptions {
       root = resolve(process.cwd(), arg);
     }
   }
-  return { root, strict, json };
+  return { root, json };
 }
 
 if (import.meta.main) {

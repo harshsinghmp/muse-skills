@@ -78,6 +78,7 @@ State the restore command next to the snapshot, for example
 On any step above read-only, these are forbidden:
 
 ```bash
+# INERT: forbidden patterns - never run these.
 git push origin --delete "$BRANCH" 2>/dev/null || true
 rm -rf "$DIR" || true
 ```
@@ -85,6 +86,7 @@ rm -rf "$DIR" || true
 Handle absence explicitly instead of suppressing the error:
 
 ```bash
+# Requires approval for the delete; then handle absence explicitly.
 if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
   git push origin --delete "$BRANCH"
 else

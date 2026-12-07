@@ -99,7 +99,7 @@ describe("check-audit-posture: operational safety section", () => {
 });
 
 describe("check-audit-posture: repo walk", () => {
-  test("fails a pilot skill that drops the contract, then passes after the fix", () => {
+  test("fails a skill that drops the contract, then passes after the fix", () => {
     withTempDir((root) => {
       const skillDir = join(root, "skills", "core-engine", "muse-git");
       mkdirSync(skillDir, { recursive: true });
