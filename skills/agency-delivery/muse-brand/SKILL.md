@@ -92,6 +92,17 @@ Not for paid acquisition (paidads), website implementation (webdev), or financia
 
 ---
 
+## Operational Safety
+
+Before any write, delete, remote, or history-rewriting action, follow the shared
+contract in [secure operations](../../references/secure-operations.md)
+(`skills/references/secure-operations.md`): state the blast radius, dry-run when
+possible, snapshot, get explicit approval, verify, and keep the rollback ready.
+Never echo a credential, even partially: print `[REDACTED] <sha256:8>`. Never hide
+a mutation failure with `|| true` or `2>/dev/null`.
+
+---
+
 ## Procedure
 
 1. **Pipeline & Qualification (`pipeline`)**: Receive lead, assess ICP fit, run BANT/MEDDIC qualification, and draft initial scope proposal before contracts.

@@ -108,6 +108,17 @@ Rule: the simplest target that meets the SLA. Cargo-culting Kubernetes for a bro
 
 ---
 
+## Operational Safety
+
+Before any write, delete, remote, or history-rewriting action, follow the shared
+contract in [secure operations](../../references/secure-operations.md)
+(`skills/references/secure-operations.md`): state the blast radius, dry-run when
+possible, snapshot, get explicit approval, verify, and keep the rollback ready.
+Never echo a credential, even partially: print `[REDACTED] <sha256:8>`. Never hide
+a mutation failure with `|| true` or `2>/dev/null`.
+
+---
+
 ## Procedure
 
 1. **Intake.** establish the environment (targets, constraints, traffic, budget) and the rollback path before changing production — a deploy you cannot reverse is a gamble.

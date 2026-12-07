@@ -114,6 +114,17 @@ AppImage has no manager: the "install" is the file itself, a desktop entry in `~
 5. **Ask before irreversible actions.** Journals, mounts, backups, and `/media`/`/mnt` data need explicit consent.
 6. **Prove it with output.** A removal without command evidence is a claim, not a result.
 
+## Operational Safety
+
+Before any write, delete, remote, or history-rewriting action, follow the shared
+contract in [secure operations](../../references/secure-operations.md)
+(`skills/references/secure-operations.md`): state the blast radius, dry-run when
+possible, snapshot, get explicit approval, verify, and keep the rollback ready.
+Never echo a credential, even partially: print `[REDACTED] <sha256:8>`. Never hide
+a mutation failure with `|| true` or `2>/dev/null`.
+
+---
+
 ## Procedure
 
 The default `remove` flow. Full per-distro edges, the Python fallback for blocked recursive deletes, and the root command block live in [references/remove.md](references/remove.md).

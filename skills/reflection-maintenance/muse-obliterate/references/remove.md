@@ -86,6 +86,8 @@ Flatpak and Snap: stop the app, then let `uninstall` / `remove` handle the rest.
 Data, config, cache, state, profile dirs, trash entries, build tree, downloaded installers, and toolchains that did not exist before the task (check birth time — `~/.cargo`, `~/.rustup`, `~/.bun`, `~/.npm` often pre-exist; remove only the subpaths the build added).
 
 ```bash
+# Approval gate: only paths confirmed by the inventory. Snapshot non-regenerable data
+# first (cp -a or tar); rollback = restore the snapshot.
 rm -rf -- <dir>...
 rm -f -- <file>...
 ```
@@ -94,7 +96,11 @@ If a harness safety net blocks recursive `rm` under `$HOME`, use Python to remov
 
 ```bash
 python3 -c 'import shutil,sys
-for p in sys.argv[1:]: shutil.rmtree(p, ignore_errors=True)' <dir>...
+for p in sys.argv[1:]:
+    try: shutil.rmtree(p)
+    except FileNotFoundError: print(f"already absent: {p}")
+    except OSError as e:
+        print(f"FAILED {p}: {e}", file=sys.stderr); sys.exit(1)' <dir>...
 ```
 
 ### 5. Root removal — one command block
@@ -102,6 +108,8 @@ for p in sys.argv[1:]: shutil.rmtree(p, ignore_errors=True)' <dir>...
 You have no sudo password; hand the user one copy-paste block. Use `$SUDO` = `sudo` or `doas` (Alpine and Void often have no sudo).
 
 ```bash
+# Approval gate: show the exact package and paths, and keep the reinstall command
+# ready as the rollback. Never run this block unprompted.
 $SUDO <manager remove command> <pkg>          # pacman -Rns | apt-get purge+autoremove | dnf remove+autoremove | apk del | xbps-remove -R | zypper rm | emerge -C+--depclean
 $SUDO rm -f <orphan binaries> <desktop entries> <icons>
 $SUDO rm -rf <app lib/resource dirs>
