@@ -52,6 +52,9 @@ describe("muse doctor", () => {
       expect(report.harnesses.length).toBeGreaterThanOrEqual(2);
       expect(report.harnesses.every((harness) => harness.files === EXPECTED)).toBe(true);
       expect(report.expectedCommands).toBe(EXPECTED);
+      const posture = report.checks.find((check) => check.id === "audit-posture");
+      expect(posture?.ok).toBe(true);
+      expect(posture?.detail).toContain("standard 43");
     } finally {
       rmSync(join(home, ".."), { recursive: true, force: true });
     }

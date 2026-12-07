@@ -33,6 +33,7 @@ import {
   SUBMODE_ALIASES,
 } from "./export-commands";
 import { commandDestinations, expandHarnessPath, loadHarnessRegistry } from "./harness-registry";
+import { formatPrivilegeSummary, loadPrivilegeRegistry, summarizePrivileges } from "./skill-privileges";
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
 const OWNER_REPO = "harshsinghmp/muse-skills";
@@ -412,6 +413,13 @@ export function runDoctor(
   });
   const legacySummary = summarizeLegacyDrift(legacy, dryRun);
   checks.push({ id: "legacy-artifacts", ...legacySummary });
+
+  const privileges = summarizePrivileges(loadPrivilegeRegistry(REPO_ROOT));
+  checks.push({
+    id: "audit-posture",
+    ok: privileges.unclassified.length === 0,
+    detail: formatPrivilegeSummary(privileges),
+  });
 
   if (fixResult) checks.push({ id: "fix-applied", ...fixResult });
 
