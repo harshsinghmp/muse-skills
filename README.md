@@ -258,7 +258,7 @@ All 46 skills are available by default, but three carry first-class destructive 
 bun scripts/select-skills.ts standard --format install
 ```
 
-Install the full suite when you need schema migrations, cache purges, or complete application removal. Privilege levels, the Snyk/Socket audit-response mapping, and the `--bypass-audit` policy are documented in [`docs/SECURITY-POSTURE.md`](docs/SECURITY-POSTURE.md).
+Install the full suite when you need schema migrations, cache purges, or complete application removal. The privilege map (`scripts/skill-privileges.ts`) powers both the selection and the `muse doctor` posture summary; the levels, the Snyk/Socket audit-response mapping, and the `--bypass-audit` policy are documented in [`docs/SECURITY-POSTURE.md`](docs/SECURITY-POSTURE.md).
 
 ### Keeping a Device Current
 
