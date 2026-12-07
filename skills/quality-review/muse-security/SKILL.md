@@ -93,6 +93,18 @@ Only the resolved mode's reference is loaded — the rest stay on disk, saving t
 
 ---
 
+## Operational Safety
+
+Security work routinely touches production systems, credentials, and
+irreversible remediations. Before any destructive, remote-changing, or
+history-rewriting action, follow
+[secure operations](../../references/secure-operations.md)
+(`skills/references/secure-operations.md`): state the blast radius, dry-run,
+snapshot, get explicit approval, verify, and keep the rollback ready. Never echo
+a credential, even partially: print `[REDACTED] <sha256:8>`.
+
+---
+
 ## Procedure
 
 1. **Intake & Scope**: Determine the target scope (source code, container, Linux server fleet, or cloud perimeter).

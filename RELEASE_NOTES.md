@@ -1,3 +1,40 @@
+# 🏛️ Muse Skills v9.0.1 — Every Skill Carries the Safety Contract
+
+> **Patch release: a shared safety contract, an automated audit-posture guardrail, and a suite-wide sweep.** 1,000 automated tests across 87 files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## 🛠️ What Changed in v9.0.1
+
+### 🛡️ One safety contract for every skill
+- Added `skills/references/secure-operations.md`: an approval matrix (read-only → shared-history rewrite), the blast-radius → dry-run → snapshot → approval → verify → rollback protocol, secret-redaction rules, a third-party-input trust boundary, and the no-silent-failure rule. Every `SKILL.md` now links it from an `## Operational Safety` section. (#555, #556)
+
+### 🤖 The gate that keeps it honest
+- Added `check:audit-posture` (`scripts/check-audit-posture.ts`), wired into `bun run verify`. It fails on realistic token literals, unredacted or partially redacted secret output, destructive fenced commands without a nearby approval gate, and a missing Operational Safety section. (#555, #556)
+
+### 🧹 Pilot sweep and hardening
+- `muse-git`: destructive examples now carry approval, snapshot, and rollback lines; the secret scan fails closed instead of falling back to printing raw matches; branch and worktree cleanup no longer hides errors with `|| true` or `2>/dev/null`. (#555)
+- `muse-security`: `mcp-sanitizer.ts` prints only redacted digests for credential evidence, and the MCP token example is inert. `muse-obliterate` removal examples gate `rm -rf` behind approval and report Python deletion failures instead of ignoring them. (#555, #556)
+- Repointed 40 historical changelog links to their `muse-*` namespace paths; link integrity is now 100%. (#557)
+
+## 📊 Verification
+
+| Check | Result |
+| :--- | :--- |
+| Automated tests | 1,000 pass, 0 fail (87 files, 29,392 assertions) |
+| Audit-posture gate | clean across all 46 skills |
+| Link integrity | 845 links, 0 broken |
+| Secret scan | 0 findings |
+| Docs ledger | stamped for v9.0.1 |
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v9.0.0...v9.0.1
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
 # 🏛️ Muse Skills v9.0.0 — Uniform `muse-*` Namespace
 
 **Release date:** 2026-12-06 · **Channel:** stable · **Tag:** `v9.0.0`

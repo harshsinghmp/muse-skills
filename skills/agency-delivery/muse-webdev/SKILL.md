@@ -155,6 +155,17 @@ primary source; defaults here are fallbacks. Record which URLs were used.
 
 ---
 
+## Operational Safety
+
+Before any write, delete, remote, or history-rewriting action, follow the shared
+contract in [secure operations](../../references/secure-operations.md)
+(`skills/references/secure-operations.md`): state the blast radius, dry-run when
+possible, snapshot, get explicit approval, verify, and keep the rollback ready.
+Never echo a credential, even partially: print `[REDACTED] <sha256:8>`. Never hide
+a mutation failure with `|| true` or `2>/dev/null`.
+
+---
+
 ## Procedure
 
 1. **Intake.** detect the existing stack from the manifest and imports before proposing anything — the repo wins over preference every time.

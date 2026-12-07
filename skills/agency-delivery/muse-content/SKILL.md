@@ -126,6 +126,17 @@ Rule: no piece ships without a named reader, one action, and at least one verifi
 
 ---
 
+## Operational Safety
+
+Before any write, delete, remote, or history-rewriting action, follow the shared
+contract in [secure operations](../../references/secure-operations.md)
+(`skills/references/secure-operations.md`): state the blast radius, dry-run when
+possible, snapshot, get explicit approval, verify, and keep the rollback ready.
+Never echo a credential, even partially: print `[REDACTED] <sha256:8>`. Never hide
+a mutation failure with `|| true` or `2>/dev/null`.
+
+---
+
 ## Procedure
 
 1. **Intake.** identify the single reader, the one action the piece must drive, and the source facts available — before writing; content without a reader and a source is filler.

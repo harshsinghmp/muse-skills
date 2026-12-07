@@ -123,6 +123,17 @@ Loadable by topic; also routable as `/audit-<file>` commands (not separate route
 - [remediation-matrix.md](references/remediation-matrix.md)
 - [hygiene-rules.md](references/hygiene-rules.md)
 
+## Operational Safety
+
+Before any write, delete, remote, or history-rewriting action, follow the shared
+contract in [secure operations](../../references/secure-operations.md)
+(`skills/references/secure-operations.md`): state the blast radius, dry-run when
+possible, snapshot, get explicit approval, verify, and keep the rollback ready.
+Never echo a credential, even partially: print `[REDACTED] <sha256:8>`. Never hide
+a mutation failure with `|| true` or `2>/dev/null`.
+
+---
+
 ## Procedure
 
 ### 📶 Progress Reporting Protocol (applies to Steps 2–6)

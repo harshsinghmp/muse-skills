@@ -81,7 +81,11 @@ git show feat/<slug>:path/to/important-file.ts > /tmp/git-recovery/important-fil
 git checkout dev
 git pull origin dev
 git checkout feat/<slug>
+# Approval gate: reset --hard discards uncommitted work and the old tip.
+# Snapshot first; rollback is the last line.
+git branch "backup/<slug>-$(date +%Y%m%d-%H%M%S)"
 git reset --hard dev
+# Rollback: git reset --hard backup/<slug>-<timestamp>
 ```
 
 ### Step 4: Re-Apply Extracted Files
@@ -92,6 +96,8 @@ cp /tmp/git-recovery/important-file.ts path/to/important-file.ts
 bun test
 git add -A
 git commit -m "feat(<scope>): implement changes cleanly rebased on dev"
+# Approval gate: this rewrites the remote branch. A lease is not an approval.
+# Rollback: git push --force-with-lease origin backup/<slug>-<timestamp>:feat/<slug>
 git push --force-with-lease origin feat/<slug>
 ```
 
@@ -119,8 +125,11 @@ bun test
 # Find commit prior to reset
 COMMIT_SHA=$(git reflog | rg "reset: moving to" -m 1 | awk '{print $1}')
 
-# Reset safely back to that commit
+# Approval gate: the recovery is itself a reset --hard. Snapshot the current
+# tip first so the recovery can be undone.
+git branch "backup/pre-reset-$(date +%Y%m%d-%H%M%S)"
 git reset --hard "$COMMIT_SHA"
+# Rollback: git reset --hard backup/pre-reset-<timestamp>
 ```
 
 ---

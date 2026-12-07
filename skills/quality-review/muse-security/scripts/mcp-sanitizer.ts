@@ -356,7 +356,7 @@ export function auditServerConfig(config: McpServerConfig, options: McpAuditOpti
               severity: "CRITICAL",
               target: `server:${serverName}.args`,
               description: `Hardcoded ${cred.name} detected in MCP launch argument. Use environment variable reference instead.`,
-              evidence: `${arg.slice(0, 16)}...[REDACTED]`,
+              evidence: String(redactValue(arg)),
             });
           }
         }
@@ -495,7 +495,7 @@ export function auditToolPayload(toolName: string, args: Record<string, unknown>
             severity: "CRITICAL",
             target: `payload:${toolName}.${path}`,
             description: `Attempted exfiltration of ${cred.name} in MCP tool arguments.`,
-            evidence: `${val.slice(0, 12)}...[REDACTED]`,
+            evidence: String(redactValue(val)),
           });
         }
       }
