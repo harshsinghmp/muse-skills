@@ -1,3 +1,31 @@
+# 🏛️ Muse Skills v9.1.0 — <one line for humans>
+
+> **<Patch|Minor> release: <what changed and why it matters>.** <N> automated tests. <F> test files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## 🛠️ What Changed in v9.1.0
+
+- **publish privilege levels and a standard selection (#559)** (`ed51d58`, feat(audit-posture)): see the CHANGELOG entry for the detailed evidence.
+- **bump @biomejs/biome from 2.6.10 to 2.6.11 (#563)** (`7605df4`, chore(deps)): see the CHANGELOG entry for the detailed evidence.
+
+## 📊 Verification
+
+| Metric | v9.0.1 | v9.1.0 |
+|:---|:---|:---|
+| Automated Tests | <n> | **<n>** |
+| Test Files | <n> | **<n>** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v9.0.1...v9.1.0
+
 # 🏛️ Muse Skills v9.0.1 — Every Skill Carries the Safety Contract
 
 > **Patch release: a shared safety contract, an automated audit-posture guardrail, and a suite-wide sweep.** 1,000 automated tests across 87 files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.

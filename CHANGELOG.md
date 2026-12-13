@@ -4,9 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [9.1.0] - 2026-12-13
+
 ### Added
 
 - **Privilege levels and a standard selection** (`skills.json`, `scripts/skill-privileges.ts`): every skill carries one of `read-only`, `local-write`, `remote-write`, or `destructive` (46 classified, 3 destructive), and the new `standard` selection resolves `all-except:destructive` through `scripts/select-skills.ts`. `muse doctor` prints the posture summary, and `docs/SECURITY-POSTURE.md` maps the levels and Snyk/Socket finding IDs to mitigations.
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v9.0.1...v9.1.0
 
 ## [9.0.1] - 2026-12-07
 
