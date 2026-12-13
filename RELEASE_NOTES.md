@@ -1,20 +1,29 @@
-# 🏛️ Muse Skills v9.1.0 — <one line for humans>
+# 🏛️ Muse Skills v9.1.0 — Capability Ratings and a Safer Default Install
 
-> **<Patch|Minor> release: <what changed and why it matters>.** <N> automated tests. <F> test files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.
+> **Minor release: every skill now declares a privilege level, the recommended `standard` selection skips first-class destructive skills, and the device doctor reports the posture.** 1,005 automated tests across 88 files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.
 
 ---
 
 ## 🛠️ What Changed in v9.1.0
 
-- **publish privilege levels and a standard selection (#559)** (`ed51d58`, feat(audit-posture)): see the CHANGELOG entry for the detailed evidence.
-- **bump @biomejs/biome from 2.6.10 to 2.6.11 (#563)** (`7605df4`, chore(deps)): see the CHANGELOG entry for the detailed evidence.
+### 🛡️ Capability ratings for all 46 skills
+- `skills.json` now maps every skill to `read-only`, `local-write`, `remote-write`, or `destructive` (1 / 28 / 14 / 3). The rubric and the Snyk/Socket finding mapping are published in `docs/SECURITY-POSTURE.md`. (#559)
+
+### 📦 A safer default selection
+- The new `standard` selection resolves `all-except:destructive` through `scripts/select-skills.ts`, so `muse-database`, `muse-clean-system-cache`, and `muse-obliterate` are opt-in. The resolver also supports direct `privilege:<level>` bundles. (#559)
+
+### 🩺 Doctor reports the posture
+- `muse doctor` prints the level counts and the standard bundle size, and fails when a skill has no valid privilege level. `scripts/skill-privileges.ts` is the shared reader. (#559)
+
+### 🧰 Tooling
+- `@biomejs/biome` 2.6.10 → 2.6.11 with the matching schema; the new formatter reflowed two union-type declarations. (#563)
 
 ## 📊 Verification
 
 | Metric | v9.0.1 | v9.1.0 |
 |:---|:---|:---|
-| Automated Tests | <n> | **<n>** |
-| Test Files | <n> | **<n>** |
+| Automated Tests | 1,000 | **1,005** |
+| Test Files | 87 | **88** |
 | Test Failures | 0 | **0** |
 | Secret Leaks | 0 | **0** |
 
