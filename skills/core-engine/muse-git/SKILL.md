@@ -512,6 +512,7 @@ mint a reviewer-facing branch with only code commits so the PR diff stays clean.
    ```bash
    gh issue close <issue-id> --comment "Resolved and released in vX.Y.Z."
    ```
+5. **Post-merge workspace sweep**: remove regenerable build/test/scratch leftovers with explicit paths only (never `git clean -fdx`) and record the reclaimed space in the run report. The approval gate in [secure operations](../../references/secure-operations.md) applies.
 *(For worktree audit taxonomy before deleting anything, see [Worktree Parallel Lanes](references/worktree-parallel-lanes.md) § Worktree Audit.)*
 
 ---

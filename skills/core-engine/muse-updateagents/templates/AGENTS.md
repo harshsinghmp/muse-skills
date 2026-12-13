@@ -17,7 +17,7 @@ Agent execution resolves context through a two-tier cascade: **local project sco
 
 ## Rules for Every Task
 
-Each rule is the binding headline; the linked standard carries the full procedure. Rules 7, 12 and 17 have no dedicated standard and are stated in full here.
+Each rule is the binding headline; the linked standard carries the full procedure. Rules 7, 12 and 18 have no dedicated standard and are stated in full here.
 
 1. **Context**: Start responses with `[Context: ~X% used]`; at 70%, ask before compaction. Byte-cap large command output.
 2. **Secrets**: Never print, echo, log or commit credentials; don't ingest whole `.env` files when names suffice. Run configured SecretScan before finalizing.
@@ -34,9 +34,10 @@ Each rule is the binding headline; the linked standard carries the full procedur
 13. **Legacy-write promotion**: Never write foreign-harness instruction files (`CLAUDE.md`, `GEMINI.md`, `CODEX.md`, `.cursorrules`, `.windsurfrules`, `.cursor/rules/*.mdc`, `.github/copilot-instructions.md`). Intercept via `updateagents --promote <path>`; regenerate IDE artifacts only via `updateagents --sync-ide`, never by hand. Full rule: [`dox-hierarchy.md`](./.agents/standards/dox-hierarchy.md) §2.
 14. **Harness independence & install paths**: Default to global-standard layout first — project `.agents/` then `~/.agents/`. If an opt-in harness follows the `.agents` and `AGENTS.md` standard, do not create its own files; have it follow the DOX engine directly. Harness-specific paths (`.claude/`, `.cursor/`, `~/.claude/settings.json`, etc.) are explicit opt-in only, never a default install path. Full rule: [`execution-kernel.md`](./.agents/standards/execution-kernel.md) §13.
 15. **Landing Gate (core invariant)**: A commit is not a delivery. Work is LANDED only when reachable from the integration branch on the remote; until then it is LOCAL. The words landed/shipped/merged/released/deployed/"verified on <branch>" may be used ONLY after the gate exits 0. Verdicts: LANDED/LOCAL, REVIEWABLE/NOT REVIEWABLE (never "NOT LANDED"). Gate: `bun run check:landed`. Full standard: [`landing-gate.md`](./.agents/standards/landing-gate.md).
-16. **Test-Failure Audit (core invariant)**: When the same failure signature fails on two or more consecutive runs, stop editing and self-audit your own outputs before fixing the root cause and re-running the full suite. Verdicts: SELF-AUDIT COMPLETE / SELF-AUDIT PENDING. Full rule: [`test-failure-audit.md`](./.agents/standards/test-failure-audit.md).
-17. **Session Report**: User-facing work ends with a technical report, a **Layman Report** appendix, and a **Next 3** block after the Layman Report for highly technical work. See the Session Report Protocol below.
-18. **Clean root & internal agent state**: Prefer no harness dir or instruction file at the project root; if required, keep a minimal opt-in adapter and consolidate the rest under `.agents/<category>/`. `.agents/`, `.memory/`, harness dirs and transcripts are internal-only — install local excludes with `updateagents --install-excludes`, never commit them. Use `updateagents --hygiene` and `--hygiene --consolidate`; never move the running harness. Full rule: [`execution-kernel.md`](./.agents/standards/execution-kernel.md) §13.3.
+16. **Post-Merge & Post-Release Cleanup (core invariant)**: After every successful merge to {{integration_branch}} (once the Landing Gate passes) and every release cut on {{production_branch}}, sweep regenerable build/test/scratch leftovers with explicit paths and record the reclaimed space. Never `git clean -fdx`; never touch source, tracked files, `.memory/**`, durable `.agents/` docs, secrets, or anything a live process or global install depends on. The Destructive Command Gate applies. Full rule: [`workspace-cleanup.md`](./.agents/standards/workspace-cleanup.md).
+17. **Test-Failure Audit (core invariant)**: When the same failure signature fails on two or more consecutive runs, stop editing and self-audit your own outputs before fixing the root cause and re-running the full suite. Verdicts: SELF-AUDIT COMPLETE / SELF-AUDIT PENDING. Full rule: [`test-failure-audit.md`](./.agents/standards/test-failure-audit.md).
+18. **Session Report**: User-facing work ends with a technical report, a **Layman Report** appendix, and a **Next 3** block after the Layman Report for highly technical work. See the Session Report Protocol below.
+19. **Clean root & internal agent state**: Prefer no harness dir or instruction file at the project root; if required, keep a minimal opt-in adapter and consolidate the rest under `.agents/<category>/`. `.agents/`, `.memory/`, harness dirs and transcripts are internal-only — install local excludes with `updateagents --install-excludes`, never commit them. Use `updateagents --hygiene` and `--hygiene --consolidate`; never move the running harness. Full rule: [`execution-kernel.md`](./.agents/standards/execution-kernel.md) §13.3.
 
 ## Session Report Protocol
 
@@ -58,6 +59,7 @@ Read every **Always required** standard before work, plus any **Required when de
 - [Development Workflows](./.agents/standards/workflows.md)
 - [Instruction Hierarchy](./.agents/standards/dox-hierarchy.md)
 - [Landing Gate](./.agents/standards/landing-gate.md)
+- [Workspace Cleanup](./.agents/standards/workspace-cleanup.md)
 - [Test-Failure Audit](./.agents/standards/test-failure-audit.md)
 - [Language Policy](./.agents/standards/language-policy.md)
 - [Context, Memory &amp; Identity](./.agents/standards/memory-context.md)

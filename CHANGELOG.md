@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Post-merge workspace cleanup in the DOX templates** (`muse-updateagents`): scaffolded projects inherit a new `workspace-cleanup.md` standard plus the `AGENTS.md` invariant, a `git-workflow.md` section, a Phase 5 workflow bullet, and a closeout checklist step, so regenerable build/test/scratch leftovers are swept after every merge and release without touching source, tracked files, memory, durable docs, or live-process state. `muse-git` Phase 11 runs the same sweep after branch and worktree teardown.
+
 ## [9.1.0] - 2026-12-13
 
 ### Added
