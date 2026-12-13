@@ -41,10 +41,11 @@ describe("🏛️ Agent Engine & Multi-Skill Synergy", () => {
       expect(existsSync(join(UPDATEAGENTS_TEMPLATES, "Client-Intake/00-Intake-Brief.md"))).toBe(true);
     });
 
-    it("updateagents/templates contains all 22 modular standards including backend-wordpress.md, landing-gate.md, and test-failure-audit.md", () => {
+    it("updateagents/templates contains all 23 modular standards including backend-wordpress.md, landing-gate.md, and workspace-cleanup.md", () => {
       const standardsDir = join(UPDATEAGENTS_TEMPLATES, ".agents/standards");
       const files = readdirSync(standardsDir);
-      expect(files.length).toBe(22);
+      expect(files.length).toBe(23);
+      expect(files).toContain("workspace-cleanup.md");
       expect(files).toContain("test-failure-audit.md");
       expect(files).toContain("backend-wordpress.md");
       expect(files).toContain("backend-workers-hono.md");
@@ -103,7 +104,7 @@ describe("🏛️ Agent Engine & Multi-Skill Synergy", () => {
         "Initializing Agent Governance & Progressive Disclosure DOX (from updateagents/templates)",
       );
       expect(res.stdout).toContain("Archetype:          WORDPRESS");
-      expect(res.stdout).toContain("Synced: ./.agents/standards/ (22 standards, including WordPress)");
+      expect(res.stdout).toContain("Synced: ./.agents/standards/ (23 standards, including WordPress)");
     });
 
     it("supports 1-Click Agency Presets (powerhouse, visual, instatic, mobile, atomic-payload)", () => {

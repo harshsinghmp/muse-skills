@@ -102,3 +102,11 @@ All releases and git tags follow strict `vX.Y.Z` semantic versioning:
 - In `<owner>/<repo>#<ref>` package syntax, `#<ref>` is a Git reference. Keep repository/install targets clean (for example, `npx skills add <owner>/<repo>`); never append or publish raw commit SHAs or arbitrary branch refs.
 - Installers may run `git clone --depth 1 --branch <ref>`; a commit SHA is not a remote branch and fails with `fatal: Remote branch <sha> not found`. Add a ref only when required, and use a valid branch or tag.
 - For package tools that accept an explicit version/tag, use `@latest` only when latest is explicitly requested. Otherwise omit redundant version arguments.
+
+---
+
+## 6. Post-Merge & Post-Release Workspace Cleanup
+
+After every successful merge to `{{integration_branch}}` (once the Landing Gate passes) and after every release cut on `{{production_branch}}`, run the workspace cleanup sweep before closeout: remove only regenerable build/test/scratch leftovers with explicit paths, record the reclaimed space, and leave source, tracked files, `.memory/**`, durable `.agents/` docs, secrets, and anything a live process depends on untouched. The Destructive Command Gate applies; never use `git clean -fdx`.
+
+Full contract: [Workspace Cleanup](./workspace-cleanup.md).
