@@ -1,3 +1,31 @@
+# 🏛️ Muse Skills v9.1.1 — <one line for humans>
+
+> **<Patch|Minor> release: <what changed and why it matters>.** <N> automated tests. <F> test files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## 🛠️ What Changed in v9.1.1
+
+- **port post-merge workspace cleanup into templates (#565)** (`6fe623a`, feat(dox)): see the CHANGELOG entry for the detailed evidence.
+- **gate clean-pr cleanup and redact exposure scans (#566)** (`c163fc3`, fix(audit-posture)): see the CHANGELOG entry for the detailed evidence.
+
+## 📊 Verification
+
+| Metric | v9.1.0 | v9.1.1 |
+|:---|:---|:---|
+| Automated Tests | <n> | **<n>** |
+| Test Files | <n> | **<n>** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v9.1.0...v9.1.1
+
 # 🏛️ Muse Skills v9.1.0 — Capability Ratings and a Safer Default Install
 
 > **Minor release: every skill now declares a privilege level, the recommended `standard` selection skips first-class destructive skills, and the device doctor reports the posture.** 1,005 automated tests across 88 files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.
