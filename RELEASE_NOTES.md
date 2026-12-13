@@ -1,20 +1,26 @@
-# 🏛️ Muse Skills v9.1.1 — <one line for humans>
+# 🏛️ Muse Skills v9.1.1 — Safety Gates and Redacted Secret Scans
 
-> **<Patch|Minor> release: <what changed and why it matters>.** <N> automated tests. <F> test files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.
+> **Patch release: audit-posture hardening plus post-merge cleanup guidance.** 1,005 automated tests. 88 test files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.
 
 ---
 
 ## 🛠️ What Changed in v9.1.1
 
-- **port post-merge workspace cleanup into templates (#565)** (`6fe623a`, feat(dox)): see the CHANGELOG entry for the detailed evidence.
-- **gate clean-pr cleanup and redact exposure scans (#566)** (`c163fc3`, fix(audit-posture)): see the CHANGELOG entry for the detailed evidence.
+### 🔒 Audit-posture hardening
+- **Clean-PR branch** (`muse-git`): requires a clean working tree and explicit approval, stops on a failed cherry-pick instead of falling back to `--skip`, and keeps the branch for recovery.
+- **Exposure audit** (`muse-git`): the fail-closed secret scan runs first; manual diff/history commands mask token-shaped matches and print key markers without values.
+- **Placeholder detection** (`muse-security`): a marker such as `EXAMPLE` only exempts low-entropy values, so a random-looking token is still reported.
+- Token-shaped test fixtures are runtime-constructed, and `mode-signals.json` is regenerated.
+
+### 🧹 Post-merge cleanup in the DOX templates
+- Scaffolded projects inherit `workspace-cleanup.md` plus the `AGENTS.md` invariant, and `muse-git` Phase 11 sweeps regenerable leftovers after branch/worktree teardown.
 
 ## 📊 Verification
 
 | Metric | v9.1.0 | v9.1.1 |
 |:---|:---|:---|
-| Automated Tests | <n> | **<n>** |
-| Test Files | <n> | **<n>** |
+| Automated Tests | 1,005 | **1,005** |
+| Test Files | 88 | **88** |
 | Test Failures | 0 | **0** |
 | Secret Leaks | 0 | **0** |
 
