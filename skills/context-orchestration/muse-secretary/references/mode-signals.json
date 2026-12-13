@@ -306,9 +306,9 @@
         "It fails when .agents/, .memory/, harness dirs, transcripts, or agent instruction files…",
         "Use updateagents --install-excludes to keep them in .git/info/exclude without exposing…",
         "1. Quick Audit Protocol",
-        "Run before every commit and push:",
-        "git diff --cached | rg -i \"sk-[a-zA-Z0-9]{20,}|ghp[a-zA-Z0-9]{20,}|bearer…",
-        "git status --porcelain | rg \"\\.env|\\.pem|\\.key|idrsa|credentials\""
+        "Run before every commit and push.",
+        "Prefer the fail-closed scanner: it prints only",
+        "[REDACTED] <fingerprint>, never the credential itself."
       ],
       "text": "Playbook for identifying accidentally committed credentials, private keys, tokens, `.env` files, and cleaning git commit trees before pushing. > **Internal agent state**: add `updateagents --hygiene --check-public` to the pre-push audit. It fails when `.agents/`, `.memory/`, harness dirs, transcripts, or agent instruction files are tracked. Use `updateagents --install-excludes` to keep them in `.git/info/exclude` wit"
     },
