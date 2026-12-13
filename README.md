@@ -7,7 +7,7 @@
 **Production-grade skills for AI coding agents. Turn any coding assistant into an autonomous senior engineering team and full-service digital agency with persistent context, automated verification gates, and zero external dependencies.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/Version-9.0.1-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
+[![Version](https://img.shields.io/badge/Version-9.1.0-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
 [![Skills Count](https://img.shields.io/badge/Skills-46%20Available-purple.svg?style=for-the-badge)](#-complete-skill-catalog)
 [![Tests Passing](https://img.shields.io/badge/Tests-CI%20Green%20Required-brightgreen.svg?style=for-the-badge)](.github/workflows/ci.yml)
 [![Runtime Compatibility](https://img.shields.io/badge/Compatible%20With-OpenCode%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Hermes-orange.svg?style=for-the-badge)](#-runtime-compatibility)
@@ -19,7 +19,7 @@
 npx skills add harshsinghmp/muse-skills
 
 # 🚀 Option B: Instant Remote Setup (46 Skills + 464 Slash Commands Per Harness — No Clone Needed)
-curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v9.0.1/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v9.1.0/scripts/install.sh | bash
 
 # 🛠️ Option C: Manual Setup (From Source)
 git clone https://github.com/harshsinghmp/muse-skills.git && cd muse-skills && bun run setup
@@ -249,6 +249,16 @@ Or install scoped specifically to your current project:
 ```bash
 npx skills add harshsinghmp/muse-skills --scope project
 ```
+
+### Standard vs. Full Selection
+
+All 46 skills are available by default, but three carry first-class destructive modes: `muse-database`, `muse-clean-system-cache`, and `muse-obliterate`. The `standard` selection covers the other 43:
+
+```bash
+bun scripts/select-skills.ts standard --format install
+```
+
+Install the full suite when you need schema migrations, cache purges, or complete application removal. The privilege map (`scripts/skill-privileges.ts`) powers both the selection and the `muse doctor` posture summary; the levels, the Snyk/Socket audit-response mapping, and the `--bypass-audit` policy are documented in [`docs/SECURITY-POSTURE.md`](docs/SECURITY-POSTURE.md).
 
 ### Keeping a Device Current
 

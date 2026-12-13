@@ -2,12 +2,14 @@
 /**
  * select-skills.ts — resolve a named selection into a concrete skill list.
  *
- * skills.json carries three selection primitives:
+ * skills.json carries four selection primitives:
  *   - per-skill `scope`: "global" (agent-level, install once, works in any
  *     workspace: continuity, orchestration, personal workflow, maintenance)
  *     or "local" (per-project: docs, git lifecycle, review, design, audits)
  *   - top-level `categories[]`: the five divisions
- *   - top-level `selections{}`: named bundles resolving to scope:/category:/names:
+ *   - top-level `privileges{}`: one capability level per skill
+ *   - top-level `selections{}`: named bundles resolving to
+ *     scope:/category:/privilege:/all-except:/names:
  *
  * Usage:
  *   bun scripts/select-skills.ts list                      # all named selections
@@ -52,6 +54,7 @@ interface SkillReg {
   skills?: Array<{ scope?: string; category?: string; name?: string; aliases?: string[] }>;
   selections?: Record<string, { resolve?: string }>;
   categories?: Array<{ id: string }>;
+  privileges?: Record<string, string>;
 }
 
 function resolveSkillIdentifier(
@@ -82,6 +85,10 @@ function resolveSelection(reg: SkillReg, sel: string, renames: Record<string, st
     const [kind, arg] = [rule.slice(0, rule.indexOf(":")), rule.slice(rule.indexOf(":") + 1)];
     if (kind === "scope") return skills.filter((s) => s.scope === arg).map((s) => s.name ?? "");
     if (kind === "category") return skills.filter((s) => s.category === arg).map((s) => s.name ?? "");
+    if (kind === "privilege")
+      return skills.filter((s) => reg.privileges?.[s.name ?? ""] === arg).map((s) => s.name ?? "");
+    if (kind === "all-except")
+      return skills.filter((s) => reg.privileges?.[s.name ?? ""] !== arg).map((s) => s.name ?? "");
     if (kind === "names")
       return arg
         .split(",")
