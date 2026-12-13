@@ -1070,14 +1070,7 @@ export function detectActiveHarness(): ActiveHarness | null {
 }
 
 export type HygieneAction =
-  | "CONSOLIDATE"
-  | "PROMOTE"
-  | "ARCHIVE"
-  | "PURGE"
-  | "KEEP_ADAPTER"
-  | "SKIPPED_ACTIVE"
-  | "IGNORE_ONLY"
-  | "SKIP_SYMLINK";
+  "CONSOLIDATE" | "PROMOTE" | "ARCHIVE" | "PURGE" | "KEEP_ADAPTER" | "SKIPPED_ACTIVE" | "IGNORE_ONLY" | "SKIP_SYMLINK";
 
 export interface HygieneFinding {
   path: string;
