@@ -354,15 +354,24 @@ mint a reviewer-facing branch with only code commits so the PR diff stays clean.
    Source: `tomascortereal/claude-code-setup` `gsd-pr-branch` (same shape in
    `open-gsd/gsd-core`), raw SKILL.md fetched per lane-a-skillshub-remainder.md
    #11; enrich-only, no new skill or mode.
+
+   **Approval gate:** this rewrites a disposable branch. Get explicit approval,
+   require a clean working tree (never discard uncommitted edits silently), and
+   keep the full branch as the build record. If anything fails, stop and keep
+   the `-pr` branch for recovery; never skip the commit.
    ```bash
+   set -euo pipefail
+   if [ -n "$(git status --porcelain)" ]; then
+     echo "Working tree is dirty. Snapshot first: git stash push -u -m clean-pr-snapshot"; exit 1
+   fi
    git checkout -b feat/<issue-id>-<slug>-pr <base>
    git log --reverse --format=%H <base>..feat/<issue-id>-<slug> | while read c; do
-     git cherry-pick -n "$c"                                  # stage each commit
+     git cherry-pick -n "$c" || { echo "cherry-pick failed: $c (branch kept for recovery)"; exit 1; }
      if [ -d .planning ]; then
        git reset -q HEAD -- '.planning'                       # disposable -pr branch only
-       git checkout -q -- '.planning'                         # discard GSD scaffolding edits
+       git checkout -q -- '.planning'                         # drop GSD scaffolding from this branch
      fi
-     git commit -C "$c" --allow-empty --allow-empty-message || git cherry-pick --skip
+     git commit -C "$c" --allow-empty --allow-empty-message || { echo "commit failed: $c"; exit 1; }
    done
    ```
    Open (or retarget) the PR from the `-pr` branch; keep the full branch as the

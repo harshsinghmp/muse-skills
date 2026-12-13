@@ -9,20 +9,37 @@ Playbook for identifying accidentally committed credentials, private keys, token
 ## 1. Quick Audit Protocol
 
 ### A. Pre-Commit / Pre-Push Secret Check
-Run before every commit and push:
+Run before every commit and push. Prefer the fail-closed scanner: it prints only
+`[REDACTED] <fingerprint>`, never the credential itself.
 ```bash
-# Search uncommitted tracked and untracked changes for secret patterns
-git diff --cached | rg -i "sk-[a-zA-Z0-9]{20,}|ghp_[a-zA-Z0-9]{20,}|bearer [a-zA-Z0-9_\-\.]{20,}|password\s*[:=]|secret\s*[:=]"
-
-# Check for accidentally staged .env or secret files
-git status --porcelain | rg "\.env|\.pem|\.key|id_rsa|credentials"
+bun scripts/secret-scan.ts .
 ```
 
-### B. Audit Entire Commit History (Git Log Secret Scan)
-Scan recent commit diffs for leaked credentials:
+If you must inspect a diff manually, print only the pattern shape and mask the
+value. Never echo a full match:
 ```bash
-# Scan last 50 commits
-git log -p -n 50 | rg -i "api[_-]?key|secret|token|password|sk-[a-zA-Z0-9]{20,}"
+# Mask everything except the first/last 4 characters of each token-shaped match.
+git diff --cached | rg -o -i "sk-[a-zA-Z0-9]{20,}|ghp_[a-zA-Z0-9]{20,}|bearer [a-zA-Z0-9_\-\.]{20,}" \
+  | sed -E 's/^(.{4}).*(.{4})$/\1…[REDACTED]…\2/'
+
+# Key markers only: rg -o prints "password=" / "secret:" and never the value.
+git diff --cached | rg -o -i "(password|secret|token|api[_-]?key)\s*[:=]"
+
+# Check for accidentally staged .env or secret files.
+git status --porcelain | rg "\.env|\.pem|\.key|id_rsa|credentials"
+```
+> Never paste raw scan output into a PR, issue, chat, or log. Use the redacted
+> fingerprint to discuss a finding, and rotate the credential first (section 2).
+
+### B. Audit Entire Commit History (Git Log Secret Scan)
+Scan recent commit diffs for leaked credentials without printing them:
+```bash
+# Scan last 50 commits; mask token-shaped matches.
+git log -p -n 50 | rg -o -i "sk-[a-zA-Z0-9]{20,}|ghp_[a-zA-Z0-9]{20,}" \
+  | sed -E 's/^(.{4}).*(.{4})$/\1…[REDACTED]…\2/'
+
+# Key markers only.
+git log -p -n 50 | rg -o -i "(api[_-]?key|token|password|secret)\s*[:=]"
 ```
 
 ---

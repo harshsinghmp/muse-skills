@@ -161,9 +161,35 @@ export function redactSecret(secret: string): string {
   return `[REDACTED] ${digest}`;
 }
 
+function shannonEntropy(value: string): number {
+  if (value.length === 0) return 0;
+  const counts = new Map<string, number>();
+  for (const ch of value) counts.set(ch, (counts.get(ch) ?? 0) + 1);
+  let entropy = 0;
+  for (const count of counts.values()) {
+    const p = count / value.length;
+    entropy -= p * Math.log2(p);
+  }
+  return entropy;
+}
+
+/**
+ * Highest entropy of any alphanumeric run long enough to be a real token.
+ * A placeholder marker must not excuse a random run: `ghp_EXAMPLE_<random>`
+ * is a real credential wearing a fake label.
+ */
+function maxRandomSegmentEntropy(value: string): number {
+  let max = 0;
+  for (const run of value.match(/[A-Za-z0-9]+/g) ?? []) {
+    if (run.length < 16) continue;
+    max = Math.max(max, shannonEntropy(run));
+  }
+  return max;
+}
+
 export function isPlaceholderCredential(val: string): boolean {
   const upper = val.toUpperCase();
-  if (
+  const marked =
     upper.includes("EXAMPLE") ||
     upper.includes("PLACEHOLDER") ||
     upper.includes("DUMMY") ||
@@ -174,11 +200,11 @@ export function isPlaceholderCredential(val: string): boolean {
     upper.includes("${") ||
     upper.includes("USER:PASSWORD@LOCALHOST") ||
     upper.includes("POSTGRES:POSTGRES@LOCALHOST") ||
-    upper.includes("ROOT:ROOT@LOCALHOST")
-  ) {
-    return true;
-  }
-  return false;
+    upper.includes("ROOT:ROOT@LOCALHOST");
+  if (!marked) return false;
+  // A marker alone is not proof. Exempt only when no long segment looks random;
+  // a high-entropy run is reported even when the value contains "EXAMPLE".
+  return maxRandomSegmentEntropy(val) < 3.5;
 }
 
 function isExcludedLine(line: string): boolean {

@@ -105,7 +105,9 @@ describe("Skill Extraction Helper (extract-skill)", () => {
     expect(pathFail.message).toContain("Hardcoded Linux home directory detected");
 
     // Hardcoded secret
-    const secretFail = checkGeneralizationGate(["Connect using key sk-ant-api03-EXAMPLE-abcdef1234567890"]);
+    const secretFail = checkGeneralizationGate([
+      `Connect using key ${["sk", "ant", "api03", "EXAMPLE", "abcdef1234567890"].join("-")}`,
+    ]);
     expect(secretFail.ok).toBe(false);
     expect(secretFail.message).toContain("Potential credential/secret detected");
 

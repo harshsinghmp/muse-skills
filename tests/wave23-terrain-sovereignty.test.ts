@@ -105,6 +105,9 @@ describe("🛡️ Wave 23 Terrain Engine & Absolute Sovereignty Test Suite", () 
       expect(isPlaceholderCredential("sk-proj-YOUR_ACTUAL_API_KEY")).toBe(true);
       expect(isPlaceholderCredential(`postgres://${"prod_admin"}:RealP@ssword123@10.0.0.5:5432/app`)).toBe(false);
       expect(isPlaceholderCredential(["sk", "proj", "abc123456789012345678901234567890"].join("-"))).toBe(false);
+      // A marker must not excuse a random-looking run: a real token can contain "EXAMPLE".
+      expect(isPlaceholderCredential(["ghp", "EXAMPLE", "aB3xK9mQ2rT7vW1zN5pL8cD4fG6hJ0kS"].join("_"))).toBe(false);
+      expect(isPlaceholderCredential(["ghp", "EXAMPLE", "x".repeat(28)].join("_"))).toBe(true);
     });
   });
 
