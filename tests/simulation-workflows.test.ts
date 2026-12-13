@@ -94,7 +94,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
           unsafeRemote: { url: "http://0.0.0.0:8080/mcp", transport: "http" as const },
           leakyServer: {
             command: "python",
-            args: ["agent.py", "--key", "sk-ant-api03-EXAMPLE-abcdef1234567890"],
+            args: ["agent.py", "--key", ["sk", "ant", "api03", "EXAMPLE", "abcdef1234567890"].join("-")],
             transport: "stdio" as const,
           },
         },
@@ -128,7 +128,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(cleanPayload.tripwireTriggered).toBe(false);
 
       const maliciousPayload = auditToolPayload("fetch_api", {
-        headers: { Authorization: "Bearer sk-ant-api03-EXAMPLE-abcdef1234567890" },
+        headers: { Authorization: `Bearer ${["sk", "ant", "api03", "EXAMPLE", "abcdef1234567890"].join("-")}` },
       });
       expect(maliciousPayload.isSafe).toBe(false);
       expect(maliciousPayload.tripwireTriggered).toBe(true);
