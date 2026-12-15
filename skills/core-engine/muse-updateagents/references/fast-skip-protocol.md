@@ -59,7 +59,7 @@ FAIL=0
 { [ -d "docs" ] || [ -d ".agents/context" ]; } && ((PASS++)) || ((FAIL++))
 
 # 12. Secret Hygiene
-[ -f ".gitignore" ] && (rg -q "^\.e\[n\]v" .gitignore 2>/dev/null || grep -qE "^\.e\[n\]v" .gitignore) && [ -f ".env.example" ] && ((PASS++)) || ((FAIL++))
+[ -f ".gitignore" ] && (rga -q "^\.e\[n\]v" .gitignore 2>/dev/null || rg -q "^\.e\[n\]v" .gitignore 2>/dev/null || grep -qE "^\.e\[n\]v" .gitignore) && [ -f ".env.example" ] && ((PASS++)) || ((FAIL++))
 
 # 13. Working Artifacts Container
 [ -f ".agents/artifacts/README.md" ] && ((PASS++)) || ((FAIL++))

@@ -1,8 +1,12 @@
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import {
   checkModernToolsAvailability,
   MODERN_TOOL_PAIRS,
 } from "../skills/core-engine/muse-updateagents/scripts/tool-audit";
+
+const REPO_ROOT = join(__dirname, "..");
 
 describe("updateagents tool-audit: modern CLI inventory", () => {
   test("declares no duplicate tools", () => {
@@ -50,5 +54,35 @@ describe("updateagents tool-audit: modern CLI inventory", () => {
       expect(tool.trim().length).toBeGreaterThan(0);
     }
     expect(installed.length + missing.length).toBe(MODERN_TOOL_PAIRS.length);
+  });
+
+  test("prioritizes rga -> rg, fd, and eza -> lsd in inventory and DOX templates", () => {
+    const tools = MODERN_TOOL_PAIRS.map(([tool]) => tool);
+    expect(tools).toContain("rga");
+    expect(tools).toContain("rg");
+    expect(tools).toContain("fd");
+    expect(tools).toContain("eza");
+    expect(tools).toContain("lsd");
+    expect(tools.indexOf("rga")).toBeLessThan(tools.indexOf("rg"));
+    expect(tools.indexOf("eza")).toBeLessThan(tools.indexOf("lsd"));
+
+    const kernel = readFileSync(
+      join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates/.agents/standards/execution-kernel.md"),
+      "utf8",
+    );
+    expect(kernel).toContain("ripgrep-all");
+    expect(kernel).toContain("rga");
+    expect(kernel).toContain("fd");
+    expect(kernel).toContain("eza` (first when installed)");
+    expect(kernel).toContain("lsd");
+
+    const agentsTemplate = readFileSync(
+      join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates/AGENTS.md"),
+      "utf8",
+    );
+    expect(agentsTemplate).toContain("rga");
+    expect(agentsTemplate).toContain("fd");
+    expect(agentsTemplate).toContain("eza");
+    expect(agentsTemplate).toContain("lsd");
   });
 });

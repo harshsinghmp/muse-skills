@@ -12,7 +12,7 @@
 | **Rogue Package Installation** | Casually running `npm install <pkg>` for minor utilities that modern runtimes provide natively. | All dependencies must be listed in `stack.md` allowlist. Never install Axios, Lodash, or Moment. |
 | **Silent Error Swallowing** | Using empty `catch {}` blocks or returning default mocks when APIs fail. | Fail fast and loud. Log structured error details and exit cleanly with diagnostic codes. |
 | **Synthetic Artifact Leakage** | Leaving proprietary IDE markers (`ORCA_RICH_MD`, Cursor, Windsurf wrappers) in commits. | Always unwrap and decode to raw markdown; backtick template tokens (`<issue-id>`). |
-| **Context Window Overload** | Ingesting massive directories or entire logs into LLM context instead of surgical lookups. | Use targeted tools (`rg`, `fd`, `jq`) to extract minimal verifiable evidence. |
+| **Context Window Overload** | Ingesting massive directories or entire logs into LLM context instead of surgical lookups. | Use targeted tools (`rga`/`rg`, `fd`, `jq`) to extract minimal verifiable evidence. |
 
 ---
 

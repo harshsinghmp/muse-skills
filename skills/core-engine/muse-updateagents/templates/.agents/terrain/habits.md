@@ -23,6 +23,6 @@
 - **Type Safety**: Pinned compiler checks with `noEmit` (no unverified `any` assertions).
 
 ## 4. Modern Tool Primacy
-- Prefer the modern binary when installed, fall back to the legacy tool when it is missing.
+- Prefer the modern binary when installed, fall back to the legacy tool when it is missing (`rga` → `rg` → `grep`, `fd` → `find`, `eza` → `lsd` → `ls`, `bat` → `cat`, `sd` → `sed`).
 - Canonical taxonomy and fallback protocol: `.agents/standards/execution-kernel.md` §10. Do not restate the tool table here.
 - Agent subshells contain no shell aliases; always call exact binary names with legacy fallbacks.
