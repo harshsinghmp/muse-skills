@@ -198,6 +198,15 @@ describe("🛡️ Wave 23 Terrain Engine & Absolute Sovereignty Test Suite", () 
       expect(stackMd).toContain("NEXTJS");
       expect(stackMd).toContain("bun run dev");
 
+      const habitsMd = readFileSync(join(targetDir, ".agents", "terrain", "habits.md"), "utf8");
+      expect(habitsMd).toContain("`rga` > `rg` > `grep`");
+      expect(habitsMd).toContain("`fd` > `find`");
+      expect(habitsMd).toContain("`eza` > `lsd` > `ls`");
+
+      const preCommitSh = readFileSync(join(targetDir, "scripts", "pre-commit.sh"), "utf8");
+      expect(preCommitSh).toContain("rga ");
+      expect(preCommitSh).toContain("rg ");
+
       rmSync(targetDir, { recursive: true, force: true });
     });
   });
