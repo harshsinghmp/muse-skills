@@ -6725,7 +6725,7 @@ set -e
 echo "🛡️ Vibeguard: Inspecting staged files for secrets..."
 
 # 1. Block staged .env files
-STAGED_ENV=$(git diff --cached --name-only 2>/dev/null | (rg -E '^(\\.env|\\.env\\.local|\\.env\\.production)$' 2>/dev/null || grep -E '^(\\.env|\\.env\\.local|\\.env\\.production)$') || true)
+STAGED_ENV=$(git diff --cached --name-only 2>/dev/null | (rga '^(\\.env|\\.env\\.local|\\.env\\.production)$' 2>/dev/null || rg '^(\\.env|\\.env\\.local|\\.env\\.production)$' 2>/dev/null || grep -E '^(\\.env|\\.env\\.local|\\.env\\.production)$') || true)
 if [ -n "$STAGED_ENV" ]; then
   echo "❌ FATAL: Attempted to commit real environment file: $STAGED_ENV"
   echo "💡 Rule: Only .env.example should be committed. Keep .env in .gitignore."
@@ -7573,7 +7573,7 @@ input, button, textarea, select {
 - **Type Safety**: Pinned compiler checks with \`noEmit\` (\`${typecheckCmd}\`).
 
 ## 4. Modern Tool Primacy
-- Call installed modern CLI tools explicitly: \`rg\` > \`grep\`, \`fd\` > \`find\`, \`bat\` > \`cat\`, \`eza\` > \`ls\`, \`sd\` > \`sed\`.
+- Call installed modern CLI tools explicitly: \`rga\` > \`rg\` > \`grep\`, \`fd\` > \`find\`, \`bat\` > \`cat\`, \`eza\` > \`lsd\` > \`ls\`, \`sd\` > \`sed\`.
 - Agent subshells contain no shell aliases; always use exact binary names with legacy fallbacks.
 `;
 
