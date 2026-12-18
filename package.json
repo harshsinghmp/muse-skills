@@ -113,7 +113,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
     "bun-types": "1.4.5",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "musememory": "latest"

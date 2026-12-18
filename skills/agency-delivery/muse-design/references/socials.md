@@ -36,6 +36,14 @@ Profile kit (avatar, covers/banners per platform at exact dims), post templates 
 - [ ] Grid preview (9-tile) reads coherent.
 - [ ] Avatar legible at 24px and inside circular crop.
 
+## Support refs
+
+Load only the linked sections:
+
+- `visual-foundations.md` §2 Colour, §3 Typography, §5 Layout, §7 Copy-first, §8 Imagery
+- `interface-patterns.md` §6 Mobile, §9 Measurements
+- `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
+
 ## Sources
 
 Reference URLs provided for this mode are listed here. When a cited source conflicts with a default above, the source wins — record the override and why.

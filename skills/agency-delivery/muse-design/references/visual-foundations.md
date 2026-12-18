@@ -1,0 +1,120 @@
+# visual-foundations — Shared visual foundations support reference
+
+Non-routed support reference. Load only the linked section(s) a mode names in
+its own `## Support refs` line; never load the whole file by default.
+
+## 1. Principles and anti-dogmatism
+Use this when a visual rule needs a rationale or a deliberate exception.
+- Every guardrail is a check, not a prohibition; a brand-approved deliberate
+  choice wins — record the reason and evidence. Defaults never replace thinking.
+- Copy first, then structure, then direction, then final art. One strong effect
+  per surface; remove anything that does not clarify hierarchy or meaning.
+- Minimum visible effort builds trust: alignment, spacing rhythm, coherent
+  imagery, readable type, one obvious next action. Avoid stack defaults that
+  could paste unchanged onto an unrelated brief.
+
+## 2. Colour
+Use this when choosing, auditing, or tokenising colour roles.
+- Work in roles, not raw swatches: primary, action, neutral text, surface,
+  elevated surface, border, success, warning, danger, accent. Client tokens
+  override defaults; never invent over an existing brand.
+- Scale 100–800: backgrounds use low weights, body text mid, headings/hover
+  high; invert order in dark mode. Test hierarchy in grayscale.
+- Contrast: body >= 4.5:1, large text >= 3:1, focus/control boundaries >= 3:1.
+  Verify pairs; never use colour alone as a state or meaning cue.
+- Warm accents advance, cool neutrals recede; reserve the strongest accent for
+  the most important interactive element. Use ~60/30/10 weight (dominant
+  surface / secondary / accent).
+- Build schemes (monochrome, analogous, complementary, triadic, tetradic) from
+  safe ranges; dark mode tints neutrals, desaturates accents, and elevates with
+  lighter surfaces. Colour-blind safety: pair colour with text, shape, pattern.
+
+## 3. Typography
+Use this when selecting type, setting a scale, or checking legibility.
+- At most two families usually: UI/body plus display/support (one family with
+  deliberate weights/tracking is valid). Avoid default-only weights, untuned
+  tight display tracking, and gradient-clipped second headline lines.
+- Body 16px base (desktop 18–24px), line-height ~1.5 (<=1.75), headings ~1.15
+  (<=1.25), stepped modular scale. Responsive: paragraphs ~-10% tablet / ~-25%
+  mobile; headings may shrink up to 50%; avoid orphans and clipped glyphs.
+- Weight vs size: small text may need heavier weight; large display text may
+  need lighter. No thin weights at small sizes. Measure 60–75ch; balance
+  headings; never place text over busy imagery without a contrast backing.
+- Tracking: slight negative for large display only, slight positive for small
+  labels/caps, never arbitrary letter-spacing at normal sizes.
+- Style governance: bold sparingly, underline only for links/genuine emphasis,
+  true glyph punctuation, consistent casing per role.
+
+## 4. Spacing, grid, alignment, proximity, whitespace
+Use this when setting layout rhythm or diagnosing cramped/loose UI.
+- Base scale 4px or 8px — 2/4/8/12/16/24/32/40/48/64/96/128; no magic numbers
+  such as 11px, 13px, 17px, or 23px.
+- Proximity: intra-group spacing clearly smaller than inter-group (>= 2x).
+  Prefer space first, then surface shift, then dividers only where space fails.
+- Align edges and shared baselines; top-align cards with different heights;
+  left-align text except short centered blocks. 12-column desktop grid with a
+  container max-width and consistent side padding.
+- Collapse by content breakpoints, not device-name presets. Avoid content pinned
+  to viewport edges and empty voids that add no hierarchy.
+- F-pattern scanning for dense information; Z-pattern for sparse marketing;
+  size/weight can override default scan order.
+
+## 5. Layout, composition, scanning, hierarchy
+Use this when structuring a page, screen, or section sequence.
+- Hierarchy levers: size, weight, colour/contrast, spacing, then decoration.
+  One primary action per view; destructive actions visually separate.
+- Symmetrical, asymmetrical, or radial composition with balanced visual weight.
+  Avoid repeating identical icon+heading+text card grids as page anatomy.
+- Hero discipline: one focal message, clear next action, optional proof; avoid
+  cramming stats, pills, and badges into the focal area. Each section has one
+  job, hands off to the next, and is removed if it does not advance the message.
+- Density follows the lens: persuasive surfaces need a clear proposition and
+  proof; operational surfaces need scan speed, predictable location, and state.
+
+## 6. Elevation, radius, effects, motion basics
+Use this when choosing depth, corners, shadows, or motion intent.
+- Radius: small scale (sm/md/lg/pill), one family per surface; nested radii
+  concentric (inner = outer - padding).
+- Shadows: soft, <= ~0.15 opacity, consistent light direction. Prefer fewer
+  borders/subtler shadows; remove depth that does not signal hierarchy.
+- Effects: one strong effect per screen; gradients/blurs/glows/3D earn their
+  place by clarifying meaning or focus.
+- Motion: every animation has a narrative or feedback role. Micro-interactions
+  <= 2s, press feedback near-instant, loading feedback visible after ~300ms;
+  honor reduced-motion.
+
+## 7. Copy-first and typographic framing
+Use this when a mode needs message-first framing before visuals.
+- Draft real headline, subhead, proof, labels, and primary CTA before choosing
+  fonts, colours, or illustrations. No final placeholder copy.
+- Typographic framing: lay out real copy at true scale/proportion (size, line
+  length, spacing, hierarchy) before decoration or imagery.
+- Message path: user problem -> credible mechanism -> clear benefit -> low-
+  friction incentive -> proof -> one action. Cut redundant kickers/slogans.
+- Copy anti-patterns: filler vocabulary (seamless, empower, unlock, leverage,
+  elevate, streamline, cutting-edge, game-changer, transformative, harness,
+  unleash), "Get started" burden without context, vague claims without proof.
+- If a key visual does not strengthen the message, ship a copy-led variant.
+
+## 8. Imagery relevance model
+Use this when selecting, commissioning, or reviewing imagery.
+- Relevance test: map each key visual's abstraction level against the message.
+  Literal or abstract can both work; decorative, contradictory, or generic
+  filler cannot.
+- Reject generic blobs, lava-lamp gradients, random 3D shapes, faux isometric
+  complexity, and stock emotional clichés that fit any product.
+- Specify real subject, crop, lighting direction, and composition before
+  generating/licensing; define alt text and aspect-ratio crops up front.
+- Imagery preserves contrast for overlay text and matches token palette
+  temperature.
+
+## 9. Styleguide and template checklist
+Use this when packaging a system, writing a styleguide, or using a template.
+- Styleguide is the single source of truth: logo rules, palette roles, type
+  steps, spacing tokens, component defaults/states, accessibility, imagery/icon notes.
+- Layout templates are starting hypotheses, not mandatory formulas. Use one only
+  when it matches actual content, audience, and goal; adapt or discard when
+  copy-first evidence points elsewhere. Record what was kept/changed/why.
+- Never force a technical layout onto a non-technical vertical or a dense
+  operational screen into a marketing hero. Verify contrast pairs, step sizes,
+  minimum logo sizes, licensing notes, and state coverage before handoff.

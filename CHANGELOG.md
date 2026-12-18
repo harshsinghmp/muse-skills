@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Design department upgrade** (`muse-design`): added routed `ux-writing` and `dashboard` modes (18 total), three non-routed shared support references (`visual-foundations`, `interface-patterns`, `evidence-protocol`), three P0 output templates (`handoff-packet`, `state-matrix`, `component-doc`), and evidence-first mode contracts using `PASS / FAIL / NOT RUN / N/A`. `brand-assets.ts --audit --json` now reports per-check statuses, evidence, contrast measurements, not-run reasons, and critical-failure caps while preserving existing flags; `scripts/support-references.ts` is the shared registry that keeps these and other non-routed support references out of mode counts. `ai-product` remains a `ux` sub-workflow. Command surface: **466 per harness** (46 skills + 410 modes + 10 aliases); routing coverage 193/410 curated.
+- **Design department follow-ups** (`muse-design`): `brand-assets.ts` now refuses to overwrite existing generated files unless `--force` is passed and supports `--dry-run` to preview planned paths without writing or creating directories; all routed design mode references now link the shared support references and P0 templates where relevant.
+- **Cleanup lessons** (`muse-obliterate`): added `references/pacman-orphans.md` (install-vs-upgrade log classification, curated `pacman -R` loops, dependency-tree sweeps, cache confirmation rules) and expanded `SKILL.md`, `remove.md`, `verify.md`, and `audit.md` with exact package-name resolution, named-app-set scoping, `pkexec`/approval-hook handling, rebuild-after-purge guidance, safer process matching, post-removal residue and sysusers account checks, AppImage twins, and old-symlink handling. `scripts/support-references.ts` centralizes non-routed support-reference registration so `pacman-orphans.md` stays out of mode counts and command surfaces.
+
+### Changed
+
+- **Unified motion copy** (`README.md`, `muse-design`): removed vendor and product attributions from updated skill docs and routing prompts.
+
 ## [9.1.1] - 2026-12-13
 
 ### Added

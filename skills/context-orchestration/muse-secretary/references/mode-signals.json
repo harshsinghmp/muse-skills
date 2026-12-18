@@ -2072,32 +2072,32 @@
       "text": "> **Operating Principle**: 3D on the web should elevate spatial storytelling and product tangibility without destroying page performance, frame rates, or mobile battery life. Keep assets strictly optimized (<2MB target), leverage progressive loading with fallback posters, and enforce a strict 60fps budget. --- | Tool / Framework | Best For | Typical Asset Format | Integration Method | | :--- | :--- | :--- | :--- | | "
     },
     "audit": {
-      "heading": "audit — design audit mode",
+      "heading": "audit — Measured design QA: evidence probes, severity-routed findings, ship verdict.",
       "anchors": [
         "When to Use",
-        "Design QA audit: score a page, screen, or component against visual-hierarchy, contrast,…",
-        "Design-system adherence audit: verify an implementation actually uses the tokens/scales…",
-        "Pre-handoff review: catch the defects a screenshot review always misses (states, spacing…",
-        "Checklist",
-        "[ ] Visual hierarchy: one primary action per view; eye lands on it first…",
-        "[ ] Color contrast: text ≥ WCAG AA (4.5:1 body, 3:1 large text); never color-alone state…",
-        "[ ] Typography: type scale is stepped (no arbitrary sizes); line-length 45–75ch on body…"
+        "Design QA / pre-handoff audit: score a page, screen, component, or flow",
+        "against layout, typography, contrast, states, interaction, copy, and",
+        "responsive integrity before handoff.",
+        "Design-system adherence: verify an implementation actually uses the",
+        "declared tokens/scales and that design and code agree state by state.",
+        "Accessibility/responsive check: probe keyboard, focus, contrast, zoom,",
+        "targets, and reflow at 390px and 1280px."
       ],
-      "text": "- **Design QA audit**: score a page, screen, or component against visual-hierarchy, contrast, and consistency standards before handoff. - **Design-system adherence audit**: verify an implementation actually uses the tokens/scales the design system defines. - **Pre-handoff review**: catch the defects a screenshot review always misses (states, spacing rhythm, overflow). - [ ] Visual hierarchy: one primary action per vi"
+      "text": "- **Design QA / pre-handoff audit**: score a page, screen, component, or flow against layout, typography, contrast, states, interaction, copy, and responsive integrity before handoff. - **Design-system adherence**: verify an implementation actually uses the declared tokens/scales and that design and code agree state by state. - **Accessibility/responsive check**: probe keyboard, focus, contrast, zoom, targets, and re"
     },
     "brand-immersion": {
       "heading": "Brand Immersion & Adaptive Asset Standard",
       "anchors": [
-        "> The Agency Polish Invariant: A website or application looks amateur when it retains…",
-        "A premium digital product extends brand identity into every micro-interaction.",
-        "1. Brand Selection Styling (::selection)",
-        "Never allow the default OS blue highlight to break a bespoke brand palette.",
-        "Foreground and background must be specified using semantic tokens.",
-        "Color contrast ratio between selection background and text must meet WCAG AA (4.5:1…",
-        "background-color: var(--color-brand-highlight, oklch(0.85 0.15 85));",
-        "color: var(--color-brand-foreground, oklch(0.15 0.05 85));"
+        "> The Agency Polish Invariant: a website or application looks amateur when it",
+        "> retains default browser artifacts (generic blue selection boxes, default OS",
+        "> scrollbars, jarring rectangle focus outlines, or missing/static dark-tab",
+        "A premium digital product extends brand identity into every",
+        "> micro-interaction.",
+        "Critical rules",
+        "Consume the existing brand tokens/source first; never invent colors over them.",
+        "If no token source exists, run scope first or mark values ASSUMED."
       ],
-      "text": "> **The Agency Polish Invariant**: A website or application looks amateur when it retains default browser artifacts (generic blue selection boxes, default OS scrollbars, jarring rectangle focus outlines, or missing/static dark-tab favicons). A premium digital product extends brand identity into every micro-interaction. --- Never allow the default OS blue highlight to break a bespoke brand palette. - Foreground and ba"
+      "text": "> **The Agency Polish Invariant**: a website or application looks amateur when it > retains default browser artifacts (generic blue selection boxes, default OS > scrollbars, jarring rectangle focus outlines, or missing/static dark-tab > favicons). A premium digital product extends brand identity into every > micro-interaction. - Consume the existing brand tokens/source first; never invent colors over them. If no toke"
     },
     "branding": {
       "heading": "branding — Brand identity system: from logo+brief to tokens, assets rules, and voice guidelines.",
@@ -2126,6 +2126,20 @@
         "Asset[\"Design Component / OKLCH Tokens / Mermaid MMD\"] --> Relay[\"canvas-relay CLI…"
       ],
       "text": "> **Operating Role**: Jasper (Creative Technologist & Growth Mastermind) & Sol (Product Architect) > **Direct Triggers**: \"design canvas\", \"canvas relay\", \"live component preview\", \"component preview pipe\", \"oklch visualizer\", \"mermaid export\", \"visual sandbox\", \"token-gated canvas\", \"stream visual artifact\" > **Core Directives**: CNV-001 through CNV-004 The `canvas` mode bridges generative AI coding and visual desig"
+    },
+    "dashboard": {
+      "heading": "dashboard — Data-dense product UI: roles, KPIs, tables, filters, charts, operational states.",
+      "anchors": [
+        "Critical rules",
+        "Design product/operational surfaces (admin panels, analytics consoles,",
+        "back-office tools, KPI screens), not marketing landing pages.",
+        "hero, testimonial, or three-card marketing patterns for dense data UI.",
+        "Start from roles and jobs: who looks at this screen, what decision/action",
+        "they take, and what must be visible without scrolling.",
+        "Define a role/screen",
+        "matrix before layout."
+      ],
+      "text": "- Design **product/operational surfaces** (admin panels, analytics consoles, back-office tools, KPI screens), not marketing landing pages. Do not reuse hero, testimonial, or three-card marketing patterns for dense data UI. - Start from roles and jobs: who looks at this screen, what decision/action they take, and what must be visible without scrolling. Define a role/screen matrix before layout. - Separate monitoring f"
     },
     "graphics": {
       "heading": "graphics — Graphic assets: web banners, OG/share images, hero art, print-adjacent collateral.",
@@ -2170,18 +2184,18 @@
       "text": "Disposable by design. Answers one visual question (\"does this flow read?\") before hi-fi investment. Mock never becomes production markup. - The single riskiest visual unknown, stated as one question (e.g. \"can first-time buyers find checkout in this layout?\") - Approved structure (`wireframe`) and direction inputs (tokens, brand doc, or style tile) — prototype tests, never invents - Real copy for the tested path; fak"
     },
     "scope": {
-      "heading": "scope — Design System Extraction & Documentation",
+      "heading": "scope — Design System Extraction, Token Mapping & Documentation",
       "anchors": [
-        "Point at a visual source — screenshot, live URL, Figma link, mockup — and extract its",
-        "structured design system: a design.md brief with a responsive CSS Grid/Flexbox",
-        "component layout tree, a W3C DTCG design-tokens.json, and an optional WCAG report.",
-        "Element mode copies one component as a rebuild spec or a token-grounded image prompt.",
-        "This single mode consolidates the former designscope workflows.",
-        "for the work at hand; do not load every section by default.",
-        "Layout-tree extraction",
-        "1. Analysis framework"
+        "Point at a visual source — screenshot, live URL, design-tool link, mockup, or code —",
+        "and extract its structured design system: a design.md brief with a responsive CSS",
+        "Grid/Flexbox component layout tree, a W3C DTCG design-tokens.json, and an optional",
+        "Element copy reproduces one component as a rebuild spec or a",
+        "token-grounded image prompt.",
+        "Token mapping maps existing code values to project tokens",
+        "This single mode consolidates extraction, element copy, and read-only design-system",
+        "Read-only by default: extraction, mapping, and audits never edit source"
       ],
-      "text": "Point at a visual source — screenshot, live URL, Figma link, mockup — and extract its structured design system: a `design.md` brief with a responsive CSS Grid/Flexbox component layout tree, a W3C DTCG `design-tokens.json`, and an optional WCAG report. Element mode copies one component as a rebuild spec or a token-grounded image prompt. This single mode consolidates the former `designscope` workflows. Read the section"
+      "text": "Point at a visual source — screenshot, live URL, design-tool link, mockup, or code — and extract its structured design system: a `design.md` brief with a responsive CSS Grid/Flexbox component layout tree, a W3C DTCG `design-tokens.json`, and an optional WCAG report. Element copy reproduces one component as a rebuild spec or a token-grounded image prompt. Token mapping maps existing code values to project tokens and r"
     },
     "slides": {
       "heading": "design:slides — Presentation Decks, Slide Layouts & Narrative Pitch Structures",
@@ -2226,18 +2240,18 @@
       "text": "> **Executive Scope**: Visual communication, narrative architecture, storyboarding, data storytelling, and emotional journey mapping across digital and physical touchpoints. Translates brand strategy, complex data, and messaging into compelling visual narratives. --- Visual storytelling transforms abstract information or raw product features into an emotionally resonant, visually structured journey. 1. **Narrative Ar"
     },
     "ui": {
-      "heading": "ui — Design interfaces: layouts, hierarchy, tokens, and component states.",
+      "heading": "ui — Design interfaces: layout, hierarchy, tokens, states, and copy-first specs.",
       "anchors": [
-        "Distilled from a 127-source production-UI corpus (tool-independent mechanisms only;",
-        "evaluative audit/polish mechanics live in refactor-ui, routed below).",
-        "Intake",
-        "Page inventory and each page's single business goal",
-        "Audience and primary device (mobile-first if unknown)",
-        "Brand tokens or brand doc (mandatory if the client has one)",
-        "Approved references/mood; existing stack and component library",
-        "Visitor lens: Persuade+Experience (marketing) vs Operate+Read (product) — changes what…"
+        "Critical rules",
+        "Copy-first typographic framing before visuals: draft the real H1, subhead,",
+        "proof, CTA, and key labels before choosing type/colour/imagery.",
+        "Existing brand tokens/doc win over skill defaults.",
+        "If project code exists, read",
+        "its tokens, fonts, spacing, motion stance, and framework before asking",
+        "anything; preserve what exists and state any introduction.",
+        "One clear primary action per screen; destructive actions are separate."
       ],
-      "text": "Distilled from a 127-source production-UI corpus (tool-independent mechanisms only; evaluative audit/polish mechanics live in `refactor-ui`, routed below). - Page inventory and each page's single business goal - Audience and primary device (mobile-first if unknown) - Brand tokens or brand doc (mandatory if the client has one) - Approved references/mood; existing stack and component library - Visitor lens: Persuade+Ex"
+      "text": "- Copy-first typographic framing before visuals: draft the real H1, subhead, proof, CTA, and key labels before choosing type/colour/imagery. No lorem in final output. - Existing brand tokens/doc win over skill defaults. If project code exists, read its tokens, fonts, spacing, motion stance, and framework before asking anything; preserve what exists and state any introduction. - One clear primary action per screen; de"
     },
     "uikit": {
       "heading": "uikit — Component libraries, headless primitives, Starwind UI / Tailwind kits, and design taste stitching.",
@@ -2254,32 +2268,46 @@
       "text": "- Brand tokens (`brand.md`, DTCG `design-tokens.json`, or style anchors) - Target framework and styling engine (Astro, Tailwind CSS v3/v4, React, Vue, Svelte, or native CSS) - Component scope: Atomic primitives (Buttons, Inputs, Badges), Molecules (Cards, Form Groups, Dialogs), or Organisms (Headers, Sidebars, Data Tables) - Visual taste & personality direction (Stitch Design Taste: minimal, technical, brutalist, lux"
     },
     "ux": {
-      "heading": "ux — User Experience Architecture, Research, Persona Walkthroughs & Onboarding",
+      "heading": "ux — UX architecture, research, cognitive walkthroughs, onboarding, and interaction flows",
       "anchors": [
-        "> Operating Principle: UX is the psychological and operational bridge between user intent…",
-        "A beautiful interface that confuses, exhausts, or delays the user is a failure.",
-        "Every flow, layout system, and micro-interaction must minimize cognitive friction,…",
-        "Consolidates all UX disciplines: UX Architecture & Systems Foundations, UX Research &…",
-        "Intake & Context Discovery",
-        "Before designing flows or auditing UX:",
-        "User Segments & Jobs-to-Be-Done (JTBD): Who are the primary personas?",
-        "What specific outcome did they arrive to achieve?"
+        "Frame the problem from the user's viewpoint before proposing screens or fixes.",
+        "Every persona, segment, and finding traces to evidence or is marked provisional.",
+        "Every flow maps entry, success, error, empty, recovery, and exit; no happy-path-only work.",
+        "Choose just-enough research by the riskiest assumption; do not run methods for show.",
+        "AI/variable surfaces name streaming, partial, refusal, retry, handoff, and uncertainty…",
+        "Do not default to a tour; choose onboarding from task complexity and required knowledge.",
+        "Read-only audits do not edit source; mark unrun checks NOT RUN using PASS / FAIL / NOT RUN…",
+        "One mode per invocation: deliver the UX flow/contract here; pair with ui/wireframe only…"
       ],
-      "text": "> **Operating Principle**: UX is the psychological and operational bridge between user intent and interface execution. A beautiful interface that confuses, exhausts, or delays the user is a failure. Every flow, layout system, and micro-interaction must minimize cognitive friction, eliminate ambiguity, and provide a clear, effortless path to value. Consolidates all UX disciplines: **UX Architecture & Systems Foundatio"
+      "text": "**Critical rules** - Frame the problem from the user's viewpoint before proposing screens or fixes. - Every persona, segment, and finding traces to evidence or is marked `provisional`. - Every flow maps entry, success, error, empty, recovery, and exit; no happy-path-only work. - Choose just-enough research by the riskiest assumption; do not run methods for show. - AI/variable surfaces name streaming, partial, refusal"
+    },
+    "ux-writing": {
+      "heading": "ux-writing — In-product interface copy: labels, errors, empty states, onboarding, notifications.",
+      "anchors": [
+        "Critical rules",
+        "Own in-product copy only: labels, buttons, forms/help/errors, dialogs,",
+        "empty/loading/success states, onboarding, notifications, permissions/consent,",
+        "and localization notes.",
+        "Marketing/landing/long-form copy belongs to",
+        "Voice and terminology come from branding or the client brand source.",
+        "invent a new voice over an existing brand; ask once if no voice source exists.",
+        "Copy-first: write the real message and next action before layout."
+      ],
+      "text": "- Own **in-product copy only**: labels, buttons, forms/help/errors, dialogs, empty/loading/success states, onboarding, notifications, permissions/consent, and localization notes. Marketing/landing/long-form copy belongs to `muse-content:copy`. - Voice and terminology come from `branding` or the client brand source. Never invent a new voice over an existing brand; ask once if no voice source exists. - Copy-first: writ"
     },
     "wireframe": {
-      "heading": "wireframe — Low-fidelity structure: grayscale blocks, content priorities, layout intent.",
+      "heading": "wireframe — Low-fidelity structure: copy-first typographic or grayscale blocks, states, annotations.",
       "anchors": [
-        "Intake",
-        "Approved UX flows / page inventory",
-        "Content inventory (what copy/assets exist vs TBD)",
-        "Priority per block (goal of the page)",
-        "Deliverable",
-        "Wireframe set (grayscale, no styling): annotated blocks with content priority, layout…",
-        "Explicit approval gate before hi-fi.",
-        "Procedure"
+        "Critical rules",
+        "Choose one explicit output variant: typographic wireframe (real copy at",
+        "true scale/proportion, no decoration, no final styling) or structural",
+        "grayscale wireframe (grayscale + one primary accent only, proportional",
+        "components, no detailed imagery, no final copy).",
+        "Never drift into visual polish, detailed illustration, or final colour work;",
+        "that is ui's job after structure/copy approval.",
+        "Every block names its job, content plan, priority, and next action."
       ],
-      "text": "- Approved UX flows / page inventory - Content inventory (what copy/assets exist vs TBD) - Priority per block (goal of the page) - Device targets Wireframe set (grayscale, no styling): annotated blocks with content priority, layout intent per section, responsive notes, and a content plan per block. Explicit approval gate before hi-fi. 1. One page at a time; restate its single goal. 2. Place blocks in grayscale: nav, "
+      "text": "- Choose one explicit output variant: **typographic wireframe** (real copy at true scale/proportion, no decoration, no final styling) or **structural grayscale wireframe** (grayscale + one primary accent only, proportional components, no detailed imagery, no final copy). - Never drift into visual polish, detailed illustration, or final colour work; that is `ui`'s job after structure/copy approval. - Every block names"
     }
   },
   "muse-paidads": {

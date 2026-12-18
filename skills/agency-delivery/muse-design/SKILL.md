@@ -1,10 +1,10 @@
 ---
 name: muse-design
 aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "branding", "wireframe", "logo-design", "brandkit", "banner-creator", "stitch-design-taste", "starwind-ui", "uikit", "visual-storyteller", "storyboarding", "canvas", "canvas-relay", "extract-design", "design-tokens", "layout-tree", "design"]
-description: "Full website design department: creates original visual design from a brief, idea, or reference — UI design, UX flows, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, dynamic visual canvas previews, and interactive 3D web scenes — routed through sixteen modes. Use when asked to design a website, page, or dashboard, create a wireframe or mockup, design a logo or brand identity, build social media templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, stream live component canvas previews, integrate 3D Spline/Three.js assets, or extract a design system from a screenshot, URL, or Figma file. Not for refactoring existing UI (refactor-ui) or animation (animate)."
-argument-hint: "[ui|ux|wireframe|logo|branding|socials|graphics|prototype|uikit|story|canvas|3d|audit|brand-immersion|slides|scope]"
+description: "Full website design department: evidence-guided visual and product design from a brief, idea, or reference — UI design, UX flows, in-product UX writing, dense dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, dynamic visual canvas previews, and interactive 3D web scenes — routed through eighteen modes. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, create a wireframe or mockup, design a logo or brand identity, build social media templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, stream live component canvas previews, integrate interactive 3D assets, or extract a design system from a screenshot, URL, or design file. Not for refactoring existing UI (refactor-ui) or animation (animate)."
+argument-hint: "[ui|ux|wireframe|logo|branding|socials|graphics|prototype|uikit|story|canvas|3d|audit|brand-immersion|slides|scope|ux-writing|dashboard]"
 user-invocable: true
-version: 2.0.0
+version: 2.1.0
 author: Harsh Singh
 license: MIT
 platforms: [macos, linux, windows]
@@ -15,130 +15,194 @@ metadata:
   aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "branding", "wireframe", "logo-design", "brandkit", "banner-creator", "stitch-design-taste", "starwind-ui", "uikit", "visual-storyteller", "storyboarding", "3d-design", "canvas", "canvas-relay", "extract-design", "design-tokens", "layout-tree", "design"]
   suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
   hermes:
-    tags: ["design", "ui", "ux", "wireframe", "logo", "branding", "brand-identity", "social-media-design", "graphics", "visual-design", "design-tokens", "typography", "color", "layout", "starwind-ui", "brandkit", "banner-creator", "stitch-design-taste", "uikit", "visual-storytelling", "storyboard", "narrative-arc", "data-storytelling", "3d", "spline", "threejs", "webgl", "blender", "brand-immersion", "favicon", "canvas", "canvas-relay"]
+    tags: ["design", "ui", "ux", "wireframe", "logo", "branding", "brand-identity", "social-media-design", "graphics", "visual-design", "design-tokens", "typography", "color", "layout", "starwind-ui", "brandkit", "banner-creator", "stitch-design-taste", "uikit", "visual-storytelling", "storyboard", "narrative-arc", "data-storytelling", "3d", "interactive-3d", "webgl", "brand-immersion", "favicon", "canvas", "canvas-relay", "ux-writing", "dashboard"]
     related_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
     suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"]
   openclaw:
     category: agency-delivery
     suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
-    primary_triggers: ["design a website", "design a landing page", "create a wireframe", "design a logo", "build a brand identity", "social media templates", "design our dashboard", "graphic design", "starwind-ui", "ui kit", "stitch design taste", "brandkit", "banner creator", "visual storytelling", "storyboard", "3d scene", "spline", "three.js", "brand immersion", "adaptive favicon", "brand assets audit", "design canvas", "canvas relay", "live component preview"]
+    primary_triggers: ["design a website", "design a landing page", "create a wireframe", "design a logo", "build a brand identity", "social media templates", "design our dashboard", "write UX copy", "error messages", "graphic design", "starwind-ui", "ui kit", "stitch-design-taste", "brandkit", "banner creator", "visual storytelling", "storyboard", "3d scene", "interactive 3d", "brand immersion", "adaptive favicon", "brand assets audit", "design canvas", "canvas relay", "live component preview"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
 
-# 🎨 design — Website Design Department
+# 🎨 design — Evidence-Guided Design Department
 
-One head skill for the whole design department. Creates original design from an idea, brief, or approved reference — structure first, then direction, then final art. Every decision is emitted as tokens and specs an engineer can build from.
+One head skill for the whole design department. Creates original design from an
+idea, brief, or approved reference — structure first, then direction, then final
+art. Every decision becomes tokens, specs, and checks an engineer can build from
+and verify.
 
 ---
 
 ## Modes
 
-Every invocation resolves to exactly **one** mode. Match the request, then load only the matched reference:
+Every invocation resolves to exactly **one** mode. Match the request, then load
+only the matched reference:
 
 | Mode | Trigger phrases | Behavior | Reference |
 |:---|:---|:---|:---|
-| **ui** | "design the homepage", "hi-fi mockup", "design this screen" | Full interface design pass: layout, hierarchy, tokens, states | [references/ui.md](references/ui.md) |
-| **ux** | "map the user flow", "improve the UX", "information architecture", "ux-architect", "ux-researcher", "persona-walkthrough", "onboarding-ux", "ux-patterns" | UX architecture, user research, persona cognitive walkthroughs, onboarding flows, heuristic audits | [references/ux.md](references/ux.md) |
-| **wireframe** | "wireframe the homepage", "low-fi layout", "structure first" | Grayscale structure with content plan, pre-visual-design | [references/wireframe.md](references/wireframe.md) |
-| **logo** | "design a logo", "new mark", "refresh our logo" | Logo concept territories → refinement → variants + usage rules | [references/logo.md](references/logo.md) |
-| **branding** | "brand identity", "brand guidelines", "brand system", "brandkit", "brand immersion" | Full identity system: color, type, spacing, voice → brand.md, tokens, and immersion standard | [references/branding.md](references/branding.md) & [references/brand-immersion.md](references/brand-immersion.md) |
+| **ui** | "design the homepage", "hi-fi mockup", "design this screen", "design a website" | Full interface design pass: copy-first framing, layout, hierarchy, tokens, states, responsive specs | [references/ui.md](references/ui.md) |
+| **ux** | "map the user flow", "improve the UX", "information architecture", "ux-architect", "ux-researcher", "persona-walkthrough", "onboarding-ux", "ux-patterns", "AI assistant panel" | UX architecture, research-to-flow, AI-product behavioural states, persona walkthroughs, onboarding, heuristic audits | [references/ux.md](references/ux.md) |
+| **wireframe** | "wireframe the homepage", "low-fi layout", "structure first" | Typographic or grayscale structure with content plan, states, annotations — pre-visual-design | [references/wireframe.md](references/wireframe.md) |
+| **logo** | "design a logo", "new mark", "refresh our logo" | Logo concept territories → measured refinement → variants + usage rules | [references/logo.md](references/logo.md) |
+| **branding** | "brand identity", "brand guidelines", "brand system", "brandkit", "brand strategy" | Full identity system: strategy, voice, color, type, spacing → brand.md, tokens, and styleguide | [references/branding.md](references/branding.md) |
 | **socials** | "social templates", "post designs", "profile kit" | Social template system: profiles, post formats, grid consistency | [references/socials.md](references/socials.md) |
 | **graphics** | "banner", "OG image", "hero art", "flyer", "banner-creator" | One-off graphic assets: banners, OG/social share, print-adjacent | [references/graphics.md](references/graphics.md) |
 | **prototype** | "prototype this flow", "clickable mock", "test the riskiest screen first" | Riskiest-visual-unknown-first clickable mock → fast test → locked/iterate/kill verdict | [references/prototype.md](references/prototype.md) |
-| **uikit** | "uikit", "ui kit", "component library", "starwind-ui", "stitch-design-taste", "design system components", "primitives" | Component libraries, headless primitives, Starwind UI / Tailwind component kits, tokens-to-components | [references/uikit.md](references/uikit.md) |
+| **uikit** | "uikit", "ui kit", "component library", "starwind-ui", "stitch-design-taste", "design system components", "primitives" | Component libraries, headless primitives, reusable component kits, tokens-to-components | [references/uikit.md](references/uikit.md) |
 | **story** | "visual storytelling", "visual narrative", "storyboard", "data storytelling", "infographic narrative", "emotional journey" | Visual narrative design: story arcs (setup → conflict → resolution), video storyboards, infographics/data storytelling, emotional journeys, cross-platform visual adaptations | [references/story.md](references/story.md) |
 | **canvas** | "design canvas", "canvas relay", "live component preview", "component preview pipe", "oklch visualizer", "mermaid export", "visual sandbox" | Dynamic visual artifact streaming, live component preview pipe (375px/768px/1440px), OKLCH palette contrast visualizer, and interactive Mermaid graph exporter | [references/canvas.md](references/canvas.md) |
-| **3d** | "3d scene", "spline", "three.js", "r3f", "blender model", "3d asset optimization" | Interactive 3D web scenes, Spline embeds, Three.js/R3F setups, and glTF optimization | [references/3d.md](references/3d.md) |
-| **audit** | "design audit", "design QA", "audit this screen", "contrast check", "design handoff review" | Score the view against hierarchy, contrast, states, tokens, and responsive integrity; severity-routed fixes | [references/audit.md](references/audit.md) |
-| **brand-immersion** | "brand-immersion" | 🎨 Brand Immersion & Adaptive Asset Standard | [references/brand-immersion.md](references/brand-immersion.md) |
-| **slides** | "slides" | Presentation Decks, Slide Layouts & Narrative Pitch Structures | [references/slides.md](references/slides.md) |
-| **scope** | "extract the design system", "deconstruct this layout", "recreate this design", "screenshot to tokens", "document this design", "copy this navbar" | Reverse-engineer the design system: analysis, capture, tokens, layout tree, design.md, element copy, and audit | [references/scope.md](references/scope.md) |
+| **3d** | "3d scene", "interactive 3d", "webgl", "3d asset optimization" | Interactive 3D web scenes, real-time embeds, render setups, and glTF optimization | [references/3d.md](references/3d.md) |
+| **audit** | "design audit", "design QA", "audit this screen", "contrast check", "design handoff review", "check accessibility" | Score the view at 390/1280 against hierarchy, contrast, states, tokens, copy, and responsive integrity; severity-routed fixes | [references/audit.md](references/audit.md) |
+| **brand-immersion** | "brand-immersion", "brand immersion", "adaptive favicon", "brand assets audit", "selection color", "focus ring" | Brand immersion and adaptive asset standard with evidence-backed audit | [references/brand-immersion.md](references/brand-immersion.md) |
+| **slides** | "slides", "pitch deck", "presentation" | Presentation decks, slide layouts, and narrative pitch structures | [references/slides.md](references/slides.md) |
+| **scope** | "extract the design system", "deconstruct this layout", "recreate this design", "screenshot to tokens", "document this design", "copy this navbar" | Reverse-engineer the design system read-only: analysis, capture, tokens, layout tree, design.md, element copy, audit | [references/scope.md](references/scope.md) |
+| **ux-writing** | "write UX copy", "microcopy", "error messages", "empty-state copy", "rename this CTA", "onboarding copy", "product voice" | In-product interface copy: labels, CTAs, errors, helpers, onboarding, notifications, dialogs, empty/loading/success states, localization notes | [references/ux-writing.md](references/ux-writing.md) |
+| **dashboard** | "design a dashboard", "admin panel", "KPI screen", "data table", "analytics console", "operations console", "backoffice UI" | Data-dense product UI: role/screen matrix, KPI/action hierarchy, tables, filters, charts, saved views, bulk actions, partial/error states, responsive density | [references/dashboard.md](references/dashboard.md) |
 
-Only the resolved mode's reference is loaded — the rest stay on disk, saving tokens on every run.
+Only the resolved mode's reference is loaded — the rest stay on disk, saving
+tokens on every run.
 
 ---
 
+## Support references (load on topic, non-routed)
 
-### Support references (load on topic)
+These files are **not modes** and are never loaded by default. A mode links to
+specific sections; load only the linked section(s), not the whole file.
 
-Loadable by topic; also routable as `/design-<file>` commands (not separate routed modes):
+| File | Load when | Consumed by modes | Linking rule |
+|:---|:---|:---|:---|
+| [visual-foundations.md](references/visual-foundations.md) | colour, type, spacing, layout, hierarchy, elevation, copy-first framing, imagery relevance, styleguide checks | `ui`, `wireframe`, `ux-writing`, `dashboard`, `audit`, `brand-immersion`, `scope` | cite numbered section(s), e.g. §2 Colour |
+| [interface-patterns.md](references/interface-patterns.md) | component states, forms/buttons, navigation, tables/lists, feedback, mobile, icons, charts, measurement defaults | `ui`, `ux`, `ux-writing`, `dashboard`, `wireframe`, `prototype`, `audit` | cite numbered section(s), e.g. §1 States |
+| [evidence-protocol.md](references/evidence-protocol.md) | checks, receipts, baselines 390/1280, read-only vs write boundaries, negative tests, handoff diffs | `audit`, `scope`, `ui`, `dashboard`, `brand-immersion`, `prototype` | cite numbered section(s), e.g. §2 Baseline |
 
-- [slides.md](references/slides.md)
+Templates: `templates/state-matrix.md`, `templates/component-doc.md`, and
+`templates/handoff-packet.md` are output scaffolds used by the modes that link
+them. `templates/saas.md` and `templates/developer.md` are adaptable layout
+starter skeletons — starting hypotheses, not mandatory formulas.
 
 ## When to Use
 
-- Designing a new site, page, or dashboard from a brief, idea, or approved mood references.
-- Creating wireframes, user flows, or information architecture before any visual design.
-- Designing a logo or full brand identity system (colors, type, voice rules).
+- Designing a new site, page, dashboard, or product screen from a brief, idea, or approved references.
+- Creating wireframes, user flows, or information architecture before visual design.
+- Writing in-product UX copy (labels, errors, empty states, onboarding, notifications).
+- Designing a logo or full brand identity system (strategy, colors, type, voice rules).
 - Building a social template system or graphic assets (banners, covers, OG images).
-- Building industry-specific landing pages using structured layout templates (e.g. SaaS, Developer Tools).
+- Adapting industry landing-page skeletons when they match the client's content and goal.
 
 ### Layout Templates & Vertical Selector Matrix
 
-Every landing page or homepage design MUST strictly match the client's industry vertical. Never apply technical or code-first templates to non-developer verticals:
+Layout templates are **starting hypotheses**, not mandatory formulas. Use one
+only when it matches the client's actual content, audience, and goal; adapt or
+discard when copy-first evidence points elsewhere:
 
-| Vertical Type | Target Buyer / User | Canonical Template / Flow | Core Elements & Visual Language |
+| Vertical Type | Target Buyer / User | Candidate Template / Flow | Core Elements & Visual Language |
 |:---|:---|:---|:---|
-| **Developer Tools & Infrastructure** | Software Engineers, DevOps, Architects | `templates/developer.md` | 1-line install, code grid, zero-auth demo, architecture diagram, GitHub stars |
-| **B2B SaaS (Business / Ops)** | Founders, Managers, Execs, Sales/Ops | `templates/saas.md` | 9-section problem-to-solution, ROI justification, enterprise logos, value tiers |
+| **Developer Tools & Infrastructure** | Software Engineers, DevOps, Architects | `templates/developer.md` | 1-line install, code grid, zero-auth demo, architecture diagram, OSS trust metrics |
+| **B2B SaaS (Business / Ops)** | Founders, Managers, Execs, Sales/Ops | `templates/saas.md` | 9-section problem-to-solution, ROI justification, customer proof, value tiers |
 | **E-Commerce & Retail** | Consumers, Shoppers, Retail Buyers | Route to `webdev:ecommerce` / Retail flow | Lifestyle imagery, product catalog/grid, variant selector, cart, reviews |
 | **Professional Services & Agencies** | Clients seeking consulting/services | Route to `brand:pipeline` / Service Lead-gen | Deliverable scope, client case studies, team credentials, booking CTA |
 | **Local Business & Healthcare** | Local clientele (clinics, legal, trade) | Local Lead-Gen flow | Location/hours, phone/booking CTA, service menu, verified testimonials |
 | **Creator, Media & Communities** | Readers, listeners, community members | Media / Newsletter flow | Content samples, subscriber count, episode highlights, community benefits |
 
 Layout template details:
-- **SaaS** (`templates/saas.md`): Canonical 9-section problem-solving landing page layout (Header/Nav → Hero → Logos/Trust Marquee → Features → Product Showcase → Pricing → Testimonials → Final CTA → Footer) aligned with 9 copywriting frameworks (AIDA, PASTOR, 4 P's, PRUNE, SLAP, So What?, PAPA, Star-Story-Solution, SPIN).
-- **Developer** (`templates/developer.md`): Canonical 7-block developer homepage layout (Hero with 1-Command Install → Frictionless Demo / Playground → Architecture & Mechanics → Code-First Feature Grid → Developer Social Proof & OSS Stats → Quickstart & Integration Surface → Transparent Pricing & License) synthesized from Jakub Czakon's developer marketing framework. Strict negative guards prevent application to non-technical verticals.
+- **SaaS** (`templates/saas.md`): 9-section problem-solving landing page skeleton
+  (Header/Nav → Hero → Logos/Trust Marquee → Features → Product Showcase →
+  Pricing → Testimonials → Final CTA → Footer) aligned with copywriting
+  frameworks (AIDA, PASTOR, 4 P's, PRUNE, SLAP, So What?, PAPA,
+  Star-Story-Solution, SPIN). Treat the sequence as an adaptable hypothesis.
+- **Developer** (`templates/developer.md`): 7-block developer homepage skeleton
+  (Hero with 1-Command Install → Frictionless Demo / Playground → Architecture
+  & Mechanics → Code-First Feature Grid → Developer Social Proof & OSS Stats →
+  Quickstart & Integration Surface → Transparent Pricing & License). Strict
+  negative guards prevent application to non-technical verticals.
 
 ### Anti-Triggers
 
-- Improving or refactoring an **existing** interface → `refactor-ui`.
-- Adding motion or animation → `animate`.
+- Improving or refactoring an **existing** interface → `refactor-ui` or
+  `muse-webdev`; `muse-design` supplies tokens/specs/readiness, not silent
+  migration.
+- Adding motion or animation → `animate`; design defines motion intent only.
 - Scaffolding the project repository → `new-project`.
+- Marketing/landing/long-form copy → `muse-content:copy`; `ux-writing` owns
+  in-product copy.
+- Analytics metric/reporting strategy → `muse-analytics:dashboards`; `dashboard`
+  owns the product UI.
 
 ---
 
 ## Quick Reference
 
-### Department intake gate (every run)
+### Department intake gate v2 (silent checklist, one-question cap)
 
-| Question | Why |
-|:---|:---|
-| What is the business goal of this design? | Design without a goal is decoration |
-| Who is the audience, and on what device/context? | Audience picks hierarchy, not taste |
-| What brand inputs exist (tokens, brand doc, logo)? | Existing brand wins — never invent over it |
-| What references or mood direction is approved? | Prevents rework after hi-fi |
+Use defaults or one-line assumptions if an input is missing; ask at most one
+question — only when the wrong answer would completely change the output.
 
-Client has a live brand but no tokens → run `design:scope` on their site first.
+| Input | Default if missing | One-question trigger |
+|:---|:---|:---|
+| Objective / success signal | Declare a plausible primary goal | Only if wrong goal changes the whole output |
+| Audience + context/device | Mobile-first, general audience | Never ask if brief implies one |
+| Brand/token source | Fresh temporary direction | Never invent over an existing brand; ask only if brand docs are referenced but missing |
+| Approved reference/direction | Explore 2–3 ownable directions | Ask only if client approval is a stated gate |
+| Content/copy | Draft placeholder real copy (never lorem in final) | Ask only if copy is legally/medically constrained |
+| Constraints (stack, format, length, deadline) | Mode defaults | Ask only if format blocks delivery |
+| Evidence need (audit/QA) | Run available static checks; mark dynamic checks `NOT RUN` | Never claim unrun checks |
+
+Intake output is a one-line Design Read (page/screen kind + audience + context +
+intended direction) plus explicit defaults/assumptions. No long questionnaires.
+
+### Cross-mode output contract
+
+1. **Design Read** — one line answering the brief (if the brief lacks a subject,
+   propose one and design to it).
+2. **Assumptions** — material only, marked `ASSUMED`; at most one open question.
+3. **Deliverable** — the mode's artifact (layout spec, tokens, flow, copy deck, etc.).
+4. **Build specs** — tokens/values, states, copy, responsive behaviour,
+   accessibility, asset notes.
+5. **Checks and receipts** — table with `PASS / FAIL / NOT RUN / N/A` and
+   evidence (command output, dimensions, contrast ratio, manual verification).
+6. **Risks, gaps, open gates** — unresolved items and next mode/gate; never
+   claim ready without evidence.
 
 ### Deliverable ladder
 
 | Stage | Mode | Approved before next? |
 |:---|:---|:---|
-| Structure | `wireframe`, `ux` | Yes |
+| Structure | `wireframe`, `ux` | Yes (unless single-pass small ask) |
 | Direction | `ui` style tile, `branding` tokens | Yes |
 | Final art | `ui` hi-fi, `logo`, `socials`, `graphics` | Yes |
 
-Skipping an approval gate is how rework happens.
+Skipping an approval gate is how rework happens. Copy-first framing comes
+before visual polish in every UI/wireframe stage.
 
 ### Defaults (client tokens override whenever they exist)
 
-- Spacing: 4px base scale — 4/8/12/16/24/32/48/64.
-- Type: one display + one text family, 1.25 (minor third) scale.
-- Color roles: primary (brand), action (CTA), neutral (text/surface), semantic (success/warn/danger).
-- Contrast: 4.5:1 body text, 3:1 large text — verified before delivery.
-- Output shape: decisions as tokens (OKLCH/hex, DTCG naming) + component specs, not just pictures.
+- Spacing: 4px/8px base scale — 2/4/8/12/16/24/32/48/64.
+- Type: ≤2 families (one display + one text), modular scale, body 16px base
+  (desktop 18–24px), heading line-height ~1.15, body ~1.5.
+- Colour roles: primary (brand), action (CTA), neutral (text/surface), semantic
+  (success/warn/danger); 60/30/10 weight.
+- Contrast: 4.5:1 body text, 3:1 large text and focus/control boundaries —
+  verified before delivery, never colour-only meaning.
+- Layout: one primary action per view, 44×44px mobile targets, radius/elevation
+  consistency, shadows ≈≤0.15 opacity, motion ≤2s micro-interactions.
+- Output shape: decisions as tokens (OKLCH/hex, DTCG naming) + component specs
+  and checks, not just pictures.
 
 ### CLI Engine Commands (`brand-assets.ts`)
 
+Run only against existing brand inputs/tokens; never overwrite client files
+without approval. Audit JSON includes `checks`, `evidence`, `contrast`, and
+`notRun` reasons alongside the score.
+
 | Command | Action | Output / Target |
 |:---|:---|:---|
-| `bun brand-assets.ts --scaffold` | Scaffold complete brand immersion suite | CSS, adaptive favicon SVG, webmanifest |
+| `bun brand-assets.ts --scaffold` | Scaffold complete brand immersion suite (refuses existing targets unless `--force`; `--dry-run` previews) | CSS, adaptive favicon SVG, webmanifest |
 | `bun brand-assets.ts --scaffold-css` | Generate brand immersion micro-interactions | `::selection`, custom scrollbars, `:focus-visible` |
 | `bun brand-assets.ts --scaffold-favicon` | Generate adaptive dark/light favicon & manifest | `public/favicon.svg` & `site.webmanifest` |
-| `bun brand-assets.ts --audit` | Audit project directory for brand immersion standards | Structured aesthetic scorecard (0-100) |
+| `bun brand-assets.ts --audit` | Audit project directory for brand immersion standards | Structured aesthetic scorecard (0-100) with evidence |
 
 ---
 
@@ -148,42 +212,68 @@ Before any write, delete, remote, or history-rewriting action, follow the shared
 contract in [secure operations](../../references/secure-operations.md)
 (`skills/references/secure-operations.md`): state the blast radius, dry-run when
 possible, snapshot, get explicit approval, verify, and keep the rollback ready.
-Never echo a credential, even partially: print `[REDACTED] <sha256:8>`. Never hide
-a mutation failure with `|| true` or `2>/dev/null`.
+Never echo a credential, even partially: print `[REDACTED] <sha256:8>`. Never
+hide a mutation failure with `|| true` or `2>/dev/null`.
+
+Design-specific safety:
+- Extraction, token mapping, audit, and review modes are **read-only**; never
+  edit source or baselines.
+- Do not write shared production data from prototype/canvas work.
+- Do not edit a captured baseline to make a diff or test pass.
 
 ---
 
 ## Procedure
 
-1. **Intake.** run the department intake gate in Quick Reference; client brand inputs win over invented direction every time.
-2. **Resolve the mode.** Match the request against the mode table; exactly one mode. Ambiguous → ask one question, then proceed.
-3. **Execute the mode playbook.** Load `references/<mode>.md` and follow its Intake → Deliverable → Procedure → Quality gate in order.
-4. **Gate and deliver.** Pass this file's Verification checklist plus the mode's quality gate, then deliver the artifact where the client expects it.
+1. **Intake.** Run the silent intake checklist; client brand inputs win over
+   invented direction every time. Emit the Design Read + assumptions.
+2. **Resolve exactly one mode.** Match against the Modes table; ambiguous →
+   ask one question, then proceed. Load only that mode's reference and the
+   linked support sections it names (never load unlinked support refs).
+3. **Execute the mode playbook.** Follow its Critical rules → Intake →
+   Deliverable → Procedure → Mode-specific checks in order.
+4. **Gate and deliver.** Produce the cross-mode output contract with
+   Checks and receipts (`PASS / FAIL / NOT RUN / N/A`), then route open gaps to
+   the next mode/skill. No "ready to ship" without evidence.
 
 ---
 
 ## Pitfalls
 
-- Designing hi-fi before structure is agreed — rework machine. Wireframe approval comes first.
-- Inventing brand colors when the client already has a brand — `design:scope` their assets; existing tokens win.
-- More than 2 type families, or decorative faces on body text.
-- Happy-path-only components — every component needs hover, focus, disabled, loading, empty, and error states.
-- Default OS artifacts: generic blue `::selection`, default OS scrollbars, or unpadded focus rectangles.
-- Static dark favicons that disappear on dark-mode browser tabs.
+- Designing hi-fi before structure/copy is agreed — rework machine.
+- Inventing brand colors, fonts, or voice over an existing brand — extract first.
+- Filler lorem in final output, vague kickers, or generic gradient-highlight
+  second headline lines.
+- More than two type families, default-only font weights, or untuned tight
+  tracking on display type.
+- Generic blob/light-leak/isometric imagery that does not strengthen the claim.
+- Happy-path-only components — every component needs hover, focus-visible,
+  disabled, loading, empty, and error states.
+- Hover-only affordances on touch; missing keyboard path; color-only state cues.
+- Default OS artifacts: generic blue `::selection`, default scrollbars, unpadded
+  focus rectangles, or static dark favicons.
 - Page-to-page aesthetic drift — one token set per project, extended, never forked.
-- Delivering pictures without specs or tokens — engineers guess, pixels drift.
-- Wrong mode resolved (branding request treated as ui) — deliverable shape is wrong; re-route.
+- Crowding dashboards with marketing hero patterns or decorative icon grids.
+- Claiming responsive/accessibility results from a screenshot alone or
+  presenting `NOT RUN` as passed; self-graded audits without a verifier.
+- Delivering pictures without token/spec receipts or starting migration from a
+  vague "fix our design system" ask.
 
 ---
 
 ## Verification
 
 - [ ] Exactly one mode resolved and its reference playbook followed end to end.
-- [ ] Every visual decision traces to an intake input (goal, audience, brand, or approved reference).
-- [ ] Text/background pairs pass AA: 4.5:1 body, 3:1 large text.
-- [ ] Spacing and type come from a stated scale; at most 2 type families.
-- [ ] Brand immersion styling verified: `::selection` has WCAG AA contrast, custom scrollbars match palette.
-- [ ] Keyboard accessibility preserved: `:focus-visible` offset ring configured without square clipping.
+- [ ] Every visual decision traces to an intake input (goal, audience, brand, or
+      approved reference); material assumptions marked `ASSUMED`.
+- [ ] Copy-first framing done: real headline, labels, primary action before
+      visual polish; no lorem in final.
+- [ ] Text/background pairs pass AA: 4.5:1 body, 3:1 large text, measured.
+- [ ] Spacing and type come from a stated scale; ≤2 type families.
+- [ ] Component states and 390/1280 responsive behavior specified and checked.
+- [ ] Brand immersion styling verified: `::selection` contrast, custom
+      scrollbars match palette, `:focus-visible` offset ring without clipping.
 - [ ] Adaptive dark/light SVG favicon and `site.webmanifest` present in `public/`.
-- [ ] Components specified with all interactive states and responsive behavior.
-- [ ] Existing-brand work used the client's tokens verbatim — nothing invented over them.
+- [ ] Existing-brand work used client tokens verbatim — nothing invented over them.
+- [ ] Every verification claim cites a receipt or is explicitly `NOT RUN`/`N/A`
+      with a reason; no self-certification.

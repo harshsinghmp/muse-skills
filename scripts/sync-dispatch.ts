@@ -56,7 +56,7 @@ export function getModesForSkill(skillName: string): string[] {
   // reference files are routable modes; uppercase files are governance docs.
   return fs
     .readdirSync(refDir)
-    .filter((f) => isModeRefFile(f))
+    .filter((f) => isModeRefFile(f, skillName))
     .map((f) => f.replace(/\.md$/, ""))
     .sort();
 }

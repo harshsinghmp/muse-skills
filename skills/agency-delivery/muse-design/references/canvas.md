@@ -138,3 +138,12 @@ Before presenting any visual canvas artifact to a client:
 - [ ] OKLCH color palette meets minimum WCAG AA contrast on both light and dark backgrounds (CNV-002).
 - [ ] Mermaid diagrams pass syntax validation with quoted labels and valid headers (CNV-003).
 - [ ] CSP meta header verified and zero credential tokens exposed in DOM (CNV-004).
+
+## Support refs
+
+Load only the linked sections:
+
+- `visual-foundations.md` §2 Colour, §4 Spacing, §5 Layout, §6 Elevation/effects/motion
+- `interface-patterns.md` §1 States, §6 Mobile, §9 Measurements
+- `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
+- `templates/state-matrix.md` for preview component states and widths
