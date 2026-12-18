@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-07T05:54:26.178Z",
-  "head": "1cab26a6ba5f4b1f8009d17a5bde6d2f4b452beb",
+  "updatedAt": "2026-12-13T15:40:58.400Z",
+  "head": "eab543129dc60b39adaaff93461f5cae15351906",
   "watermark": {
-    "point": 257,
-    "commit": "ec4fabaa6c11d5dce08700355378e661fd0d9e58",
-    "date": "2026-12-06T17:39:07.675Z",
-    "releaseTag": "v9.0.1"
+    "point": 268,
+    "commit": "eab543129dc60b39adaaff93461f5cae15351906",
+    "date": "2026-12-13T15:39:53.646Z",
+    "releaseTag": "v9.1.1"
   },
   "agentWatermark": {
     "point": 231,
@@ -5686,8 +5686,8 @@
         "developer": {
           "required": true,
           "status": "documented",
-          "docs": ["CHANGELOG.md"],
-          "evidence": "phrase \"muse doctor\" found in CHANGELOG.md"
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"muse doctor\" found in llms.txt"
         },
         "user": {
           "required": true,
@@ -5698,8 +5698,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"muse doctor\" found in .agents/context/current.md"
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"muse doctor\" found in llms.txt"
         }
       },
       "shipped": true,
@@ -12889,6 +12889,380 @@
       "shipped": true,
       "releaseTag": "v9.0.1",
       "createdAt": "2026-12-07T05:53:52.401Z"
+    },
+    {
+      "id": "DP-0260",
+      "point": 260,
+      "commit": "bf1fda21104b623be1fa81dd4ad3882314380dec",
+      "shortCommit": "bf1fda2",
+      "date": "2026-12-07",
+      "type": "chore",
+      "scope": "release",
+      "summary": "v9.0.1",
+      "breaking": false,
+      "files": [
+        ".docs-ledger.json",
+        "CHANGELOG.md",
+        "README.md",
+        "RELEASE_NOTES.md",
+        "package.json",
+        "scripts/install.sh"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"release\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.0.1",
+      "createdAt": "2026-12-13T08:32:30.334Z"
+    },
+    {
+      "id": "DP-0261",
+      "point": 261,
+      "commit": "4a0eee6e6ee561b98ba73ce165b692f3da8e6b86",
+      "shortCommit": "4a0eee6",
+      "date": "2026-12-07",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #558 from harshsinghmp/release/v9.0.1",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.0.1",
+      "createdAt": "2026-12-13T08:32:30.334Z"
+    },
+    {
+      "id": "DP-0262",
+      "point": 262,
+      "commit": "ed51d589248df6060f988eff6e14cfc8973bfda2",
+      "shortCommit": "ed51d58",
+      "date": "2026-12-07",
+      "type": "feat",
+      "scope": "audit-posture",
+      "summary": "publish privilege levels and a standard selection (#559)",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "README.md",
+        "docs/SECURITY-POSTURE.md",
+        "llms.txt",
+        "scripts/muse.ts",
+        "scripts/select-skills.ts",
+        "scripts/skill-privileges.ts",
+        "skills.json",
+        "tests/muse-doctor.test.ts",
+        "tests/skill-privileges.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"standard selection\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"privilege levels\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"standard selection\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.1.0",
+      "createdAt": "2026-12-13T08:32:30.334Z"
+    },
+    {
+      "id": "DP-0263",
+      "point": 263,
+      "commit": "7605df4fb4283bce7cca0fc6c89806375e062036",
+      "shortCommit": "7605df4",
+      "date": "2026-12-13",
+      "type": "chore",
+      "scope": "deps",
+      "summary": "bump @biomejs/biome from 2.6.10 to 2.6.11 (#563)",
+      "breaking": false,
+      "files": [
+        "biome.json",
+        "bun.lock",
+        "package.json",
+        "scripts/check-audit-posture.ts",
+        "skills/core-engine/muse-updateagents/scripts/updateagents.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"bump biomejs\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"bump biomejs\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"bump biomejs\" found in .agents/context/current.md"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.1.0",
+      "createdAt": "2026-12-13T08:32:30.334Z"
+    },
+    {
+      "id": "DP-0264",
+      "point": 264,
+      "commit": "ab69bb32ff88de7714c4a117fb84c7bb2ec40745",
+      "shortCommit": "ab69bb3",
+      "date": "2026-12-13",
+      "type": "chore",
+      "scope": "release",
+      "summary": "v9.1.0",
+      "breaking": false,
+      "files": [
+        ".docs-ledger.json",
+        "CHANGELOG.md",
+        "README.md",
+        "RELEASE_NOTES.md",
+        "package.json",
+        "scripts/install.sh"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"release\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.1.0",
+      "createdAt": "2026-12-13T15:27:52.613Z"
+    },
+    {
+      "id": "DP-0265",
+      "point": 265,
+      "commit": "cbbe73aba2cac1b018ee7a099ba51e9d609c1392",
+      "shortCommit": "cbbe73a",
+      "date": "2026-12-13",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #564 from harshsinghmp/release/v9.1.0",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.1.0",
+      "createdAt": "2026-12-13T15:27:52.613Z"
+    },
+    {
+      "id": "DP-0266",
+      "point": 266,
+      "commit": "6fe623a6a04822872ad826f5210bd81a5959dde9",
+      "shortCommit": "6fe623a",
+      "date": "2026-12-13",
+      "type": "feat",
+      "scope": "dox",
+      "summary": "port post-merge workspace cleanup into templates (#565)",
+      "breaking": false,
+      "files": [
+        ".github/copilot-instructions.md",
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "skills/core-engine/muse-git/SKILL.md",
+        "skills/core-engine/muse-updateagents/templates/.agents/standards/dox-hierarchy.md",
+        "skills/core-engine/muse-updateagents/templates/.agents/standards/git-workflow.md",
+        "skills/core-engine/muse-updateagents/templates/.agents/standards/workflows.md",
+        "skills/core-engine/muse-updateagents/templates/.agents/standards/workspace-cleanup.md",
+        "skills/core-engine/muse-updateagents/templates/AGENTS.md",
+        "tests/agent-engine.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"post merge\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"post merge\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"post merge\" found in AGENTS.md"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.1.1",
+      "createdAt": "2026-12-13T15:27:52.613Z"
+    },
+    {
+      "id": "DP-0267",
+      "point": 267,
+      "commit": "c163fc343ec497cb6cb1c310c1f51296a831791c",
+      "shortCommit": "c163fc3",
+      "date": "2026-12-13",
+      "type": "fix",
+      "scope": "audit-posture",
+      "summary": "gate clean-pr cleanup and redact exposure scans (#566)",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/core-engine/muse-git/SKILL.md",
+        "skills/core-engine/muse-git/references/exposure-audit.md",
+        "skills/quality-review/muse-security/scripts/secret-scan.ts",
+        "tests/extract-skill.test.ts",
+        "tests/simulation-workflows.test.ts",
+        "tests/wave23-terrain-sovereignty.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["RELEASE_NOTES.md"],
+          "evidence": "phrase \"gate clean\" found in RELEASE_NOTES.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["RELEASE_NOTES.md"],
+          "evidence": "phrase \"gate clean\" found in RELEASE_NOTES.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"Clean-PR now requires a clean tree and explicit approval\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.1.1",
+      "createdAt": "2026-12-13T15:27:52.613Z"
+    },
+    {
+      "id": "DP-0268",
+      "point": 268,
+      "commit": "ec32dff3c69a44b99b3a6b3fe6da05758a29853a",
+      "shortCommit": "ec32dff",
+      "date": "2026-12-13",
+      "type": "chore",
+      "scope": "release",
+      "summary": "v9.1.1",
+      "breaking": false,
+      "files": [
+        ".docs-ledger.json",
+        "CHANGELOG.md",
+        "README.md",
+        "RELEASE_NOTES.md",
+        "package.json",
+        "scripts/install.sh"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"release\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.1.1",
+      "createdAt": "2026-12-13T15:39:20.430Z"
     }
   ]
 }

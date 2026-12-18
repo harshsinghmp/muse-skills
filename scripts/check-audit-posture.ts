@@ -22,10 +22,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { extname, join, relative, resolve } from "node:path";
 
 export type AuditRule =
-  | "token-literal"
-  | "unredacted-secret-output"
-  | "missing-approval-gate"
-  | "missing-operational-safety";
+  "token-literal" | "unredacted-secret-output" | "missing-approval-gate" | "missing-operational-safety";
 
 export interface AuditFinding {
   rule: AuditRule;

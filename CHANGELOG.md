@@ -6,7 +6,33 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- **Design department upgrade** (`muse-design`): added routed `ux-writing` and `dashboard` modes (18 total), three non-routed shared support references (`visual-foundations`, `interface-patterns`, `evidence-protocol`), three P0 output templates (`handoff-packet`, `state-matrix`, `component-doc`), and evidence-first mode contracts using `PASS / FAIL / NOT RUN / N/A`. `brand-assets.ts --audit --json` now reports per-check statuses, evidence, contrast measurements, not-run reasons, and critical-failure caps while preserving existing flags; `scripts/support-references.ts` is the shared registry that keeps these and other non-routed support references out of mode counts. `ai-product` remains a `ux` sub-workflow. Command surface: **466 per harness** (46 skills + 410 modes + 10 aliases); routing coverage 193/410 curated.
+- **Design department follow-ups** (`muse-design`): `brand-assets.ts` now refuses to overwrite existing generated files unless `--force` is passed and supports `--dry-run` to preview planned paths without writing or creating directories; all routed design mode references now link the shared support references and P0 templates where relevant.
+- **Cleanup lessons** (`muse-obliterate`): added `references/pacman-orphans.md` (install-vs-upgrade log classification, curated `pacman -R` loops, dependency-tree sweeps, cache confirmation rules) and expanded `SKILL.md`, `remove.md`, `verify.md`, and `audit.md` with exact package-name resolution, named-app-set scoping, `pkexec`/approval-hook handling, rebuild-after-purge guidance, safer process matching, post-removal residue and sysusers account checks, AppImage twins, and old-symlink handling. `scripts/support-references.ts` centralizes non-routed support-reference registration so `pacman-orphans.md` stays out of mode counts and command surfaces.
+
+### Changed
+
+- **Unified motion copy** (`README.md`, `muse-design`): removed vendor and product attributions from updated skill docs and routing prompts.
+
+## [9.1.1] - 2026-12-13
+
+### Added
+
+- **Post-merge workspace cleanup in the DOX templates** (`muse-updateagents`): scaffolded projects inherit a new `workspace-cleanup.md` standard plus the `AGENTS.md` invariant, a `git-workflow.md` section, a Phase 5 workflow bullet, and a closeout checklist step, so regenerable build/test/scratch leftovers are swept after every merge and release without touching source, tracked files, memory, durable docs, or live-process state. `muse-git` Phase 11 runs the same sweep after branch and worktree teardown.
+
+### Fixed
+
+- **Audit-posture hardening** (`muse-git`, `muse-security`): the optional Clean-PR branch now requires a clean working tree and explicit approval, stops on a failed pick instead of falling back to `cherry-pick --skip`, and the exposure-audit commands mask token-shaped matches instead of printing them. `isPlaceholderCredential()` no longer exempts a random-looking value just because it contains a marker such as `EXAMPLE`, and token-shaped test fixtures are constructed at runtime rather than committed as literals.
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v9.1.0...v9.1.1
+
+## [9.1.0] - 2026-12-13
+
+### Added
+
 - **Privilege levels and a standard selection** (`skills.json`, `scripts/skill-privileges.ts`): every skill carries one of `read-only`, `local-write`, `remote-write`, or `destructive` (46 classified, 3 destructive), and the new `standard` selection resolves `all-except:destructive` through `scripts/select-skills.ts`. `muse doctor` prints the posture summary, and `docs/SECURITY-POSTURE.md` maps the levels and Snyk/Socket finding IDs to mitigations.
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v9.0.1...v9.1.0
 
 ## [9.0.1] - 2026-12-07
 

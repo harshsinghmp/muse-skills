@@ -51,6 +51,7 @@ To balance velocity with rigor, overhead is strictly proportional to task risk:
 - Create structured Conventional Commits following the Git standard.
 - **Archive Work Artifacts**: Move completed plans or temporary scratchpads into `.agents/archive/` using the timestamped format `[title]-[YYYYMMDD-HHMMSS].md`.
 - **DOX Pass**: Update `./.agents/context/current.md` and the nearest owning `AGENTS.md`.
+- **Workspace Cleanup**: after the DOX pass, run the post-merge/post-release sweep with explicit paths only and record the reclaimed space in the closeout. See [Workspace Cleanup](./workspace-cleanup.md).
 - **Memory Update**: Record session state only through the project's memory tooling or CLI, never by editing store files directly, and skip the step entirely where the project has no memory system (fallback to `./.memory` via tooling or CLI).
 
 ---

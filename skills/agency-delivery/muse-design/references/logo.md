@@ -29,6 +29,14 @@
 - [ ] At most 2 colors + mono; works on light and dark.
 - [ ] Usage sheet covers clear space, min size, and misuse.
 
+## Support refs
+
+Load only the linked sections:
+
+- `visual-foundations.md` §2 Colour, §3 Typography, §5 Layout, §9 Styleguide checklist
+- `interface-patterns.md` §7 Icons/affordances, §9 Measurements
+- `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
+
 ## Sources
 
 Reference URLs provided for this mode are listed here. When a cited source conflicts with a default above, the source wins — record the override and why.

@@ -1,3 +1,74 @@
+# 🏛️ Muse Skills v9.1.1 — Safety Gates and Redacted Secret Scans
+
+> **Patch release: audit-posture hardening plus post-merge cleanup guidance.** 1,005 automated tests. 88 test files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## 🛠️ What Changed in v9.1.1
+
+### 🔒 Audit-posture hardening
+- **Clean-PR branch** (`muse-git`): requires a clean working tree and explicit approval, stops on a failed cherry-pick instead of falling back to `--skip`, and keeps the branch for recovery.
+- **Exposure audit** (`muse-git`): the fail-closed secret scan runs first; manual diff/history commands mask token-shaped matches and print key markers without values.
+- **Placeholder detection** (`muse-security`): a marker such as `EXAMPLE` only exempts low-entropy values, so a random-looking token is still reported.
+- Token-shaped test fixtures are runtime-constructed, and `mode-signals.json` is regenerated.
+
+### 🧹 Post-merge cleanup in the DOX templates
+- Scaffolded projects inherit `workspace-cleanup.md` plus the `AGENTS.md` invariant, and `muse-git` Phase 11 sweeps regenerable leftovers after branch/worktree teardown.
+
+## 📊 Verification
+
+| Metric | v9.1.0 | v9.1.1 |
+|:---|:---|:---|
+| Automated Tests | 1,005 | **1,005** |
+| Test Files | 88 | **88** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v9.1.0...v9.1.1
+
+# 🏛️ Muse Skills v9.1.0 — Capability Ratings and a Safer Default Install
+
+> **Minor release: every skill now declares a privilege level, the recommended `standard` selection skips first-class destructive skills, and the device doctor reports the posture.** 1,005 automated tests across 88 files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## 🛠️ What Changed in v9.1.0
+
+### 🛡️ Capability ratings for all 46 skills
+- `skills.json` now maps every skill to `read-only`, `local-write`, `remote-write`, or `destructive` (1 / 28 / 14 / 3). The rubric and the Snyk/Socket finding mapping are published in `docs/SECURITY-POSTURE.md`. (#559)
+
+### 📦 A safer default selection
+- The new `standard` selection resolves `all-except:destructive` through `scripts/select-skills.ts`, so `muse-database`, `muse-clean-system-cache`, and `muse-obliterate` are opt-in. The resolver also supports direct `privilege:<level>` bundles. (#559)
+
+### 🩺 Doctor reports the posture
+- `muse doctor` prints the level counts and the standard bundle size, and fails when a skill has no valid privilege level. `scripts/skill-privileges.ts` is the shared reader. (#559)
+
+### 🧰 Tooling
+- `@biomejs/biome` 2.6.10 → 2.6.11 with the matching schema; the new formatter reflowed two union-type declarations. (#563)
+
+## 📊 Verification
+
+| Metric | v9.0.1 | v9.1.0 |
+|:---|:---|:---|
+| Automated Tests | 1,000 | **1,005** |
+| Test Files | 87 | **88** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v9.0.1...v9.1.0
+
 # 🏛️ Muse Skills v9.0.1 — Every Skill Carries the Safety Contract
 
 > **Patch release: a shared safety contract, an automated audit-posture guardrail, and a suite-wide sweep.** 1,000 automated tests across 87 files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.

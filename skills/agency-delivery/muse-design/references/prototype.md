@@ -38,6 +38,15 @@ Clickable mock of the tested path only (real copy, fake data; motion only if the
 - Tokens must be extracted from a live reference first → `design`, then return here (never re-extract here).
 - Structure questions → `wireframe`/`ux`; visual polish of approved UI → `ui`; motion choreography → `animate`.
 
+## Support refs
+
+Load only the linked sections:
+
+- `interface-patterns.md` §1 States, §2 Controls/forms, §5 Feedback, §6 Mobile, §7 Icons/affordances
+- `visual-foundations.md` §5 Layout, §6 Elevation/effects/motion, §7 Copy-first
+- `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts, §3 Read-only boundaries
+- `templates/state-matrix.md` for tested states and widths; `templates/handoff-packet.md` for learnings and next-mode handoff
+
 ## Sources
 
 pocock prototype-UI branch (to-spec/prototype/incremental program: disposable mock before build); hallmark study-verb/direction-lock patterns (enrich, not duplicate); deepen (design-quality bar for the locked direction); design (token-extraction DNA — referenced, never duplicated here). When a cited source conflicts with a default above, the source wins — record the override and why.
