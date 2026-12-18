@@ -1,3 +1,60 @@
+# 🏛️ Muse Skills v9.2.0 — Evidence-First Design, Modern CLI Chains, and Hardened Cleanup
+
+> **Minor release: Muse Design adds evidence-first contracts and two routed modes, the DOX templates and generated projects adopt rga/fd/eza-lsd CLI chains, and obliterate's removal playbooks get sharper.** 1,026 automated tests across 89 files. 46 production-grade skills. 466 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## ✨ Highlights
+
+### 🎨 Design that proves its claims
+- Two routed modes join `muse-design` (`ux-writing` and `dashboard`), alongside shared support references (`visual-foundations`, `interface-patterns`, `evidence-protocol`) and three P0 output templates by @harshsinghmp in #571.
+- `brand-assets.ts --audit --json` now reports per-check statuses, evidence, contrast measurements, not-run reasons, and critical-failure caps; generated files are never overwritten without `--force`, and `--dry-run` previews planned paths by @harshsinghmp in #571.
+
+### 🧭 Modern CLI chains everywhere
+- `muse-updateagents` prioritizes `rga` → `rg` → `grep`, `fd` → `find`, and `eza` → `lsd` → `ls` across its DOX templates, tool-audit inventory, discovery references, and routing-signal metadata by @harshsinghmp in #568.
+- `muse-new-project` mirrors the same chains in generated terrain habits and the Vibeguard pre-commit hook, and fixes the invalid `rg` flag in generated `scripts/pre-commit.sh` by @harshsinghmp in #569.
+
+### 🧹 Cleanup with evidence
+- `muse-obliterate` adds `references/pacman-orphans.md` plus expanded removal, verification, and audit guidance covering exact package-name resolution, `pkexec` handling, residue and sysusers checks, AppImage twins, and legacy symlinks by @harshsinghmp in #572.
+
+## 🛠️ What's Changed
+
+### ✨ Features
+- Add `ux-writing` and `dashboard` routed modes (18 total) and shared support-reference registration for non-routed references by @harshsinghmp in #571
+- Add `--dry-run` and overwrite protection (`--force`) to `brand-assets.ts` by @harshsinghmp in #571
+- Upgrade modern CLI priority chains across `muse-updateagents` templates and generated projects by @harshsinghmp in #568, #569
+- Add pacman orphan and cleanup guidance to `muse-obliterate` by @harshsinghmp in #572
+
+### 🐛 Fixes
+- Fix generated `scripts/pre-commit.sh` passing an invalid `-E` flag to `rg` by @harshsinghmp in #569
+- Keep non-routed support references out of mode counts and command surfaces by @harshsinghmp in #571, #572
+
+### 🏗️ Infrastructure
+- Dependency refresh: `typescript` 7.1.2, `musememory` 3.6.0, `github/codeql-action/upload-sarif` 4.39.6, `astral-sh/setup-uv` 10.4.2, and `softprops/action-gh-release` 3.0.5 by @dependabot[bot] in #573, #562, #570, #561, #560
+
+### 📚 Documentation
+- Remove vendor and product attributions from updated motion copy by @harshsinghmp in #571
+
+## 📊 Verification
+
+| Metric | v9.1.1 | v9.2.0 |
+|:---|:---|:---|
+| Automated Tests | 1,005 | **1,026** |
+| Test Files | 88 | **89** |
+| Slash Commands per Harness | 464 | **466** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v9.1.1...v9.2.0
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+---
+
 # 🏛️ Muse Skills v9.1.1 — Safety Gates and Redacted Secret Scans
 
 > **Patch release: audit-posture hardening plus post-merge cleanup guidance.** 1,005 automated tests. 88 test files. 46 production-grade skills. 464 slash commands per harness. Zero failures. Zero credential leaks.
