@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-13T15:40:58.400Z",
-  "head": "eab543129dc60b39adaaff93461f5cae15351906",
+  "updatedAt": "2026-12-18T22:21:27.766Z",
+  "head": "20bf2d5c2212e079b877eff31a85da91f6130e8e",
   "watermark": {
-    "point": 268,
-    "commit": "eab543129dc60b39adaaff93461f5cae15351906",
-    "date": "2026-12-13T15:39:53.646Z",
-    "releaseTag": "v9.1.1"
+    "point": 279,
+    "commit": "20bf2d5c2212e079b877eff31a85da91f6130e8e",
+    "date": "2026-12-18T22:21:17.936Z",
+    "releaseTag": "v9.2.0"
   },
   "agentWatermark": {
     "point": 231,
@@ -6545,8 +6545,8 @@
         "developer": {
           "required": true,
           "status": "documented",
-          "docs": ["CHANGELOG.md"],
-          "evidence": "phrase \"mode content\" found in CHANGELOG.md"
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"department evidence\" found in llms.txt"
         },
         "user": {
           "required": true,
@@ -6557,8 +6557,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/imported-agent-instructions.md"],
-          "evidence": "phrase \"department evidence\" found in .agents/context/imported-agent-instructions.md"
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"department evidence\" found in llms.txt"
         }
       },
       "shipped": true,
@@ -6625,8 +6625,8 @@
         "developer": {
           "required": true,
           "status": "documented",
-          "docs": ["CHANGELOG.md"],
-          "evidence": "phrase \"phrase level\" found in CHANGELOG.md"
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"department evidence\" found in llms.txt"
         },
         "user": {
           "required": true,
@@ -6637,8 +6637,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/imported-agent-instructions.md"],
-          "evidence": "phrase \"department evidence\" found in .agents/context/imported-agent-instructions.md"
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"department evidence\" found in llms.txt"
         }
       },
       "shipped": true,
@@ -13169,8 +13169,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": ["AGENTS.md"],
-          "evidence": "phrase \"post merge\" found in AGENTS.md"
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"post merge\" found in .agents/context/current.md"
         }
       },
       "shipped": true,
@@ -13263,6 +13263,476 @@
       "shipped": true,
       "releaseTag": "v9.1.1",
       "createdAt": "2026-12-13T15:39:20.430Z"
+    },
+    {
+      "id": "DP-0269",
+      "point": 269,
+      "commit": "5dd7f5bb0f82176e9f11f1241f2de5b2f5b3a6fd",
+      "shortCommit": "5dd7f5b",
+      "date": "2026-12-13",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #567 from harshsinghmp/release/v9.1.1",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.1.1",
+      "createdAt": "2026-12-18T22:05:15.470Z"
+    },
+    {
+      "id": "DP-0270",
+      "point": 270,
+      "commit": "f57b14e16a127df7d24dc17c72b3f2ed65c933ea",
+      "shortCommit": "f57b14e",
+      "date": "2026-12-18",
+      "type": "chore",
+      "scope": "deps",
+      "summary": "update typescript to 7.1.2 (#573)",
+      "breaking": false,
+      "files": ["bun.lock", "package.json"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"typescript\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"typescript\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/decisions.md"],
+          "evidence": "phrase \"typescript\" found in .agents/context/decisions.md"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.2.0",
+      "createdAt": "2026-12-18T22:05:15.470Z"
+    },
+    {
+      "id": "DP-0271",
+      "point": 271,
+      "commit": "5556b0a7099ea8439f7055f911c78bd2461d0d87",
+      "shortCommit": "5556b0a",
+      "date": "2026-12-18",
+      "type": "feat",
+      "scope": "muse-design",
+      "summary": "add evidence-first design contracts, brand-asset guard, and shared support links (#571)",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "README.md",
+        "llms.txt",
+        "routing-coverage.json",
+        "scripts/export-commands.ts",
+        "scripts/support-references.ts",
+        "scripts/sync-dispatch.ts",
+        "scripts/sync-skill-surface.ts",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/agents/openai.yaml",
+        "skills/agency-delivery/muse-design/references/3d.md",
+        "skills/agency-delivery/muse-design/references/audit.md",
+        "skills/agency-delivery/muse-design/references/brand-immersion.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/canvas.md",
+        "skills/agency-delivery/muse-design/references/dashboard.md",
+        "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+        "skills/agency-delivery/muse-design/references/graphics.md",
+        "skills/agency-delivery/muse-design/references/interface-patterns.md",
+        "skills/agency-delivery/muse-design/references/logo.md",
+        "skills/agency-delivery/muse-design/references/prototype.md",
+        "skills/agency-delivery/muse-design/references/scope.md",
+        "skills/agency-delivery/muse-design/references/slides.md",
+        "skills/agency-delivery/muse-design/references/socials.md",
+        "skills/agency-delivery/muse-design/references/story.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/uikit.md",
+        "skills/agency-delivery/muse-design/references/ux-writing.md",
+        "skills/agency-delivery/muse-design/references/ux.md",
+        "skills/agency-delivery/muse-design/references/visual-foundations.md",
+        "skills/agency-delivery/muse-design/references/wireframe.md",
+        "skills/agency-delivery/muse-design/scripts/brand-assets.ts",
+        "skills/agency-delivery/muse-design/templates/component-doc.md",
+        "skills/agency-delivery/muse-design/templates/handoff-packet.md",
+        "skills/agency-delivery/muse-design/templates/state-matrix.md",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/context-orchestration/muse-secretary/references/routing-signals.json",
+        "skills/context-orchestration/muse-secretary/scripts/secretary.ts",
+        "skills/core-engine/muse-updateagents/scripts/doctor.ts",
+        "tests/design-upgrade.test.ts",
+        "tests/simulation-workflows.test.ts",
+        "tests/skills.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"evidence first\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"evidence first\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"evidence first\" found in .agents/context/current.md"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.2.0",
+      "createdAt": "2026-12-18T22:05:15.470Z"
+    },
+    {
+      "id": "DP-0272",
+      "point": 272,
+      "commit": "01bc22159cb6e578d9e51097a5f9ffb9283bb90f",
+      "shortCommit": "01bc221",
+      "date": "2026-12-19",
+      "type": "chore",
+      "scope": "deps",
+      "summary": "Bump musememory from 3.4.7 to 3.6.0 (#562)",
+      "breaking": false,
+      "files": ["bun.lock"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"musememory\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"musememory\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"musememory\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.2.0",
+      "createdAt": "2026-12-18T22:05:15.470Z"
+    },
+    {
+      "id": "DP-0273",
+      "point": 273,
+      "commit": "93f856edfaca22fa87e677a9fc6716d985de9bc7",
+      "shortCommit": "93f856e",
+      "date": "2026-12-19",
+      "type": "chore",
+      "scope": "deps",
+      "summary": "Bump github/codeql-action/upload-sarif (#570)",
+      "breaking": false,
+      "files": [".github/workflows/ci.yml"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"github codeql\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"github codeql\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"bump github\" found in .agents/context/current.md"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.2.0",
+      "createdAt": "2026-12-18T22:05:15.471Z"
+    },
+    {
+      "id": "DP-0274",
+      "point": 274,
+      "commit": "9f3e29badf378511786ebc5ec585f186d68efad4",
+      "shortCommit": "9f3e29b",
+      "date": "2026-12-19",
+      "type": "chore",
+      "scope": "deps",
+      "summary": "Bump astral-sh/setup-uv from 10.4.0 to 10.4.2 (#561)",
+      "breaking": false,
+      "files": [".github/workflows/ci.yml"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"bump astral\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"bump astral\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"bump astral\" found in .agents/context/current.md"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.2.0",
+      "createdAt": "2026-12-18T22:05:15.471Z"
+    },
+    {
+      "id": "DP-0275",
+      "point": 275,
+      "commit": "d8e2faf1a6e7fefb4006b231c1effc047d6c7a35",
+      "shortCommit": "d8e2faf",
+      "date": "2026-12-19",
+      "type": "chore",
+      "scope": "deps",
+      "summary": "Bump softprops/action-gh-release from 3.0.4 to 3.0.5 (#560)",
+      "breaking": false,
+      "files": [".github/workflows/release.yml"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"action-gh-release\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"action-gh-release\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"action-gh-release\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.2.0",
+      "createdAt": "2026-12-18T22:05:15.471Z"
+    },
+    {
+      "id": "DP-0276",
+      "point": 276,
+      "commit": "edc38d5edcfe98ad40543cdd6e272dad9571a24c",
+      "shortCommit": "edc38d5",
+      "date": "2026-12-19",
+      "type": "feat",
+      "scope": "new-project",
+      "summary": "mirror rga, fd, and eza/lsd modern CLI priority chains (#569)",
+      "breaking": false,
+      "files": [
+        "skills/core-engine/muse-new-project/scripts/new-project.ts",
+        "tests/wave23-terrain-sovereignty.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"muse-new-project\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"muse-new-project\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"modern CLI priority chains\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.2.0",
+      "createdAt": "2026-12-18T22:05:15.471Z"
+    },
+    {
+      "id": "DP-0277",
+      "point": 277,
+      "commit": "134bf5a4c92c6031493fbf205002573f930ddf0e",
+      "shortCommit": "134bf5a",
+      "date": "2026-12-19",
+      "type": "feat",
+      "scope": "updateagents",
+      "summary": "upgrade modern CLI priority chains to rga, fd, and eza/lsd (#568)",
+      "breaking": false,
+      "files": [
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/core-engine/muse-updateagents/references/discovery-commands.md",
+        "skills/core-engine/muse-updateagents/references/fast-skip-protocol.md",
+        "skills/core-engine/muse-updateagents/scripts/tool-audit.ts",
+        "skills/core-engine/muse-updateagents/scripts/updateagents.ts",
+        "skills/core-engine/muse-updateagents/scripts/validate-memory-file.sh",
+        "skills/core-engine/muse-updateagents/templates/.agents/context/index.md",
+        "skills/core-engine/muse-updateagents/templates/.agents/standards/anti-patterns.md",
+        "skills/core-engine/muse-updateagents/templates/.agents/standards/dox-hierarchy.md",
+        "skills/core-engine/muse-updateagents/templates/.agents/standards/execution-kernel.md",
+        "skills/core-engine/muse-updateagents/templates/.agents/standards/memory-context.md",
+        "skills/core-engine/muse-updateagents/templates/.agents/standards/security-vibeguard.md",
+        "skills/core-engine/muse-updateagents/templates/.agents/terrain/habits.md",
+        "skills/core-engine/muse-updateagents/templates/AGENTS.md",
+        "tests/updateagents-tool-audit.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"muse-updateagents\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"muse-updateagents\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"modern CLI priority chains\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.2.0",
+      "createdAt": "2026-12-18T22:05:15.471Z"
+    },
+    {
+      "id": "DP-0278",
+      "point": 278,
+      "commit": "2a68650ef8b335aa9b2a8d3fccbf6fc0b83aac77",
+      "shortCommit": "2a68650",
+      "date": "2026-12-19",
+      "type": "chore",
+      "scope": "release",
+      "summary": "v9.2.0",
+      "breaking": false,
+      "files": [
+        ".docs-ledger.json",
+        "CHANGELOG.md",
+        "README.md",
+        "RELEASE_NOTES.md",
+        "package.json",
+        "scripts/install.sh"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"release\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.2.0",
+      "createdAt": "2026-12-18T22:21:01.370Z"
+    },
+    {
+      "id": "DP-0279",
+      "point": 279,
+      "commit": "20bf2d5c2212e079b877eff31a85da91f6130e8e",
+      "shortCommit": "20bf2d5",
+      "date": "2026-12-19",
+      "type": "chore",
+      "scope": "deps",
+      "summary": "refresh bun-types to 1.5.0",
+      "breaking": false,
+      "files": ["CHANGELOG.md", "RELEASE_NOTES.md", "bun.lock", "package.json"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["RELEASE_NOTES.md"],
+          "evidence": "phrase \"refresh types\" found in RELEASE_NOTES.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["RELEASE_NOTES.md"],
+          "evidence": "phrase \"refresh types\" found in RELEASE_NOTES.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"bun-types\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.2.0",
+      "createdAt": "2026-12-18T22:21:01.370Z"
     }
   ]
 }

@@ -67,3 +67,11 @@ Playbook for high-impact pitch decks, client proposals, product demos, case stud
 1. **One Idea Per Slide**: If a slide needs more than one major takeaway, split it into two slides.
 2. **Scannable in 3 Seconds**: The title should state the conclusion, not the topic (e.g. *"Revenue grew 4.2x QoQ across EMEA"* instead of *"Regional Revenue Overview"*).
 3. **Typography Contrast**: Minimum 24pt for body text; minimum 44pt for headings. Never use unreadable faint gray text on projectors.
+
+## Support refs
+
+Load only the linked sections:
+
+- `visual-foundations.md` §3 Typography, §5 Layout, §7 Copy-first
+- `interface-patterns.md` §8 Charts, §9 Measurements
+- `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts

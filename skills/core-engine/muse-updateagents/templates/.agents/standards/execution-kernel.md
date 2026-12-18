@@ -76,7 +76,7 @@ Protect context aggressively. Unbounded terminal output destroys reasoning bandw
   COMMAND 2>&1 | head -c 4000
   COMMAND 2>&1 | tail -c 4000
   ```
-- **Scope Before Printing**: List files first, count matches (`rg -c`), search specific subtrees, and avoid dumping raw binary, minified, or huge log files into context.
+- **Scope Before Printing**: List files first, count matches (`rga -c` / `rg -c`), search specific subtrees, and avoid dumping raw binary, minified, or huge log files into context.
 
 ---
 
@@ -131,18 +131,18 @@ Agents must prioritize modern, high-speed, and resource-safe CLI utilities over 
 > **Subshell Alias Isolation Invariant**:
 > AI agent execution harnesses (Antigravity, OpenCode, Codex, subagents) execute shell commands in **non-interactive subshells** (`bash -c "..."`). Non-interactive subshells **do NOT load `~/.bashrc`** and disable alias expansion (`expand_aliases` is off).
 > 
-> Therefore, aliases like `alias grep=rg` or `alias find=fd` defined in `.bashrc` **are never available to agents**. Agents MUST explicitly invoke installed modern binaries by name (`fd`, `rg`, `bat`, `eza`, `sd`, `zoxide`, `delta`, etc.) or use native agent tools (`find_by_name`, `grep_search`).
+> Therefore, aliases like `alias grep=rg` or `alias find=fd` defined in `.bashrc` **are never available to agents**. Agents MUST explicitly invoke installed modern binaries by name (`fd`, `rga`, `rg`, `bat`, `eza`, `lsd`, `sd`, `zoxide`, `delta`, etc.) or use native agent tools (`find_by_name`, `grep_search`).
 
 ### The Modernization Taxonomy & Fallback Matrix
 
 | Category | Legacy Tool | Modern Standard (Primary) | Secondary / Alternative | Fallback | Key Behavioral Advantage |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **File Search** | `find` | `fd` (or `fdfind`) | — | `find` | Parallel directory walker, `.gitignore`-aware, clean glob/regex syntax |
-| **Code / Text Search** | `grep` | `ripgrep` (`rg`) | `ugrep`, `ag`, `ack` | `grep -rnI` | SIMD regex, respects `.gitignore`, skips binary files automatically |
-| **Structural Code Search** | `grep` regex | `ast-grep` (`sg`) | — | `rg` | AST-aware search and rewrite by code shape, not fragile text regex |
+| **File Search** | `find` | `fd` (or `fdfind`) | — | `find` | Parallel directory walker, `.gitignore`-aware, clean glob/regex syntax ([sharkdp/fd](https://github.com/sharkdp/fd)) |
+| **Code / Text / Rich-Doc Search** | `grep` | `ripgrep-all` (`rga`) | `ripgrep` (`rg`), `ugrep`, `ag`, `ack` | `grep -rnI` | Upgrades `rg` to search code, PDFs, Office docs, e-books, and archives; `.gitignore`-aware ([ripgrep-all](https://github.com/phiresky/ripgrep-all)) |
+| **Structural Code Search** | `grep` regex | `ast-grep` (`sg`) | — | `rga` / `rg` | AST-aware search and rewrite by code shape, not fragile text regex |
 | **File Viewing & Paging** | `cat` | `bat` (or `batcat`) | — | `cat` | Syntax highlighting, line numbers, Git diff gutters, automatic paging |
 | **File Paging & Navigation** | `more` | `less` | — | `more` | Vastly more capable interactive pager and backward navigation |
-| **Directory Listing** | `ls` | `eza` | `lsd` | `ls -la` / `tree` | Git status flags, file metadata, colorized icons, integrated tree view |
+| **Directory Listing** | `ls` | `eza` (first when installed) | `lsd` | `ls -la` / `tree` | Git status flags, file metadata, colorized icons, integrated tree view; `eza` first, `lsd` second, `ls` fallback ([eza](https://eza.rocks/), [lsd](https://github.com/lsd-rs/lsd)) |
 | **Stream Editing** | `sed` | `sd` | — | `sed` | Clean, intuitive regex replace syntax (`sd 'find' 'replace'`) without delimiter escaping |
 | **Field / Column Extract** | `cut` | `choose` | `awk` | `cut` | Clean human-readable field selection (`choose 1:3`, `choose -1`) |
 | **Parallel Execution** | `xargs -P` | `parallel` | `xargs -P` | `xargs -P` | Per-job exit status, retries, and tagged output with safe argument binding |
@@ -173,16 +173,16 @@ Agents must prioritize modern, high-speed, and resource-safe CLI utilities over 
 
 ### Execution & Dynamic Fallback Protocol
 1. **Tool Check & Safe Invocation**: Before executing a modern utility in shell scripts or agent terminal actions, verify if the binary exists (`command -v <tool>`).
-2. **Resilient Non-Blocking Fallback**: If the modern tool is missing, **never abort or error out**. Immediately execute the corresponding classic fallback command with equivalent flags (e.g. if `rg` is unavailable, use `grep -rnI --exclude-dir={node_modules,.git,dist}`). A missing nicer tool is never a reason to block a task.
+2. **Resilient Non-Blocking Fallback**: If the primary modern tool is missing, **never abort or error out**. Walk the explicit priority chain (`rga` → `rg` → `grep -rnI --exclude-dir={node_modules,.git,dist}`; `fd` → `find`; `eza` → `lsd` → `ls -la`). A missing nicer tool is never a reason to block a task.
 3. **Portability Invariant**: Never assume a modern tool is present because it exists on the current machine. The same skill runs on developer laptops, containers, CI runners and colleague devices; detect per environment, never hard-require.
 4. **No Decoration in Parsed or Non-TTY Context**: When output is captured, parsed by another command, or run under CI, force plain output (`NO_COLOR=1`, `--color=never`, `--paging=never`) and never invoke a TUI (`btop`, `ncdu`, `lazygit`, `lnav`, `yazi`). They require a real terminal and will hang or corrupt captured output.
 5. **No Alias Dependence**: Scripts must call binary names directly. Shell aliases are interactive-only and absent from agent subshells and CI.
 6. **Project Commands Win**: When the repository pins a specific tool in its own scripts or documentation, follow that pin instead of substituting a preferred alternative.
 7. **Optional Install Suggestion (Interactive Only)**: In an interactive session you may mention a missing utility and offer platform-specific install commands:
-   - **Debian / Ubuntu**: `apt install -y ripgrep fd-find bat fzf eza btop duf zstd tealdeer` (note aliases `fdfind` → `fd`, `batcat` → `bat`).
-   - **Arch Linux**: `pacman -S ripgrep fd bat fzf eza btop duf zstd tealdeer zoxide procs sd`.
-   - **macOS (Homebrew)**: `brew install ripgrep fd bat fzf eza btop duf zstd tealdeer zoxide procs sd choose-rust delta gojq numbat`.
-   - **Rust / Cargo**: `cargo install ripgrep fd-find bat eza du-dust fzf sd choose procs zoxide git-delta difftastic yazi-fm numbat-cli`.
+   - **Debian / Ubuntu**: `apt install -y ripgrep fd-find bat fzf eza lsd btop duf zstd tealdeer` (plus `cargo install --locked ripgrep_all` with `pandoc poppler-utils ffmpeg` for `rga`; note aliases `fdfind` → `fd`, `batcat` → `bat`).
+   - **Arch Linux**: `pacman -S ripgrep ripgrep-all fd bat fzf eza lsd btop duf zstd tealdeer zoxide procs sd`.
+   - **macOS (Homebrew)**: `brew install ripgrep ripgrep-all fd bat fzf eza lsd btop duf zstd tealdeer zoxide procs sd choose-rust delta gojq numbat`.
+   - **Rust / Cargo**: `cargo install ripgrep ripgrep_all fd-find bat eza lsd du-dust fzf sd choose procs zoxide git-delta difftastic yazi-fm numbat-cli`.
    - Never install without explicit user approval, and never let the suggestion delay or fail the task. In non-interactive, background-subagent, or CI runs, skip the suggestion and use the fallback silently.
 
 ---
@@ -235,9 +235,11 @@ Whenever reading, diffing, editing, or committing files:
 4. **Generalize**: Strip any remaining synthetic ADE markers (`<antArtifact...>`, `[cursor:...]`, `<<<windsurf...>>>`) to restore the original clean content.
 
 #### Layer C: Pre-Ship / Pre-Commit Sanitization Audit
-Before finalizing deliverables, opening PRs, or cutting releases, audit the workspace with `rg`:
+Before finalizing deliverables, opening PRs, or cutting releases, audit the workspace with `rga` (or `rg` / `grep` fallback):
 ```bash
-rg "\[\[ORCA_RICH_MD|<antArtifact|\[cursor:|<<<windsurf" . --exclude-dir={.git,node_modules,dist,.worktrees}
+rga "\[\[ORCA_RICH_MD|<antArtifact|\[cursor:|<<<windsurf" . -g '!{.git,node_modules,dist,.worktrees}/**' 2>/dev/null \
+  || rg "\[\[ORCA_RICH_MD|<antArtifact|\[cursor:|<<<windsurf" . -g '!{.git,node_modules,dist,.worktrees}/**' 2>/dev/null \
+  || grep -rnE "\[\[ORCA_RICH_MD|<antArtifact|\[cursor:|<<<windsurf" . --exclude-dir={.git,node_modules,dist,.worktrees}
 ```
 If any synthetic tokens are found, unwrap and sanitize them immediately. Zero synthetic artifacts may ever be committed to git.
 

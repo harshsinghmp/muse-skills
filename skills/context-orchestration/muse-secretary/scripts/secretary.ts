@@ -230,7 +230,7 @@ export const INTENT_SIGNALS: IntentSignal[] = [
   },
   { regex: /conversion|signup form drops|a\/b test|experiment/i, department: "muse-analytics", mode: "cro", boost: 10 },
   {
-    regex: /\b(footer|header|menu|banner|hero|layout|modal|button|overlaps?|misaligned)\b/i,
+    regex: /\b(footer|header|menu|banner|hero|layout|modal|button|blurry|retina|overlaps?|misaligned)\b/i,
     department: "muse-webdev",
     mode: "frontend",
     boost: 8,
@@ -254,6 +254,75 @@ export const INTENT_SIGNALS: IntentSignal[] = [
   { regex: /\b(reduce|cut|lower)\b.*\b(bill|cost|spend)\b/i, department: "muse-devops", mode: "hosting", boost: 10 },
   { regex: /\b(app store|aso|screenshots?)\b/i, department: "muse-mobile", mode: "aso", boost: 8 },
   { regex: /\b(sitemap|canonical|schema markup)\b/i, department: "muse-seo", mode: "technical", boost: 8 },
+  {
+    regex:
+      /\b(dashboard|dashboards|reporting|metrics?)\b[^.!?]{0,40}\b(cohort|retention|kpi|leadership|revenue|funnel|attribution|campaign|analytics)\b|\b(cohort|retention|kpi|leadership|revenue|funnel|attribution|analytics)\b[^.!?]{0,40}\b(dashboard|dashboards|reporting|metrics?)\b/i,
+    department: "muse-analytics",
+    mode: "dashboards",
+    boost: 10,
+  },
+  // Design product UI vs marketing UI: a design ask for an operational,
+  // data-dense screen is `dashboard`, while metric/reporting strategy stays
+  // with `muse-analytics:dashboards`.
+  {
+    regex:
+      /\b(design|redesign|wireframe|sketch|mock\s*up|layout)\b[^.!?]{0,60}\b(dashboard|admin\s+(?:panel|console|screen)|operations\s+console|analytics\s+console|back[- ]?office|kpi\s+(?:screen|dashboard))\b|\b(build|create|make|plan)\b[^.!?]{0,40}\b(admin\s+(?:panel|console|dashboard)|operations\s+console|back[- ]?office|data[- ]dense|kpi\s+screen)\b|\b(build|create|make|design|redesign)\b[^.!?]{0,40}\b(dashboard|console|panel)\b[^.!?]{0,40}\b(support\s+operations|operations|roles?|filters?|saved\s+views?|dense)\b/i,
+    department: "muse-design",
+    mode: "dashboard",
+    boost: 12,
+  },
+  // In-product interface copy belongs to `ux-writing`; marketing, blog, and
+  // long-form copy stay with `muse-content:copy`.
+  {
+    regex:
+      /\b(write|rewrite|draft|craft|improve|edit|rename|tighten|polish|locali[sz]e)\b[^.!?]{0,60}\b(microcopy|micro-copy|wording|error messages?|error text|error copy|empty[- ]state(?:\s+copy)?|button (?:labels?|copy|text|strings?)|cta (?:labels?|copy|text)|form labels?|helper text|validation messages?|permission (?:prompt|copy|text)|consent (?:copy|text)|onboarding (?:copy|microcopy|text)|toast (?:copy|text|messages?)|notification (?:copy|text)|tooltip (?:copy|text)|dialog (?:copy|text)|modal (?:copy|text)|product voice|terminology)\b|\b(ux|ui|micro|interface|in-product)\s+copy\b|\bmicrocopy\b|\brename\b[^.!?]{0,30}\b(button|cta|label|action)\b/i,
+    department: "muse-design",
+    mode: "ux-writing",
+    boost: 16,
+  },
+  // Brand immersion owns the brand-asset styling audit (adaptive favicon,
+  // selection color, focus ring, scrollbars) rather than generic branding.
+  {
+    regex:
+      /\b(brand assets? audit|adaptive favicon|brand favicon|brand immersion|selection colou?r|::selection|focus ring|focus-visible|scrollbar(?:s| styling)?|web app manifest|site\.webmanifest)\b/i,
+    department: "muse-design",
+    mode: "brand-immersion",
+    boost: 16,
+  },
+  // Measured design QA: baseline widths, visual/accessibility contrast checks,
+  // or "feels off" page review. General code accessibility audits stay with
+  // `muse-webdev:accessibility`.
+  {
+    regex:
+      /\b(design|visual|ui)\s+(audit|review|qa|handoff review)\b|\b(390\s*(?:and|&|\/|-)\s*1280)\b|\b(audit|review|check|qa)\b[^.!?]{0,50}\b(page|screen|checkout|signup|landing page|interface|ui|flow|app)\b[^.!?]{0,100}\b(contrast|keyboard|focus|responsive|mobile|feels? off|looks? off|states?|typography|spacing|layout)\b|\b(audit|check|review)\b[^.!?]{0,60}\b(accessibility and contrast|contrast and accessibility)\b/i,
+    department: "muse-design",
+    mode: "audit",
+    boost: 22,
+  },
+  // Component systems: ui kits, component libraries, and component docs.
+  {
+    regex:
+      /\b(component (?:library|docs?|documentation|api|props)|ui kit|uikit|design system components?|component primitives?)\b|\b(document|spec(?:ify)?|write docs?|describe)\b[^.!?]{0,40}\b(component|button|input|modal|dialog)\b/i,
+    department: "muse-design",
+    mode: "uikit",
+    boost: 18,
+  },
+  // UX architecture and research flows.
+  {
+    regex:
+      /\b(information architecture|user flows?|user journeys?|journey maps?|task flows?|ux architecture|ux research|persona walkthroughs?|site map|site structure)\b/i,
+    department: "muse-design",
+    mode: "ux",
+    boost: 16,
+  },
+  // Read-only design-system extraction, token capture, and layout trees.
+  {
+    regex:
+      /\b(extract|pull|capture|deconstruct|reverse[- ]engineer|tokeni[sz]e|map)\b[^.!?]{0,70}\b(design system|design tokens?|tokens?|layout tree|styles?|spacing|type scale|typography|colou?r palette|palette|components?)\b|\b(design[- ]system|design tokens?|hardcoded colou?rs?|hard-coded colou?rs?)\b[^.!?]{0,50}\b(extract(?:ion)?|report|map|tokeni[sz]e|read-?only|hand-?off)\b/i,
+    department: "muse-design",
+    mode: "scope",
+    boost: 16,
+  },
 ];
 
 /**
@@ -751,6 +820,12 @@ export const CONCEPTS: Concept[] = [
   { department: "muse-telegram", mode: "hook", boost: 10, tokens: ["deploy bot", "threaded summary"] },
   {
     department: "muse-telegram",
+    mode: "approve",
+    boost: 16,
+    tokens: ["two buttons", "wait for my thumb", "approval buttons", "inline keyboard", "approve or reject"],
+  },
+  {
+    department: "muse-telegram",
     mode: "route",
     boost: 10,
     tokens: ["on-call channel", "route alerts", "account channel"],
@@ -803,7 +878,7 @@ export const CONCEPTS: Concept[] = [
     boost: 10,
     tokens: ["which posts", "drive clicks", "likes but no traffic"],
   },
-  { department: "muse-content", mode: "copy", boost: 10, tokens: ["homepage hero", "one line", "rewrite"] },
+  { department: "muse-content", mode: "copy", boost: 12, tokens: ["homepage hero", "one line"] },
   {
     department: "muse-content",
     mode: "launch",
@@ -900,6 +975,166 @@ export const CONCEPTS: Concept[] = [
     tokens: ["reduced-motion", "reduced motion", "hard to follow"],
   },
   { department: "muse-design", mode: "ux", boost: 10, tokens: ["redesign the flow", "same address", "checkout flow"] },
+  // Default UI mode needs its own mode cue; generic design-verb prompts must
+  // not fall through to canvas/dashboard doc-fallback scores.
+  {
+    department: "muse-design",
+    mode: "ui",
+    boost: 9,
+    tokens: [
+      "hero section",
+      "landing page hero",
+      "landing hero",
+      "hero design",
+      "homepage hero",
+      "ui design",
+      "interface design",
+      "visual design",
+      "web design",
+      "website design",
+      "mockup",
+      "style tile",
+      "page layout",
+      "screen design",
+    ],
+  },
+  {
+    department: "muse-design",
+    mode: "dashboard",
+    boost: 10,
+    tokens: [
+      "admin panel",
+      "admin console",
+      "admin dashboard",
+      "operations console",
+      "analytics console",
+      "back-office",
+      "backoffice",
+      "kpi screen",
+      "dense table",
+      "data tables",
+      "data table",
+      "saved views",
+      "bulk actions",
+      "support operations",
+    ],
+  },
+  {
+    department: "muse-design",
+    mode: "ux-writing",
+    boost: 10,
+    tokens: [
+      "ux copy",
+      "ui copy",
+      "microcopy",
+      "micro copy",
+      "interface copy",
+      "in-product copy",
+      "empty-state copy",
+      "empty state copy",
+      "error messages",
+      "validation messages",
+      "button labels",
+      "helper text",
+      "onboarding copy",
+      "permission copy",
+      "consent copy",
+    ],
+  },
+  {
+    department: "muse-design",
+    mode: "ux",
+    boost: 10,
+    tokens: [
+      "ai assistant panel",
+      "assistant panel",
+      "copilot panel",
+      "copilot ux",
+      "ai assistant interface",
+      "streaming answers",
+      "human handoff",
+      "human-in-the-loop",
+      "user flow",
+      "user flows",
+      "information architecture",
+      "journey map",
+      "user journey",
+      "ux architecture",
+      "task flow",
+      "persona walkthrough",
+      "ux research",
+    ],
+  },
+  {
+    department: "muse-design",
+    mode: "uikit",
+    boost: 12,
+    tokens: [
+      "ui kit",
+      "uikit",
+      "component library",
+      "component documentation",
+      "component docs",
+      "component doc",
+      "component api",
+      "design system components",
+      "component primitives",
+      "token bindings",
+    ],
+  },
+  {
+    department: "muse-design",
+    mode: "brand-immersion",
+    boost: 12,
+    tokens: [
+      "adaptive favicon",
+      "brand favicon",
+      "brand assets audit",
+      "brand asset audit",
+      "selection color",
+      "selection colour",
+      "focus ring",
+      "scrollbar",
+      "scrollbars",
+      "brand immersion",
+      "webmanifest",
+      "site webmanifest",
+    ],
+  },
+  {
+    department: "muse-design",
+    mode: "audit",
+    boost: 14,
+    tokens: [
+      "design audit",
+      "design qa",
+      "visual audit",
+      "design review",
+      "design handoff",
+      "accessibility and contrast",
+      "contrast and accessibility",
+      "keyboard focus",
+      "responsive issues",
+      "feels off on mobile",
+    ],
+  },
+  {
+    department: "muse-design",
+    mode: "scope",
+    boost: 12,
+    tokens: [
+      "hardcoded colors",
+      "hardcoded colours",
+      "hard-coded colors",
+      "design tokens",
+      "layout tree",
+      "token extraction",
+      "design system extraction",
+      "design-system extraction",
+      "design brief",
+      "responsive grid",
+    ],
+  },
   { department: "muse-paidads", mode: "tiktok", boost: 10, tokens: ["short-form demand"] },
   { department: "muse-smm", mode: "influencer", boost: 10, tokens: ["influencer", "unbox", "creators"] },
   {

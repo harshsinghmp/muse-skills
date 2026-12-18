@@ -26,7 +26,7 @@ When local files do not specify an override, agents automatically inherit baseli
 - [`assistant.md`](~/.agents/identity/assistant.md) — Default Council orchestration stance (Sol, Jasper, Crew, Nexus).
 - [`vision.md`](~/.agents/identity/vision.md) — Strategic life/venture trajectory and core operating values.
 - [`rules.md`](~/.agents/identity/rules.md) — Global machine invariants and Vibeguard zero-leak security rules.
-- [`stack.md`](~/.agents/identity/stack.md) — Host machine installed tools, CLI set (`rg`, `fd`, `bat`), and runtimes.
+- [`stack.md`](~/.agents/identity/stack.md) — Host machine installed tools, CLI set (`rga`, `rg`, `fd`, `bat`, `eza`, `lsd`), and runtimes.
 
 ---
 

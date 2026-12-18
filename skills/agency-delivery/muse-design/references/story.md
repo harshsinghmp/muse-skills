@@ -98,3 +98,11 @@ Complex data must never be dumped onto a canvas. Structure it using **Progressiv
 - **Color-Blind Safe Visualizations**: Never rely on red/green alone to convey success/error in charts; always pair with distinct symbols (e.g. checkmarks, crosses, dotted vs solid stroke).
 - **Cultural Neutrality & Localization**: Avoid culture-bound gestures, localized idioms, or region-specific currency iconography in global assets.
 - **Screen Reader Parity**: Every narrative visual must output descriptive, meaningful alt text describing both the visual content and the core takeaway.
+
+## Support refs
+
+Load only the linked sections:
+
+- `visual-foundations.md` §5 Layout, §7 Copy-first, §8 Imagery
+- `interface-patterns.md` §8 Charts, §9 Measurements
+- `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts

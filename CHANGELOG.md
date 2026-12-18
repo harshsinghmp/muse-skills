@@ -4,6 +4,22 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [9.2.0] - 2026-12-18
+
+### Added
+
+- **Design department upgrade** (`muse-design`): added routed `ux-writing` and `dashboard` modes (18 total), three non-routed shared support references (`visual-foundations`, `interface-patterns`, `evidence-protocol`), three P0 output templates (`handoff-packet`, `state-matrix`, `component-doc`), and evidence-first mode contracts using `PASS / FAIL / NOT RUN / N/A`. `brand-assets.ts --audit --json` now reports per-check statuses, evidence, contrast measurements, not-run reasons, and critical-failure caps while preserving existing flags; `scripts/support-references.ts` is the shared registry that keeps these and other non-routed support references out of mode counts. `ai-product` remains a `ux` sub-workflow. Command surface: **466 per harness** (46 skills + 410 modes + 10 aliases); routing coverage 193/410 curated.
+- **Design department follow-ups** (`muse-design`): `brand-assets.ts` now refuses to overwrite existing generated files unless `--force` is passed and supports `--dry-run` to preview planned paths without writing or creating directories; all routed design mode references now link the shared support references and P0 templates where relevant.
+- **Cleanup lessons** (`muse-obliterate`): added `references/pacman-orphans.md` (install-vs-upgrade log classification, curated `pacman -R` loops, dependency-tree sweeps, cache confirmation rules) and expanded `SKILL.md`, `remove.md`, `verify.md`, and `audit.md` with exact package-name resolution, named-app-set scoping, `pkexec`/approval-hook handling, rebuild-after-purge guidance, safer process matching, post-removal residue and sysusers account checks, AppImage twins, and old-symlink handling. `scripts/support-references.ts` centralizes non-routed support-reference registration so `pacman-orphans.md` stays out of mode counts and command surfaces.
+- **Modern CLI priority chains** (`muse-updateagents`, `muse-new-project`): search priority is now `rga` (ripgrep-all) → `rg` → `grep`, file discovery `fd` → `find`, and listing `eza` → `lsd` → `ls` across the DOX templates, generated terrain habits, tool-audit inventory, discovery references, and routing-signal metadata; generated `scripts/pre-commit.sh` now uses a valid `rg` flag.
+
+### Changed
+
+- **Dependency refresh** (`package.json`, `bun.lock`, `.github/workflows/release.yml`): `typescript` 7.1.2, `bun-types` 1.5.0, `musememory` 3.6.0, `github/codeql-action/upload-sarif` 4.39.6, `astral-sh/setup-uv` 10.4.2, and `softprops/action-gh-release` 3.0.5; no runtime behavior change.
+- **Unified motion copy** (`README.md`, `muse-design`): removed vendor and product attributions from updated skill docs and routing prompts.
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v9.1.1...v9.2.0
+
 ## [9.1.1] - 2026-12-13
 
 ### Added

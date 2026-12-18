@@ -36,6 +36,15 @@
 - Existing-site rebrand triage (audit → targeted upgrades, no rewrite) → `refactor-ui` (improve/polish modes).
 - Tokens must be extracted from a live reference first → `design`, then return here.
 
+## Support refs
+
+Load only the linked sections:
+
+- `visual-foundations.md` §2 Colour, §3 Typography, §9 Styleguide checklist
+- `interface-patterns.md` §2 Controls/forms, §9 Measurements
+- `evidence-protocol.md` §1 Status vocabulary, §5 Before/after diffs
+- `templates/handoff-packet.md` for the brand-to-engineering handoff and readiness gate
+
 ## Sources
 
 Reference URLs provided for this mode are listed here. When a cited source conflicts with a default above, the source wins — record the override and why.
