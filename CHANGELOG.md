@@ -15,7 +15,7 @@ All notable changes to this project are documented in this file.
 
 ### Changed
 
-- **Dependency refresh** (`package.json`, `bun.lock`, `.github/workflows/release.yml`): `typescript` 7.1.2, `musememory` 3.6.0, `github/codeql-action/upload-sarif` 4.39.6, `astral-sh/setup-uv` 10.4.2, and `softprops/action-gh-release` 3.0.5; no runtime behavior change.
+- **Dependency refresh** (`package.json`, `bun.lock`, `.github/workflows/release.yml`): `typescript` 7.1.2, `bun-types` 1.5.0, `musememory` 3.6.0, `github/codeql-action/upload-sarif` 4.39.6, `astral-sh/setup-uv` 10.4.2, and `softprops/action-gh-release` 3.0.5; no runtime behavior change.
 - **Unified motion copy** (`README.md`, `muse-design`): removed vendor and product attributions from updated skill docs and routing prompts.
 
 **Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v9.1.1...v9.2.0

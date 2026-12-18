@@ -31,6 +31,7 @@
 
 ### 🏗️ Infrastructure
 - Dependency refresh: `typescript` 7.1.2, `musememory` 3.6.0, `github/codeql-action/upload-sarif` 4.39.6, `astral-sh/setup-uv` 10.4.2, and `softprops/action-gh-release` 3.0.5 by @dependabot[bot] in #573, #562, #570, #561, #560
+- Refresh `bun-types` to 1.5.0 so the dependency gate stays current by @harshsinghmp in #574
 
 ### 📚 Documentation
 - Remove vendor and product attributions from updated motion copy by @harshsinghmp in #571
