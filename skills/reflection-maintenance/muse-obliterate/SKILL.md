@@ -73,7 +73,7 @@ Do **NOT** use this skill for:
 
 | Manager | Distros | Installed / info | File owner | Remove (+ orphans) | Cache |
 |---|---|---|---|---|---|
-| pacman | Arch, CachyOS, Manjaro, EndeavourOS | `pacman -Q \| grep -i <n>`, `pacman -Qi <pkg>` (Install Date, Required By) | `pacman -Qo <path>` | `pacman -Rns <pkg>` | `/var/cache/pacman/pkg/<pkg>-*` |
+| pacman | Arch, CachyOS, Manjaro, EndeavourOS | `pacman -Q \| grep -i <n>`, `pacman -Qi <pkg>` (Install Date, Required By) | `pacman -Qo <path>` | `pacman -R <pkg>` for a curated list, re-scan and loop; `pacman -Rns <pkg>` only for an intentional full orphan purge ([pacman-orphans.md](references/pacman-orphans.md)) | `/var/cache/pacman/pkg/<pkg>-*` |
 | apt/dpkg | Debian, Ubuntu, Mint, Pop, Kali | `dpkg -l \| grep -i <n>`, `apt-mark showmanual` | `dpkg -S <path>` | `apt-get purge <pkg>`, `apt-get autoremove --purge` | `/var/cache/apt/archives/<pkg>_*.deb` |
 | dnf/rpm | Fedora, RHEL, Nobara | `rpm -qa \| grep -i <n>`, `dnf info <pkg>`, `dnf history` | `rpm -qf <path>` | `dnf remove <pkg>`, `dnf autoremove` | `/var/cache/dnf/` |
 | zypper/rpm | openSUSE | `zypper se -i <n>`, `zypper if <pkg>` | `rpm -qf <path>` | `zypper rm <pkg>`, `zypper packages --orphaned` | `/var/cache/zypp/packages/` |
@@ -87,11 +87,13 @@ Do **NOT** use this skill for:
 
 Install-date and history sources when the manager has no "Install Date" field: `/var/log/pacman.log`, `/var/log/dpkg.log` plus `apt history`, `dnf history`, `/var/log/apk.log`, `/var/log/zypp/history`, `nix profile history`, `flatpak history`.
 
+**Pacman cache cleanup**: use `paccache -r` (keeps 3 versions) plus `paccache -ruk0` to drop cached archives for packages that are no longer installed. `paccache -k0` deletes current-version archives and removes offline rollback ability — require explicit confirmation first. Pure cache-only requests route to [`muse-clean-system-cache`](../muse-clean-system-cache/SKILL.md).
+
 ### Inventory surfaces
 
 | Surface | Where to look |
 |---|---|
-| Running state | `pgrep -af <name>`, `ss -ltnp` |
+| Running state | `pgrep -f '[a]pp-name'` (e.g. `pgrep -f '[q]emu-system'`; `pgrep -x` matches only the first 15 chars of `comm`), or `ps -eo comm,args \| grep -i '[a]pp-name'`; confirm with `ps -fp <pid>` / `lsof -p <pid>`; `ss -ltnp` |
 | Services | systemd: `systemctl [--user] list-unit-files`, `/etc/systemd/system`, `~/.config/systemd/user` · OpenRC: `/etc/init.d`, `/etc/runlevels` · runit: `/etc/sv`, `/var/service` · s6: `/etc/s6` |
 | Binaries/libs | `/usr/bin`, `/usr/local/bin`, `~/.local/bin`, `/usr/lib/<App>`, `/usr/lib64`, `/opt`, `/nix/store` (read-only) |
 | Launcher | `/usr/share/applications`, `~/.local/share/applications`, `/run/current-system/sw/share/applications` (NixOS), `mimeinfo.cache` |
@@ -113,6 +115,9 @@ AppImage has no manager: the "install" is the file itself, a desktop entry in `~
 4. **Never guess a data path.** Confirm the directory belongs to the app before `rm`.
 5. **Ask before irreversible actions.** Journals, mounts, backups, and `/media`/`/mnt` data need explicit consent.
 6. **Prove it with output.** A removal without command evidence is a claim, not a result.
+7. **Resolve package names first.** Search the manager (`pacman -Ss`, `apt-cache search`, `dnf search`, `zypper search`, `apk search`, `xbps-query -Rs`, `emerge --search`, `nix search nixpkgs`, `flatpak search`, `snap find`, `brew search`) before running any command. If the supplied name is missing, stop and report the correct name; never silently substitute a guessed name.
+8. **Scope to the named apps and their new leftovers.** A user-named related app set plus its dependency tree is not a whole-system bulk clean: remove the named apps first, prune only dependencies orphaned in that window in rounds, and keep pre-existing orphans, shared libraries, and unrelated packages installed or upgraded in the same window. See [references/pacman-orphans.md](references/pacman-orphans.md).
+9. **Respect the approval boundary.** Detect `sudo`, `doas`, and `pkexec`. Try `pkexec` for a specific command when `sudo` needs a password; if blocked or dismissed by approval hooks, stop and give the user one copy-paste block — never retry through wrappers or bypass approvals.
 
 ## Operational Safety
 
@@ -135,14 +140,16 @@ The default `remove` flow. Full per-distro edges, the Python fallback for blocke
 ps -p 1 -o comm=                                   # init: systemd | init (OpenRC) | runit | s6
 for m in pacman apt dnf zypper apk xbps-install emerge nix flatpak snap brew; do
   command -v "$m" >/dev/null && echo "manager: $m"; done
-for s in sudo doas; do command -v "$s" >/dev/null && echo "root: $s"; done
+for s in sudo doas pkexec; do command -v "$s" >/dev/null && echo "root: $s"; done
 ```
 
 Several managers can coexist (for example Debian + Flatpak + AppImage), so resolve every copy of the app.
 
 ### Phase 2: Inventory and classify
 
-Walk the surfaces above. Record for each candidate: path, owning package, install date (`stat -c '%w %n'`, falling back to `%y`), and whether a kept package requires it. Anything that predates the install or is shared stays.
+First resolve the exact package name with the manager's search/info commands (`pacman -Ss <name>`, `pacman -Qi <pkg>`). If it does not exist (for example the Arch package is `pcsclite`, not `pcsc-lite`), stop and report the correct name — never silently swap in a guessed name.
+
+Walk the surfaces above. Record for each candidate: path, owning package, install date (`stat -c '%w %n'`, falling back to `%y`), and whether a kept package requires it. Anything that predates the install or is shared stays. For pacman, separate new `installed` entries from packages merely `upgraded`/`reinstalled` in `/var/log/pacman.log`, check `Install Reason`, and keep pre-existing orphans and shared libraries ([references/pacman-orphans.md](references/pacman-orphans.md)). A named related app set is not a whole-system bulk clean; prune only dependencies orphaned during this removal window, in rounds, re-scanning after each round.
 
 ### Phase 3: Stop it
 
@@ -154,7 +161,7 @@ Remove the app's data, config, cache, state, desktop entries, autostart entries,
 
 ### Phase 5: Root removal
 
-You normally have no sudo password, so hand the user **one copy-paste block** using `$SUDO` = `sudo` or `doas`. The block removes the package with the manager's safe orphan-cascading command, then any orphan binaries, desktop entries, icons, and app resource directories, then refreshes the desktop and icon caches.
+You normally have no sudo password, so detect `sudo`, `doas`, and `pkexec`. If `sudo` needs a password, you may try `pkexec` for a specific command; if it is blocked or dismissed by approval hooks, stop and hand the user **one copy-paste block** using `$SUDO` = `sudo`, `doas`, or `pkexec`. Never retry with wrappers (`sh -c`, `nohup`, `env`, backgrounding) or bypass approvals. The block removes the named packages with the manager's curated-list command (re-scan and loop), prunes only dependencies orphaned in this window, then removes any orphan binaries, desktop entries, icons, and app resource directories, then refreshes desktop and icon caches. For pacman, use `pacman -R` for a curated list and loop; reserve `-Rns` for an intentional full orphan purge ([references/pacman-orphans.md](references/pacman-orphans.md)).
 
 ### Phase 6: Journals — ask first
 
@@ -162,11 +169,21 @@ systemd has no per-unit journal purge, and deleting the user journal wipes all u
 
 ### Phase 7: Verify with output
 
-Run the checks in [references/verify.md](references/verify.md): `command -v` for every copy, the manager query, `pgrep`, `ss`, failed units, a `find` sweep split by filesystem, launcher database absence, and a NixOS config grep where relevant. Quote the output.
+Run the checks in [references/verify.md](references/verify.md): `command -v` for every copy, the manager query, `pgrep -f '[a]pp-name'` (confirmed with `ps`/`lsof`), `ss`, failed units and absent unit files, pacsave/pacnew and `/etc` + `/var/lib` residue, sysusers-created users/groups, a `find` sweep split by filesystem, launcher database absence, and a NixOS config grep where relevant. Quote the output.
 
 ### Phase 8: Report honestly
 
-List removed paths with sizes, then state what remains and why: shell history, package-manager logs, app logs, browser history, backups. Get explicit consent before deleting anything under `/media`, `/mnt`, or a mounted drive.
+Before deletion, capture `pacman -Qi <pkg>` (version and Installed Size) and `du -sh` for each confirmed path so the report can state package count, total size, the major stacks/types removed, and each removed path with its size. Then state what remains and why: shell history, package-manager logs, app logs, browser history, backups, pre-existing orphans, and shared libraries. Get explicit consent before deleting anything under `/media`, `/mnt`, or a mounted drive.
+
+### Rebuild after purge
+
+If the user purged a build toolchain or PKGBUILD dependencies and needs the package back:
+
+1. **Capture the first build error before editing any PKGBUILD.** Do not blindly patch around later failures.
+2. **Use system Python / a clean PATH** when a venv or `sitecustomize` Python lacks the `build` module (for example `env -i PATH=/usr/bin:/bin /usr/bin/python3 -m build`).
+3. **Handle a `uv_build<0.13` pin against a newer repo** with an isolated build environment or a compatible backend instead of weakening the project's pins silently.
+4. **Use `--nocheck` only for a recorded known fixture/revocation failure**, noting the failing check and why it is unrelated. Never make `--nocheck` the default.
+5. **Verify the installed binary** with `--version` or a smoke/doctor test. Rebuild details: [references/remove.md](references/remove.md).
 
 ## Pitfalls
 
@@ -182,6 +199,12 @@ List removed paths with sizes, then state what remains and why: shell history, p
 | Snap: `snap remove` without `--purge` | User data survives |
 | Flatpak: looking in `~/.local/share` | App data lives in `~/.var/app/<id>` |
 | Alpine/Void: assuming `sudo` | Many use `doas`; detect it |
+| Trusting `pgrep -af <name>` or `pgrep -x` | `pgrep -x` matches only the first 15 chars of `comm` (long names like `qemu-system-x86_64` are missed); bare `pgrep -af` matches the agent's own command line; use `pgrep -f '[q]emu-system'` / `ps -eo comm,args`, then confirm with `ps`/`lsof` |
+| Using `pacman -Rns` for a curated app set | Cascades to unrelated orphans; use `pacman -R` + loop, reserve `-Rns` for intentional full orphan purges |
+| Running `paccache -k0` casually | Removes current-version archives and offline rollback ability; confirm first |
+| Skipping pacsave/pacnew and `/etc`/`/var/lib` residue | Package removal leaves config backups and app state behind |
+| Assuming an old symlink target match means app-owned | A name match such as `quickgui.svg -> qemu-launcher.svg` may be a theme alias; check target and birth time, leave and report |
+| Guessing a package name instead of searching | Fails with "target not found" or removes the wrong package; search first, stop if missing |
 | Wiping journals/logs without warning | Loses history; package-manager logs are audit trails |
 | Deleting installers on external/backup drives | User data; ask first |
 
@@ -191,10 +214,11 @@ Before reporting success, confirm with command output:
 
 1. `command -v <name>` is empty for every copy, and `type -a <name>` shows no `PATH` shadow.
 2. The manager query returns nothing (`pacman -Q`, `dpkg -l`, `rpm -qa`, `apk info`, `xbps-query -l`, `flatpak list`, `snap list`, `nix profile list`, `brew list`).
-3. `pgrep -af <name>` and `ss -ltnp` show no process or listening socket.
-4. `systemctl --failed`, `systemctl --user --failed`, `rc-status`, or `sv status /var/service/*` is clean.
+3. `pgrep -f '[a]pp-name'` (confirmed with `ps`/`lsof`) and `ss -ltnp` show no process or listening socket.
+4. `systemctl --failed`, `systemctl --user --failed`, `rc-status`, or `sv status /var/service/*` is clean, and the app's unit files/symlinks are absent.
 5. A filesystem sweep finds no remaining app paths: `find / -xdev ... -iname '*<name>*'` plus a separate `/home` scan, and a config grep on NixOS.
 6. The desktop entry is absent from `mimeinfo.cache` and no autostart entry remains.
-7. The final report lists removed paths with sizes and names what stayed, with the reason.
+7. No app `.pacsave`/`.pacnew`, `/etc/<app>`, `/var/lib/<app>`, or sysusers-created user/group remains; `Required By`/`pactree -r` confirms no dependency was left dangling.
+8. The final report lists package count, version/size, major stacks, removed paths with sizes, and names what stayed, with the reason.
 
 Any missing check is an unverified claim — say so instead of declaring the app gone.
