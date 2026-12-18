@@ -63,11 +63,11 @@
       "anchors": [
         "Quick reference for manual workspace inspection when automated tools are unavailable.",
         "Command Discovery",
-        "gojq '.scripts' package.json 2>/dev/null || jq '.scripts' package.json 2>/dev/null || rg…",
-        "make -n 2>/dev/null || rg \"^[a-zA-Z]\" Makefile | choose 0 -d: 2>/dev/null || cat Makefile…",
-        "fd -d 1 \"^(package-lock\\.json|yarn\\.lock|pnpm-lock\\.yaml)$\" || ls package-lock.json…",
+        "gojq '.scripts' package.json 2>/dev/null || jq '.scripts' package.json 2>/dev/null || rga…",
+        "make -n 2>/dev/null || (rga \"^[a-zA-Z]\" Makefile 2>/dev/null || rg \"^[a-zA-Z]\" Makefile) |…",
+        "fd -d 1 \"^(package-lock\\.json|yarn\\.lock|pnpm-lock\\.yaml)$\" 2>/dev/null || ls…",
         "gojq -r '.packageManager' package.json 2>/dev/null || jq -r '.packageManager' package.json…",
-        "rg -A 10 \"\\[tool\\.\" pyproject.toml 2>/dev/null || grep -A 10 \"\\[tool\\.\" pyproject.toml…",
+        "rga -A 10 \"\\[tool\\.\" pyproject.toml 2>/dev/null || rg -A 10 \"\\[tool\\.\" pyproject.toml…",
         "bat requirements.txt 2>/dev/null | head -20 || head -20 requirements.txt 2>/dev/null"
       ],
       "text": "Quick reference for manual workspace inspection when automated tools are unavailable. ### Package.json scripts ### Makefile targets ### NPM/Yarn/Pnpm commands ### Python projects ### Go projects ### Rust projects ### Directory layout ### File type distribution ### Import/export patterns ### Testing patterns ### Configuration files ### Environment variables ### TODOs and FIXMEs ### Deprecated code ### cavemem ### code"

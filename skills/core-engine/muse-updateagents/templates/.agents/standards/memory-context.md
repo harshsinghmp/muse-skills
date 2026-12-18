@@ -69,7 +69,7 @@ When local project files do not specify an override, agents inherit baseline pre
 2. **`assistant.md`** (Assistant Stance & Council): Default delegation stance across Council Leads (**Sol**, **Jasper**, **Crew**, **Nexus**).
 3. **`vision.md`** (Strategic Vision & Trajectory): Long-term intent, Current Reality $\rightarrow$ Target Destination trajectory, 90-day focus, and core personal values.
 4. **`rules.md`** (Global Invariants): Machine-wide toolchain standards, zero-leak credential policies, and git conventions.
-5. **`stack.md`** (Host Toolchain Inventory): Host operating system, detected runtimes (`bun`, `node`), and installed modern CLI set (`rg`, `fd`, `bat`, `eza`).
+5. **`stack.md`** (Host Toolchain Inventory): Host operating system, detected runtimes (`bun`, `node`), and installed modern CLI set (`rga`, `rg`, `fd`, `bat`, `eza`, `lsd`).
 
 *Rule: Closer docs always control local execution details. Never duplicate global life goals into a project repository.*
 

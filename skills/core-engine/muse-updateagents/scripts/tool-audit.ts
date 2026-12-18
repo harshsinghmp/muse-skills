@@ -1,10 +1,12 @@
 import { spawnSync } from "node:child_process";
 
 export const MODERN_TOOL_PAIRS = [
+  ["rga", "grep (all files & archives)"],
   ["rg", "grep"],
   ["fd", "find"],
   ["bat", "cat"],
   ["eza", "ls"],
+  ["lsd", "ls (secondary to eza)"],
   ["sd", "sed"],
   ["choose", "cut"],
   ["gojq", "jq"],
