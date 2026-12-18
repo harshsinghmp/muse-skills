@@ -18,7 +18,7 @@ process.on("unhandledRejection", (reason, _promise) => {
 });
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
 export interface ImmersionCssOptions {
@@ -37,6 +37,26 @@ export interface FaviconOptions {
   bgColor?: string;
 }
 
+export type AuditStatus = "PASS" | "FAIL" | "NOT RUN" | "N/A";
+
+export interface ContrastMeasurement {
+  pair: string;
+  foreground: string | null;
+  background: string | null;
+  ratio: number | null;
+  required: number;
+  status: AuditStatus;
+  evidence: string;
+  reason?: string;
+}
+
+export interface AuditProbe {
+  check: string;
+  status: AuditStatus;
+  evidence: string;
+  reason?: string;
+}
+
 export interface BrandAuditResult {
   passed: boolean;
   pass: boolean;
@@ -48,12 +68,46 @@ export interface BrandAuditResult {
     adaptiveFaviconSvg: boolean;
     webAppManifest: boolean;
   };
+  /** Four-status vocabulary mirror of `checks` (`PASS | FAIL | NOT RUN | N/A`). */
+  statuses: {
+    selectionStyling: AuditStatus;
+    customScrollbars: AuditStatus;
+    focusVisibleRing: AuditStatus;
+    adaptiveFaviconSvg: AuditStatus;
+    webAppManifest: AuditStatus;
+  };
+  /** Inspected file or observation backing each status. */
+  evidence: {
+    selectionStyling: string;
+    customScrollbars: string;
+    focusVisibleRing: string;
+    adaptiveFaviconSvg: string;
+    webAppManifest: string;
+  };
+  contrast: {
+    status: AuditStatus;
+    pairs: ContrastMeasurement[];
+    evidence: string;
+  };
+  /** Checks that could not be executed, each with a concrete reason. */
+  notRun: AuditProbe[];
+  criticalFailure: boolean;
+  criticalFailures: string[];
   details: string[];
+}
+
+function pickHighlightText(background: string): string {
+  const light = contrastRatio(background, "#ffffff");
+  const dark = contrastRatio(background, "#111827");
+  if (light !== null && dark !== null) return light >= dark ? "#ffffff" : "#111827";
+  if (light !== null) return "#ffffff";
+  if (dark !== null) return "#111827";
+  return "oklch(0.15 0.05 85)";
 }
 
 export function generateImmersionCss(opts?: ImmersionCssOptions): string {
   const bg = opts?.highlightBg || "oklch(0.85 0.15 85)";
-  const text = opts?.highlightText || "oklch(0.15 0.05 85)";
+  const text = opts?.highlightText || (opts?.highlightBg ? pickHighlightText(opts.highlightBg) : "oklch(0.15 0.05 85)");
   const ring = opts?.focusRingColor || "oklch(0.6 0.2 260)";
   const scrollbar = opts?.scrollbarColor || "oklch(0.7 0.02 240 / 0.5)";
 
@@ -176,6 +230,143 @@ export function scaffoldBrandAssets(
   };
 }
 
+type Rgb = { r: number; g: number; b: number };
+
+function parseColor(raw: string): Rgb | null {
+  const value = raw.trim().toLowerCase();
+  if (!value || value === "transparent" || value === "inherit" || value === "currentcolor") return null;
+  // Resolve var(--token, fallback) to its fallback; an unresolved variable
+  // cannot be measured statically and must report NOT RUN rather than pass.
+  const varMatch = value.match(/^var\(\s*--[^,]+,\s*(.+)\)$/);
+  if (varMatch) return parseColor(varMatch[1]);
+
+  const hex = value.match(/^#([0-9a-f]{3,8})$/);
+  if (hex) {
+    const h = hex[1];
+    if (h.length === 3 || h.length === 4) {
+      return { r: parseInt(h[0] + h[0], 16), g: parseInt(h[1] + h[1], 16), b: parseInt(h[2] + h[2], 16) };
+    }
+    if (h.length === 6 || h.length === 8) {
+      return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16) };
+    }
+    return null;
+  }
+
+  const rgb = value.match(/^rgba?\(([^)]+)\)$/);
+  if (rgb) {
+    const parts = rgb[1]
+      .split(/[\s,/]+/)
+      .filter(Boolean)
+      .slice(0, 3);
+    if (parts.length !== 3) return null;
+    const nums = parts.map((part) => (part.endsWith("%") ? (parseFloat(part) / 100) * 255 : parseFloat(part)));
+    if (nums.some((n) => Number.isNaN(n))) return null;
+    return { r: nums[0], g: nums[1], b: nums[2] };
+  }
+
+  const hsl = value.match(/^hsla?\(([^)]+)\)$/);
+  if (hsl) {
+    const parts = hsl[1].split(/[\s,/]+/).filter(Boolean);
+    if (parts.length < 3) return null;
+    const h = ((parseFloat(parts[0]) % 360) + 360) % 360;
+    const s = parseFloat(parts[1]) / 100;
+    const l = parseFloat(parts[2]) / 100;
+    if ([h, s, l].some((n) => Number.isNaN(n))) return null;
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+    const m = l - c / 2;
+    const [r1, g1, b1] =
+      h < 60
+        ? [c, x, 0]
+        : h < 120
+          ? [x, c, 0]
+          : h < 180
+            ? [0, c, x]
+            : h < 240
+              ? [0, x, c]
+              : h < 300
+                ? [x, 0, c]
+                : [c, 0, x];
+    return { r: (r1 + m) * 255, g: (g1 + m) * 255, b: (b1 + m) * 255 };
+  }
+
+  const oklch = value.match(/^oklch\(([^)]+)\)$/);
+  if (oklch) {
+    const parts = oklch[1].split(/[\s,/]+/).filter(Boolean);
+    if (parts.length < 3) return null;
+    const L = parts[0].endsWith("%") ? parseFloat(parts[0]) / 100 : parseFloat(parts[0]);
+    const C = parseFloat(parts[1]);
+    const H = parseFloat(parts[2]);
+    if ([L, C, H].some((n) => Number.isNaN(n))) return null;
+    const rad = (H * Math.PI) / 180;
+    const a = C * Math.cos(rad);
+    const b = C * Math.sin(rad);
+    const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+    const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+    const s_ = L - 0.0894841775 * a - 1.291485548 * b;
+    const l = l_ ** 3;
+    const m = m_ ** 3;
+    const sv = s_ ** 3;
+    const linear = [
+      4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * sv,
+      -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * sv,
+      -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * sv,
+    ];
+    const gamma = linear.map((channel) => {
+      const clamped = Math.min(1, Math.max(0, channel));
+      return clamped <= 0.0031308 ? 12.92 * clamped : 1.055 * clamped ** (1 / 2.4) - 0.055;
+    });
+    const [r, g, bl] = gamma.map((channel) => channel * 255);
+    return { r, g: g, b: bl };
+  }
+
+  return null;
+}
+
+function relativeLuminance({ r, g, b }: Rgb): number {
+  const channel = (value: number) => {
+    const v = Math.min(1, Math.max(0, value / 255));
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+export function contrastRatio(foreground: string, background: string): number | null {
+  const fg = parseColor(foreground);
+  const bg = parseColor(background);
+  if (!fg || !bg) return null;
+  const l1 = relativeLuminance(fg);
+  const l2 = relativeLuminance(bg);
+  const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  return Math.round(ratio * 100) / 100;
+}
+
+function extractBlock(
+  contents: Array<{ file: string; css: string }>,
+  selector: RegExp,
+): { file: string; block: string } | null {
+  for (const entry of contents) {
+    const clean = entry.css.replace(/\/\*[\s\S]*?\*\//g, "");
+    const match = clean.match(selector);
+    if (match) return { file: entry.file, block: match[1] };
+  }
+  return null;
+}
+
+function declaration(block: string, property: string): string | null {
+  const regex = new RegExp(`(?:^|[;{\\s])${property}\\s*:\\s*([^;]+)`, "i");
+  const match = block.match(regex);
+  return match ? match[1].replace(/!important/i, "").trim() : null;
+}
+
+function extractColorValue(raw: string | null): string | null {
+  if (!raw) return null;
+  const varMatch = raw.match(/var\(\s*--[^,]+,\s*(.+)\)\s*$/);
+  if (varMatch) return extractColorValue(varMatch[1].trim());
+  const token = raw.match(/(?:#[0-9a-f]{3,8}|(?:rgb|rgba|hsl|hsla|oklch)\([^)]*\))/i);
+  return token ? token[0].trim() : raw.trim();
+}
+
 export function auditBrandAesthetics(targetDir: string): BrandAuditResult {
   const checks = {
     selectionStyling: false,
@@ -185,6 +376,8 @@ export function auditBrandAesthetics(targetDir: string): BrandAuditResult {
     webAppManifest: false,
   };
   const details: string[] = [];
+  const cssFiles: Array<{ file: string; css: string }> = [];
+  const supportEvidence: Record<string, string> = {};
 
   // 1. Audit CSS files
   function scanCss(dir: string) {
@@ -200,10 +393,19 @@ export function auditBrandAesthetics(targetDir: string): BrandAuditResult {
             scanCss(full);
           } else if (entry.endsWith(".css") || entry.endsWith(".scss")) {
             const content = readFileSync(full, "utf8");
-            if (content.includes("::selection")) checks.selectionStyling = true;
-            if (content.includes("scrollbar-width") || content.includes("scrollbar-color"))
+            cssFiles.push({ file: relative(targetDir, full), css: content });
+            if (content.includes("::selection")) {
+              checks.selectionStyling = true;
+              supportEvidence.selectionStyling ??= `${relative(targetDir, full)} contains a ::selection rule`;
+            }
+            if (content.includes("scrollbar-width") || content.includes("scrollbar-color")) {
               checks.customScrollbars = true;
-            if (content.includes(":focus-visible")) checks.focusVisibleRing = true;
+              supportEvidence.customScrollbars ??= `${relative(targetDir, full)} tokenizes scrollbar width/color`;
+            }
+            if (content.includes(":focus-visible")) {
+              checks.focusVisibleRing = true;
+              supportEvidence.focusVisibleRing ??= `${relative(targetDir, full)} defines :focus-visible styling`;
+            }
           }
         } catch {
           // Skip inaccessible or broken symlinks
@@ -242,31 +444,188 @@ export function auditBrandAesthetics(targetDir: string): BrandAuditResult {
     const svg = readFileSync(faviconPath, "utf8");
     if (svg.includes("prefers-color-scheme") || svg.includes("@media")) {
       checks.adaptiveFaviconSvg = true;
+      supportEvidence.adaptiveFaviconSvg = `${relative(targetDir, faviconPath)} declares a prefers-color-scheme/@media rule`;
       details.push("✅ Adaptive dark/light SVG favicon detected");
     } else {
+      supportEvidence.adaptiveFaviconSvg = `${relative(targetDir, faviconPath)} exists but lacks a prefers-color-scheme media query`;
       details.push("⚠️ favicon.svg exists but lacks prefers-color-scheme media query");
     }
   } else {
+    supportEvidence.adaptiveFaviconSvg = `public/favicon.svg not found in ${relative(".", targetDir) || "."}`;
     details.push("⚠️ Missing public/favicon.svg");
   }
 
   const manifestPath = join(publicDir, "site.webmanifest");
   if (existsSync(manifestPath)) {
-    checks.webAppManifest = true;
-    details.push("✅ site.webmanifest present with brand metadata");
+    try {
+      const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as { name?: string; short_name?: string };
+      checks.webAppManifest = typeof manifest.name === "string" && typeof manifest.short_name === "string";
+      supportEvidence.webAppManifest = checks.webAppManifest
+        ? `${relative(targetDir, manifestPath)} parsed with name="${manifest.name}" short_name="${manifest.short_name}"`
+        : `${relative(targetDir, manifestPath)} is missing name or short_name`;
+      if (checks.webAppManifest) details.push("✅ site.webmanifest present with brand metadata");
+      else details.push("⚠️ site.webmanifest lacks name/short_name metadata");
+    } catch {
+      supportEvidence.webAppManifest = `${relative(targetDir, manifestPath)} is not valid JSON`;
+      details.push("⚠️ site.webmanifest is not valid JSON");
+    }
   } else {
+    supportEvidence.webAppManifest = "public/site.webmanifest not found";
     details.push("⚠️ Missing public/site.webmanifest");
   }
 
+  // 3. Contrast evidence (static CSS parsing; never claim rendered verification)
+  const selection = extractBlock(cssFiles, /::selection\s*\{([^}]*)\}/);
+  const focus = extractBlock(cssFiles, /:focus-visible\s*\{([^}]*)\}/);
+  const body = extractBlock(cssFiles, /(?:body|:root)\s*\{([^}]*)\}/);
+  const surface =
+    extractColorValue(
+      declaration(body?.block ?? "", "background-color") ?? declaration(body?.block ?? "", "background"),
+    ) ?? "#ffffff";
+  const surfaceAssumed =
+    !body || !(declaration(body.block, "background-color") ?? declaration(body.block, "background"));
+  const pairs: ContrastMeasurement[] = [];
+
+  if (!selection) {
+    pairs.push({
+      pair: "selection text on highlight",
+      foreground: null,
+      background: null,
+      ratio: null,
+      required: 4.5,
+      status: "N/A",
+      evidence: "No ::selection rule found to measure",
+      reason: "No ::selection rule found; contrast measurement not applicable.",
+    });
+  } else {
+    const fg = extractColorValue(declaration(selection.block, "color"));
+    const bg = extractColorValue(
+      declaration(selection.block, "background-color") ?? declaration(selection.block, "background"),
+    );
+    const ratio = fg && bg ? contrastRatio(fg, bg) : null;
+    pairs.push({
+      pair: "selection text on highlight",
+      foreground: fg,
+      background: bg,
+      ratio,
+      required: 4.5,
+      status: ratio === null ? "NOT RUN" : ratio >= 4.5 ? "PASS" : "FAIL",
+      evidence:
+        ratio === null
+          ? `Could not resolve selection foreground/background colors from ${selection.file}`
+          : `${selection.file} ::selection contrast ${ratio}:1 (foreground ${fg} on background ${bg}, required 4.5:1)`,
+      ...(ratio === null ? { reason: "Unresolvable CSS color value; measure with a browser contrast tool." } : {}),
+    });
+  }
+
+  if (!focus) {
+    pairs.push({
+      pair: "focus ring on surface",
+      foreground: null,
+      background: null,
+      ratio: null,
+      required: 3,
+      status: "N/A",
+      evidence: "No :focus-visible rule found to measure",
+      reason: "No :focus-visible rule found; contrast measurement not applicable.",
+    });
+  } else {
+    const outline = declaration(focus.block, "outline-color") ?? declaration(focus.block, "outline");
+    const ringColor = extractColorValue(outline);
+    const ratio = ringColor ? contrastRatio(ringColor, surface) : null;
+    pairs.push({
+      pair: "focus ring on surface",
+      foreground: ringColor,
+      background: surface,
+      ratio,
+      required: 3,
+      status: ratio === null ? "NOT RUN" : ratio >= 3 ? "PASS" : "FAIL",
+      evidence:
+        ratio === null
+          ? `Could not resolve focus ring color from ${focus.file}`
+          : `${focus.file} :focus-visible contrast ${ratio}:1 (ring ${ringColor} on surface ${surface}${surfaceAssumed ? " assumed default surface" : ""}, required 3:1)`,
+      ...(ratio === null ? { reason: "Unresolvable CSS color value; measure with a browser contrast tool." } : {}),
+    });
+  }
+
+  const measured = pairs.filter((pair) => pair.status !== "N/A" && pair.status !== "NOT RUN");
+  const contrastStatus: AuditStatus = measured.some((pair) => pair.status === "FAIL")
+    ? "FAIL"
+    : measured.length === 0
+      ? pairs.some((pair) => pair.status === "NOT RUN")
+        ? "NOT RUN"
+        : "N/A"
+      : measured.length === pairs.length
+        ? "PASS"
+        : pairs.some((pair) => pair.status === "NOT RUN")
+          ? "NOT RUN"
+          : "PASS";
+
+  const statuses: BrandAuditResult["statuses"] = {
+    selectionStyling: checks.selectionStyling ? "PASS" : "FAIL",
+    customScrollbars: checks.customScrollbars ? "PASS" : "FAIL",
+    focusVisibleRing: checks.focusVisibleRing ? "PASS" : "FAIL",
+    adaptiveFaviconSvg: checks.adaptiveFaviconSvg ? "PASS" : "FAIL",
+    webAppManifest: checks.webAppManifest ? "PASS" : "FAIL",
+  };
+
+  const evidence: BrandAuditResult["evidence"] = {
+    selectionStyling: supportEvidence.selectionStyling ?? "No ::selection rule found in scanned CSS files",
+    customScrollbars:
+      supportEvidence.customScrollbars ?? "No scrollbar-width/scrollbar-color rule found in scanned CSS files",
+    focusVisibleRing: supportEvidence.focusVisibleRing ?? "No :focus-visible rule found in scanned CSS files",
+    adaptiveFaviconSvg: supportEvidence.adaptiveFaviconSvg ?? "public/favicon.svg not found",
+    webAppManifest: supportEvidence.webAppManifest ?? "public/site.webmanifest not found",
+  };
+
+  const notRun: AuditProbe[] = [];
+  for (const pair of pairs) {
+    if (pair.status === "NOT RUN") {
+      notRun.push({
+        check: pair.pair,
+        status: "NOT RUN",
+        evidence: pair.evidence,
+        reason: pair.reason ?? "Measurement unavailable in static audit.",
+      });
+    }
+  }
+  notRun.push({
+    check: "renderedFocusVisibility",
+    status: "NOT RUN",
+    evidence: "Static CSS audit only; no rendered browser capture performed",
+    reason: "No browser render; verify focus-visible clipping and computed styles in a browser.",
+  });
+
+  const criticalFailures: string[] = [];
+  if (!checks.selectionStyling) criticalFailures.push("selectionStyling");
+  if (!checks.focusVisibleRing) criticalFailures.push("focusVisibleRing");
+  for (const pair of pairs) {
+    if (pair.status === "FAIL") criticalFailures.push(`contrast:${pair.pair}`);
+  }
+  const criticalFailure = criticalFailures.length > 0;
+
   const passedCount = Object.values(checks).filter(Boolean).length;
-  const score = Math.round((passedCount / 5) * 100);
-  const passed = score >= 80;
+  let score = Math.round((passedCount / 5) * 100);
+  if (criticalFailure) score = Math.min(score, 79);
+  const passed = score >= 80 && !criticalFailure;
 
   return {
     passed,
     pass: passed,
     score,
     checks,
+    statuses,
+    evidence,
+    contrast: {
+      status: contrastStatus,
+      pairs,
+      evidence: pairs
+        .map((pair) => `${pair.pair}: ${pair.status}${pair.ratio !== null ? ` (${pair.ratio}:1)` : ""}`)
+        .join("; "),
+    },
+    notRun,
+    criticalFailure,
+    criticalFailures,
     details,
   };
 }

@@ -12,6 +12,7 @@
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
+import { SUPPORT_REFERENCES as supportReferenceRegistry } from "./support-references";
 
 const REPO_ROOT = join(import.meta.dir, "..");
 
@@ -69,12 +70,9 @@ const MODE_CLAIM = new RegExp(
 
 const isModeRefFile = (file: string) => file.endsWith(".md") && /^[a-z0-9-]+\.md$/.test(file);
 
-// A references/*.md file is not automatically a routed mode. These support
-// documents are loaded by a mode (e.g. clean-system-cache:select), so they must
-// not be appended to the Modes table or counted in the mode surface.
-const SUPPORT_REFERENCES: Record<string, string[]> = {
-  "muse-clean-system-cache": ["candidate-catalog.md"],
-};
+// Non-routed support references live under references/ but are loaded by
+// section from a mode playbook; shared registry keeps every surface identical.
+const SUPPORT_REFERENCES: Record<string, string[]> = supportReferenceRegistry;
 
 function skills(): SkillEntry[] {
   const registry = JSON.parse(readFileSync(join(REPO_ROOT, "skills.json"), "utf8")) as {

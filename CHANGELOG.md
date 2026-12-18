@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Design department upgrade** (`muse-design`): added routed `ux-writing` and `dashboard` modes (18 total), three non-routed shared support references (`visual-foundations`, `interface-patterns`, `evidence-protocol`), three P0 output templates (`handoff-packet`, `state-matrix`, `component-doc`), and evidence-first mode contracts using `PASS / FAIL / NOT RUN / N/A`. `brand-assets.ts --audit --json` now reports per-check statuses, evidence, contrast measurements, not-run reasons, and critical-failure caps while preserving existing flags. `ai-product` remains a `ux` sub-workflow. Command surface: **466 per harness** (46 skills + 410 modes + 10 aliases); routing coverage 193/410 curated.
+
+### Changed
+
+- **Unified motion copy** (`README.md`, `muse-design`): removed vendor and product attributions from updated skill docs and routing prompts.
+
 ## [9.1.1] - 2026-12-13
 
 ### Added

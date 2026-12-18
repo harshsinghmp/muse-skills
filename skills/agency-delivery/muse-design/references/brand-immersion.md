@@ -1,14 +1,29 @@
-# 🎨 Brand Immersion & Adaptive Asset Standard
+# Brand Immersion & Adaptive Asset Standard
 
-> **The Agency Polish Invariant**: A website or application looks amateur when it retains default browser artifacts (generic blue selection boxes, default OS scrollbars, jarring rectangle focus outlines, or missing/static dark-tab favicons). A premium digital product extends brand identity into every micro-interaction.
+> **The Agency Polish Invariant**: a website or application looks amateur when it
+> retains default browser artifacts (generic blue selection boxes, default OS
+> scrollbars, jarring rectangle focus outlines, or missing/static dark-tab
+> favicons). A premium digital product extends brand identity into every
+> micro-interaction.
 
----
+## Critical rules
+
+- Consume the existing brand tokens/source first; never invent colors over them.
+  If no token source exists, run `scope` first or mark values `ASSUMED`.
+- The scaffold commands are opt-in and must respect existing CSS variables before
+  falling back to defaults; never overwrite client tokens or files without
+  explicit approval.
+- Every color pair and contrast claim is measured; unverified checks are
+  reported as `NOT RUN` with a reason.
+- Keyboard accessibility is preserved: no `outline: none` without a visible
+  focus alternative, and no focus ring clipping on rounded components.
 
 ## 1. Brand Selection Styling (`::selection`)
 
 Never allow the default OS blue highlight to break a bespoke brand palette.
-- Foreground and background must be specified using semantic tokens.
-- Color contrast ratio between selection background and text must meet **WCAG AA (4.5:1 minimum)**.
+
+- Foreground and background use semantic tokens.
+- Selection contrast between background and text meets AA (4.5:1 minimum).
 
 ```css
 ::selection {
@@ -17,13 +32,12 @@ Never allow the default OS blue highlight to break a bespoke brand palette.
 }
 ```
 
----
-
 ## 2. Brand Custom Scrollbars
 
-OS-native chunky gray scrollbars break minimalist and dark-mode web experiences.
+OS-native chunky gray scrollbars break minimalist and dark-mode experiences.
+
 - Use standard modern CSS (`scrollbar-width` and `scrollbar-color`).
-- Keep scrollbar tracks transparent or subtle to prevent visual noise.
+- Keep tracks transparent or subtle to prevent visual noise.
 
 ```css
 * {
@@ -31,7 +45,7 @@ OS-native chunky gray scrollbars break minimalist and dark-mode web experiences.
   scrollbar-color: var(--color-border-subtle, oklch(0.7 0.02 240 / 0.5)) transparent;
 }
 
-/* WebKit Fallback */
+/* WebKit fallback */
 *::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -45,13 +59,14 @@ OS-native chunky gray scrollbars break minimalist and dark-mode web experiences.
 }
 ```
 
----
-
 ## 3. Keyboard Focus Ring Aesthetics (`:focus-visible`)
 
-Removing outlines (`outline: none`) destroys accessibility for keyboard users, while default browser focus rings draw misaligned squares around rounded components.
-- Standard: An offset focus ring that activates **only** on keyboard navigation (`:focus-visible`).
-- Inherit border-radius of the focused element to avoid square-on-pill clipping.
+Removing outlines destroys keyboard accessibility, while default browser focus
+rings draw misaligned squares around rounded components.
+
+- Standard: an offset ring on `:focus-visible` that inherits the element's
+  border-radius to avoid square-on-pill clipping.
+- Contrast of the ring against adjacent surfaces is at least 3:1.
 
 ```css
 :focus-visible {
@@ -65,13 +80,13 @@ Removing outlines (`outline: none`) destroys accessibility for keyboard users, w
 }
 ```
 
----
+## 4. Adaptive Dark/Light SVG Favicon and Web App Manifest
 
-## 4. Adaptive Dark/Light SVG Favicon & Web App Manifest
-
-A single static dark favicon becomes invisible when a user switches to a dark browser tab theme, and default host favicons (Vercel, Netlify, Astro) look unmaintained.
+A single static dark favicon becomes invisible when a user switches to a dark
+browser tab theme, and default host favicons look unmaintained.
 
 ### Adaptive SVG Favicon (`public/favicon.svg`):
+
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <style>
@@ -83,6 +98,7 @@ A single static dark favicon becomes invisible when a user switches to a dark br
 ```
 
 ### Web App Manifest (`public/site.webmanifest`):
+
 ```json
 {
   "name": "Brand Name",
@@ -97,12 +113,38 @@ A single static dark favicon becomes invisible when a user switches to a dark br
 }
 ```
 
----
+## 5. Audit scorecard and receipts
 
-## 5. Automated Verification Checklist
+`brand-assets.ts --audit --json` returns a score plus evidence-backed fields:
 
-- [ ] `::selection` defined with verified WCAG AA contrast.
-- [ ] Modern thin scrollbars styled via `scrollbar-width` and `scrollbar-color`.
-- [ ] `:focus-visible` offset ring token configured without breaking keyboard navigation.
+- `checks`: status per check (`PASS / FAIL / NOT RUN / N/A` for checks that can
+  run, plus explicit `notRun` reasons when tooling/environment cannot execute).
+- `contrast`: measured token pairs with ratios (body ≥4.5:1, large ≥3:1).
+- `evidence`: file/observation naming what was inspected for each check.
+- `details`: human-readable findings with severity.
+- Numeric score (0–100) with a maximum cap or critical-failure flag when a
+  critical check fails or a required check could not run.
+
+Audit probes: selection styling contrast, scrollbar tokenization, focus ring
+visibility/preservation, adaptive favicon presence and dark-mode appearance,
+manifest metadata presence, token consistency, and no horizontal overflow where
+a layout probe is available. Report measured vs `NOT RUN` distinctly.
+
+## 6. Verification checklist
+
+- [ ] `::selection` defined with measured AA contrast.
+- [ ] Thin scrollbars styled via `scrollbar-width` / `scrollbar-color`.
+- [ ] `:focus-visible` offset ring token configured without breaking keyboard use.
 - [ ] Adaptive dark/light SVG favicon present in `public/favicon.svg`.
 - [ ] `site.webmanifest` configured with brand `theme_color` and `background_color`.
+- [ ] Existing client tokens preserved; no invented values.
+- [ ] Audit JSON includes evidence and `NOT RUN` reasons; no silent pass.
+- [ ] Layout checked at 390px and 1280px; unrun browser probes marked `NOT RUN`.
+
+## Support refs
+
+Load only the linked sections:
+
+- `visual-foundations.md` §2 Colour, §3 Typography, §6 Elevation/effects
+- `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts, §3
+  Read-only boundaries
