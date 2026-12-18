@@ -39,6 +39,14 @@ Production-ready asset or generation spec: correct dimensions and format, token-
 - [ ] Stock/human imagery honest: real licensed photos for people (never initials or illustrations as endorsers), provenance kept; avatars 1:1 faces-centered, heroes 16:9 with 30–50% negative space for text (keeper: mengto/unsplash-asset-images, mengto/aura-asset-images).
 - [ ] Resolution ladder delivered (avatars 256/512/1024, headshots up to 1600×2000); prefer higher-res variants, avoid paywalled-plus assets unless requested (keeper: mengto/aura-asset-images).
 
+## Support refs
+
+Load only the linked sections:
+
+- `visual-foundations.md` §2 Colour, §3 Typography, §5 Layout, §7 Copy-first, §8 Imagery
+- `interface-patterns.md` §8 Charts, §9 Measurements
+- `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
+
 ## Sources
 
 Reference URLs provided for this mode are listed here. When a cited source conflicts with a default above, the source wins — record the override and why.

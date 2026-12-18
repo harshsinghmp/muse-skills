@@ -2800,6 +2800,20 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       const auditFailData = JSON.parse(auditFailRes.stdout);
       expect(auditFailData.score).toBeLessThan(100);
       expect(auditFailData.pass).toBe(false);
+      expect(auditFailData.passed).toBe(false);
+      expect(auditFailData.criticalFailure).toBe(true);
+      expect(auditFailData.criticalFailures).toEqual(expect.arrayContaining(["selectionStyling", "focusVisibleRing"]));
+      expect(auditFailData.statuses.selectionStyling).toBe("FAIL");
+      expect(Object.keys(auditFailData.statuses).sort()).toEqual(Object.keys(auditFailData.checks).sort());
+      expect(typeof auditFailData.evidence.selectionStyling).toBe("string");
+      expect(auditFailData.contrast.status).toBe("N/A");
+      expect(auditFailData.contrast.pairs.every((pair: { status: string }) => pair.status === "N/A")).toBe(true);
+      expect(
+        auditFailData.notRun.some(
+          (probe: { check: string; status: string; reason?: string }) =>
+            probe.check === "renderedFocusVisibility" && probe.status === "NOT RUN" && probe.reason,
+        ),
+      ).toBe(true);
 
       // 2. Full scaffold creates css, favicon svg, and site.webmanifest
       const scaffoldRes = spawnSync(
@@ -2839,6 +2853,8 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       expect(cssContent).toContain("::selection");
       expect(cssContent).toContain(":focus-visible");
       expect(cssContent).toContain("scrollbar-width");
+      expect(cssContent).toContain("var(--color-brand-highlight,");
+      expect(cssContent).toContain("outline-offset: 2px");
 
       const faviconContent = fs.readFileSync(faviconPath, "utf8");
       expect(faviconContent).toContain("prefers-color-scheme: dark");
@@ -2847,6 +2863,9 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       const manifestContent = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
       expect(manifestContent.name).toBe("Acme Corp");
       expect(manifestContent.short_name).toBe("Acme");
+      expect(manifestContent.icons.map((icon: { src: string }) => icon.src)).toEqual(
+        expect.arrayContaining(["/favicon.svg", "/apple-touch-icon.png"]),
+      );
 
       // 3. Post-scaffold audit should pass with 100/100
       const auditPassRes = spawnSync(
@@ -2858,6 +2877,26 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
       const auditPassData = JSON.parse(auditPassRes.stdout);
       expect(auditPassData.score).toBe(100);
       expect(auditPassData.pass).toBe(true);
+      expect(auditPassData.passed).toBe(true);
+      expect(auditPassData.criticalFailure).toBe(false);
+      expect(auditPassData.criticalFailures).toEqual([]);
+      expect(Object.values(auditPassData.statuses)).toEqual(["PASS", "PASS", "PASS", "PASS", "PASS"]);
+      expect(
+        Object.values(auditPassData.evidence).every((value) => typeof value === "string" && value.length > 0),
+      ).toBe(true);
+      expect(auditPassData.contrast.status).toBe("PASS");
+      expect(
+        auditPassData.contrast.pairs.every(
+          (pair: { status: string; ratio: number; required: number }) =>
+            pair.status === "PASS" && pair.ratio >= pair.required,
+        ),
+      ).toBe(true);
+      expect(
+        auditPassData.notRun.some(
+          (probe: { check: string; status: string }) =>
+            probe.check === "renderedFocusVisibility" && probe.status === "NOT RUN",
+        ),
+      ).toBe(true);
     } finally {
       fs.rmSync(tempDir, { recursive: true, force: true });
     }

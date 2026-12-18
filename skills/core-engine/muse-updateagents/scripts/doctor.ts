@@ -46,6 +46,15 @@ interface Check {
 
 const MODE_REF = /^[a-z0-9-]+\.md$/;
 
+/**
+ * Support references live under references/ but are non-routed guidance loaded
+ * by section from a mode playbook. They intentionally ship no command file, so
+ * the installed surface check must not expect one.
+ */
+const NON_ROUTED_REFERENCES: Record<string, Set<string>> = {
+  "muse-design": new Set(["visual-foundations.md", "interface-patterns.md", "evidence-protocol.md"]),
+};
+
 function isDir(target: string): boolean {
   try {
     return fs.statSync(target).isDirectory();
@@ -64,9 +73,10 @@ export function resolveSkillsRoot(home: string, workspace: string): string {
 function modesOf(skillDir: string): string[] {
   const refs = path.join(skillDir, "references");
   if (!isDir(refs)) return [];
+  const nonRouted = NON_ROUTED_REFERENCES[path.basename(skillDir)] ?? new Set<string>();
   return fs
     .readdirSync(refs)
-    .filter((file) => MODE_REF.test(file))
+    .filter((file) => MODE_REF.test(file) && !nonRouted.has(file))
     .map((file) => file.replace(/\.md$/, ""))
     .sort();
 }

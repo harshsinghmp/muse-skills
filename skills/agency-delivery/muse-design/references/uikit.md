@@ -74,3 +74,12 @@ A production-grade, accessible UI component kit architecture:
 - Refactoring and polishing an existing UI component → `refactor-ui`.
 - Building full application pages or layouts → `design:ui` or `webdev:frontend`.
 - Adding rich scroll or interactive animations → `animate`.
+
+## Support refs
+
+Load only the linked sections:
+
+- `interface-patterns.md` §1 States, §2 Controls/forms, §4 Cards/lists/tables, §5 Feedback, §7 Icons/affordances, §9 Measurements
+- `visual-foundations.md` §2 Colour, §3 Typography, §4 Spacing, §5 Layout, §6 Elevation/effects/motion, §9 Styleguide checklist
+- `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts, §3 Read-only boundaries, §5 Handoff gates
+- `templates/state-matrix.md` and `templates/component-doc.md` for component coverage and documentation

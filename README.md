@@ -18,7 +18,7 @@
 # ⚡ Option A: Quick Install (Agent Natural Language Discovery)
 npx skills add harshsinghmp/muse-skills
 
-# 🚀 Option B: Instant Remote Setup (46 Skills + 464 Slash Commands Per Harness — No Clone Needed)
+# 🚀 Option B: Instant Remote Setup (46 Skills + 466 Slash Commands Per Harness — No Clone Needed)
 curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v9.1.1/scripts/install.sh | bash
 
 # 🛠️ Option C: Manual Setup (From Source)
@@ -141,8 +141,8 @@ High-performance application development, database design, and cloud infrastruct
 ### 2. 🎨 Creative Design, UI/UX & Motion
 Award-winning user interfaces, design systems, and rich interactive web experiences.
 - **Design Systems & UI Kits**: Design tokens, component primitives, responsive layouts, and CRO patterns ([`muse-design`](skills/agency-delivery/muse-design/README.md)).
-- **Unified Motion & 3D**: Three.js WebGL scenes, interactive canvas shaders, and smooth GSAP choreography ([`muse-animate`](skills/design-interface/muse-animate/README.md)).
-- **Design System Extraction**: Reverse-engineer design tokens and component catalogs from existing websites, images, or Figma with the `muse-design:scope` mode.
+- **Unified Motion & 3D**: WebGL scenes, interactive canvas shaders, and smooth choreography ([`muse-animate`](skills/design-interface/muse-animate/README.md)).
+- **Design System Extraction**: Reverse-engineer design tokens and component catalogs from existing websites, images, or design files with the `muse-design:scope` mode.
 - **Natural Copywriting**: Humanize AI drafts and apply battle-tested copywriting formulas ([`muse-humanize`](skills/quality-review/muse-humanize/README.md), [`muse-content`](skills/agency-delivery/muse-content/README.md)).
 
 ### 3. 📈 Growth, Marketing & Operations
@@ -175,7 +175,7 @@ The hardening gate that audits every line of code, design asset, and deployment.
 |:---|:---|
 | [`muse-accounts`](skills/agency-delivery/muse-accounts/README.md) | Full financial operations department: client invoicing, value-based pricing, automated dunning, bookkeeping, margin analysis, cashflow forecasting, and tax compliance across 9 modes. |
 | [`muse-analytics`](skills/agency-delivery/muse-analytics/README.md) | Full data and measurement department: event tracking, KPI dashboards, marketing attribution, conversion rate optimization, server-side event ingestion, and Shapley attribution graphs across 8 modes. |
-| [`muse-animate`](skills/design-interface/muse-animate/README.md) | Complete motion design, micro-interactions, layout transitions, animated SVGs, and interactive 3D WebGL scenes via Three.js. |
+| [`muse-animate`](skills/design-interface/muse-animate/README.md) | Complete motion design, micro-interactions, layout transitions, animated SVGs, and interactive 3D WebGL scenes. |
 | [`muse-audit`](skills/quality-review/muse-audit/README.md) | Knowledge hygiene and referential integrity auditor for AI agent memory banks, documentation trees, and knowledge bases. |
 | [`muse-automation`](skills/agency-delivery/muse-automation/README.md) | Full automation and AI services department: workflow automation, chatbots, AI agents, RAG pipelines, integrations, prompt engineering, voice AI agents, real-time events, and multi-channel alerts across 11 modes. |
 | [`muse-brand`](skills/agency-delivery/muse-brand/README.md) | Client and brand lifecycle engine: comprehensive brand intake, autonomous web research, sales pipeline qualification, ad and payment account access, cross-department briefs, asset fencing, and offboarding across 11 modes. |
@@ -189,7 +189,7 @@ The hardening gate that audits every line of code, design asset, and deployment.
 | [`muse-crm`](skills/agency-delivery/muse-crm/README.md) | Full customer relationship and marketing flow department: audience segmentation, RFM scoring, welcome onboarding, cart abandonment recovery, lead nurture journeys, winback, deliverability DNS (SPF/DKIM/DMARC), and SMS triggers across 8 modes. |
 | [`muse-database`](skills/agency-delivery/muse-database/README.md) | Unified database engineering: read-only query execution, slow-query diagnosis, index design, RLS security policies, performance tuning, and pooling across 13 modes. |
 | [`muse-dead-letter`](skills/quality-review/muse-dead-letter/README.md) | Capture, triage, and quarantine failed tasks before they disappear, generating bounded retry packets or escalation questions. |
-| [`muse-design`](skills/agency-delivery/muse-design/README.md) | Full website design department: UI design, UX flows, wireframes, brand identity, social templates, UI kits, visual storytelling, canvas/3D scenes, and design-system extraction (`scope`) across 16 modes. |
+| [`muse-design`](skills/agency-delivery/muse-design/README.md) | Full website design department: UI design, UX flows, wireframes, brand identity, social templates, UI kits, visual storytelling, canvas/3D scenes, and design-system extraction (`scope`) across 18 modes. |
 | [`muse-devops`](skills/agency-delivery/muse-devops/README.md) | Full infrastructure and reliability department: hosting, CI/CD pipelines, DNS, Cloudflare edge and Workers, security hardening, monitoring, incident response, and preview sandboxes across 11 modes. |
 | [`muse-evidence-ledger`](skills/context-orchestration/muse-evidence-ledger/README.md) | Persistent per-project evidence tracking and source-cited claim verification gate enforcing 'No source, no claim. No verification path, no release.' |
 | [`muse-gauntlet-loop`](skills/quality-review/muse-gauntlet-loop/README.md) | Bounded multi-agent quality improvement loop preventing infinite iterations, self-grading delusions, and regression churn. |
@@ -327,7 +327,7 @@ The router picks a department and a mode from a prompt. Its accuracy is measured
 | `v9` | unseen | 40 | 2 (5.0%) | 14 (35.0%) |
 
 
-**Mode coverage**: 187 of 408 routable modes (46%) carry a curated routing signal; the other 221 are reachable only by name/description matching (`routing-coverage.json`, gated by `bun run check:routing:coverage`).
+**Mode coverage**: 193 of 410 routable modes (47%) carry a curated routing signal; the other 217 are reachable only by name/description matching (`routing-coverage.json`, gated by `bun run check:routing:coverage`).
 
 Measured 2026-12-03. The **tuned** set is where the router's vocabulary exists; the **unseen** sets are prompts written blind by independent agents, never used for tuning. Read the unseen rows as the honest state of the routing long tail — `bun run check:routing:matrix` fails if any row drops, and `bun run sync:routing:baseline` is the only way to accept a lower number.
 <!-- routing-matrix:end -->
@@ -408,11 +408,11 @@ Once installed, invoke any skill or mode directly in your agent:
 ```
 
 - **46 per-skill commands**: the exporter writes flat filenames (`muse-webdev.md` → `/muse-webdev`). There is no `/<skill>:<mode>` colon form — colon-form commands never resolve.
-- **355 `<skill>-<mode>` commands**: one generated command per routable `references/<mode>.md`, derived from the same source the secretary dispatch directory is generated from. The skill prefix makes every name unique and self-describing, so modes that repeat across departments — **39 skills ship an `audit` mode**, each reachable as `/muse-git-audit`, `/muse-webdev-audit`, `/muse-design-audit`, `/muse-crm-audit`, ... — never shadow each other, and no mode is unreachable because another skill claimed the bare name.
+- **410 `<skill>-<mode>` commands**: one generated command per routable `references/<mode>.md`, derived from the same source the secretary dispatch directory is generated from. The skill prefix makes every name unique and self-describing, so modes that repeat across departments — **39 skills ship an `audit` mode**, each reachable as `/muse-git-audit`, `/muse-webdev-audit`, `/muse-design-audit`, `/muse-crm-audit`, ... — never shadow each other, and no mode is unreachable because another skill claimed the bare name.
 - **Mode routing by argument**: modes without an alias are passed as an argument — `/muse-design uikit`, `/muse-design ux`, `/muse-refactor perf`, `/muse-database index`.
 - **10 mode aliases**: `/carousel` (muse-smm), `/funnel` (muse-webdev), `/obsidian` (muse-ops), `/wrangler` (muse-devops), `/pr` (muse-growth), `/aso` (muse-mobile), `/delight` (muse-animate), `/podcast` (muse-content), `/aeo` (muse-seo), `/dispatch` (muse-secretary).
 
-- **Support-reference commands**: every lowercase-kebab reference file also exposes a `<skill>-<file>` command on 20 skills (e.g. `/muse-humanize-style-guide`, `/muse-updateagents-onboard`) — loadable by topic without being routed modes; each skill's SKILL.md `### Support references (load on topic)` subsection lists them.
+- **Support-reference commands**: every lowercase-kebab reference file also exposes a `<skill>-<file>` command on 20 skills (e.g. `/muse-humanize-style-guide`, `/muse-updateagents-onboard`) — loadable by topic without being routed modes; each skill's SKILL.md `### Support references (load on topic)` subsection lists them. Non-routed support references are registered in `scripts/support-references.ts` so they stay out of mode counts and routing baselines.
 
 ### Option 3: Install Individual Skills
 
