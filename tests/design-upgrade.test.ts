@@ -182,6 +182,18 @@ describe("muse-design upgrade — routed surface and progressive disclosure", ()
     }
   });
 
+  test("every routed mode links section-addressable support refs", () => {
+    for (const mode of ROUTED_MODES) {
+      const content = fs.readFileSync(path.join(DESIGN_REFS, `${mode}.md`), "utf8");
+      expect({ mode, hasSupportRefs: content.includes("Support refs") }).toEqual({ mode, hasSupportRefs: true });
+      expect({ mode, citations: citedSupportSections(content).length }).toEqual({
+        mode,
+        citations: expect.any(Number),
+      });
+      expect(citedSupportSections(content).length).toBeGreaterThan(0);
+    }
+  });
+
   test("new mode refs and P0 templates keep their contract sections", () => {
     for (const mode of ["ux-writing", "dashboard"]) {
       const content = fs.readFileSync(path.join(DESIGN_REFS, `${mode}.md`), "utf8");
@@ -370,6 +382,55 @@ describe("muse-design upgrade — brand-assets evidence contract", () => {
         expect.objectContaining({ src: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }),
       ]),
     );
+  });
+
+  test("scaffold refuses overwrite unless forced and supports dry-run", () => {
+    const dir = tempDir("muse-design-guard-");
+    try {
+      const freshDryRun = scaffoldBrandAssets(dir, { dryRun: true });
+      expect(freshDryRun.success).toBe(true);
+      expect(freshDryRun.dryRun).toBe(true);
+      expect(freshDryRun.filesCreated).toEqual([]);
+      expect(freshDryRun.filesPlanned).toHaveLength(3);
+      expect(freshDryRun.existingFiles).toEqual([]);
+      expect(fs.existsSync(path.join(dir, "public"))).toBe(false);
+      expect(fs.existsSync(path.join(dir, "styles"))).toBe(false);
+
+      const first = scaffoldBrandAssets(dir, { favicon: { brandName: "Acme", shortName: "Acme" } });
+      expect(first.success).toBe(true);
+      expect(first.filesCreated).toHaveLength(3);
+      const before = fs.readFileSync(first.cssPath, "utf8");
+
+      const blocked = scaffoldBrandAssets(dir, {
+        css: { highlightBg: "#f97316" },
+        favicon: { brandName: "Replaced", shortName: "Replaced" },
+      });
+      expect(blocked.success).toBe(false);
+      expect(blocked.filesCreated).toEqual([]);
+      expect(blocked.existingFiles).toHaveLength(3);
+      expect(fs.readFileSync(first.cssPath, "utf8")).toBe(before);
+      expect(JSON.parse(fs.readFileSync(first.manifestPath, "utf8")).name).toBe("Acme");
+
+      const preview = scaffoldBrandAssets(dir, { dryRun: true, force: true });
+      expect(preview.success).toBe(true);
+      expect(preview.dryRun).toBe(true);
+      expect(preview.filesCreated).toEqual([]);
+      expect(preview.filesPlanned).toHaveLength(3);
+      expect(fs.readFileSync(first.cssPath, "utf8")).toBe(before);
+
+      const forced = scaffoldBrandAssets(dir, {
+        css: { highlightBg: "#f97316" },
+        favicon: { brandName: "Replaced", shortName: "Replaced" },
+        force: true,
+      });
+      expect(forced.success).toBe(true);
+      expect(forced.filesCreated).toHaveLength(3);
+      expect(forced.filesOverwritten).toHaveLength(3);
+      expect(fs.readFileSync(first.cssPath, "utf8")).toContain("#f97316");
+      expect(JSON.parse(fs.readFileSync(first.manifestPath, "utf8")).name).toBe("Replaced");
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   test("scaffold writes its assets without overwriting existing client tokens", () => {

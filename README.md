@@ -412,7 +412,7 @@ Once installed, invoke any skill or mode directly in your agent:
 - **Mode routing by argument**: modes without an alias are passed as an argument — `/muse-design uikit`, `/muse-design ux`, `/muse-refactor perf`, `/muse-database index`.
 - **10 mode aliases**: `/carousel` (muse-smm), `/funnel` (muse-webdev), `/obsidian` (muse-ops), `/wrangler` (muse-devops), `/pr` (muse-growth), `/aso` (muse-mobile), `/delight` (muse-animate), `/podcast` (muse-content), `/aeo` (muse-seo), `/dispatch` (muse-secretary).
 
-- **Support-reference commands**: every lowercase-kebab reference file also exposes a `<skill>-<file>` command on 20 skills (e.g. `/muse-humanize-style-guide`, `/muse-updateagents-onboard`) — loadable by topic without being routed modes; each skill's SKILL.md `### Support references (load on topic)` subsection lists them.
+- **Support-reference commands**: every lowercase-kebab reference file also exposes a `<skill>-<file>` command on 20 skills (e.g. `/muse-humanize-style-guide`, `/muse-updateagents-onboard`) — loadable by topic without being routed modes; each skill's SKILL.md `### Support references (load on topic)` subsection lists them. Non-routed support references are registered in `scripts/support-references.ts` so they stay out of mode counts and routing baselines.
 
 ### Option 3: Install Individual Skills
 

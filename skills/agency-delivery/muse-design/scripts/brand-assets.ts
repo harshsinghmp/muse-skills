@@ -189,44 +189,77 @@ export function generateWebManifest(opts?: FaviconOptions): string {
   );
 }
 
-export function scaffoldBrandAssets(
-  targetDir: string,
-  opts?: {
-    css?: ImmersionCssOptions;
-    favicon?: FaviconOptions;
-  },
-): { success: boolean; cssPath: string; faviconPath: string; manifestPath: string; filesCreated: string[] } {
-  const publicDir = existsSync(join(targetDir, "public")) ? join(targetDir, "public") : join(targetDir, "public");
+export interface ScaffoldOptions {
+  css?: ImmersionCssOptions;
+  favicon?: FaviconOptions;
+  /** Overwrite existing generated files. Defaults to false. */
+  force?: boolean;
+  /** Report the target files without writing or creating directories. */
+  dryRun?: boolean;
+}
 
-  if (!existsSync(publicDir)) {
-    mkdirSync(publicDir, { recursive: true });
-  }
+export interface ScaffoldResult {
+  success: boolean;
+  dryRun: boolean;
+  cssPath: string;
+  faviconPath: string;
+  manifestPath: string;
+  filesCreated: string[];
+  filesPlanned: string[];
+  filesOverwritten: string[];
+  /** Existing target files that block a non-force scaffold. */
+  existingFiles: string[];
+}
 
-  let cssDir = join(targetDir, "styles");
-  if (existsSync(join(targetDir, "src/styles"))) {
-    cssDir = join(targetDir, "src/styles");
-  } else if (existsSync(join(targetDir, "styles"))) {
-    cssDir = join(targetDir, "styles");
-  }
+function guardScaffold(
+  paths: string[],
+  opts?: Pick<ScaffoldOptions, "force" | "dryRun">,
+): Pick<ScaffoldResult, "success" | "dryRun" | "filesCreated" | "filesPlanned" | "filesOverwritten" | "existingFiles"> {
+  const existingFiles = paths.filter((file) => existsSync(file));
+  const dryRun = opts?.dryRun === true;
+  return {
+    success: existingFiles.length === 0 || opts?.force === true,
+    dryRun,
+    filesCreated: [],
+    filesPlanned: paths,
+    filesOverwritten: [],
+    existingFiles,
+  };
+}
 
-  if (!existsSync(cssDir)) {
-    mkdirSync(cssDir, { recursive: true });
-  }
+export function scaffoldBrandAssets(targetDir: string, opts?: ScaffoldOptions): ScaffoldResult {
+  const publicDir = join(targetDir, "public");
+  const cssDir = existsSync(join(targetDir, "src/styles")) ? join(targetDir, "src/styles") : join(targetDir, "styles");
 
   const cssPath = join(cssDir, "brand-immersion.css");
   const faviconPath = join(publicDir, "favicon.svg");
   const manifestPath = join(publicDir, "site.webmanifest");
+  const paths = [cssPath, faviconPath, manifestPath];
+  const guard = guardScaffold(paths, opts);
+
+  if (!guard.success || guard.dryRun) {
+    return { ...guard, cssPath, faviconPath, manifestPath };
+  }
+
+  if (!existsSync(publicDir)) {
+    mkdirSync(publicDir, { recursive: true });
+  }
+  if (!existsSync(cssDir)) {
+    mkdirSync(cssDir, { recursive: true });
+  }
 
   writeFileSync(cssPath, generateImmersionCss(opts?.css), "utf8");
   writeFileSync(faviconPath, generateAdaptiveFaviconSvg(opts?.favicon), "utf8");
   writeFileSync(manifestPath, generateWebManifest(opts?.favicon), "utf8");
 
   return {
+    ...guard,
     success: true,
     cssPath,
     faviconPath,
     manifestPath,
-    filesCreated: [cssPath, faviconPath, manifestPath],
+    filesCreated: paths,
+    filesOverwritten: guard.existingFiles,
   };
 }
 
@@ -638,6 +671,8 @@ if (import.meta.main) {
       "scaffold-favicon": { type: "boolean", default: false },
       scaffold: { type: "boolean", default: false },
       audit: { type: "boolean", default: false },
+      force: { type: "boolean", default: false },
+      "dry-run": { type: "boolean", default: false },
       name: { type: "string" },
       "short-name": { type: "string" },
       color: { type: "string" },
@@ -681,6 +716,8 @@ Options:
   --primary-color <val> Primary brand color
   --theme-color <val>   Theme color for browser chrome
   --bg-color <val>      Background color for webmanifest
+  --force               Overwrite existing generated brand assets
+  --dry-run             Show target files without writing or creating directories
   --json                Output machine-readable JSON
   -h, --help            Show this help message
 `);
@@ -704,28 +741,46 @@ Options:
     const res = scaffoldBrandAssets(targetDir, {
       favicon: { brandName, shortName, themeColor, bgColor, lightFill: primaryColor },
       css: { highlightBg: primaryColor, focusRingColor: primaryColor },
+      force: values.force,
+      dryRun: values["dry-run"],
     });
     if (values.json) {
       console.log(JSON.stringify(res, null, 2));
+    } else if (!res.success) {
+      console.log(`\n⚠️  Refusing to overwrite existing brand assets:`);
+      for (const file of res.existingFiles) console.log(`  ${file}`);
+      console.log("  Re-run with --force to overwrite, or choose a different project directory.");
+    } else if (res.dryRun) {
+      console.log(`\n🎨 Brand Assets Dry Run (no files written):`);
+      for (const file of res.filesPlanned) console.log(`  ${file}`);
+      if (res.existingFiles.length > 0) console.log("  --force is required to overwrite the existing files above.");
     } else {
       console.log(`\n🎨 Brand Assets Scaffolding Complete:`);
       console.log(`  CSS:      ${res.cssPath}`);
       console.log(`  Favicon:  ${res.faviconPath}`);
       console.log(`  Manifest: ${res.manifestPath}`);
+      if (res.filesOverwritten.length > 0) console.log(`  Overwrote: ${res.filesOverwritten.length} existing file(s)`);
     }
-    process.exit(0);
+    process.exit(res.success ? 0 : 1);
   }
 
   if (values["scaffold-css"]) {
     const css = generateImmersionCss({ highlightBg: primaryColor, focusRingColor: primaryColor });
     const outPath = join(targetDir, "brand-immersion.css");
-    writeFileSync(outPath, css, "utf8");
+    const guard = guardScaffold([outPath], { force: values.force, dryRun: values["dry-run"] });
+    if (guard.success && !guard.dryRun) writeFileSync(outPath, css, "utf8");
+    const result = { ...guard, path: outPath };
     if (values.json) {
-      console.log(JSON.stringify({ success: true, path: outPath }, null, 2));
+      console.log(JSON.stringify(result, null, 2));
+    } else if (!guard.success) {
+      console.log(`\n⚠️  Refusing to overwrite existing brand asset: ${outPath}`);
+      console.log("  Re-run with --force to overwrite, or choose a different path.");
+    } else if (guard.dryRun) {
+      console.log(`\n🎨 Brand Immersion CSS dry run: ${outPath}`);
     } else {
       console.log(`\n🎨 Brand Immersion CSS written to ${outPath}`);
     }
-    process.exit(0);
+    process.exit(guard.success ? 0 : 1);
   }
 
   if (values["scaffold-favicon"]) {
@@ -733,15 +788,26 @@ Options:
     const manifest = generateWebManifest({ brandName, shortName, themeColor, bgColor });
     const svgPath = join(targetDir, "favicon.svg");
     const manifestPath = join(targetDir, "site.webmanifest");
-    writeFileSync(svgPath, svg, "utf8");
-    writeFileSync(manifestPath, manifest, "utf8");
+    const guard = guardScaffold([svgPath, manifestPath], { force: values.force, dryRun: values["dry-run"] });
+    if (guard.success && !guard.dryRun) {
+      writeFileSync(svgPath, svg, "utf8");
+      writeFileSync(manifestPath, manifest, "utf8");
+    }
+    const result = { ...guard, svgPath, manifestPath };
     if (values.json) {
-      console.log(JSON.stringify({ success: true, svgPath, manifestPath }, null, 2));
+      console.log(JSON.stringify(result, null, 2));
+    } else if (!guard.success) {
+      console.log(`\n⚠️  Refusing to overwrite existing brand assets:`);
+      for (const file of guard.existingFiles) console.log(`  ${file}`);
+      console.log("  Re-run with --force to overwrite, or choose a different path.");
+    } else if (guard.dryRun) {
+      console.log(`\n🎨 Favicon/manifest dry run:`);
+      for (const file of guard.filesPlanned) console.log(`  ${file}`);
     } else {
       console.log(`\n🎨 Adaptive Favicon written to ${svgPath}`);
       console.log(`🎨 Web Manifest written to ${manifestPath}`);
     }
-    process.exit(0);
+    process.exit(guard.success ? 0 : 1);
   }
 
   // Default: run audit

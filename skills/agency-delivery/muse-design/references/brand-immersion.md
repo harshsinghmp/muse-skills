@@ -115,7 +115,7 @@ browser tab theme, and default host favicons look unmaintained.
 
 ## 5. Audit scorecard and receipts
 
-`brand-assets.ts --audit --json` returns a score plus evidence-backed fields:
+`brand-assets.ts` refuses existing targets unless `--force`; `--dry-run` previews without writing. `--audit --json` returns a score plus evidence-backed fields:
 
 - `checks`: status per check (`PASS / FAIL / NOT RUN / N/A` for checks that can
   run, plus explicit `notRun` reasons when tooling/environment cannot execute).

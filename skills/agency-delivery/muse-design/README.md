@@ -45,7 +45,7 @@ Create a logo and brand identity for our new fintech client.
 
 ## Brand Immersion & Asset Scaffolding Engine
 
-The `design` skill includes `scripts/brand-assets.ts` to scaffold and audit brand immersion tokens, custom scrollbars, keyboard focus rings, adaptive SVG favicons, and web manifests:
+The `design` skill includes `scripts/brand-assets.ts` to scaffold and audit brand immersion tokens, custom scrollbars, keyboard focus rings, adaptive SVG favicons, and web manifests. Scaffolding refuses to overwrite existing target files unless `--force` is passed; use `--dry-run` to preview paths without writing:
 
 ```bash
 # Scaffold complete brand immersion assets into target project

@@ -199,7 +199,7 @@ without approval. Audit JSON includes `checks`, `evidence`, `contrast`, and
 
 | Command | Action | Output / Target |
 |:---|:---|:---|
-| `bun brand-assets.ts --scaffold` | Scaffold complete brand immersion suite | CSS, adaptive favicon SVG, webmanifest |
+| `bun brand-assets.ts --scaffold` | Scaffold complete brand immersion suite (refuses existing targets unless `--force`; `--dry-run` previews) | CSS, adaptive favicon SVG, webmanifest |
 | `bun brand-assets.ts --scaffold-css` | Generate brand immersion micro-interactions | `::selection`, custom scrollbars, `:focus-visible` |
 | `bun brand-assets.ts --scaffold-favicon` | Generate adaptive dark/light favicon & manifest | `public/favicon.svg` & `site.webmanifest` |
 | `bun brand-assets.ts --audit` | Audit project directory for brand immersion standards | Structured aesthetic scorecard (0-100) with evidence |
