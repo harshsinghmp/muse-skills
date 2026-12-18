@@ -21,6 +21,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { commandDestinations, expandHarnessPath, type HarnessFormat, loadHarnessRegistry } from "./harness-registry";
+import { isNonRoutedSupportReference } from "./support-references";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
 const SKILLS_JSON_PATH = path.join(REPO_ROOT, "skills.json");
@@ -161,8 +162,10 @@ function referenceHeadline(refFile: string): string | null {
  * are deliberately excluded from the command surface, dispatch.md, and mode
  * counts so all three agree on one definition.
  */
-export function isModeRefFile(fileName: string): boolean {
-  return /^[a-z0-9-]+\.md$/.test(fileName);
+export function isModeRefFile(fileName: string, skillName?: string): boolean {
+  if (!/^[a-z0-9-]+\.md$/.test(fileName)) return false;
+  if (skillName && isNonRoutedSupportReference(skillName, fileName)) return false;
+  return true;
 }
 
 /**
@@ -181,7 +184,10 @@ export function getSkillModeCommands(skills: SkillItem[]): SkillModeCommand[] {
   for (const skill of skills) {
     const refDir = path.join(resolveSkillSourceDir(skill), "references");
     if (!fs.existsSync(refDir)) continue;
-    for (const file of fs.readdirSync(refDir).filter(isModeRefFile).sort()) {
+    for (const file of fs
+      .readdirSync(refDir)
+      .filter((entry) => isModeRefFile(entry, skill.name))
+      .sort()) {
       const mode = file.replace(/\.md$/, "");
       const command = `${skill.name}-${mode}`;
       if (seen.has(command)) {
