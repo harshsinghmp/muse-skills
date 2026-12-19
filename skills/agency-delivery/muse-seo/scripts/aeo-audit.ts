@@ -1315,17 +1315,80 @@ function looksChallenged(status: number | null, headers: Record<string, string>,
   );
 }
 
+export function decodeXmlEntities(raw: string): string {
+  return raw.replace(/&(#x[0-9a-f]+|#[0-9]+|lt|gt|quot|apos|amp);/gi, (match, entity: string) => {
+    const lower = entity.toLowerCase();
+    if (lower === "amp") return "&";
+    if (lower === "lt") return "<";
+    if (lower === "gt") return ">";
+    if (lower === "quot") return '"';
+    if (lower === "apos") return "'";
+    if (lower.startsWith("#x")) {
+      const cp = Number.parseInt(lower.slice(2), 16);
+      return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : match;
+    }
+    if (lower.startsWith("#")) {
+      const cp = Number.parseInt(lower.slice(1), 10);
+      return Number.isFinite(cp) && cp > 0 && cp <= 0x10ffff ? String.fromCodePoint(cp) : match;
+    }
+    return match;
+  });
+}
+
 function extractXmlTagValues(xml: string, tag: string): string[] {
   return extractTagBlocks(xml, tag)
-    .map((b) => b.inner.trim())
+    .map((b) => {
+      const trimmed = b.inner.trim();
+      const cdata = trimmed.match(/^<!\[CDATA\[([\s\S]*)\]\]>$/);
+      return cdata ? cdata[1].trim() : decodeXmlEntities(trimmed);
+    })
     .filter(Boolean);
+}
+
+const MAX_RETRY_AFTER_MS = 5_000;
+
+function parseRetryAfterMs(headers: Record<string, string>, fallbackMs: number): number {
+  const raw = headers["retry-after"]?.trim();
+  if (!raw) return fallbackMs;
+  if (/^\d+$/.test(raw)) {
+    return Math.min(Number.parseInt(raw, 10) * 1000, MAX_RETRY_AFTER_MS);
+  }
+  return fallbackMs;
 }
 
 export async function auditLiveSite(
   domainOrUrl: string,
-  options: { pricingPath?: string; crawlLimit?: number; fetcher?: LiveFetcher } = {},
+  options: {
+    pricingPath?: string;
+    crawlLimit?: number;
+    fetcher?: LiveFetcher;
+    crawlDelayMs?: number;
+    retryDelayMs?: number;
+    max429Retries?: number;
+  } = {},
 ): Promise<LiveSiteAeoReport> {
-  const fetcher = options.fetcher || defaultLiveFetcher;
+  const rawFetcher = options.fetcher || defaultLiveFetcher;
+  const isDefaultFetcher = !options.fetcher;
+  const crawlDelayMs = options.crawlDelayMs ?? (isDefaultFetcher ? 350 : 0);
+  const retryDelayMs = options.retryDelayMs ?? (isDefaultFetcher ? 1_500 : 0);
+  const max429Retries = options.max429Retries ?? 2;
+  const lastHostFetchAt = new Map<string, number>();
+
+  const fetcher: LiveFetcher = async (targetUrl, ua) => {
+    const host = safeParseUrl(targetUrl)?.hostname.toLowerCase() ?? "";
+    for (let attempt = 0; ; attempt++) {
+      if (crawlDelayMs > 0 && host) {
+        const last = lastHostFetchAt.get(host) ?? 0;
+        const waitMs = last + crawlDelayMs - Date.now();
+        if (waitMs > 0) await new Promise((resolve) => setTimeout(resolve, waitMs));
+      }
+      if (host) lastHostFetchAt.set(host, Date.now());
+      const res = await rawFetcher(targetUrl, ua);
+      if (res.status !== 429 || attempt >= max429Retries) return res;
+      const delay = parseRetryAfterMs(res.headers, retryDelayMs * 2 ** attempt);
+      if (delay > 0) await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  };
   const pricingPath = options.pricingPath?.startsWith("/")
     ? options.pricingPath
     : `/${options.pricingPath || "pricing"}`;
@@ -1426,7 +1489,12 @@ export async function auditLiveSite(
   // 5. Pricing in plain raw HTML
   const pricingRes = await fetcher(`${baseUrl}${pricingPath}`, BROWSER_USER_AGENT);
   const pricingText = pricingRes.status === 200 ? parseHtmlMeta(pricingRes.body).text : "";
-  const pricesInRawHtml = pricingText.match(/(?:[$€£]\s?\d[\d,.]*|\d[\d,.]*\s?(?:USD|EUR|GBP))/g)?.slice(0, 12) || [];
+  const pricesInRawHtml =
+    pricingText
+      .match(
+        /(?:[$€£₹]\s?\d[\d,]*(?:\.\d{1,2})?|Rs\.?\s?\d[\d,]*(?:\.\d{1,2})?|\d[\d,]*(?:\.\d{1,2})?\s?(?:USD|EUR|GBP|INR))/g,
+      )
+      ?.slice(0, 12) || [];
   if (pricingRes.status === null) {
     couldNotFetch.push(`${baseUrl}${pricingPath}: ${pricingRes.error || "unreachable"}`);
   } else if (pricingRes.status === 200 && pricesInRawHtml.length === 0) {
@@ -1443,7 +1511,7 @@ export async function auditLiveSite(
   const declaredSitemaps =
     robotsRes.status === 200
       ? [...robotsRes.body.matchAll(/^Sitemap:\s*(\S+)/gim)]
-          .map((m) => m[1].trim())
+          .map((m) => decodeXmlEntities(m[1].trim()))
           .filter((sm) => isSameSiteOrSubdomain(sm))
       : [];
   const sitemapQueue = declaredSitemaps.length > 0 ? declaredSitemaps : [`${baseUrl}/sitemap.xml`];
@@ -1533,8 +1601,14 @@ export async function auditLiveSite(
     const orderedRest = orderCrawlUrls(sameSite.filter((u) => !mustSet.has(normalizeUrlForCompare(u))));
     const targets = [...mustInclude, ...orderedRest].slice(0, crawlLimit);
 
+    const cachedResponses = new Map<string, LiveFetchResult>([
+      [normalizeUrlForCompare(`${baseUrl}/`), home],
+      [normalizeUrlForCompare(`${baseUrl}${pricingPath}`), pricingRes],
+    ]);
+
     for (const targetUrl of targets) {
-      const res = await fetcher(targetUrl, BROWSER_USER_AGENT);
+      const res =
+        cachedResponses.get(normalizeUrlForCompare(targetUrl)) ?? (await fetcher(targetUrl, BROWSER_USER_AGENT));
       if (res.status === null) {
         couldNotFetch.push(`${targetUrl}: ${res.error || "unreachable"}`);
         crawl.push({ url: targetUrl, status: null, textChars: 0, canonical: null, noindex: false, error: res.error });

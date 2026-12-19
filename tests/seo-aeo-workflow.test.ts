@@ -9,6 +9,7 @@ import path from "node:path";
 import {
   auditLiveSite,
   auditRobotsTxt,
+  decodeXmlEntities,
   isPrivateOrReservedIp,
   isRobotsPathBlocked,
   type LiveFetchResult,
@@ -835,5 +836,84 @@ Disallow: /
     } finally {
       fs.rmSync(tempDir, { recursive: true, force: true });
     }
+  });
+
+  test("Shopify/ecommerce polish: XML entity decoding, INR pricing, 429 retry backoff, and cached crawl targets", async () => {
+    expect(decodeXmlEntities("https://shop.example/sitemap_products_1.xml?from=1&amp;to=2")).toBe(
+      "https://shop.example/sitemap_products_1.xml?from=1&to=2",
+    );
+    expect(decodeXmlEntities("&amp;lt;tag&amp;gt; &quot;ok&quot; &#39;x&#39; &#x2f;")).toBe("&lt;tag&gt; \"ok\" 'x' /");
+
+    const calls = new Map<string, number>();
+    const report = await auditLiveSite("shop.example", {
+      pricingPath: "/collections/all",
+      crawlLimit: 3,
+      retryDelayMs: 0,
+      crawlDelayMs: 0,
+      fetcher: async (url) => {
+        const n = (calls.get(url) ?? 0) + 1;
+        calls.set(url, n);
+        if (url === "https://shop.example/") {
+          return {
+            status: 200,
+            headers: {},
+            body: `<html><head><link rel="canonical" href="https://shop.example/"/><script type="application/ld+json">{"@type":"Organization"}</script></head><body><p>${"Handmade jewelry store. ".repeat(15)}</p></body></html>`,
+            finalUrl: url,
+          };
+        }
+        if (url === "https://shop.example/robots.txt") {
+          return {
+            status: 200,
+            headers: {},
+            body: "Sitemap: https://shop.example/sitemap.xml\nUser-agent: *\nAllow: /\n",
+            finalUrl: url,
+          };
+        }
+        if (url === "https://shop.example/llms.txt") {
+          return { status: 200, headers: {}, body: "# Shop\n", finalUrl: url };
+        }
+        if (url === "https://shop.example/collections/all") {
+          return {
+            status: 200,
+            headers: {},
+            body: `<html><head><link rel="canonical" href="https://shop.example/collections/all"/></head><body><p>Aks Ring ₹1,299.00 · Azra Ring Rs. 678. ${"Handcrafted oxidized jewelry shipped across India. ".repeat(6)}</p></body></html>`,
+            finalUrl: url,
+          };
+        }
+        if (url === "https://shop.example/sitemap.xml") {
+          return {
+            status: 200,
+            headers: {},
+            body: "<sitemapindex><sitemap><loc>https://shop.example/sitemap_products_1.xml?from=1&amp;to=2</loc></sitemap></sitemapindex>",
+            finalUrl: url,
+          };
+        }
+        if (url === "https://shop.example/sitemap_products_1.xml?from=1&to=2") {
+          return {
+            status: 200,
+            headers: {},
+            body: "<urlset><url><loc>https://shop.example/products/aks-ring</loc><lastmod>2026-12-19</lastmod></url></urlset>",
+            finalUrl: url,
+          };
+        }
+        if (url === "https://shop.example/products/aks-ring") {
+          if (n === 1) return { status: 429, headers: { "retry-after": "0" }, body: "", finalUrl: url };
+          return {
+            status: 200,
+            headers: {},
+            body: `<html><head><link rel="canonical" href="https://shop.example/products/aks-ring"/></head><body><p>Aks Ring ₹1,299.00. ${"Adjustable vintage-inspired brass ring crafted by hand. ".repeat(6)}</p></body></html>`,
+            finalUrl: url,
+          };
+        }
+        return { status: 404, headers: {}, body: "", finalUrl: url };
+      },
+    });
+
+    expect(report.sitemap.sitemapsFound).toContain("https://shop.example/sitemap_products_1.xml?from=1&to=2");
+    expect(report.sitemap.sitemapsFound.some((s) => s.includes("&amp;"))).toBe(false);
+    expect(report.pricingPage.pricesInRawHtml).toEqual(["₹1,299.00", "Rs. 678"]);
+    expect(calls.get("https://shop.example/products/aks-ring")).toBe(2);
+    expect(calls.get("https://shop.example/collections/all")).toBe(1);
+    expect(report.problems).toEqual([]);
   });
 });
