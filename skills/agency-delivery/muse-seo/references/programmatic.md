@@ -64,7 +64,7 @@ At least 30% of rendered DOM content must derive from unique data fields specifi
 Never generate distinct URLs for keywords that share identical search intent (e.g., `/best-crm-for-real-estate/` vs `/top-crm-for-realtors/`). Merge synonymous queries into a single authoritative entity page with canonical tags.
 
 ### 3. Dynamic Contextual FAQ Engine (PSE-003)
-Every programmatic page must include 3–5 programmatic FAQ items generated from underlying entity metrics, marked up with `FAQPage` schema:
+Where underlying entity records support genuine Q&A, include 3–5 programmatic FAQ items marked up with `FAQPage` schema strictly as a semantic/AI-extraction signal (Google removed FAQ rich results for all sites in May 2026, dropped Rich Results Test FAQ support in June 2026, and retired Search Console API FAQ reporting in August 2026 — validate via Schema.org validator, never promise SERP expansion):
 - *"Does [Tool A] support native SSO?"* → Answer dynamically populated from `record.features.sso`.
 - *"What is the starting price for [Tool A] vs [Tool B]?"* → Direct numerical comparison table.
 
@@ -81,24 +81,35 @@ export interface ProgrammaticPageData {
   title: string;
   description: string;
   category: string;
-  itemA: { name: string; price: number; rating: number };
-  itemB?: { name: string; price: number; rating: number };
+  itemA: { name: string; price?: number; rating?: number; ratingCount?: number };
+  itemB?: { name: string; price?: number; rating?: number; ratingCount?: number };
   faqs: Array<{ question: string; answer: string }>;
 }
 
 export function generateProgrammaticSchema(data: ProgrammaticPageData, canonicalUrl: string): string {
-  const schemas: Record<string, unknown>[] = [
+  const origin = new URL(canonicalUrl).origin;
+  const categorySlug = data.category
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  const graph: Record<string, unknown>[] = [
     {
-      "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://agency.com" },
-        { "@type": "ListItem", position: 2, name: data.category, item: `https://agency.com/${data.category.toLowerCase()}` },
+        { "@type": "ListItem", position: 1, name: "Home", item: `${origin}/` },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: data.category,
+          item: `${origin}/${categorySlug}/`,
+        },
         { "@type": "ListItem", position: 3, name: data.title, item: canonicalUrl },
       ],
     },
-    {
-      "@context": "https://schema.org",
+  ];
+
+  if (data.faqs.length > 0) {
+    graph.push({
       "@type": "FAQPage",
       mainEntity: data.faqs.map((f) => ({
         "@type": "Question",
@@ -108,30 +119,35 @@ export function generateProgrammaticSchema(data: ProgrammaticPageData, canonical
           text: f.answer,
         },
       })),
-    },
-  ];
-
-  if (data.itemA) {
-    schemas.push({
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: data.itemA.name,
-      applicationCategory: data.category,
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: data.itemA.rating,
-        bestRating: 5,
-        ratingCount: 120,
-      },
-      offers: {
-        "@type": "Offer",
-        price: data.itemA.price,
-        priceCurrency: "USD",
-      },
     });
   }
 
-  return JSON.stringify(schemas);
+  if (data.itemA) {
+    const appNode: Record<string, unknown> = {
+      "@type": "SoftwareApplication",
+      name: data.itemA.name,
+      applicationCategory: data.category,
+    };
+    // Only emit aggregateRating from verified real counts (never hardcode fabricated ratingCount)
+    if (typeof data.itemA.rating === "number" && typeof data.itemA.ratingCount === "number" && data.itemA.ratingCount > 0) {
+      appNode.aggregateRating = {
+        "@type": "AggregateRating",
+        ratingValue: data.itemA.rating,
+        bestRating: 5,
+        ratingCount: data.itemA.ratingCount,
+      };
+    }
+    if (typeof data.itemA.price === "number") {
+      appNode.offers = {
+        "@type": "Offer",
+        price: data.itemA.price,
+        priceCurrency: "USD",
+      };
+    }
+    graph.push(appNode);
+  }
+
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
 }
 ```
 
@@ -159,7 +175,7 @@ Programmatic pages must never exist as orphaned leaves:
 
 - [ ] Every generated page satisfies the 30% unique data density threshold (PSE-001).
 - [ ] No duplicate search intents or cannibalizing URLs generated (PSE-002).
-- [ ] Dynamic FAQ block generated with valid `FAQPage` JSON-LD schema (PSE-003).
+- [ ] Where genuine Q&A exists, dynamic FAQ block emitted with valid `FAQPage` JSON-LD as a semantic/AI-extraction signal only (PSE-003; omit when `data.faqs` is empty).
 - [ ] Primary comparison or data table rendered above the fold (PSE-004).
 - [ ] Hub-and-spoke breadcrumbs and sibling links render cleanly.
 - [ ] Sitemap partitioned into clean ≤ 10k URL segments with valid `<lastmod>` timestamps.

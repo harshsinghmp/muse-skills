@@ -2482,18 +2482,18 @@
   },
   "muse-seo": {
     "aeo": {
-      "heading": "aeo — AEO/GEO: entity clarity, extractable facts, and AI-citability testing.",
+      "heading": "aeo — AEO/GEO: entity clarity, calibrated AI visibility auditing, and commercial citation execution.",
       "anchors": [
         "Intake",
-        "Target prompts (what users ask AI engines in this niche)",
-        "Current AI visibility (prompt-set baseline run)",
-        "Content authority signals (author, sources, original data)",
-        "Default stack: OneGlance (or proprietary equivalent).",
-        "Deliverable",
-        "AEO plan: entity definition fixes (about/schema/sameAs), fact-extraction restructure…",
-        "Procedure"
+        "Brand profile: name, aliases, domain, notconfusedwith disambiguation terms, 3–6…",
+        "Target prompts: discovery prompt set split into category words vs.",
+        "buyer words, plus 5 separate branded prompts (excluded from visibility scoring).",
+        "Current AI visibility: clean-room prompt answers across real product UIs (or isolated…",
+        "Content authority & site readiness signals: author/E-E-A-T, JSON-LD schema, robots.txt,…",
+        "Default stack: Zero paid services / zero API keys — Bun local AEO suite (aeo-audit.ts +…",
+        "Deliverable"
       ],
-      "text": "- Target prompts (what users ask AI engines in this niche) - Current AI visibility (prompt-set baseline run) - Content authority signals (author, sources, original data) - Schema maturity - Default stack: OneGlance (or proprietary equivalent). AEO plan: entity definition fixes (about/schema/sameAs), fact-extraction restructure (stat-blocks, Q&A blocks, definitions), author/E-E-A-T signals, and a before/after prompt-s"
+      "text": "- Brand profile: name, aliases, domain, `not_confused_with` disambiguation terms, 3–6 competitors (with `parent_brand` grouping when sub-products exist), target market/locale, and `devtool` flag. - Target prompts: discovery prompt set split into **category words** vs. **buyer words**, plus 5 separate **branded** prompts (excluded from visibility scoring). - Current AI visibility: clean-room prompt answers across real"
     },
     "audit": {
       "heading": "audit — seo audit mode",
@@ -2503,11 +2503,11 @@
         "Content freshness audit: Identify stale content needing update",
         "Checklist",
         "[ ] Title tags ≤60 chars, unique per page",
-        "[ ] Meta descriptions ≤160 chars, unique",
+        "[ ] Meta descriptions ≤155 chars, unique",
         "[ ] Heading hierarchy logical (h1→h2→h3, no skips)",
         "[ ] All images have alt text"
       ],
-      "text": "- **SERP audit**: On-page, off-page, technical SEO health - **Content freshness audit**: Identify stale content needing update - [ ] Title tags ≤60 chars, unique per page - [ ] Meta descriptions ≤160 chars, unique - [ ] Heading hierarchy logical (h1→h2→h3, no skips) - [ ] All images have alt text - [ ] Canonical URLs set for duplicate content - [ ] Sitemap.xml present and valid - [ ] robots.txt not blocking indexable"
+      "text": "- **SERP audit**: On-page, off-page, technical SEO health - **Content freshness audit**: Identify stale content needing update - [ ] Title tags ≤60 chars, unique per page - [ ] Meta descriptions ≤155 chars, unique - [ ] Heading hierarchy logical (h1→h2→h3, no skips) - [ ] All images have alt text - [ ] Canonical URLs set for duplicate content - [ ] Sitemap.xml present and valid - [ ] robots.txt not blocking indexable"
     },
     "content": {
       "heading": "content — Content strategy: keyword universe, topic clusters, briefs handed to content.",

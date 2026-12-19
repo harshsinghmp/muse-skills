@@ -44,7 +44,7 @@ Every invocation resolves to exactly **one** mode. Match the request, then load 
 | **content** | "seo content strategy", "keyword research", "topic clusters", "content brief" | Keyword/topic universe → clusters → briefs (content writes them) | [references/content.md](references/content.md) |
 | **local** | "local seo", "google business profile", "maps ranking", "nap consistency" | GBP, local citations, NAP, local landing pages | [references/local.md](references/local.md) |
 | **links** | "link building", "backlinks", "disavow", "digital pr" | Link profile analysis, acquisition (earned), toxic-link handling | [references/links.md](references/links.md) |
-| **aeo** | "aeo", "geo", "ai overviews", "chatgpt visibility", "perplexity citations", "llm seo" | Answer-engine citability: entities, extractable facts, schema, prompt-set testing | [references/aeo.md](references/aeo.md) |
+| **aeo** | "aeo", "geo", "ai overviews", "chatgpt visibility", "perplexity citations", "llm seo" | Answer-engine citability: OpenAEO + OneGlanse calibrated audits, live crawler/CDN checks, clean-room prompt scoring | [references/aeo.md](references/aeo.md) |
 | **programmatic** | "programmatic seo", "pseo", "dataset landing pages", "scale comparison pages", "directory seo", "sitemap splitting" | Large-scale dataset-driven landing pages, anti-thin content invariants, dynamic schema, and hub-and-spoke clusters | [references/programmatic.md](references/programmatic.md) |
 | **audit** | "full seo audit", "site audit", "why did traffic drop", "search health check" | Full search-health audit: all modes synthesized | [references/audit.md](references/audit.md) |
 
@@ -112,6 +112,8 @@ AI engines cite what they can parse as entities and facts: clear entity definiti
 
 - **Audit Content Citability**: `bun skills/agency-delivery/muse-seo/scripts/aeo-audit.ts --audit <file|dir> [--extract-quotables] [--json]`
 - **Audit Robots.txt for AI Search Retrieval**: `bun skills/agency-delivery/muse-seo/scripts/aeo-audit.ts --robots-check <robots.txt> [--json]`
+- **Audit Live Domain AEO Readiness**: `bun skills/agency-delivery/muse-seo/scripts/aeo-audit.ts --live <domain|url> [--pricing /pricing] [--crawl 20] [--json]`
+- **Sync Upstream OpenAEO & Score Clean-Room Answers**: `bun skills/agency-delivery/muse-seo/scripts/aeo-workflow.ts [--sync-upstream | --init | --paste-pack <dir> | --score <dir>]`
 
 ---
 

@@ -32,6 +32,7 @@ Content plan: keyword universe with intent and difficulty, topic clusters mapped
 16. Prose rules for every brief and reviewed draft: ban `easy` / `simple` / `quick` (replace with the concrete fact: "one command", "default settings") and cut filler (`very`, `just`, `really`); page headings in sentence case with descriptive subheadings (reader guesses section content from the heading alone); every page opens with a one-paragraph TL;DR and every major section with a summary sentence; keep paragraphs to 2–4 sentences on one idea.
 17. Numbers over adjectives: replace weasel words (`significantly`, `many`, `often`, `typically`) with a specific cited figure; no vague quantifiers (`near-zero`, `sub-second`, `most requests`) without the figure and its source — quotable stat-blocks are what AI engines cite.
 18. First-use definitions: spell out every acronym on first use and define every term the first time it appears (link to its conceptual page); active voice with direct `you` address; imperative for steps.
+19. **Query Fan-Out & Claim-Evidence-Source Blocks**: AI Overviews, AI Mode, and answer engines split complex prompts into sub-queries ("query fan-out"). Brief every pillar page to answer the core query plus its top 4–6 related sub-questions with explicit `Claim → Evidence → Dated Source` grounding so retrieval agents can verify and cite passages directly.
 
 ## Quality gate
 
