@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Zero-cost AEO workflow & 2026 SEO hardening** (`muse-seo`): added harness-independent `scripts/aeo-workflow.ts` (`--sync-upstream`, `--init`, `--paste-pack`, `--score`, `--compare`) integrating upstream `wespreadjam/openaeo` checklists and calibrated `oneglanse` anti-inflation GEO scoring without paid APIs or Claude Code coupling; extended `scripts/aeo-audit.ts` with `--live` auditing, DNS-pinned `requestWithPinnedIp`, IPv4/IPv6 SSRF protection, linear-time quote-aware HTML/XML scanners, RFC 9309 `Content-Signal` parsing, and late-2026 crawler boundaries (`Google-Extended` advisory vs `Googlebot`/`Claude-SearchBot`). Hardened `scripts/og-audit.ts` and `scripts/breadcrumb-schema.ts`, and refreshed `SKILL.md` and all eight mode references for late-2026 standards (INP ≤200ms, May–Aug 2026 FAQ rich-result removal, Ask Maps replacing GBP Q&A, no EXIF geotagging, verified `ratingCount`, Bing AI Performance, GSC GenAI, advisory `llms.txt`).
+
 ### Fixed
 
 - **Registry propagation tolerance** (`scripts/check-deps.ts`): blocking dependency updates are probed with bounded retry/backoff against the advertised tarball before failing, so metadata published ahead of its tarball (as with `bun-types` 1.5.0 during the v9.2.0 cut) is reported as a non-blocking propagation warning instead of failing CI or `release:cut`.

@@ -14,12 +14,12 @@ Local plan: GBP optimization spec (categories, services, description, photos, po
 
 ## Procedure
 
-1. Audit GBP: primary category match, secondary categories, services, description keywords, geotagged photos.
+1. Audit GBP: primary category match, secondary categories, services, attributes, messaging/booking links, description clarity, and real, fresh photos (do not waste effort EXIF-geotagging photos — Google strips EXIF metadata).
 2. NAP audit: exact-match name/address/phone across GBP, site footer, and top citations; correct mismatches.
 3. Reviews: plan generation (post-service ask, QR/link), response templates for +/- reviews, velocity targets.
 4. Local pages: one per physical location (legit only — no doorway pages); location schema with sameAs.
 5. Local content: service × city pages where each is genuinely unique; consolidate thin duplicates.
-6. GBP posts cadence: offers/events/updates weekly; Q&A seeded with real FAQs.
+6. GBP posts & **Ask Maps** readiness: publish updates/offers/events weekly, and answer common customer questions clearly on the **official website** and in GBP attributes/services (Google retired legacy GBP Q&A and its API in favor of Gemini-powered **Ask Maps**, which synthesizes answers from your website, reviews, and profile details). Verify AI-generated business summaries for accuracy.
 7. Track maps rankings separately from organic (different SERP, different levers).
 8. Score visibility 0-100: NAP exact-match audit, citation triage, per-section completeness; emit top-5 quick wins and a 90-day plan.
 9. Review vigilance + cross-platform NAP: flag any 3-week review gap as ranking risk, treat 2+ fake-pattern matches (same-day bursts, single-review accounts, geo inconsistencies, copy-paste text, unmotivated volume spikes) as suspect, and verify NAP on Maps/SERP plus Bing/Apple/OSM listings — not just the top citation set.

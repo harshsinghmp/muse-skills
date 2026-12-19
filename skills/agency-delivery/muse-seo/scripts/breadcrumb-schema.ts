@@ -47,7 +47,13 @@ export interface TrailingSlashAuditResult {
 }
 
 function titleCase(segment: string): string {
-  return segment
+  let decoded = segment;
+  try {
+    decoded = decodeURIComponent(segment);
+  } catch {
+    // Keep raw segment if malformed percent encoding
+  }
+  return decoded
     .replace(/[-_]+/g, " ")
     .replace(/\b\w/g, (char) => char.toUpperCase())
     .trim();
@@ -64,6 +70,10 @@ export function normalizeUrl(urlStr: string, options: NormalizerOptions = {}): s
   } catch {
     // If protocol missing, assume https://
     parsed = new URL(`https://${urlStr}`);
+  }
+
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+    throw new Error(`Disallowed URL protocol '${parsed.protocol}' (only http/https permitted)`);
   }
 
   if (forceHttps && parsed.protocol === "http:") {
@@ -130,7 +140,8 @@ export function generateBreadcrumbJsonLd(
   for (let i = 0; i < segments.length; i++) {
     const seg = segments[i];
     currentPath += `/${seg}`;
-    const segmentUrl = `${baseUrl}${currentPath}${trailingSlash ? "/" : ""}`;
+    const isFileLeaf = i === segments.length - 1 && /\.[a-zA-Z0-9]{2,5}$/.test(seg);
+    const segmentUrl = `${baseUrl}${currentPath}${trailingSlash && !isFileLeaf ? "/" : ""}`;
     items.push({
       "@type": "ListItem",
       position: items.length + 1,
@@ -241,7 +252,7 @@ Options:
     } else {
       console.log(`\n🧭 BreadcrumbList JSON-LD for ${values.breadcrumb}:`);
       console.log(`<script type="application/ld+json">`);
-      console.log(JSON.stringify(schema, null, 2));
+      console.log(JSON.stringify(schema, null, 2).replace(/</g, "\\u003c"));
       console.log(`</script>`);
     }
     process.exit(0);

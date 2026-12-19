@@ -1370,7 +1370,13 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
 User-agent: Claude-Web
+Allow: /
+
+User-agent: Googlebot
 Allow: /
 
 User-agent: Google-Extended

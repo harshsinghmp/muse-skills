@@ -110,29 +110,28 @@ export function auditOpenGraph(targetPath = process.cwd()): OgReport {
     });
   }
 
+  const SKIP_DIRS = new Set(["node_modules", ".git", "dist", ".next"]);
+
   function walk(current: string) {
     if (!fs.existsSync(current)) return;
-    const stat = fs.statSync(current);
+    const stat = fs.lstatSync(current);
+    if (stat.isSymbolicLink()) return;
     if (stat.isDirectory()) {
-      if (
-        current.includes("node_modules") ||
-        current.includes(".git") ||
-        current.includes("dist") ||
-        current.includes(".next")
-      )
-        return;
-      for (const item of fs.readdirSync(current)) {
-        walk(path.join(current, item));
+      if (SKIP_DIRS.has(path.basename(current))) return;
+      for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+        if (entry.isSymbolicLink()) continue;
+        walk(path.join(current, entry.name));
       }
-    } else if (textExts.some((ext) => current.endsWith(ext))) {
+    } else if (stat.isFile() && textExts.some((ext) => current.endsWith(ext))) {
       checkFile(current);
     }
   }
 
   if (fs.existsSync(targetPath)) {
-    if (fs.statSync(targetPath).isFile()) {
+    const rootStat = fs.lstatSync(targetPath);
+    if (rootStat.isFile()) {
       checkFile(targetPath);
-    } else {
+    } else if (rootStat.isDirectory()) {
       walk(targetPath);
     }
   }
@@ -148,16 +147,37 @@ export function auditOpenGraph(targetPath = process.cwd()): OgReport {
   };
 }
 
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function sanitizeHttpUrl(raw: string, fallback: string): string {
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.toString();
+    }
+  } catch {
+    // Fall back to safe default when caller supplies invalid URL
+  }
+  return fallback;
+}
+
 export function generateOgMetadata(opts: {
   title?: string;
   description?: string;
   url?: string;
   image?: string;
 }): string {
-  const title = opts.title || "Agency Platform";
-  const desc = opts.description || "Modern digital agency software engineering and growth platform.";
-  const url = opts.url || "https://example.com";
-  const image = opts.image || "https://example.com/assets/og-cover.png";
+  const title = escapeHtmlAttr(opts.title || "Agency Platform");
+  const desc = escapeHtmlAttr(opts.description || "Modern digital agency software engineering and growth platform.");
+  const url = escapeHtmlAttr(sanitizeHttpUrl(opts.url || "", ""));
+  const image = escapeHtmlAttr(sanitizeHttpUrl(opts.image || "", ""));
 
   return `<!-- OpenGraph & Twitter Card Metadata -->
 <meta property="og:type" content="website" />
@@ -211,6 +231,9 @@ if (import.meta.main) {
           console.log(`    - ⚠️  [${v.type}] ${v.file}:${v.line} -> ${v.detail} (Fix: ${v.fix})`);
         }
       }
+    }
+    if (args.includes("--strict") && !report.safe) {
+      process.exit(1);
     }
   } else {
     console.log("Usage: bun og-audit.ts [--audit [dir|file]] [--generate-meta [--title '...'] [--desc '...']]");

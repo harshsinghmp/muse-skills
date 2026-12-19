@@ -8,17 +8,18 @@
 ## Checklist
 
 - [ ] Title tags ≤60 chars, unique per page
-- [ ] Meta descriptions ≤160 chars, unique
+- [ ] Meta descriptions ≤155 chars, unique
 - [ ] Heading hierarchy logical (h1→h2→h3, no skips)
 - [ ] All images have alt text
 - [ ] Canonical URLs set for duplicate content
 - [ ] Sitemap.xml present and valid
 - [ ] robots.txt not blocking indexable pages
-- [ ] Core Web Vitals within thresholds (LCP ≤2.5s, FID ≤100ms, CLS ≤0.1)
+- [ ] Core Web Vitals within thresholds (LCP ≤2.5s, INP ≤200ms, CLS ≤0.1) — FID was replaced by INP in March 2024
 - [ ] Internal links use descriptive anchor text
 - [ ] No broken internal links (404 detection)
  - [ ] Content refreshed within documented cadence
- - [ ] Schema verdicts never rest on static fetch alone: `web_fetch`/`curl` strip `<script>` and miss JS-injected JSON-LD — confirm "no schema" via browser DOM query, Rich Results Test, or Screaming Frog before reporting (source: marketingskills `seo-audit` SKILL.md).
+- [ ] Schema verdicts never rest on static fetch alone: `web_fetch`/`curl` strip `<script>` and miss JS-injected JSON-LD — confirm "no schema" via browser DOM query, Rich Results Test, or Screaming Frog before reporting (source: marketingskills `seo-audit` SKILL.md).
+- [ ] First-party AI search telemetry reviewed: Google Search Console Generative AI performance report (AI Overviews / AI Mode) and Bing Webmaster Tools AI Performance report (Copilot citations + grounding queries).
 
 ## Severity & routing
 
