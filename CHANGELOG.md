@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Registry propagation tolerance** (`scripts/check-deps.ts`): blocking dependency updates are probed with bounded retry/backoff against the advertised tarball before failing, so metadata published ahead of its tarball (as with `bun-types` 1.5.0 during the v9.2.0 cut) is reported as a non-blocking propagation warning instead of failing CI or `release:cut`.
+
 ## [9.2.0] - 2026-12-18
 
 ### Added

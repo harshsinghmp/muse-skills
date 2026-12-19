@@ -7,6 +7,11 @@
  * `--strict`), or when the pinned musememory MCP runtime cannot report its
  * version. Patch-only devDependency drift warns in default PR mode so an
  * unrelated patch release does not break open PRs mid-flight.
+ *
+ * Registry metadata can briefly advertise a version before its tarball is
+ * downloadable (npm CDN propagation). Before failing, each blocking update is
+ * probed with bounded retry/backoff; versions whose tarball is still
+ * unavailable become propagation warnings instead of false failures.
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
@@ -29,7 +34,26 @@ export interface OutdatedClassification {
   warnings: OutdatedRow[];
 }
 
+export interface RegistryProbeResult {
+  available: boolean;
+  reason: string;
+}
+
+export interface RegistryProbeOptions {
+  registry?: string;
+  attempts?: number;
+  delaysMs?: number[];
+  fetchImpl?: typeof fetch;
+  sleepImpl?: (ms: number) => Promise<void>;
+}
+
+export interface PropagatingRow extends OutdatedRow {
+  reason: string;
+}
+
 const REPO_ROOT = join(import.meta.dir, "..");
+const DEFAULT_REGISTRY = "https://registry.npmjs.org";
+const DEFAULT_RETRY_DELAYS_MS = [250, 500, 1000];
 
 function parseSemverTriple(version: string): [number, number, number] | null {
   const match = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(version.trim());
@@ -98,7 +122,83 @@ export function classifyOutdatedDeps(
   return { blocking, warnings };
 }
 
-function main(): void {
+/**
+ * Confirm the advertised version is actually downloadable before it can block
+ * a build. A version whose metadata exists while its tarball 404s is a
+ * propagation delay, not an available update. Retries use exponential-style
+ * delays (default 250ms, 500ms, 1000ms) and a HEAD request so no tarball bytes
+ * are fetched.
+ */
+export async function probeRegistryVersion(
+  name: string,
+  version: string,
+  options: RegistryProbeOptions = {},
+): Promise<RegistryProbeResult> {
+  const fetchImpl = options.fetchImpl ?? fetch;
+  const sleepImpl = options.sleepImpl ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+  const delays = options.delaysMs ?? DEFAULT_RETRY_DELAYS_MS;
+  const attempts = Math.max(1, options.attempts ?? delays.length + 1);
+  const base = (options.registry ?? process.env.npm_config_registry ?? DEFAULT_REGISTRY).replace(/\/+$/, "");
+  let lastReason = "version not reachable";
+
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    try {
+      const metadataUrl = `${base}/${encodeURIComponent(name)}/${encodeURIComponent(version)}`;
+      const metadataResponse = await fetchImpl(metadataUrl, {
+        headers: { accept: "application/json" },
+        redirect: "follow",
+        signal: AbortSignal.timeout(15_000),
+      });
+      if (!metadataResponse.ok) {
+        lastReason = `version metadata HTTP ${metadataResponse.status}`;
+      } else {
+        const metadata = (await metadataResponse.json()) as { dist?: { tarball?: unknown } };
+        const tarball = typeof metadata?.dist?.tarball === "string" ? metadata.dist.tarball : "";
+        if (!tarball) {
+          lastReason = "version metadata has no dist.tarball";
+        } else {
+          const tarballUrl = new URL(tarball, `${base}/`).toString();
+          const tarballResponse = await fetchImpl(tarballUrl, {
+            method: "HEAD",
+            redirect: "follow",
+            signal: AbortSignal.timeout(15_000),
+          });
+          if (tarballResponse.ok) return { available: true, reason: "tarball reachable" };
+          lastReason = `tarball HTTP ${tarballResponse.status}`;
+        }
+      }
+    } catch (error) {
+      lastReason = `registry request failed: ${error instanceof Error ? error.message : String(error)}`;
+    }
+
+    if (attempt < attempts - 1) {
+      const delay = delays[Math.min(attempt, delays.length - 1)] ?? 0;
+      if (delay > 0) await sleepImpl(delay);
+    }
+  }
+
+  return { available: false, reason: lastReason };
+}
+
+/** Split blocking drift into confirmed updates vs metadata-ahead-of-tarball delays. */
+export async function partitionBlockingByAvailability(
+  rows: OutdatedRow[],
+  probe: (row: OutdatedRow) => Promise<RegistryProbeResult>,
+): Promise<{ blocking: OutdatedRow[]; propagating: PropagatingRow[] }> {
+  const blocking: OutdatedRow[] = [];
+  const propagating: PropagatingRow[] = [];
+  for (const row of rows) {
+    const result = await probe(row);
+    if (result.available) {
+      blocking.push(row);
+    } else {
+      propagating.push({ ...row, reason: result.reason });
+    }
+  }
+  return { blocking, propagating };
+}
+
+async function main(): Promise<void> {
   const strict = process.argv.includes("--strict");
   const pkg = JSON.parse(readFileSync(join(REPO_ROOT, "package.json"), "utf8")) as PackageManifest;
 
@@ -110,12 +210,23 @@ function main(): void {
   }
 
   const rows = parseBunOutdatedTable(outdated.stdout ?? "");
-  const { blocking, warnings } = classifyOutdatedDeps(rows, pkg, { strict });
+  const classified = classifyOutdatedDeps(rows, pkg, { strict });
+  const { warnings } = classified;
+  const { blocking, propagating } = await partitionBlockingByAvailability(classified.blocking, (row) =>
+    probeRegistryVersion(row.name, row.latest),
+  );
 
   if (warnings.length > 0) {
     console.warn("⚠️  Patch-only devDependency updates available (non-blocking without --strict):");
     for (const row of warnings) {
       console.warn(`   - ${row.name}: ${row.current} -> ${row.latest}`);
+    }
+  }
+
+  if (propagating.length > 0) {
+    console.warn("⚠️  Registry metadata advertises versions whose tarballs are not yet downloadable:");
+    for (const row of propagating) {
+      console.warn(`   - ${row.name}: ${row.current} -> ${row.latest} (${row.reason}; treat as propagation delay)`);
     }
   }
 
@@ -139,9 +250,13 @@ function main(): void {
     process.exit(1);
   }
 
-  console.log(`✅ dependencies current; ${version.stdout.trim() || "musememory"} starts cleanly.`);
+  const pendingNote = propagating.length > 0 ? ` (${propagating.length} registry propagation warning(s))` : "";
+  console.log(`✅ dependencies current${pendingNote}; ${version.stdout.trim() || "musememory"} starts cleanly.`);
 }
 
 if (import.meta.main) {
-  main();
+  main().catch((error) => {
+    console.error(`❌ check:deps failed: ${error instanceof Error ? error.message : String(error)}`);
+    process.exit(1);
+  });
 }
