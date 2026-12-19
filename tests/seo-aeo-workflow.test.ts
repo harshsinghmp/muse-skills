@@ -1,7 +1,9 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, spyOn, test } from "bun:test";
 import { spawnSync } from "node:child_process";
+import { EventEmitter } from "node:events";
 import fs from "node:fs";
 import http from "node:http";
+import https from "node:https";
 import os from "node:os";
 import path from "node:path";
 import {
@@ -634,7 +636,8 @@ Disallow: /
     expect(performance.now() - t0).toBeLessThan(500);
 
     const tricky = parseHtmlMeta(
-      `<!-- <script> --><script data-x="a>b" type="application/ld+json">{"@type":"Book"}</script >` +
+      `<!-- <script> --><div data-comment="<!--"></div><script data-x="a>b" type="application/ld+json">{"@type":"Book"}</script >` +
+        `<script>var fake = "<!--"; var fakeLink = '<link rel="canonical" href="https://bad.example/">';</script>` +
         `<link data-x="a>b" rel="canonical" href="https://ok.com/"><p>Price < $50 and > $10</p>`,
     );
     expect(tricky.jsonLdTypes).toEqual(["Book"]);
@@ -673,6 +676,56 @@ Disallow: /
   });
 
   test("Round 3 real-socket regression: requestWithPinnedIp handles opts.all, redirect draining, maxBytes cap, and premature close", async () => {
+    const captured: https.RequestOptions[] = [];
+    const httpsSpy = spyOn(https, "request").mockImplementation(((
+      opts: https.RequestOptions,
+      cb?: (res: http.IncomingMessage) => void,
+    ) => {
+      captured.push(opts);
+      const req = Object.assign(new EventEmitter(), {
+        end() {
+          const res = Object.assign(new EventEmitter(), {
+            statusCode: 200,
+            headers: {},
+            complete: true,
+            resume() {},
+            destroy() {},
+          }) as unknown as http.IncomingMessage;
+          cb?.(res);
+          queueMicrotask(() => res.emit("end"));
+        },
+        destroy() {},
+      }) as unknown as http.ClientRequest;
+      return req;
+    }) as typeof https.request);
+    try {
+      await requestWithPinnedIp(new URL("https://example.com./pricing"), "TestUA", "93.184.216.34", 4);
+      await requestWithPinnedIp(new URL("https://127.0.0.1/"), "TestUA", "127.0.0.1", 4);
+      expect(captured.length).toBe(2);
+      expect(captured[0]?.servername).toBe("example.com");
+      expect("servername" in (captured[1] ?? {})).toBe(false);
+
+      const lookupFn = captured[0]?.lookup;
+      expect(typeof lookupFn).toBe("function");
+      const allResult = await new Promise<unknown>((resolve) => {
+        lookupFn?.("example.com.", { all: true }, (err, address) => {
+          expect(err).toBeNull();
+          resolve(address);
+        });
+      });
+      expect(allResult).toEqual([{ address: "93.184.216.34", family: 4 }]);
+
+      const singleResult = await new Promise<{ address: unknown; family: unknown }>((resolve) => {
+        lookupFn?.("example.com.", {}, (err, address, family) => {
+          expect(err).toBeNull();
+          resolve({ address, family });
+        });
+      });
+      expect(singleResult).toEqual({ address: "93.184.216.34", family: 4 });
+    } finally {
+      httpsSpy.mockRestore();
+    }
+
     const server = http.createServer((req, res) => {
       if (req.url === "/redirect") {
         res.writeHead(302, { Location: "/ok" });

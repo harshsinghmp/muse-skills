@@ -920,14 +920,14 @@ export async function defaultLiveFetcher(url: string, userAgent = BROWSER_USER_A
  * Returns -1 when no closing `>` exists in the remainder of the document.
  */
 function findTagEnd(source: string, startAfterOpen: number): number {
-  let quote: string | null = null;
+  let quote = 0;
   for (let i = startAfterOpen; i < source.length; i++) {
-    const ch = source[i];
-    if (quote) {
-      if (ch === quote) quote = null;
-    } else if (ch === '"' || ch === "'") {
+    const ch = source.charCodeAt(i);
+    if (quote !== 0) {
+      if (ch === quote) quote = 0;
+    } else if (ch === 34 || ch === 39) {
       quote = ch;
-    } else if (ch === ">") {
+    } else if (ch === 62) {
       return i;
     }
   }
@@ -956,74 +956,166 @@ function findCloseTag(lower: string, tagName: string, fromIndex: number): { star
   return null;
 }
 
+function isTagNameCharCode(code: number): boolean {
+  return (
+    (code >= 65 && code <= 90) ||
+    (code >= 97 && code <= 122) ||
+    (code >= 48 && code <= 57) ||
+    code === 45 || // -
+    code === 58 || // :
+    code === 95 // _
+  );
+}
+
+function tagEqualsLower(source: string, start: number, end: number, lowerName: string): boolean {
+  if (end - start !== lowerName.length) return false;
+  for (let i = 0; i < lowerName.length; i++) {
+    let code = source.charCodeAt(start + i);
+    if (code >= 65 && code <= 90) code |= 32;
+    if (code !== lowerName.charCodeAt(i)) return false;
+  }
+  return true;
+}
+
+/**
+ * Quote-aware linear-time HTML/XML open-tag extractor.
+ * Walks `<` tokens once so `"<!--"` inside quoted attributes or raw-text tags
+ * (`<script>`/`<style>`) never hides subsequent elements.
+ */
 function extractOpenTags(source: string, tagName: string): string[] {
   const out: string[] = [];
+  const lowerName = tagName.toLowerCase();
   const lower = source.toLowerCase();
-  const token = `<${tagName.toLowerCase()}`;
+  if (lower.indexOf(`<${lowerName}`) === -1) return out;
   let cursor = 0;
-  let nextComment = lower.indexOf("<!--", 0);
+  const len = source.length;
 
-  while (cursor < lower.length) {
-    if (nextComment !== -1 && nextComment < cursor) {
-      nextComment = lower.indexOf("<!--", cursor);
-    }
-    const start = lower.indexOf(token, cursor);
-    if (start === -1) break;
-    if (nextComment !== -1 && nextComment < start) {
-      const commentEnd = lower.indexOf("-->", nextComment + 4);
+  while (cursor < len) {
+    const lt = source.indexOf("<", cursor);
+    if (lt === -1) break;
+
+    const c1 = source.charCodeAt(lt + 1);
+    if (c1 === 33 && source.startsWith("<!--", lt)) {
+      const commentEnd = source.indexOf("-->", lt + 4);
       if (commentEnd === -1) break;
       cursor = commentEnd + 3;
       continue;
     }
-    const afterName = start + token.length;
-    if (!isTagNameBoundary(lower[afterName])) {
-      cursor = afterName;
+    if (c1 === 47) {
+      const closeEnd = findTagEnd(source, lt + 2);
+      if (closeEnd === -1) break;
+      cursor = closeEnd + 1;
       continue;
     }
-    const end = findTagEnd(source, afterName);
+    if (!((c1 >= 65 && c1 <= 90) || (c1 >= 97 && c1 <= 122))) {
+      if (c1 === 33 || c1 === 63) {
+        const declEnd = findTagEnd(source, lt + 1);
+        if (declEnd === -1) break;
+        cursor = declEnd + 1;
+      } else {
+        cursor = lt + 1;
+      }
+      continue;
+    }
+    let nameEnd = lt + 2;
+    while (nameEnd < len && isTagNameCharCode(source.charCodeAt(nameEnd))) {
+      nameEnd++;
+    }
+    if (!isTagNameBoundary(source[nameEnd])) {
+      cursor = nameEnd;
+      continue;
+    }
+    const end = findTagEnd(source, nameEnd);
     if (end === -1) break;
-    out.push(source.slice(start, end + 1));
+    if (tagEqualsLower(source, lt + 1, nameEnd, lowerName)) {
+      out.push(source.slice(lt, end + 1));
+      cursor = end + 1;
+      continue;
+    }
+    if (
+      source.charCodeAt(end - 1) !== 47 &&
+      (tagEqualsLower(source, lt + 1, nameEnd, "script") || tagEqualsLower(source, lt + 1, nameEnd, "style"))
+    ) {
+      const rawName = tagEqualsLower(source, lt + 1, nameEnd, "script") ? "script" : "style";
+      const close = findCloseTag(lower, rawName, end + 1);
+      if (!close) break;
+      cursor = close.end;
+      continue;
+    }
     cursor = end + 1;
   }
   return out;
 }
 
 /**
- * Quote-aware linear-time tag block extractor using `indexOf` on lowercased text.
- * Skips HTML comments, supports whitespace inside `</tag >`, and handles unclosed tags in O(n).
+ * Quote-aware linear-time tag block extractor.
+ * Walks `<` tokens once so `"<!--"` inside quoted attributes or unrelated raw-text tags
+ * never hides subsequent blocks; supports whitespace inside `</tag >` and unclosed tags in O(n).
  */
 function extractTagBlocks(source: string, tagName: string): Array<{ attrs: string; inner: string }> {
   const blocks: Array<{ attrs: string; inner: string }> = [];
-  const lower = source.toLowerCase();
   const lowerName = tagName.toLowerCase();
-  const openToken = `<${lowerName}`;
+  const lower = source.toLowerCase();
+  if (lower.indexOf(`<${lowerName}`) === -1) return blocks;
   let cursor = 0;
-  let nextComment = lower.indexOf("<!--", 0);
+  const len = source.length;
 
-  while (cursor < lower.length) {
-    if (nextComment !== -1 && nextComment < cursor) {
-      nextComment = lower.indexOf("<!--", cursor);
-    }
-    const start = lower.indexOf(openToken, cursor);
-    if (start === -1) break;
-    if (nextComment !== -1 && nextComment < start) {
-      const commentEnd = lower.indexOf("-->", nextComment + 4);
+  while (cursor < len) {
+    const lt = source.indexOf("<", cursor);
+    if (lt === -1) break;
+
+    const c1 = source.charCodeAt(lt + 1);
+    if (c1 === 33 && source.startsWith("<!--", lt)) {
+      const commentEnd = source.indexOf("-->", lt + 4);
       if (commentEnd === -1) break;
       cursor = commentEnd + 3;
       continue;
     }
-    const afterName = start + openToken.length;
-    if (!isTagNameBoundary(lower[afterName])) {
-      cursor = afterName;
+    if (c1 === 47) {
+      const closeEnd = findTagEnd(source, lt + 2);
+      if (closeEnd === -1) break;
+      cursor = closeEnd + 1;
       continue;
     }
-    const openEnd = findTagEnd(source, afterName);
+    if (!((c1 >= 65 && c1 <= 90) || (c1 >= 97 && c1 <= 122))) {
+      if (c1 === 33 || c1 === 63) {
+        const declEnd = findTagEnd(source, lt + 1);
+        if (declEnd === -1) break;
+        cursor = declEnd + 1;
+      } else {
+        cursor = lt + 1;
+      }
+      continue;
+    }
+    let nameEnd = lt + 2;
+    while (nameEnd < len && isTagNameCharCode(source.charCodeAt(nameEnd))) {
+      nameEnd++;
+    }
+    if (!isTagNameBoundary(source[nameEnd])) {
+      cursor = nameEnd;
+      continue;
+    }
+    const openEnd = findTagEnd(source, nameEnd);
     if (openEnd === -1) break;
-    const attrs = source.slice(afterName, openEnd);
-    const close = findCloseTag(lower, lowerName, openEnd + 1);
-    if (!close) break; // No closing tag left in document — stop scanning immediately (O(n))
-    blocks.push({ attrs, inner: source.slice(openEnd + 1, close.start) });
-    cursor = close.end;
+    if (tagEqualsLower(source, lt + 1, nameEnd, lowerName)) {
+      const attrs = source.slice(nameEnd, openEnd);
+      const close = findCloseTag(lower, lowerName, openEnd + 1);
+      if (!close) break; // No closing tag left in document — stop scanning immediately (O(n))
+      blocks.push({ attrs, inner: source.slice(openEnd + 1, close.start) });
+      cursor = close.end;
+      continue;
+    }
+    if (
+      source.charCodeAt(openEnd - 1) !== 47 &&
+      (tagEqualsLower(source, lt + 1, nameEnd, "script") || tagEqualsLower(source, lt + 1, nameEnd, "style"))
+    ) {
+      const rawName = tagEqualsLower(source, lt + 1, nameEnd, "script") ? "script" : "style";
+      const close = findCloseTag(lower, rawName, openEnd + 1);
+      if (!close) break;
+      cursor = close.end;
+      continue;
+    }
+    cursor = openEnd + 1;
   }
   return blocks;
 }
