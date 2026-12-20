@@ -39,6 +39,13 @@ Technical findings doc: crawl report, index-coverage issues with causes, canonic
     - Audit directory URLs with `bun skills/agency-delivery/muse-seo/scripts/breadcrumb-schema.ts --audit <file>` and normalize incoming links via `--normalize`.
     - Automatically provision Schema.org `BreadcrumbList` JSON-LD mirroring the URL path hierarchy (`bun skills/agency-delivery/muse-seo/scripts/breadcrumb-schema.ts --breadcrumb <url>`).
 
+18. **Universal Issue Taxonomy, Multi-Stack Hints & Agentic Discovery (`aeo-audit.ts --live`)**:
+    - Separate genuine site defects (`server-error`, `broken-page`, `canonical-mismatch`, `noindex-page`, `duplicate-title`, `duplicate-meta-description`, `missing-h1`, `javascript-rendering-suspected`) from access friction (`blocked-page` `403`/challenge, `rate-limited-page` `429`, `crawl-rate-limited` early-stop guard) — never report blocked or rate-limited URLs as broken.
+    - Passive `stackDetected[]` detection attaches framework-specific hints only (Next.js/Nuxt/Astro/SvelteKit/Remix, React/Vue SPAs, Rails/Django/Laravel, WordPress/WooCommerce/Webflow/Framer/Wix/Ghost, Shopify/Magento/Medusa, Cloudflare/Vercel/Netlify/Fastly) while keeping all audit checks universal.
+    - Check agentic-discovery signals: `/.well-known/ucp` (Universal Commerce Protocol), `sitemap_agentic_discovery.xml`, `/llms.txt` (advisory), WebMCP hints, and markdown-for-agents negotiation (`Vary: Accept` + `text/markdown`).
+    - Use server-log analysis (`OAI-SearchBot|ChatGPT-User|PerplexityBot|Perplexity-User|Claude-SearchBot|Claude-User|Googlebot`) to measure verified real bot visits separately from spoofed UA checks.
+    - Domain migration / expired-domain DD: verify historical archive cleanliness, redirect parity (old → exact equivalent new URL), backlink/AI-citation inheritance, and rollback snapshot before DNS cutover.
+
 ## Quality gate
 
 - [ ] Crawl and index state measured, not assumed.
@@ -53,6 +60,7 @@ Technical findings doc: crawl report, index-coverage issues with causes, canonic
 - [ ] Redirects flattened, verified, logged, with rollback snapshot approved.
 - [ ] Trailing slash policy strictly consistent across canonicals, sitemaps, and internal links.
 - [ ] Schema.org BreadcrumbList JSON-LD validated on all deep pages.
+- [ ] Access friction (`403`/`429`/early-stop) reported separately from broken pages; agentic discovery (`ucp`, `llms.txt`, `Content-Signal`, `Vary: Accept`) and server-log bot activity checked when applicable.
 
 ## Render-verify via real browser (optional — dev-browser CLI, new tool, OSS, never assumed)
 

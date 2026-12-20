@@ -1,8 +1,8 @@
 ---
 name: muse-seo
 aliases: ["search-engine-optimization", "seo-department", "aeo", "geo", "organic-search", "link-building", "local-seo", "seo"]
-description: "Full SEO and AEO department: technical SEO, on-page optimization, content strategy, local SEO, link building, answer-engine optimization (AEO/GEO for AI search), programmatic SEO landing page scaling, and full audits — routed through eight modes. Use when asked to improve organic search visibility, generate programmatic comparison or directory pages, fix crawlability or indexing issues, optimize pages or content for search, build or disavow links, optimize for local/maps visibility, or make a site citable by AI answer engines (ChatGPT, Perplexity, AI Overviews). Not for paid ads (paidads) or analytics setup (analytics)."
-argument-hint: "[technical|onpage|content|local|links|aeo|programmatic|audit]"
+description: "Full SEO and AEO department: technical SEO, on-page optimization, content strategy, local SEO, link building, answer-engine optimization (AEO/GEO for AI search), programmatic SEO, ecommerce SEO/GEO, international hreflang SEO, SEO drift & algorithm attribution, and full audits — routed through eleven modes. Use when asked to improve organic search visibility, optimize ecommerce catalogs or product feeds, configure multi-region hreflang SEO, diff SEO regressions across releases, generate programmatic comparison or directory pages, fix crawlability or indexing issues, optimize pages or content for search, build or disavow links, optimize for local/maps visibility, or make a site citable by AI answer engines (ChatGPT, Perplexity, AI Overviews). Not for paid ads (paidads) or analytics setup (analytics)."
+argument-hint: "[technical|onpage|content|local|links|aeo|programmatic|ecommerce|international|drift|audit]"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
@@ -46,6 +46,9 @@ Every invocation resolves to exactly **one** mode. Match the request, then load 
 | **links** | "link building", "backlinks", "disavow", "digital pr" | Link profile analysis, acquisition (earned), toxic-link handling | [references/links.md](references/links.md) |
 | **aeo** | "aeo", "geo", "ai overviews", "chatgpt visibility", "perplexity citations", "llm seo" | Answer-engine citability: OpenAEO + OneGlanse calibrated audits, live crawler/CDN checks, clean-room prompt scoring | [references/aeo.md](references/aeo.md) |
 | **programmatic** | "programmatic seo", "pseo", "dataset landing pages", "scale comparison pages", "directory seo", "sitemap splitting" | Large-scale dataset-driven landing pages, anti-thin content invariants, dynamic schema, and hub-and-spoke clusters | [references/programmatic.md](references/programmatic.md) |
+| **ecommerce** | "ecommerce seo", "shopify seo", "woocommerce seo", "product schema", "product feed", "variant canonicals", "merchant center" | Universal ecommerce SEO/GEO: handles, facets, raw-HTML prices, verified review schema, UCP & 9-field product feeds | [references/ecommerce.md](references/ecommerce.md) |
+| **international** | "international seo", "hreflang", "multilingual seo", "multi-region seo", "x-default", "regional search" | Multi-region/multi-language SEO: subfolder vs ccTLD, 7-check hreflang, localization, regional search & AI engines | [references/international.md](references/international.md) |
+| **drift** | "seo drift", "release regression", "algorithm update", "core update drop", "spam update", "penalty recovery" | Baseline snapshots, post-release regression diffs, Dec 2026 Core/Spam attribution, and project-local deny-list rules | [references/drift.md](references/drift.md) |
 | **audit** | "full seo audit", "site audit", "why did traffic drop", "search health check" | Full search-health audit: all modes synthesized | [references/audit.md](references/audit.md) |
 
 Only the resolved mode's reference is loaded — the rest stay on disk, saving tokens on every run.
@@ -112,8 +115,11 @@ AI engines cite what they can parse as entities and facts: clear entity definiti
 
 - **Audit Content Citability**: `bun skills/agency-delivery/muse-seo/scripts/aeo-audit.ts --audit <file|dir> [--extract-quotables] [--json]`
 - **Audit Robots.txt for AI Search Retrieval**: `bun skills/agency-delivery/muse-seo/scripts/aeo-audit.ts --robots-check <robots.txt> [--json]`
-- **Audit Live Domain AEO Readiness**: `bun skills/agency-delivery/muse-seo/scripts/aeo-audit.ts --live <domain|url> [--pricing /pricing] [--crawl 20] [--json]`
+- **Audit Live Domain AEO Readiness**: `bun skills/agency-delivery/muse-seo/scripts/aeo-audit.ts --live <domain|url> [--pricing /pricing] [--crawl 20] [--fast] [--json]`
 - **Sync Upstream OpenAEO & Score Clean-Room Answers**: `bun skills/agency-delivery/muse-seo/scripts/aeo-workflow.ts [--sync-upstream | --init | --paste-pack <dir> | --score <dir>]`
+- **Check Upstream SEO/AEO Lockfile Drift**: `bun skills/agency-delivery/muse-seo/scripts/seo-upstream-sync.ts --check-only [--source all|open-seo|...] [--json]`
+- **SEO Drift Snapshots & Deploy Diffs**: `bun skills/agency-delivery/muse-seo/scripts/seo-drift.ts --snapshot <site-check.json> --out <baseline.json> | --diff <baseline.json> <current.json>`
+- **Offline HTML Client Report**: `bun skills/agency-delivery/muse-seo/scripts/seo-report.ts --site <site-check.json> [--aeo <results.json>] --out <report.html>`
 
 ---
 

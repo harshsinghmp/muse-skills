@@ -29,6 +29,9 @@ Link plan: profile analysis (anchor distribution, referring-domain quality, comp
     - In 2026 AI search, **unlinked brand mentions and co-occurrence** across YouTube, Reddit, podcasts, digital PR, and category roundups drive LLM recommendations alongside traditional backlinks — track and earn both.
     - When proprietary Ahrefs or Semrush API credentials are not configured, fallback to Keywords Everywhere API or Open PageRank API to extract domain authority and page-level trust scores at near-zero cost.
     - Validate referring domain graphs against Common Crawl web archives (`commoncrawl.org`) using open-source link graph analyzers to compute normalized PageRank ($0.0 - 10.0$) and referring domain velocity before committing client budget to link building campaigns.
+13. **Zero-Hallucination Contact Discovery & Listicle Intel**:
+    - Discover public outreach contacts strictly from verifiable pages (author bylines, masthead, editorial guidelines, contact/about pages, `Person`/`Organization` JSON-LD `sameAs`/`email`) and **cite the exact source URL** for every email, handle, or form — never invent contact details.
+    - Flag direct competitors and likely paid placements explicitly in prospect tables before outreach.
 
 ## Quality gate
 

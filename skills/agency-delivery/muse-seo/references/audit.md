@@ -19,7 +19,22 @@
 - [ ] No broken internal links (404 detection)
  - [ ] Content refreshed within documented cadence
 - [ ] Schema verdicts never rest on static fetch alone: `web_fetch`/`curl` strip `<script>` and miss JS-injected JSON-LD — confirm "no schema" via browser DOM query, Rich Results Test, or Screaming Frog before reporting (source: marketingskills `seo-audit` SKILL.md).
-- [ ] First-party AI search telemetry reviewed: Google Search Console Generative AI performance report (AI Overviews / AI Mode) and Bing Webmaster Tools AI Performance report (Copilot citations + grounding queries).
+- [ ] First-party AI search telemetry reviewed: Google Search Console Generative AI performance report (AI Query Groups, AI Search Impression Share, AI clicks/CTR/impressions) and Bing Webmaster Tools AI Performance suite (Intents, Topics Portfolio, Top Opportunity Queries, Citation Share & Compare).
+- [ ] Lifecycle stage × maturity diagnosed (idea, pre-launch, launched, growth, mature, migration) and matched to site-type playbook (SaaS, ecommerce, media, local, docs, tools, marketplace, YMYL).
+
+## 3-Tier Cost & Tooling Escalation Gate
+
+- **Tier 0 (default, `$0`)**: Local Bun suite (`aeo-audit.ts --live` with `HTMLRewriter`, `aeo-workflow.ts`, `seo-drift.ts`, `seo-report.ts`), free GSC / Bing AI Performance / GA4 / server logs, clean-room real-UI paste-pack.
+- **Tier 1 (optional self-hosted, `$0` API)**: Self-hosted OpenSEO (Docker/Coolify/Portainer/Cloudflare) for shared project context, 30-day research log, GSC/GA4 reads, and report hosting — plus optional lightweight **`karust/openserp`** (`docker run -p 127.0.0.1:7000:7000 karust/openserp serve`, Go + headless Chrome, ~300–500 MB RAM) for free multi-engine live SERP checks.
+- **Tier 2 (last resort, strictly gated — DataForSEO / paid OpenSEO calls)**: **Never** called automatically or per instance. Before any Tier 2 call: (1) check the 30-day research log/cache, (2) state in one line why Tier 0/1 evidence is insufficient, (3) quote exact scope + cost cap (`maxCostUsd`), (4) wait for explicit user approval and log the result so it is never re-bought.
+
+## Report Discipline, Shortlist & Copy-Cleaning Ladder
+
+1. **Shortlist first**: Record 5–10 candidate opportunities (drawn from ≥3 distinct problem types) before selecting recommendations. Never rewrite a page that already ranks near the top for its target query.
+2. **Lead with 1–3 moves + runner-up defense**: Output Verdict (one sentence with the deciding number) → 1–3 Moves (Facts, verb-first `Do this` naming exact URLs/drafts, `Why` with benefit + uncertainty) → **"What else we checked"** table starting with the runner-up and why the leader beat it.
+3. **Devil's advocate self-review**: Before finalizing, argue the case for the strongest rejected candidate, confirm every material diagnosis survived, verify dates/geography/rank conventions, and separate **measured / estimated / hypothetical** numbers. Never invent conversion rates or revenue; retrieval date ≠ observation date; missing data ≠ penalty.
+4. **4-rung "Clean the copy" deletion ladder**: Walk every report line in order and delete at the first match: (1) Would the reader ever wonder this unprompted? (2) Does the heading/column already say it? (3) Is it hedging or describing internal tool mechanics instead of findings? (4) Remove dead clauses instead of shortening stubs. Gloss jargon on first use.
+5. **Algorithm-update caution**: Cross-check traffic drops against `data/algorithm-updates.json` (Dec 2–18, 2026 Core Update; Dec 8–9, 2026 Spam Update; pre-announced Jan 2027 Core Update). Wait until **Dec 25** for a clean comparative GSC week after the Dec 2026 Core Update (avoid holiday distortion).
 
 ## Severity & routing
 

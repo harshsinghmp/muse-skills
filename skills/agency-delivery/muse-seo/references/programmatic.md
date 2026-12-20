@@ -179,6 +179,7 @@ Programmatic pages must never exist as orphaned leaves:
 - [ ] Primary comparison or data table rendered above the fold (PSE-004).
 - [ ] Hub-and-spoke breadcrumbs and sibling links render cleanly.
 - [ ] Sitemap partitioned into clean ≤ 10k URL segments with valid `<lastmod>` timestamps.
+- [ ] Dec 2026 Spam Update scaled-content gate passed: every cohort passes entity-grounded unique data density, human spot-check, and phased 100-page proof-of-indexation before scaling.
 
 ---
 

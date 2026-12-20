@@ -10,6 +10,7 @@ import {
   auditLiveSite,
   auditRobotsTxt,
   decodeXmlEntities,
+  detectStackSignals,
   isPrivateOrReservedIp,
   isRobotsPathBlocked,
   type LiveFetchResult,
@@ -33,6 +34,12 @@ import {
   normalizeUrl,
 } from "../skills/agency-delivery/muse-seo/scripts/breadcrumb-schema.ts";
 import { auditOpenGraph, generateOgMetadata } from "../skills/agency-delivery/muse-seo/scripts/og-audit.ts";
+import { diffSiteReports } from "../skills/agency-delivery/muse-seo/scripts/seo-drift.ts";
+import { renderSeoReportHtml } from "../skills/agency-delivery/muse-seo/scripts/seo-report.ts";
+import {
+  checkUpstreamSources,
+  formatDriftMarkdown,
+} from "../skills/agency-delivery/muse-seo/scripts/seo-upstream-sync.ts";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
 
@@ -915,5 +922,170 @@ Disallow: /
     expect(calls.get("https://shop.example/products/aks-ring")).toBe(2);
     expect(calls.get("https://shop.example/collections/all")).toBe(1);
     expect(report.problems).toEqual([]);
+  });
+
+  test("2026 agency upgrade: HTMLRewriter fields, multi-stack detection, issue taxonomy, early-stop 429, agentic discovery", async () => {
+    const meta = parseHtmlMeta(
+      `<html><head><title>Acme &amp; Co</title><meta name="description" content="Desc &quot;1&quot;">` +
+        `<meta name="c2pa" content="manifest"><link rel="canonical" href="https://acme.example/">` +
+        `<link rel="alternate" hreflang="en-IN" href="https://acme.example/in/">` +
+        `<link rel="alternate" hreflang="x-default" href="https://acme.example/">` +
+        `<script type="application/ld+json">{"@type":"SoftwareApplication"}</script></head>` +
+        `<body><div id="__next"></div><h1>Acme</h1><p>Body text</p></body></html>`,
+    );
+    expect(meta.title).toBe("Acme & Co");
+    expect(meta.metaDescription).toBe('Desc "1"');
+    expect(meta.h1Count).toBe(1);
+    expect(meta.hasSpaMountNode).toBe(true);
+    expect(meta.hreflangs).toEqual(["en-IN", "x-default"]);
+    expect(meta.c2paDetected).toBe(true);
+    expect(meta.jsonLdTypes).toEqual(["SoftwareApplication"]);
+    expect(meta.hasJsonLdError).toBe(false);
+
+    expect(
+      detectStackSignals({ "x-vercel-id": "bom1::abc" }, '<script src="/_next/static/app.js"></script>').stackDetected,
+    ).toEqual(["nextjs", "vercel"]);
+    expect(
+      detectStackSignals({ "cf-ray": "abc", "powered-by": "Shopify" }, '<link href="/cdn/shop/a.css">').stackDetected,
+    ).toEqual(["cloudflare", "shopify"]);
+    expect(detectStackSignals({}, '<link href="/wp-content/themes/x/style.css"> woocommerce').stackDetected).toEqual([
+      "woocommerce",
+      "wordpress",
+    ]);
+    expect(detectStackSignals({}, '<div id="root"></div>').stackDetected).toEqual(["react-spa"]);
+    expect(detectStackSignals({ "x-csrftoken": "t" }, "<input name='csrfmiddlewaretoken'>").stackDetected).toEqual([
+      "django",
+    ]);
+
+    const rateReport = await auditLiveSite("busy.example", {
+      crawlLimit: 6,
+      fast: true,
+      retryDelayMs: 0,
+      crawlDelayMs: 0,
+      max429Retries: 0,
+      fetcher: async (url) => {
+        if (url === "https://busy.example/") {
+          return {
+            status: 200,
+            headers: { link: '</.well-known/ucp>; rel="ucp"' },
+            body: `<html><head><title>Busy</title><link rel="canonical" href="https://busy.example/"/><script type="application/ld+json">{"@type":"Organization"}</script></head><body><h1>Busy</h1><p>${"Server content ready. ".repeat(15)}</p></body></html>`,
+            finalUrl: url,
+          };
+        }
+        if (url === "https://busy.example/robots.txt") return { status: 200, headers: {}, body: "", finalUrl: url };
+        if (url === "https://busy.example/llms.txt") return { status: 200, headers: {}, body: "# llms", finalUrl: url };
+        if (url === "https://busy.example/pricing") return { status: 429, headers: {}, body: "", finalUrl: url };
+        if (url === "https://busy.example/sitemap.xml") {
+          return {
+            status: 200,
+            headers: {},
+            body:
+              "<urlset>" +
+              [1, 2, 3, 4]
+                .map((i) => `<url><loc>https://busy.example/p${i}</loc><lastmod>2026-12-20</lastmod></url>`)
+                .join("") +
+              "</urlset>",
+            finalUrl: url,
+          };
+        }
+        return { status: 429, headers: {}, body: "", finalUrl: url };
+      },
+    });
+    expect(Object.keys(rateReport.crawlerFetch).length).toBe(0);
+    expect(rateReport.agenticDiscovery.ucpWellKnown).toBe(true);
+    expect(rateReport.crawlStoppedEarly).toBe(true);
+    expect(rateReport.issues.some((i) => i.id === "crawl-rate-limited")).toBe(true);
+
+    // Duplicate title/meta detection
+    const dupReport = await auditLiveSite("dup.example", {
+      crawlLimit: 3,
+      fast: true,
+      retryDelayMs: 0,
+      crawlDelayMs: 0,
+      fetcher: async (url) => {
+        if (url === "https://dup.example/robots.txt") return { status: 200, headers: {}, body: "", finalUrl: url };
+        if (url === "https://dup.example/sitemap.xml") {
+          return {
+            status: 200,
+            headers: {},
+            body: "<urlset><url><loc>https://dup.example/pricing</loc><lastmod>2026-12-20</lastmod></url></urlset>",
+            finalUrl: url,
+          };
+        }
+        return {
+          status: 200,
+          headers: {},
+          body: `<html><head><title>Same Title</title><meta name="description" content="Same desc"><link rel="canonical" href="${url}"/><script type="application/ld+json">{"@type":"Organization"}</script></head><body><h1>H1</h1><p>$19 ${"Duplicate page test content. ".repeat(12)}</p></body></html>`,
+          finalUrl: url,
+        };
+      },
+    });
+    expect(dupReport.issues.some((i) => i.id === "duplicate-title")).toBe(true);
+    expect(dupReport.issues.some((i) => i.id === "duplicate-meta-description")).toBe(true);
+  });
+
+  test("seo-upstream-sync, seo-drift, and offline seo-report work safely without paid services", async () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "seo-2026-"));
+    try {
+      const lockPath = path.join(tmp, "upstream-lock.json");
+      fs.writeFileSync(
+        lockPath,
+        JSON.stringify({
+          schemaVersion: 1,
+          updatedAt: "2026-12-20",
+          sources: {
+            "open-seo": { repo: "every-app/open-seo", license: "MIT", sha: "1111111111", role: "test" },
+            broken: { repo: "example/broken", license: "MIT", sha: "2222222222", role: "test" },
+          },
+        }),
+      );
+      const syncRes = await checkUpstreamSources({
+        lockPath,
+        fetcher: async (url) =>
+          url.includes("every-app/open-seo")
+            ? { ok: true, status: 200, text: JSON.stringify({ sha: "aaaaaaaaaa" }) }
+            : { ok: false, status: 503, text: "" },
+      });
+      expect(syncRes.updatesAvailable).toBe(1);
+      expect(syncRes.offlineOrFailed).toBe(1);
+      expect(syncRes.rows[0]?.compareUrl).toBe("https://github.com/every-app/open-seo/compare/1111111111...aaaaaaaaaa");
+      expect(formatDriftMarkdown(syncRes)).toContain("update available");
+
+      const base = await auditLiveSite("acme.example", {
+        fast: true,
+        fetcher: async (url) => ({
+          status: 200,
+          headers: {},
+          body: `<html><head><title>Acme</title><link rel="canonical" href="${url}"/><script type="application/ld+json">{"@type":"Organization"}</script></head><body><h1>Acme</h1><p>$29 ${"Great product page text. ".repeat(15)}</p></body></html>`,
+          finalUrl: url,
+        }),
+      });
+      const regressed = structuredClone(base);
+      regressed.homepage.noindex = true;
+      regressed.homepage.jsonLdTypes = [];
+      regressed.homepage.rawHtmlTextChars = 50;
+      regressed.robotsTxt.blockedSearchBots = ["OAI-SearchBot"];
+      regressed.issues.push({
+        id: "noindex-page",
+        severity: "critical",
+        url: "javascript:alert(1)",
+        detail: "<script>alert(1)</script>",
+      });
+
+      const diff = diffSiteReports(
+        { capturedAt: "2026-12-01T00:00:00Z", domain: "acme.example", report: base },
+        regressed,
+      );
+      expect(diff.criticalCount).toBeGreaterThanOrEqual(3);
+      expect(diff.recentAlgorithmUpdates.some((u) => u.id === "2026-12-core")).toBe(true);
+
+      const html = renderSeoReportHtml(regressed);
+      expect(html).not.toContain("<script>");
+      expect(html).not.toContain('href="javascript:');
+      expect(html).toContain("&lt;script&gt;alert(1)&lt;/script&gt;");
+      expect(Buffer.byteLength(html, "utf8")).toBeLessThan(80_000);
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
   });
 });
