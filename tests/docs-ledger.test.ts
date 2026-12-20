@@ -246,4 +246,55 @@ describe("updatedocs documentation point ledger", () => {
     expect(agentHelp.status).toBe(0);
     expect(agentHelp.stdout).toContain("--docs-backlog");
   });
+
+  it("preserves .agents/context-backed agent coverage when .agents/context is absent", () => {
+    const target = join(SANDBOX, "absent-context");
+    bootstrap(target);
+    mkdirSync(join(target, ".agents/context"), { recursive: true });
+    write(target, ".agents/context/current.md", "# Current\n\n- SSO login flow shipped.\n");
+    write(target, "AGENTS.md", "# Agents\n\n- Audit trail rotation enabled.\n");
+
+    write(target, "src/auth.ts", "export const sso = 1;\n");
+    commit(target, "feat(auth): add SSO login flow");
+    write(target, "src/audit.ts", "export const audit = 1;\n");
+    commit(target, "feat(audit): add audit trail rotation");
+    write(target, "README.md", "# Fixture\n\nSSO login flow and audit trail rotation.\n");
+    write(target, "CHANGELOG.md", "# Changelog\n\n## [Unreleased]\n- SSO login flow\n- audit trail rotation\n");
+
+    const initial = runUpdatedocs(target, ["--ledger", "--json"]);
+    expect(initial.status, initial.stderr).toBe(0);
+    expect(JSON.parse(initial.stdout).pendingPoints).toBe(0);
+
+    // Case A: clean worktree/CI without .agents/context/ preserves DP-0001 on --ledger and --mark.
+    rmSync(join(target, ".agents"), { recursive: true, force: true });
+    const afterCleanLedger = runUpdatedocs(target, ["--ledger", "--json"]);
+    expect(afterCleanLedger.status, afterCleanLedger.stderr).toBe(0);
+    expect(readLedger(target).points[0].audiences.agent.status).toBe("documented");
+    expect(readLedger(target).points[0].audiences.agent.docs).toEqual([".agents/context/current.md"]);
+
+    const markedOther = runUpdatedocs(target, [
+      "--mark",
+      "DP-0002",
+      "--audience",
+      "developer",
+      "--docs",
+      "README.md",
+      "--evidence",
+      "audit trail rotation",
+    ]);
+    expect(markedOther.status, markedOther.stderr).toBe(0);
+    expect(readLedger(target).points[0].audiences.agent.status).toBe("documented");
+
+    // Case C: tracked AGENTS.md drift is still detected even without .agents/context/.
+    write(target, "AGENTS.md", "# Agents\n\n- Unrelated note.\n");
+    runUpdatedocs(target, ["--ledger", "--json"]);
+    expect(readLedger(target).points[1].audiences.agent.status).toBe("pending");
+    expect(readLedger(target).points[0].audiences.agent.status).toBe("documented");
+
+    // Case B: when .agents/context/ IS present locally, removing the phrase flips back to pending.
+    mkdirSync(join(target, ".agents/context"), { recursive: true });
+    write(target, ".agents/context/current.md", "# Current\n\n- Nothing relevant here.\n");
+    runUpdatedocs(target, ["--ledger", "--json"]);
+    expect(readLedger(target).points[0].audiences.agent.status).toBe("pending");
+  }, 60_000);
 });

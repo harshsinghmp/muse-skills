@@ -688,12 +688,23 @@ export function syncDocumentationPoints(targetDir: string, options: LedgerSyncOp
     user: buildDocCorpus(targetDir, "user"),
     agent: buildDocCorpus(targetDir, "agent"),
   };
+  const hasLocalAgentContext = existsSync(join(targetDir, ".agents", "context"));
 
   for (const point of ledger.points) {
     for (const audience of Object.keys(point.audiences) as AudienceName[]) {
       const coverage = point.audiences[audience];
       if (!coverage.required || coverage.manual) continue;
       const detected = detectAudienceCoverage(corpora[audience], point, audience);
+      // Preserve recorded agent coverage whose evidence lives solely in local-only
+      // .agents/context/ files when this checkout lacks .agents/context/ (clean worktree or CI).
+      const backedByAbsentLocalContext =
+        detected.status === "pending" &&
+        audience === "agent" &&
+        !hasLocalAgentContext &&
+        (coverage.status === "documented" || coverage.status === "verified") &&
+        coverage.docs.length > 0 &&
+        coverage.docs.every((doc) => doc.replaceAll("\\", "/").startsWith(".agents/context/"));
+      if (backedByAbsentLocalContext) continue;
       point.audiences[audience] = detected;
     }
   }
