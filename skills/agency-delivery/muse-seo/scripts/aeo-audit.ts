@@ -1476,14 +1476,40 @@ export function detectStackSignals(
     stack.add("shopify");
   }
   if (sample.includes("woocommerce") || sample.includes("wc-block")) stack.add("woocommerce");
-  if (sample.includes("/wp-content/") || sample.includes("wp-includes") || headers["x-pingback"])
+  if (sample.includes("/wp-content/") || sample.includes("/wp-includes/") || headers["x-pingback"]) {
     stack.add("wordpress");
-  if (sample.includes("mage/") || sample.includes("x-magento")) stack.add("magento");
-  if (sample.includes("medusa") && sample.includes("store")) stack.add("medusa");
-  if (sample.includes("webflow")) stack.add("webflow");
+  }
+  if (
+    headers["x-magento-vary"] ||
+    headers["x-magento-cache-debug"] ||
+    sample.includes("/static/frontend/magento") ||
+    sample.includes("mage/cookies") ||
+    sample.includes("text/x-magento-init")
+  ) {
+    stack.add("magento");
+  }
+  if (
+    headers["x-medusa-cache"] ||
+    sample.includes("medusa-publishable-key") ||
+    sample.includes("/_medusa/") ||
+    sample.includes("x-publishable-api-key")
+  ) {
+    stack.add("medusa");
+  }
+  if (sample.includes("data-wf-site") || sample.includes("website-files.com") || sample.includes('content="webflow"')) {
+    stack.add("webflow");
+  }
   if (sample.includes("framerusercontent.com") || sample.includes("framer-site")) stack.add("framer");
-  if (sample.includes("wixstatic.com") || sample.includes("x-wix")) stack.add("wix");
-  if (sample.includes("squarespace")) stack.add("squarespace");
+  if (sample.includes("wixstatic.com") || headers["x-wix-request-id"] || sample.includes("wix-warmup-data")) {
+    stack.add("wix");
+  }
+  if (
+    sample.includes("static.squarespace.com") ||
+    sample.includes("squarespace-cdn.com") ||
+    sample.includes('content="squarespace"')
+  ) {
+    stack.add("squarespace");
+  }
   if (sample.includes("ghost-sdk") || poweredBy.includes("ghost")) stack.add("ghost");
 
   // JS Frameworks / SPAs
@@ -1495,16 +1521,20 @@ export function detectStackSignals(
   if (sample.includes("__sveltekit") || sample.includes("/_app/immutable/")) stack.add("sveltekit");
   if (sample.includes("__remixcontext")) stack.add("remix");
   if (sample.includes("___gatsby")) stack.add("gatsby");
-  if (!stack.has("nextjs") && !stack.has("gatsby") && sample.includes('id="root"')) stack.add("react-spa");
-  if (!stack.has("nuxt") && sample.includes('id="app"')) stack.add("vue-spa");
 
   // Backend MVC
   if (headers["x-runtime"] && headers["x-request-id"] && sample.includes("csrf-token")) stack.add("rails");
   if (headers["x-csrftoken"] || sample.includes("csrfmiddlewaretoken")) stack.add("django");
   if (headers["set-cookie"]?.toLowerCase().includes("laravel_session")) stack.add("laravel");
 
+  // Only label generic #root / #app mounts as client SPAs when no app/CMS/MVC framework was already identified.
+  // Edge/CDN tags (cloudflare, vercel, netlify, fastly) do not preclude a client-rendered SPA.
+  const hasAppStack = [...stack].some((s) => s !== "cloudflare" && s !== "vercel" && s !== "netlify" && s !== "fastly");
+  if (!hasAppStack && sample.includes('id="root"')) stack.add("react-spa");
+  if (!hasAppStack && !stack.has("react-spa") && sample.includes('id="app"')) stack.add("vue-spa");
+
   // Agentic commerce / discovery hints
-  if (linkHdr.includes('rel="ucp"') || sample.includes("/.well-known/ucp")) {
+  if (/\brel=["']?ucp\b/.test(linkHdr) || sample.includes("/.well-known/ucp")) {
     hints.push("Agentic commerce signal detected (Universal Commerce Protocol /.well-known/ucp).");
   }
 
