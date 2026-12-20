@@ -20,7 +20,7 @@ All skills follow a dual-layer architecture:
 | **CLI & Registry** | `npx skills` / `skills.sh` | Global repository discovery & tree installation |
 | **Scaffolding Tooling** | TypeScript / Bun | Strict-mode project OS generation (`NewProject.ts`) |
 | **Validation Suite** | Bash & Node.js | Memory file assertion & JSON schema validation |
-| **Version Control** | Git + Meaningful Commit Protocol | Semantic versioning (`v5.16.0`) with structured changelog |
+| **Version Control** | Git + Meaningful Commit Protocol | Semantic versioning (`v9.2.0`) with structured changelog |
 
 ---
 
@@ -90,7 +90,7 @@ muse-skills/
 │   ├── README.md                   # Child documentation
 │   └── SKILL.md                    # Core operational procedure
 │
-├── muse-refactor/                  # Universal full-stack refactoring engine (7 modes: ui, code, architecture, perf, db, sweep, polish)
+├── muse-refactor/                  # Universal full-stack refactoring engine (21 modes: ui, code, architecture, perf, db, sweep, polish, etc.)
 │   ├── agents/openai.yaml          # Agent tool definition
 │   ├── references/                 # 7 mode guides & 10 UI heuristic references
 │   ├── scripts/                    # WCAG contrast calculator & static UI auditor
@@ -158,36 +158,37 @@ muse-skills/
 │   ├── README.md                   # Child documentation
 │   └── SKILL.md                    # Core operational procedure
 │
-├── muse-animate/                   # UI motion & animation: 5-mode router, Three.js WebGL & moving SVGs (Priority #22)
+├── muse-animate/                   # UI motion & animation: 9-mode router, Three.js WebGL & moving SVGs (Priority #22)
 │   ├── agents/openai.yaml          # Agent tool definition
 │   ├── references/                 # Three.js recipes, easing tables, library ladder
 │   ├── README.md                   # Child documentation
 │   └── SKILL.md                    # Core operational procedure
 │
-├── muse-design/                    # Website design department head (10 modes: ui, ux, wireframe, logo, brand, etc.)
-├── muse-paidads/                   # Paid advertising department head (10 modes: google, meta, linkedin, etc.)
+├── muse-design/                    # Website design department head (18 modes: ui, ux, wireframe, logo, brand, dashboard, ux-writing, etc.)
+├── muse-paidads/                   # Paid advertising department head (12 modes: google, meta, linkedin, etc.)
 ├── muse-seo/                       # Search & AEO department head (11 modes: technical, onpage, content, local, links, aeo, programmatic, ecommerce, international, drift, audit)
-├── muse-webdev/                    # Web engineering department head (8 modes: frontend, backend, fullstack, accessibility, etc.)
-├── muse-mobile/                    # Mobile app engineering department head (5 modes: ios, android, cross, pwa, aso)
-├── muse-smm/                       # Organic social media department head (7 modes: strategy, content, creator-vetting, etc.)
-├── muse-content/                   # Content studio department head (6 modes: blog, copy, email, video, podcast, etc.)
-├── muse-analytics/                 # Data & analytics department head (5 modes: tracking, dashboards, attribution, cro)
-├── muse-automation/                # Automation & AI services department head (6 modes: workflow, chatbot, agents, rag, etc.)
-├── muse-devops/                    # Infrastructure & reliability department head (6 modes: hosting, cloudflare, security, etc.)
-├── muse-ops/                       # Agency operations department head (6 modes: onboarding, proposal, contracts, etc.)
-├── muse-growth/                    # Strategy & scaling department head (7 modes: positioning, pricing, launch, referrals)
-├── muse-qa-launch/                 # Pre-launch quality gate (4 modes: matrix, functional, gate, regression)
-├── muse-client-comms/              # Client communications & triage (4 modes: status, change, handover, feedback)
-├── muse-gtm/                       # Outbound GTM & pipeline department head (5 modes: research, score, outreach, etc.)
-├── muse-incident-response/         # Live incident command (4 modes: triage, mitigate, communicate, retro)
-├── muse-database/                  # Unified database department (5 modes: query, diagnose, index, guard, operate)
-├── muse-telegram/                  # Telegram messaging department (5 modes: notify, approve, hook, route, setup)
-├── muse-research/                  # Client research department head (3 modes: user-research, market-pulse, entity-dossier)
-├── muse-sales-enablement/          # Pre-sale sales enablement department head (4 modes: demo, objection, playbook, etc.)
-├── muse-retain/                    # Post-delivery retention loop head (6 modes: check-in, value-note, qbr, review-ask, etc.)
-├── muse-security/                  # Unified external security workflows & Cloud WAF audit
-├── muse-accounts/                  # Financial operations engine & multi-gateway reconciliation (6 modes)
-├── muse-brand/                     # Client lifecycle & brand governance department head (8 modes + 50-pt intake audit)
+├── muse-webdev/                    # Web engineering department head (23 modes: frontend, backend, fullstack, accessibility, etc.)
+├── muse-mobile/                    # Mobile app engineering department head (7 modes: ios, android, cross, expo, pwa, aso, audit)
+├── muse-smm/                       # Organic social media department head (13 modes: strategy, content, creator-vetting, etc.)
+├── muse-content/                   # Content studio department head (14 modes: blog, copy, email, video, podcast, etc.)
+├── muse-analytics/                 # Data & analytics department head (8 modes: tracking, dashboards, attribution, cro, etc.)
+├── muse-automation/                # Automation & AI services department head (11 modes: workflow, chatbot, agents, rag, etc.)
+├── muse-devops/                    # Infrastructure & reliability department head (11 modes: hosting, cloudflare, security, etc.)
+├── muse-ops/                       # Agency operations department head (16 modes: onboarding, proposal, contracts, etc.)
+├── muse-growth/                    # Strategy & scaling department head (14 modes: positioning, pricing, launch, referrals, etc.)
+├── muse-qa-launch/                 # Pre-launch quality gate (10 modes: matrix, functional, gate, regression, etc.)
+├── muse-client-comms/              # Client communications & triage (10 modes: status, change, handover, feedback, etc.)
+├── muse-gtm/                       # Outbound GTM & pipeline department head (9 modes: research, score, outreach, etc.)
+├── muse-incident-response/         # Live incident command (5 modes: triage, mitigate, communicate, retro, audit)
+├── muse-database/                  # Unified database department (13 modes: query, diagnose, index, guard, operate, etc.)
+├── muse-telegram/                  # Telegram messaging department (7 modes: notify, approve, hook, route, setup, webhook, audit)
+├── muse-research/                  # Client research department head (5 modes: user-research, market-pulse, entity-dossier, etc.)
+├── muse-sales-enablement/          # Pre-sale sales enablement department head (5 modes: demo, objection, playbook, etc.)
+├── muse-retain/                    # Post-delivery retention loop head (10 modes: check-in, value-note, qbr, review-ask, etc.)
+├── muse-security/                  # Unified external security workflows & Cloud WAF audit (9 modes)
+├── muse-accounts/                  # Financial operations engine & multi-gateway reconciliation (9 modes)
+├── muse-brand/                     # Client lifecycle & brand governance department head (11 modes + 50-pt intake audit)
+├── muse-crm/                       # Customer relationship management & email/SMS flows (8 modes)
 │
 ├── tests/                          # Automated TDD test suite
 │   ├── skills.test.ts              # Catalog, schema, and RFC assertions
