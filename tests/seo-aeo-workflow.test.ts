@@ -957,6 +957,29 @@ Disallow: /
       "django",
     ]);
 
+    // Regression: MIME types ("image/png"), prose mentions ("webflow", "squarespace", "medusa store"),
+    // and generic #app/#root on SSR/CMS pages must NOT emit false-positive stack tags.
+    expect(
+      detectStackSignals(
+        { "cf-ray": "abc", "powered-by": "Shopify" },
+        '<meta property="og:image:type" content="image/png"><div id="app"></div><p>We compare Webflow, Squarespace, and Medusa store options.</p>',
+      ).stackDetected,
+    ).toEqual(["cloudflare", "shopify"]);
+    expect(
+      detectStackSignals({}, '<script type="text/x-magento-init">{}</script><div id="root"></div>').stackDetected,
+    ).toEqual(["magento"]);
+    expect(detectStackSignals({ "x-wix-request-id": "123" }, "<html></html>").stackDetected).toEqual(["wix"]);
+    expect(detectStackSignals({ "x-medusa-cache": "hit" }, "<html></html>").stackDetected).toEqual(["medusa"]);
+    expect(detectStackSignals({ "cf-ray": "abc" }, '<div id="root"></div>').stackDetected).toEqual([
+      "cloudflare",
+      "react-spa",
+    ]);
+    expect(
+      detectStackSignals({ link: "</.well-known/ucp>; rel=ucp" }, "<html></html>").stackHints.some((h) =>
+        h.includes("Universal Commerce Protocol"),
+      ),
+    ).toBe(true);
+
     const rateReport = await auditLiveSite("busy.example", {
       crawlLimit: 6,
       fast: true,
