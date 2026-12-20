@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-18T22:21:27.766Z",
-  "head": "20bf2d5c2212e079b877eff31a85da91f6130e8e",
+  "updatedAt": "2026-12-20T19:47:01.901Z",
+  "head": "dde6ed7e97465a7de23b9a61502be19109a7e176",
   "watermark": {
-    "point": 279,
-    "commit": "20bf2d5c2212e079b877eff31a85da91f6130e8e",
-    "date": "2026-12-18T22:21:17.936Z",
+    "point": 286,
+    "commit": "dde6ed7e97465a7de23b9a61502be19109a7e176",
+    "date": "2026-12-20T19:47:01.901Z",
     "releaseTag": "v9.2.0"
   },
   "agentWatermark": {
@@ -13733,6 +13733,313 @@
       "shipped": true,
       "releaseTag": "v9.2.0",
       "createdAt": "2026-12-18T22:21:01.370Z"
+    },
+    {
+      "id": "DP-0280",
+      "point": 280,
+      "commit": "0c82d0f13be0be7bf967deef7a9f2142ea9bd8e4",
+      "shortCommit": "0c82d0f",
+      "date": "2026-12-19",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #574 from harshsinghmp/release/v9.2.0",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.2.0",
+      "createdAt": "2026-12-20T19:45:54.762Z"
+    },
+    {
+      "id": "DP-0281",
+      "point": 281,
+      "commit": "fd41982b8e47c408881a25405e98462c18c0aa16",
+      "shortCommit": "fd41982",
+      "date": "2026-12-19",
+      "type": "fix",
+      "scope": "check-deps",
+      "summary": "tolerate npm metadata-ahead-of-tarball propagation (#575)",
+      "breaking": false,
+      "files": ["CHANGELOG.md", "CONTRIBUTING.md", "scripts/check-deps.ts", "tests/check-deps.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md", "CONTRIBUTING.md"],
+          "evidence": "phrase \"bounded retry/backoff against the advertised tarball\" found in CHANGELOG.md, CONTRIBUTING.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"Registry propagation tolerance\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-20T19:45:54.762Z"
+    },
+    {
+      "id": "DP-0282",
+      "point": 282,
+      "commit": "ce74d7940e450a4258a8031a61bbe171a3a04748",
+      "shortCommit": "ce74d79",
+      "date": "2026-12-19",
+      "type": "feat",
+      "scope": "muse-seo",
+      "summary": "integrate OpenAEO + OneGlanse AEO workflow and 2026 hardening (#576)",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "skills/agency-delivery/muse-seo/SKILL.md",
+        "skills/agency-delivery/muse-seo/references/aeo.md",
+        "skills/agency-delivery/muse-seo/references/audit.md",
+        "skills/agency-delivery/muse-seo/references/content.md",
+        "skills/agency-delivery/muse-seo/references/links.md",
+        "skills/agency-delivery/muse-seo/references/local.md",
+        "skills/agency-delivery/muse-seo/references/onpage.md",
+        "skills/agency-delivery/muse-seo/references/programmatic.md",
+        "skills/agency-delivery/muse-seo/references/technical.md",
+        "skills/agency-delivery/muse-seo/scripts/aeo-audit.ts",
+        "skills/agency-delivery/muse-seo/scripts/aeo-workflow.ts",
+        "skills/agency-delivery/muse-seo/scripts/breadcrumb-schema.ts",
+        "skills/agency-delivery/muse-seo/scripts/og-audit.ts",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/seo-aeo-workflow.test.ts",
+        "tests/skills.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"workflow 2026\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"workflow 2026\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"OpenAEO + OneGlanse zero-cost harness-independent AEO workflow\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-20T19:45:54.763Z"
+    },
+    {
+      "id": "DP-0283",
+      "point": 283,
+      "commit": "a80ce3dc313642c6e99797693da1f157347d58ce",
+      "shortCommit": "a80ce3d",
+      "date": "2026-12-19",
+      "type": "fix",
+      "scope": "muse-seo",
+      "summary": "decode sitemap XML entities, support INR pricing, and add 429 backoff (#577)",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-seo/scripts/aeo-audit.ts", "tests/seo-aeo-workflow.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"decodeXmlEntities\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"Sitemap XML decoding\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"decodeXmlEntities\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-20T19:45:54.763Z"
+    },
+    {
+      "id": "DP-0284",
+      "point": 284,
+      "commit": "68b373d8129911c4dbba4d571fb76cc6baf04ef1",
+      "shortCommit": "68b373d",
+      "date": "2026-12-20",
+      "type": "feat",
+      "scope": "muse-seo",
+      "summary": "whole-department 2026 agency upgrade, 3 new modes, HTMLRewriter, and upstream watch (#578)",
+      "breaking": false,
+      "files": [
+        ".github/workflows/seo-upstream-watch.yml",
+        "CHANGELOG.md",
+        "README.md",
+        "llms.txt",
+        "routing-coverage.json",
+        "skills.json",
+        "skills/agency-delivery/muse-seo/README.md",
+        "skills/agency-delivery/muse-seo/SKILL.md",
+        "skills/agency-delivery/muse-seo/agents/openai.yaml",
+        "skills/agency-delivery/muse-seo/data/algorithm-updates.json",
+        "skills/agency-delivery/muse-seo/references/aeo.md",
+        "skills/agency-delivery/muse-seo/references/audit.md",
+        "skills/agency-delivery/muse-seo/references/content.md",
+        "skills/agency-delivery/muse-seo/references/drift.md",
+        "skills/agency-delivery/muse-seo/references/ecommerce.md",
+        "skills/agency-delivery/muse-seo/references/international.md",
+        "skills/agency-delivery/muse-seo/references/links.md",
+        "skills/agency-delivery/muse-seo/references/local.md",
+        "skills/agency-delivery/muse-seo/references/onpage.md",
+        "skills/agency-delivery/muse-seo/references/programmatic.md",
+        "skills/agency-delivery/muse-seo/references/technical.md",
+        "skills/agency-delivery/muse-seo/scripts/aeo-audit.ts",
+        "skills/agency-delivery/muse-seo/scripts/seo-drift.ts",
+        "skills/agency-delivery/muse-seo/scripts/seo-report.ts",
+        "skills/agency-delivery/muse-seo/scripts/seo-upstream-sync.ts",
+        "skills/agency-delivery/muse-seo/upstream-lock.json",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/context-orchestration/muse-secretary/references/routing-signals.json",
+        "skills/context-orchestration/muse-secretary/scripts/secretary.ts",
+        "tests/seo-aeo-workflow.test.ts",
+        "tests/simulation-workflows.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"whole department\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"whole department\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"seo-upstream-watch.yml\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-20T19:45:54.763Z"
+    },
+    {
+      "id": "DP-0285",
+      "point": 285,
+      "commit": "8634aa42aa2f66d3444606454a58b12b7fe2fb2f",
+      "shortCommit": "8634aa4",
+      "date": "2026-12-21",
+      "type": "fix",
+      "scope": "muse-seo",
+      "summary": "eliminate false-positive stack fingerprints in detectStackSignals (#579)",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-seo/scripts/aeo-audit.ts", "tests/seo-aeo-workflow.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"false positive\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"false positive\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"Fixed 7 false-positive bugs in `detectStackSignals`\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-20T19:45:54.763Z"
+    },
+    {
+      "id": "DP-0286",
+      "point": 286,
+      "commit": "dde6ed7e97465a7de23b9a61502be19109a7e176",
+      "shortCommit": "dde6ed7",
+      "date": "2026-12-21",
+      "type": "fix",
+      "scope": "muse-seo",
+      "summary": "name matched MVC framework in detectStackSignals hint (#580)",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-seo/scripts/aeo-audit.ts", "tests/seo-aeo-workflow.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"Backend MVC (django) detected\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"Matched MVC framework hint\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"Backend MVC (django) detected\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-20T19:45:54.763Z"
     }
   ]
 }
