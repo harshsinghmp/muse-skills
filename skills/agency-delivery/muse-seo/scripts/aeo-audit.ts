@@ -78,10 +78,44 @@ export interface RobotsAeoReport {
   isSafeForAiSearch: boolean;
 }
 
+export interface LiveAuditIssue {
+  id:
+    | "blocked-page"
+    | "rate-limited-page"
+    | "crawl-rate-limited"
+    | "server-error"
+    | "broken-page"
+    | "javascript-rendering-suspected"
+    | "missing-title"
+    | "duplicate-title"
+    | "duplicate-meta-description"
+    | "missing-h1"
+    | "missing-canonical"
+    | "canonical-mismatch"
+    | "noindex-page"
+    | "missing-schema"
+    | "robots-blocked"
+    | "pricing-missing";
+  severity: "critical" | "warning" | "info";
+  url: string;
+  detail: string;
+  hint?: string;
+}
+
+export interface AgenticDiscoveryReport {
+  llmsTxt: boolean;
+  ucpWellKnown: boolean;
+  agenticSitemap: boolean;
+  markdownNegotiation: boolean;
+}
+
 export interface LivePageCrawlRow {
   url: string;
   status: number | null;
   textChars: number;
+  title?: string | null;
+  metaDescription?: string | null;
+  h1Count?: number;
   canonical: string | null;
   noindex: boolean;
   error?: string;
@@ -90,10 +124,17 @@ export interface LivePageCrawlRow {
 export interface LiveSiteAeoReport {
   domain: string;
   baseUrl: string;
+  stackDetected: string[];
+  stackHints: string[];
   homepage: {
     status: number | null;
     finalUrl: string;
     rawHtmlTextChars: number;
+    title?: string | null;
+    metaDescription?: string | null;
+    h1Count?: number;
+    hreflangs?: string[];
+    c2paDetected?: boolean;
     jsonLdTypes: string[];
     canonical: string | null;
     noindex: boolean;
@@ -106,6 +147,7 @@ export interface LiveSiteAeoReport {
   crawlerFetch: Record<string, { status: number | null; challenged: boolean; error?: string }>;
   crawlerFetchCaveat: string;
   llmsTxt: { status: number | null; present: boolean; lines: number };
+  agenticDiscovery: AgenticDiscoveryReport;
   pricingPage: { url: string; status: number | null; rawHtmlTextChars: number; pricesInRawHtml: string[] };
   sitemap: {
     sitemapsFound: string[];
@@ -115,6 +157,8 @@ export interface LiveSiteAeoReport {
     newestLastmod: string | null;
   };
   crawl: LivePageCrawlRow[];
+  crawlStoppedEarly?: boolean;
+  issues: LiveAuditIssue[];
   problems: string[];
   advisories: string[];
   couldNotFetch: string[];
@@ -1178,17 +1222,28 @@ function stripRawTagsLinear(html: string, tags: string[]): string {
     .trim();
 }
 
-export function parseHtmlMeta(html: string): {
+export interface ParsedHtmlMeta {
   text: string;
   jsonLdTypes: string[];
   canonical: string | null;
   noindex: boolean;
-} {
+  title: string | null;
+  metaDescription: string | null;
+  h1Count: number;
+  hasSpaMountNode: boolean;
+  hreflangs: string[];
+  c2paDetected: boolean;
+  hasJsonLdError: boolean;
+}
+
+function collectJsonLdTypes(rawBlocks: string[]): { types: string[]; hasError: boolean } {
   const jsonLdTypes = new Set<string>();
-  for (const block of extractTagBlocks(html, "script")) {
-    if (!/\btype=["']application\/ld\+json["']/i.test(block.attrs)) continue;
+  let hasError = false;
+  for (const raw of rawBlocks) {
+    const trimmed = raw.trim();
+    if (!trimmed) continue;
     try {
-      const parsed = JSON.parse(block.inner.trim());
+      const parsed = JSON.parse(trimmed);
       const stack = Array.isArray(parsed) ? [...parsed] : [parsed];
       while (stack.length > 0) {
         const item = stack.pop();
@@ -1210,37 +1265,282 @@ export function parseHtmlMeta(html: string): {
         }
       }
     } catch {
-      // Ignore malformed JSON-LD blocks on audited third-party/live HTML
+      hasError = true;
     }
   }
+  return { types: [...jsonLdTypes].sort(), hasError };
+}
+
+function parseHtmlMetaWithRewriter(html: string): ParsedHtmlMeta {
+  const jsonLdBlocks: string[] = [];
+  let currentJsonLd: string | null = null;
+  let titleBuf = "";
+  let inTitle = false;
+  let metaDescription: string | null = null;
+  let canonical: string | null = null;
+  let noindex = false;
+  let h1Count = 0;
+  let hasSpaMountNode = false;
+  const hreflangs = new Set<string>();
+  let c2paDetected = false;
+  let excludedDepth = 0;
+  const textChunks: string[] = [];
+
+  new HTMLRewriter()
+    .on("script, style, noscript, svg, template", {
+      element(el) {
+        excludedDepth++;
+        const isJsonLd =
+          el.tagName.toLowerCase() === "script" &&
+          (el.getAttribute("type") || "").toLowerCase().trim() === "application/ld+json";
+        if (isJsonLd) currentJsonLd = "";
+        el.onEndTag(() => {
+          excludedDepth = Math.max(0, excludedDepth - 1);
+          if (isJsonLd && currentJsonLd !== null) {
+            jsonLdBlocks.push(currentJsonLd);
+            currentJsonLd = null;
+          }
+        });
+      },
+      text(chunk) {
+        if (currentJsonLd !== null) currentJsonLd += chunk.text;
+      },
+    })
+    .on("title", {
+      element(el) {
+        inTitle = true;
+        el.onEndTag(() => {
+          inTitle = false;
+        });
+      },
+      text(chunk) {
+        if (inTitle && excludedDepth === 0) titleBuf += chunk.text;
+      },
+    })
+    .on("link", {
+      element(el) {
+        if (excludedDepth > 0) return;
+        const rel = (el.getAttribute("rel") || "").toLowerCase();
+        const href = el.getAttribute("href");
+        if (!canonical && /\bcanonical\b/.test(rel) && href) canonical = href;
+        const hreflang = el.getAttribute("hreflang");
+        if (/\balternate\b/.test(rel) && hreflang) hreflangs.add(hreflang.trim());
+        if (rel.includes("c2pa") || href?.toLowerCase().includes("c2pa")) c2paDetected = true;
+      },
+    })
+    .on("meta", {
+      element(el) {
+        if (excludedDepth > 0) return;
+        const name = (el.getAttribute("name") || "").toLowerCase();
+        const content = el.getAttribute("content") || "";
+        if ((name === "robots" || name === "googlebot") && /\bnoindex\b/i.test(content)) {
+          noindex = true;
+        }
+        if (!metaDescription && name === "description" && content.trim()) {
+          metaDescription = decodeXmlEntities(content.trim());
+        }
+        if (name.includes("c2pa") || content.toLowerCase().includes("c2pa")) c2paDetected = true;
+      },
+    })
+    .on("h1", {
+      element() {
+        if (excludedDepth === 0) h1Count++;
+      },
+    })
+    .on("#__next, #__nuxt, #root, #app, #___gatsby, [data-reactroot]", {
+      element() {
+        hasSpaMountNode = true;
+      },
+    })
+    .onDocument({
+      text(chunk) {
+        if (excludedDepth === 0 && chunk.text) {
+          textChunks.push(chunk.text);
+        }
+      },
+    })
+    .transform(html);
+
+  const { types: jsonLdTypes, hasError: hasJsonLdError } = collectJsonLdTypes(jsonLdBlocks);
+  const title = titleBuf.trim() ? decodeXmlEntities(titleBuf.replace(/\s+/g, " ").trim()) : null;
+  const text = textChunks
+    .join(" ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return {
+    text,
+    jsonLdTypes,
+    canonical,
+    noindex,
+    title,
+    metaDescription,
+    h1Count,
+    hasSpaMountNode,
+    hreflangs: [...hreflangs].sort(),
+    c2paDetected,
+    hasJsonLdError,
+  };
+}
+
+export function parseHtmlMeta(html: string): ParsedHtmlMeta {
+  if (typeof HTMLRewriter === "function") {
+    return parseHtmlMetaWithRewriter(html);
+  }
+  const rawJsonLd = extractTagBlocks(html, "script")
+    .filter((block) => /\btype=["']application\/ld\+json["']/i.test(block.attrs))
+    .map((block) => block.inner);
+  const { types: jsonLdTypes, hasError: hasJsonLdError } = collectJsonLdTypes(rawJsonLd);
 
   let canonical: string | null = null;
+  const hreflangs = new Set<string>();
+  let c2paDetected = false;
   for (const tag of extractOpenTags(html, "link")) {
-    if (/\brel=["'][^"']*\bcanonical\b[^"']*["']/i.test(tag)) {
+    if (!canonical && /\brel=["'][^"']*\bcanonical\b[^"']*["']/i.test(tag)) {
       const hrefMatch = tag.match(/\bhref=["']([^"']+)["']/i);
-      if (hrefMatch) {
-        canonical = hrefMatch[1];
-        break;
-      }
+      if (hrefMatch) canonical = hrefMatch[1];
     }
+    if (/\brel=["'][^"']*\balternate\b[^"']*["']/i.test(tag)) {
+      const hl = tag.match(/\bhreflang=["']([^"']+)["']/i);
+      if (hl?.[1]) hreflangs.add(hl[1].trim());
+    }
+    if (/c2pa/i.test(tag)) c2paDetected = true;
   }
 
   let noindex = false;
+  let metaDescription: string | null = null;
   for (const tag of extractOpenTags(html, "meta")) {
     if (/\bname=["'](?:robots|googlebot)["']/i.test(tag) && /\bcontent=["'][^"']*\bnoindex\b/i.test(tag)) {
       noindex = true;
-      break;
     }
+    if (!metaDescription && /\bname=["']description["']/i.test(tag)) {
+      const m = tag.match(/\bcontent=["']([^"']*)["']/i);
+      if (m?.[1]?.trim()) metaDescription = decodeXmlEntities(m[1].trim());
+    }
+    if (/c2pa/i.test(tag)) c2paDetected = true;
   }
 
+  const titleBlock = extractTagBlocks(html, "title")[0];
+  const title = titleBlock?.inner.trim() ? decodeXmlEntities(titleBlock.inner.replace(/\s+/g, " ").trim()) : null;
+  const h1Count = extractOpenTags(html, "h1").length;
+  const hasSpaMountNode = /\bid=["'](?:__next|__nuxt|root|app|___gatsby)["']|\bdata-reactroot\b/i.test(html);
   const stripped = stripRawTagsLinear(html, ["script", "style", "noscript", "svg", "template"]);
 
   return {
     text: stripped,
-    jsonLdTypes: [...jsonLdTypes].sort(),
+    jsonLdTypes,
     canonical,
     noindex,
+    title,
+    metaDescription,
+    h1Count,
+    hasSpaMountNode,
+    hreflangs: [...hreflangs].sort(),
+    c2paDetected,
+    hasJsonLdError,
   };
+}
+
+/**
+ * Passive, stack-agnostic technology detection used solely for tailored advisory hints.
+ * Never changes universal pass/fail rules.
+ */
+export function detectStackSignals(
+  headers: Record<string, string>,
+  html: string,
+  sitemapsFound: string[] = [],
+  baseUrl = "",
+): { stackDetected: string[]; stackHints: string[] } {
+  const stack = new Set<string>();
+  const hints: string[] = [];
+  const sample = html.slice(0, 60_000).toLowerCase();
+  const poweredBy = (headers["x-powered-by"] || headers["powered-by"] || "").toLowerCase();
+  const server = (headers.server || "").toLowerCase();
+  const linkHdr = (headers.link || "").toLowerCase();
+
+  // Edge / CDN
+  if (server.includes("cloudflare") || headers["cf-ray"]) stack.add("cloudflare");
+  if (headers["x-vercel-id"] || server.includes("vercel")) stack.add("vercel");
+  if (headers["x-nf-request-id"] || server.includes("netlify")) stack.add("netlify");
+  if (headers["x-fastly-request-id"] || server.includes("fastly")) stack.add("fastly");
+
+  // Ecommerce / CMS / Builders
+  if (
+    poweredBy.includes("shopify") ||
+    sample.includes("/cdn/shop/") ||
+    sample.includes("cdn.shopify.com") ||
+    headers["x-shopid"] ||
+    sitemapsFound.some((s) => s.includes("sitemap_products_"))
+  ) {
+    stack.add("shopify");
+  }
+  if (sample.includes("woocommerce") || sample.includes("wc-block")) stack.add("woocommerce");
+  if (sample.includes("/wp-content/") || sample.includes("wp-includes") || headers["x-pingback"])
+    stack.add("wordpress");
+  if (sample.includes("mage/") || sample.includes("x-magento")) stack.add("magento");
+  if (sample.includes("medusa") && sample.includes("store")) stack.add("medusa");
+  if (sample.includes("webflow")) stack.add("webflow");
+  if (sample.includes("framerusercontent.com") || sample.includes("framer-site")) stack.add("framer");
+  if (sample.includes("wixstatic.com") || sample.includes("x-wix")) stack.add("wix");
+  if (sample.includes("squarespace")) stack.add("squarespace");
+  if (sample.includes("ghost-sdk") || poweredBy.includes("ghost")) stack.add("ghost");
+
+  // JS Frameworks / SPAs
+  if (poweredBy.includes("next.js") || sample.includes("__next_data__") || sample.includes("/_next/")) {
+    stack.add("nextjs");
+  }
+  if (sample.includes("__nuxt__") || sample.includes("/_nuxt/")) stack.add("nuxt");
+  if (sample.includes("data-astro-") || sample.includes("/_astro/")) stack.add("astro");
+  if (sample.includes("__sveltekit") || sample.includes("/_app/immutable/")) stack.add("sveltekit");
+  if (sample.includes("__remixcontext")) stack.add("remix");
+  if (sample.includes("___gatsby")) stack.add("gatsby");
+  if (!stack.has("nextjs") && !stack.has("gatsby") && sample.includes('id="root"')) stack.add("react-spa");
+  if (!stack.has("nuxt") && sample.includes('id="app"')) stack.add("vue-spa");
+
+  // Backend MVC
+  if (headers["x-runtime"] && headers["x-request-id"] && sample.includes("csrf-token")) stack.add("rails");
+  if (headers["x-csrftoken"] || sample.includes("csrfmiddlewaretoken")) stack.add("django");
+  if (headers["set-cookie"]?.toLowerCase().includes("laravel_session")) stack.add("laravel");
+
+  // Agentic commerce / discovery hints
+  if (linkHdr.includes('rel="ucp"') || sample.includes("/.well-known/ucp")) {
+    hints.push("Agentic commerce signal detected (Universal Commerce Protocol /.well-known/ucp).");
+  }
+
+  // Stack-specific advisory fix hints
+  if (stack.has("shopify")) {
+    hints.push(
+      "Shopify detected: if crawlers hit 403/429, configure Online Store → Preferences → Crawler access (signature valid up to 3 months) or use browser rendering for 429 verification.",
+    );
+  }
+  if (stack.has("cloudflare")) {
+    hints.push(
+      "Cloudflare detected: verify bot rules in Security → Events before blocking; allowlist verified AI search bots via WAF custom rules rather than UA-only checks.",
+    );
+  }
+  if (stack.has("nextjs") || stack.has("nuxt") || stack.has("sveltekit") || stack.has("remix")) {
+    hints.push(
+      "SSR/hybrid JS framework detected: ensure primary content, prices, canonical, and JSON-LD render in server HTML (SSR/SSG) rather than client-only effects.",
+    );
+  }
+  if (stack.has("react-spa") || stack.has("vue-spa")) {
+    hints.push(
+      "Client-rendered SPA detected: migrate high-intent landing, docs, and pricing routes to SSR/prerendering so non-JS AI crawlers receive complete HTML.",
+    );
+  }
+  if (stack.has("wordpress") || stack.has("woocommerce")) {
+    hints.push(
+      "WordPress detected: manage canonicals, robots, and Product/Article JSON-LD via one SEO plugin (avoid duplicate schema graphs from overlapping plugins).",
+    );
+  }
+  if (stack.has("rails") || stack.has("django") || stack.has("laravel")) {
+    hints.push(
+      `Backend MVC (${baseUrl ? "server-rendered" : "template"}) detected: emit canonical, meta description, hreflang, and JSON-LD (@graph with \\u003c escaping) directly in base layout templates.`,
+    );
+  }
+
+  return { stackDetected: [...stack].sort(), stackHints: hints };
 }
 
 const KEY_PAGE_PATTERN =
@@ -1365,6 +1665,8 @@ export async function auditLiveSite(
     crawlDelayMs?: number;
     retryDelayMs?: number;
     max429Retries?: number;
+    concurrency?: number;
+    fast?: boolean;
   } = {},
 ): Promise<LiveSiteAeoReport> {
   const rawFetcher = options.fetcher || defaultLiveFetcher;
@@ -1418,26 +1720,102 @@ export async function auditLiveSite(
   const problems: string[] = [];
   const advisories: string[] = [];
   const couldNotFetch: string[] = [];
+  const issues: LiveAuditIssue[] = [];
+  const concurrency = Math.max(1, Math.min(8, options.concurrency ?? (crawlDelayMs > 0 ? 1 : 4)));
+
+  const emptyMeta: ParsedHtmlMeta = {
+    text: "",
+    jsonLdTypes: [],
+    canonical: null,
+    noindex: false,
+    title: null,
+    metaDescription: null,
+    h1Count: 0,
+    hasSpaMountNode: false,
+    hreflangs: [],
+    c2paDetected: false,
+    hasJsonLdError: false,
+  };
 
   // 1. Homepage
   const home = await fetcher(`${baseUrl}/`, BROWSER_USER_AGENT);
-  const homeMeta =
-    home.status === 200 ? parseHtmlMeta(home.body) : { text: "", jsonLdTypes: [], canonical: null, noindex: false };
+  const homeMeta = home.status === 200 ? parseHtmlMeta(home.body) : emptyMeta;
   const homeNoindex = homeMeta.noindex || (home.headers["x-robots-tag"] || "").toLowerCase().includes("noindex");
   if (home.status === null) {
     couldNotFetch.push(`${baseUrl}/: ${home.error || "unreachable"}`);
   } else if (home.status !== 200) {
     problems.push(`Homepage returned HTTP ${home.status}.`);
+    issues.push({
+      id:
+        home.status === 429
+          ? "rate-limited-page"
+          : home.status === 403
+            ? "blocked-page"
+            : home.status >= 500
+              ? "server-error"
+              : "broken-page",
+      severity: home.status === 429 ? "warning" : "critical",
+      url: `${baseUrl}/`,
+      detail: `Homepage returned HTTP ${home.status}.`,
+    });
   } else {
     if (homeMeta.text.length < 200) {
       problems.push(
         `Homepage has only ${homeMeta.text.length} chars in raw HTML (requires JS rendering; most AI crawlers see an empty shell).`,
       );
+      issues.push({
+        id: "javascript-rendering-suspected",
+        severity: "warning",
+        url: `${baseUrl}/`,
+        detail: homeMeta.hasSpaMountNode
+          ? `SPA mount node found with only ${homeMeta.text.length} chars in raw HTML.`
+          : `Only ${homeMeta.text.length} chars in raw HTML.`,
+        hint: "Serve primary content and metadata in initial HTML (SSR/SSG/prerendering).",
+      });
     }
-    if (homeNoindex) problems.push("Homepage carries a noindex directive.");
-    if (!homeMeta.canonical) problems.push('Homepage is missing a <link rel="canonical"> tag.');
-    if (homeMeta.jsonLdTypes.length === 0)
+    if (!homeMeta.title) {
+      issues.push({
+        id: "missing-title",
+        severity: "critical",
+        url: `${baseUrl}/`,
+        detail: "Homepage has no <title>.",
+      });
+    }
+    if (homeMeta.h1Count === 0) {
+      issues.push({
+        id: "missing-h1",
+        severity: "info",
+        url: `${baseUrl}/`,
+        detail: "Homepage has no <h1> element in raw HTML.",
+      });
+    }
+    if (homeNoindex) {
+      problems.push("Homepage carries a noindex directive.");
+      issues.push({
+        id: "noindex-page",
+        severity: "critical",
+        url: `${baseUrl}/`,
+        detail: "Homepage carries a noindex directive.",
+      });
+    }
+    if (!homeMeta.canonical) {
+      problems.push('Homepage is missing a <link rel="canonical"> tag.');
+      issues.push({
+        id: "missing-canonical",
+        severity: "warning",
+        url: `${baseUrl}/`,
+        detail: "Homepage is missing a canonical tag.",
+      });
+    }
+    if (homeMeta.jsonLdTypes.length === 0) {
       problems.push("Homepage has no JSON-LD schema (Organization/Product/SoftwareApplication recommended).");
+      issues.push({
+        id: "missing-schema",
+        severity: "info",
+        url: `${baseUrl}/`,
+        detail: "No JSON-LD schema found on homepage.",
+      });
+    }
   }
 
   // 2. robots.txt
@@ -1456,21 +1834,35 @@ export async function auditLiveSite(
     }
   }
 
-  // 3. CDN / WAF differential check
+  // 3. CDN / WAF differential check (skipped with --fast; bounded concurrency otherwise)
   const crawlerFetch: LiveSiteAeoReport["crawlerFetch"] = {};
-  for (const [name, ua] of Object.entries(CRAWLER_USER_AGENTS)) {
-    const res = await fetcher(`${baseUrl}/`, ua);
-    if (res.status === null) {
-      crawlerFetch[name] = { status: null, challenged: false, error: res.error };
-      couldNotFetch.push(`homepage as ${name}: ${res.error || "unreachable"}`);
-      continue;
-    }
-    const challenged = looksChallenged(res.status, res.headers, res.body);
-    crawlerFetch[name] = { status: res.status, challenged };
-    if (home.status === 200 && challenged) {
-      problems.push(
-        `Homepage loads for a browser (200) but ${name} received ${res.status} / challenge page (CDN/WAF may be blocking AI retrieval).`,
+  if (!options.fast) {
+    const entries = Object.entries(CRAWLER_USER_AGENTS);
+    for (let i = 0; i < entries.length; i += concurrency) {
+      const batch = entries.slice(i, i + concurrency);
+      const results = await Promise.all(
+        batch.map(async ([name, ua]) => ({ name, res: await fetcher(`${baseUrl}/`, ua) })),
       );
+      for (const { name, res } of results) {
+        if (res.status === null) {
+          crawlerFetch[name] = { status: null, challenged: false, error: res.error };
+          couldNotFetch.push(`homepage as ${name}: ${res.error || "unreachable"}`);
+          continue;
+        }
+        const challenged = looksChallenged(res.status, res.headers, res.body);
+        crawlerFetch[name] = { status: res.status, challenged };
+        if (home.status === 200 && challenged) {
+          problems.push(
+            `Homepage loads for a browser (200) but ${name} received ${res.status} / challenge page (CDN/WAF may be blocking AI retrieval).`,
+          );
+          issues.push({
+            id: res.status === 429 ? "rate-limited-page" : "blocked-page",
+            severity: res.status === 429 ? "warning" : "critical",
+            url: `${baseUrl}/`,
+            detail: `Crawler UA ${name} received HTTP ${res.status} / challenge page.`,
+          });
+        }
+      }
     }
   }
 
@@ -1592,8 +1984,12 @@ export async function auditLiveSite(
     }
   }
 
-  // 8. Priority-ordered sample crawl (--crawl N)
+  // 8. Priority-ordered sample crawl (--crawl N) with early-stop 429 guard & duplicate title/meta detection
   const crawl: LivePageCrawlRow[] = [];
+  let crawlStoppedEarly = false;
+  const titleOwners = new Map<string, string>();
+  const descOwners = new Map<string, string>();
+
   if (crawlLimit > 0) {
     const sameSite = sitemapUrls.filter((u) => isSameSiteOrSubdomain(u));
     const mustInclude = [`${baseUrl}/`, `${baseUrl}${pricingPath}`];
@@ -1606,54 +2002,167 @@ export async function auditLiveSite(
       [normalizeUrlForCompare(`${baseUrl}${pricingPath}`), pricingRes],
     ]);
 
+    let consecutive429 = 0;
     for (const targetUrl of targets) {
       const res =
         cachedResponses.get(normalizeUrlForCompare(targetUrl)) ?? (await fetcher(targetUrl, BROWSER_USER_AGENT));
       if (res.status === null) {
+        consecutive429 = 0;
         couldNotFetch.push(`${targetUrl}: ${res.error || "unreachable"}`);
         crawl.push({ url: targetUrl, status: null, textChars: 0, canonical: null, noindex: false, error: res.error });
         continue;
       }
-      const meta =
-        res.status === 200 ? parseHtmlMeta(res.body) : { text: "", jsonLdTypes: [], canonical: null, noindex: false };
+      if (res.status === 429) consecutive429++;
+      else consecutive429 = 0;
+
+      const meta = res.status === 200 ? parseHtmlMeta(res.body) : emptyMeta;
       const noindex = meta.noindex || (res.headers["x-robots-tag"] || "").toLowerCase().includes("noindex");
       crawl.push({
         url: targetUrl,
         status: res.status,
         textChars: meta.text.length,
+        title: meta.title,
+        metaDescription: meta.metaDescription,
+        h1Count: meta.h1Count,
         canonical: meta.canonical,
         noindex,
       });
       if (res.status !== 200) {
         problems.push(`${targetUrl} returned HTTP ${res.status}.`);
+        issues.push({
+          id:
+            res.status === 429
+              ? "rate-limited-page"
+              : res.status === 403
+                ? "blocked-page"
+                : res.status >= 500
+                  ? "server-error"
+                  : "broken-page",
+          severity: res.status === 429 ? "warning" : res.status >= 500 ? "critical" : "warning",
+          url: targetUrl,
+          detail: `Returned HTTP ${res.status}.`,
+        });
       } else {
-        if (noindex) problems.push(`${targetUrl} has a noindex directive.`);
+        if (noindex) {
+          problems.push(`${targetUrl} has a noindex directive.`);
+          issues.push({ id: "noindex-page", severity: "warning", url: targetUrl, detail: "Page carries noindex." });
+        }
         if (!meta.canonical) {
           problems.push(`${targetUrl} is missing a canonical tag.`);
+          issues.push({
+            id: "missing-canonical",
+            severity: "warning",
+            url: targetUrl,
+            detail: "Missing canonical tag.",
+          });
         } else {
           try {
             const resolvedCanonical = new URL(meta.canonical, res.finalUrl).toString();
             if (normalizeUrlForCompare(resolvedCanonical) !== normalizeUrlForCompare(res.finalUrl)) {
               problems.push(`${targetUrl} canonical points elsewhere (${meta.canonical}).`);
+              issues.push({
+                id: "canonical-mismatch",
+                severity: "warning",
+                url: targetUrl,
+                detail: `Canonical points to ${meta.canonical}.`,
+              });
             }
           } catch {
             problems.push(`${targetUrl} has an invalid canonical URL (${meta.canonical}).`);
+            issues.push({
+              id: "canonical-mismatch",
+              severity: "warning",
+              url: targetUrl,
+              detail: `Invalid canonical URL (${meta.canonical}).`,
+            });
           }
         }
         if (meta.text.length < 200) {
           problems.push(`${targetUrl} has only ${meta.text.length} chars in raw HTML (needs JS to render).`);
+          issues.push({
+            id: "javascript-rendering-suspected",
+            severity: "warning",
+            url: targetUrl,
+            detail: meta.hasSpaMountNode
+              ? `SPA mount node with only ${meta.text.length} chars in raw HTML.`
+              : `Only ${meta.text.length} chars in raw HTML.`,
+          });
         }
+        if (meta.title) {
+          const key = meta.title.toLowerCase();
+          const prev = titleOwners.get(key);
+          if (prev && prev !== targetUrl) {
+            issues.push({
+              id: "duplicate-title",
+              severity: "warning",
+              url: targetUrl,
+              detail: `Shares <title> with ${prev}: "${meta.title.slice(0, 60)}"`,
+            });
+          } else {
+            titleOwners.set(key, targetUrl);
+          }
+        }
+        if (meta.metaDescription) {
+          const key = meta.metaDescription.toLowerCase();
+          const prev = descOwners.get(key);
+          if (prev && prev !== targetUrl) {
+            issues.push({
+              id: "duplicate-meta-description",
+              severity: "warning",
+              url: targetUrl,
+              detail: `Shares meta description with ${prev}.`,
+            });
+          } else {
+            descOwners.set(key, targetUrl);
+          }
+        }
+        if (meta.h1Count === 0) {
+          issues.push({ id: "missing-h1", severity: "info", url: targetUrl, detail: "No <h1> element in raw HTML." });
+        }
+      }
+
+      if (consecutive429 >= 3) {
+        crawlStoppedEarly = true;
+        issues.push({
+          id: "crawl-rate-limited",
+          severity: "warning",
+          url: targetUrl,
+          detail: "Stopped crawl early after 3 consecutive HTTP 429 responses; remaining URLs were not fetched.",
+        });
+        advisories.push(
+          "Crawl stopped early after 3 consecutive HTTP 429 responses. Remaining URLs are unchecked (not broken).",
+        );
+        break;
       }
     }
   }
 
+  // Stack detection (passive, advisory hints only) + universal agentic-discovery signals
+  const { stackDetected, stackHints } = detectStackSignals(home.headers, home.body, sitemapsFound, baseUrl);
+  const homeLinkHdr = (home.headers.link || "").toLowerCase();
+  const homeVaryHdr = (home.headers.vary || "").toLowerCase();
+  const homeCtHdr = (home.headers["content-type"] || "").toLowerCase();
+  const agenticDiscovery: AgenticDiscoveryReport = {
+    llmsTxt: hasLlms,
+    ucpWellKnown: homeLinkHdr.includes('rel="ucp"') || home.body.toLowerCase().includes("/.well-known/ucp"),
+    agenticSitemap: sitemapsFound.some((s) => s.toLowerCase().includes("agentic_discovery")),
+    markdownNegotiation: homeVaryHdr.includes("accept") && homeCtHdr.includes("markdown"),
+  };
+
   return {
     domain,
     baseUrl,
+    stackDetected,
+    stackHints,
     homepage: {
       status: home.status,
       finalUrl: home.finalUrl,
       rawHtmlTextChars: homeMeta.text.length,
+      title: homeMeta.title,
+      metaDescription: homeMeta.metaDescription,
+      h1Count: homeMeta.h1Count,
+      hreflangs: homeMeta.hreflangs,
+      c2paDetected: homeMeta.c2paDetected,
       jsonLdTypes: homeMeta.jsonLdTypes,
       canonical: homeMeta.canonical,
       noindex: homeNoindex,
@@ -1667,6 +2176,7 @@ export async function auditLiveSite(
       present: hasLlms,
       lines: hasLlms ? llmsRes.body.split("\n").length : 0,
     },
+    agenticDiscovery,
     pricingPage: {
       url: pricingRes.finalUrl,
       status: pricingRes.status,
@@ -1681,6 +2191,8 @@ export async function auditLiveSite(
       newestLastmod,
     },
     crawl,
+    ...(crawlStoppedEarly ? { crawlStoppedEarly: true } : {}),
+    issues,
     problems,
     advisories,
     couldNotFetch,
@@ -1742,10 +2254,11 @@ async function runCli() {
     const crawlLimit = crawlIdx !== -1 && args[crawlIdx + 1] ? Number.parseInt(args[crawlIdx + 1], 10) || 0 : 0;
     const outIdx = args.indexOf("--out");
     const outPath = outIdx !== -1 && args[outIdx + 1] ? path.resolve(args[outIdx + 1]) : null;
+    const isFast = args.includes("--fast");
 
     let report: LiveSiteAeoReport;
     try {
-      report = await auditLiveSite(targetDomain, { pricingPath, crawlLimit });
+      report = await auditLiveSite(targetDomain, { pricingPath, crawlLimit, fast: isFast });
     } catch (err) {
       console.error(
         `❌ Live AEO audit rejected target '${targetDomain}': ${err instanceof Error ? err.message : String(err)}`,

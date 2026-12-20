@@ -32,6 +32,10 @@ Per-page optimization spec: title (≤ 60 chars, front-loaded), meta description
 14. **OpenGraph & Social Share Preview Invariant**:
     - Every public-facing page must declare complete OpenGraph and Twitter card metadata: `og:title`, `og:description`, `og:url` (canonical production URL), `og:image` (1200x630px aspect ratio 1.91:1, absolute URL, <300kB), `og:image:width`, `og:image:height`, `og:image:alt`, and `twitter:card` set to `summary_large_image`.
     - Strictly ban any `og:image` pointing to unverified placeholder URLs (`example.com`, `placeholder.png`, `localhost`).
+15. **SXO (Search Experience Optimization), C2PA & Winner-Protection Rule**:
+    - Never rewrite a page that already holds top-3 / winning rankings for its primary query — protect and incrementally refresh it instead.
+    - Match persona × intent × page layout above the fold (pricing/spec table for evaluators, interactive demo/tool for doers, answer-first summary for learners).
+    - Where editorial/original imagery or media backs factual claims, preserve **C2PA content credentials** (provenance metadata) to strengthen trust signals for search and AI citations.
 
 ## Quality gate
 

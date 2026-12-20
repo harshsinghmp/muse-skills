@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-20",
+  "note": "Pinned commit SHAs for read-only SEO/AEO reference tracking. Never auto-execute or auto-merge remote prompt text into SKILL.md.",
+  "sources": {
+    "open-seo": {
+      "repo": "every-app/open-seo",
+      "license": "MIT",
+      "sha": "90ec204eea64ac7ee6347f01ddd50f3c8edbd246",
+      "role": "Universal audit issue taxonomy, report format, 4-rung copy ladder, badseo fixtures, optional self-hosted Tier 1 MCP"
+    },
+    "seo-party": {
+      "repo": "every-app/seo-party-skills",
+      "license": "MIT",
+      "sha": "c8da0311656b7cef4322375f1346b3dfc1ad1b41",
+      "role": "ChatGPT Business Hub, competitor review mining, money pages, reverse-engineer GEO, free-tool selector"
+    },
+    "openaeo": {
+      "repo": "wespreadjam/openaeo",
+      "license": "MIT",
+      "sha": "c2ceed6613c58da37aea4b5e1e4df97f8fb3d659",
+      "role": "Category-vs-buyer words gap, citation/mention separation, 5-label loss triage, common-findings checklist"
+    },
+    "claude-seo": {
+      "repo": "AgriciDaniel/claude-seo",
+      "license": "MIT",
+      "sha": "f599db7b1f4dbc3208ae0991792fc4b52181290a",
+      "role": "Ecommerce, hreflang/international, drift, agentic-readiness, SXO, and image provenance ideas"
+    },
+    "everyinfra": {
+      "repo": "everyinfra/seo-skills",
+      "license": "Apache-2.0",
+      "sha": "b6e9867f9ae70fa38537ea383d22b2d3acf4e5cb",
+      "role": "Algorithm-update attribution, server-log AI visits, lifecycle/site-type playbooks, migrations, YouTube GEO"
+    },
+    "marketingskills": {
+      "repo": "coreyhaines31/marketingskills",
+      "license": "MIT",
+      "sha": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "role": "Site architecture, schema, and competitor profiling references"
+    }
+  }
+}

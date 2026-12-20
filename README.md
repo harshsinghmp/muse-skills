@@ -18,7 +18,7 @@
 # ⚡ Option A: Quick Install (Agent Natural Language Discovery)
 npx skills add harshsinghmp/muse-skills
 
-# 🚀 Option B: Instant Remote Setup (46 Skills + 466 Slash Commands Per Harness — No Clone Needed)
+# 🚀 Option B: Instant Remote Setup (46 Skills + 469 Slash Commands Per Harness — No Clone Needed)
 curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v9.2.0/scripts/install.sh | bash
 
 # 🛠️ Option C: Manual Setup (From Source)
@@ -213,7 +213,7 @@ The hardening gate that audits every line of code, design asset, and deployment.
 | [`muse-retain`](skills/agency-delivery/muse-retain/README.md) | Post-delivery retention loop: scheduled check-ins, monthly value notes, quarterly business reviews, review asks, retainer SLAs, proactive renewals, and client health telemetry across 10 modes. |
 | [`muse-sales-enablement`](skills/agency-delivery/muse-sales-enablement/README.md) | Pre-sale sales enablement department: demo scripts, objection-handling handbooks, one-pagers, and sales playbooks across 5 modes. |
 | [`muse-secretary`](skills/context-orchestration/muse-secretary/README.md) | Evidence-grounded staff-work controller, approval hash gate, Socratic adversarial gate, and universal agency dispatcher routing across 46 departments. |
-| [`muse-seo`](skills/agency-delivery/muse-seo/README.md) | Full SEO and AEO department: technical SEO, on-page optimization, content strategy, local SEO, link building, and AI answer engine optimization across 8 modes. |
+| [`muse-seo`](skills/agency-delivery/muse-seo/README.md) | Full SEO and AEO department: technical SEO, on-page optimization, content strategy, local SEO, link building, programmatic SEO, ecommerce SEO/GEO, international hreflang SEO, SEO drift & algorithm attribution, and AI answer engine optimization across 11 modes. |
 | [`muse-smm`](skills/agency-delivery/muse-smm/README.md) | Full organic social department: platform strategy, editorial calendars, post writing, community management, viral carousel generation, and Postiz automation across 13 modes. |
 | [`muse-telegram`](skills/agency-delivery/muse-telegram/README.md) | Telegram messaging department: pure-bash bot alerts, approval boards via curl + jq, and Claude Code hook integration across 7 modes. |
 | [`muse-updateagents`](skills/core-engine/muse-updateagents/README.md) | Universal agent context synchronization and repository AI-readiness engine: 14-asset audit, Stage-0 Fast-Skip, synthetic ADE sanitization, and standards synchronization. |
@@ -327,7 +327,7 @@ The router picks a department and a mode from a prompt. Its accuracy is measured
 | `v9` | unseen | 40 | 2 (5.0%) | 14 (35.0%) |
 
 
-**Mode coverage**: 193 of 410 routable modes (47%) carry a curated routing signal; the other 217 are reachable only by name/description matching (`routing-coverage.json`, gated by `bun run check:routing:coverage`).
+**Mode coverage**: 196 of 413 routable modes (47%) carry a curated routing signal; the other 217 are reachable only by name/description matching (`routing-coverage.json`, gated by `bun run check:routing:coverage`).
 
 Measured 2026-12-03. The **tuned** set is where the router's vocabulary exists; the **unseen** sets are prompts written blind by independent agents, never used for tuning. Read the unseen rows as the honest state of the routing long tail — `bun run check:routing:matrix` fails if any row drops, and `bun run sync:routing:baseline` is the only way to accept a lower number.
 <!-- routing-matrix:end -->
@@ -408,7 +408,7 @@ Once installed, invoke any skill or mode directly in your agent:
 ```
 
 - **46 per-skill commands**: the exporter writes flat filenames (`muse-webdev.md` → `/muse-webdev`). There is no `/<skill>:<mode>` colon form — colon-form commands never resolve.
-- **410 `<skill>-<mode>` commands**: one generated command per routable `references/<mode>.md`, derived from the same source the secretary dispatch directory is generated from. The skill prefix makes every name unique and self-describing, so modes that repeat across departments — **39 skills ship an `audit` mode**, each reachable as `/muse-git-audit`, `/muse-webdev-audit`, `/muse-design-audit`, `/muse-crm-audit`, ... — never shadow each other, and no mode is unreachable because another skill claimed the bare name.
+- **413 `<skill>-<mode>` commands**: one generated command per routable `references/<mode>.md`, derived from the same source the secretary dispatch directory is generated from. The skill prefix makes every name unique and self-describing, so modes that repeat across departments — **39 skills ship an `audit` mode**, each reachable as `/muse-git-audit`, `/muse-webdev-audit`, `/muse-design-audit`, `/muse-crm-audit`, ... — never shadow each other, and no mode is unreachable because another skill claimed the bare name.
 - **Mode routing by argument**: modes without an alias are passed as an argument — `/muse-design uikit`, `/muse-design ux`, `/muse-refactor perf`, `/muse-database index`.
 - **10 mode aliases**: `/carousel` (muse-smm), `/funnel` (muse-webdev), `/obsidian` (muse-ops), `/wrangler` (muse-devops), `/pr` (muse-growth), `/aso` (muse-mobile), `/delight` (muse-animate), `/podcast` (muse-content), `/aeo` (muse-seo), `/dispatch` (muse-secretary).
 

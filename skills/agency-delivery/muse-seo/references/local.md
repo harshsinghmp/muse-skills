@@ -23,6 +23,10 @@ Local plan: GBP optimization spec (categories, services, description, photos, po
 7. Track maps rankings separately from organic (different SERP, different levers).
 8. Score visibility 0-100: NAP exact-match audit, citation triage, per-section completeness; emit top-5 quick wins and a 90-day plan.
 9. Review vigilance + cross-platform NAP: flag any 3-week review gap as ranking risk, treat 2+ fake-pattern matches (same-day bursts, single-review accounts, geo inconsistencies, copy-paste text, unmotivated volume spikes) as suspect, and verify NAP on Maps/SERP plus Bing/Apple/OSM listings — not just the top citation set.
+10. **Multi-location chains, sparse-SERP guard & rank-grid SVG**:
+    - Chains with >5 locations: build the full profile snapshot table first, then deep-dive 1–3 priority locations (weakest profiles in highest-value markets).
+    - Always read a missing Maps grid rank alongside that point's `resultsCount`: a full result set means outranked; a near-empty set means a sparse SERP, not invisibility. Never recommend review gating, fake reviews, or keyword-stuffed business names.
+    - When presenting local grid checks (manual or Tier 2), emit an inline SVG grid (north up, fixed 1–3 green / 3–5 lime / 5–7 yellow / 7–10 orange / 10–15 red / 15–20 dark red / not-found slate scale, double-ring storefront marker) **plus** a plain-text `figcaption` listing every cell value in reading order.
 
 ## Quality gate
 
