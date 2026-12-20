@@ -1450,7 +1450,7 @@ export function detectStackSignals(
   headers: Record<string, string>,
   html: string,
   sitemapsFound: string[] = [],
-  baseUrl = "",
+  _baseUrl = "",
 ): { stackDetected: string[]; stackHints: string[] } {
   const stack = new Set<string>();
   const hints: string[] = [];
@@ -1564,9 +1564,10 @@ export function detectStackSignals(
       "WordPress detected: manage canonicals, robots, and Product/Article JSON-LD via one SEO plugin (avoid duplicate schema graphs from overlapping plugins).",
     );
   }
-  if (stack.has("rails") || stack.has("django") || stack.has("laravel")) {
+  const mvcFrameworks = (["rails", "django", "laravel"] as const).filter((fw) => stack.has(fw));
+  if (mvcFrameworks.length > 0) {
     hints.push(
-      `Backend MVC (${baseUrl ? "server-rendered" : "template"}) detected: emit canonical, meta description, hreflang, and JSON-LD (@graph with \\u003c escaping) directly in base layout templates.`,
+      `Backend MVC (${mvcFrameworks.join(", ")}) detected: emit canonical, meta description, hreflang, and JSON-LD (@graph with \\u003c escaping) directly in base layout templates.`,
     );
   }
 

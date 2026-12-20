@@ -953,9 +953,9 @@ Disallow: /
       "wordpress",
     ]);
     expect(detectStackSignals({}, '<div id="root"></div>').stackDetected).toEqual(["react-spa"]);
-    expect(detectStackSignals({ "x-csrftoken": "t" }, "<input name='csrfmiddlewaretoken'>").stackDetected).toEqual([
-      "django",
-    ]);
+    const djangoDetect = detectStackSignals({ "x-csrftoken": "t" }, "<input name='csrfmiddlewaretoken'>");
+    expect(djangoDetect.stackDetected).toEqual(["django"]);
+    expect(djangoDetect.stackHints.some((h) => h.includes("Backend MVC (django) detected"))).toBe(true);
 
     // Regression: MIME types ("image/png"), prose mentions ("webflow", "squarespace", "medusa store"),
     // and generic #app/#root on SSR/CMS pages must NOT emit false-positive stack tags.
