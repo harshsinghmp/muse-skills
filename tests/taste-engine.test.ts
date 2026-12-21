@@ -1,10 +1,16 @@
-import { afterEach, beforeEach, describe, expect, it } from "bun:test";
-import { promises as fs } from "node:fs";
+import { afterAll, afterEach, beforeEach, describe, expect, it } from "bun:test";
+import { promises as fs, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import * as path from "node:path";
 import { TasteEngine } from "../scripts/taste-engine.ts";
 
 describe("🧠 Native Agent Taste Engine", () => {
-  const tempStatePath = path.resolve(process.cwd(), ".agents/artifacts/scratch/test-taste-state.json");
+  const tempDir = mkdtempSync(path.join(tmpdir(), "muse-taste-engine-"));
+  const tempStatePath = path.join(tempDir, "test-taste-state.json");
+
+  afterAll(() => {
+    rmSync(tempDir, { recursive: true, force: true });
+  });
 
   beforeEach(async () => {
     try {

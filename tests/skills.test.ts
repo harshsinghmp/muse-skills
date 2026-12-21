@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -3381,4 +3381,30 @@ build/
       fs.rmSync(tempDir, { recursive: true, force: true });
     }
   });
+});
+
+function snapshotAgentsEntries(root: string): Set<string> {
+  const agentsDir = path.join(root, ".agents");
+  if (!fs.existsSync(agentsDir)) return new Set();
+  const entries = new Set<string>();
+  const walk = (dir: string) => {
+    entries.add(path.relative(root, dir));
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else entries.add(path.relative(root, full));
+    }
+  };
+  walk(agentsDir);
+  return entries;
+}
+
+let agentsBefore: Set<string>;
+beforeAll(() => {
+  agentsBefore = snapshotAgentsEntries(REPO_ROOT);
+});
+
+afterAll(() => {
+  const added = [...snapshotAgentsEntries(REPO_ROOT)].filter((entry) => !agentsBefore.has(entry));
+  expect(added, `tests/skills.test.ts must not write inside REPO_ROOT/.agents/: ${added.join(", ")}`).toEqual([]);
 });
