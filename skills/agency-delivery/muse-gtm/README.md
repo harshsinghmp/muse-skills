@@ -47,4 +47,4 @@ Research these ten target accounts and score the leads against our ICP.
 
 ## License
 
-[MITNC-1.0](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

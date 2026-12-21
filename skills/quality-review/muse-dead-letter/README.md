@@ -1,6 +1,6 @@
 # dead-letter Skill
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg?style=for-the-badge)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=for-the-badge)](../../../LICENSE)
 [![Type: Agent Skill](https://img.shields.io/badge/Type-Agent%20Skill-blue.svg?style=for-the-badge)](#)
 [![Triggers: /dead-letter](https://img.shields.io/badge/Triggers-%2Fdead--letter%20%7C%20%2Fdl-red.svg?style=for-the-badge)](#)
 

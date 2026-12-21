@@ -222,7 +222,8 @@ muse-skills/
 │
 ├── CHANGELOG.md                    # Canonical semantic version changelog
 ├── CONTRIBUTING.md                 # Meaningful Git Commit Protocol
-├── LICENSE                         # MIT + NO CLAUDE License (MITNC-1.0)
+├── LICENSE                         # Apache License, Version 2.0
+├── NOTICE                          # Attribution notice (Muse Skills + MuseMemory)
 ├── llms.txt                        # Machine-readable LLM documentation index
 ├── package.json                    # Package metadata & keywords
 ├── README.md                       # Main repository overview

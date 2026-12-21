@@ -81,4 +81,4 @@ Users bring their own credentials on their own systems; this repository ships no
 
 ## License
 
-[MITNC-1.0](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

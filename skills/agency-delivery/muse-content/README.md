@@ -48,4 +48,4 @@ Record a podcast episode outline with broadcast engineering standards, or run a 
 
 ## License
 
-[MITNC-1.0](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

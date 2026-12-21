@@ -6,7 +6,7 @@ argument-hint: "[tracking|dashboards|attribution|reporting|cro|events|attributio
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: LicenseRef-MITNC-1.0
+license: Apache-2.0
 platforms: [macos, linux, windows]
 category: agency-delivery
 metadata:
