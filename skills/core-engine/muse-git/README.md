@@ -1,7 +1,7 @@
 # 🐙 Git Skill — Autonomous End-to-End Release & GitHub Lifecycle Engine
 
 [![Version](https://img.shields.io/badge/version-1.4.2-blue.svg)](package.json)
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](../../../LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](../../../LICENSE)
 [![Platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey.svg)](#)
 
 > **Autonomous, vendor-neutral Git and GitHub release orchestrator.** Replaces fragmented, manual scripts with a deterministic 11-phase pipeline: 9-tier anti-slop issue triage, strict 4-phase branching, automated doc sync, GitHub SEO tuning, production release cuts, and branch cleanup.
@@ -100,4 +100,4 @@ Scoped shortcuts (see `SKILL.md` Modes table): `triage`, `branch`, `pr`, `releas
 
 ## 📜 License
 
-MIT + NO CLAUDE License (MITNC-1.0), source-available. Free to use under MIT-style terms for everyone except Anthropic, PBC (see [LICENSE](../../../LICENSE)).
+Apache License 2.0 (see [LICENSE](../../../LICENSE) and [NOTICE](../../../NOTICE)). Please retain attribution and link back to [Muse Skills](https://github.com/harshsinghmp/muse-skills) and [MuseMemory](https://github.com/harshsinghmp/musememory).

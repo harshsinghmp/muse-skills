@@ -46,4 +46,4 @@ QA the release candidate and give me a Block-or-Ship verdict.
 
 ## License
 
-[MITNC-1.0](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

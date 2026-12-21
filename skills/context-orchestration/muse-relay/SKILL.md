@@ -6,7 +6,7 @@ argument-hint: "[ambient-handoff|resumption-protocol|audit]"
 user-invocable: true
 version: 3.0.0
 author: Harsh Singh
-license: LicenseRef-MITNC-1.0
+license: Apache-2.0
 platforms: [macos, linux, windows]
 category: context-orchestration
 metadata:

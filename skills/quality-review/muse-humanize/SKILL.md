@@ -6,7 +6,7 @@ argument-hint: "humanize text, remove AI patterns, polish prose"
 user-invocable: true
 version: 3.0.0
 author: Harsh Singh
-license: LicenseRef-MITNC-1.0
+license: Apache-2.0
 platforms: [macos, linux, windows]
 category: quality-review
 metadata:

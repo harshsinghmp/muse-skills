@@ -6,7 +6,7 @@
 
 **Production-grade skills for AI coding agents. Turn any coding assistant into an autonomous senior engineering team and full-service digital agency with persistent context, automated verification gates, and zero external dependencies.**
 
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg?style=for-the-badge)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=for-the-badge)](LICENSE)
 [![Version](https://img.shields.io/badge/Version-9.2.0-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
 [![Skills Count](https://img.shields.io/badge/Skills-46%20Available-purple.svg?style=for-the-badge)](#-complete-skill-catalog)
 [![Tests Passing](https://img.shields.io/badge/Tests-CI%20Green%20Required-brightgreen.svg?style=for-the-badge)](.github/workflows/ci.yml)
@@ -509,4 +509,6 @@ Contributions are welcome! Please review our [Contributing Guidelines](CONTRIBUT
 
 ## 📄 License
 
-Muse Skills is source-available software licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (MIT-style permissive terms for everyone except Anthropic, PBC).
+Muse Skills is open-source software licensed under the [Apache License, Version 2.0](LICENSE) with an accompanying [NOTICE](NOTICE) file.
+
+If you or an automated/AI coding agent copy, fork, or redistribute files from this repository, retain both [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE) per Apache-2.0 Section 4(d) and please broadcast attribution with a link back on your front/main page or primary README to both [Muse Skills](https://github.com/harshsinghmp/muse-skills) and [MuseMemory](https://github.com/harshsinghmp/musememory).

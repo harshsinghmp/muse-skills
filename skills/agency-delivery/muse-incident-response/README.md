@@ -39,4 +39,4 @@ Draft the status page update for this SEV-1 outage.
 
 ## License
 
-[MITNC-1.0](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

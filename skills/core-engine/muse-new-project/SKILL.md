@@ -6,7 +6,7 @@ argument-hint: "[scaffold|new-project|Agent-Engine|DOX-Engine|client-onboarding]
 user-invocable: true
 version: 3.0.0
 author: DOX Engine Provisioner
-license: LicenseRef-MITNC-1.0
+license: Apache-2.0
 platforms: [macos, linux, windows]
 category: core-engine
 metadata:
