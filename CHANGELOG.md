@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [10.0.0] - 2026-12-22
+
 ### Added
 
 - **Whole-department 2026 SEO/AEO upgrade & upstream watch** (`muse-seo`): expanded `muse-seo` from 8 to **11 stack-agnostic modes** by adding `ecommerce`, `international`, and `drift` (`references/{ecommerce,international,drift}.md`); refreshed all 8 existing modes for Dec 20, 2026 SEO/AEO standards (Dec 2–18 Core Update, Dec 8–9 Spam Update, Jan 2027 pre-announcement, GSC AI Query Groups/Impression Share, Bing AI Intents/Topics/Citation Share, C2PA credentials, ChatGPT Business Hub, competitor review mining, money pages, free-tool selector, local rank-grid SVG, zero-hallucination contact discovery, 4-rung copy-cleaning ladder, and the 3-tier cost gate with optional self-hosted `every-app/open-seo` and `karust/openserp`). Upgraded `scripts/aeo-audit.ts` with Bun native `HTMLRewriter`, bounded concurrency, `--fast`, passive multi-stack detection, universal issue taxonomy, early-stop `429` protection, and agentic-discovery checks; added `data/algorithm-updates.json`, `scripts/seo-drift.ts`, `scripts/seo-report.ts` (offline `<80 KB` HTML client report), `upstream-lock.json`, `scripts/seo-upstream-sync.ts`, and `.github/workflows/seo-upstream-watch.yml` (daily SHA check + weekly Monday digest issue; never auto-merges remote prompts). ([#578](https://github.com/harshsinghmp/muse-skills/pull/578))
@@ -25,6 +27,8 @@ All notable changes to this project are documented in this file.
 - **Stack-fingerprint false-positive elimination** (`muse-seo`): tightened `magento`, `medusa`, `webflow`, `squarespace`, `wix`, and `wordpress` (`/wp-includes/`) detectors in `detectStackSignals` to require concrete header, asset, or meta markers; scoped generic `#root`/`#app` SPA fallback to pages without an identified app, CMS, or MVC stack while preserving CDN tags; and matched both quoted and unquoted `Link rel=ucp` tokens. ([#579](https://github.com/harshsinghmp/muse-skills/pull/579))
 - **Sitemap XML decoding, INR pricing, and `429` backoff** (`muse-seo`): added single-pass `decodeXmlEntities` with CDATA unwrapping for sitemap and `robots.txt` URLs; extended `pricesInRawHtml` to match INR, `₹`, and `Rs.` prices without capturing trailing sentence periods; and added per-host pacing, `Retry-After`-aware exponential `429` backoff (capped at 5s), and cached homepage/pricing response reuse during crawl sampling. ([#577](https://github.com/harshsinghmp/muse-skills/pull/577))
 - **Registry propagation tolerance** (`scripts/check-deps.ts`): blocking dependency updates are probed with bounded retry/backoff against the advertised tarball before failing, so metadata published ahead of its tarball (as with `bun-types` 1.5.0 during the v9.2.0 cut) is reported as a non-blocking propagation warning instead of failing CI or `release:cut`. ([#575](https://github.com/harshsinghmp/muse-skills/pull/575))
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v9.2.0...v10.0.0
 
 ## [9.2.0] - 2026-12-18
 

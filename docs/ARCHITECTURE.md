@@ -20,7 +20,7 @@ All skills follow a dual-layer architecture:
 | **CLI & Registry** | `npx skills` / `skills.sh` | Global repository discovery & tree installation |
 | **Scaffolding Tooling** | TypeScript / Bun | Strict-mode project OS generation (`new-project.ts`) |
 | **Validation Suite** | Bash & Node.js | Memory file assertion & JSON schema validation |
-| **Version Control** | Git + Meaningful Commit Protocol | Semantic versioning (`v9.2.0`) with structured changelog |
+| **Version Control** | Git + Meaningful Commit Protocol | Semantic versioning (`v10.0.0`) with structured changelog |
 
 ---
 
