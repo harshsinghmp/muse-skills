@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-21T21:39:57.512Z",
-  "head": "bd2be37bcdab815812b8cf96bbd8d5cfbcbce4d0",
+  "updatedAt": "2026-12-21T21:44:04.978Z",
+  "head": "9ea1398ac188dda512b7ad054f43d4b67e84b02c",
   "watermark": {
     "point": 296,
     "commit": "bd2be37bcdab815812b8cf96bbd8d5cfbcbce4d0",
     "date": "2026-12-21T21:39:57.513Z",
-    "releaseTag": "v9.2.0"
+    "releaseTag": "v10.0.0"
   },
   "agentWatermark": {
     "point": 231,
@@ -13802,8 +13802,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.0.0",
       "createdAt": "2026-12-20T19:45:54.762Z"
     },
     {
@@ -13856,8 +13856,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.0.0",
       "createdAt": "2026-12-20T19:45:54.763Z"
     },
     {
@@ -13894,8 +13894,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.0.0",
       "createdAt": "2026-12-20T19:45:54.763Z"
     },
     {
@@ -13963,8 +13963,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.0.0",
       "createdAt": "2026-12-20T19:45:54.763Z"
     },
     {
@@ -13999,8 +13999,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.0.0",
       "createdAt": "2026-12-20T19:45:54.763Z"
     },
     {
@@ -14037,8 +14037,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.0.0",
       "createdAt": "2026-12-20T19:45:54.763Z"
     },
     {
@@ -14074,8 +14074,8 @@
           "evidence": "phrase \"agents context\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.0.0",
       "createdAt": "2026-12-21T05:25:08.700Z"
     },
     {
@@ -14109,8 +14109,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.0.0",
       "createdAt": "2026-12-21T19:42:58.532Z"
     },
     {
@@ -14146,8 +14146,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.0.0",
       "createdAt": "2026-12-21T19:42:58.533Z"
     },
     {
@@ -14183,8 +14183,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.0.0",
       "createdAt": "2026-12-21T19:42:58.533Z"
     },
     {
@@ -14220,8 +14220,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.0.0",
       "createdAt": "2026-12-21T19:42:58.533Z"
     },
     {
@@ -14257,8 +14257,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.0.0",
       "createdAt": "2026-12-21T19:42:58.533Z"
     },
     {
@@ -14386,8 +14386,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.0.0",
       "createdAt": "2026-12-21T19:42:58.533Z"
     },
     {
@@ -14423,8 +14423,8 @@
           "evidence": "phrase \"agents context\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.0.0",
       "createdAt": "2026-12-21T19:42:58.533Z"
     },
     {
@@ -14460,8 +14460,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.0.0",
       "createdAt": "2026-12-21T19:42:58.533Z"
     },
     {
@@ -14587,8 +14587,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.0.0",
       "createdAt": "2026-12-21T21:39:48.936Z"
     }
   ]

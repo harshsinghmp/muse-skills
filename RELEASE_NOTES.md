@@ -1,3 +1,76 @@
+# 🏛️ Muse Skills v10.0.0 — Apache-2.0 with NOTICE, 11-Mode SEO/AEO, and Clean Test Isolation
+
+> **Major release: breaking license transition to verbatim Apache License 2.0 with root `NOTICE` attributing Muse Skills and MuseMemory, a whole-department Dec 2026 upgrade to `muse-seo` (8 → 11 stack-agnostic modes + zero-cost AEO workflow + upstream watch), docs-ledger resilience, unique priorities across all 46 skills, and parallel test-isolation hardening.** 1,053 automated tests across 90 files. 46 production-grade skills. 469 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## ⚠️ Breaking Change — Licensing
+
+- **Apache License 2.0 with `NOTICE`**: All repository code, skills, and documentation now ship under verbatim official [Apache License, Version 2.0](LICENSE) (`sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`), accompanied by a root [`NOTICE`](NOTICE) file attributing both [Muse Skills](https://github.com/harshsinghmp/muse-skills) and [MuseMemory](https://github.com/harshsinghmp/musememory) with Apache-2.0 Section 4(d) retention guidance and a front/main-page link-back attribution request by @harshsinghmp in #596. *(Supersedes the pre-release interim `MITNC-1.0` migration in #591; prior releases up through `v9.2.0` remain historically under MIT.)*
+- `package.json` declares `"license": "Apache-2.0"`, all 46 `SKILL.md` manifests declare `license: Apache-2.0`, `skills/design-interface/muse-refactor/LICENSE` preserves its *Refactoring UI* attribution note, and `muse-updateagents/templates/` stays free of repo-owner slugs so generated client projects never leak upstream repository metadata.
+
+---
+
+## ✨ Highlights
+
+### 🔎 Whole-department 2026 SEO/AEO (`muse-seo`)
+- Expanded `muse-seo` from 8 to **11 stack-agnostic modes** (`ecommerce`, `international`, `drift` added), refreshed all 8 existing modes for December 2026 standards, and added a 3-tier cost gate (Tier 0 free local Bun tooling → Tier 1 optional BYO self-hosted `open-seo`/`openserp` → Tier 2 strictly gated DataForSEO) by @harshsinghmp in #578.
+- Added harness-independent zero-cost `scripts/aeo-workflow.ts` (`openaeo` + calibrated `oneglanse` scoring), DNS-pinned SSRF-safe `--live` audits, Bun native `HTMLRewriter`, `scripts/seo-drift.ts`, offline HTML `scripts/seo-report.ts`, `upstream-lock.json`, and weekly `.github/workflows/seo-upstream-watch.yml` by @harshsinghmp in #576, #578.
+- Fixed XML/CDATA decoding, INR/`₹`/`Rs.` pricing capture, `429` backoff, seven `detectStackSignals` false positives, unquoted `Link rel=ucp`, and MVC framework naming in advisory hints by @harshsinghmp in #577, #579, #580.
+
+### 📚 Docs-ledger resilience & architecture alignment
+- `updatedocs.ts` now preserves `.agents/context/*`-backed `agent` coverage when `.agents/context/` is absent (CI/clean worktrees) and requires at least one `.md`/`.mdx`/`.txt` file before treating a local directory as populated by @harshsinghmp in #582, #592.
+- Audited and synced `docs/ARCHITECTURE.md`, `CONTRIBUTING.md`, `muse-seo/README.md`, `llms.txt`, `CHANGELOG.md`, and `.docs-ledger.json` through `DP-0296` by @harshsinghmp in #581, #583, #584, #586, #594, #597.
+
+### 🧪 Test isolation, unique priorities & CI reliability
+- Added a `beforeAll`/`afterAll` `REPO_ROOT/.agents/` clean-tree guard to `tests/skills.test.ts` and isolated all four tests that wrote inside `REPO_ROOT/.agents/` (`token-ledger`, `hardening`, `taste-engine`, `wave23-terrain-sovereignty`) into disposable `os.tmpdir()` sandboxes by @harshsinghmp in #593, #595.
+- Resolved both duplicate `metadata.priority` collisions (`muse-telegram: 41 → 49`, `muse-obliterate: 21 → 48`; all 46 priorities unique), replaced the flaky `<500ms` SEO parser cap with a linear-scaling assertion, cleared the last Biome warning, updated `muse-new-project` `13-asset → 14-asset`, and added bounded retry/backoff for npm metadata-ahead-of-tarball delays in `check-deps.ts` by @harshsinghmp in #575, #585, #587, #588, #589, #590.
+
+---
+
+## 🛠️ What's Changed
+
+### ⚠️ Breaking Changes
+- Migrate repository license to verbatim Apache License 2.0 with root `NOTICE` attributing Muse Skills and MuseMemory (supersedes interim `MITNC-1.0` from #591) by @harshsinghmp in #596
+
+### ✨ Features
+- Expand `muse-seo` to 11 stack-agnostic modes with Dec 2026 standards, `HTMLRewriter`, drift/report CLIs, upstream watch, and 3-tier cost gate by @harshsinghmp in #578
+- Add zero-cost harness-independent `aeo-workflow.ts` (`openaeo` + `oneglanse`) and SSRF-safe `--live` auditing by @harshsinghmp in #576
+
+### 🐛 Fixes
+- Preserve `.agents/context/*`-backed coverage in `updatedocs.ts` when absent or lacking doc files by @harshsinghmp in #582, #592
+- Decode sitemap XML/CDATA, match INR/`₹`/`Rs.` pricing, add `429` backoff, tighten `detectStackSignals`, and name matched MVC frameworks in `muse-seo` by @harshsinghmp in #577, #579, #580
+- Tolerate npm metadata-ahead-of-tarball propagation delays with retry/backoff in `check-deps.ts` by @harshsinghmp in #575
+- Assign unique `metadata.priority` values to `muse-telegram` (49) and `muse-obliterate` (48) by @harshsinghmp in #588, #590
+- Isolate `token-ledger`, `hardening`, `taste-engine`, and `wave23-terrain-sovereignty` tests in `os.tmpdir()` and enforce a `REPO_ROOT/.agents/` clean-tree guard by @harshsinghmp in #593, #595
+- Replace brittle `<500ms` SEO parser test cap with linear-scaling check, clear Biome warning in `clean-system-cache.test.ts`, and fix `muse-new-project` `14-asset` label by @harshsinghmp in #585, #587, #589
+
+### 📚 Documentation
+- Sync `docs/ARCHITECTURE.md`, `CONTRIBUTING.md`, `muse-seo/README.md`, `llms.txt`, `CHANGELOG.md`, and `.docs-ledger.json` through `DP-0296` by @harshsinghmp in #581, #583, #584, #586, #594, #597
+
+---
+
+## 📊 Verification
+
+| Metric | v9.2.0 | v10.0.0 |
+|:---|:---|:---|
+| Automated Tests | 1,026 | **1,053** |
+| Test Files | 89 | **90** |
+| Slash Commands per Harness | 466 | **469** |
+| License | MIT | **Apache-2.0 + NOTICE** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v9.2.0...v10.0.0
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+---
+
 # 🏛️ Muse Skills v9.2.0 — Evidence-First Design, Modern CLI Chains, and Hardened Cleanup
 
 > **Minor release: Muse Design adds evidence-first contracts and two routed modes, the DOX templates and generated projects adopt rga/fd/eza-lsd CLI chains, and obliterate's removal playbooks get sharper.** 1,026 automated tests across 89 files. 46 production-grade skills. 466 slash commands per harness. Zero failures. Zero credential leaks.
