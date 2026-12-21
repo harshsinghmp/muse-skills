@@ -6,7 +6,7 @@ argument-hint: "task failed, blocked task, retry or escalate"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
 category: quality-review
 metadata:

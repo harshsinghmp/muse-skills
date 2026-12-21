@@ -1,0 +1,30 @@
+Muse Skills
+Copyright 2026 Harsh Singh
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Source Repositories & Attribution
+---------------------------------
+Primary repository:
+  Muse Skills — https://github.com/harshsinghmp/muse-skills
+
+Companion memory repository:
+  MuseMemory — https://github.com/harshsinghmp/musememory
+
+Notice for Redistributors, Forks, and AI Agents
+-----------------------------------------------
+Under Section 4(d) of the Apache License, Version 2.0, any copy, fork,
+redistribution, or derivative work that includes files from this repository
+(including copies made by automated or AI coding agents) must retain a readable
+copy of this NOTICE file and the accompanying LICENSE file.
+
+Attribution request: when republishing, embedding, or shipping project files
+derived from Muse Skills, please credit both Muse Skills
+(https://github.com/harshsinghmp/muse-skills) and MuseMemory
+(https://github.com/harshsinghmp/musememory) with a visible link back on your
+project's front/main page or primary README.
+
+Third-Party Inspirations & Credits
+----------------------------------
+Prior-art inspirations and third-party attributions are documented in CREDITS.md.
+See skills/design-interface/muse-refactor/LICENSE for the Refactoring UI attribution note.

@@ -45,4 +45,4 @@ Deploy our API to Cloudflare Workers with Pages frontend, strict SSL, and Zero T
 
 ## License
 
-[MIT](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

@@ -6,7 +6,7 @@ argument-hint: "onboard project, record decision, verify claims, project brief"
 user-invocable: true
 version: 3.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
 category: context-orchestration
 metadata:

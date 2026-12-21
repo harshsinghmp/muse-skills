@@ -32,6 +32,7 @@ Content plan: keyword universe with intent and difficulty, topic clusters mapped
 16. Prose rules for every brief and reviewed draft: ban `easy` / `simple` / `quick` (replace with the concrete fact: "one command", "default settings") and cut filler (`very`, `just`, `really`); page headings in sentence case with descriptive subheadings (reader guesses section content from the heading alone); every page opens with a one-paragraph TL;DR and every major section with a summary sentence; keep paragraphs to 2–4 sentences on one idea.
 17. Numbers over adjectives: replace weasel words (`significantly`, `many`, `often`, `typically`) with a specific cited figure; no vague quantifiers (`near-zero`, `sub-second`, `most requests`) without the figure and its source — quotable stat-blocks are what AI engines cite.
 18. First-use definitions: spell out every acronym on first use and define every term the first time it appears (link to its conceptual page); active voice with direct `you` address; imperative for steps.
+19. **Query Fan-Out & Claim-Evidence-Source Blocks**: AI Overviews, AI Mode, and answer engines split complex prompts into sub-queries ("query fan-out"). Brief every pillar page to answer the core query plus its top 4–6 related sub-questions with explicit `Claim → Evidence → Dated Source` grounding so retrieval agents can verify and cite passages directly.
 
 ## Quality gate
 
@@ -49,6 +50,14 @@ Content plan: keyword universe with intent and difficulty, topic clusters mapped
 - [ ] No banned words (`easy` / `simple` / `quick`) or filler (`very` / `just` / `really`) in briefs or reviewed drafts.
 - [ ] Headings sentence case and descriptive; page opens with a TL;DR, sections with summary sentences.
 - [ ] Every quantitative claim carries a specific cited figure, not a weasel word or vague quantifier.
+
+## Agency Strategy Playbooks (Stack-Agnostic, Tier 0–2 Compliant)
+
+- **Competitor review mining**: Mine 1–3★ complaints across G2 `dislikes` (SaaS), Google Maps/Yelp (local), App Store/Play (mobile), and Reddit (any niche). Strip all personal names/PII, cluster recurring pain points, verify the client's product actually solves each gap, and convert validated pains into comparison sections, FAQs, and copy angles.
+- **Money-page taxonomy & brand-hijack audit**: Prioritize the 4 highest-converting commercial page families — `<competitor> alternatives`, `X vs Y`, `<competitor> pricing` (fair, sourced, dated), and `<category> for <who>` — plus a **"Who's using your name"** audit checking who ranks for `<brand> alternatives` / `<brand> pricing`.
+- **Free-tool ("engineering as marketing") selector**: Evaluate calculators, checkers, converters, generators, or templates by product fit, real demand, and whether page one is **open** (weak/plain tools) vs **crowded** (major calculator hubs). Spec inputs, outputs, and product tie-in before building.
+- **GSC cannibalization check (free Tier 0)**: Pull `["query","page"]` from Google Search Console (CSV or Tier 1 self-hosted OpenSEO) to detect one query splitting impressions/clicks across multiple URLs before adding new content.
+- **Scaled-content spam gate (Dec 2026 Spam Update)** & **Video GEO**: Refuse briefs without genuine information gain or primary evidence (never mass-produce AI rewrites); for video-heavy SERPs, brief companion YouTube videos with **manual captions** and timestamped chapters for AI citations.
 
 ## Routing
 

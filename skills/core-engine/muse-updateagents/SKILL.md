@@ -6,7 +6,7 @@ argument-hint: "[sync|audit|sanitize|scaffold|promote|docs-backlog|hygiene]"
 user-invocable: true
 version: 3.0.0
 author: Agency Council
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
 category: core-engine
 metadata:

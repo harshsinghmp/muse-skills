@@ -41,4 +41,4 @@ Build a React Native inventory app with offline barcode scanning.
 
 ## License
 
-[MIT](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

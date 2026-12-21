@@ -6,12 +6,12 @@ argument-hint: "[audit|verify|remove]"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [linux, macos]
 category: reflection-maintenance
 metadata:
   category: reflection-maintenance
-  priority: 21
+  priority: 48
   aliases: ["nuke","purge-app","remove-completely","uninstall-everything","obliterate"]
   suggested_skills: ["muse-clean-system-cache","muse-audit","muse-devops","muse-periodic-retreat"]
   hermes:

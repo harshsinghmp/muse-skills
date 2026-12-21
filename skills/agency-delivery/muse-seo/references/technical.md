@@ -26,18 +26,25 @@ Technical findings doc: crawl report, index-coverage issues with causes, canonic
 10. Hreflang seven-check order: valid language-region codes, self-referencing tags, return tags present, canonical alignment, one URL per locale, x-default set, no conflicting signals.
 11. Sitemap health: lastmod staleness and fake-date detection, canonical-only URLs, no conflicts with robots/noindex/canonical.
 12. Redirects: flatten chains to single-hop, verify each target live, log every mapping, snapshot pre-change state with rollback behind an approval gate.
-13. Robots bot-split + IndexNow: check training vs search bots separately (GPTBot blocks training only, OAI-SearchBot governs ChatGPT Search citability; Google-Extended blocks training/grounding only, Googlebot governs Search/AI-Overview eligibility) — never infer one from the other; ping IndexNow for fast non-Google indexing where supported.
+13. Robots bot-split, `Content-Signal` & IndexNow: separate training vs. retrieval vs. user-triggered bots — OpenAI (`GPTBot` training vs. `OAI-SearchBot` search vs. `ChatGPT-User` live fetch), Anthropic (`ClaudeBot` training vs. `Claude-SearchBot` search vs. `Claude-User` live fetch; `Claude-Web`/`anthropic-ai` are legacy), Perplexity (`PerplexityBot` search vs. `Perplexity-User` live fetch), Google (`Google-Extended` controls Gemini app / Vertex grounding & training ONLY — Google Search AI Overviews & AI Mode depend on `Googlebot`, `max-snippet`/`data-nosnippet`/`nosnippet`, and Search Console Generative AI controls). Note that `ChatGPT-User` and `Perplexity-User` may bypass `robots.txt` (enforce WAF/CDN rules if blocking is required). Emit Cloudflare/IETF `Content-Signal: search=yes, ai-input=yes, ai-train=no` declarations where supported, and ping IndexNow for fast Bing/Copilot discovery (monitor Bing Webmaster Tools AI Performance report).
 14. i18n edge cases (source: marketingskills `seo-audit` SKILL.md): Next.js `alternates.languages` can miss the self-reference — verify the self-ref tag explicitly; full-hreflang sitemaps hit the 50MB bottleneck around 2–5K URLs (split sitemaps before that); Bing supplements hreflang with `<html lang>` — keep it correct; thin-locale policy: never create a locale you cannot make genuinely helpful.
 15. Deliver IA as artifacts, not advice (source: marketingskills `site-architecture` SKILL.md): an ASCII tree of the proposed structure, a Mermaid nav-zone sitemap, a URL-pattern table (incl. `/compare/`, `/alternatives/` conventions), breadcrumb↔URL alignment check, hub-and-spoke internal linking at 5–10 links per 1k words.
 16. **Crawler URL Safety & Anti-SSRF Defense**:
-    - When executing automated site audits and link extraction, enforce strict IP and protocol allowlists to prevent Server-Side Request Forgery (SSRF) and private cloud boundary leakage:
-      - Refuse RFC 1918 private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), loopback (`127.0.0.1`), link-local metadata (`169.254.169.254`), and RFC 6598 carrier-grade NAT space (`100.64.0.0/10`).
+    - When executing automated site audits (`aeo-audit.ts --live`) and link extraction, enforce strict IP and protocol allowlists plus manual redirect re-validation and bounded response reads to prevent Server-Side Request Forgery (SSRF), memory exhaustion, and private cloud boundary leakage:
+      - Refuse RFC 1918 private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`), loopback (`127.0.0.1` / `::1`), link-local metadata (`169.254.169.254`), and RFC 6598 carrier-grade NAT space (`100.64.0.0/10`), plus IPv6 ULA/link-local and IPv4-mapped IPv6 addresses.
       - Sanitize all crawl cache paths against directory traversal attempts (`../`), and validate outbound HTTP proxy endpoints before dispatch.
 
 17. **Trailing-Slash Normalization & BreadcrumbList Schema**:
     - Enforce strict trailing-slash consistency across sitemaps, internal links, and canonical tags to eliminate split link equity and duplicate content penalties.
     - Audit directory URLs with `bun skills/agency-delivery/muse-seo/scripts/breadcrumb-schema.ts --audit <file>` and normalize incoming links via `--normalize`.
     - Automatically provision Schema.org `BreadcrumbList` JSON-LD mirroring the URL path hierarchy (`bun skills/agency-delivery/muse-seo/scripts/breadcrumb-schema.ts --breadcrumb <url>`).
+
+18. **Universal Issue Taxonomy, Multi-Stack Hints & Agentic Discovery (`aeo-audit.ts --live`)**:
+    - Separate genuine site defects (`server-error`, `broken-page`, `canonical-mismatch`, `noindex-page`, `duplicate-title`, `duplicate-meta-description`, `missing-h1`, `javascript-rendering-suspected`) from access friction (`blocked-page` `403`/challenge, `rate-limited-page` `429`, `crawl-rate-limited` early-stop guard) — never report blocked or rate-limited URLs as broken.
+    - Passive `stackDetected[]` detection attaches framework-specific hints only (Next.js/Nuxt/Astro/SvelteKit/Remix, React/Vue SPAs, Rails/Django/Laravel, WordPress/WooCommerce/Webflow/Framer/Wix/Ghost, Shopify/Magento/Medusa, Cloudflare/Vercel/Netlify/Fastly) while keeping all audit checks universal.
+    - Check agentic-discovery signals: `/.well-known/ucp` (Universal Commerce Protocol), `sitemap_agentic_discovery.xml`, `/llms.txt` (advisory), WebMCP hints, and markdown-for-agents negotiation (`Vary: Accept` + `text/markdown`).
+    - Use server-log analysis (`OAI-SearchBot|ChatGPT-User|PerplexityBot|Perplexity-User|Claude-SearchBot|Claude-User|Googlebot`) to measure verified real bot visits separately from spoofed UA checks.
+    - Domain migration / expired-domain DD: verify historical archive cleanliness, redirect parity (old → exact equivalent new URL), backlink/AI-citation inheritance, and rollback snapshot before DNS cutover.
 
 ## Quality gate
 
@@ -53,6 +60,7 @@ Technical findings doc: crawl report, index-coverage issues with causes, canonic
 - [ ] Redirects flattened, verified, logged, with rollback snapshot approved.
 - [ ] Trailing slash policy strictly consistent across canonicals, sitemaps, and internal links.
 - [ ] Schema.org BreadcrumbList JSON-LD validated on all deep pages.
+- [ ] Access friction (`403`/`429`/early-stop) reported separately from broken pages; agentic discovery (`ucp`, `llms.txt`, `Content-Signal`, `Vary: Accept`) and server-log bot activity checked when applicable.
 
 ## Render-verify via real browser (optional — dev-browser CLI, new tool, OSS, never assumed)
 

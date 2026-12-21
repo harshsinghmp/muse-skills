@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-20",
+  "note": "Official Google Search algorithm updates relevant to attribution & drift checks. Always exclude holiday weeks when comparing GSC traffic.",
+  "updates": [
+    {
+      "id": "2024-03-cwv-inp",
+      "date": "2024-03-12",
+      "type": "metric",
+      "name": "INP replaces FID in Core Web Vitals",
+      "impact": "Threshold INP <= 200ms replaces FID <= 100ms."
+    },
+    {
+      "id": "2026-05-faq-removal",
+      "date": "2026-05-07",
+      "endDate": "2026-08-31",
+      "type": "rich-result",
+      "name": "FAQ rich-result removal",
+      "impact": "May 7 removal for all sites (incl. gov/health), June Rich Results Test drop, August Search Console API retirement. Keep FAQPage only as semantic/AI extraction markup."
+    },
+    {
+      "id": "2026-11-chatgpt-business-hub",
+      "date": "2026-11-01",
+      "type": "ai-platform",
+      "name": "Businesses in ChatGPT (Business Hub beta)",
+      "impact": "Claimable brand profiles, identity verification, Shopify/9-field CSV product feeds, and Business Agents (US online stores/services)."
+    },
+    {
+      "id": "2026-12-core",
+      "date": "2026-12-02",
+      "endDate": "2026-12-18",
+      "type": "core",
+      "name": "December 2026 Broad Core Update",
+      "impact": "Global language-agnostic core update (announced Dec 16; #December2026CoreUpdate) improving relevance, complex queries, and personalization. Wait until Dec 25 for a clean post-update GSC week."
+    },
+    {
+      "id": "2026-12-spam",
+      "date": "2026-12-08",
+      "endDate": "2026-12-09",
+      "type": "spam",
+      "name": "December 2026 Spam Update",
+      "impact": "5th spam update of 2026; overlapped the December Core Update. Targets scaled AI content abuse and AI-Overview manipulation."
+    },
+    {
+      "id": "2027-01-core-preannounced",
+      "date": "2027-01-01",
+      "type": "core-preannounced",
+      "name": "January 2027 Core Update (pre-announced)",
+      "impact": "Pre-announced immediately after Dec 18 completion; leave a clean baseline snapshot before rollout begins."
+    }
+  ]
+}

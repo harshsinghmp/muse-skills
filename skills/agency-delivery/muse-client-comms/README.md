@@ -52,4 +52,4 @@ Scaffold a high-converting B2B proposal for Acme Global with 48h stop-the-clock 
 
 ## License
 
-[MIT](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

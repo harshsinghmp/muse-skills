@@ -2,7 +2,7 @@
 
 This document acknowledges and expresses gratitude to the open-source projects, thinkers, and software architects whose ideas, tools, and methodologies influenced features across the `muse-skills` ecosystem.
 
-All code within `muse-skills` is independently authored under the MIT License. Where specific design heuristics, architectural philosophies, or operational patterns were inspired by prior art, attribution is recognized below:
+All code within `muse-skills` is independently authored under the [Apache License, Version 2.0](LICENSE) (see [NOTICE](NOTICE)). When copying or redistributing files from this repository, retain `LICENSE` and `NOTICE` and please link back on your front/main page or README to both [Muse Skills](https://github.com/harshsinghmp/muse-skills) and [MuseMemory](https://github.com/harshsinghmp/musememory). Where specific design heuristics, architectural philosophies, or operational patterns were inspired by prior art, attribution is recognized below:
 
 ---
 

@@ -6,7 +6,7 @@ argument-hint: "[intake|research|pipeline|accounts-access|brief|ecommerce|offboa
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
 category: agency-delivery
 metadata:

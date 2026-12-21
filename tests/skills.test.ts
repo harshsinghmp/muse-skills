@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -842,13 +842,14 @@ describe("Invocation UX & conventions", () => {
     expect(content).toContain("Sliding Time-Window Budget & Circuit-Breaker");
     expect(content).toContain("Context Window Pruning & Compaction Invariant");
 
-    const scriptPath = "skills/agency-delivery/muse-accounts/scripts/token-ledger.ts";
-    const tempContextFile = path.join(REPO_ROOT, "tmp-test-context.json");
+    const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-accounts/scripts/token-ledger.ts");
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "token-ledger-test-"));
+    const tempContextFile = path.join(tempDir, "tmp-test-context.json");
     try {
       const recordRes = spawnSync(
         "bun",
         [scriptPath, "--record", "client-acme", "claude-3-7-sonnet", "100000", "20000", "Build Checkout API"],
-        { encoding: "utf8", cwd: REPO_ROOT },
+        { encoding: "utf8", cwd: tempDir },
       );
       expect(recordRes.status).toBe(0);
       expect(recordRes.stdout).toContain("Recorded AI Compute for Client: client-acme");
@@ -857,7 +858,7 @@ describe("Invocation UX & conventions", () => {
       // Test --check-budget CLI
       const budgetOkRes = spawnSync("bun", [scriptPath, "--check-budget", "client-acme", "10.00", "--json"], {
         encoding: "utf8",
-        cwd: REPO_ROOT,
+        cwd: tempDir,
       });
       expect(budgetOkRes.status).toBe(0);
       const budgetOk = JSON.parse(budgetOkRes.stdout);
@@ -866,7 +867,7 @@ describe("Invocation UX & conventions", () => {
 
       const budgetExceededRes = spawnSync("bun", [scriptPath, "--check-budget", "client-acme", "0.20", "--json"], {
         encoding: "utf8",
-        cwd: REPO_ROOT,
+        cwd: tempDir,
       });
       expect(budgetExceededRes.status).toBe(0);
       const budgetExceeded = JSON.parse(budgetExceededRes.stdout);
@@ -887,7 +888,7 @@ describe("Invocation UX & conventions", () => {
       const pruneRes = spawnSync(
         "bun",
         [scriptPath, "--prune-context", tempContextFile, "--max-tokens", "300", "--json"],
-        { encoding: "utf8", cwd: REPO_ROOT },
+        { encoding: "utf8", cwd: tempDir },
       );
       expect(pruneRes.status).toBe(0);
       const pruneData = JSON.parse(pruneRes.stdout);
@@ -909,7 +910,7 @@ describe("Invocation UX & conventions", () => {
       // Test --retainer-status CLI
       const retainerRes = spawnSync("bun", [scriptPath, "--retainer-status", "client-acme", "100.00", "--json"], {
         encoding: "utf8",
-        cwd: REPO_ROOT,
+        cwd: tempDir,
       });
       expect(retainerRes.status).toBe(0);
       const retainerData = JSON.parse(retainerRes.stdout);
@@ -917,12 +918,7 @@ describe("Invocation UX & conventions", () => {
       expect(retainerData.percentUsed).toBeDefined();
       expect(retainerData.monthlyAllowanceUsd).toBe(100);
     } finally {
-      if (fs.existsSync(path.join(REPO_ROOT, ".agents/context/token-ledger.json"))) {
-        fs.unlinkSync(path.join(REPO_ROOT, ".agents/context/token-ledger.json"));
-      }
-      if (fs.existsSync(tempContextFile)) {
-        fs.unlinkSync(tempContextFile);
-      }
+      fs.rmSync(tempDir, { recursive: true, force: true });
     }
   });
 
@@ -1370,7 +1366,13 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
 User-agent: Claude-Web
+Allow: /
+
+User-agent: Googlebot
 Allow: /
 
 User-agent: Google-Extended
@@ -3379,4 +3381,30 @@ build/
       fs.rmSync(tempDir, { recursive: true, force: true });
     }
   });
+});
+
+function snapshotAgentsEntries(root: string): Set<string> {
+  const agentsDir = path.join(root, ".agents");
+  if (!fs.existsSync(agentsDir)) return new Set();
+  const entries = new Set<string>();
+  const walk = (dir: string) => {
+    entries.add(path.relative(root, dir));
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else entries.add(path.relative(root, full));
+    }
+  };
+  walk(agentsDir);
+  return entries;
+}
+
+let agentsBefore: Set<string>;
+beforeAll(() => {
+  agentsBefore = snapshotAgentsEntries(REPO_ROOT);
+});
+
+afterAll(() => {
+  const added = [...snapshotAgentsEntries(REPO_ROOT)].filter((entry) => !agentsBefore.has(entry));
+  expect(added, `tests/skills.test.ts must not write inside REPO_ROOT/.agents/: ${added.join(", ")}`).toEqual([]);
 });

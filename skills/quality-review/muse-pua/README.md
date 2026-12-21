@@ -67,4 +67,4 @@ pua/
 
 ## 📄 License
 
-[MIT](../../../LICENSE) © [Harsh Singh](https://github.com/harshsinghmp)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE)) © [Harsh Singh](https://github.com/harshsinghmp)

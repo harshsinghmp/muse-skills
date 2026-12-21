@@ -1,6 +1,6 @@
 # ✍️ humanize
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=for-the-badge)](../../../LICENSE)
 [![Type: Agent Skill](https://img.shields.io/badge/Type-Agent%20Skill-blue.svg?style=for-the-badge)](#)
 [![Category: Quality & Review](https://img.shields.io/badge/Category-Quality%20%26%20Review-purple.svg?style=for-the-badge)](#)
 

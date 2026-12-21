@@ -873,6 +873,24 @@ export const CONCEPTS: Concept[] = [
   { department: "muse-seo", mode: "technical", boost: 10, tokens: ["staging domain", "canonical", "crawl"] },
   { department: "muse-seo", mode: "onpage", boost: 10, tokens: ["heading structure", "category page", "h1"] },
   {
+    department: "muse-seo",
+    mode: "ecommerce",
+    boost: 10,
+    tokens: ["ecommerce seo", "shopify seo", "product feed", "variant canonicals", "merchant center"],
+  },
+  {
+    department: "muse-seo",
+    mode: "international",
+    boost: 10,
+    tokens: ["international seo", "hreflang", "multilingual seo", "x-default", "multi-region"],
+  },
+  {
+    department: "muse-seo",
+    mode: "drift",
+    boost: 10,
+    tokens: ["seo drift", "core update", "spam update", "algorithm update", "penalty recovery"],
+  },
+  {
     department: "muse-smm",
     mode: "analytics",
     boost: 10,

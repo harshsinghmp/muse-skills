@@ -46,4 +46,4 @@ Audit our Meta ads account — CPMs doubled this quarter.
 
 ## License
 
-[MIT](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

@@ -6,7 +6,7 @@ argument-hint: "[scaffold|new-project|Agent-Engine|DOX-Engine|client-onboarding]
 user-invocable: true
 version: 3.0.0
 author: DOX Engine Provisioner
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
 category: core-engine
 metadata:
@@ -69,7 +69,7 @@ Every invocation resolves to exactly one mode. Load **only** the matched referen
 ## Audit routing
 
 new-project embeds audit at two stages:
-- **Stage 0** runs `updateagents --audit` — the 13-asset repository audit (see `updateagents` skill)
+- **Stage 0** runs `updateagents --audit` — the 14-asset repository audit (see `updateagents` skill)
 - **Stage 7** runs the health check — `.agents/context/` sync verification
 
 For deeper audit of the scaffolded output, route to:

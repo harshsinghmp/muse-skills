@@ -1,0 +1,79 @@
+name: SEO Upstream Watch
+
+# Checks upstream MIT/Apache-2.0 SEO/AEO reference repos daily (SHA-only)
+# plus a weekly Monday digest, and opens/updates a single tracked issue when
+# any SHA moves. Never auto-commits untrusted remote prompt text into SKILL.md.
+on:
+  schedule:
+    - cron: "0 5 * * *"
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: seo-upstream-watch
+  cancel-in-progress: true
+
+jobs:
+  watch:
+    name: seo-upstream-watch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Bun (pinned)
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Check upstream SEO/AEO reference SHAs
+        id: check
+        run: |
+          bun skills/agency-delivery/muse-seo/scripts/seo-upstream-sync.ts --check-only --json > seo-drift.json
+          bun -e '
+            const r = await Bun.file("seo-drift.json").json();
+            const lines = [
+              `Upstream SEO/AEO reference check (${r.checkedAt}): ${r.updatesAvailable} update(s) across ${r.sourcesChecked} source(s).`,
+              "",
+              "| Source | License | Locked | Latest | Status |",
+              "| :--- | :--- | :--- | :--- | :--- |",
+              ...r.rows.map((row: any) => {
+                const status = row.error ? `error (${row.error})` : row.changed && row.compareUrl ? `[update available](${row.compareUrl})` : "up to date";
+                return `| \`${row.repo}\` | ${row.license} | \`${row.lockedSha.slice(0, 8)}\` | \`${row.latestSha ? row.latestSha.slice(0, 8) : "—"}\` | ${status} |`;
+              }),
+              "",
+              "Review diffs manually before integrating into `skills/agency-delivery/muse-seo/` — remote prompt text is never auto-merged.",
+            ];
+            await Bun.write("seo-drift.md", lines.join("\n") + "\n");
+            console.log(lines.join("\n"));
+          '
+          UPDATES=$(bun -e 'const r = await Bun.file("seo-drift.json").json(); console.log(r.updatesAvailable);')
+          echo "updates=$UPDATES" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update tracking issue on upstream drift
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPDATES: ${{ steps.check.outputs.updates }}
+        run: |
+          set -euo pipefail
+          EXISTING=$(gh issue list --state open --search "SEO upstream reference updates available in:title" --json number --jq '.[0].number // empty')
+          if [ "$UPDATES" -eq 0 ]; then
+            if [ -n "$EXISTING" ]; then
+              gh issue comment "$EXISTING" --body "✅ All tracked SEO/AEO upstream references match \`upstream-lock.json\` as of $(date -u +%Y-%m-%d). Closing."
+              gh issue close "$EXISTING"
+            fi
+            exit 0
+          fi
+
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file seo-drift.md
+          else
+            gh issue create \
+              --title "SEO upstream reference updates available" \
+              --body-file seo-drift.md \
+              --label "area:skills"
+          fi

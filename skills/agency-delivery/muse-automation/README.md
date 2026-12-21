@@ -53,4 +53,4 @@ Stream real-time AI agent telemetry over WebSockets with exponential reconnect b
 
 ## License
 
-[MIT](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

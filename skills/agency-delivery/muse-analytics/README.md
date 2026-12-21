@@ -42,4 +42,4 @@ Audit our signup funnel, find the drop-off, and run a CRO test on the pricing pa
 
 ## License
 
-[MIT](../../../LICENSE)
+[Apache-2.0](../../../LICENSE) ([NOTICE](../../../NOTICE))

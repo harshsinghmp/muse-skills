@@ -1,6 +1,7 @@
-import { describe, expect, it } from "bun:test";
+import { afterAll, describe, expect, it } from "bun:test";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   detectCommitmentsFromText,
@@ -20,7 +21,11 @@ import {
 
 const REPO_ROOT = process.cwd();
 const UPDATEAGENTS_SCRIPT = join(REPO_ROOT, "skills", "core-engine", "muse-updateagents", "scripts", "updateagents.ts");
-const TEST_SANDBOX = join(REPO_ROOT, ".agents", "artifacts", "scratch", "wave23-test-sandbox");
+const TEST_SANDBOX = mkdtempSync(join(tmpdir(), "muse-wave23-sandbox-"));
+
+afterAll(() => {
+  rmSync(TEST_SANDBOX, { recursive: true, force: true });
+});
 
 describe("🛡️ Wave 23 Terrain Engine & Absolute Sovereignty Test Suite", () => {
   describe("Part 1: Absolute Sovereignty (Zero-LifeOS Policy)", () => {

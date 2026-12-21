@@ -4,8 +4,11 @@ import { join } from "node:path";
 import {
   classifyOutdatedDeps,
   isPatchOnlyUpgrade,
+  type OutdatedRow,
   type PackageManifest,
   parseBunOutdatedTable,
+  partitionBlockingByAvailability,
+  probeRegistryVersion,
 } from "../scripts/check-deps";
 
 const ROOT = join(import.meta.dir, "..");
@@ -93,6 +96,82 @@ describe("check-deps", () => {
       "prerelease-dev",
       "prod-pkg",
     ]);
+  });
+
+  test("probeRegistryVersion retries transient failures with backoff until the tarball is reachable", async () => {
+    const calls: Array<{ url: string; method: string }> = [];
+    const sleeps: number[] = [];
+    const fetchImpl = (async (input: string | URL | Request, init?: RequestInit) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+      const method = init?.method ?? "GET";
+      calls.push({ url, method });
+      if (url === "https://registry.example/%40scope%2Fpkg/2.0.0") {
+        const metaCalls = calls.filter((call) => call.url === url).length;
+        if (metaCalls === 1) return new Response(null, { status: 404 });
+        return Response.json({ dist: { tarball: "https://registry.example/@scope/pkg/-/pkg-2.0.0.tgz" } });
+      }
+      if (url === "https://registry.example/@scope/pkg/-/pkg-2.0.0.tgz") {
+        const tarballCalls = calls.filter((call) => call.url === url).length;
+        return new Response(null, { status: tarballCalls === 1 ? 404 : 200 });
+      }
+      throw new Error(`unexpected request: ${url}`);
+    }) as typeof fetch;
+
+    const result = await probeRegistryVersion("@scope/pkg", "2.0.0", {
+      registry: "https://registry.example/",
+      fetchImpl,
+      delaysMs: [10, 20],
+      sleepImpl: async (ms) => {
+        sleeps.push(ms);
+      },
+    });
+
+    expect(result).toEqual({ available: true, reason: "tarball reachable" });
+    expect(sleeps).toEqual([10, 20]);
+    expect(calls.filter((call) => call.method === "HEAD")).toHaveLength(2);
+  });
+
+  test("probeRegistryVersion reports an unavailable tarball after retries are exhausted", async () => {
+    const sleeps: number[] = [];
+    let metadataCalls = 0;
+    const fetchImpl = (async (input: string | URL | Request) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
+      if (url === "https://registry.test/pkg/1.2.3") {
+        metadataCalls++;
+        return Response.json({ dist: { tarball: "https://registry.test/pkg-1.2.3.tgz" } });
+      }
+      return new Response(null, { status: 404 });
+    }) as typeof fetch;
+
+    const result = await probeRegistryVersion("pkg", "1.2.3", {
+      registry: "https://registry.test",
+      fetchImpl,
+      attempts: 3,
+      delaysMs: [1, 2],
+      sleepImpl: async (ms) => {
+        sleeps.push(ms);
+      },
+    });
+
+    expect(result).toEqual({ available: false, reason: "tarball HTTP 404" });
+    expect(metadataCalls).toBe(3);
+    expect(sleeps).toEqual([1, 2]);
+  });
+
+  test("partitionBlockingByAvailability separates downloadable updates from propagation delays", async () => {
+    const rows: OutdatedRow[] = [
+      { name: "pkg-a", current: "1.0.0", update: "1.1.0", latest: "1.1.0" },
+      { name: "pkg-b", current: "1.0.0", update: "1.0.1", latest: "1.0.1" },
+    ];
+
+    const result = await partitionBlockingByAvailability(rows, async (row) =>
+      row.name === "pkg-a"
+        ? { available: true, reason: "tarball reachable" }
+        : { available: false, reason: "tarball HTTP 404" },
+    );
+
+    expect(result.blocking).toEqual([rows[0]]);
+    expect(result.propagating).toEqual([{ ...rows[1], reason: "tarball HTTP 404" }]);
   });
 
   test("strict mode is wired into dependency-refresh and cut-release while PR CI stays default", () => {

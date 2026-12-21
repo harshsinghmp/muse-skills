@@ -2482,18 +2482,18 @@
   },
   "muse-seo": {
     "aeo": {
-      "heading": "aeo — AEO/GEO: entity clarity, extractable facts, and AI-citability testing.",
+      "heading": "aeo — AEO/GEO: entity clarity, calibrated AI visibility auditing, and commercial citation execution.",
       "anchors": [
         "Intake",
-        "Target prompts (what users ask AI engines in this niche)",
-        "Current AI visibility (prompt-set baseline run)",
-        "Content authority signals (author, sources, original data)",
-        "Default stack: OneGlance (or proprietary equivalent).",
-        "Deliverable",
-        "AEO plan: entity definition fixes (about/schema/sameAs), fact-extraction restructure…",
-        "Procedure"
+        "Brand profile: name, aliases, domain, notconfusedwith disambiguation terms, 3–6…",
+        "Target prompts: discovery prompt set split into category words vs.",
+        "buyer words, plus 5 separate branded prompts (excluded from visibility scoring).",
+        "Current AI visibility: clean-room prompt answers across real product UIs (or isolated…",
+        "Content authority & site readiness signals: author/E-E-A-T, JSON-LD schema, robots.txt,…",
+        "Default stack: Tier 0 local ($0, zero API keys) — Bun AEO suite (aeo-audit.ts with native…",
+        "Tier 1 (optional self-hosted, $0 API): self-hosted every-app/open-seo (Docker) for shared…"
       ],
-      "text": "- Target prompts (what users ask AI engines in this niche) - Current AI visibility (prompt-set baseline run) - Content authority signals (author, sources, original data) - Schema maturity - Default stack: OneGlance (or proprietary equivalent). AEO plan: entity definition fixes (about/schema/sameAs), fact-extraction restructure (stat-blocks, Q&A blocks, definitions), author/E-E-A-T signals, and a before/after prompt-s"
+      "text": "- Brand profile: name, aliases, domain, `not_confused_with` disambiguation terms, 3–6 competitors (with `parent_brand` grouping when sub-products exist), target market/locale, and `devtool` flag. - Target prompts: discovery prompt set split into **category words** vs. **buyer words**, plus 5 separate **branded** prompts (excluded from visibility scoring). - Current AI visibility: clean-room prompt answers across real"
     },
     "audit": {
       "heading": "audit — seo audit mode",
@@ -2503,11 +2503,11 @@
         "Content freshness audit: Identify stale content needing update",
         "Checklist",
         "[ ] Title tags ≤60 chars, unique per page",
-        "[ ] Meta descriptions ≤160 chars, unique",
+        "[ ] Meta descriptions ≤155 chars, unique",
         "[ ] Heading hierarchy logical (h1→h2→h3, no skips)",
         "[ ] All images have alt text"
       ],
-      "text": "- **SERP audit**: On-page, off-page, technical SEO health - **Content freshness audit**: Identify stale content needing update - [ ] Title tags ≤60 chars, unique per page - [ ] Meta descriptions ≤160 chars, unique - [ ] Heading hierarchy logical (h1→h2→h3, no skips) - [ ] All images have alt text - [ ] Canonical URLs set for duplicate content - [ ] Sitemap.xml present and valid - [ ] robots.txt not blocking indexable"
+      "text": "- **SERP audit**: On-page, off-page, technical SEO health - **Content freshness audit**: Identify stale content needing update - [ ] Title tags ≤60 chars, unique per page - [ ] Meta descriptions ≤155 chars, unique - [ ] Heading hierarchy logical (h1→h2→h3, no skips) - [ ] All images have alt text - [ ] Canonical URLs set for duplicate content - [ ] Sitemap.xml present and valid - [ ] robots.txt not blocking indexable"
     },
     "content": {
       "heading": "content — Content strategy: keyword universe, topic clusters, briefs handed to content.",
@@ -2522,6 +2522,48 @@
         "Content plan: keyword universe with intent and difficulty, topic clusters mapped to…"
       ],
       "text": "- Business queries (what do customers ask?) - Competitor content universe - Existing content inventory + performance - Capacity (how many pieces/month is realistic) - Default stack: AlsoAsked, Ahrefs free tier (or proprietary equivalent). Content plan: keyword universe with intent and difficulty, topic clusters mapped to hub/spoke pages, a prioritized publishing schedule, and per-piece briefs (target query, intent, o"
+    },
+    "drift": {
+      "heading": "drift — SEO drift monitoring, deploy regression diffs, algorithm attribution, and penalty recovery.",
+      "anchors": [
+        "Intake",
+        "Baseline snapshot (drift-baseline.json created by scripts/seo-drift.ts --snapshot) or…",
+        "Traffic/impression export (GSC date-series CSV or Tier 1 self-hosted OpenSEO).",
+        "Optional project-local playbook rules (e.g., .agents/seo-playbook/rules.json deny-list:…",
+        "Default stack: Tier 0 local ($0) — scripts/seo-drift.ts + data/algorithm-updates.json +…",
+        "Tier 1 optional: self-hosted OpenSEO.",
+        "Tier 2 gated: DataForSEO only with explicit approval + cost cap.",
+        "Deliverable"
+      ],
+      "text": "- Baseline snapshot (`drift-baseline.json` created by `scripts/seo-drift.ts --snapshot`) or `site-check.json` from before a deploy/migration/core update. - Traffic/impression export (GSC date-series CSV or Tier 1 self-hosted OpenSEO). - Optional project-local playbook rules (e.g., `.agents/seo-playbook/rules.json` deny-list: *\"stop suggesting Reddit links\"*). - Default stack: **Tier 0 local (`$0`)** — `scripts/seo-dr"
+    },
+    "ecommerce": {
+      "heading": "ecommerce — Universal ecommerce SEO & GEO: catalogs, product schema, feeds, and agentic commerce.",
+      "anchors": [
+        "Intake",
+        "Store platform & stack (Shopify, WooCommerce, Medusa, Saleor, Magento, BigCommerce, Stripe…",
+        "Primary markets, currencies ($, €, £, ₹, Rs.), and shipping/return policies.",
+        "Product/collection sitemap URLs and sample top-selling + underperforming product URLs.",
+        "Default stack: Tier 0 local ($0) — aeo-audit.ts --live --pricing /collections/all +…",
+        "Tier 1 optional: self-hosted OpenSEO / karust/openserp.",
+        "Tier 2 gated: DataForSEO only with explicit approval + cost cap.",
+        "Deliverable"
+      ],
+      "text": "- Store platform & stack (Shopify, WooCommerce, Medusa, Saleor, Magento, BigCommerce, Stripe Checkout, or custom SSR/MVC/headless storefront). - Primary markets, currencies (`$`, `€`, `£`, `₹`, `Rs.`), and shipping/return policies. - Product/collection sitemap URLs and sample top-selling + underperforming product URLs. - Default stack: **Tier 0 local (`$0`)** — `aeo-audit.ts --live --pricing /collections/all` + GSC/M"
+    },
+    "international": {
+      "heading": "international — Multi-region & multi-language SEO: hreflang, URL architecture, localization, and regional engines.",
+      "anchors": [
+        "Intake",
+        "Target countries, languages, and currencies (primary market vs expansion markets).",
+        "Current URL strategy (ccTLD, subdomain, subfolder, query param, or single-locale).",
+        "Translation workflow (human/transcreation vs reviewed MT vs unreviewed MT).",
+        "Default stack: Tier 0 local ($0) — aeo-audit.ts --live (extracts hreflangs[]), GSC…",
+        "Tier 1 optional: self-hosted OpenSEO / karust/openserp (supports Google, Bing, Yandex,…",
+        "Tier 2 gated: DataForSEO only with explicit approval + cost cap.",
+        "Deliverable"
+      ],
+      "text": "- Target countries, languages, and currencies (primary market vs expansion markets). - Current URL strategy (ccTLD, subdomain, subfolder, query param, or single-locale). - Translation workflow (human/transcreation vs reviewed MT vs unreviewed MT). - Default stack: **Tier 0 local (`$0`)** — `aeo-audit.ts --live` (extracts `hreflangs[]`), GSC International/Country filters, Bing Webmaster Tools. **Tier 1 optional**: sel"
     },
     "links": {
       "heading": "links — Links: profile analysis, earned-link acquisition, toxic-link triage.",

@@ -6,12 +6,12 @@ argument-hint: "[notify|approve|hook|route|setup|webhook|audit]"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: Apache-2.0
 platforms: [macos, linux, windows]
 category: agency-delivery
 metadata:
   category: agency-delivery
-  priority: 41
+  priority: 49
   aliases: ["tg", "telegram-bot", "telegram-skill", "telegram-notify", "telegram"]
   suggested_skills: ["muse-automation", "muse-coupling-router", "email-notification", "user-onboarding", "sentry"]
   hermes:

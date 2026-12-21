@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-18T22:21:27.766Z",
-  "head": "20bf2d5c2212e079b877eff31a85da91f6130e8e",
+  "updatedAt": "2026-12-21T21:44:04.978Z",
+  "head": "9ea1398ac188dda512b7ad054f43d4b67e84b02c",
   "watermark": {
-    "point": 279,
-    "commit": "20bf2d5c2212e079b877eff31a85da91f6130e8e",
-    "date": "2026-12-18T22:21:17.936Z",
-    "releaseTag": "v9.2.0"
+    "point": 296,
+    "commit": "bd2be37bcdab815812b8cf96bbd8d5cfbcbce4d0",
+    "date": "2026-12-21T21:39:57.513Z",
+    "releaseTag": "v10.0.0"
   },
   "agentWatermark": {
     "point": 231,
@@ -1814,8 +1814,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/invariants.md"],
-          "evidence": "phrase \"merge sync\" found in .agents/context/invariants.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"merge sync\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -2158,8 +2158,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"entry point\" found in .agents/context/current.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"entry point\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -4018,8 +4018,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/decisions.md"],
-          "evidence": "phrase \"secret scan\" found in .agents/context/decisions.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"secret scan\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -4053,8 +4053,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/invariants.md"],
-          "evidence": "phrase \"sync gate\" found in .agents/context/invariants.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"sync gate\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -13169,8 +13169,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"post merge\" found in .agents/context/current.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"post merge\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -13733,6 +13733,863 @@
       "shipped": true,
       "releaseTag": "v9.2.0",
       "createdAt": "2026-12-18T22:21:01.370Z"
+    },
+    {
+      "id": "DP-0280",
+      "point": 280,
+      "commit": "0c82d0f13be0be7bf967deef7a9f2142ea9bd8e4",
+      "shortCommit": "0c82d0f",
+      "date": "2026-12-19",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #574 from harshsinghmp/release/v9.2.0",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v9.2.0",
+      "createdAt": "2026-12-20T19:45:54.762Z"
+    },
+    {
+      "id": "DP-0281",
+      "point": 281,
+      "commit": "fd41982b8e47c408881a25405e98462c18c0aa16",
+      "shortCommit": "fd41982",
+      "date": "2026-12-19",
+      "type": "fix",
+      "scope": "check-deps",
+      "summary": "tolerate npm metadata-ahead-of-tarball propagation (#575)",
+      "breaking": false,
+      "files": ["CHANGELOG.md", "CONTRIBUTING.md", "scripts/check-deps.ts", "tests/check-deps.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md", "CONTRIBUTING.md"],
+          "evidence": "phrase \"bounded retry/backoff against the advertised tarball\" found in CHANGELOG.md, CONTRIBUTING.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"Registry propagation tolerance\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-20T19:45:54.762Z"
+    },
+    {
+      "id": "DP-0282",
+      "point": 282,
+      "commit": "ce74d7940e450a4258a8031a61bbe171a3a04748",
+      "shortCommit": "ce74d79",
+      "date": "2026-12-19",
+      "type": "feat",
+      "scope": "muse-seo",
+      "summary": "integrate OpenAEO + OneGlanse AEO workflow and 2026 hardening (#576)",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "skills/agency-delivery/muse-seo/SKILL.md",
+        "skills/agency-delivery/muse-seo/references/aeo.md",
+        "skills/agency-delivery/muse-seo/references/audit.md",
+        "skills/agency-delivery/muse-seo/references/content.md",
+        "skills/agency-delivery/muse-seo/references/links.md",
+        "skills/agency-delivery/muse-seo/references/local.md",
+        "skills/agency-delivery/muse-seo/references/onpage.md",
+        "skills/agency-delivery/muse-seo/references/programmatic.md",
+        "skills/agency-delivery/muse-seo/references/technical.md",
+        "skills/agency-delivery/muse-seo/scripts/aeo-audit.ts",
+        "skills/agency-delivery/muse-seo/scripts/aeo-workflow.ts",
+        "skills/agency-delivery/muse-seo/scripts/breadcrumb-schema.ts",
+        "skills/agency-delivery/muse-seo/scripts/og-audit.ts",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/seo-aeo-workflow.test.ts",
+        "tests/skills.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"workflow 2026\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"workflow 2026\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"OpenAEO + OneGlanse zero-cost harness-independent AEO workflow\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-20T19:45:54.763Z"
+    },
+    {
+      "id": "DP-0283",
+      "point": 283,
+      "commit": "a80ce3dc313642c6e99797693da1f157347d58ce",
+      "shortCommit": "a80ce3d",
+      "date": "2026-12-19",
+      "type": "fix",
+      "scope": "muse-seo",
+      "summary": "decode sitemap XML entities, support INR pricing, and add 429 backoff (#577)",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-seo/scripts/aeo-audit.ts", "tests/seo-aeo-workflow.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"decodeXmlEntities\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"Sitemap XML decoding\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"decodeXmlEntities\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-20T19:45:54.763Z"
+    },
+    {
+      "id": "DP-0284",
+      "point": 284,
+      "commit": "68b373d8129911c4dbba4d571fb76cc6baf04ef1",
+      "shortCommit": "68b373d",
+      "date": "2026-12-20",
+      "type": "feat",
+      "scope": "muse-seo",
+      "summary": "whole-department 2026 agency upgrade, 3 new modes, HTMLRewriter, and upstream watch (#578)",
+      "breaking": false,
+      "files": [
+        ".github/workflows/seo-upstream-watch.yml",
+        "CHANGELOG.md",
+        "README.md",
+        "llms.txt",
+        "routing-coverage.json",
+        "skills.json",
+        "skills/agency-delivery/muse-seo/README.md",
+        "skills/agency-delivery/muse-seo/SKILL.md",
+        "skills/agency-delivery/muse-seo/agents/openai.yaml",
+        "skills/agency-delivery/muse-seo/data/algorithm-updates.json",
+        "skills/agency-delivery/muse-seo/references/aeo.md",
+        "skills/agency-delivery/muse-seo/references/audit.md",
+        "skills/agency-delivery/muse-seo/references/content.md",
+        "skills/agency-delivery/muse-seo/references/drift.md",
+        "skills/agency-delivery/muse-seo/references/ecommerce.md",
+        "skills/agency-delivery/muse-seo/references/international.md",
+        "skills/agency-delivery/muse-seo/references/links.md",
+        "skills/agency-delivery/muse-seo/references/local.md",
+        "skills/agency-delivery/muse-seo/references/onpage.md",
+        "skills/agency-delivery/muse-seo/references/programmatic.md",
+        "skills/agency-delivery/muse-seo/references/technical.md",
+        "skills/agency-delivery/muse-seo/scripts/aeo-audit.ts",
+        "skills/agency-delivery/muse-seo/scripts/seo-drift.ts",
+        "skills/agency-delivery/muse-seo/scripts/seo-report.ts",
+        "skills/agency-delivery/muse-seo/scripts/seo-upstream-sync.ts",
+        "skills/agency-delivery/muse-seo/upstream-lock.json",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/context-orchestration/muse-secretary/references/routing-signals.json",
+        "skills/context-orchestration/muse-secretary/scripts/secretary.ts",
+        "tests/seo-aeo-workflow.test.ts",
+        "tests/simulation-workflows.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"whole department\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"whole department\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"seo-upstream-watch.yml\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-20T19:45:54.763Z"
+    },
+    {
+      "id": "DP-0285",
+      "point": 285,
+      "commit": "8634aa42aa2f66d3444606454a58b12b7fe2fb2f",
+      "shortCommit": "8634aa4",
+      "date": "2026-12-21",
+      "type": "fix",
+      "scope": "muse-seo",
+      "summary": "eliminate false-positive stack fingerprints in detectStackSignals (#579)",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-seo/scripts/aeo-audit.ts", "tests/seo-aeo-workflow.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"false positive\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"false positive\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"Fixed 7 false-positive bugs in `detectStackSignals`\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-20T19:45:54.763Z"
+    },
+    {
+      "id": "DP-0286",
+      "point": 286,
+      "commit": "dde6ed7e97465a7de23b9a61502be19109a7e176",
+      "shortCommit": "dde6ed7",
+      "date": "2026-12-21",
+      "type": "fix",
+      "scope": "muse-seo",
+      "summary": "name matched MVC framework in detectStackSignals hint (#580)",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-seo/scripts/aeo-audit.ts", "tests/seo-aeo-workflow.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"Backend MVC (django) detected\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"Matched MVC framework hint\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"Backend MVC (django) detected\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-20T19:45:54.763Z"
+    },
+    {
+      "id": "DP-0287",
+      "point": 287,
+      "commit": "7aae5e6e196fa81cc116437a367cf14a10070e6b",
+      "shortCommit": "7aae5e6",
+      "date": "2026-12-21",
+      "type": "fix",
+      "scope": "muse-updatedocs",
+      "summary": "preserve .agents/context-backed coverage when absent (#582)",
+      "breaking": false,
+      "files": ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", "tests/docs-ledger.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt", "CHANGELOG.md"],
+          "evidence": "phrase \"syncDocumentationPoints\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"Docs-ledger local context preservation\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"agents context\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-21T05:25:08.700Z"
+    },
+    {
+      "id": "DP-0288",
+      "point": 288,
+      "commit": "d8bb5e42435f1882c8c88a37954d5737d1a15d3e",
+      "shortCommit": "d8bb5e4",
+      "date": "2026-12-21",
+      "type": "fix",
+      "scope": "tests",
+      "summary": "suppress false-positive template-literal warning on bash expansion (#585)",
+      "breaking": false,
+      "files": ["tests/clean-system-cache.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"false positive\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"false positive\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-21T19:42:58.532Z"
+    },
+    {
+      "id": "DP-0289",
+      "point": 289,
+      "commit": "9ef74689242417e532a1bb3bfe1c4a9a7c328717",
+      "shortCommit": "9ef7468",
+      "date": "2026-12-21",
+      "type": "fix",
+      "scope": "muse-new-project",
+      "summary": "update Stage 0 audit reference from 13-asset to 14-asset (#589)",
+      "breaking": false,
+      "files": ["skills/core-engine/muse-new-project/SKILL.md"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"14-asset\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"13-asset → 14-asset\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-21T19:42:58.533Z"
+    },
+    {
+      "id": "DP-0290",
+      "point": 290,
+      "commit": "f5764121afe12eab455a9ced33526ba1bfde14d6",
+      "shortCommit": "f576412",
+      "date": "2026-12-21",
+      "type": "fix",
+      "scope": "tests",
+      "summary": "assert linear scaling instead of brittle 500ms cap in SEO parser test (#587)",
+      "breaking": false,
+      "files": ["tests/seo-aeo-workflow.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"linear-scaling check\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"linear-scaling check\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-21T19:42:58.533Z"
+    },
+    {
+      "id": "DP-0291",
+      "point": 291,
+      "commit": "e43a87d2ccde48580c43b5a3137c27fb7613247a",
+      "shortCommit": "e43a87d",
+      "date": "2026-12-21",
+      "type": "fix",
+      "scope": "muse-telegram",
+      "summary": "assign unique metadata.priority (41 -> 49) (#588)",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-telegram/SKILL.md"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"muse-telegram\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"muse-telegram: 41 → 49\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-21T19:42:58.533Z"
+    },
+    {
+      "id": "DP-0292",
+      "point": 292,
+      "commit": "ebed7b9077282b6b69289756755b6a5ecaa120ab",
+      "shortCommit": "ebed7b9",
+      "date": "2026-12-21",
+      "type": "fix",
+      "scope": "muse-obliterate",
+      "summary": "assign unique metadata.priority (21 -> 48) (#590)",
+      "breaking": false,
+      "files": ["skills/reflection-maintenance/muse-obliterate/SKILL.md"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"muse-obliterate\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"muse-obliterate: 21 → 48\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-21T19:42:58.533Z"
+    },
+    {
+      "id": "DP-0293",
+      "point": 293,
+      "commit": "ef164c71fb0fbcc4e3f69980da22039e1932613d",
+      "shortCommit": "ef164c7",
+      "date": "2026-12-21",
+      "type": "chore",
+      "scope": "license",
+      "summary": "migrate repository license from MIT to MITNC-1.0 (#591)",
+      "breaking": false,
+      "files": [
+        "AGENTS.md",
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "CREDITS.md",
+        "LICENSE",
+        "README.md",
+        "docs/ARCHITECTURE.md",
+        "package.json",
+        "skills/agency-delivery/muse-accounts/SKILL.md",
+        "skills/agency-delivery/muse-analytics/README.md",
+        "skills/agency-delivery/muse-analytics/SKILL.md",
+        "skills/agency-delivery/muse-automation/README.md",
+        "skills/agency-delivery/muse-automation/SKILL.md",
+        "skills/agency-delivery/muse-brand/SKILL.md",
+        "skills/agency-delivery/muse-client-comms/README.md",
+        "skills/agency-delivery/muse-client-comms/SKILL.md",
+        "skills/agency-delivery/muse-content/README.md",
+        "skills/agency-delivery/muse-content/SKILL.md",
+        "skills/agency-delivery/muse-crm/SKILL.md",
+        "skills/agency-delivery/muse-database/SKILL.md",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-devops/README.md",
+        "skills/agency-delivery/muse-devops/SKILL.md",
+        "skills/agency-delivery/muse-growth/README.md",
+        "skills/agency-delivery/muse-growth/SKILL.md",
+        "skills/agency-delivery/muse-gtm/README.md",
+        "skills/agency-delivery/muse-gtm/SKILL.md",
+        "skills/agency-delivery/muse-incident-response/README.md",
+        "skills/agency-delivery/muse-incident-response/SKILL.md",
+        "skills/agency-delivery/muse-mobile/README.md",
+        "skills/agency-delivery/muse-mobile/SKILL.md",
+        "skills/agency-delivery/muse-ops/README.md",
+        "skills/agency-delivery/muse-ops/SKILL.md",
+        "skills/agency-delivery/muse-paidads/README.md",
+        "skills/agency-delivery/muse-paidads/SKILL.md",
+        "skills/agency-delivery/muse-qa-launch/README.md",
+        "skills/agency-delivery/muse-qa-launch/SKILL.md",
+        "skills/agency-delivery/muse-research/SKILL.md",
+        "skills/agency-delivery/muse-retain/README.md",
+        "skills/agency-delivery/muse-retain/SKILL.md",
+        "skills/agency-delivery/muse-sales-enablement/SKILL.md",
+        "skills/agency-delivery/muse-seo/README.md",
+        "skills/agency-delivery/muse-seo/SKILL.md",
+        "skills/agency-delivery/muse-smm/README.md",
+        "skills/agency-delivery/muse-smm/SKILL.md",
+        "skills/agency-delivery/muse-telegram/SKILL.md",
+        "skills/agency-delivery/muse-webdev/README.md",
+        "skills/agency-delivery/muse-webdev/SKILL.md",
+        "skills/context-orchestration/muse-context-anchor/README.md",
+        "skills/context-orchestration/muse-context-anchor/SKILL.md",
+        "skills/context-orchestration/muse-coupling-router/README.md",
+        "skills/context-orchestration/muse-coupling-router/SKILL.md",
+        "skills/context-orchestration/muse-evidence-ledger/README.md",
+        "skills/context-orchestration/muse-evidence-ledger/SKILL.md",
+        "skills/context-orchestration/muse-relay/README.md",
+        "skills/context-orchestration/muse-relay/SKILL.md",
+        "skills/context-orchestration/muse-secretary/README.md",
+        "skills/context-orchestration/muse-secretary/SKILL.md",
+        "skills/core-engine/muse-git/README.md",
+        "skills/core-engine/muse-git/SKILL.md",
+        "skills/core-engine/muse-new-project/SKILL.md",
+        "skills/core-engine/muse-updateagents/SKILL.md",
+        "skills/core-engine/muse-updatedocs/SKILL.md",
+        "skills/design-interface/muse-animate/README.md",
+        "skills/design-interface/muse-animate/SKILL.md",
+        "skills/design-interface/muse-refactor/LICENSE",
+        "skills/design-interface/muse-refactor/README.md",
+        "skills/design-interface/muse-refactor/SKILL.md",
+        "skills/quality-review/muse-audit/README.md",
+        "skills/quality-review/muse-audit/SKILL.md",
+        "skills/quality-review/muse-code-review/README.md",
+        "skills/quality-review/muse-code-review/SKILL.md",
+        "skills/quality-review/muse-dead-letter/README.md",
+        "skills/quality-review/muse-dead-letter/SKILL.md",
+        "skills/quality-review/muse-gauntlet-loop/README.md",
+        "skills/quality-review/muse-gauntlet-loop/SKILL.md",
+        "skills/quality-review/muse-humanize/README.md",
+        "skills/quality-review/muse-humanize/SKILL.md",
+        "skills/quality-review/muse-pua/README.md",
+        "skills/quality-review/muse-pua/SKILL.md",
+        "skills/quality-review/muse-security/SKILL.md",
+        "skills/reflection-maintenance/muse-clean-system-cache/README.md",
+        "skills/reflection-maintenance/muse-clean-system-cache/SKILL.md",
+        "skills/reflection-maintenance/muse-coach/README.md",
+        "skills/reflection-maintenance/muse-coach/SKILL.md",
+        "skills/reflection-maintenance/muse-obliterate/README.md",
+        "skills/reflection-maintenance/muse-obliterate/SKILL.md",
+        "skills/reflection-maintenance/muse-periodic-retreat/README.md",
+        "skills/reflection-maintenance/muse-periodic-retreat/SKILL.md"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"MITNC-1.0\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"MITNC-1.0\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"MITNC-1.0 (source-available)\" found in AGENTS.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-21T19:42:58.533Z"
+    },
+    {
+      "id": "DP-0294",
+      "point": 294,
+      "commit": "b06dabada4fa94228c6c298c15290987f8500954",
+      "shortCommit": "b06daba",
+      "date": "2026-12-22",
+      "type": "fix",
+      "scope": "muse-updatedocs",
+      "summary": "require doc files in .agents/context guard (#592)",
+      "breaking": false,
+      "files": ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", "tests/docs-ledger.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt", "CHANGELOG.md"],
+          "evidence": "phrase \"Empty `.agents/context/` guard\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"Empty `.agents/context/` guard\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"agents context\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-21T19:42:58.533Z"
+    },
+    {
+      "id": "DP-0295",
+      "point": 295,
+      "commit": "6ce0b1c9eba49260cdf418d770e9a8e1934c978f",
+      "shortCommit": "6ce0b1c",
+      "date": "2026-12-22",
+      "type": "fix",
+      "scope": "tests",
+      "summary": "isolate token-ledger test in a temp directory (#593)",
+      "breaking": false,
+      "files": ["tests/skills.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"isolated the `token-ledger.ts` test\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"isolated the `token-ledger.ts` test\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-21T19:42:58.533Z"
+    },
+    {
+      "id": "DP-0296",
+      "point": 296,
+      "commit": "bd2be37bcdab815812b8cf96bbd8d5cfbcbce4d0",
+      "shortCommit": "bd2be37",
+      "date": "2026-12-21",
+      "type": "chore",
+      "scope": "license",
+      "summary": "migrate repository license to Apache-2.0 with NOTICE (#596)",
+      "breaking": false,
+      "files": [
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "CREDITS.md",
+        "LICENSE",
+        "NOTICE",
+        "README.md",
+        "docs/ARCHITECTURE.md",
+        "package.json",
+        "skills/agency-delivery/muse-accounts/SKILL.md",
+        "skills/agency-delivery/muse-analytics/README.md",
+        "skills/agency-delivery/muse-analytics/SKILL.md",
+        "skills/agency-delivery/muse-automation/README.md",
+        "skills/agency-delivery/muse-automation/SKILL.md",
+        "skills/agency-delivery/muse-brand/SKILL.md",
+        "skills/agency-delivery/muse-client-comms/README.md",
+        "skills/agency-delivery/muse-client-comms/SKILL.md",
+        "skills/agency-delivery/muse-content/README.md",
+        "skills/agency-delivery/muse-content/SKILL.md",
+        "skills/agency-delivery/muse-crm/SKILL.md",
+        "skills/agency-delivery/muse-database/SKILL.md",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-devops/README.md",
+        "skills/agency-delivery/muse-devops/SKILL.md",
+        "skills/agency-delivery/muse-growth/README.md",
+        "skills/agency-delivery/muse-growth/SKILL.md",
+        "skills/agency-delivery/muse-gtm/README.md",
+        "skills/agency-delivery/muse-gtm/SKILL.md",
+        "skills/agency-delivery/muse-incident-response/README.md",
+        "skills/agency-delivery/muse-incident-response/SKILL.md",
+        "skills/agency-delivery/muse-mobile/README.md",
+        "skills/agency-delivery/muse-mobile/SKILL.md",
+        "skills/agency-delivery/muse-ops/README.md",
+        "skills/agency-delivery/muse-ops/SKILL.md",
+        "skills/agency-delivery/muse-paidads/README.md",
+        "skills/agency-delivery/muse-paidads/SKILL.md",
+        "skills/agency-delivery/muse-qa-launch/README.md",
+        "skills/agency-delivery/muse-qa-launch/SKILL.md",
+        "skills/agency-delivery/muse-research/SKILL.md",
+        "skills/agency-delivery/muse-retain/README.md",
+        "skills/agency-delivery/muse-retain/SKILL.md",
+        "skills/agency-delivery/muse-sales-enablement/SKILL.md",
+        "skills/agency-delivery/muse-seo/README.md",
+        "skills/agency-delivery/muse-seo/SKILL.md",
+        "skills/agency-delivery/muse-smm/README.md",
+        "skills/agency-delivery/muse-smm/SKILL.md",
+        "skills/agency-delivery/muse-telegram/SKILL.md",
+        "skills/agency-delivery/muse-webdev/README.md",
+        "skills/agency-delivery/muse-webdev/SKILL.md",
+        "skills/context-orchestration/muse-context-anchor/README.md",
+        "skills/context-orchestration/muse-context-anchor/SKILL.md",
+        "skills/context-orchestration/muse-coupling-router/README.md",
+        "skills/context-orchestration/muse-coupling-router/SKILL.md",
+        "skills/context-orchestration/muse-evidence-ledger/README.md",
+        "skills/context-orchestration/muse-evidence-ledger/SKILL.md",
+        "skills/context-orchestration/muse-relay/README.md",
+        "skills/context-orchestration/muse-relay/SKILL.md",
+        "skills/context-orchestration/muse-secretary/README.md",
+        "skills/context-orchestration/muse-secretary/SKILL.md",
+        "skills/core-engine/muse-git/README.md",
+        "skills/core-engine/muse-git/SKILL.md",
+        "skills/core-engine/muse-new-project/SKILL.md",
+        "skills/core-engine/muse-updateagents/SKILL.md",
+        "skills/core-engine/muse-updatedocs/SKILL.md",
+        "skills/design-interface/muse-animate/README.md",
+        "skills/design-interface/muse-animate/SKILL.md",
+        "skills/design-interface/muse-refactor/LICENSE",
+        "skills/design-interface/muse-refactor/README.md",
+        "skills/design-interface/muse-refactor/SKILL.md",
+        "skills/quality-review/muse-audit/README.md",
+        "skills/quality-review/muse-audit/SKILL.md",
+        "skills/quality-review/muse-code-review/README.md",
+        "skills/quality-review/muse-code-review/SKILL.md",
+        "skills/quality-review/muse-dead-letter/README.md",
+        "skills/quality-review/muse-dead-letter/SKILL.md",
+        "skills/quality-review/muse-gauntlet-loop/README.md",
+        "skills/quality-review/muse-gauntlet-loop/SKILL.md",
+        "skills/quality-review/muse-humanize/README.md",
+        "skills/quality-review/muse-humanize/SKILL.md",
+        "skills/quality-review/muse-pua/README.md",
+        "skills/quality-review/muse-pua/SKILL.md",
+        "skills/quality-review/muse-security/SKILL.md",
+        "skills/reflection-maintenance/muse-clean-system-cache/README.md",
+        "skills/reflection-maintenance/muse-clean-system-cache/SKILL.md",
+        "skills/reflection-maintenance/muse-coach/README.md",
+        "skills/reflection-maintenance/muse-coach/SKILL.md",
+        "skills/reflection-maintenance/muse-obliterate/README.md",
+        "skills/reflection-maintenance/muse-obliterate/SKILL.md",
+        "skills/reflection-maintenance/muse-periodic-retreat/README.md",
+        "skills/reflection-maintenance/muse-periodic-retreat/SKILL.md"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["docs/ARCHITECTURE.md"],
+          "evidence": "phrase \"license apache\" found in docs/ARCHITECTURE.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["docs/ARCHITECTURE.md"],
+          "evidence": "phrase \"license apache\" found in docs/ARCHITECTURE.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"Apache-2.0 (see LICENSE and NOTICE\" found in AGENTS.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-21T21:39:48.936Z"
     }
   ]
 }

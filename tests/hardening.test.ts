@@ -5,8 +5,9 @@
  *   3. llms.txt line ↔ skills.json description (LLM index parity)
  *   4. worktree-lease.ts gate behavior (protocol decision logic can't regress)
  */
-import { describe, expect, test } from "bun:test";
+import { afterAll, describe, expect, test } from "bun:test";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 const ROOT = path.resolve(import.meta.dir, "..");
@@ -20,7 +21,6 @@ const LEASE_SCRIPT = path.join(
   "scripts",
   "worktree-lease.ts",
 );
-const LEASE_PATH = path.join(ROOT, ".agents", "artifacts", "WORKTREE-LEASE.md");
 
 interface Skill {
   name: string;
@@ -81,8 +81,15 @@ describe("Hardening pins (drift that previously shipped silently)", () => {
 });
 
 describe("Worktree lease gate (coupling-router/scripts/worktree-lease.ts)", () => {
+  const leaseRoot = fs.mkdtempSync(path.join(os.tmpdir(), "muse-hardening-lease-"));
+  const LEASE_PATH = path.join(leaseRoot, ".agents", "artifacts", "WORKTREE-LEASE.md");
+
+  afterAll(() => {
+    fs.rmSync(leaseRoot, { recursive: true, force: true });
+  });
+
   function runLease(args: string[]) {
-    return Bun.spawnSync(["bun", LEASE_SCRIPT, ...args], { cwd: ROOT, stdout: "pipe", stderr: "pipe" });
+    return Bun.spawnSync(["bun", LEASE_SCRIPT, ...args], { cwd: leaseRoot, stdout: "pipe", stderr: "pipe" });
   }
 
   function leaseHeartbeat(): string | null {
