@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-20T19:47:01.901Z",
-  "head": "dde6ed7e97465a7de23b9a61502be19109a7e176",
+  "updatedAt": "2026-12-21T05:25:28.650Z",
+  "head": "75351aeefeff37cb896b34016d1c6643ff0c4aba",
   "watermark": {
-    "point": 286,
-    "commit": "dde6ed7e97465a7de23b9a61502be19109a7e176",
-    "date": "2026-12-20T19:47:01.901Z",
+    "point": 287,
+    "commit": "75351aeefeff37cb896b34016d1c6643ff0c4aba",
+    "date": "2026-12-21T05:25:10.889Z",
     "releaseTag": "v9.2.0"
   },
   "agentWatermark": {
@@ -1814,8 +1814,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/invariants.md"],
-          "evidence": "phrase \"merge sync\" found in .agents/context/invariants.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"merge sync\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -2158,8 +2158,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"entry point\" found in .agents/context/current.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"entry point\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -4018,8 +4018,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/decisions.md"],
-          "evidence": "phrase \"secret scan\" found in .agents/context/decisions.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"secret scan\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -4053,8 +4053,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/invariants.md"],
-          "evidence": "phrase \"sync gate\" found in .agents/context/invariants.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"sync gate\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -13169,8 +13169,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"post merge\" found in .agents/context/current.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"post merge\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -14040,6 +14040,43 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-20T19:45:54.763Z"
+    },
+    {
+      "id": "DP-0287",
+      "point": 287,
+      "commit": "7aae5e6e196fa81cc116437a367cf14a10070e6b",
+      "shortCommit": "7aae5e6",
+      "date": "2026-12-21",
+      "type": "fix",
+      "scope": "muse-updatedocs",
+      "summary": "preserve .agents/context-backed coverage when absent (#582)",
+      "breaking": false,
+      "files": ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", "tests/docs-ledger.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt", "CHANGELOG.md"],
+          "evidence": "phrase \"syncDocumentationPoints\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"Docs-ledger local context preservation\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"agents context\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-21T05:25:08.700Z"
     }
   ]
 }
