@@ -39,4 +39,4 @@ Draft the status page update for this SEV-1 outage.
 
 ## License
 
-[MIT](../../../LICENSE)
+[MITNC-1.0](../../../LICENSE)

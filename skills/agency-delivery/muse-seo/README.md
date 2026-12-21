@@ -81,4 +81,4 @@ Users bring their own credentials on their own systems; this repository ships no
 
 ## License
 
-[MIT](../../../LICENSE)
+[MITNC-1.0](../../../LICENSE)

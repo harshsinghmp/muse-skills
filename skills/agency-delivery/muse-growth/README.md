@@ -52,4 +52,4 @@ Run a CRO audit on our landing page hero section, enforce anti-slop copy, and ch
 
 ## License
 
-[MIT](../../../LICENSE)
+[MITNC-1.0](../../../LICENSE)

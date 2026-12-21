@@ -1,6 +1,6 @@
 # AGENTS.md - muse-skills
 
-Curated suite of forty-six universal AI agent skills. MIT. Install via
+Curated suite of forty-six universal AI agent skills. MITNC-1.0 (source-available). Install via
 `npx skills add harshsinghmp/muse-skills`.
 
 ## Read before working

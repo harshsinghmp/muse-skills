@@ -54,4 +54,4 @@ Structure our Obsidian client vault with wikilinks, callouts, and frontmatter pr
 
 ## License
 
-[MIT](../../../LICENSE)
+[MITNC-1.0](../../../LICENSE)

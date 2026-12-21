@@ -6,7 +6,7 @@ argument-hint: "[invoicing|pricing|dunning|bookkeeping|client-pnl|cashflow|tax-c
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: LicenseRef-MITNC-1.0
 platforms: [macos, linux, windows]
 category: agency-delivery
 metadata:

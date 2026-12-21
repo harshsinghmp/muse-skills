@@ -6,7 +6,7 @@ argument-hint: "[cve|remediate|cloud-waf|sast|runtime|boundary|mcp-guard|zero-tr
 user-invocable: true
 version: 1.1.0
 author: Harsh Singh
-license: MIT
+license: LicenseRef-MITNC-1.0
 platforms: [macos, linux, windows]
 category: quality-review
 metadata:

@@ -6,7 +6,7 @@ argument-hint: "[audit|verify|remove]"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: LicenseRef-MITNC-1.0
 platforms: [linux, macos]
 category: reflection-maintenance
 metadata:

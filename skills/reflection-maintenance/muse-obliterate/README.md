@@ -1,6 +1,6 @@
 # Obliterate (`obliterate`)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg?style=for-the-badge)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 [![Type: Agent Skill](https://img.shields.io/badge/Type-Agent%20Skill-blue.svg?style=for-the-badge)](#)
 [![Platforms: Linux & macOS](https://img.shields.io/badge/Platforms-Linux%20%26%20macOS-purple.svg?style=for-the-badge)](#)
 

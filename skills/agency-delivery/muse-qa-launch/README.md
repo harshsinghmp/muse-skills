@@ -46,4 +46,4 @@ QA the release candidate and give me a Block-or-Ship verdict.
 
 ## License
 
-[MIT](../../../LICENSE)
+[MITNC-1.0](../../../LICENSE)

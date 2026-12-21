@@ -6,7 +6,7 @@ argument-hint: "[Quick|Change|Release|Sprint|audit|Ledger]"
 user-invocable: true
 version: 3.0.0
 author: Agency Council
-license: MIT
+license: LicenseRef-MITNC-1.0
 platforms: [macos, linux, windows]
 category: core-engine
 metadata:

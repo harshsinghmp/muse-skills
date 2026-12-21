@@ -6,7 +6,7 @@
 
 **Production-grade skills for AI coding agents. Turn any coding assistant into an autonomous senior engineering team and full-service digital agency with persistent context, automated verification gates, and zero external dependencies.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg?style=for-the-badge)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 [![Version](https://img.shields.io/badge/Version-9.2.0-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
 [![Skills Count](https://img.shields.io/badge/Skills-46%20Available-purple.svg?style=for-the-badge)](#-complete-skill-catalog)
 [![Tests Passing](https://img.shields.io/badge/Tests-CI%20Green%20Required-brightgreen.svg?style=for-the-badge)](.github/workflows/ci.yml)
@@ -509,4 +509,4 @@ Contributions are welcome! Please review our [Contributing Guidelines](CONTRIBUT
 
 ## 📄 License
 
-Muse Skills is open-source software licensed under the [MIT License](LICENSE).
+Muse Skills is source-available software licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) (MIT-style permissive terms for everyone except Anthropic, PBC).

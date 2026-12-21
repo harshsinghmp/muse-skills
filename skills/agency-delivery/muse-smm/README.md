@@ -51,4 +51,4 @@ Design an influencer and UGC program to launch our new skincare line.
 
 ## License
 
-[MIT](../../../LICENSE)
+[MITNC-1.0](../../../LICENSE)

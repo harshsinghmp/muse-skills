@@ -2,7 +2,7 @@
 
 This document acknowledges and expresses gratitude to the open-source projects, thinkers, and software architects whose ideas, tools, and methodologies influenced features across the `muse-skills` ecosystem.
 
-All code within `muse-skills` is independently authored under the MIT License. Where specific design heuristics, architectural philosophies, or operational patterns were inspired by prior art, attribution is recognized below:
+All code within `muse-skills` is independently authored under the MIT + NO CLAUDE License (MITNC-1.0). Where specific design heuristics, architectural philosophies, or operational patterns were inspired by prior art, attribution is recognized below:
 
 ---
 
