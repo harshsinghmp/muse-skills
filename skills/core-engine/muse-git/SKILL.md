@@ -6,7 +6,7 @@ argument-hint: "[triage|branch|pr|pr-check|release|cleanup|resolve|history|audit
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: LicenseRef-MITNC-1.0
 platforms: [macos, linux, windows]
 category: core-engine
 metadata:

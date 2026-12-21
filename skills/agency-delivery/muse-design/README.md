@@ -70,4 +70,4 @@ bun skills/agency-delivery/muse-design/scripts/brand-assets.ts --project-dir ./m
 
 ## License
 
-[MIT](../../../LICENSE)
+[MITNC-1.0](../../../LICENSE)

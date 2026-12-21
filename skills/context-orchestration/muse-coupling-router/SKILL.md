@@ -6,7 +6,7 @@ argument-hint: "[coupling-matrix|skill-compatibility-matrix|worktree-lease-proto
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: LicenseRef-MITNC-1.0
 platforms: [macos, linux, windows]
 category: context-orchestration
 metadata:

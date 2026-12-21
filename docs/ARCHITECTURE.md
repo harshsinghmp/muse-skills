@@ -222,7 +222,7 @@ muse-skills/
 │
 ├── CHANGELOG.md                    # Canonical semantic version changelog
 ├── CONTRIBUTING.md                 # Meaningful Git Commit Protocol
-├── LICENSE                         # MIT License
+├── LICENSE                         # MIT + NO CLAUDE License (MITNC-1.0)
 ├── llms.txt                        # Machine-readable LLM documentation index
 ├── package.json                    # Package metadata & keywords
 ├── README.md                       # Main repository overview

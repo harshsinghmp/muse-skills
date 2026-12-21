@@ -67,4 +67,4 @@ pua/
 
 ## 📄 License
 
-[MIT](../../../LICENSE) © [Harsh Singh](https://github.com/harshsinghmp)
+[MITNC-1.0](../../../LICENSE) © [Harsh Singh](https://github.com/harshsinghmp)

@@ -6,7 +6,7 @@ argument-hint: "[diff|hotfix|audit|contract|security|receive|fix|couple]"
 user-invocable: true
 version: 2.0.0
 author: Harsh Singh
-license: MIT
+license: LicenseRef-MITNC-1.0
 platforms: [macos, linux, windows]
 category: quality-review
 metadata:

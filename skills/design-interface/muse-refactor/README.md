@@ -40,4 +40,4 @@ Zero-dependency Bun verification scripts:
 
 ## License
 
-[MIT](../../../LICENSE)
+[MITNC-1.0](../../../LICENSE)

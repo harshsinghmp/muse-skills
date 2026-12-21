@@ -105,4 +105,4 @@ bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --ssr-boundary-scan ./s
 
 ## License
 
-[MIT](../../../LICENSE)
+[MITNC-1.0](../../../LICENSE)
