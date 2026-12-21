@@ -842,13 +842,14 @@ describe("Invocation UX & conventions", () => {
     expect(content).toContain("Sliding Time-Window Budget & Circuit-Breaker");
     expect(content).toContain("Context Window Pruning & Compaction Invariant");
 
-    const scriptPath = "skills/agency-delivery/muse-accounts/scripts/token-ledger.ts";
-    const tempContextFile = path.join(REPO_ROOT, "tmp-test-context.json");
+    const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-accounts/scripts/token-ledger.ts");
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "token-ledger-test-"));
+    const tempContextFile = path.join(tempDir, "tmp-test-context.json");
     try {
       const recordRes = spawnSync(
         "bun",
         [scriptPath, "--record", "client-acme", "claude-3-7-sonnet", "100000", "20000", "Build Checkout API"],
-        { encoding: "utf8", cwd: REPO_ROOT },
+        { encoding: "utf8", cwd: tempDir },
       );
       expect(recordRes.status).toBe(0);
       expect(recordRes.stdout).toContain("Recorded AI Compute for Client: client-acme");
@@ -857,7 +858,7 @@ describe("Invocation UX & conventions", () => {
       // Test --check-budget CLI
       const budgetOkRes = spawnSync("bun", [scriptPath, "--check-budget", "client-acme", "10.00", "--json"], {
         encoding: "utf8",
-        cwd: REPO_ROOT,
+        cwd: tempDir,
       });
       expect(budgetOkRes.status).toBe(0);
       const budgetOk = JSON.parse(budgetOkRes.stdout);
@@ -866,7 +867,7 @@ describe("Invocation UX & conventions", () => {
 
       const budgetExceededRes = spawnSync("bun", [scriptPath, "--check-budget", "client-acme", "0.20", "--json"], {
         encoding: "utf8",
-        cwd: REPO_ROOT,
+        cwd: tempDir,
       });
       expect(budgetExceededRes.status).toBe(0);
       const budgetExceeded = JSON.parse(budgetExceededRes.stdout);
@@ -887,7 +888,7 @@ describe("Invocation UX & conventions", () => {
       const pruneRes = spawnSync(
         "bun",
         [scriptPath, "--prune-context", tempContextFile, "--max-tokens", "300", "--json"],
-        { encoding: "utf8", cwd: REPO_ROOT },
+        { encoding: "utf8", cwd: tempDir },
       );
       expect(pruneRes.status).toBe(0);
       const pruneData = JSON.parse(pruneRes.stdout);
@@ -909,7 +910,7 @@ describe("Invocation UX & conventions", () => {
       // Test --retainer-status CLI
       const retainerRes = spawnSync("bun", [scriptPath, "--retainer-status", "client-acme", "100.00", "--json"], {
         encoding: "utf8",
-        cwd: REPO_ROOT,
+        cwd: tempDir,
       });
       expect(retainerRes.status).toBe(0);
       const retainerData = JSON.parse(retainerRes.stdout);
@@ -917,12 +918,7 @@ describe("Invocation UX & conventions", () => {
       expect(retainerData.percentUsed).toBeDefined();
       expect(retainerData.monthlyAllowanceUsd).toBe(100);
     } finally {
-      if (fs.existsSync(path.join(REPO_ROOT, ".agents/context/token-ledger.json"))) {
-        fs.unlinkSync(path.join(REPO_ROOT, ".agents/context/token-ledger.json"));
-      }
-      if (fs.existsSync(tempContextFile)) {
-        fs.unlinkSync(tempContextFile);
-      }
+      fs.rmSync(tempDir, { recursive: true, force: true });
     }
   });
 
