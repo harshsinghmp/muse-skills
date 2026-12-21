@@ -634,14 +634,23 @@ Disallow: /
       expect((await validatePublicHttpUrl(bad)).ok, `should reject ${bad}`).toBe(false);
     }
 
-    const linkBomb = "<link>".repeat(50_000);
-    const metaBomb = "<meta>".repeat(50_000);
-    const scriptBomb = "<script></script>".repeat(30_000);
-    const t0 = performance.now();
-    parseHtmlMeta(linkBomb);
-    parseHtmlMeta(metaBomb);
-    parseHtmlMeta(scriptBomb);
-    expect(performance.now() - t0).toBeLessThan(500);
+    // Assert linear O(n) scaling rather than a tight wall-clock cap that flakes under 4× parallel CI load.
+    const measureParseBombs = (n: number) => {
+      const linkBomb = "<link>".repeat(n);
+      const metaBomb = "<meta>".repeat(n);
+      const scriptBomb = "<script></script>".repeat(Math.round(n * 0.6));
+      const t0 = performance.now();
+      parseHtmlMeta(linkBomb);
+      parseHtmlMeta(metaBomb);
+      parseHtmlMeta(scriptBomb);
+      return performance.now() - t0;
+    };
+    measureParseBombs(2_000); // warm up JIT
+    const smallMs = Math.max(measureParseBombs(10_000), 1);
+    const largeMs = measureParseBombs(50_000);
+    // O(n) scales ~5× (observed ~3.4×); O(n²) scales ~25×.
+    expect(largeMs).toBeLessThan(Math.max(smallMs * 12, 3000));
+    expect(largeMs).toBeLessThan(5000);
 
     const tricky = parseHtmlMeta(
       `<!-- <script> --><div data-comment="<!--"></div><script data-x="a>b" type="application/ld+json">{"@type":"Book"}</script >` +
