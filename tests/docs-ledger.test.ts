@@ -291,8 +291,13 @@ describe("updatedocs documentation point ledger", () => {
     expect(readLedger(target).points[1].audiences.agent.status).toBe("pending");
     expect(readLedger(target).points[0].audiences.agent.status).toBe("documented");
 
-    // Case B: when .agents/context/ IS present locally, removing the phrase flips back to pending.
+    // Case D: an empty .agents/context/ directory (or non-doc files only) still preserves DP-0001.
     mkdirSync(join(target, ".agents/context"), { recursive: true });
+    write(target, ".agents/context/token-ledger.json", "{}");
+    runUpdatedocs(target, ["--ledger", "--json"]);
+    expect(readLedger(target).points[0].audiences.agent.status).toBe("documented");
+
+    // Case B: when .agents/context/ contains doc files locally, removing the phrase flips back to pending.
     write(target, ".agents/context/current.md", "# Current\n\n- Nothing relevant here.\n");
     runUpdatedocs(target, ["--ledger", "--json"]);
     expect(readLedger(target).points[0].audiences.agent.status).toBe("pending");
