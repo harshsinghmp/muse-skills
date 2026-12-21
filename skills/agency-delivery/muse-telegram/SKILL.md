@@ -11,7 +11,7 @@ platforms: [macos, linux, windows]
 category: agency-delivery
 metadata:
   category: agency-delivery
-  priority: 41
+  priority: 49
   aliases: ["tg", "telegram-bot", "telegram-skill", "telegram-notify", "telegram"]
   suggested_skills: ["muse-automation", "muse-coupling-router", "email-notification", "user-onboarding", "sentry"]
   hermes:
