@@ -181,6 +181,7 @@ describe("clean-system-cache — artifact matchers, dormancy, and revalidation",
     ]) {
       expect(sh).toContain(hook);
     }
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: asserts literal bash array expansion
     expect(sh).toContain("${CAND_ID[$i]}");
     expect(sh).not.toContain("CAND_KEY");
     expect(sh).not.toContain("sort -rn | head -1");
