@@ -78,12 +78,6 @@ muse-skills/
 │   ├── README.md                   # Child documentation
 │   └── SKILL.md                    # Core operational procedure
 │
-│   ├── agents/openai.yaml          # Agent tool definition
-│   ├── references/                 # Capture flows, analysis framework, templates
-│   ├── scripts/                    # Stdlib-only validation & audit tools
-│   ├── README.md                   # Child documentation
-│   └── SKILL.md                    # Core operational procedure
-│
 ├── muse-code-review/               # Linus Torvalds style code review & Karpathy doctrine
 │   ├── agents/openai.yaml          # Agent tool definition
 │   ├── examples/                   # Review verdict examples
@@ -92,7 +86,7 @@ muse-skills/
 │
 ├── muse-refactor/                  # Universal full-stack refactoring engine (21 modes: ui, code, architecture, perf, db, sweep, polish, etc.)
 │   ├── agents/openai.yaml          # Agent tool definition
-│   ├── references/                 # 7 mode guides & 10 UI heuristic references
+│   ├── references/                 # 10 mode guides & 11 UI heuristic references
 │   ├── scripts/                    # WCAG contrast calculator & static UI auditor
 │   ├── README.md                   # Child documentation
 │   └── SKILL.md                    # Core operational procedure
