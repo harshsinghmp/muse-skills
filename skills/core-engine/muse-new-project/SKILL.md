@@ -69,7 +69,7 @@ Every invocation resolves to exactly one mode. Load **only** the matched referen
 ## Audit routing
 
 new-project embeds audit at two stages:
-- **Stage 0** runs `updateagents --audit` — the 13-asset repository audit (see `updateagents` skill)
+- **Stage 0** runs `updateagents --audit` — the 14-asset repository audit (see `updateagents` skill)
 - **Stage 7** runs the health check — `.agents/context/` sync verification
 
 For deeper audit of the scaffolded output, route to:
