@@ -1,3 +1,71 @@
+# 🏛️ Muse Skills v10.1.0 — 14-Mode SEO Playbook, 4-Step Tool Ladder, and Clean Cross-Mode Delegation
+
+> **Minor release: expands `muse-seo` from 11 to 14 modes with full white-hat Sections 1–17, replaces the 3-tier cost gate with the 4-Step Tool Selection Ladder, delegates PR/video/attribution/content crossovers to their owning modes, brings `muse-updateagents --audit` to `14/14` with `0` synthetic-wrapper hits, and fixes comma-separated `--audience` parsing in `muse-updatedocs`.** 1,055 automated tests across 90 files. 46 production-grade skills. 472 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## ✨ Highlights
+
+### 🔎 Complete 14-Mode SEO Department & 4-Step Tool Ladder (`muse-seo`)
+- Expanded `muse-seo` from 11 to **14 modes** (`469 → 472` slash commands per harness, `196/416` curated routing coverage) with dedicated `gsc` (4 free GSC diagnostic workflows), `sprint` (30-day white-hat single-money-page Blitz), and `migration` (1-hop `301`/`308` mapping, aged-domain DD, penalty-transfer guard, and `verify-redirects.sh`) modes by @harshsinghmp in #604, #607.
+- Adopted the **4-Step Tool Selection Ladder** across `README.md`, `upstream-lock.json`, and all 11 updated references: Step 0 (local inspection first) → Step 1 (free/open-source/free-tier incl. Google Looker Studio `$0`, optional self-hosted `open-seo`/`openserp`, and optional free-tier `SpeedyIndex`/`IndexChex` after crawlability basics) → Step 2 (existing BYO paid subscriptions incl. `looker.so`) → Step 3 (recommend purchase only with a 1-line gap and cost cap). Zero competitor done-for-you agency upsells by @harshsinghmp in #606, #607.
+- Integrated clean, white-hat operator **Sections 1–17** (revenue-first `FATAL → REVENUE → COMPOUNDING → FLUFF` triage, 10-row scorecard, 7-check `curl` gate, `internal-link-graph.mjs`, 20-point unslop filter, Reddit 4-Gate JSON qualification, Local Maps/NAP/Service×City matrix, ecommerce Keyword-to-Page-Type tree, Merchant Center/JSON-LD parity, Amazon/Etsy SOP, `verify-redirects.sh`, recovery/isolation hygiene, 30/60/90 Tracks A/B/C, 2025–2026 recency overrides, harness-independent audit prompt, and Master Done Checklist) while excluding Section 18's promotional directory by @harshsinghmp in #602, #604, #606, #607.
+
+### 🔀 Cross-Mode Delegation — Focused `aeo` Mode (`muse-seo`, `muse-growth`, `muse-content`, `muse-analytics`)
+- Moved wire press-release privacy rules, the privacy-safe wire template, and LinkedIn Company-Page Pulse bullet formatting into existing `muse-growth:pr` by @harshsinghmp in #609, #610.
+- Moved YouTube GEO packaging rules (manual captions, chapters, money-query embeds) into `muse-content:video` by @harshsinghmp in #612.
+- Moved AI-search referral regex, `*-User` server-log fetcher attribution, self-reported dark-AI tracking, and AIO CTR realism (`~1.3%–2.4%`) into `muse-analytics:attribution` by @harshsinghmp in #613.
+- Moved honest `/vs/` blueprints/template and micro-persona listicles to `muse-seo:content`, post-`num=100` GSC shift to `muse-seo:gsc`, and ChatGPT Business Hub profile/9-field feed prep to `muse-seo:ecommerce`, replacing duplicated crossovers in `muse-seo:aeo` with an **11-row Cross-Mode Fetch Table** by @harshsinghmp in #614.
+
+### 🛠️ Core-Engine Reliability & Audit Hygiene (`muse-updateagents`, `muse-updatedocs`, `AGENTS.md`)
+- Fixed `updateagents --audit` false positives on generated `commands/` directories and immutable `.agents/archive/` snapshots and eliminated the last 2 self-referential synthetic-wrapper hits (`14/14` AI-ready, `0` synthetic hits) by @harshsinghmp in #601, #603.
+- Fixed the comma-separated `--audience` `TypeError` in `updatedocs.ts` via `parseMarkAudiences()` (supports `developer,user`, `all`; rejects empty/unknown tokens cleanly) with regression tests by @harshsinghmp in #608.
+- Tightened root `AGENTS.md` to `63` lines / `6,789` bytes (`<90` lines, `<8 KB`) and synced `.docs-ledger.json` through `DP-0310` with `agentWatermark` advanced from `DP-0231` to `DP-0310` by @harshsinghmp in #599, #600, #605, #611, #615.
+
+---
+
+## 🛠️ What's Changed
+
+### ✨ Features
+- Expand `muse-seo` to 14 modes (`gsc`, `sprint`, `migration`) and integrate white-hat playbook Sections 1–17 with the 4-Step Tool Selection Ladder by @harshsinghmp in #602, #604, #606, #607
+- Add wire privacy rule, privacy-safe template, and LinkedIn Pulse format to `muse-growth:pr` by @harshsinghmp in #609
+- Add YouTube GEO packaging rules to `muse-content:video` by @harshsinghmp in #612
+- Add AI-search referral and ROI attribution rules to `muse-analytics:attribution` by @harshsinghmp in #613
+
+### ♻️ Refactors
+- Separate press-release broadcasting out of `muse-seo:aeo` and route to `muse-growth:pr` by @harshsinghmp in #610
+- Delegate crossover tactics from `muse-seo:aeo` to owning modes with an 11-row Cross-Mode Fetch Table by @harshsinghmp in #614
+
+### 🐛 Fixes
+- Fix `muse-updateagents --audit` false positives and eliminate self-referential synthetic-wrapper hits (`14/14` AI-ready, `0` hits) by @harshsinghmp in #601, #603
+- Parse comma-separated `--audience` values and reject invalid names cleanly in `muse-updatedocs` by @harshsinghmp in #608
+
+### 📚 Documentation
+- Tighten root `AGENTS.md`, drain `docs-backlog`, and sync `CHANGELOG.md` + `.docs-ledger.json` through `DP-0310` by @harshsinghmp in #599, #600, #605, #611, #615
+
+---
+
+## 📊 Verification
+
+| Metric | v10.0.0 | v10.1.0 |
+|:---|:---|:---|
+| Automated Tests | 1,053 | **1,055** |
+| Test Files | 90 | **90** |
+| Slash Commands per Harness | 469 | **472** |
+| `muse-seo` Modes | 11 | **14** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.0.0...v10.1.0
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+---
+
 # 🏛️ Muse Skills v10.0.0 — Apache-2.0 with NOTICE, 11-Mode SEO/AEO, and Clean Test Isolation
 
 > **Major release: breaking license transition to verbatim Apache License 2.0 with root `NOTICE` attributing Muse Skills and MuseMemory, a whole-department Dec 2026 upgrade to `muse-seo` (8 → 11 stack-agnostic modes + zero-cost AEO workflow + upstream watch), docs-ledger resilience, unique priorities across all 46 skills, and parallel test-isolation hardening.** 1,053 automated tests across 90 files. 46 production-grade skills. 469 slash commands per harness. Zero failures. Zero credential leaks.
