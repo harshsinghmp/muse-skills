@@ -38,12 +38,14 @@ Mark passing rows `PASS` and stop touching them.
 
 ## 4 Mandatory Free GSC Diagnostic Workflows (Tier 0)
 
-1. **Striking-Distance Push (pos `5–30`)**: Pull 28-day `query × page` rows → filter non-brand `position 5–30` with `impressions >= 100` (`>= 30` small sites) → also apply a regex for **6+ word natural-language AI fan-out queries** (`>= 20` impressions) → group by URL and upgrade the **existing ranking URL** (never publish a competing duplicate).
-2. **CTR Leak Audit (pos `1–8`)**: Filter 28-day non-brand `position <= 8` and `impressions >= 200`. Flag URLs below position CTR floors:
-   - Pos `1.0–1.5`: `< 14%` · Pos `1.6–2.5`: `< 7%` · Pos `2.6–3.5`: `< 4.5%` · Pos `3.6–5.5`: `< 2.5%` · Pos `5.6–8.0`: `< 1.2%`
-   - Check the live SERP for ad or AI Overview distortion first, then rewrite `<title>` (`40–55` chars, primary query near front + concrete modifier: year, price, count, benefit) and meta description (`135–155` chars).
-3. **Cannibalization Audit (90-day window)**: Pull 90-day `query × page` (ignores short Google tests). Protect winners where 1 URL holds `pos <= 2.5` and `>= 85%` of clicks. Flag queries (`>= 100` impressions) where 2+ URLs each take `>= 15%` of impressions at avg `pos >= 4`. Fix by merging with 1-hop `301`, fixing canonicals, or retargeting the weaker URL.
-4. **Breakout Query Mining**: Diff two consecutive 28-day windows (offset 3 days for GSC lag) to spot new queries (`>= 50` impressions) or `3x+` spikes (`>= 75` impressions) and ship dedicated Q&A `<h2>` sections or new routes fast.
+Full CSV export procedures, lag offsets, and tracking templates live in dedicated [`gsc`](gsc.md) mode; quick summary for combined audits:
+
+1. **Striking-Distance Push (pos `5–30`)**: 28-day non-brand `query × page` (`impressions >= 100`, `>= 30` small sites) + 6+ word AI fan-out regex (`>= 20` impressions) → upgrade existing ranking URL.
+2. **CTR Leak Audit (pos `1–8`)**: `impressions >= 200` trailing floors (`1.0–1.5: <14%` · `1.6–2.5: <7%` · `2.6–3.5: <4.5%` · `3.6–5.5: <2.5%` · `5.6–8.0: <1.2%`) → check SERP distortion before rewriting title/meta.
+3. **Cannibalization Audit (90-day window)**: protect `pos <= 2.5` & `>= 85%` click winners; merge/canonicalize/retarget `2+` URLs sharing `>= 15%` impressions at avg `pos >= 4`.
+4. **Breakout Query Mining**: diff two consecutive 28-day windows (3-day lag offset) for new queries (`>= 50` imp) or `3x+` spikes (`>= 75` imp).
+
+*(Focused single-page 30-day execution → [`sprint`](sprint.md) mode; domain moves & expired-domain DD → [`migration`](migration.md) mode.)*
 
 ## Checklist
 

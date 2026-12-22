@@ -63,10 +63,66 @@ Content plan: keyword universe with intent and difficulty, topic clusters mapped
   2. Benchmark the top 3 live ranking competitors (headings, covered entities, median word count as floor) — no paid content-scoring subscriptions required.
   3. Refresh substantively: preserve winning `<h2>`s, add missing Q&A `<h2>`s + real HTML `<table>` + visible FAQ, delete filler conclusions (`"Final Thoughts"`).
   4. **Always rewrite the opening paragraph**, update every body-copy year mention, update `dateModified` to today, and click **Request Indexing** in GSC. Never do date-only bumps (detectable; freshness helps healthy/slightly-dipped pages and AI citations, never manual actions).
-- **30-Day Blitz Sprint (1 money page from page 2 → top 3)**:
-  - Focus 30 days on **one** high-revenue URL stuck at pos `5–20` on an already-trusted domain instead of scattering effort across 100 weak URLs.
-  - **Day 1**: full structural upgrade (`<title>`, single `<h1>`, `40–120w` direct lead, Q&A `<h2>`s, HTML `<table>`, proof/screenshots, link from homepage & `<nav>`).
-  - **Days 2–30**: daily contextual internal links from older ranking posts, clean earned mentions, 1 competitor-backed on-page improvement, GSC resubmission, contextual community sharing, and a plain date/edit/rank log in GSC (typical page-1 movement: days `14–20`).
+- **30-Day Blitz Sprint (1 money page from page 2 → top 3)**: moved to dedicated [`sprint`](sprint.md) mode (`gsc` mode handles baseline & free diagnostics).
+- **Hard Publishing Velocity Limits (2027)**:
+  - *Brand-new site (`DR < 20`)*: `~1` edited post/week.
+  - *Established money/client site*: max `~1` targeted post/day (`~10–30/mo`), manually edited, matching historical cadence.
+  - *Partner / third-party host*: strictly match host's historic daily cadence.
+  - *Warning*: mass AI blasts (`100–1,000+` posts/month on a money site) spike temporarily then trigger sitewide classifiers; never point burner/spam sites at a money site. Prompt your configured frontier model directly with real competitor outlines and primary evidence (skip autoblogging/wrapper SaaS).
+- **Competitor Gap Heist & SERP-Overlap Clustering**:
+  1. List 5–10 true organic peers (exclude `reddit.com`, `youtube.com`, `quora.com`, `wikipedia.org`, `medium.com`, `linkedin.com`; keep `keywords_common >= 50`, `keywords_competitor >= 200` when tool data is available).
+  2. Grep your repo/sitemap before writing so existing unranked URLs go to **Refresh** instead of creating cannibals. Prioritize gaps with:
+     `Score = (Estimated Traffic Value × Peers Ranking) ÷ (1 + Median Referring Domains ÷ 10)`
+  3. **KD ceilings** (directional, when difficulty data exists): DR `< 10` → `KD <= 30` · small niche → `KD <= 20` · DR `50–65` → `KD <= 50` · DR `70+` → target Questions & formula keywords (`X calculator`, `X template`, `X vs Y`).
+  4. **SERP-overlap clustering**: compare top-10 URLs for two keywords — **`3+` shared URLs = 1 page**, **`2` = inspect dominant format**, **`< 2` = separate pages**.
+- **Editorial CRO Editing SOP**:
+  - Royalty-free visuals only (never scrape search-engine images; never alter official marketplace listing images).
+  - Fact-check every pick and verify your highest-converting accurate offer leads cleanly.
+  - Monetize early without spam: clear primary link/CTA in paragraph 1–2, link first mention of each product, bold CTA directly beneath compact centered product visuals.
+  - Narrow-column buyer-guide layout: direct-answer intro → Quick Picks (`Best Overall / Best Budget / Best for [Use]`) → numbered listicle with pros/cons → buying guide at the **end** → FAQ.
+  - Keep paragraphs to 2–3 sentences with real first-person experience and verified numbers.
+- **20-Point Editorial Unslop Filter** (strip before publishing):
+  1. Zero em dashes (`\u2014`), en dashes (`\u2013`), or curly quotes (use commas, colons, periods, straight ASCII quotes).
+  2. Delete `"Not just X, but Y"` and `"It's not X, it's Y"` rhetoric.
+  3. Cut AI vocabulary (`delve`, `pivotal`, `tapestry`, `landscape`, `testament`, `underscore`, `foster`, `garner`, `interplay`, `intricate`, `crucial`, `vibrant`, `showcase`, `moreover`, `furthermore`, `additionally`).
+  4. Replace abstract metaphors (`paradigm` → `model`, `bedrock` → `foundation`, `substrate` → `base`, `flywheel` → `loop`, `north star` → `goal`, `nexus` → `center`).
+  5. Replace fancy verbs (`utilize`/`leverage` → `use`, `facilitate` → `help`, `commence` → `start`, `serves as`/`boasts` → `is`/`has`, `in order to` → `to`).
+  6. Replace puffery (`groundbreaking`, `revolutionary`, `game-changing`, `seamless`, `blazing-fast`, `world-class`, `cutting-edge`, `robust`) with exact numbers or mechanisms.
+  7. **Competitor-Swap Test**: if a paragraph could sit unchanged on a competitor's site, delete or ground it in concrete specs, prices, or CLI/API facts.
+  8. Name primary sources or cut `"Experts believe"`, `"Industry reports suggest"`, `"Many teams find"`.
+  9. Kill chatbot openers/closers (`"In this guide, we'll explore"`, `"Let's dive in"`, `"In conclusion"`), vague adverbs (`significantly`, `easily`), padded triplets, false ranges (`"from startups to Fortune 500"`), synonym cycling, Title Case/emoji headings, and sentences over 30 words.
+  - Quick local scan (zero external services, skips fenced code blocks):
+    ```bash
+    python3 - target-post.md <<'PY'
+    import re, sys
+    pat = re.compile(
+        r"[\u2013\u2014\u201c\u201d\u2018\u2019]"
+        r"|\bnot (just|only) [^.]{1,60}?(\bbut\b|[,;] it'?s\b)|\bit'?s not [^.,]{1,40}, it'?s\b"
+        r"|\b(delve\w*|pivotal|tapestry|landscape|testament|underscor\w*|foster\w*|garner\w*"
+        r"|interplay|intricate|crucial|vibrant|showcas\w*|utiliz\w*|leverag\w*|seamless\w*"
+        r"|paradigm|bedrock|substrate|north star|flywheel|nexus|locus"
+        r"|blazing-fast|groundbreaking|game-changing|cutting-edge|revolutionary|world-class|next-generation|robust"
+        r"|serves as|stands as|boasts|in order to|due to the fact that|facilitat\w*|commenc\w*"
+        r"|significantly|easily|experts (believe|say|agree)|industry reports|studies show|many teams find"
+        r"|in this (article|guide|post)|let'?s dive|i hope this helps|as we have seen|in conclusion"
+        r"|in today'?s fast-paced|moreover|furthermore|additionally)\b",
+        re.I,
+    )
+    hits = 0
+    for f in sys.argv[1:]:
+        fence = False
+        for i, line in enumerate(open(f, encoding="utf-8"), 1):
+            if line.lstrip().startswith(("```", "~~~")):
+                fence = not fence
+                continue
+            if not fence and pat.search(line):
+                hits += 1
+                print(f"{f}:{i}: {line.strip()[:140]}")
+    print(f"{hits} hits")
+    sys.exit(1 if hits else 0)
+    PY
+    ```
+- **Topical Specialization & E-E-A-T Reality (2027)**: Tight single-vertical specialization beats generalist publishers (Dec 2025 core pattern), while root domain authority breaks ties between similar pages — never dilute `<nav>` with off-topic stubs. Ship real About, Contact, Privacy, Terms, phone/email, and authentic author bios for conversion trust and human quality raters (especially YMYL/high-traffic sites); for mature brands with real press, pursue verifiable Wikipedia / Wikidata / Knowledge Graph presence.
 
 ## Routing
 

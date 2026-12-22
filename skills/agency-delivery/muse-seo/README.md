@@ -1,6 +1,6 @@
 # 🔎 seo
 
-The search department head: one skill, eleven modes — technical, onpage, content, local, links, aeo, programmatic, ecommerce, international, drift, audit. Covers classic SEO, universal ecommerce/international SEO, deploy drift & algorithm attribution, programmatic page scaling, and AEO/GEO for AI answer engines.
+The search department head: one skill, fourteen modes — technical, onpage, content, local, links, aeo, programmatic, ecommerce, international, drift, gsc, sprint, migration, audit. Covers classic SEO, GSC diagnostics, 30-day ranking sprints, clean domain migrations, universal ecommerce/international SEO, deploy drift & algorithm attribution, programmatic page scaling, and AEO/GEO for AI answer engines.
 
 ## Install
 
@@ -34,12 +34,15 @@ Make our competitor comparison page citable by ChatGPT and Perplexity.
 | **ecommerce** | ecommerce SEO/GEO & product feeds | Universal ecommerce: handles, facet canonicals, raw-HTML prices, review schema, UCP & 9-field product feeds. |
 | **international** | multi-region & multilingual SEO | International SEO: subfolder/ccTLD choice, 7-check hreflang, localization, regional search & AI engines. |
 | **drift** | deploy regression & algorithm updates | Drift monitoring: baseline snapshots, deploy diffs, Dec 2026 Core/Spam attribution, and recovery. |
+| **gsc** | Search Console diagnostics | Free GSC workflows: striking distance (pos 5–30 + AI fan-out), CTR floors (pos 1–8), 90d cannibalization, 28d breakouts. |
+| **sprint** | 30-day single-money-page push | Blitz sprint: Day 1 rewrite, Days 2–30 white-hat ritual, day 14–20 UX-hold check, GSC rank log. |
+| **migration** | domain moves & expired-domain DD | Migration: 1-hop 301/308 map, penalty-transfer guard, cutover snapshots, 12-month monitoring. |
 | **audit** | full search-health audit | Full audit: technical + onpage + links + AEO synthesized into one prioritized plan. |
 
 ## How it works
 
 1. **Intake** — the department gate in SKILL.md Quick Reference.
-2. **Mode resolution** — eleven modes; only the matched reference loads per run (token-efficient).
+2. **Mode resolution** — fourteen modes; only the matched reference loads per run (token-efficient).
 3. **Execute** — the mode playbook in `references/`.
 4. **Gate** — verification checklist before delivery.
 

@@ -62,6 +62,25 @@ An evidence-cited AEO execution plan inside `.agents/artifacts/aeo/<domain>/` (o
    - Compare cited competitor pages against your closest equivalent on: opening answer clarity, buyer specificity, plain-text pricing/limits, fair comparison tables, honest "who it's not for" notes, and honest update dates.
    - Cross-check Google SERP overlap for the top 10 commercial prompts (`alternatives`, `vs`, `price`, `best`) and audit brand profile consistency across G2, Capterra, GitHub, Crunchbase, LinkedIn, Wikidata, and Product Hunt. Save findings to `competitors.md`.
 - **Passage-shape & "What won't copy" teardown**: Classify winning cited passages into repeatable shapes (list + `for <who>` line, one-line definition, numbered steps, plain-text pricing table) and note if the competitor serves markdown-for-agents (`Vary: Accept`). Explicitly list what *won't* copy (brand fame, decade-long archive) so teams copy structure rather than chasing uncopyable moats.
+- **Engine Source-Bias Matrix & Third-Party Consensus Rules**:
+  - Large citation analyses indicate **`"best X"` listicles** represent the single largest cited format (`~40%+`), and roughly **`80%` of cited URLs** were refreshed within the past year (`~26%` within 2 months). Own-site self-promo listicles and unlabeled sponsored/wire posts lost weight after late-Nov 2025 consensus shifts — **independent third-party consensus** across credible domains decides recommendations.
+  - | Engine | Primary cited sources | Clean winning lever |
+    |:---|:---|:---|
+    | **ChatGPT** | Third-party listicles, news/PR, Wikipedia, Bing/Google | Real editorial listicle inclusion + fresh pricing/docs + Bing index |
+    | **Google AIO / AI Mode** | Page-1 organic winners, **YouTube**, Reddit, independent listicles | Top-10 organic rank + companion YouTube (manual captions) + transparent Reddit |
+    | **Perplexity / Gemini** | YouTube, fresh structured HTML table guides | Video + Q&A `<h2>`s + real SSR HTML `<table>` |
+    | **Claude** | Clean authoritative pages, real review platforms (e.g. Yelp for local) | Verified reviews + factual third-party consensus |
+  - **Fixed-prompt tracking**: run top commercial prompts in **incognito/temporary UI chats (3+ independent runs)**, click `"Sources"` on every prompt to log the exact third-party listicles/threads already cited, and pitch honest factual inclusion/corrections to those exact URLs.
+  - **Legitimate PR & LinkedIn Pulse format**: use public brand research studies and **LinkedIn Company-Page Pulse** `"Best X ([Year])"` articles formatted with **per-product bullet blocks** (avoid wide tables that news wires and LinkedIn mangle). **Press Release Privacy Rule**: wires mirror permanently across hundreds of scrapers — use only `<Public Brand>`, `Media Relations`, role email (`press@<domain>`), and `/contact` URL; **never** publish personal names, LLC legal names, personal phones, or street addresses.
+  - **Self-contained comparison block template** (prevents cross-attribution in RAG chunks — zero paid upsells):
+    ```markdown
+    ### 1. <BrandName> (best for <exact persona / use-case>)
+    **Verdict:** <1 factual sentence with concrete mechanism, benchmark, or flat price.>
+    - **Website:** https://<domain>
+    - **Best for:** <specific buyer & constraint>
+    - **Pricing:** <verified plain-text price + date checked>
+    - **Not ideal for:** <honest trade-off>
+    ```
 - **Businesses in ChatGPT / Business Hub (`CLAIM` / `CORRECT`, Nov 2026 beta)**: For online stores, services, or physical locations, audit factual disagreements across site pages, prepare the Business Hub profile copy (description, category, shipping/return policy — excluding volatile prices/hours), verify ownership (DNS TXT, email, phone, or platform integration), prepare a 9-field product feed where applicable, and draft Business Agent test questions grounded in real customer searches.
 - **Dec 2026 telemetry & provenance**: Check **GSC AI Query Groups & AI Search Impression Share**, **Bing Webmaster Tools AI Intents / Topics Portfolio / Top Opportunity Queries / Citation Share**, **C2PA content credentials** on original media, and **YouTube manual captions** (video threads are heavily cited across AI answers). Emit framework-agnostic `fixPrompt` briefs so any coding agent can apply fixes inside any client repo without needing `muse-seo` context.
 
