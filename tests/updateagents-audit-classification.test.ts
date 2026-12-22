@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { discoverAgentInstructionSources } from "../skills/core-engine/muse-updateagents/scripts/instruction-migration";
+import { scanForSyntheticArtifacts } from "../skills/core-engine/muse-updateagents/scripts/updateagents";
 
 /**
  * Asset 1 counted generated destinations and Syncthing backups as unpromoted
@@ -33,14 +34,58 @@ describe("updateagents audit classification", () => {
     rmSync(TEST_SANDBOX, { recursive: true, force: true });
   });
 
-  it("does not discover .stversions backups or generated .opencode/commands", () => {
+  it("does not discover .stversions backups or generated harness commands/", () => {
     const target = join(TEST_SANDBOX, "discovery");
     mkdirSync(join(target, ".stversions"), { recursive: true });
     mkdirSync(join(target, ".opencode/commands"), { recursive: true });
+    mkdirSync(join(target, ".cursor/commands"), { recursive: true });
+    mkdirSync(join(target, ".claude/commands"), { recursive: true });
+    mkdirSync(join(target, ".gemini/commands"), { recursive: true });
     writeFileSync(join(target, ".stversions/CLAUDE.md"), "# backup\n", "utf8");
     writeFileSync(join(target, ".opencode/commands/audit.md"), "# generated command\n", "utf8");
+    writeFileSync(join(target, ".cursor/commands/muse-audit-hygiene-rules.md"), "# generated cursor command\n", "utf8");
+    writeFileSync(
+      join(target, ".claude/commands/muse-git-convention-mining.md"),
+      "# generated claude command\n",
+      "utf8",
+    );
+    writeFileSync(join(target, ".gemini/commands/audit.md"), "# generated gemini command\n", "utf8");
 
     expect(discoverAgentInstructionSources(target)).toEqual([]);
+  });
+
+  it("ignores documentation placeholders and .agents/archive in synthetic scan while catching real payloads", () => {
+    const target = join(TEST_SANDBOX, "synthetic-scan");
+    mkdirSync(join(target, ".agents/archive/agent-instructions"), { recursive: true });
+    writeFileSync(
+      join(target, "docs.md"),
+      [
+        "Never commit `[[ORCA_RICH_MD:...]]`, `[cursor:...]`, `<<<windsurf...>>>`, or `<antArtifact...>`. ",
+        'Example: `<antArtifact identifier="..." type="...">`',
+        "Regex: /\\[\\[ORCA_RICH_MD|<antArtifact|\\[cursor:|<<<windsurf/i",
+      ].join("\n"),
+      "utf8",
+    );
+    writeFileSync(
+      join(target, ".agents/archive/agent-instructions/old.md"),
+      "[[ORCA_RICH_MD:deadbeef:note:hello%20world]]\n",
+      "utf8",
+    );
+    expect(scanForSyntheticArtifacts(target)).toEqual([]);
+
+    writeFileSync(join(target, "real-orca.md"), "[[ORCA_RICH_MD:deadbeef:note:hello%20world]]\n", "utf8");
+    writeFileSync(
+      join(target, "real-claude.md"),
+      '<antArtifact identifier="abc123" type="text/markdown">body</antArtifact>\n',
+      "utf8",
+    );
+    writeFileSync(join(target, "real-cursor.md"), "[cursor:ghost-payload]\n", "utf8");
+    writeFileSync(join(target, "real-windsurf.md"), "<<<windsurf:block>>>\n", "utf8");
+
+    const found = scanForSyntheticArtifacts(target)
+      .map((item) => item.file)
+      .sort();
+    expect(found).toEqual(["real-claude.md", "real-cursor.md", "real-orca.md", "real-windsurf.md"]);
   });
 
   it("passes Asset 1 when only compiled artifacts and backups remain", () => {
