@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [10.1.0] - 2026-12-22
+
 ### Added
 
 - **YouTube GEO packaging rules in `muse-content:video`** (`muse-content`): added Section 6 and a Quality Gate item covering companion money-query YouTube embeds, verified manual captions, and timestamped chapters routed from `muse-seo:aeo`. ([#612](https://github.com/harshsinghmp/muse-skills/pull/612))
@@ -24,6 +26,8 @@ All notable changes to this project are documented in this file.
 
 - **Comma-separated `--audience` parsing & validation** (`muse-updatedocs`, `tests/`): added `parseMarkAudiences()` in `updatedocs.ts` so `--mark` accepts comma-separated valid audiences (`developer,user`, `all`) and rejects empty or unknown values cleanly instead of throwing a `TypeError`; added regression tests in `tests/docs-ledger.test.ts`. ([#608](https://github.com/harshsinghmp/muse-skills/pull/608))
 - **Audit false positives & self-referential synthetic-wrapper hits** (`muse-updateagents`, `tests/`): skipped generated `.opencode`/`.cursor`/`.claude`/`.gemini` `commands?/` directories in `instruction-migration.ts`, skipped immutable `.agents/archive/` snapshots and tightened `orcaPattern` in `updateagents.ts`, and constructed detector tokens and test fixtures at runtime — bringing main-checkout `updateagents --audit` to **`14/14` (`AI-ready`)** with **`0` synthetic-wrapper hits**. ([#601](https://github.com/harshsinghmp/muse-skills/pull/601), [#603](https://github.com/harshsinghmp/muse-skills/pull/603))
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.0.0...v10.1.0
 
 ## [10.0.0] - 2026-12-22
 
