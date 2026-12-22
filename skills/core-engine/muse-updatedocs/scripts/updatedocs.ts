@@ -114,7 +114,7 @@ Core Capabilities:
       --check-points        Read-only CI gate: exit 1 when points are pending or HEAD moved past the watermark
       --whats-new           Print shipped/complete points grouped for developer, user, or agent (--audience)
       --mark <id|sha>       Mark a point's audience coverage as documented (pair with --audience/--docs)
-      --audience <name>     developer | user | agent | all (default: all)
+      --audience <name>     developer | user | agent | all (comma-separated allowed; default: all)
       --docs <list>         Comma-separated doc paths that document the point (used with --mark)
       --evidence <phrase>   Quote a phrase that must appear in a --docs file (required with --mark)
       --release <tag>       Mark every complete point as shipped in the given release tag
@@ -802,10 +802,36 @@ export function checkDocumentationPoints(targetDir: string): {
   };
 }
 
+const VALID_AUDIENCES = new Set<AudienceName>(["developer", "user", "agent"]);
+
+function parseMarkAudiences(raw: string): { ok: true; audiences: AudienceName[] } | { ok: false; message: string } {
+  const tokens = raw
+    .split(",")
+    .map((entry) => entry.trim().toLowerCase())
+    .filter(Boolean);
+  if (tokens.length === 0) {
+    return {
+      ok: false,
+      message: "Invalid --audience value: empty. Valid options: developer, user, agent, all (comma-separated allowed).",
+    };
+  }
+  const invalid = tokens.filter((token) => token !== "all" && !VALID_AUDIENCES.has(token as AudienceName));
+  if (invalid.length > 0) {
+    return {
+      ok: false,
+      message: `Invalid --audience value(s): ${invalid.join(", ")}. Valid options: developer, user, agent, all (comma-separated allowed).`,
+    };
+  }
+  if (tokens.includes("all")) {
+    return { ok: true, audiences: ["developer", "user", "agent"] };
+  }
+  return { ok: true, audiences: [...new Set(tokens as AudienceName[])] };
+}
+
 export function markDocumentationPoint(
   targetDir: string,
   idOrCommit: string,
-  audience: AudienceName | "all" = "all",
+  audience: AudienceName | "all" | string = "all",
   docs: string[] = [],
   evidence = "",
 ): { ok: boolean; message: string } {
@@ -816,6 +842,10 @@ export function markDocumentationPoint(
     (candidate) => candidate.id.toLowerCase() === key || candidate.commit.startsWith(key),
   );
   if (!point) return { ok: false, message: `No documentation point matches "${idOrCommit}".` };
+
+  const parsedAudiences = parseMarkAudiences(audience);
+  if (!parsedAudiences.ok) return parsedAudiences;
+  const audiences = parsedAudiences.audiences;
 
   const phrase = evidence.trim();
   if (docs.length === 0 || phrase === "") {
@@ -833,7 +863,6 @@ export function markDocumentationPoint(
     return { ok: false, message: `--evidence "${phrase}" was not found in ${docs.join(", ")}.` };
   }
 
-  const audiences: AudienceName[] = audience === "all" ? ["developer", "user", "agent"] : [audience];
   for (const name of audiences) {
     const coverage = point.audiences[name];
     if (!coverage.required) continue;
