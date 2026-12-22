@@ -35,13 +35,35 @@ An ecommerce SEO/GEO execution plan covering product/collection architecture, va
    - **Handles & redirects**: ensure descriptive, keyword-aligned product handles (never garbled slugs like `/products/qzw`). When renaming, **always** create a permanent `301` redirect from the old URL.
    - **Faceted navigation & canonical ordering**: promote high-demand facets (`black leather boots`) to static collections; emit **`noindex, follow` BEFORE `Disallow`** on `?sort_by=`, `?page=`, `?q=`, `?variant=`, and tracking params (a disallowed URL cannot be recrawled to see `noindex`); canonicalize `/collections/X/products/Y` cleanly to `/products/Y`.
    - **Out-of-stock / discontinued**: temporary OOS keeps `200` + `OutOfStock` schema + notify/alternatives; permanently discontinued items `301` to the nearest category or replacement (`410` only when truly gone with zero links).
-   - **Unique SKU copy (partial note)**: write unique feature-specific copy (e.g., `"rated 10,000mm waterproof"`) per distinct SKU rather than duplicating boilerplate manufacturer descriptions.
+   - **Unique SKU copy (duplicate description split)**: rewrite unique feature-specific copy (e.g., `"rated 10,000mm waterproof"`) for **actively targeted color/material variants**. Copied marketplace boilerplate on Shopify/store PDPs is **low priority** — rewrite only after `FATAL`/`REVENUE` fixes ship, starting with page-2 PDPs.
 3. **Raw-HTML Price & Policy Extractability**:
    - Verify exact prices, currency codes, shipping thresholds, and return windows appear in **server-rendered HTML** (never JS-only widgets or unlabelled theme placeholders such as `₹9.99INR`).
    - Cross-check shipping/return policies across header/cart bars, product pages, policy pages, and schema so AI engines and shoppers never see contradictory claims.
-4. **Structured Data Sync (`@graph`, escaped `\u003c`)**:
-   - Emit `Product`, `Offer`, `Brand`, `BreadcrumbList`, `MerchantReturnPolicy`, `OfferShippingDetails`, and `QuantitativeValue` strictly matching visible page data.
+4. **Structured Data Sync (`@graph`, escaped `\u003c`) & Merchant Center Parity**:
+   - Ship `Product`, `Offer`, `Brand`, `BreadcrumbList`, `MerchantReturnPolicy`, `OfferShippingDetails`, and `QuantitativeValue` on every PDP — **never** emit single-product schema on Collection pages.
+   - **Price, currency, stock availability, and specs must match 100% identically** across SSR HTML, JSON-LD, and Google Merchant Center feeds (mismatches break ChatGPT Shopping and AI citation trust).
    - Emit `AggregateRating` and `Review` **only** when backed by verified, published customer reviews (never fabricate counts or gate negative reviews).
+   ```json
+   {
+     "@context": "https://schema.org",
+     "@type": "Product",
+     "name": "Men's Waterproof Hiking Boots - Brown Leather",
+     "sku": "WHB-BRN-10",
+     "brand": { "@type": "Brand", "name": "BrandName" },
+     "offers": {
+       "@type": "Offer",
+       "url": "https://store.com/products/mens-waterproof-hiking-boots-brown",
+       "priceCurrency": "USD",
+       "price": "189.00",
+       "availability": "https://schema.org/InStock"
+     },
+     "aggregateRating": {
+       "@type": "AggregateRating",
+       "ratingValue": "4.8",
+       "reviewCount": "214"
+     }
+   }
+   ```
 5. **Agentic Commerce & Product Feeds**:
    - Check `/.well-known/ucp` (Universal Commerce Protocol), `sitemap_agentic_discovery.xml`, `/llms.txt`, and `sitemap_products_*.xml` `<lastmod>` freshness.
    - Prepare a **9-field ChatGPT product feed** (via platform integration or CSV) alongside Google Merchant Center feeds, ensuring consistent title, description, availability, price, currency, canonical URL, image URL, brand, and GTIN/MPN where applicable.
@@ -50,6 +72,17 @@ An ecommerce SEO/GEO execution plan covering product/collection architecture, va
    - Place core money collections at **click depth 1** in SSR `<header><nav>`. Layout: `<h1>` collection keyword → 1–2 sentence intro → `<h2>` explore grid → `<h3>` product titles.
    - For collections stuck at pos `5–30`, add **`~800–1,000` words** of buyer-focused copy + HTML comparison `<table>` + visible FAQ **below** the product grid/pagination (draft directly from live top-10 SERP structure — paid NLP editors optional in Step 2), then request indexing in GSC.
    - **Programmatic 3-SKU gate**: create attribute collections only when real search demand exists **AND `>= 3` active SKUs** match (`< 3` → `noindex, follow` and remove from sitemap).
+7. **BOFU vs. TOFU, Internal Silos, Store Link Rules, ChatGPT Shopping & Ecom CRO**:
+   - **Never run TOFU-only blogs** (`$0` direct revenue): pair BOFU collections, `"best X for Y"` buyer guides, and honest `/vs/` pages with TOFU care/how-to posts (`<= 1` edited post/day, refresh `"best X"` every **`~2` months**, launch **Black Friday / seasonal** pages by **September** ahead of November ecom core lifts).
+   - **Blog-to-money anchor routing (upper 40% of body)**: head term → **Homepage**; gender/feature modifier → **Collection**; color/material → **Variant PDP**.
+   - **Store link rules**: follow the age-phased calendar in [links.md](links.md) (`90/10` homepage/inner months `1–9` → `80/20` after; `<= 5%` exact-match anchors; relevant editorial links on `1k+` traffic sites; target-country citations months `1–2`; Digital PR once `DR50+`; **zero PBNs** pointed at the store; avoid third-party affiliate partnerships on client stores due to manual Site Reputation Abuse risk).
+   - **ChatGPT Shopping checklist**: sync Merchant Center/product feed, JSON-LD, and SSR HTML prices → keep `OAI-SearchBot` and `Bingbot` unblocked → earn independent third-party `"best X"` listicle inclusion → publish & embed YouTube review videos + transparent unlocked Reddit participation.
+   - **Ecom CRO reality**: high-AOV DTC stores typically convert `~0.5%–1%` vs `10%–15%` on Amazon. Lift revenue per visitor with checkout UX tests, 3-pack free-shipping bundles, `$30–$40` entry SKUs with `$80–$100` upsells, and clear buy buttons directly beneath buyer-guide visuals.
+8. **Marketplace Listings on Google — Amazon & Etsy (White-Hat SOP)**:
+   - Host diversity typically allows **1 Amazon `/dp/` slot** per head-term SERP (Etsy listings follow the same structure).
+   - **Qualify first**: the listing must already sit on **Page 1 of Amazon/Etsy** for the target query (otherwise it lacks marketplace engagement signals). Highest odds when an individual `/dp/` listing already sits on Google Page 1; medium odds when an Amazon `/s?k=` search page ranks.
+   - **Listing on-page**: place the exact target keyword at the **very front of the title** (drives Google `<title>` and slug; **never rename the title mid-campaign** or the URL slug changes and resets rankings). Optimize the first `"About this item"` bullet, add concise FAQs and descriptive copy in the lower product description (optional Step 2 NLP check), and **never alter official listing images**.
+   - **Off-page & Simmer Rule**: earn relevant editorial, review, and creator mentions pointing to the `/dp/` URL with varied descriptive anchors (never PBNs or automated blast tools — spikes and drops). If a competing listing has minimal links and yours has not popped after outreach, **stop spending and let it simmer `2–3` months** (delayed pops are common).
 
 ## Quality gate
 

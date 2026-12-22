@@ -6,7 +6,7 @@
 - Current rankings and snippet appearance
 - SERP shape for each query (what's ranking and why)
 - Content authority of the page (depth, uniqueness)
-- Default stack: open-seo tools (or proprietary equivalent).
+- Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (local HTML / repo grep / `internal-link-graph.mjs`) → Step 1 (`$0` `open-seo`, GSC/Bing) → Step 2 (user's existing paid suite) → Step 3 (recommend purchase only with 1-line gap + cap).
 
 ## Deliverable
 
@@ -35,6 +35,68 @@ Controlled before/after diffs show **structural upgrades** (Q&A `<h2>`s + real H
    - Quick upper-40% check on MDX/Markdown posts:
      ```bash
      bun -e 'const fs=require("fs");for(const f of process.argv.slice(1)){const b=fs.readFileSync(f,"utf8").replace(/^---\n[\s\S]*?\n---\n/,"");const i=b.search(/(\]\(|href=["\x27{`]+)\/(pricing|collections|products|use-cases|vs|alternatives|tools)\b/);console.log(i<0?"NONE":Math.round(i/b.length*100)+"%",i>=0&&i/b.length<=0.4?"PASS":"FAIL",f)}' content/blog/*.mdx
+     ```
+   - **Internal Link Graph & Orphan Money Page Scanner** (`SITE=https://example.com bun scripts/internal-link-graph.mjs > seo/internal-link-graph.json` or `node`): counts **contextual body links only**, excluding sitewide nav/header/footer/sidebar chrome:
+     ```js
+     #!/usr/bin/env node
+     import { readFileSync, readdirSync, statSync } from 'node:fs'
+     import { join, sep } from 'node:path'
+
+     const ROOTS = ['app', 'pages', 'content', 'src', 'components']
+     const EXT = /\.(mdx?|[jt]sx?|astro)$/
+     const CHROME = /(layout\.[jt]sx?$|(nav|header|footer|sidebar)[^/]*\.[jt]sx?$)/i
+     const MONEY = /^\/(pricing|collections|products|use-cases|vs|alternatives|tools|features|services)(\/|$)|-alternative$/
+     const SITE = (process.env.SITE ?? '').replace(/\/+$/, '')
+
+     const walk = (dir, out = []) => {
+       let names; try { names = readdirSync(dir) } catch { return out }
+       for (const n of names) {
+         if (n === 'node_modules' || n.startsWith('.')) continue
+         const p = join(dir, n)
+         if (statSync(p).isDirectory()) walk(p, out)
+         else if (EXT.test(n)) out.push(p)
+       }
+       return out
+     }
+     const norm = (p) => (p.length > 1 ? p.replace(/\/+$/, '') : p)
+     function routeOf(file) {
+       const f = file.split(sep).join('/')
+       let m
+       if ((m = f.match(/^(?:src\/)?content\/(.+)\.mdx?$/))) return norm('/' + m[1].replace(/(^|\/)index$/, ''))
+       if ((m = f.match(/^(?:src\/)?app\/(?:(.*)\/)?page\.[jt]sx?$/))) {
+         const r = (m[1] ?? '').replace(/\([^)]*\)\/?/g, '')
+         return r.includes('[') ? null : norm('/' + r)
+       }
+       if ((m = f.match(/^(?:src\/)?pages\/(.+)\.(?:[jt]sx?|astro|mdx?)$/))) {
+         if (/^(_|api\/)/.test(m[1]) || m[1].includes('[')) return null
+         return norm('/' + m[1].replace(/(^|\/)index$/, ''))
+       }
+       return null
+     }
+
+     const pages = new Map(), inbound = new Map(), sitewide = new Set()
+     for (const file of [...new Set(ROOTS.flatMap((r) => walk(r)))]) {
+       let text = readFileSync(file, 'utf8')
+       if (SITE) text = text.split(SITE).join('')
+       const links = new Set()
+       for (const re of [/\]\((\/[^)\s"'#?]*)/g, /href=\{?\s*["'`](\/[^"'`#?\s]*)/g])
+         for (const m of text.matchAll(re)) if (!m[1].includes('${')) links.add(norm(m[1]))
+       if (CHROME.test(file)) { links.forEach((l) => sitewide.add(l)); continue }
+       const route = routeOf(file)
+       if (!route) continue
+       pages.set(route, file)
+       for (const l of links) if (l !== route) (inbound.get(l) ?? inbound.set(l, new Set()).get(l)).add(route)
+     }
+     const rows = [...pages].map(([route, file]) => ({
+       route, file,
+       contextualInbound: inbound.get(route)?.size ?? 0,
+       inNavOrFooter: sitewide.has(route),
+       money: MONEY.test(route),
+     })).sort((a, b) => a.contextualInbound - b.contextualInbound)
+     console.log(JSON.stringify({
+       orphanMoneyPages: rows.filter((r) => r.money && r.contextualInbound < 3).map((r) => r.route),
+       pages: rows,
+     }, null, 2))
      ```
 9. Schema: choose active type(s) (`Article`, `Product`, `SoftwareApplication`, `Organization`, `BreadcrumbList`) and validate. Note: Google deprecated `HowTo` rich results (2023) and removed FAQ rich results for all sites (including gov/health, May 2026), followed by Rich Results Test support (June 2026) and Search Console API reporting (August 2026) — keep `FAQPage` only where genuine Q&A exists as a semantic/AI extraction signal, validated via Schema.org validator.
 10. Combine multiple types on one page with a single JSON-LD `@graph` (escaping `<` as `\u003c` before injecting into HTML); validate in order — Rich Results Test (for active rich-result types), then Schema.org validator (required for `FAQPage`/entity types), then GSC Enhancements after deploy. Dates ISO 8601, URLs fully qualified, markup matching visible content exactly.

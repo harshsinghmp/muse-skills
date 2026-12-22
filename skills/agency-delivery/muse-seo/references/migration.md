@@ -14,18 +14,43 @@ A verified migration packet in `.agents/artifacts/seo/migration-<slug>.md`: due-
 
 ## Procedure
 
-1. **Expired-Domain & Penalty-Transfer Due Diligence (Before Any `301` or Canonical)**:
-   - Never point a `301` or cross-domain canonical from a penalized, hacked, spam-redirected, or off-topic domain straight at a money site — **penalties transfer**.
-   - Check: GSC Manual Actions / Security Issues (if accessible), archive history for pharma/casino/adult/doorway repurposing, sudden `DR 0 → 40+` 30-day spikes, anchor spam (`links` fake-DR rules), and existing `site:` indexation.
+1. **Expired / Aged-Domain & Penalty-Transfer Due Diligence (Before Any `301` or Canonical)**:
+   - Never point a `301` or cross-domain canonical from a penalized, hacked, spam-redirected, or off-topic domain straight at a money site — **penalties transfer 100%**.
+   - Clean **`15–20` year aged domains with zero link baggage** frequently outperform link-heavy expired domains. Sort auctions by **historical organic traffic (not DR)**, inspect archive snapshots for spam eras (pharma/casino/adult/doorway), confirm no sudden update cliffs or `DR 0 → 40+` 30-day spikes, check anchor spam (`links` fake-DR rules), and run a **2-week toxicity test** before production reliance. For legitimate same-niche rebuilds, restore 1:1 (e.g., via `Archivarix`) and let simmer **`2–6` months** before expanding.
    - Verdict: **`PASS`** (clean topical history + verified real traffic/links) · **`HOLD`** (missing GSC/history) · **`REJECT`** (active spam/manual action or toxic history).
-2. **Pre-Cutover Baseline Snapshot (`seo-drift.ts`)**:
+2. **Pre-Cutover Union URL Inventory & Baseline Snapshot (`seo-drift.ts`)**:
+   - Build a **union URL inventory**: XML sitemap + repo routes + `16-month` GSC URLs with clicks/impressions + backlink export (`Best by links`) + `12-month` analytics landing pages + AI-cited own URLs (`aeo` `results.json`).
    - Capture the live source baseline with `aeo-audit.ts --live <old-domain> --out old-site-check.json` and `seo-drift.ts --snapshot old-site-check.json --out baseline.json`.
-   - Export top 1,000 URLs by GSC clicks/impressions, backlinks, and AI-cited own URLs (`aeo` `results.json`).
    - Snapshot DNS records, edge/WAF rules, redirect configs, and `robots.txt` for instant rollback (follow `skills/references/secure-operations.md` approval gate).
-3. **1-Hop Redirect Mapping (Zero Chains, Zero Homepage Dumps)**:
-   - Map every old URL to its **exact semantic equivalent** on the new host via a single-hop **`301`** (or **`308`** preserving method). Never mass-redirect retired inner pages to `/` (treated as soft-404s; drop truly dead pages with `404`/`410`).
-   - Verify trailing-slash consistency, query-param preservation where needed, and `2-rule` locale-pruning syntax when consolidating thin subfolders (`/fr → /` and `/fr/:path+ → /:path+`).
-   - Confirm zero redirect chains (`old → old-v2 → new` must flatten to `old → new`) and zero loops with `curl -sI` across every top URL.
+3. **1-Hop Redirect Mapping, Entity Continuity & Verification Script**:
+   - Map every old URL **1:1** (`seo/redirect-map.csv`): exact semantic match, topical merge, or `410` for 0-link/0-click dead URLs via single-hop **`301`** (or **`308`** preserving method). **Never mass-redirect inner pages to `/`** (soft-404s).
+   - Verify trailing-slash consistency, query-param preservation where needed, and `2-rule` locale-pruning syntax (`/fr → /` and `/fr/:path+ → /:path+`).
+   - Add `"alternateName": ["OldBrand"]` in `Organization` JSON-LD and `"NewBrand (formerly OldBrand)"` on `/about` for LLM entity continuity.
+   - Keep the old domain registered with valid HTTPS, redirects live **permanently**, and old sitemap reachable for **`60` days** (never block old domain in `robots.txt`). Email the top `30–50` referring domains (`DR >= 20`, `traffic > 0`, `<90` words) to update links directly.
+   - Require **`0` failed** before declaring cutover complete:
+     ```bash
+     #!/usr/bin/env bash
+     # Usage: ./verify-redirects.sh seo/redirect-map.csv  (CSV header: old_url,new_url)
+     set -uo pipefail
+     MAP="${1:-seo/redirect-map.csv}"; HTTP_MAX_HOPS="${HTTP_MAX_HOPS:-1}"; pass=0; fail=0
+     check() {
+       local old="$1" new="$2" max="${3:-1}" code loc hops final landed
+       read -r code loc < <(curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' "$old")
+       read -r hops final landed < <(curl -sL -o /dev/null -w '%{num_redirects} %{http_code} %{url_effective}\n' "$old")
+       if [[ "$code" =~ ^30[18]$ && ( "$loc" == "$new" || "$max" != "1" ) && "$landed" == "$new" && "$hops" -le "$max" && "$final" == "200" ]]; then
+         pass=$((pass + 1))
+       else
+         fail=$((fail + 1)); echo "FAIL $old code=$code hops=$hops final=$final got=${landed:-$loc} expected=$new"
+       fi
+     }
+     while IFS=, read -r old new || [[ -n "${old:-}" ]]; do
+       old="${old%$'\r'}"; new="${new%$'\r'}"
+       [[ -z "$old" || "$old" == "old_url" ]] && continue
+       check "$old" "$new"
+       [[ "$old" == https://* ]] && check "http://${old#https://}" "$new" "$HTTP_MAX_HOPS"
+     done < "$MAP"
+     echo "$pass passed, $fail failed"; [[ "$fail" -eq 0 ]]
+     ```
 4. **Cutover Window & Immediate Live Gate**:
    - Freeze template redesigns during peak revenue quarters (avoid Q4 for retail where possible).
    - Remove any staging `noindex` meta tags and `X-Robots-Tag` headers on the new host; keep `Googlebot`, `Bingbot`, `OAI-SearchBot`, `PerplexityBot`, and `Claude-SearchBot` returning `200` on destinations.
