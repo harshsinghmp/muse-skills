@@ -343,4 +343,33 @@ describe("updatedocs documentation point ledger", () => {
     expect(point.audiences.user.status).toBe("documented");
     expect(point.audiences.agent.status).toBe("pending");
   }, 60_000);
+
+  it("verifyCodeSnippets accepts valid JS regex/template literals and still flags unbalanced syntax", () => {
+    const target = join(SANDBOX, "snippet-check");
+    mkdirSync(target, { recursive: true });
+    write(
+      target,
+      "ok.md",
+      [
+        "# Valid",
+        "",
+        "```js",
+        "#!/usr/bin/env node",
+        "const r1 = /\\]\\((\\/[^)\\s\"'#?]*)/g;",
+        "const r2 = /href=\\{?\\s*[\"'`](\\/[^\"'`#?\\s]*)/g;",
+        "const skip = (s) => !s.includes('${');",
+        "console.log(r1, r2, skip('ok'));",
+        "```",
+        "",
+      ].join("\n"),
+    );
+    const okRes = runUpdatedocs(target, ["--test-snippets"]);
+    expect(okRes.status, okRes.stderr).toBe(0);
+    expect(okRes.stdout).toContain("Syntax errors:                 0");
+
+    write(target, "bad.md", "# Bad\n\n```js\nfunction broken( {\n  return 1;\n```\n");
+    const badRes = runUpdatedocs(target, ["--test-snippets"]);
+    expect(badRes.status).toBe(1);
+    expect(badRes.stdout).toContain("Unbalanced syntax");
+  });
 });
