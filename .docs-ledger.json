@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-22T08:33:05.079Z",
-  "head": "fac50442543bc90350225dfc96ade42e4873f153",
+  "updatedAt": "2026-12-22T09:36:57.573Z",
+  "head": "9b72ffd46bc76c0a2f02546ab866dd619df0d2d2",
   "watermark": {
-    "point": 302,
-    "commit": "fac50442543bc90350225dfc96ade42e4873f153",
-    "date": "2026-12-22T08:33:05.080Z",
+    "point": 307,
+    "commit": "9b72ffd46bc76c0a2f02546ab866dd619df0d2d2",
+    "date": "2026-12-22T09:36:57.578Z",
     "releaseTag": "v10.0.0"
   },
   "agentWatermark": {
@@ -14853,6 +14853,216 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-22T08:31:56.357Z"
+    },
+    {
+      "id": "DP-0303",
+      "point": 303,
+      "commit": "1128d53f5d91ea1fcbf05af97d9d87ff7e554dee",
+      "shortCommit": "1128d53",
+      "date": "2026-12-22",
+      "type": "feat",
+      "scope": "muse-seo",
+      "summary": "adopt 4-step tool selection ladder and integrate playbook Sections 8.2-11.3 (#606)",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-seo/README.md",
+        "skills/agency-delivery/muse-seo/references/aeo.md",
+        "skills/agency-delivery/muse-seo/references/audit.md",
+        "skills/agency-delivery/muse-seo/references/content.md",
+        "skills/agency-delivery/muse-seo/references/drift.md",
+        "skills/agency-delivery/muse-seo/references/ecommerce.md",
+        "skills/agency-delivery/muse-seo/references/gsc.md",
+        "skills/agency-delivery/muse-seo/references/international.md",
+        "skills/agency-delivery/muse-seo/references/local.md",
+        "skills/agency-delivery/muse-seo/references/migration.md",
+        "skills/agency-delivery/muse-seo/references/technical.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"4-Step Tool Selection Ladder\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"4-Step Tool Selection Ladder\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-22T09:36:15.993Z"
+    },
+    {
+      "id": "DP-0304",
+      "point": 304,
+      "commit": "0bf55c43c2dd6acfa86cebbfef345013cb8e613c",
+      "shortCommit": "0bf55c4",
+      "date": "2026-12-22",
+      "type": "feat",
+      "scope": "muse-seo",
+      "summary": "integrate playbook Sections 11.3-17, scripts, templates, and recency overrides (#607)",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-seo/references/aeo.md",
+        "skills/agency-delivery/muse-seo/references/audit.md",
+        "skills/agency-delivery/muse-seo/references/drift.md",
+        "skills/agency-delivery/muse-seo/references/ecommerce.md",
+        "skills/agency-delivery/muse-seo/references/international.md",
+        "skills/agency-delivery/muse-seo/references/links.md",
+        "skills/agency-delivery/muse-seo/references/migration.md",
+        "skills/agency-delivery/muse-seo/references/onpage.md",
+        "skills/agency-delivery/muse-seo/upstream-lock.json",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"playbook sections\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"verify-redirects.sh\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-22T09:36:15.994Z"
+    },
+    {
+      "id": "DP-0305",
+      "point": 305,
+      "commit": "5d3a5746a8d459f6895d18e4c4b1b6a333ebf772",
+      "shortCommit": "5d3a574",
+      "date": "2026-12-22",
+      "type": "fix",
+      "scope": "muse-updatedocs",
+      "summary": "parse comma-separated --audience and reject invalid names cleanly (#608)",
+      "breaking": false,
+      "files": ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", "tests/docs-ledger.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"parseMarkAudiences()\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"parseMarkAudiences()\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"parseMarkAudiences()\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-22T09:36:15.994Z"
+    },
+    {
+      "id": "DP-0306",
+      "point": 306,
+      "commit": "1762995ba5a10e9b01ed37168a46a5d68bbb784f",
+      "shortCommit": "1762995",
+      "date": "2026-12-22",
+      "type": "feat",
+      "scope": "muse-growth",
+      "summary": "add wire privacy rule, template, and LinkedIn Pulse format to pr mode (#609)",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-growth/references/pr.md"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"wire privacy\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"privacy-safe wire press release template\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-22T09:36:15.994Z"
+    },
+    {
+      "id": "DP-0307",
+      "point": 307,
+      "commit": "9b72ffd46bc76c0a2f02546ab866dd619df0d2d2",
+      "shortCommit": "9b72ffd",
+      "date": "2026-12-22",
+      "type": "refactor",
+      "scope": "muse-seo",
+      "summary": "remove press release broadcasting from aeo mode and route to muse-growth:pr (#610)",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-seo/references/aeo.md",
+        "skills/agency-delivery/muse-seo/references/audit.md",
+        "skills/agency-delivery/muse-seo/references/local.md"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"press release\" found in llms.txt"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"press release\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-22T09:36:15.994Z"
     }
   ]
 }
