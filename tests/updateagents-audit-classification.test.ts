@@ -66,21 +66,19 @@ describe("updateagents audit classification", () => {
       ].join("\n"),
       "utf8",
     );
-    writeFileSync(
-      join(target, ".agents/archive/agent-instructions/old.md"),
-      "[[ORCA_RICH_MD:deadbeef:note:hello%20world]]\n",
-      "utf8",
-    );
+    // Build synthetic wrapper payloads at runtime so scanning this test file never self-matches.
+    const realOrca = ["[[ORCA", "RICH_MD:deadbeef:note:hello%20world]]"].join("_");
+    const realClaude = ["<ant", 'Artifact identifier="abc123" type="text/markdown">body</antArtifact>'].join("");
+    const realCursor = ["[cur", "sor:ghost-payload]"].join("");
+    const realWindsurf = ["<<<wind", "surf:block>>>"].join("");
+
+    writeFileSync(join(target, ".agents/archive/agent-instructions/old.md"), `${realOrca}\n`, "utf8");
     expect(scanForSyntheticArtifacts(target)).toEqual([]);
 
-    writeFileSync(join(target, "real-orca.md"), "[[ORCA_RICH_MD:deadbeef:note:hello%20world]]\n", "utf8");
-    writeFileSync(
-      join(target, "real-claude.md"),
-      '<antArtifact identifier="abc123" type="text/markdown">body</antArtifact>\n',
-      "utf8",
-    );
-    writeFileSync(join(target, "real-cursor.md"), "[cursor:ghost-payload]\n", "utf8");
-    writeFileSync(join(target, "real-windsurf.md"), "<<<windsurf:block>>>\n", "utf8");
+    writeFileSync(join(target, "real-orca.md"), `${realOrca}\n`, "utf8");
+    writeFileSync(join(target, "real-claude.md"), `${realClaude}\n`, "utf8");
+    writeFileSync(join(target, "real-cursor.md"), `${realCursor}\n`, "utf8");
+    writeFileSync(join(target, "real-windsurf.md"), `${realWindsurf}\n`, "utf8");
 
     const found = scanForSyntheticArtifacts(target)
       .map((item) => item.file)
