@@ -2501,13 +2501,13 @@
         "When to Use",
         "SERP audit: On-page, off-page, technical SEO health",
         "Content freshness audit: Identify stale content needing update",
-        "Checklist",
-        "[ ] Title tags ≤60 chars, unique per page",
-        "[ ] Meta descriptions ≤155 chars, unique",
-        "[ ] Heading hierarchy logical (h1→h2→h3, no skips)",
-        "[ ] All images have alt text"
+        "Blunt Verdict, Triage Tiers & Master 10-Row Scorecard",
+        "Never open an audit with a vanity score out of 100.",
+        "Open with a single blunt verdict sentence naming the exact revenue bottleneck and the…",
+        "Work strictly top-down (FATAL → REVENUE → COMPOUNDING → FLUFF).",
+        "Do not burn cycles on alt text, meta-description character policing, or <30-word wording…"
       ],
-      "text": "- **SERP audit**: On-page, off-page, technical SEO health - **Content freshness audit**: Identify stale content needing update - [ ] Title tags ≤60 chars, unique per page - [ ] Meta descriptions ≤155 chars, unique - [ ] Heading hierarchy logical (h1→h2→h3, no skips) - [ ] All images have alt text - [ ] Canonical URLs set for duplicate content - [ ] Sitemap.xml present and valid - [ ] robots.txt not blocking indexable"
+      "text": "- **SERP audit**: On-page, off-page, technical SEO health - **Content freshness audit**: Identify stale content needing update **Standing rules**: - **Never open an audit with a vanity score out of 100.** Open with a single blunt verdict sentence naming the exact revenue bottleneck and the deciding number. - **Work strictly top-down (`FATAL → REVENUE → COMPOUNDING → FLUFF`)**. Do not burn cycles on alt text, meta-des"
     },
     "content": {
       "heading": "content — Content strategy: keyword universe, topic clusters, briefs handed to content.",
