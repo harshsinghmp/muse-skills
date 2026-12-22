@@ -64,9 +64,10 @@ An ecommerce SEO/GEO execution plan covering product/collection architecture, va
      }
    }
    ```
-5. **Agentic Commerce & Product Feeds**:
+5. **Agentic Commerce, Business Hub & Product Feeds**:
    - Check `/.well-known/ucp` (Universal Commerce Protocol), `sitemap_agentic_discovery.xml`, `/llms.txt`, and `sitemap_products_*.xml` `<lastmod>` freshness.
    - Prepare a **9-field ChatGPT product feed** (via platform integration or CSV) alongside Google Merchant Center feeds, ensuring consistent title, description, availability, price, currency, canonical URL, image URL, brand, and GTIN/MPN where applicable.
+   - **Businesses in ChatGPT / Business Hub (`CLAIM` / `CORRECT`, Nov 2026 beta)**: audit factual disagreements across site pages, prepare profile copy (description, category, shipping/return policy — excluding volatile prices/hours), verify ownership (DNS TXT, email, phone, or platform integration), pair with the 9-field product feed, and draft Business Agent test questions grounded in real customer searches. (Physical locations also align with `local`.)
    - Check **marketplace visibility** (Amazon, Flipkart, Etsy, Shopee, Allegro, MercadoLibre, bol, Trendyol) where the brand also sells so pricing and entity naming align across channels.
 6. **Collection & Category Copy + Programmatic 3-SKU Gate**:
    - Place core money collections at **click depth 1** in SSR `<header><nav>`. Layout: `<h1>` collection keyword → 1–2 sentence intro → `<h2>` explore grid → `<h3>` product titles.

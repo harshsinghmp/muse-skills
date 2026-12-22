@@ -57,7 +57,7 @@ Content plan: keyword universe with intent and difficulty, topic clusters mapped
 - **Money-page taxonomy & brand-hijack audit**: Prioritize the 4 highest-converting commercial page families — `<competitor> alternatives`, `X vs Y`, `<competitor> pricing` (fair, sourced, dated), and `<category> for <who>` — plus a **"Who's using your name"** audit checking who ranks for `<brand> alternatives` / `<brand> pricing`.
 - **Free-tool ("engineering as marketing") selector**: Evaluate calculators, checkers, converters, generators, or templates by product fit, real demand, and whether page one is **open** (weak/plain tools) vs **crowded** (major calculator hubs). Spec inputs, outputs, and product tie-in before building.
 - **GSC cannibalization check (Step 1 free)**: Pull `["query","page"]` from Google Search Console (CSV or optional self-hosted `open-seo`) to detect one query splitting impressions/clicks across multiple URLs before adding new content.
-- **Scaled-content spam gate (Dec 2026 Spam Update)** & **Video GEO**: Refuse briefs without genuine information gain or primary evidence (never mass-produce AI rewrites); for video-heavy SERPs, brief companion YouTube videos with **manual captions** and timestamped chapters for AI citations.
+- **Scaled-content spam gate (Dec 2026 Spam Update)** & **Video GEO**: Refuse briefs without genuine information gain or primary evidence (never mass-produce AI rewrites); for video-heavy SERPs, route companion YouTube video briefs (verified manual captions, chapters, embed) to `muse-content` (`video` mode).
 - **Monthly Refresh SOP (zero date-only bumps)**:
   1. Pick a striking-distance URL (pos `11–30`) from free GSC data.
   2. Benchmark the top 3 live ranking competitors (headings, covered entities, median word count as floor) — no paid content-scoring subscriptions required.
@@ -123,6 +123,38 @@ Content plan: keyword universe with intent and difficulty, topic clusters mapped
     PY
     ```
 - **Topical Specialization & E-E-A-T Reality (2027)**: Tight single-vertical specialization beats generalist publishers (Dec 2025 core pattern), while root domain authority breaks ties between similar pages — never dilute `<nav>` with off-topic stubs. Ship real About, Contact, Privacy, Terms, phone/email, and authentic author bios for conversion trust and human quality raters (especially YMYL/high-traffic sites); for mature brands with real press, pursue verifiable Wikipedia / Wikidata / Knowledge Graph presence.
+- **Honest `/vs/[competitor]`, Alternatives & Micro-Persona Listicle Blueprints** (consumed by `muse-seo:aeo` when drafting comparison assets):
+  - **Honest `/vs/[competitor]` & `/[competitor]-alternative` pages**: open with a **2-sentence verdict in the first 50 words** (Sentence 1: when competitor wins; Sentence 2: when you win), add a verified switching-trigger table (mined from 3+ independent 1–2★ G2/Capterra/Reddit complaints verified against live pricing pages), show exact seat/unit pricing math (`1`, `5`, `25` seats), include migration steps and a mandatory `"Where [Competitor] is better"` section, and link all `/vs/` routes from a `Compare` footer column. Use zero competitor logos or UI screenshots.
+  - **Micro-persona listicle batches**: ship **`4–6` Micro-Persona Listicles per batch** (`Best [Category] for [Exact Stack/Persona]`) — narrow queries face minimal competition and earn citations faster as AI assistants fan out long user chats. (Route larger dataset-driven sets to `programmatic`.)
+  - **Ready-to-Use `/vs/[Competitor]` Page Template**:
+    ```markdown
+    # [YourBrand] vs [Competitor]: [Concrete 4-6 Word Differentiator]
+
+    Pick [Competitor] if you need [Competitor's genuine #1 strength]. Pick [YourBrand] if you want [Your verifiable #1 strength, flat price, or mechanism].
+
+    ## Key Switching Triggers (Verified YYYY-MM-DD)
+    | Trigger | [Competitor] | [YourBrand] | Source |
+    |---|---|---|---|
+    | Entry seat minimum | [Exact verified limit] | [Your exact limit] | [Pricing URL] |
+    | Data export / lock-in | [Exact verified limit] | [Your exact policy] | [Docs URL] |
+
+    ## Real Pricing Math (1, 5, and 25 Seats)
+    | Team Size | [Competitor] Monthly | [YourBrand] Monthly | Annual Savings |
+    |---|---|---|---|
+    | 1 seat | $XX | $YY | $ZZ |
+    | 5 seats | $XX | $YY | $ZZ |
+    | 25 seats | $XX | $YY | $ZZ |
+
+    ## Where [Competitor] Is the Better Choice
+    - [Honest strength #1]
+    - [Honest strength #2]
+    - [Honest strength #3]
+
+    ## How to Switch From [Competitor] in [Real Time]
+    1. Export [exact path in Competitor]
+    2. Import into [exact path in YourBrand]
+    3. Verify [concrete check]
+    ```
 - **Third-Party Platform ("Barnacle") & White-Hat Reddit SOP**:
   - *Platform discovery & safe hosts*: Check watchlist SERPs after major updates and confirm existing ranking sections (`traffic flat/rising`, queries containing `"best"`). Strong free hosts: **Facebook Groups** (numeric group URL, clear plain opening sentence as meta title, 5+ genuine comments), **Medium / Quora / LinkedIn / Substack** (set `canonical_url` on Dev.to/Hashnode cross-posts when protecting your own blog; skip canonical only on distinct standalone guides), and custom-domain communities. For sponsored editorial posts, confirm `site:publication.com/sponsored/` is indexed and ranks before testing 1 single disclosed post (never bulk upfront) with real internal links from related articles. Track affiliate/referral conversions cleanly via own redirect (`/recommends/<brand>`) where disclosures allow.
   - *Reddit 4-Gate JSON Qualification* (verify before replying):
