@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-22T14:22:34.279Z",
-  "head": "bf0c5b89046d642e5aa228ae8ffbaa8d6b89cc8c",
+  "updatedAt": "2026-12-22T16:16:00.663Z",
+  "head": "c5b0e6f7ab2146ece7010e420fe40ce9c7fc1e04",
   "watermark": {
-    "point": 310,
-    "commit": "16daab8d1d1e888cda6355f929f78fc3c086bd51",
-    "date": "2026-12-22T11:49:11.619Z",
+    "point": 316,
+    "commit": "c5b0e6f7ab2146ece7010e420fe40ce9c7fc1e04",
+    "date": "2026-12-22T16:16:00.664Z",
     "releaseTag": "v10.1.0"
   },
   "agentWatermark": {
@@ -985,7 +985,7 @@
       "date": "2026-11-06",
       "type": "merge",
       "scope": "",
-      "summary": "code-review 1.8.0 \u2014 couple mode, audit default, next-mode handoff",
+      "summary": "code-review 1.8.0 — couple mode, audit default, next-mode handoff",
       "breaking": false,
       "files": [],
       "audiences": {
@@ -14144,7 +14144,7 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"13-asset \u2192 14-asset\" found in .agents/context/current.md",
+          "evidence": "phrase \"13-asset → 14-asset\" found in .agents/context/current.md",
           "manual": true
         }
       },
@@ -14218,7 +14218,7 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"muse-telegram: 41 \u2192 49\" found in .agents/context/current.md",
+          "evidence": "phrase \"muse-telegram: 41 → 49\" found in .agents/context/current.md",
           "manual": true
         }
       },
@@ -14255,7 +14255,7 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"muse-obliterate: 21 \u2192 48\" found in .agents/context/current.md",
+          "evidence": "phrase \"muse-obliterate: 21 → 48\" found in .agents/context/current.md",
           "manual": true
         }
       },
@@ -14736,7 +14736,7 @@
           "required": true,
           "status": "documented",
           "docs": ["CHANGELOG.md"],
-          "evidence": "phrase \"Revenue-first SEO operator playbook Sections 1\u20133.6\" found in CHANGELOG.md",
+          "evidence": "phrase \"Revenue-first SEO operator playbook Sections 1–3.6\" found in CHANGELOG.md",
           "manual": true
         },
         "user": {
@@ -15179,6 +15179,228 @@
       "shipped": true,
       "releaseTag": "v10.1.0",
       "createdAt": "2026-12-22T11:48:38.762Z"
+    },
+    {
+      "id": "DP-0311",
+      "point": 311,
+      "commit": "85ec20afb0065e61b23971ec0e4d32dbfed34cc9",
+      "shortCommit": "85ec20a",
+      "date": "2026-12-22",
+      "type": "chore",
+      "scope": "release",
+      "summary": "v10.1.0",
+      "breaking": false,
+      "files": [
+        ".docs-ledger.json",
+        "CHANGELOG.md",
+        "README.md",
+        "RELEASE_NOTES.md",
+        "package.json",
+        "scripts/install.sh"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"release\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.1.0",
+      "createdAt": "2026-12-22T16:15:31.767Z"
+    },
+    {
+      "id": "DP-0312",
+      "point": 312,
+      "commit": "dae84943fdfee765ff93ee54e31382ae5eee314e",
+      "shortCommit": "dae8494",
+      "date": "2026-12-22",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #619 from harshsinghmp/release/v10.1.0",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.1.0",
+      "createdAt": "2026-12-22T16:15:31.767Z"
+    },
+    {
+      "id": "DP-0313",
+      "point": 313,
+      "commit": "6007036ac103c2ffa5c7795e058e46a97d741654",
+      "shortCommit": "6007036",
+      "date": "2026-12-22",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge remote-tracking branch 'origin/main' into dev",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-22T16:15:31.767Z"
+    },
+    {
+      "id": "DP-0314",
+      "point": 314,
+      "commit": "a2a40f40ef18ea24e574eae490d0baadb0ad76ec",
+      "shortCommit": "a2a40f4",
+      "date": "2026-12-22",
+      "type": "chore",
+      "scope": "deps",
+      "summary": "Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#617)",
+      "breaking": false,
+      "files": [".github/workflows/release.yml"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"softprops action\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"softprops action\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"action-gh-release\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-22T16:15:31.767Z"
+    },
+    {
+      "id": "DP-0315",
+      "point": 315,
+      "commit": "c27e6635b914e2cd6e77882ef8ef8df38b534747",
+      "shortCommit": "c27e663",
+      "date": "2026-12-22",
+      "type": "chore",
+      "scope": "deps",
+      "summary": "Bump github/codeql-action/upload-sarif (#618)",
+      "breaking": false,
+      "files": [".github/workflows/ci.yml"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"github codeql\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"github codeql\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"upload-sarif\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-22T16:15:31.767Z"
+    },
+    {
+      "id": "DP-0316",
+      "point": 316,
+      "commit": "c5b0e6f7ab2146ece7010e420fe40ce9c7fc1e04",
+      "shortCommit": "c5b0e6f",
+      "date": "2026-12-22",
+      "type": "fix",
+      "scope": "muse-updatedocs",
+      "summary": "parse JS/TS code snippets with Bun.Transpiler before fallback balance check (#620)",
+      "breaking": false,
+      "files": ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", "tests/docs-ledger.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"verifyCodeSnippets\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"verifyCodeSnippets\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"verifyCodeSnippets\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-22T16:15:31.767Z"
     }
   ]
 }

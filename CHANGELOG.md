@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- **JS/TS code-snippet parser in `verifyCodeSnippets`** (`muse-updatedocs`, `tests/`): parse fenced JS/TS snippets with `Bun.Transpiler` first (`tsx`/`jsx`) and fall back to comment- and string-stripped brace/paren balancing for incomplete doc fragments — clearing the false positive on `internal-link-graph.mjs` regex literals in `muse-seo/references/onpage.md` (`97/97` valid blocks, `0` errors); added regression tests in `tests/docs-ledger.test.ts`. ([#620](https://github.com/harshsinghmp/muse-skills/pull/620))
+
+### Dependencies
+
+- **GitHub Actions pins**: bumped `softprops/action-gh-release` from `3.0.5` to `3.0.6` in `.github/workflows/release.yml` ([#617](https://github.com/harshsinghmp/muse-skills/pull/617)) and `github/codeql-action/upload-sarif` from `4.39.6` to `4.39.7` in `.github/workflows/ci.yml` ([#618](https://github.com/harshsinghmp/muse-skills/pull/618)).
+
 ## [10.1.0] - 2026-12-22
 
 ### Added
