@@ -6,7 +6,7 @@
 - Target prompts: discovery prompt set split into **category words** vs. **buyer words**, plus 5 separate **branded** prompts (excluded from visibility scoring).
 - Current AI visibility: clean-room prompt answers across real product UIs (or isolated harness-independent web-search runs).
 - Content authority & site readiness signals: author/E-E-A-T, JSON-LD schema, `robots.txt`, CDN access, raw HTML render text, plain-text pricing, and `llms.txt`.
-- Default stack: **Tier 0 local (`$0`, zero API keys)** — Bun AEO suite (`aeo-audit.ts` with native `HTMLRewriter` + `aeo-workflow.ts` + `seo-upstream-sync.ts` + `seo-report.ts`) + clean-room UI paste-pack + free GSC/Bing/GA4/PostHog/server-log attribution. **Tier 1 (optional self-hosted, `$0` API)**: self-hosted `every-app/open-seo` (Docker) for shared context/GSC/reports + lightweight `karust/openserp` Docker container for live SERP checks. **Tier 2 (last resort, gated)**: DataForSEO only after checking the 30-day cache, stating why Tier 0/1 is insufficient, quoting `maxCostUsd`, and receiving explicit approval.
+- Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (`curl`/local inspection) → Step 1 (`$0` Bun AEO suite: `aeo-audit.ts`, `aeo-workflow.ts`, `seo-upstream-sync.ts`, `seo-report.ts` + clean-room UI paste-pack + free GSC/Bing/GA4/PostHog/Looker Studio + optional self-hosted `open-seo`/`openserp`) → Step 2 (user's existing paid subscriptions, e.g., `looker.so`, Ahrefs, Semrush, DataForSEO) → Step 3 (recommend purchase only with 1-line gap + `maxCostUsd` cap).
 
 ## Deliverable
 
@@ -81,6 +81,11 @@ An evidence-cited AEO execution plan inside `.agents/artifacts/aeo/<domain>/` (o
     - **Pricing:** <verified plain-text price + date checked>
     - **Not ideal for:** <honest trade-off>
     ```
+  - **YouTube + Honest `/vs/` & `/[competitor]-alternative` Pages + Micro-Persona Fan-Out**:
+    - Publish and embed a **YouTube video** with manual captions targeting every money query (`"Best X"`, `"X vs Y"`) — top AI Overview citation source.
+    - Ship **honest `/vs/[competitor]` and `/[competitor]-alternative` pages**: open with a **2-sentence verdict in the first 50 words** (Sentence 1: when competitor wins; Sentence 2: when you win), add a verified switching-trigger table (mined from 3+ independent 1–2★ G2/Capterra/Reddit complaints verified against live pricing pages), show exact seat/unit pricing math (`1`, `5`, `25` seats), include migration steps and a mandatory `"Where [Competitor] is better"` section, and link all `/vs/` routes from a `Compare` footer column. Use zero competitor logos or UI screenshots.
+    - Ship **4–6 Micro-Persona Listicles per batch** (`Best [Category] for [Exact Stack/Persona]`): narrow queries often face minimal competition and get cited within weeks as AI assistants fan out long user chats.
+  - **Measure Real ROI, Not Inflated Impressions**: AIO-cited CTR averages `~1.3–2.4%`, and GSC impressions shifted markedly (~`10x` lower on broad tracking) after Google deprecated `num=100`. Track prompt share, branded search lift, and GA4/checkout conversions instead of vanity impression totals.
 - **Businesses in ChatGPT / Business Hub (`CLAIM` / `CORRECT`, Nov 2026 beta)**: For online stores, services, or physical locations, audit factual disagreements across site pages, prepare the Business Hub profile copy (description, category, shipping/return policy — excluding volatile prices/hours), verify ownership (DNS TXT, email, phone, or platform integration), prepare a 9-field product feed where applicable, and draft Business Agent test questions grounded in real customer searches.
 - **Dec 2026 telemetry & provenance**: Check **GSC AI Query Groups & AI Search Impression Share**, **Bing Webmaster Tools AI Intents / Topics Portfolio / Top Opportunity Queries / Citation Share**, **C2PA content credentials** on original media, and **YouTube manual captions** (video threads are heavily cited across AI answers). Emit framework-agnostic `fixPrompt` briefs so any coding agent can apply fixes inside any client repo without needing `muse-seo` context.
 

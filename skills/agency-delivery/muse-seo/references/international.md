@@ -5,7 +5,7 @@
 - Target countries, languages, and currencies (primary market vs expansion markets).
 - Current URL strategy (ccTLD, subdomain, subfolder, query param, or single-locale).
 - Translation workflow (human/transcreation vs reviewed MT vs unreviewed MT).
-- Default stack: **Tier 0 local (`$0`)** — `aeo-audit.ts --live` (extracts `hreflangs[]`), GSC International/Country filters, Bing Webmaster Tools. **Tier 1 optional**: self-hosted OpenSEO / `karust/openserp` (supports Google, Bing, Yandex, Baidu, DuckDuckGo, Ecosia). **Tier 2 gated**: DataForSEO only with explicit approval + cost cap.
+- Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (`curl`/HTML `hreflang`) → Step 1 (`$0` `aeo-audit.ts --live`, GSC International/Country filters, Bing Webmaster Tools, optional `open-seo`/`openserp`) → Step 2 (user's existing paid tools, e.g., `looker.so`, Ahrefs, Semrush, DataForSEO) → Step 3 (recommend purchase only with 1-line gap + cap).
 
 ## Deliverable
 
