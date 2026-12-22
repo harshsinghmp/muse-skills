@@ -302,4 +302,45 @@ describe("updatedocs documentation point ledger", () => {
     runUpdatedocs(target, ["--ledger", "--json"]);
     expect(readLedger(target).points[0].audiences.agent.status).toBe("pending");
   }, 60_000);
+
+  it("supports comma-separated --audience values and rejects invalid names cleanly", () => {
+    const target = join(SANDBOX, "audience-validation");
+    bootstrap(target);
+    write(target, "src/feature.ts", "export const feature = 1;\n");
+    commit(target, "feat(core): add audience parsing guard");
+    write(target, "README.md", "# Fixture\n\nAudience parsing guard shipped.\n");
+    runUpdatedocs(target, ["--ledger", "--json"]);
+
+    for (const bad of ["bogus", "developer,bogus", " "]) {
+      const res = runUpdatedocs(target, [
+        "--mark",
+        "DP-0001",
+        "--audience",
+        bad,
+        "--docs",
+        "README.md",
+        "--evidence",
+        "Audience parsing guard",
+      ]);
+      expect(res.status).toBe(1);
+      expect(res.stdout).toContain("Invalid --audience");
+      expect(res.stderr).not.toContain("TypeError");
+    }
+
+    const ok = runUpdatedocs(target, [
+      "--mark",
+      "DP-0001",
+      "--audience",
+      "developer, user",
+      "--docs",
+      "README.md",
+      "--evidence",
+      "Audience parsing guard",
+    ]);
+    expect(ok.status, ok.stderr).toBe(0);
+    const point = readLedger(target).points[0];
+    expect(point.audiences.developer.status).toBe("documented");
+    expect(point.audiences.user.status).toBe("documented");
+    expect(point.audiences.agent.status).toBe("pending");
+  }, 60_000);
 });
