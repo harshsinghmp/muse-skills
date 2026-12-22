@@ -67,7 +67,11 @@ Technical findings doc: crawl report, index-coverage issues with causes, canonic
     - Passive `stackDetected[]` detection attaches framework-specific hints only (Next.js/Nuxt/Astro/SvelteKit/Remix, React/Vue SPAs, Rails/Django/Laravel, WordPress/WooCommerce/Webflow/Framer/Wix/Ghost, Shopify/Magento/Medusa, Cloudflare/Vercel/Netlify/Fastly) while keeping all audit checks universal.
     - Check agentic-discovery signals: `/.well-known/ucp` (Universal Commerce Protocol), `sitemap_agentic_discovery.xml`, `/llms.txt` (advisory), WebMCP hints, and markdown-for-agents negotiation (`Vary: Accept` + `text/markdown`).
     - Use server-log analysis (`OAI-SearchBot|ChatGPT-User|PerplexityBot|Perplexity-User|Claude-SearchBot|Claude-User|Googlebot`) to measure verified real bot visits separately from spoofed UA checks.
-    - Domain migration / expired-domain DD: verify historical archive cleanliness, redirect parity (old → exact equivalent new URL), backlink/AI-citation inheritance, and rollback snapshot before DNS cutover.
+    - **Domain migration / expired-domain DD**: moved to dedicated [`migration`](migration.md) mode (1-hop `301`/`308` mapping, penalty-transfer guard, pre/post `seo-drift.ts` diffs).
+    - **Indexing Hygiene & 5-Step `"Crawled, currently not indexed"` Ladder** (zero paid bot-indexer assumptions):
+      - Import verified properties directly from **GSC → Bing Webmaster Tools** (Bing powers ChatGPT Search & Copilot).
+      - Remember an unindexed third-party citation or link passes **zero** authority. Publish a clean human-readable HTML `"Find Us on the Web"` / profiles page (if useful to buyers) linking legitimate verified profiles, and rely on XML sitemaps + internal crawl paths first.
+      - When a valid money page sits in `"Crawled, currently not indexed"`: (0) confirm `200`, self-canonical, no `noindex`, in sitemap, not soft-`404`; (1) add **contextual internal links from your highest-traffic indexed pages** (homepage + top blog post — free `#1` fix); (2) share genuinely on relevant indexed communities (`X`, `Reddit`, partner newsletters); (3) verify Bing/IndexNow discovery; (4) upgrade substantive uniqueness/information gain and resubmit in GSC; (5) re-evaluate after `2–3` months if a zero-brand domain still fails to gain trust.
 
 ## Quality gate
 
