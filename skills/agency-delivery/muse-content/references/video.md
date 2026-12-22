@@ -63,6 +63,11 @@ A shooting- or editing-ready video production packet:
 - **Reverse-engineer reference edits with an edit anatomy** before rebuilding: cut cadence, transition grammar, text-on-screen system, sound-design layering, pacing curve — named mechanisms per beat, never "similar vibe".
 - **Production-family checklist** (paraphrased: generative-media-skills production families, MIT — providers overlap vendor skills, delta only): lock content-format per surface; assemble at runtime from named parts (script/voice/timeline/captions); clear rights/provenance/consent before shipping (credit kept, consent on file); hold one creative-direction pass; finish with post-production (grade/mix/captions/export).
 
+### 6. Search & AI-Citation Packaging (YouTube GEO)
+- **Companion money-query videos**: for high-intent commercial pages (`"Best X"`, `"X vs Y"`), publish and embed a companion YouTube video on the matching landing page — YouTube threads are a top citation source for Google AI Overviews, AI Mode, Perplexity, and Gemini.
+- **Manual captions & timestamped chapters**: upload **verified manual captions** (never rely solely on unreviewed auto-captions for brand names, pricing, or product specs) and add descriptive chapter timestamps matching the page's buyer questions (`[00:00] Verdict`, `[01:30] Pricing`, `[04:10] Limitations`).
+- **Cross-mode link**: hand citation testing and visibility tracking back to `muse-seo` (`aeo` mode).
+
 ## Quality gate
 
 - [ ] Hook lands within the first 3 seconds across visual, audio, and text layers.
@@ -72,6 +77,7 @@ A shooting- or editing-ready video production packet:
 - [ ] HeyFrames safe-zone margins (35%–65% vertical) respected for captions and overlays.
 - [ ] Audio mastered to -14 LUFS (YouTube) or -16 LUFS (Reels/TikTok) with -1.0 dBTP ceiling.
 - [ ] Spoken lines written for natural human speech, free of tongue-tripping corporate jargon.
+- [ ] Companion YouTube videos for money queries include verified manual captions and timestamped chapters ready for on-page embed.
 
 ## Sources
 
