@@ -37,6 +37,7 @@ A decision-ready GSC action queue sorted by revenue tier (`FATAL → REVENUE →
 6. **Zero-Cost Rank & Experiment Log**:
    - Record every page edit with `date`, `url`, `change`, `baseline_pos_28d`, `baseline_ctr_28d`, and `recheck_date` (`+14d` / `+28d`) in a project CSV or `.agents/artifacts/seo/`.
    - **Rule**: Never manipulate clicks or run proxy CTR campaigns; judge winners strictly from real GSC clicks, impressions, and conversions.
+   - **Post-`num=100` impression shift**: GSC impression totals shifted markedly (~`10x` lower on broad rank-tracking datasets) after Google deprecated `num=100`. Never compare raw impression totals across the cut without annotation — pair clicks/conversions with `muse-analytics` (`attribution` mode) for AI-channel ROI.
 
 ## Quality gate
 
