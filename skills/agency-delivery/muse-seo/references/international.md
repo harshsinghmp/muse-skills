@@ -26,8 +26,9 @@ An international SEO architecture & validation spec: URL topology decision matri
    - Exactly one URL per locale/region combination.
    - `x-default` set to the global selector or primary English fallback.
    - Consistent HTML `<link>`, HTTP `Link`, and XML sitemap signals + matching `<html lang="...">` (required by Bing).
-3. **Sitemap Scaling & Thin-Locale Guard**:
+3. **Sitemap Scaling, Locale Sprawl Gate & Thin-Locale Guard**:
    - Split full-hreflang sitemaps before hitting the 50 MB / 50k URL cap (typically around 2–5k multi-locale URLs).
+   - **Locale sprawl gate**: keep a non-default language subfolder (e.g. `/de/`, `/fr/`) **only** if it generates **`>= 5%`** of default-locale clicks **and** 100% of template strings are translated with reciprocal `hreflang` + `x-default`. Drop half-translated or low-performing locale trees via `noindex` or 2-rule 1-hop `301`s (`/fr → /` and `/fr/:path+ → /:path+`).
    - **Thin-locale policy**: never publish empty, half-translated, or unreviewed machine-translated locales (triggers scaled-content suppression under Google's spam policies).
 4. **True Localization (Beyond Translation)**:
    - Localize currency, payment methods, shipping/delivery promises, dates, units, sizing, phone formats, tax/compliance notices, and buyer vocabulary (e.g., `"trainers"` vs `"sneakers"`, `"jhumka"` / `"oxidized silver"` in India).

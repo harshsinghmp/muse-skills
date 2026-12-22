@@ -89,13 +89,29 @@ Every mode starts from measured state, not assumed state:
 
 No baseline → gather it first. Proposing changes without one is guessing.
 
+### Revenue-first ranking & triage doctrine
+
+Never open an audit with a vanity score out of 100. Open with a single blunt verdict sentence naming the exact revenue bottleneck, then work strictly top-down: **`FATAL → REVENUE → COMPOUNDING → FLUFF`** (details and 10-row pass/fail scorecard in [references/audit.md](references/audit.md)). Never spend cycles on alt text, meta-description character policing, or `<30`-word wording tweaks while a `FATAL` or `REVENUE` blocker remains.
+
+### Asset-type routing
+
+| Target asset | Primary mode(s) |
+|:---|:---|
+| Local business / service area / Google Maps 3-pack / GBP | `local` + `technical`, `onpage`, `links`, `aeo` |
+| Online store / collections / PDPs / product feeds / AI Shopping | `ecommerce` + `technical`, `onpage`, `links`, `aeo` |
+| Hybrid (physical locations + online catalog) | `local` (per location) + `ecommerce` (catalog) |
+| SaaS, B2B, publisher, directory, migration, or drop recovery | `technical`, `onpage`, `content`, `programmatic`, `links`, `aeo`, `drift`, `audit` |
+
 ### Priority order (multi-problem sites)
 
-1. Indexability (can it be crawled and indexed at all?) — nothing else matters until this is true.
-2. Rendering & speed (Core Web Vitals as threshold, not trophy).
-3. Relevance (on-page, internal links, titles).
-4. Authority (links, local).
-5. AEO/answer-engine citability.
+1. `FATAL` — indexability, SSR HTML, AI/search crawler access, active penalties, or toxic link/scaled-content blockers.
+2. `REVENUE` — wrong SERP format, missing title/H1/lead terms, striking-distance money pages (pos 5–30), orphan/cannibalized URLs, CTR leaks (pos 1–8), weak above-the-fold CTA/demo walls.
+3. `COMPOUNDING` — monthly refreshes, reverse internal linking, clean earned authority, third-party AI consensus.
+4. `FLUFF` — one closing line only; do not touch while `FATAL` or `REVENUE` items exist.
+
+### Optional agency execution slot (zero third-party upsells)
+
+Never embed third-party paid service upsells in audits or reports. When configured in local project context (`.agents/context/brand.md` or user request), append one optional closing line offering your own agency's execution using placeholders only: `<agency-name> — <offer-summary> (<booking-or-audit-url>)`. Omit it in internal, open-source, or technical-only runs.
 
 ### Entity-first AEO principle
 

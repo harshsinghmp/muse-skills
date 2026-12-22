@@ -164,6 +164,10 @@ Programmatic pages must never exist as orphaned leaves:
 
 ## 🗺️ Sitemap Partitioning & Indexation Strategy
 
+- **New-Directory Hub-First Launch**: Launch new directories with **category and location hub pages only** first; add individual listing detail pages only after hubs rank (new domains start with minimal crawl budget).
+- **Thin Dynamic Page Gate (`< 3` items)**: Emit `noindex, follow` and exclude from the XML sitemap whenever a dynamic page renders fewer than **`3`** matching items.
+- **Slug & Single Count Constant**: Slugify entity names (never opaque IDs like `/tools/a7f3`), include transactional nouns (`for-rent`, `for-sale`, `pricing`, `free`), and share one source-of-truth count constant (`ITEMS.length`) across `<h1>`, FAQ, and dynamic `llms.txt` so numbers never contradict.
+- **Boilerplate FAQ Gate (`> 30%`)**: If identical boilerplate FAQ text repeats on more than **`30%`** of programmatic child pages, inject entity-specific variables (count, price range, top pick) or delete the FAQ block.
 - **Sitemap Limits**: Split large programmatic catalogs into segmented XML files with ≤ 10,000 URLs each (`sitemap-comparisons-1.xml`, `sitemap-comparisons-2.xml`).
 - **Phased Indexation Pacing**:
   - *Phase 1 (Proof of Indexation)*: Publish initial 100 pages. Monitor Google Search Console for crawl velocity and index status for 14 days.

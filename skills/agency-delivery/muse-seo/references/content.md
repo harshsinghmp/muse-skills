@@ -58,6 +58,15 @@ Content plan: keyword universe with intent and difficulty, topic clusters mapped
 - **Free-tool ("engineering as marketing") selector**: Evaluate calculators, checkers, converters, generators, or templates by product fit, real demand, and whether page one is **open** (weak/plain tools) vs **crowded** (major calculator hubs). Spec inputs, outputs, and product tie-in before building.
 - **GSC cannibalization check (free Tier 0)**: Pull `["query","page"]` from Google Search Console (CSV or Tier 1 self-hosted OpenSEO) to detect one query splitting impressions/clicks across multiple URLs before adding new content.
 - **Scaled-content spam gate (Dec 2026 Spam Update)** & **Video GEO**: Refuse briefs without genuine information gain or primary evidence (never mass-produce AI rewrites); for video-heavy SERPs, brief companion YouTube videos with **manual captions** and timestamped chapters for AI citations.
+- **Monthly Refresh SOP (zero date-only bumps)**:
+  1. Pick a striking-distance URL (pos `11–30`) from free GSC data.
+  2. Benchmark the top 3 live ranking competitors (headings, covered entities, median word count as floor) — no paid content-scoring subscriptions required.
+  3. Refresh substantively: preserve winning `<h2>`s, add missing Q&A `<h2>`s + real HTML `<table>` + visible FAQ, delete filler conclusions (`"Final Thoughts"`).
+  4. **Always rewrite the opening paragraph**, update every body-copy year mention, update `dateModified` to today, and click **Request Indexing** in GSC. Never do date-only bumps (detectable; freshness helps healthy/slightly-dipped pages and AI citations, never manual actions).
+- **30-Day Blitz Sprint (1 money page from page 2 → top 3)**:
+  - Focus 30 days on **one** high-revenue URL stuck at pos `5–20` on an already-trusted domain instead of scattering effort across 100 weak URLs.
+  - **Day 1**: full structural upgrade (`<title>`, single `<h1>`, `40–120w` direct lead, Q&A `<h2>`s, HTML `<table>`, proof/screenshots, link from homepage & `<nav>`).
+  - **Days 2–30**: daily contextual internal links from older ranking posts, clean earned mentions, 1 competitor-backed on-page improvement, GSC resubmission, contextual community sharing, and a plain date/edit/rank log in GSC (typical page-1 movement: days `14–20`).
 
 ## Routing
 
