@@ -51,12 +51,12 @@ Content plan: keyword universe with intent and difficulty, topic clusters mapped
 - [ ] Headings sentence case and descriptive; page opens with a TL;DR, sections with summary sentences.
 - [ ] Every quantitative claim carries a specific cited figure, not a weasel word or vague quantifier.
 
-## Agency Strategy Playbooks (Stack-Agnostic, Tier 0–2 Compliant)
+## Agency Strategy Playbooks (Stack-Agnostic, 4-Step Tool Ladder Compliant)
 
 - **Competitor review mining**: Mine 1–3★ complaints across G2 `dislikes` (SaaS), Google Maps/Yelp (local), App Store/Play (mobile), and Reddit (any niche). Strip all personal names/PII, cluster recurring pain points, verify the client's product actually solves each gap, and convert validated pains into comparison sections, FAQs, and copy angles.
 - **Money-page taxonomy & brand-hijack audit**: Prioritize the 4 highest-converting commercial page families — `<competitor> alternatives`, `X vs Y`, `<competitor> pricing` (fair, sourced, dated), and `<category> for <who>` — plus a **"Who's using your name"** audit checking who ranks for `<brand> alternatives` / `<brand> pricing`.
 - **Free-tool ("engineering as marketing") selector**: Evaluate calculators, checkers, converters, generators, or templates by product fit, real demand, and whether page one is **open** (weak/plain tools) vs **crowded** (major calculator hubs). Spec inputs, outputs, and product tie-in before building.
-- **GSC cannibalization check (free Tier 0)**: Pull `["query","page"]` from Google Search Console (CSV or Tier 1 self-hosted OpenSEO) to detect one query splitting impressions/clicks across multiple URLs before adding new content.
+- **GSC cannibalization check (Step 1 free)**: Pull `["query","page"]` from Google Search Console (CSV or optional self-hosted `open-seo`) to detect one query splitting impressions/clicks across multiple URLs before adding new content.
 - **Scaled-content spam gate (Dec 2026 Spam Update)** & **Video GEO**: Refuse briefs without genuine information gain or primary evidence (never mass-produce AI rewrites); for video-heavy SERPs, brief companion YouTube videos with **manual captions** and timestamped chapters for AI citations.
 - **Monthly Refresh SOP (zero date-only bumps)**:
   1. Pick a striking-distance URL (pos `11–30`) from free GSC data.
@@ -123,6 +123,18 @@ Content plan: keyword universe with intent and difficulty, topic clusters mapped
     PY
     ```
 - **Topical Specialization & E-E-A-T Reality (2027)**: Tight single-vertical specialization beats generalist publishers (Dec 2025 core pattern), while root domain authority breaks ties between similar pages — never dilute `<nav>` with off-topic stubs. Ship real About, Contact, Privacy, Terms, phone/email, and authentic author bios for conversion trust and human quality raters (especially YMYL/high-traffic sites); for mature brands with real press, pursue verifiable Wikipedia / Wikidata / Knowledge Graph presence.
+- **Third-Party Platform ("Barnacle") & White-Hat Reddit SOP**:
+  - *Platform discovery & safe hosts*: Check watchlist SERPs after major updates and confirm existing ranking sections (`traffic flat/rising`, queries containing `"best"`). Strong free hosts: **Facebook Groups** (numeric group URL, clear plain opening sentence as meta title, 5+ genuine comments), **Medium / Quora / LinkedIn / Substack** (set `canonical_url` on Dev.to/Hashnode cross-posts when protecting your own blog; skip canonical only on distinct standalone guides), and custom-domain communities. For sponsored editorial posts, confirm `site:publication.com/sponsored/` is indexed and ranks before testing 1 single disclosed post (never bulk upfront) with real internal links from related articles. Track affiliate/referral conversions cleanly via own redirect (`/recommends/<brand>`) where disclosures allow.
+  - *Reddit 4-Gate JSON Qualification* (verify before replying):
+    ```bash
+    curl -sL -A "seo-agent/1.0" "https://www.reddit.com/r/SUB/comments/ID/slug/.json" \
+      | jq '.[0].data.children[0].data | {title, subreddit, archived, locked, score, num_comments}'
+    ```
+    1. Thread ranks top 10 on Google OR is cited by AI (`"best X"`, `"X vs Y"`, `"X recommendations"`, `"is X worth it"`).
+    2. `"archived": false` AND `"locked": false` (never try to bypass locked threads; only start a fresh thread when genuinely asking a community question under subreddit rules).
+    3. Subreddit rules (`/r/<sub>/about/rules.json`) allow product recommendations.
+    4. OP genuinely asks for a recommendation or solution (skip rants and memes).
+  - *Anti-deletion white-hat commenting rules*: **Zero URLs, zero `.com`, zero direct affiliate links** (never post Amazon Associates links on Reddit — violates ToS). Plain brand name only. Write a **4–8 sentence practitioner story**: answer OP's exact stated detail in sentence 1, mention your brand near the end with **affiliation disclosed**, name 1–2 real alternatives with honest trade-offs, and strip buzzwords, em dashes, and exclamation spam. Keep posting natural (`<= 2` replies/day, never 2 in the same subreddit on the same day); genuine nested discussion earns reader trust better than raw vote count. **Policy guard**: never buy aged accounts, use residential-proxy vote rings, upvote-drip schemes, or automated blast tools — they violate platform rules, trigger removals/bans, and are excluded from this playbook.
 
 ## Routing
 

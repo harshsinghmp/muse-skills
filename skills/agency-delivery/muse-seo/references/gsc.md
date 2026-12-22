@@ -5,7 +5,7 @@
 - Google Search Console access or CSV exports (`Performance` → `Pages` & `Queries`, 28-day and 90-day windows).
 - Optional: Bing Webmaster Tools (imported directly from GSC) for Copilot/Bing AI Performance telemetry.
 - Known priority money URLs (1–3 revenue-driving pages) and brand terms (excluded from non-brand filters).
-- Default stack: **Tier 0 (`$0`)** — GSC UI/CSV + Bing Webmaster Tools + local Bun scripts. Tier 1 optional: self-hosted OpenSEO for shared reads/history. Tier 2 gated only if explicit approval + cost cap.
+- Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (GSC UI) → Step 1 (`$0` GSC CSV + Bing Webmaster Tools + Google Looker Studio + local Bun scripts + optional `open-seo`) → Step 2 (user's existing paid subscriptions, e.g., `looker.so`) → Step 3 (recommend purchase only with 1-line gap + cap).
 
 ## Deliverable
 

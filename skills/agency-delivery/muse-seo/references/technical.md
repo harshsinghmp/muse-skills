@@ -6,7 +6,7 @@
 - Search Console (or equivalent) access/export
 - Platform (server, CMS, framework) — determines fix path
 - Known symptoms (pages not indexed, wrong URLs ranking)
-- Default stack: Screaming Frog, open-seo tools, RustySEO, PageSpeed Insights (or proprietary equivalent).
+- Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (`curl`/local HTML), Step 1 (`$0` Screaming Frog free, `open-seo`, `openserp`, RustySEO, PageSpeed Insights, GSC/Bing), Step 2 (user's existing paid crawler/reporting suite), Step 3 (recommend purchase only with 1-line gap + cap).
 
 ## Deliverable
 
@@ -68,10 +68,10 @@ Technical findings doc: crawl report, index-coverage issues with causes, canonic
     - Check agentic-discovery signals: `/.well-known/ucp` (Universal Commerce Protocol), `sitemap_agentic_discovery.xml`, `/llms.txt` (advisory), WebMCP hints, and markdown-for-agents negotiation (`Vary: Accept` + `text/markdown`).
     - Use server-log analysis (`OAI-SearchBot|ChatGPT-User|PerplexityBot|Perplexity-User|Claude-SearchBot|Claude-User|Googlebot`) to measure verified real bot visits separately from spoofed UA checks.
     - **Domain migration / expired-domain DD**: moved to dedicated [`migration`](migration.md) mode (1-hop `301`/`308` mapping, penalty-transfer guard, pre/post `seo-drift.ts` diffs).
-    - **Indexing Hygiene & 5-Step `"Crawled, currently not indexed"` Ladder** (zero paid bot-indexer assumptions):
+    - **Indexing Hygiene & 5-Step `"Crawled, currently not indexed"` Ladder** (free-first; optional free-tier indexers only after basics pass):
       - Import verified properties directly from **GSC → Bing Webmaster Tools** (Bing powers ChatGPT Search & Copilot).
       - Remember an unindexed third-party citation or link passes **zero** authority. Publish a clean human-readable HTML `"Find Us on the Web"` / profiles page (if useful to buyers) linking legitimate verified profiles, and rely on XML sitemaps + internal crawl paths first.
-      - When a valid money page sits in `"Crawled, currently not indexed"`: (0) confirm `200`, self-canonical, no `noindex`, in sitemap, not soft-`404`; (1) add **contextual internal links from your highest-traffic indexed pages** (homepage + top blog post — free `#1` fix); (2) share genuinely on relevant indexed communities (`X`, `Reddit`, partner newsletters); (3) verify Bing/IndexNow discovery; (4) upgrade substantive uniqueness/information gain and resubmit in GSC; (5) re-evaluate after `2–3` months if a zero-brand domain still fails to gain trust.
+      - When a valid money page sits in `"Crawled, currently not indexed"`: (0) confirm `200`, self-canonical, no `noindex`, in sitemap, not soft-`404`; (1) add **contextual internal links from your highest-traffic indexed pages** (homepage + top blog post — free `#1` fix); (2) share genuinely on relevant indexed communities (`X`, `Reddit`, partner newsletters); (3) verify Bing/IndexNow discovery; (4) upgrade substantive uniqueness/information gain and resubmit in GSC; (5) only after steps 0–4, optionally submit stubborn valid URLs or legitimate citations through a free-tier indexer (`SpeedyIndex`: 100 free signup tokens, pay-for-result w/ 7-day auto-refund; `IndexChex`: freemium/credit packs, crawl-only guarantee) — then re-evaluate after `2–3` months if a zero-brand domain still fails to gain trust.
 
 ## Quality gate
 

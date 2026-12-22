@@ -6,7 +6,7 @@
 - Full URL inventory + top traffic/backlink URLs (GSC export + live crawl).
 - DNS/CDN/hosting access and rollback owner (explicit approval gate before cutover!).
 - Historical records (Wayback/archive snapshots, GSC Manual Actions, backlink history, prior algorithm drops).
-- Default stack: **Tier 0 (`$0`)** — `curl`, `aeo-audit.ts --live`, `seo-drift.ts`, GSC Change of Address. Tier 1 optional: self-hosted OpenSEO. Tier 2 gated only with approval + cost cap.
+- Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (`curl`/DNS) → Step 1 (`$0` `aeo-audit.ts --live`, `seo-drift.ts`, GSC Change of Address, optional `open-seo`) → Step 2 (user's existing paid crawler/backlink tool) → Step 3 (recommend purchase only with 1-line gap + cap).
 
 ## Deliverable
 

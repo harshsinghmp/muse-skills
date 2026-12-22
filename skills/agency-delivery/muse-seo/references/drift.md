@@ -3,9 +3,9 @@
 ## Intake
 
 - Baseline snapshot (`drift-baseline.json` created by `scripts/seo-drift.ts --snapshot`) or `site-check.json` from before a deploy/migration/core update.
-- Traffic/impression export (GSC date-series CSV or Tier 1 self-hosted OpenSEO).
+- Traffic/impression export (GSC date-series CSV or optional self-hosted `open-seo`).
 - Optional project-local playbook rules (e.g., `.agents/seo-playbook/rules.json` deny-list: *"stop suggesting Reddit links"*).
-- Default stack: **Tier 0 local (`$0`)** — `scripts/seo-drift.ts` + `data/algorithm-updates.json` + GSC/Bing exports. **Tier 1 optional**: self-hosted OpenSEO. **Tier 2 gated**: DataForSEO only with explicit approval + cost cap.
+- Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (GSC UI/diff) → Step 1 (`$0` `scripts/seo-drift.ts` + `data/algorithm-updates.json` + GSC/Bing/Looker Studio + optional `open-seo`) → Step 2 (user's existing paid reporting/rank tool, e.g., `looker.so`) → Step 3 (recommend purchase only with 1-line gap + cap).
 
 ## Deliverable
 
