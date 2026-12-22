@@ -6,7 +6,7 @@
 - Target prompts: discovery prompt set split into **category words** vs. **buyer words**, plus 5 separate **branded** prompts (excluded from visibility scoring).
 - Current AI visibility: clean-room prompt answers across real product UIs (or isolated harness-independent web-search runs).
 - Content authority & site readiness signals: author/E-E-A-T, JSON-LD schema, `robots.txt`, CDN access, raw HTML render text, plain-text pricing, and `llms.txt`.
-- Default stack: **Tier 0 local (`$0`, zero API keys)** — Bun AEO suite (`aeo-audit.ts` with native `HTMLRewriter` + `aeo-workflow.ts` + `seo-upstream-sync.ts` + `seo-report.ts`) + clean-room UI paste-pack + free GSC/Bing/GA4/PostHog/server-log attribution. **Tier 1 (optional self-hosted, `$0` API)**: self-hosted `every-app/open-seo` (Docker) for shared context/GSC/reports + lightweight `karust/openserp` Docker container for live SERP checks. **Tier 2 (last resort, gated)**: DataForSEO only after checking the 30-day cache, stating why Tier 0/1 is insufficient, quoting `maxCostUsd`, and receiving explicit approval.
+- Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (`curl`/local inspection) → Step 1 (`$0` Bun AEO suite: `aeo-audit.ts`, `aeo-workflow.ts`, `seo-upstream-sync.ts`, `seo-report.ts` + clean-room UI paste-pack + free GSC/Bing/GA4/PostHog/Looker Studio + optional self-hosted `open-seo`/`openserp`) → Step 2 (user's existing paid subscriptions, e.g., `looker.so`, Ahrefs, Semrush, DataForSEO) → Step 3 (recommend purchase only with 1-line gap + `maxCostUsd` cap).
 
 ## Deliverable
 
@@ -62,8 +62,26 @@ An evidence-cited AEO execution plan inside `.agents/artifacts/aeo/<domain>/` (o
    - Compare cited competitor pages against your closest equivalent on: opening answer clarity, buyer specificity, plain-text pricing/limits, fair comparison tables, honest "who it's not for" notes, and honest update dates.
    - Cross-check Google SERP overlap for the top 10 commercial prompts (`alternatives`, `vs`, `price`, `best`) and audit brand profile consistency across G2, Capterra, GitHub, Crunchbase, LinkedIn, Wikidata, and Product Hunt. Save findings to `competitors.md`.
 - **Passage-shape & "What won't copy" teardown**: Classify winning cited passages into repeatable shapes (list + `for <who>` line, one-line definition, numbered steps, plain-text pricing table) and note if the competitor serves markdown-for-agents (`Vary: Accept`). Explicitly list what *won't* copy (brand fame, decade-long archive) so teams copy structure rather than chasing uncopyable moats.
-- **Businesses in ChatGPT / Business Hub (`CLAIM` / `CORRECT`, Nov 2026 beta)**: For online stores, services, or physical locations, audit factual disagreements across site pages, prepare the Business Hub profile copy (description, category, shipping/return policy — excluding volatile prices/hours), verify ownership (DNS TXT, email, phone, or platform integration), prepare a 9-field product feed where applicable, and draft Business Agent test questions grounded in real customer searches.
-- **Dec 2026 telemetry & provenance**: Check **GSC AI Query Groups & AI Search Impression Share**, **Bing Webmaster Tools AI Intents / Topics Portfolio / Top Opportunity Queries / Citation Share**, **C2PA content credentials** on original media, and **YouTube manual captions** (video threads are heavily cited across AI answers). Emit framework-agnostic `fixPrompt` briefs so any coding agent can apply fixes inside any client repo without needing `muse-seo` context.
+- **Engine Source-Bias Matrix & Third-Party Consensus Rules**:
+  - Large citation analyses indicate **`"best X"` listicles** represent the single largest cited format (`~40%+`), and roughly **`80%` of cited URLs** were refreshed within the past year (`~26%` within 2 months). Own-site self-promo listicles and unlabeled sponsored/wire posts lost weight after late-Nov 2025 consensus shifts — **independent third-party consensus** across credible domains decides recommendations.
+  - | Engine | Primary cited sources | Clean winning lever |
+    |:---|:---|:---|
+    | **ChatGPT** | Third-party listicles, news/PR, Wikipedia, Bing/Google | Real editorial listicle inclusion + fresh pricing/docs + Bing index |
+    | **Google AIO / AI Mode** | Page-1 organic winners, **YouTube**, Reddit, independent listicles | Top-10 organic rank + companion YouTube (manual captions) + transparent Reddit |
+    | **Perplexity / Gemini** | YouTube, fresh structured HTML table guides | Video + Q&A `<h2>`s + real SSR HTML `<table>` |
+    | **Claude** | Clean authoritative pages, real review platforms (e.g. Yelp for local) | Verified reviews + factual third-party consensus |
+  - **Fixed-prompt tracking**: run top commercial prompts in **incognito/temporary UI chats (3+ independent runs)**, click `"Sources"` on every prompt to log the exact third-party listicles/threads already cited, and pitch honest factual inclusion/corrections to those exact URLs.
+  - **Self-contained comparison block template** (prevents cross-attribution in RAG chunks — zero paid upsells):
+    ```markdown
+    ### 1. <BrandName> (best for <exact persona / use-case>)
+    **Verdict:** <1 factual sentence with concrete mechanism, benchmark, or flat price.>
+    - **Website:** https://<domain>
+    - **Best for:** <specific buyer & constraint>
+    - **Pricing:** <verified plain-text price + date checked>
+    - **Not ideal for:** <honest trade-off>
+    ```
+  - **Connected AI assets (fetch from owning modes rather than duplicating here)**: companion YouTube videos w/ manual captions → `muse-content:video`; honest `/vs/` & `/[competitor]-alternative` pages, template & micro-persona listicles → `muse-seo:content`; Business Hub profile/9-field feed prep → `muse-seo:ecommerce` (stores) / `muse-seo:local` (locations); C2PA provenance → `muse-seo:onpage`; post-`num=100` GSC impression shift → `muse-seo:gsc`; AI referral & ROI attribution → `muse-analytics:attribution`.
+- **Dec 2026 AI telemetry & portable fix briefs**: Check **GSC AI Query Groups & AI Search Impression Share** and **Bing Webmaster Tools AI Intents / Topics Portfolio / Top Opportunity Queries / Citation Share**. Emit framework-agnostic `fixPrompt` briefs so any coding agent can apply fixes inside any client repo without needing `muse-seo` context.
 
 8. **Live Site, Crawler Segregation & Local Content Audits (`aeo-audit.ts`)**:
    - **Live technical check**: `bun skills/agency-delivery/muse-seo/scripts/aeo-audit.ts --live <domain> --pricing /pricing --crawl 20 --out <aeoDir>/site-check.json`
@@ -86,12 +104,9 @@ An evidence-cited AEO execution plan inside `.agents/artifacts/aeo/<domain>/` (o
    - Score and rank every action by: **commercial impact × buying prompts affected × evidence strength ÷ (difficulty × time)**, building a concrete **60-day execution plan** with exact URLs, briefs, outreach targets, and deliverables.
    - Draft top fixes into `fixes/` (honest `<Brand> vs <Competitor>` pages, buyer-question pages, plain-text pricing tables, <100-word factual correction/inclusion emails, profile copy) and check every draft for zero fabricated claims.
 
-10. **Free Business Attribution & Repeatable Rerun Diff (`--compare`)**:
-    - Configure zero-cost attribution:
-      - **GA4 / Plausible / PostHog**: track AI referrers (`chatgpt\.com|chat\.openai\.com|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com|claude\.ai`) and `utm_source` (`chatgpt.com|openai`) tied to signups/demos.
-      - **Server logs**: grep `ChatGPT-User|Perplexity-User|Claude-User|MistralAI-User` to see which pages live user queries actually fetch.
-      - **Self-reported attribution**: add `"ChatGPT / AI assistant"` + free-text field to signup/demo forms to capture zero-referrer / Google AI Mode clicks.
-    - 2–4 weeks after shipping fixes (logged in `fixes/shipped.md`), rerun the exact same prompt set into `answers-<date>/` and run `bun skills/agency-delivery/muse-seo/scripts/aeo-workflow.ts --score <aeoDir> --answers <aeoDir>/answers-<date> --compare <aeoDir>/results.json` to measure real movement and catch citation loss early.
+10. **Repeatable Rerun Diff (`--compare`) & Attribution Handoff**:
+    - Wire zero-cost AI-referral tracking (`GA4`/`Plausible`/`PostHog` regex, `*-User` server-log fetches, `"ChatGPT / AI assistant"` self-reported field, and AIO CTR realism) via **`muse-analytics:attribution`**.
+    - 2–4 weeks after shipping fixes (logged in `fixes/shipped.md`), rerun the exact same prompt set into `answers-<date>/` and run `bun skills/agency-delivery/muse-seo/scripts/aeo-workflow.ts --score <aeoDir> --answers <aeoDir>/answers-<date> --compare <aeoDir>/results.json` to measure real visibility movement and catch citation loss early.
 
 ## Tooling & Verification CLI
 
@@ -129,9 +144,24 @@ An evidence-cited AEO execution plan inside `.agents/artifacts/aeo/<domain>/` (o
 - [ ] Content passes the 18-token standalone extraction rule, first-100-words definition, named E-E-A-T credentials, and <90-day freshness.
 - [ ] Every action categorized into `OWN / CLAIM / EARN / CORRECT`, ranked by commercial impact, and assembled into a concrete 60-day plan with free GA4/PostHog/log attribution and repeatable `--compare` tracking.
 
-## Routing
+## Routing (Fetch From Owning Modes)
 
-- Page-level schema work → `onpage` mode; crawl/index/redirect infrastructure fixes → `technical` mode; long-form article drafting → `muse-content` (`blog` mode); GA4/PostHog event wiring → `muse-analytics`.
+`aeo` owns AI visibility, citation scoring, prompt testing, crawler gating, and RAG extractability. When an AI visibility fix touches another discipline, fetch its playbook from the owning `skill:mode` rather than duplicating instructions here:
+
+| Adjacent Task | Owning `skill:mode` |
+|:---|:---|
+| Honest `/vs/` & alternatives blueprints, template, micro-persona listicles | `muse-seo:content` (`references/content.md`) |
+| Large dataset-driven comparison/directory scaling | `muse-seo:programmatic` (`references/programmatic.md`) |
+| Page-level schema, headings, internal links & C2PA image provenance | `muse-seo:onpage` (`references/onpage.md`) |
+| Crawl/render/index/redirect/`robots.txt` infrastructure | `muse-seo:technical` (`references/technical.md`) |
+| ChatGPT Business Hub profile prep & 9-field product feeds | `muse-seo:ecommerce` (`references/ecommerce.md`) |
+| Physical-location profiles, GBP & Local AI stack | `muse-seo:local` (`references/local.md`) |
+| GSC diagnostics & post-`num=100` impression shifts | `muse-seo:gsc` (`references/gsc.md`) |
+| Companion YouTube videos, manual captions & chapters | `muse-content:video` (`../muse-content/references/video.md`) |
+| Long-form article drafting from briefs | `muse-content:blog` (`../muse-content/references/blog.md`) |
+| Press releases, wire broadcasting, privacy rules & LinkedIn Pulse | `muse-growth:pr` (`../muse-growth/references/pr.md`) |
+| AI-referrer GA4/PostHog regex, `*-User` log attribution, self-reporting & AIO CTR ROI | `muse-analytics:attribution` (`../muse-analytics/references/attribution.md`) |
+
 - Competitor citation gaps → treat as an iterative research & rerun loop, not a one-off audit; locale/country variants → store separate `answers-<locale>/` runs without mixing into the primary scoreboard.
 
 ## Sources

@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-21T21:44:04.978Z",
-  "head": "9ea1398ac188dda512b7ad054f43d4b67e84b02c",
+  "updatedAt": "2026-12-22T14:22:34.279Z",
+  "head": "bf0c5b89046d642e5aa228ae8ffbaa8d6b89cc8c",
   "watermark": {
-    "point": 296,
-    "commit": "bd2be37bcdab815812b8cf96bbd8d5cfbcbce4d0",
-    "date": "2026-12-21T21:39:57.513Z",
-    "releaseTag": "v10.0.0"
+    "point": 310,
+    "commit": "16daab8d1d1e888cda6355f929f78fc3c086bd51",
+    "date": "2026-12-22T11:49:11.619Z",
+    "releaseTag": "v10.1.0"
   },
   "agentWatermark": {
-    "point": 231,
-    "commit": "368e28a75f37b25dbed43e355cf8f384e061c1f2",
-    "syncedAt": "2026-11-28T08:42:02.180Z"
+    "point": 310,
+    "commit": "16daab8d1d1e888cda6355f929f78fc3c086bd51",
+    "syncedAt": "2026-12-22T14:22:34.342038Z"
   },
   "points": [
     {
@@ -985,7 +985,7 @@
       "date": "2026-11-06",
       "type": "merge",
       "scope": "",
-      "summary": "code-review 1.8.0 — couple mode, audit default, next-mode handoff",
+      "summary": "code-review 1.8.0 \u2014 couple mode, audit default, next-mode handoff",
       "breaking": false,
       "files": [],
       "audiences": {
@@ -2409,7 +2409,8 @@
           "required": true,
           "status": "documented",
           "docs": ["AGENTS.md"],
-          "evidence": "phrase \"downloading each\" found in AGENTS.md"
+          "evidence": "phrase \"cache/pin Bun\" found in AGENTS.md",
+          "manual": true
         }
       },
       "shipped": true,
@@ -9549,7 +9550,7 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"merge designscope\" found in .agents/context/current.md"
+          "evidence": "phrase \"into design\" found in .agents/context/current.md"
         }
       },
       "shipped": true,
@@ -9593,7 +9594,7 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"bounded incident\" found in .agents/context/current.md"
+          "evidence": "phrase \"dp-0231\" found in .agents/context/current.md"
         }
       },
       "shipped": true,
@@ -10324,7 +10325,7 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"bump github\" found in .agents/context/current.md"
+          "evidence": "phrase \"codeql action\" found in .agents/context/current.md"
         }
       },
       "shipped": true,
@@ -13481,7 +13482,7 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"bump github\" found in .agents/context/current.md"
+          "evidence": "phrase \"codeql action\" found in .agents/context/current.md"
         }
       },
       "shipped": true,
@@ -13515,8 +13516,9 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"bump astral\" found in .agents/context/current.md"
+          "docs": [".agents/context/current.md", "CHANGELOG.md"],
+          "evidence": "phrase \"setup-uv\" found in CHANGELOG.md",
+          "manual": true
         }
       },
       "shipped": true,
@@ -14142,7 +14144,7 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"13-asset → 14-asset\" found in .agents/context/current.md",
+          "evidence": "phrase \"13-asset \u2192 14-asset\" found in .agents/context/current.md",
           "manual": true
         }
       },
@@ -14216,7 +14218,7 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"muse-telegram: 41 → 49\" found in .agents/context/current.md",
+          "evidence": "phrase \"muse-telegram: 41 \u2192 49\" found in .agents/context/current.md",
           "manual": true
         }
       },
@@ -14253,7 +14255,7 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"muse-obliterate: 21 → 48\" found in .agents/context/current.md",
+          "evidence": "phrase \"muse-obliterate: 21 \u2192 48\" found in .agents/context/current.md",
           "manual": true
         }
       },
@@ -14570,14 +14572,14 @@
         "developer": {
           "required": true,
           "status": "documented",
-          "docs": ["docs/ARCHITECTURE.md"],
-          "evidence": "phrase \"license apache\" found in docs/ARCHITECTURE.md"
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"dp-0296\" found in CHANGELOG.md"
         },
         "user": {
           "required": true,
           "status": "documented",
-          "docs": ["docs/ARCHITECTURE.md"],
-          "evidence": "phrase \"license apache\" found in docs/ARCHITECTURE.md"
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"dp-0296\" found in CHANGELOG.md"
         },
         "agent": {
           "required": true,
@@ -14590,6 +14592,593 @@
       "shipped": true,
       "releaseTag": "v10.0.0",
       "createdAt": "2026-12-21T21:39:48.936Z"
+    },
+    {
+      "id": "DP-0297",
+      "point": 297,
+      "commit": "1754c409e3e571df2a81962304f1a90f2ad98527",
+      "shortCommit": "1754c40",
+      "date": "2026-12-22",
+      "type": "chore",
+      "scope": "release",
+      "summary": "v10.0.0",
+      "breaking": false,
+      "files": [
+        ".docs-ledger.json",
+        "CHANGELOG.md",
+        "README.md",
+        "RELEASE_NOTES.md",
+        "docs/ARCHITECTURE.md",
+        "package.json",
+        "scripts/install.sh"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"release\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-22T08:31:56.357Z"
+    },
+    {
+      "id": "DP-0298",
+      "point": 298,
+      "commit": "60198f7d62f3947986224fe6c9fd8571ed9c292d",
+      "shortCommit": "60198f7",
+      "date": "2026-12-21",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #598 from harshsinghmp/release/v10.0.0",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.0.0",
+      "createdAt": "2026-12-22T08:31:56.357Z"
+    },
+    {
+      "id": "DP-0299",
+      "point": 299,
+      "commit": "fe3ca5c496a82db4eb329ecb9e83083a34bb4506",
+      "shortCommit": "fe3ca5c",
+      "date": "2026-12-22",
+      "type": "fix",
+      "scope": "muse-updateagents",
+      "summary": "eliminate audit false positives on commands/ and synthetic-wrapper docs (#601)",
+      "breaking": false,
+      "files": [
+        "skills/core-engine/muse-updateagents/scripts/instruction-migration.ts",
+        "skills/core-engine/muse-updateagents/scripts/updateagents.ts",
+        "tests/updateagents-audit-classification.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"audit false\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"audit false\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"PR #601\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.1.0",
+      "createdAt": "2026-12-22T08:31:56.357Z"
+    },
+    {
+      "id": "DP-0300",
+      "point": 300,
+      "commit": "37649a5d89ce5183ac08318eb83adba926525a91",
+      "shortCommit": "37649a5",
+      "date": "2026-12-22",
+      "type": "feat",
+      "scope": "muse-seo",
+      "summary": "integrate revenue-first operator playbook (Sections 1-3.6, zero paid upsells) (#602)",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-seo/SKILL.md",
+        "skills/agency-delivery/muse-seo/references/audit.md",
+        "skills/agency-delivery/muse-seo/references/content.md",
+        "skills/agency-delivery/muse-seo/references/international.md",
+        "skills/agency-delivery/muse-seo/references/onpage.md",
+        "skills/agency-delivery/muse-seo/references/programmatic.md",
+        "skills/agency-delivery/muse-seo/references/technical.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"Revenue-first SEO operator playbook Sections 1\u20133.6\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"PR #602\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.1.0",
+      "createdAt": "2026-12-22T08:31:56.357Z"
+    },
+    {
+      "id": "DP-0301",
+      "point": 301,
+      "commit": "99f979257dae2924549c8ae918d6b4a1429d2f63",
+      "shortCommit": "99f9792",
+      "date": "2026-12-22",
+      "type": "fix",
+      "scope": "muse-updateagents",
+      "summary": "eliminate 2 remaining self-referential synthetic-wrapper hits (#603)",
+      "breaking": false,
+      "files": [
+        "skills/core-engine/muse-updateagents/scripts/updateagents.ts",
+        "tests/updateagents-audit-classification.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"synthetic-wrapper hits\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"synthetic-wrapper hits\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"PR #603\" found in .agents/context/current.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.1.0",
+      "createdAt": "2026-12-22T08:31:56.357Z"
+    },
+    {
+      "id": "DP-0302",
+      "point": 302,
+      "commit": "fac50442543bc90350225dfc96ade42e4873f153",
+      "shortCommit": "fac5044",
+      "date": "2026-12-22",
+      "type": "feat",
+      "scope": "muse-seo",
+      "summary": "add gsc, sprint, and migration modes (11 -> 14) and integrate Sections 4-8.2 (#604)",
+      "breaking": false,
+      "files": [
+        "README.md",
+        "docs/ARCHITECTURE.md",
+        "llms.txt",
+        "routing-coverage.json",
+        "skills.json",
+        "skills/agency-delivery/muse-seo/README.md",
+        "skills/agency-delivery/muse-seo/SKILL.md",
+        "skills/agency-delivery/muse-seo/agents/openai.yaml",
+        "skills/agency-delivery/muse-seo/references/aeo.md",
+        "skills/agency-delivery/muse-seo/references/audit.md",
+        "skills/agency-delivery/muse-seo/references/content.md",
+        "skills/agency-delivery/muse-seo/references/gsc.md",
+        "skills/agency-delivery/muse-seo/references/links.md",
+        "skills/agency-delivery/muse-seo/references/migration.md",
+        "skills/agency-delivery/muse-seo/references/sprint.md",
+        "skills/agency-delivery/muse-seo/references/technical.md",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/simulation-workflows.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"migration modes\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"migration modes\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"routed through fourteen modes\" found in llms.txt",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.1.0",
+      "createdAt": "2026-12-22T08:31:56.357Z"
+    },
+    {
+      "id": "DP-0303",
+      "point": 303,
+      "commit": "1128d53f5d91ea1fcbf05af97d9d87ff7e554dee",
+      "shortCommit": "1128d53",
+      "date": "2026-12-22",
+      "type": "feat",
+      "scope": "muse-seo",
+      "summary": "adopt 4-step tool selection ladder and integrate playbook Sections 8.2-11.3 (#606)",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-seo/README.md",
+        "skills/agency-delivery/muse-seo/references/aeo.md",
+        "skills/agency-delivery/muse-seo/references/audit.md",
+        "skills/agency-delivery/muse-seo/references/content.md",
+        "skills/agency-delivery/muse-seo/references/drift.md",
+        "skills/agency-delivery/muse-seo/references/ecommerce.md",
+        "skills/agency-delivery/muse-seo/references/gsc.md",
+        "skills/agency-delivery/muse-seo/references/international.md",
+        "skills/agency-delivery/muse-seo/references/local.md",
+        "skills/agency-delivery/muse-seo/references/migration.md",
+        "skills/agency-delivery/muse-seo/references/technical.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"4-Step Tool Selection Ladder\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"4-Step Tool Selection Ladder\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.1.0",
+      "createdAt": "2026-12-22T09:36:15.993Z"
+    },
+    {
+      "id": "DP-0304",
+      "point": 304,
+      "commit": "0bf55c43c2dd6acfa86cebbfef345013cb8e613c",
+      "shortCommit": "0bf55c4",
+      "date": "2026-12-22",
+      "type": "feat",
+      "scope": "muse-seo",
+      "summary": "integrate playbook Sections 11.3-17, scripts, templates, and recency overrides (#607)",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-seo/references/aeo.md",
+        "skills/agency-delivery/muse-seo/references/audit.md",
+        "skills/agency-delivery/muse-seo/references/drift.md",
+        "skills/agency-delivery/muse-seo/references/ecommerce.md",
+        "skills/agency-delivery/muse-seo/references/international.md",
+        "skills/agency-delivery/muse-seo/references/links.md",
+        "skills/agency-delivery/muse-seo/references/migration.md",
+        "skills/agency-delivery/muse-seo/references/onpage.md",
+        "skills/agency-delivery/muse-seo/upstream-lock.json",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"playbook sections\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"verify-redirects.sh\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.1.0",
+      "createdAt": "2026-12-22T09:36:15.994Z"
+    },
+    {
+      "id": "DP-0305",
+      "point": 305,
+      "commit": "5d3a5746a8d459f6895d18e4c4b1b6a333ebf772",
+      "shortCommit": "5d3a574",
+      "date": "2026-12-22",
+      "type": "fix",
+      "scope": "muse-updatedocs",
+      "summary": "parse comma-separated --audience and reject invalid names cleanly (#608)",
+      "breaking": false,
+      "files": ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", "tests/docs-ledger.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"parseMarkAudiences()\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"parseMarkAudiences()\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"parseMarkAudiences()\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.1.0",
+      "createdAt": "2026-12-22T09:36:15.994Z"
+    },
+    {
+      "id": "DP-0306",
+      "point": 306,
+      "commit": "1762995ba5a10e9b01ed37168a46a5d68bbb784f",
+      "shortCommit": "1762995",
+      "date": "2026-12-22",
+      "type": "feat",
+      "scope": "muse-growth",
+      "summary": "add wire privacy rule, template, and LinkedIn Pulse format to pr mode (#609)",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-growth/references/pr.md"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"wire privacy\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"privacy-safe wire press release template\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.1.0",
+      "createdAt": "2026-12-22T09:36:15.994Z"
+    },
+    {
+      "id": "DP-0307",
+      "point": 307,
+      "commit": "9b72ffd46bc76c0a2f02546ab866dd619df0d2d2",
+      "shortCommit": "9b72ffd",
+      "date": "2026-12-22",
+      "type": "refactor",
+      "scope": "muse-seo",
+      "summary": "remove press release broadcasting from aeo mode and route to muse-growth:pr (#610)",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-seo/references/aeo.md",
+        "skills/agency-delivery/muse-seo/references/audit.md",
+        "skills/agency-delivery/muse-seo/references/local.md"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"press release\" found in llms.txt"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"press release\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.1.0",
+      "createdAt": "2026-12-22T09:36:15.994Z"
+    },
+    {
+      "id": "DP-0308",
+      "point": 308,
+      "commit": "e998ee781e41cfa1d2fd3651b82e6dec8176a258",
+      "shortCommit": "e998ee7",
+      "date": "2026-12-22",
+      "type": "feat",
+      "scope": "muse-content",
+      "summary": "add YouTube GEO packaging rules to video mode (#612)",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-content/references/video.md"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"YouTube GEO packaging rules\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"YouTube GEO packaging rules\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.1.0",
+      "createdAt": "2026-12-22T11:48:38.762Z"
+    },
+    {
+      "id": "DP-0309",
+      "point": 309,
+      "commit": "a3c6f18206d0b0ea6746fd0174e612af1d5cd844",
+      "shortCommit": "a3c6f18",
+      "date": "2026-12-22",
+      "type": "feat",
+      "scope": "muse-analytics",
+      "summary": "add AI-search referral and ROI attribution rules (#613)",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-analytics/references/attribution.md"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"AI-search referral & ROI attribution\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"AI-search referral & ROI attribution\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.1.0",
+      "createdAt": "2026-12-22T11:48:38.762Z"
+    },
+    {
+      "id": "DP-0310",
+      "point": 310,
+      "commit": "16daab8d1d1e888cda6355f929f78fc3c086bd51",
+      "shortCommit": "16daab8",
+      "date": "2026-12-22",
+      "type": "refactor",
+      "scope": "muse-seo",
+      "summary": "delegate crossover tactics from aeo to owning modes (#614)",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-seo/references/aeo.md",
+        "skills/agency-delivery/muse-seo/references/content.md",
+        "skills/agency-delivery/muse-seo/references/ecommerce.md",
+        "skills/agency-delivery/muse-seo/references/gsc.md"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"Cross-Mode Fetch Table\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"Cross-Mode Fetch Table\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.1.0",
+      "createdAt": "2026-12-22T11:48:38.762Z"
     }
   ]
 }

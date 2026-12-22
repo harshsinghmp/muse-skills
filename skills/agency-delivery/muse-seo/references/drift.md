@@ -3,9 +3,9 @@
 ## Intake
 
 - Baseline snapshot (`drift-baseline.json` created by `scripts/seo-drift.ts --snapshot`) or `site-check.json` from before a deploy/migration/core update.
-- Traffic/impression export (GSC date-series CSV or Tier 1 self-hosted OpenSEO).
+- Traffic/impression export (GSC date-series CSV or optional self-hosted `open-seo`).
 - Optional project-local playbook rules (e.g., `.agents/seo-playbook/rules.json` deny-list: *"stop suggesting Reddit links"*).
-- Default stack: **Tier 0 local (`$0`)** — `scripts/seo-drift.ts` + `data/algorithm-updates.json` + GSC/Bing exports. **Tier 1 optional**: self-hosted OpenSEO. **Tier 2 gated**: DataForSEO only with explicit approval + cost cap.
+- Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (GSC UI/diff) → Step 1 (`$0` `scripts/seo-drift.ts` + `data/algorithm-updates.json` + GSC/Bing/Looker Studio + optional `open-seo`) → Step 2 (user's existing paid reporting/rank tool, e.g., `looker.so`) → Step 3 (recommend purchase only with 1-line gap + cap).
 
 ## Deliverable
 
@@ -26,11 +26,15 @@ A dated drift & attribution report showing exact deploy/SEO regressions (status,
      - **Dec 8–9, 2026 Spam Update** (5th spam update of 2026 — scaled AI content / AIO manipulation).
      - **Jan 2027 Core Update** (pre-announced — keep clean baselines ready).
    - Separate **deploy/technical regression** (sudden step-change on exact deploy date, visible in `--diff`) from **algorithmic shift** (gradual/broad movement overlapping an update window) from **seasonality/holiday distortion**.
-4. **Penalty & Manual-Action Recovery**:
-   - Check GSC Manual Actions and Security Issues first.
-   - For spam/scaled-content hits: prune/consolidate thin templated cohorts, add original information gain and named authors, verify clean `robots`/canonical state, and track recovery over 1–2 update cycles (never submit blind disavow files without documented evidence).
-5. **Project-Local Playbook / Deny-List**:
+4. **Diagnose Truth First, Manual Action Reconsideration & Algorithmic Recovery Ladder**:
+   - **Check GSC & Analytics BEFORE rank trackers** (Google regularly breaks rank-tracker scrapers). If only ad revenue dropped, inspect `ads.txt` and ad-crawler `robots.txt` rules first.
+   - **Check GSC Manual Actions & Security Issues first**: note exact scope (whole domain vs `/blogs/` subfolder).
+   - **No manual action? Wait `1–2` weeks before touching templates**: if a drop overlaps an active Core/Spam rollout, **sit on your hands for `1–2` weeks** until rollout completes — untouched sites frequently rebound, while panic HTML edits trigger fresh re-evaluation. If a single URL dropped immediately after an aggressive campaign, halt that change immediately.
+   - **Manual action reconsideration SOP**: remove the entire offending content layer (unreviewed AI spam, spun posts, sold guest-post spam, thin commercial spam on brand blogs), file reconsideration documenting removed URLs (`~8` days per review round), and expect a lingering trust shadow even after revocation (`~3`-year window) while maintaining legitimate substantive updates.
+   - **Algorithmic recovery & portfolio discipline**: avoid expensive `"recovery audits"` (`$5k–$10k` scare offers). Prune zero-traffic deadwood after spam updates, keep steady monthly refreshes running, earn clean branded homepage links (`~5/mo` on established sites climbing back), and never submit blind disavow files without documented evidence. For sitewide unrecoverable hits where a clean rebuild is chosen, never `301`-forward penalized baggage onto a new money site. **Portfolio rule**: keep any single site, client, or traffic channel at **`<= 50%` of revenue**.
+5. **Project-Local Playbook, Deny-List & Client Account Isolation**:
    - Record durable client preferences (e.g., *"every comparison page gets a pricing table"*, *"no Reddit outreach"*) inside `.agents/seo-playbook/` so future audits respect them without modifying `muse-seo` itself.
+   - **Client isolation & confidentiality**: never attach unrelated personal or experimental properties to a client's GSC account, and never expose private client URLs, GBP links, or internal research docs publicly.
 6. **Upstream Skill Drift Check (`seo-upstream-sync.ts`)**:
    - Check tracked upstream SEO/AEO repos weekly (or automatically via `.github/workflows/seo-upstream-watch.yml`):
      `bun skills/agency-delivery/muse-seo/scripts/seo-upstream-sync.ts --check-only`

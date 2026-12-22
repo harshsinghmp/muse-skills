@@ -2490,8 +2490,8 @@
         "buyer words, plus 5 separate branded prompts (excluded from visibility scoring).",
         "Current AI visibility: clean-room prompt answers across real product UIs (or isolated…",
         "Content authority & site readiness signals: author/E-E-A-T, JSON-LD schema, robots.txt,…",
-        "Default stack: Tier 0 local ($0, zero API keys) — Bun AEO suite (aeo-audit.ts with native…",
-        "Tier 1 (optional self-hosted, $0 API): self-hosted every-app/open-seo (Docker) for shared…"
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
+        "Deliverable"
       ],
       "text": "- Brand profile: name, aliases, domain, `not_confused_with` disambiguation terms, 3–6 competitors (with `parent_brand` grouping when sub-products exist), target market/locale, and `devtool` flag. - Target prompts: discovery prompt set split into **category words** vs. **buyer words**, plus 5 separate **branded** prompts (excluded from visibility scoring). - Current AI visibility: clean-room prompt answers across real"
     },
@@ -2501,13 +2501,13 @@
         "When to Use",
         "SERP audit: On-page, off-page, technical SEO health",
         "Content freshness audit: Identify stale content needing update",
-        "Checklist",
-        "[ ] Title tags ≤60 chars, unique per page",
-        "[ ] Meta descriptions ≤155 chars, unique",
-        "[ ] Heading hierarchy logical (h1→h2→h3, no skips)",
-        "[ ] All images have alt text"
+        "Blunt Verdict, Triage Tiers & Master 10-Row Scorecard",
+        "Never open an audit with a vanity score out of 100.",
+        "Open with a single blunt verdict sentence naming the exact revenue bottleneck and the…",
+        "Work strictly top-down (FATAL → REVENUE → COMPOUNDING → FLUFF).",
+        "Do not burn cycles on alt text, meta-description character policing, or <30-word wording…"
       ],
-      "text": "- **SERP audit**: On-page, off-page, technical SEO health - **Content freshness audit**: Identify stale content needing update - [ ] Title tags ≤60 chars, unique per page - [ ] Meta descriptions ≤155 chars, unique - [ ] Heading hierarchy logical (h1→h2→h3, no skips) - [ ] All images have alt text - [ ] Canonical URLs set for duplicate content - [ ] Sitemap.xml present and valid - [ ] robots.txt not blocking indexable"
+      "text": "- **SERP audit**: On-page, off-page, technical SEO health - **Content freshness audit**: Identify stale content needing update **Standing rules**: - **Never open an audit with a vanity score out of 100.** Open with a single blunt verdict sentence naming the exact revenue bottleneck and the deciding number. - **Work strictly top-down (`FATAL → REVENUE → COMPOUNDING → FLUFF`)**. Do not burn cycles on alt text, meta-des"
     },
     "content": {
       "heading": "content — Content strategy: keyword universe, topic clusters, briefs handed to content.",
@@ -2528,14 +2528,14 @@
       "anchors": [
         "Intake",
         "Baseline snapshot (drift-baseline.json created by scripts/seo-drift.ts --snapshot) or…",
-        "Traffic/impression export (GSC date-series CSV or Tier 1 self-hosted OpenSEO).",
+        "Traffic/impression export (GSC date-series CSV or optional self-hosted open-seo).",
         "Optional project-local playbook rules (e.g., .agents/seo-playbook/rules.json deny-list:…",
-        "Default stack: Tier 0 local ($0) — scripts/seo-drift.ts + data/algorithm-updates.json +…",
-        "Tier 1 optional: self-hosted OpenSEO.",
-        "Tier 2 gated: DataForSEO only with explicit approval + cost cap.",
-        "Deliverable"
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
+        "Deliverable",
+        "A dated drift & attribution report showing exact deploy/SEO regressions (status, <title>,…",
+        "Procedure"
       ],
-      "text": "- Baseline snapshot (`drift-baseline.json` created by `scripts/seo-drift.ts --snapshot`) or `site-check.json` from before a deploy/migration/core update. - Traffic/impression export (GSC date-series CSV or Tier 1 self-hosted OpenSEO). - Optional project-local playbook rules (e.g., `.agents/seo-playbook/rules.json` deny-list: *\"stop suggesting Reddit links\"*). - Default stack: **Tier 0 local (`$0`)** — `scripts/seo-dr"
+      "text": "- Baseline snapshot (`drift-baseline.json` created by `scripts/seo-drift.ts --snapshot`) or `site-check.json` from before a deploy/migration/core update. - Traffic/impression export (GSC date-series CSV or optional self-hosted `open-seo`). - Optional project-local playbook rules (e.g., `.agents/seo-playbook/rules.json` deny-list: *\"stop suggesting Reddit links\"*). - Default stack: follow the **4-Step Tool Selection L"
     },
     "ecommerce": {
       "heading": "ecommerce — Universal ecommerce SEO & GEO: catalogs, product schema, feeds, and agentic commerce.",
@@ -2544,12 +2544,26 @@
         "Store platform & stack (Shopify, WooCommerce, Medusa, Saleor, Magento, BigCommerce, Stripe…",
         "Primary markets, currencies ($, €, £, ₹, Rs.), and shipping/return policies.",
         "Product/collection sitemap URLs and sample top-selling + underperforming product URLs.",
-        "Default stack: Tier 0 local ($0) — aeo-audit.ts --live --pricing /collections/all +…",
-        "Tier 1 optional: self-hosted OpenSEO / karust/openserp.",
-        "Tier 2 gated: DataForSEO only with explicit approval + cost cap.",
-        "Deliverable"
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
+        "Deliverable",
+        "An ecommerce SEO/GEO execution plan covering product/collection architecture,…",
+        "Procedure"
       ],
-      "text": "- Store platform & stack (Shopify, WooCommerce, Medusa, Saleor, Magento, BigCommerce, Stripe Checkout, or custom SSR/MVC/headless storefront). - Primary markets, currencies (`$`, `€`, `£`, `₹`, `Rs.`), and shipping/return policies. - Product/collection sitemap URLs and sample top-selling + underperforming product URLs. - Default stack: **Tier 0 local (`$0`)** — `aeo-audit.ts --live --pricing /collections/all` + GSC/M"
+      "text": "- Store platform & stack (Shopify, WooCommerce, Medusa, Saleor, Magento, BigCommerce, Stripe Checkout, or custom SSR/MVC/headless storefront). - Primary markets, currencies (`$`, `€`, `£`, `₹`, `Rs.`), and shipping/return policies. - Product/collection sitemap URLs and sample top-selling + underperforming product URLs. - Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (`cur"
+    },
+    "gsc": {
+      "heading": "gsc — Free Google Search Console diagnostics: striking distance, CTR leaks, cannibalization, and breakouts.",
+      "anchors": [
+        "Intake",
+        "Google Search Console access or CSV exports (Performance → Pages & Queries, 28-day and…",
+        "Optional: Bing Webmaster Tools (imported directly from GSC) for Copilot/Bing AI…",
+        "Known priority money URLs (1–3 revenue-driving pages) and brand terms (excluded from…",
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
+        "Deliverable",
+        "A decision-ready GSC action queue sorted by revenue tier (FATAL → REVENUE → COMPOUNDING):…",
+        "Procedure"
+      ],
+      "text": "- Google Search Console access or CSV exports (`Performance` → `Pages` & `Queries`, 28-day and 90-day windows). - Optional: Bing Webmaster Tools (imported directly from GSC) for Copilot/Bing AI Performance telemetry. - Known priority money URLs (1–3 revenue-driving pages) and brand terms (excluded from non-brand filters). - Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (G"
     },
     "international": {
       "heading": "international — Multi-region & multi-language SEO: hreflang, URL architecture, localization, and regional engines.",
@@ -2558,12 +2572,12 @@
         "Target countries, languages, and currencies (primary market vs expansion markets).",
         "Current URL strategy (ccTLD, subdomain, subfolder, query param, or single-locale).",
         "Translation workflow (human/transcreation vs reviewed MT vs unreviewed MT).",
-        "Default stack: Tier 0 local ($0) — aeo-audit.ts --live (extracts hreflangs[]), GSC…",
-        "Tier 1 optional: self-hosted OpenSEO / karust/openserp (supports Google, Bing, Yandex,…",
-        "Tier 2 gated: DataForSEO only with explicit approval + cost cap.",
-        "Deliverable"
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
+        "Deliverable",
+        "An international SEO architecture & validation spec: URL topology decision matrix,…",
+        "Procedure"
       ],
-      "text": "- Target countries, languages, and currencies (primary market vs expansion markets). - Current URL strategy (ccTLD, subdomain, subfolder, query param, or single-locale). - Translation workflow (human/transcreation vs reviewed MT vs unreviewed MT). - Default stack: **Tier 0 local (`$0`)** — `aeo-audit.ts --live` (extracts `hreflangs[]`), GSC International/Country filters, Bing Webmaster Tools. **Tier 1 optional**: sel"
+      "text": "- Target countries, languages, and currencies (primary market vs expansion markets). - Current URL strategy (ccTLD, subdomain, subfolder, query param, or single-locale). - Translation workflow (human/transcreation vs reviewed MT vs unreviewed MT). - Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (`curl`/HTML `hreflang`) → Step 1 (`$0` `aeo-audit.ts --live`, GSC Internation"
     },
     "links": {
       "heading": "links — Links: profile analysis, earned-link acquisition, toxic-link triage.",
@@ -2587,11 +2601,25 @@
         "GBP access status (claimed, verified)",
         "Current citation set (Apple, Bing, Yelp, industry directories)",
         "Review state (count, rating, velocity)",
-        "Default stack: Whitespark/BrightLocal, Yext (or proprietary equivalent).",
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
         "Deliverable",
         "Local plan: GBP optimization spec (categories, services, description, photos, posts), NAP…"
       ],
-      "text": "- Locations and service areas - GBP access status (claimed, verified) - Current citation set (Apple, Bing, Yelp, industry directories) - Review state (count, rating, velocity) - Default stack: Whitespark/BrightLocal, Yext (or proprietary equivalent). Local plan: GBP optimization spec (categories, services, description, photos, posts), NAP audit across the citation set with corrections, review-generation plan, and loc"
+      "text": "- Locations and service areas - GBP access status (claimed, verified) - Current citation set (Apple, Bing, Yelp, industry directories) - Review state (count, rating, velocity) - Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (manual GBP/Maps/SERP checks) → Step 1 (`$0` GSC/Bing Places/Google Looker Studio + optional free-tier `SpeedyIndex`/`IndexChex` for stuck valid citat"
+    },
+    "migration": {
+      "heading": "migration — Domain migrations, URL moves, expired-domain due diligence, and penalty-transfer guards.",
+      "anchors": [
+        "Intake",
+        "Source domain/URL pattern(s) and destination domain/URL pattern(s) (rebrand, HTTP→HTTPS,…",
+        "Full URL inventory + top traffic/backlink URLs (GSC export + live crawl).",
+        "DNS/CDN/hosting access and rollback owner (explicit approval gate before cutover!).",
+        "Historical records (Wayback/archive snapshots, GSC Manual Actions, backlink history, prior…",
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
+        "Deliverable",
+        "A verified migration packet in .agents/artifacts/seo/migration-<slug>.md: due-diligence…"
+      ],
+      "text": "- Source domain/URL pattern(s) and destination domain/URL pattern(s) (rebrand, HTTP→HTTPS, subfolder consolidation, CMS swap, or expired-domain acquisition). - Full URL inventory + top traffic/backlink URLs (GSC export + live crawl). - DNS/CDN/hosting access and rollback owner (explicit approval gate before cutover!). - Historical records (Wayback/archive snapshots, GSC Manual Actions, backlink history, prior algorit"
     },
     "onpage": {
       "heading": "onpage — On-page: titles, meta, headings, internal links, structured data, snippet quality.",
@@ -2601,11 +2629,11 @@
         "Current rankings and snippet appearance",
         "SERP shape for each query (what's ranking and why)",
         "Content authority of the page (depth, uniqueness)",
-        "Default stack: open-seo tools (or proprietary equivalent).",
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
         "Deliverable",
         "Per-page optimization spec: title (≤ 60 chars, front-loaded), meta description (≤ 155,…"
       ],
-      "text": "- Target page(s) and their target queries - Current rankings and snippet appearance - SERP shape for each query (what's ranking and why) - Content authority of the page (depth, uniqueness) - Default stack: open-seo tools (or proprietary equivalent). Per-page optimization spec: title (≤ 60 chars, front-loaded), meta description (≤ 155, CTA-shaped), H-structure, entity/keyword mapping, internal-link additions with anch"
+      "text": "- Target page(s) and their target queries - Current rankings and snippet appearance - SERP shape for each query (what's ranking and why) - Content authority of the page (depth, uniqueness) - Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (local HTML / repo grep / `internal-link-graph.mjs`) → Step 1 (`$0` `open-seo`, GSC/Bing) → Step 2 (user's existing paid suite) → Step 3 "
     },
     "programmatic": {
       "heading": "programmatic — Programmatic SEO Engine: Dataset-driven Landing Pages, Dynamic Schema, and Indexation Scaling",
@@ -2621,6 +2649,20 @@
       ],
       "text": "Large-scale, dataset-driven search landing page generation, programmatic schema automation, and crawl budget preservation for directories, SaaS comparisons, location hubs, and integration catalogs. Enforces strict anti-thin content invariants, Google Search Quality Rater Guidelines (QRG) defense, and hub-and-spoke internal linking. --- - **Programmatic Page Archetypes**: - *Comparison & Alternatives*: `[Tool A] vs [T"
     },
+    "sprint": {
+      "heading": "sprint — 30-day Blitz sprint: focus execution on one high-revenue money page.",
+      "anchors": [
+        "Intake",
+        "Exactly 1 target money URL stuck at positions 5–20 on a domain search engines already…",
+        "Primary conversion action (purchase, signup, demo, phone call) and baseline 28-day GSC…",
+        "Existing indexed top-performing posts that can pass contextual internal links.",
+        "Optional: local agency offer config (<agency-name>, <booking-or-audit-url>) for…",
+        "Deliverable",
+        "A 30-day single-page execution log inside .agents/artifacts/seo/sprint-<slug>.md with:…",
+        "Procedure"
+      ],
+      "text": "- Exactly **1** target money URL stuck at positions `5–20` on a domain search engines already trust (do not scatter effort across 100 weak URLs). - Primary conversion action (purchase, signup, demo, phone call) and baseline 28-day GSC metrics (`impressions`, `clicks`, `avg_pos`, `ctr`). - Existing indexed top-performing posts that can pass contextual internal links. - Optional: local agency offer config (`<agency-nam"
+    },
     "technical": {
       "heading": "technical — Technical SEO: crawl, render, index, canonical, sitemap, robots, hreflang.",
       "anchors": [
@@ -2629,11 +2671,11 @@
         "Search Console (or equivalent) access/export",
         "Platform (server, CMS, framework) — determines fix path",
         "Known symptoms (pages not indexed, wrong URLs ranking)",
-        "Default stack: Screaming Frog, open-seo tools, RustySEO, PageSpeed Insights (or…",
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
         "Deliverable",
         "Technical findings doc: crawl report, index-coverage issues with causes,…"
       ],
-      "text": "- Domain(s) and staging vs production URLs - Search Console (or equivalent) access/export - Platform (server, CMS, framework) — determines fix path - Known symptoms (pages not indexed, wrong URLs ranking) - Default stack: Screaming Frog, open-seo tools, RustySEO, PageSpeed Insights (or proprietary equivalent). Technical findings doc: crawl report, index-coverage issues with causes, canonical/robots/sitemap correction"
+      "text": "- Domain(s) and staging vs production URLs - Search Console (or equivalent) access/export - Platform (server, CMS, framework) — determines fix path - Known symptoms (pages not indexed, wrong URLs ranking) - Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (`curl`/local HTML), Step 1 (`$0` Screaming Frog free, `open-seo`, `openserp`, RustySEO, PageSpeed Insights, GSC/Bing), S"
     }
   },
   "muse-webdev": {

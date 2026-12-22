@@ -189,7 +189,7 @@ muse-skills/
 │
 ├── muse-design/                    # Website design department head (18 modes: ui, ux, wireframe, logo, brand, dashboard, ux-writing, etc.)
 ├── muse-paidads/                   # Paid advertising department head (12 modes: google, meta, linkedin, etc.)
-├── muse-seo/                       # Search & AEO department head (11 modes: technical, onpage, content, local, links, aeo, programmatic, ecommerce, international, drift, audit)
+├── muse-seo/                       # Search & AEO department head (14 modes: technical, onpage, content, local, links, aeo, programmatic, ecommerce, international, drift, gsc, sprint, migration, audit)
 ├── muse-webdev/                    # Web engineering department head (23 modes: frontend, backend, fullstack, accessibility, etc.)
 ├── muse-mobile/                    # Mobile app engineering department head (7 modes: ios, android, cross, expo, pwa, aso, audit)
 ├── muse-smm/                       # Organic social media department head (13 modes: strategy, content, creator-vetting, etc.)

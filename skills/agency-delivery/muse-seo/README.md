@@ -1,6 +1,6 @@
 # 🔎 seo
 
-The search department head: one skill, eleven modes — technical, onpage, content, local, links, aeo, programmatic, ecommerce, international, drift, audit. Covers classic SEO, universal ecommerce/international SEO, deploy drift & algorithm attribution, programmatic page scaling, and AEO/GEO for AI answer engines.
+The search department head: one skill, fourteen modes — technical, onpage, content, local, links, aeo, programmatic, ecommerce, international, drift, gsc, sprint, migration, audit. Covers classic SEO, GSC diagnostics, 30-day ranking sprints, clean domain migrations, universal ecommerce/international SEO, deploy drift & algorithm attribution, programmatic page scaling, and AEO/GEO for AI answer engines.
 
 ## Install
 
@@ -34,12 +34,15 @@ Make our competitor comparison page citable by ChatGPT and Perplexity.
 | **ecommerce** | ecommerce SEO/GEO & product feeds | Universal ecommerce: handles, facet canonicals, raw-HTML prices, review schema, UCP & 9-field product feeds. |
 | **international** | multi-region & multilingual SEO | International SEO: subfolder/ccTLD choice, 7-check hreflang, localization, regional search & AI engines. |
 | **drift** | deploy regression & algorithm updates | Drift monitoring: baseline snapshots, deploy diffs, Dec 2026 Core/Spam attribution, and recovery. |
+| **gsc** | Search Console diagnostics | Free GSC workflows: striking distance (pos 5–30 + AI fan-out), CTR floors (pos 1–8), 90d cannibalization, 28d breakouts. |
+| **sprint** | 30-day single-money-page push | Blitz sprint: Day 1 rewrite, Days 2–30 white-hat ritual, day 14–20 UX-hold check, GSC rank log. |
+| **migration** | domain moves & expired-domain DD | Migration: 1-hop 301/308 map, penalty-transfer guard, cutover snapshots, 12-month monitoring. |
 | **audit** | full search-health audit | Full audit: technical + onpage + links + AEO synthesized into one prioritized plan. |
 
 ## How it works
 
 1. **Intake** — the department gate in SKILL.md Quick Reference.
-2. **Mode resolution** — eleven modes; only the matched reference loads per run (token-efficient).
+2. **Mode resolution** — fourteen modes; only the matched reference loads per run (token-efficient).
 3. **Execute** — the mode playbook in `references/`.
 4. **Gate** — verification checklist before delivery.
 
@@ -66,13 +69,14 @@ bun skills/agency-delivery/muse-seo/scripts/seo-report.ts \
   --site site-check.json --out report.html
 ```
 
-## Cost policy (BYO secrets)
+## Tool Selection Ladder & Cost Policy (BYO secrets)
 
-Users bring their own credentials on their own systems; this repository ships no secrets and never triggers paid API calls automatically.
+Users bring their own credentials on their own systems; this repository ships no secrets, never embeds competitor agency-service upsells, and never triggers paid API calls automatically.
 
-- **Tier 0 (default, `$0`)**: Local Bun CLI tools above, free Google Search Console / Bing AI Performance / GA4 / server-log exports, and clean-room paste-packs.
-- **Tier 1 (optional self-hosted, `$0` API)**: Self-host `every-app/open-seo` for shared project context, 30-day research logs, and reports, and optionally run `karust/openserp` (`127.0.0.1:7000`) for free multi-engine live SERP checks.
-- **Tier 2 (last resort, gated)**: `DataForSEO` or paid API calls require a 30-day cache check, a one-line gap statement explaining why Tier 0/1 is insufficient, a `maxCostUsd` cap, and explicit user approval.
+- **Step 0 — Do we need a tool at all?**: Check local/native evidence first (`curl`, raw SSR HTML, `HTMLRewriter`, repo grep, GSC/Bing UI). Skip external tools whenever direct inspection already answers the question.
+- **Step 1 — Free, open-source, or free-tier first (`$0`)**: Local Bun CLI tools above, free Google Search Console / Bing AI Performance / GA4 / server-log exports, **Google Looker Studio** (`$0` free tier, native GSC/GA4/BigQuery connectors — distinct from `looker.so`), clean-room paste-packs, optional self-hosted `every-app/open-seo` and `karust/openserp` (`127.0.0.1:7000`), and optional free-tier URL indexers (`SpeedyIndex`: 100 free signup tokens, pay-for-result w/ 7-day refund; `IndexChex`: freemium/credit packs, crawl-only guarantee) only after crawlability and internal linking pass.
+- **Step 2 — Existing paid subscriptions (BYO, never assumed)**: Confirm what the user already owns (via env/MCP or asking once) before running — e.g., **`looker.so`** (white-label agency SEO reporting/rank tracking on BYOK DataForSEO), Ahrefs, Semrush, DataForSEO, or NeuronWriter — and check 30-day cached logs first.
+- **Step 3 — Recommend purchasing only when it genuinely helps (gated)**: State a one-line gap explaining why Steps 0–2 cannot do the job, quote exact scope/cost/`maxCostUsd` cap (for metered APIs like DataForSEO), and let the user decide or pick the best alternative tool. Never promote done-for-you competitor agency services.
 
 ## Upstream watch & algorithm timeline
 

@@ -2784,7 +2784,17 @@ export function scanForSyntheticArtifacts(
   options: { followNestedRepos?: boolean } = {},
 ): { file: string; count: number }[] {
   const contaminated: { file: string; count: number }[] = [];
-  const orcaPattern = /\[\[ORCA_RICH_MD:[a-f0-9]+:[a-z-]+:[^\]]+\]\]|<antArtifact|\[cursor:|<<<windsurf/i;
+  // Require real wrapper payloads rather than documentation placeholders
+  // (`<antArtifact...>`, `[cursor:...]`, `<<<windsurf...>>>`) or regex fragments.
+  // Construct marker tokens at runtime so scanning this file never self-matches.
+  const orcaPrefix = ["\\[\\[ORCA", "RICH_MD:"].join("_");
+  const claudeTag = ["<ant", "Artifact"].join("");
+  const cursorTag = ["\\[cur", "sor:"].join("");
+  const windsurfTag = ["<<<wind", "surf"].join("");
+  const orcaPattern = new RegExp(
+    `${orcaPrefix}[a-f0-9]+:[a-z-]+:[^\\]]+\\]\\]|${claudeTag}\\s+(?!identifier="\\.\\.\\.")[^>]*>|${cursorTag}(?!\\.\\.\\.\\])[^\\s\\]|<>\\n]+\\]|${windsurfTag}(?!\\.\\.\\.>>>)[^\\s|<>\\n]*>>>`,
+    "i",
+  );
 
   if (!existsSync(target)) return contaminated;
 
@@ -2810,6 +2820,7 @@ export function scanForSyntheticArtifacts(
       for (const entry of readdirSync(dir, { withFileTypes: true })) {
         const fullPath = join(dir, entry.name);
         if (entry.isDirectory()) {
+          const relDir = relative(target, fullPath).replace(/\\/g, "/");
           if (
             entry.name === ".git" ||
             entry.name === ".hg" ||
@@ -2818,7 +2829,8 @@ export function scanForSyntheticArtifacts(
             entry.name === "node_modules" ||
             entry.name === "dist" ||
             entry.name === ".worktrees" ||
-            entry.name === ".memory"
+            entry.name === ".memory" ||
+            relDir === ".agents/archive"
           )
             continue;
           if (!options.followNestedRepos && isRepositoryRoot(fullPath)) continue;
