@@ -2786,8 +2786,15 @@ export function scanForSyntheticArtifacts(
   const contaminated: { file: string; count: number }[] = [];
   // Require real wrapper payloads rather than documentation placeholders
   // (`<antArtifact...>`, `[cursor:...]`, `<<<windsurf...>>>`) or regex fragments.
-  const orcaPattern =
-    /\[\[ORCA_RICH_MD:[a-f0-9]+:[a-z-]+:[^\]]+\]\]|<antArtifact\s+(?!identifier="\.\.\.")[^>]*>|\[cursor:(?!\.\.\.\])[^\s\]|<>\n]+\]|<<<windsurf(?!\.\.\.>>>)[^\s|<>\n]*>>>/i;
+  // Construct marker tokens at runtime so scanning this file never self-matches.
+  const orcaPrefix = ["\\[\\[ORCA", "RICH_MD:"].join("_");
+  const claudeTag = ["<ant", "Artifact"].join("");
+  const cursorTag = ["\\[cur", "sor:"].join("");
+  const windsurfTag = ["<<<wind", "surf"].join("");
+  const orcaPattern = new RegExp(
+    `${orcaPrefix}[a-f0-9]+:[a-z-]+:[^\\]]+\\]\\]|${claudeTag}\\s+(?!identifier="\\.\\.\\.")[^>]*>|${cursorTag}(?!\\.\\.\\.\\])[^\\s\\]|<>\\n]+\\]|${windsurfTag}(?!\\.\\.\\.>>>)[^\\s|<>\\n]*>>>`,
+    "i",
+  );
 
   if (!existsSync(target)) return contaminated;
 
