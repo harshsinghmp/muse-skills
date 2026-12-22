@@ -71,7 +71,6 @@ An evidence-cited AEO execution plan inside `.agents/artifacts/aeo/<domain>/` (o
     | **Perplexity / Gemini** | YouTube, fresh structured HTML table guides | Video + Q&A `<h2>`s + real SSR HTML `<table>` |
     | **Claude** | Clean authoritative pages, real review platforms (e.g. Yelp for local) | Verified reviews + factual third-party consensus |
   - **Fixed-prompt tracking**: run top commercial prompts in **incognito/temporary UI chats (3+ independent runs)**, click `"Sources"` on every prompt to log the exact third-party listicles/threads already cited, and pitch honest factual inclusion/corrections to those exact URLs.
-  - **Legitimate PR & LinkedIn Pulse format**: use public brand research studies and **LinkedIn Company-Page Pulse** `"Best X ([Year])"` articles formatted with **per-product bullet blocks** (avoid wide tables that news wires and LinkedIn mangle). **Press Release Privacy Rule**: wires mirror permanently across hundreds of scrapers — use only `<Public Brand>`, `Media Relations`, role email (`press@<domain>`), and `/contact` URL; **never** publish personal names, LLC legal names, personal phones, or street addresses.
   - **Self-contained comparison block template** (prevents cross-attribution in RAG chunks — zero paid upsells):
     ```markdown
     ### 1. <BrandName> (best for <exact persona / use-case>)
@@ -117,32 +116,7 @@ An evidence-cited AEO execution plan inside `.agents/artifacts/aeo/<domain>/` (o
       - **Self-reported attribution**: add `"ChatGPT / AI assistant"` + free-text field to signup/demo forms to capture zero-referrer / Google AI Mode clicks.
     - 2–4 weeks after shipping fixes (logged in `fixes/shipped.md`), rerun the exact same prompt set into `answers-<date>/` and run `bun skills/agency-delivery/muse-seo/scripts/aeo-workflow.ts --score <aeoDir> --answers <aeoDir>/answers-<date> --compare <aeoDir>/results.json` to measure real movement and catch citation loss early.
 
-## Ready-to-Use Templates (Privacy-Safe PR & Honest `/vs/`)
-
-- **Privacy-Safe Wire Press Release Template** (for research studies / local news hooks — never publish personal names, LLC names, personal phones, or street addresses):
-  ```markdown
-  # FOR IMMEDIATE RELEASE
-
-  **Headline:** [BrandName] Releases 2027 [Category/City] Benchmark Study: [Headline Metric or News Hook]
-  **Subheadline:** [One plain factual sentence summarizing dataset size, methodology, and top finding.]
-
-  **[CITY, STATE] ([Month Day, Year])** [BrandName] (https://brand.com), a [category] serving [audience], today published its 2027 [Topic] Report covering [N] verified records. Full dataset and methodology: https://brand.com/blog/report-slug.
-
-  ### Key Findings
-  - **[Metric 1]:** [Exact number vs baseline]
-  - **[Metric 2]:** [Exact number]
-  - **Pricing / Availability:** [Exact public starting price + URL]
-
-  ### About [BrandName]
-  [2 factual sentences describing exact product/service, city/coverage, and canonical URL.]
-
-  ### Media Contact
-  - **Company:** [Public Brand Name only, never LLC]
-  - **Contact:** Media Relations
-  - **Email:** press@brand.com
-  - **Contact Page:** https://brand.com/contact
-  - **Website:** https://brand.com
-  ```
+## Ready-to-Use Template (Honest `/vs/`)
 
 - **Honest `/vs/[Competitor]` Page Template** (converts evaluators & minimizes AI cross-attribution; zero competitor logos or UI screenshots):
   ```markdown
@@ -212,7 +186,7 @@ An evidence-cited AEO execution plan inside `.agents/artifacts/aeo/<domain>/` (o
 
 ## Routing
 
-- Page-level schema work → `onpage` mode; crawl/index/redirect infrastructure fixes → `technical` mode; long-form article drafting → `muse-content` (`blog` mode); GA4/PostHog event wiring → `muse-analytics`.
+- Page-level schema work → `onpage` mode; crawl/index/redirect infrastructure fixes → `technical` mode; long-form article drafting → `muse-content` (`blog` mode); press releases, wire broadcasting, privacy rules & LinkedIn Pulse announcements → `muse-growth` (`pr` mode); GA4/PostHog event wiring → `muse-analytics`.
 - Competitor citation gaps → treat as an iterative research & rerun loop, not a one-off audit; locale/country variants → store separate `answers-<locale>/` runs without mixing into the primary scoreboard.
 
 ## Sources
