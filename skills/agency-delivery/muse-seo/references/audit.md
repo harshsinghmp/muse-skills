@@ -105,6 +105,41 @@ Classic SERP/technical SEO covers where you rank, not what generative engines sa
 - [ ] Deliver a **query-by-engine citation table**: rows = queries, columns = engines, cells = presence + citation source; gaps surfaced explicitly.
 - [ ] Route uncovered/incorrect/non-cited answers to the `aeo` mode for mitigation — this audit reports the gaps; `aeo` fixes them.
 
+## Prioritized 30 / 60 / 90-Day Execution Playbooks
+
+Use the matching track after passing the `FATAL → REVENUE` audit (all tool choices follow the **4-Step Tool Selection Ladder** above; no third-party agency upsells):
+
+- **Track A — SaaS / B2B / Publisher / Content Site**:
+  - **Days 1–30**: Pass the 7-check `curl` gate (`technical`) → run the 4 free GSC workflows (`gsc`) + set up reporting (Google Looker Studio `$0`, or existing Step 2 `looker.so`) → upgrade top-3 money pages (`onpage`) → wire reverse internal linking (top 20 GSC posts → orphan money pages, upper 40%) → refresh top 5–10 pos `5–30` pages (`content`) → start foundation citations/profiles and `2–5/mo` clean branded homepage links (`links`) → log fixed AI prompts (`aeo`).
+  - **Days 31–60**: Ship competitor gap routes, honest `/vs/` pages, and 4–6 micro-persona listicles (`<= 1/day`, Unslop `0 hits`, linked on publish) → earn relevant `1k+` traffic homepage mentions + independent third-party listicles → publish & embed YouTube `"Best X"`/`"X vs Y"` videos → participate honestly in unlocked Reddit/FB threads (`content`).
+  - **Days 61–90**: Run a **30-day Blitz Sprint** (`sprint`) on the #1 pos `5–20` money page → run monthly substantive refreshes (no date-only bumps) → audit anchor cap (`<= 5%` exact) & link indexation (optional free-tier `SpeedyIndex`/`IndexChex` if valid pages stay unindexed) → report real GSC clicks, prompt share, and GA4 conversions.
+- **Track B — Local Business (Maps + Local Organic + Local AI)**:
+  - **Days 1–30**: Save open-hours baseline geo-grid + `"Exact Phone Number"` sizing (`local`) → optimize GBP (visible central pin, leader primary category, services + starting prices, fresh photos, holiday hours, weekly post) → launch staff-incentivized Review Machine (`10–30/mo`, service+city prompts, 100% replies within 8h) → ship GBP landing page + core service pages → submit core citations + HTML `"Find Us on the Web"` page (re-check indexation at weeks 4 and 8).
+  - **Days 31–60**: Ship `Service x City` hub-and-spoke matrix (`<= 30%` boilerplate) + practitioner bios → claim **BBB + Yelp + Chamber + Bing Places** → earn local guest posts (`1–5/mo` with NAP block) and pursue independent `"Best [Service] in [City]"` listicles.
+  - **Days 61–90**: Publish monthly city PR (press privacy rule in `aeo.md`) + FB group/YouTube/podcast AI seeding → rescan same-weekday open-hours geo-grid & incognito AI prompts (zero proxy CTR on Maps).
+- **Track C — E-Commerce Store (DTC + Marketplace)**:
+  - **Days 1–30**: Pass `curl` gate (SSR price, AI bots, facets `noindex`-before-`Disallow`, canonicals) → align homepage `<h1>` to head term, strip logo `<h1>`s, trim app bloat → ship top 5–10 missing `"X for Y"` collections (`800–1,000`w below-grid copy + HTML `<table>` + FAQ on pos `5–30`) → sync `Product`/`Offer`/`AggregateRating` JSON-LD with SSR HTML & Merchant Center → wire blog-to-money silos → start age-phased branded homepage links (`ecommerce`).
+  - **Days 31–60**: Ship BOFU `"best X for Y"` buyer guides + honest `/vs/` pages + TOFU care/how-to (`<= 1/day`) → rewrite unique copy for targeted SKU variants → refresh buyer guides → earn third-party listicles + YouTube reviews for ChatGPT Shopping → optimize Page-1 Amazon/Etsy `/dp/` listings (exact front-loaded title; never rename mid-campaign).
+  - **Days 61–90**: Ship 1 checkout/bundle CRO test → audit anchors (`<= 5%` exact), clean link gap, and GSC CTR leaks → let qualifying marketplace listings simmer `2–3` months → track real store/GA4 revenue (Google Looker Studio `$0` or existing Step 2 `looker.so`).
+
+## Critical 2025–2026 Recency Overrides
+
+| Outdated Tactic (2022–2024) | Modern 2025–2026 Standard | Why It Changed |
+|:---|:---|:---|
+| Topical authority barely matters next to links | **Specialization is back AND domain authority breaks ties** | Dec 2025 core penalized generalists; AI commoditized generic prose |
+| Publish 100–2,000 AI posts/month | **Max `~1` edited post/day** (`~1/wk` on new sites) | Mass AI spikes briefly then triggers sitewide classifiers |
+| Expensive wrapper AI writers + `$400–500/mo` SEO suites | **Configured frontier LLM + Step 0–3 Tool Ladder** | Equal or better quality without unnecessary recurring bloat |
+| Own-site `"best X"` listicles win AI answers | **Independent third-party consensus listicles win** | Late-Nov 2025 shifts reduced weight of self-promotional lists |
+| `"best X"` always means a blog listicle | **Check live top-10 SERP: collections often beat publishers** | Commercial `"best of"` intent shifted toward specialist stores |
+| `80/20` early inner links & `10%` exact anchors | **`100%` homepage branded/naked Months 1–9 (`80/20` after); exact `<= 5%`** | Early inner-page & exact-match spikes drive link penalties |
+| Always-on proxy CTR on Search & Maps | **Zero proxy CTR on Maps** (real customer engagement only) | Proxy CTR stopped moving Maps and triggers suspensions |
+| Citations alone rank 90% of Maps | **Reviews (`#1`: 30-day velocity + keywords) lead; citations are foundation** | Fresh 30-day review profiles outrank larger stale counts |
+| Organic-only Rank & Rent is effortless | **Organic-only RnR is `~90%` suppressed without Maps; use legit GBP or directories** | Map Pack (`~60–70%`) + ads (`~25%`) absorb most local clicks |
+| Immediate Reddit upvotes + affiliate links | **Zero URLs/affiliate links; honest disclosed replies + natural pacing** | Aggressive moderation deletes promotional/spam comments |
+| Marketplace-on-Google = ignore on-page | **Qualify Page-1 `/dp/`, front-load title (never rename), earned mentions + `2–3` mo simmer** | Slug changes reset Google rankings; delayed pops are common |
+| Raw Google Indexing API for regular pages | **Internal links + sitemaps + GSC/Bing first; optional free-tier `SpeedyIndex`/`IndexChex`** | Sept 2024 Indexing API crackdown |
+| Panic-edit everything during a core update | **Wait `1–2` weeks until rollout completes** | Untouched sites often rebound; panic edits trigger re-evaluation |
+
 ## Optional Agency Execution CTA Slot (Customizable)
 
 Do **not** include third-party paid tool/service upsells in audit output. If the user configures their own agency offer in local context (never hardcoded into public templates), close user-facing reports with one optional plain-text line:

@@ -33,8 +33,9 @@ An international SEO architecture & validation spec: URL topology decision matri
 4. **True Localization (Beyond Translation)**:
    - Localize currency, payment methods, shipping/delivery promises, dates, units, sizing, phone formats, tax/compliance notices, and buyer vocabulary (e.g., `"trainers"` vs `"sneakers"`, `"jhumka"` / `"oxidized silver"` in India).
    - Re-research local intent rather than translating head keywords word-for-word.
-5. **Regional Search & AI Platforms**:
+5. **Regional Search, AI Platforms & Foreign-Language Arbitrage**:
    - Cover non-Google markets where relevant: **Bing/Copilot** (IndexNow + AI Performance), **Yandex** (RU/CIS), **Baidu** (CN — ICP/mobile/JS rules), **Naver** (KR), **DuckDuckGo/Ecosia** (EU privacy-focused), plus regional AI answer engines in separate `answers-<locale>/` runs (`aeo-workflow.ts`) without mixing into the primary scoreboard.
+   - **Foreign-language competition**: non-English markets (and `CA`/`UK`/`AU` relative to `US`) are often less saturated. Use subfolders (`/de/`), prefer human-reviewed neural/LLM translation (never raw unedited machine translation), and when earning English links into a foreign-language site, use **branded homepage anchors only** (never foreign keyword anchors embedded inside English prose).
 
 ## Quality gate
 
