@@ -130,6 +130,41 @@ Transform founders and technical leaders into recognized industry voices:
 
 ---
 
+### 5. Broadcast Distribution, Press Release Privacy Rule & LinkedIn Pulse
+
+News wires mirror releases permanently across hundreds of third-party scraper sites — treat every distributed field as permanently public and un-editable:
+
+- **Press Release Privacy Rule**: Use only `<Public Brand Name>` (never legal LLC names), `Media Relations`, a role email (`press@<domain>`), and a `/contact` URL. **Never** publish personal names, personal phone numbers, or street addresses on a wire release.
+- **LinkedIn Company-Page Pulse & Wire Formatting**: Format `"Best X ([Year])"` or benchmark roundups using **per-product bullet blocks** rather than wide Markdown/HTML tables, which LinkedIn Pulse and news wires routinely mangle.
+- **City / Local & Category Study Hooks**: Pair news releases with a real published benchmark study (or verified local hook) using `"Best [Service] in [City]"` or the study headline in the title only — avoid promotional listicle stuffing in the wire body.
+
+#### Privacy-Safe Wire Press Release Template (Research Study / Local Hook)
+```markdown
+# FOR IMMEDIATE RELEASE
+
+**Headline:** [BrandName] Releases 2027 [Category/City] Benchmark Study: [Headline Metric or News Hook]
+**Subheadline:** [One plain factual sentence summarizing dataset size, methodology, and top finding.]
+
+**[CITY, STATE] ([Month Day, Year])** [BrandName] (https://brand.com), a [category] serving [audience], today published its 2027 [Topic] Report covering [N] verified records. Full dataset and methodology: https://brand.com/blog/report-slug.
+
+### Key Findings
+- **[Metric 1]:** [Exact number vs baseline]
+- **[Metric 2]:** [Exact number]
+- **Pricing / Availability:** [Exact public starting price + URL]
+
+### About [BrandName]
+[2 factual sentences describing exact product/service, city/coverage, and canonical URL.]
+
+### Media Contact
+- **Company:** [Public Brand Name only, never LLC]
+- **Contact:** Media Relations
+- **Email:** press@brand.com
+- **Contact Page:** https://brand.com/contact
+- **Website:** https://brand.com
+```
+
+---
+
 ## Quality Gate
 
 - [ ] Headline contains active verb and news angle without corporate jargon.
@@ -138,3 +173,4 @@ Transform founders and technical leaders into recognized industry voices:
 - [ ] Embargo date, time, and timezone are explicitly declared (or clearly marked FOR IMMEDIATE RELEASE).
 - [ ] All claims, metrics, and partner quotes are verified and approved in writing.
 - [ ] Boilerplate and media contact information are current and complete.
+- [ ] Wire releases follow the Privacy Rule (role contact + public brand name only; zero personal names, LLC names, personal phones, or street addresses) and avoid wide tables.
