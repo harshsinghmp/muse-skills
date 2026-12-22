@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Dedicated `gsc`, `sprint`, and `migration` modes + playbook Sections 4–8.2** (`muse-seo`): expanded `muse-seo` from 11 to **14 modes** (`469 → 472` slash commands per harness, `196/416` curated routing coverage) with `references/gsc.md` (4 free GSC diagnostic workflows + lag/tracking), `references/sprint.md` (30-day white-hat single-money-page Blitz sprint), and `references/migration.md` (1-hop `301`/`308` redirect mapping, expired-domain due diligence, penalty-transfer guard, and `seo-drift.ts` cutover diffs). Integrated clean, zero-upsell, white-hat Sections 4–8.2 across `content.md` (velocity caps, gap-heist formula, KD ceilings, SERP-overlap clustering, CRO SOP, 20-point unslop filter + Python check script, specialization/E-E-A-T), `links.md` (12-month age-phased calendar, `<= 5%` exact anchor cap, fake-DR red flags, clean gap filter, white-hat risk board), `technical.md` (5-step `"Crawled, currently not indexed"` ladder, Bing GSC import), `aeo.md` (engine source-bias matrix, consensus shift, PR privacy rule, LinkedIn Pulse bullets, self-contained comparison blocks), and `audit.md`, syncing `skills.json`, `llms.txt`, `README.md`, `docs/ARCHITECTURE.md`, `dispatch.md`, `mode-signals.json`, and `routing-coverage.json`. ([#604](https://github.com/harshsinghmp/muse-skills/pull/604))
+- **Revenue-first SEO operator playbook Sections 1–3.6** (`muse-seo`): integrated `FATAL → REVENUE → COMPOUNDING → FLUFF` triage doctrine, asset-type routing, blunt revenue-verdict opener (no vanity `/100`), 10-row pass/fail scorecard, mandatory 7-check `curl` gate, `noindex`-before-`Disallow`, SafeSearch isolation, redesign freeze/crawl guard, unified structural page blueprint, demo-wall/hero-map removal, reverse internal linking (`<3` orphan / `10+` healthy + upper-40% check script), monthly refresh SOP (no date-only bumps), programmatic hub-first/`<3`-item/`>30%` boilerplate gates, `>=5%` locale-sprawl pruning, and a neutral customizable `<agency-name>` execution CTA slot (zero third-party upsells). ([#602](https://github.com/harshsinghmp/muse-skills/pull/602))
+
+### Changed
+
+- **Tightened root `AGENTS.md`** (`AGENTS.md`): merged the duplicated Session Report Protocol block and unwrapped multi-line bullets (`100` lines / `8,859` bytes → `63` lines / `6,789` bytes, `<90` lines and `<8 KB`) while preserving all binding rules, Apache-2.0/`NOTICE` attribution, router markers, and test assertions. ([#599](https://github.com/harshsinghmp/muse-skills/pull/599))
+- **Drained `docs-backlog` & advanced `agentWatermark`** (`.docs-ledger.json`): folded `DP-0232 → DP-0296` into local `.agents/context/current.md` and advanced `agentWatermark` from `DP-0231` to `DP-0296`. ([#600](https://github.com/harshsinghmp/muse-skills/pull/600))
+
+### Fixed
+
+- **Audit false positives & self-referential synthetic-wrapper hits** (`muse-updateagents`, `tests/`): skipped generated `.opencode`/`.cursor`/`.claude`/`.gemini` `commands?/` directories in `instruction-migration.ts`, skipped immutable `.agents/archive/` snapshots and tightened `orcaPattern` in `updateagents.ts`, and constructed detector tokens and test fixtures at runtime — bringing main-checkout `updateagents --audit` to **`14/14` (`AI-ready`)** with **`0` synthetic-wrapper hits**. ([#601](https://github.com/harshsinghmp/muse-skills/pull/601), [#603](https://github.com/harshsinghmp/muse-skills/pull/603))
+
 ## [10.0.0] - 2026-12-22
 
 ### Added
