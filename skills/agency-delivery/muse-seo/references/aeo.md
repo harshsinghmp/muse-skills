@@ -117,6 +117,63 @@ An evidence-cited AEO execution plan inside `.agents/artifacts/aeo/<domain>/` (o
       - **Self-reported attribution**: add `"ChatGPT / AI assistant"` + free-text field to signup/demo forms to capture zero-referrer / Google AI Mode clicks.
     - 2–4 weeks after shipping fixes (logged in `fixes/shipped.md`), rerun the exact same prompt set into `answers-<date>/` and run `bun skills/agency-delivery/muse-seo/scripts/aeo-workflow.ts --score <aeoDir> --answers <aeoDir>/answers-<date> --compare <aeoDir>/results.json` to measure real movement and catch citation loss early.
 
+## Ready-to-Use Templates (Privacy-Safe PR & Honest `/vs/`)
+
+- **Privacy-Safe Wire Press Release Template** (for research studies / local news hooks — never publish personal names, LLC names, personal phones, or street addresses):
+  ```markdown
+  # FOR IMMEDIATE RELEASE
+
+  **Headline:** [BrandName] Releases 2027 [Category/City] Benchmark Study: [Headline Metric or News Hook]
+  **Subheadline:** [One plain factual sentence summarizing dataset size, methodology, and top finding.]
+
+  **[CITY, STATE] ([Month Day, Year])** [BrandName] (https://brand.com), a [category] serving [audience], today published its 2027 [Topic] Report covering [N] verified records. Full dataset and methodology: https://brand.com/blog/report-slug.
+
+  ### Key Findings
+  - **[Metric 1]:** [Exact number vs baseline]
+  - **[Metric 2]:** [Exact number]
+  - **Pricing / Availability:** [Exact public starting price + URL]
+
+  ### About [BrandName]
+  [2 factual sentences describing exact product/service, city/coverage, and canonical URL.]
+
+  ### Media Contact
+  - **Company:** [Public Brand Name only, never LLC]
+  - **Contact:** Media Relations
+  - **Email:** press@brand.com
+  - **Contact Page:** https://brand.com/contact
+  - **Website:** https://brand.com
+  ```
+
+- **Honest `/vs/[Competitor]` Page Template** (converts evaluators & minimizes AI cross-attribution; zero competitor logos or UI screenshots):
+  ```markdown
+  # [YourBrand] vs [Competitor]: [Concrete 4-6 Word Differentiator]
+
+  Pick [Competitor] if you need [Competitor's genuine #1 strength]. Pick [YourBrand] if you want [Your verifiable #1 strength, flat price, or mechanism].
+
+  ## Key Switching Triggers (Verified YYYY-MM-DD)
+  | Trigger | [Competitor] | [YourBrand] | Source |
+  |---|---|---|---|
+  | Entry seat minimum | [Exact verified limit] | [Your exact limit] | [Pricing URL] |
+  | Data export / lock-in | [Exact verified limit] | [Your exact policy] | [Docs URL] |
+
+  ## Real Pricing Math (1, 5, and 25 Seats)
+  | Team Size | [Competitor] Monthly | [YourBrand] Monthly | Annual Savings |
+  |---|---|---|---|
+  | 1 seat | $XX | $YY | $ZZ |
+  | 5 seats | $XX | $YY | $ZZ |
+  | 25 seats | $XX | $YY | $ZZ |
+
+  ## Where [Competitor] Is the Better Choice
+  - [Honest strength #1]
+  - [Honest strength #2]
+  - [Honest strength #3]
+
+  ## How to Switch From [Competitor] in [Real Time]
+  1. Export [exact path in Competitor]
+  2. Import into [exact path in YourBrand]
+  3. Verify [concrete check]
+  ```
+
 ## Tooling & Verification CLI
 
 - **Sync Latest Upstream OpenAEO Checklists**:

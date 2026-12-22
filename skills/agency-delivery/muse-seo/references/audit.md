@@ -140,6 +140,34 @@ Use the matching track after passing the `FATAL → REVENUE` audit (all tool cho
 | Raw Google Indexing API for regular pages | **Internal links + sitemaps + GSC/Bing first; optional free-tier `SpeedyIndex`/`IndexChex`** | Sept 2024 Indexing API crackdown |
 | Panic-edit everything during a core update | **Wait `1–2` weeks until rollout completes** | Untouched sites often rebound; panic edits trigger re-evaluation |
 
+## Ready-to-Paste Harness-Independent Audit Prompt
+
+```text
+Audit <domain> using this SEO Playbook (follow the 4-Step Tool Selection Ladder: local -> free/free-tier -> existing BYO subscriptions -> recommend purchase only with 1-line gap + cap).
+Inspect live HTML with curl (robots.txt, AI bot 200s, soft 404, canonicals, single H1, SSR pricing/nav);
+NEVER write "likely" or "not verified".
+Deliver:
+1. One-line blunt verdict (no /100 score).
+2. 10-row Scorecard (Check | Status | Action).
+3. FATAL / REVENUE / COMPOUNDING / FLUFF triage tables ordered by revenue impact.
+4. Keyword-to-page-type map + missing collections/service-area/vs routes.
+5. Top 10 striking-distance & internal-linking fixes (upper 40% placement).
+6. 30/60/90-day age-phased link velocity, indexing, and AI Search (ChatGPT/AIO) placement plan.
+```
+
+## Master Done Checklist (Verify Before Closing Any Engagement)
+
+- [ ] Opened with a blunt 1-line verdict (zero vanity `/100` scores); `FATAL` tier completely empty.
+- [ ] All live `curl` technical checks passed (`200`, self-canonical, `404` soft-404, 1-hop `301`/`308`, SSR HTML/nav/price, `Bingbot`/`OAI-SearchBot` `200`).
+- [ ] Every money keyword mapped 1:1 to its SERP-matched page type with strictly ONE `<h1>`.
+- [ ] Structural upgrades shipped (`40–120`w lead, Q&A `<h2>`s, real SSR `<table>`, visible Q&A, Unslop `0` hits).
+- [ ] Contextual internal links wired from top traffic pages (upper 40% body, `>= 3` inbound per money page via `internal-link-graph.mjs`).
+- [ ] Link plan obeys age phase (`100%` homepage months `1–9` → `80/20` after), `<= 5%` exact cap, `1k+` traffic real sites, and verified indexation.
+- [ ] AI Search layer active (tracked prompts, independent third-party listicles, YouTube w/ manual captions, unlocked Reddit/FB threads, consistent schema/feed).
+- [ ] Local engagements: visible central GBP, `10–30/mo` review machine (staff incentives only), indexed citations + HTML `"Find Us on the Web"` page (re-checked weeks 4 and 8), `Service x City` matrix, same-weekday open-hours grid (zero proxy CTR).
+- [ ] Ecom engagements: facet `noindex`-before-`Disallow`, 3-SKU programmatic gate, Merchant Center/JSON-LD/SSR sync, Amazon/Etsy Page-1 qualification checked.
+- [ ] Verification dates booked (`18h–6d` indexing, days on-page, `2–4 wks` links, `2 wks` AI) and starting ranks logged (Google Looker Studio `$0` or existing Step 2 `looker.so`).
+
 ## Optional Agency Execution CTA Slot (Customizable)
 
 Do **not** include third-party paid tool/service upsells in audit output. If the user configures their own agency offer in local context (never hardcoded into public templates), close user-facing reports with one optional plain-text line:

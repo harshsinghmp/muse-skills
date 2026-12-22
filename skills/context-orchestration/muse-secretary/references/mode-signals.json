@@ -2629,11 +2629,11 @@
         "Current rankings and snippet appearance",
         "SERP shape for each query (what's ranking and why)",
         "Content authority of the page (depth, uniqueness)",
-        "Default stack: open-seo tools (or proprietary equivalent).",
+        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
         "Deliverable",
         "Per-page optimization spec: title (≤ 60 chars, front-loaded), meta description (≤ 155,…"
       ],
-      "text": "- Target page(s) and their target queries - Current rankings and snippet appearance - SERP shape for each query (what's ranking and why) - Content authority of the page (depth, uniqueness) - Default stack: open-seo tools (or proprietary equivalent). Per-page optimization spec: title (≤ 60 chars, front-loaded), meta description (≤ 155, CTA-shaped), H-structure, entity/keyword mapping, internal-link additions with anch"
+      "text": "- Target page(s) and their target queries - Current rankings and snippet appearance - SERP shape for each query (what's ranking and why) - Content authority of the page (depth, uniqueness) - Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (local HTML / repo grep / `internal-link-graph.mjs`) → Step 1 (`$0` `open-seo`, GSC/Bing) → Step 2 (user's existing paid suite) → Step 3 "
     },
     "programmatic": {
       "heading": "programmatic — Programmatic SEO Engine: Dataset-driven Landing Pages, Dynamic Schema, and Indexation Scaling",

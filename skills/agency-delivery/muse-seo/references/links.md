@@ -40,6 +40,20 @@ Link plan: profile analysis (anchor distribution, referring-domain quality, comp
 15. **Fake-DR & Link-Farm Red Flags + Clean Competitor Link-Gap Filter**:
     - Raw domain-authority scores are easily spoofed via phantom `302`s and footer networks. Reject sites showing: `DR >= 40` with `org_keywords < 100`, all keywords outside top 10, sudden 30-day `DR 0 → 40` jumps, masses of unrelated celeb/net-worth filler, or **`links_external > 150`** on the linking page.
     - **Clean competitor link-gap filter** (when backlink-tool data is available): `is_dofollow=true`, `is_content=true`, `1_per_domain`, `referring_page_traffic > 10`, `referring_page_positions >= 5`, `links_external <= 150`. Prioritize domains linking to `2+` competitors and not to you.
+    - **Optional Step 2 BYO Ahrefs API v3 pull** (run **only** if the user already holds an Ahrefs API subscription and exports `AHREFS_API_KEY`; never auto-run or assume):
+      ```bash
+      curl -sS --get "https://api.ahrefs.com/v3/site-explorer/all-backlinks" \
+        -H "Authorization: Bearer $AHREFS_API_KEY" \
+        --data-urlencode "target=competitor.com" \
+        --data-urlencode "mode=subdomains" \
+        --data-urlencode "aggregation=1_per_domain" \
+        --data-urlencode "history=live" \
+        --data-urlencode "select=url_from,url_to,anchor,domain_rating_source,traffic,positions,links_external" \
+        --data-urlencode 'where={"and":[{"field":"is_dofollow","is":["eq",true]},{"field":"is_content","is":["eq",true]},{"field":"traffic","is":["gt",10]},{"field":"positions","is":["gte",5]}]}' \
+        --data-urlencode "order_by=traffic:desc" \
+        --data-urlencode "limit=200" > seo/clean-links-competitor.json
+      # Post-filter link farms: drop links_external > 150, DR >= 70 with traffic < 50, or /tag/, /author/, /page/
+      ```
 16. **Link-Type Risk Board (No Paid Link Schemes)**:
     - *Recommended (earned/low risk)*: relevant editorial mentions/niche inserts on pages with `1,000+` real monthly organic traffic, legitimate guest contributions, business citations/directories (foundation), newsworthy press releases, awards/embed badges, and free-tool `"Powered by"` widgets (brand anchor only).
     - *Avoid / High risk*: PBNs, bulk marketplace gigs (Fiverr/GSA/automated blasts), `$40–$60` DR-boost `302` gigs (reset to zero and risk penalties), and paid unvetted link pools. **Never** point spam links at a money site; do **not** disavow random low-authority scraper spam Google already ignores unless resolving a manual unnatural-links action.
