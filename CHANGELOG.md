@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **DataForSEO + AI competitor keyword-steal pipeline in `muse-seo:content`** (`muse-seo`): extended the Competitor Gap Heist & SERP-Overlap Clustering playbook in `references/content.md` with steps 5-8 — DataForSEO Labs `google/ranked_keywords` peer export (`keyword, URL, position, search volume`, BYO key, `maxCostUsd` cap quoted first), AI-agent weakness triage (weak search-intent matching, thin content, missing subtopics), positions `1-10` rank-window filter, and a brief-to-draft handoff through the onpage gate + 20-Point Editorial Unslop Filter; step 1 now prefers low-DR peers you can realistically outrank. ([#622](https://github.com/harshsinghmp/muse-skills/pull/622))
+
 ### Fixed
 
 - **JS/TS code-snippet parser in `verifyCodeSnippets`** (`muse-updatedocs`, `tests/`): parse fenced JS/TS snippets with `Bun.Transpiler` first (`tsx`/`jsx`) and fall back to comment- and string-stripped brace/paren balancing for incomplete doc fragments — clearing the false positive on `internal-link-graph.mjs` regex literals in `muse-seo/references/onpage.md` (`97/97` valid blocks, `0` errors); added regression tests in `tests/docs-ledger.test.ts`. ([#620](https://github.com/harshsinghmp/muse-skills/pull/620))
