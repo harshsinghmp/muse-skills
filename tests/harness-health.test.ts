@@ -60,6 +60,16 @@ describe("harness retirement detection", () => {
     expect(checkSurfaceSignals(gone, opencode).ok).toBe(false);
   });
 
+  test("keeps hyphenated paths intact when vendors insert <wbr> word-break tags", () => {
+    const cursor = registry.harnesses.find((harness) => harness.id === "cursor") as Harness;
+    const substantial = `<p>${"Documentation about agent configuration. ".repeat(80)}</p>`;
+    // docs.grok.com renders ~/.cursor/commands/ with <wbr> after each segment.
+    const page = `${substantial}<code>~/<wbr/>.<wbr/>cursor/<wbr/>commands/</code>`;
+    const result = checkSurfaceSignals(page, cursor);
+    expect(result.matched).toContain(".cursor/commands");
+    expect(result.ok).toBe(true);
+  });
+
   test("a short or JS-only page is inconclusive, never a surface failure", () => {
     const opencode = registry.harnesses.find((harness) => harness.id === "opencode") as Harness;
     // Login wall / client-rendered shell: nothing to judge from.
