@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-10",
+  "updated": "2026-12-25",
   "skillRoots": {
     "canonical": "~/.agents/skills",
     "project": ".agents/skills",
@@ -35,7 +35,7 @@
         "project": ".claude/commands"
       },
       "skills": ["~/.claude/skills", ".claude/skills"],
-      "docs": "https://continuumcode.ai/guides/claude-code-custom-commands/",
+      "docs": "https://continuumcode.ai/guides/claude-code-slash-commands/",
       "docsSignals": [".claude/commands"]
     },
     {
@@ -60,8 +60,8 @@
         "project": ".cursor/commands"
       },
       "skills": [".agents/skills"],
-      "docs": "https://cursor.com/docs",
-      "docsSignals": ["commands", "command"]
+      "docs": "https://docs.grok.com/build/agents-window/customize-cursor",
+      "docsSignals": [".cursor/commands"]
     },
     {
       "id": "roo",
@@ -92,6 +92,40 @@
       "skills": [".agents/skills"],
       "docs": "https://qwenlm.github.io/qwen-code-docs/en/users/features/commands/",
       "docsSignals": [".qwen/commands"]
+    },
+    {
+      "id": "kilo",
+      "label": "Kilo Code",
+      "status": "active",
+      "invocation": "/",
+      "commands": {
+        "format": "markdown",
+        "extension": ".md",
+        "global": "~/.config/kilo/commands",
+        "project": ".kilo/commands"
+      },
+      "skills": ["~/.agents/skills", ".agents/skills"],
+      "docs": "https://kilo.ai/docs/customize/workflows",
+      "docsSignals": [".kilo/commands", ".config/kilo/commands"],
+      "note": "Current VS Code extension and CLI read Markdown slash commands from .kilo/commands/ (project) and ~/.config/kilo/commands/ (global), named by filename; legacy .kilocode/workflows/ files are migrated on startup, and ~/.agents/skills plus .agents/skills are loaded by default.",
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "factory",
+      "label": "Factory Droid",
+      "status": "active",
+      "invocation": "/",
+      "commands": {
+        "format": "markdown",
+        "extension": ".md",
+        "global": "~/.factory/commands",
+        "project": ".factory/commands"
+      },
+      "skills": ["~/.agents/skills", ".agents/skills"],
+      "docs": "https://docs.factory.com/harness/custom-slash-commands",
+      "docsSignals": [".factory/commands", "~/.factory/commands"],
+      "note": "Droid reads Markdown command files from .factory/commands (workspace) and ~/.factory/commands (personal), named by slugged filename; docs recommend skills for new workflows while existing command files remain supported, and compatibility skills load from ~/.agents/skills and .agents/skills.",
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "copilot",
@@ -173,6 +207,28 @@
       "skills": ["~/.config/agents/skills", "~/.agents/skills", ".agents/skills", "~/.claude/skills", ".claude/skills"],
       "note": "Custom commands were removed in favour of skills; ~/.agents/skills is its second search root.",
       "docs": "https://ampcode.com/docs/customize/skills"
+    },
+    {
+      "id": "hermes",
+      "label": "Hermes Agent",
+      "status": "skills-only",
+      "invocation": "/",
+      "commands": null,
+      "skills": ["~/.hermes/skills", "~/.agents/skills"],
+      "note": "Reads standard SKILL.md files from ~/.hermes/skills/ and derives slash commands from each skill name; scans ~/.agents/skills/ when listed under skills.external_dirs in ~/.hermes/config.yaml.",
+      "docs": "https://hermesagent.com/docs/user-guide/features/skills",
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "openclaw",
+      "label": "OpenClaw",
+      "status": "skills-only",
+      "invocation": "/",
+      "commands": null,
+      "skills": ["~/.agents/skills", ".agents/skills"],
+      "note": "Reads standard SKILL.md files directly from ~/.agents/skills (default state) and <workspace>/.agents/skills; the skill name becomes its slash command.",
+      "docs": "https://docs.openclaw.ai/tools/skills",
+      "reviewedAt": "2026-12-25"
     }
   ]
 }

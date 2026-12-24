@@ -164,7 +164,7 @@ metadata:
 ## ⚡ 4. Stimulate (Why High Standards Matter)
 
 When your pull request respects these standards:
-- **Instant Portability**: Your skill is immediately usable across 80+ agent harnesses (OpenCode, Antigravity, Cursor, Windsurf, Claude Code, Hermes).
+- **Instant Portability**: Your skill is immediately usable across 80+ agent harnesses (OpenCode, Antigravity, Cursor, Windsurf, Claude Code, Hermes, OpenClaw).
 - **Universal Slash Commands**: It automatically compiles into native slash commands (`/<skill>`, `/<skill>:<mode>`) and the `muse` CLI runner.
 - **Autonomous Dispatch**: It gets indexed into `muse-secretary:dispatch`, allowing agents to auto-route tasks to your skill without user prompt engineering.
 - **Zero Regression Churn**: Automated test suites protect your code from being broken by future changes.

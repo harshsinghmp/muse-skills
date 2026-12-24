@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-10",
+  "generatedAt": "2026-12-25",
   "harnesses": {
     "opencode": {
       "matched": [".opencode/commands", "commands/"],
@@ -10,7 +10,7 @@
       "signals": []
     },
     "cursor": {
-      "matched": ["command"],
+      "matched": [".cursor/commands"],
       "signals": []
     },
     "roo": {
@@ -19,6 +19,14 @@
     },
     "qwen": {
       "matched": [".qwen/commands"],
+      "signals": []
+    },
+    "kilo": {
+      "matched": [".kilo/commands", ".config/kilo/commands"],
+      "signals": []
+    },
+    "factory": {
+      "matched": [".factory/commands", "~/.factory/commands"],
       "signals": []
     },
     "copilot": {

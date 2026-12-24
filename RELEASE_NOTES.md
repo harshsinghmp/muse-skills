@@ -1,3 +1,68 @@
+# 🏛️ Muse Skills v10.4.0 — Harness Surface Truth & Coverage: Canonical Docs, Verified Hermes/OpenClaw Skills, and Kilo Code + Factory Droid Commands
+
+> **Minor release: makes every advertised harness surface match current vendor documentation — fixes moved Claude Code and Cursor docs URLs plus `<wbr>` path matching, reconciles Hermes and OpenClaw compatibility claims with verified `skills-only` registry entries and a drift guard, adds verified Kilo Code and Factory Droid active Markdown command surfaces with global/project clean-install coverage, and advances the docs-only `muse-seo` upstream lock.** 1,070 automated tests across 95 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## ✨ Highlights
+
+### 🧭 Canonical Harness Docs & Health Matcher (`harness.json`, `scripts/check-harness-health.ts`, `harness-health.baseline.json`)
+- Moved `claude-code` docs to the canonical `continuumcode.ai/guides/claude-code-slash-commands/` page after the old custom-commands URL redirected, and `cursor` docs to `docs.grok.com/build/agents-window/customize-cursor` after `cursor.com/docs` began redirecting to Grok Build; the Cursor page documents `~/.cursor/commands/` and `.cursor/commands` is confirmed on the same docs site, so `docsSignals` tightened to `[".cursor/commands"]` by @harshsinghmp in #646.
+- Fixed the health scanner to strip `<wbr>` word-break tags before tag stripping so vendor-wrapped paths such as `.cursor/commands` match again, and attached `matched` signals to `regressed` findings so `--update-baseline` can recover a harness instead of dropping its baseline entry; added a `<wbr>` regression test.
+
+### 🤝 Hermes Agent & OpenClaw Compatibility Truth (`harness.json`, `README.md`, `scripts/sync-harness-docs.ts`, `tests/harness-registry.test.ts`)
+- Verified both vendors' current docs and registered them as `skills-only` harnesses, backing the `hermes`/`openclaw` compatibility claims every `SKILL.md` already made: Hermes Agent reads standard `SKILL.md` from `~/.hermes/skills/` and optional `skills.external_dirs` including `~/.agents/skills`; OpenClaw reads `~/.agents/skills/` and `<workspace>/.agents/skills` directly. Both derive slash commands from each skill's `name`, so no separate command files are written by @harshsinghmp in #647.
+- Added a compatibility drift-guard test that fails whenever a `SKILL.md` `compatibility` token has no matching `harness.json` entry (`gemini-cli` aliases registry `gemini`), refreshed the README matrix (`8 active · 5 skills-only · 1 legacy`), and clarified that declared skill roots are not all unconditional direct reads.
+
+### 🧩 Kilo Code & Factory Droid Command Surfaces (`harness.json`, `scripts/clean-install-matrix.ts`, registry and setup E2E tests)
+- Registered two verified active Markdown command harnesses: **Kilo Code** reads `.kilo/commands/` (project) and `~/.config/kilo/commands/` (global) with filename-derived commands; **Factory Droid** reads `.factory/commands` (workspace) and `~/.factory/commands` (personal) with recursively discovered `.md` commands and slugged filenames by @harshsinghmp in #648.
+- Both also load compatibility skills from `~/.agents/skills/` and `.agents/skills/`; docs signals are pinned in `harness-health.baseline.json`, and the README matrix now reports `10 active · 5 skills-only · 1 legacy`.
+- Extended the clean-install matrix, clean-install test, and setup end-to-end suite to seed and verify both harnesses in global and project scope; each scope now proves 4 persisted destinations, and `check:install` exports 471 commands across 19 destinations.
+
+### 🔁 Upstream SEO Lock Refresh & Docs Ledger (`muse-seo/upstream-lock.json`, `.docs-ledger.json`, `llms.txt`)
+- Advanced the reviewed `everyinfra/seo-skills` lock `21ade9ea → 238e7ea6` after confirming the two-commit range is `README.md` catalog counts only (156 → 171 platforms, 1,595 → 1,753 APIs); no upstream prompt text was adopted and `seo-upstream-sync --check-only` reports 0 updates across all six sources by @harshsinghmp in #645.
+- Checkpointed the docs ledger through `DP-0346` (every tracked point complete), added Kilo Code and Factory Droid to the `llms.txt` compatibility line, and recorded `DP-0347` in the v10.4.0 release stamp by @harshsinghmp in #649.
+
+---
+
+## 🛠️ What's Changed
+
+### ✨ Features
+- Register verified Hermes Agent and OpenClaw skill surfaces with a SKILL.md compatibility drift guard by @harshsinghmp in #647
+- Add verified Kilo Code and Factory Droid active Markdown command surfaces with clean-install and setup E2E coverage by @harshsinghmp in #648
+
+### 🐛 Fixes
+- Point Claude Code and Cursor docs at canonical pages, ignore `<wbr>` path breaks, and record matched signals on regressed findings by @harshsinghmp in #646
+
+### ♻️ Changed
+- Advance the reviewed `everyinfra/seo-skills` lock after docs-only review by @harshsinghmp in #645
+
+### 📚 Documentation
+- Checkpoint ledger points DP-0340–DP-0346 and list Kilo Code/Factory Droid in `llms.txt` compatibility by @harshsinghmp in #649
+
+---
+
+## 📊 Verification
+
+| Metric | v10.3.0 | v10.4.0 |
+|:---|:---|:---|
+| Automated Tests | 1,067 | **1,070** |
+| Test Files | 95 | **95** |
+| Slash Commands per Harness | 471 | **471** |
+| Active Harnesses | 8 | **10** |
+| Skills-Only Harnesses | 3 | **5** |
+| Clean-Install Destinations per Scope | 2 | **4** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.3.0...v10.4.0
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
 # 🏛️ Muse Skills v10.3.0 — Clean-Install & Upgrade Trust: Scoped Installs, Truthful Reporting, Copy Guards, and Release Matrix
 
 > **Minor release: makes a green install/doctor result match what is actually on disk — project installs stay in the invoking workspace with no duplicate global copy, global logs count only persisted harness destinations, installer license and skill-count copy is drift-guarded, and release preflight now proves clean global and project installs.** 1,067 automated tests across 95 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.

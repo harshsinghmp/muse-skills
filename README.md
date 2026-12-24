@@ -7,10 +7,10 @@
 **Production-grade skills for AI coding agents. Turn any coding assistant into an autonomous senior engineering team and full-service digital agency with persistent context, automated verification gates, and zero external dependencies.**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=for-the-badge)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-10.3.0-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
+[![Version](https://img.shields.io/badge/Version-10.4.0-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
 [![Skills Count](https://img.shields.io/badge/Skills-46%20Available-purple.svg?style=for-the-badge)](#-complete-skill-catalog)
 [![Tests Passing](https://img.shields.io/badge/Tests-CI%20Green%20Required-brightgreen.svg?style=for-the-badge)](.github/workflows/ci.yml)
-[![Runtime Compatibility](https://img.shields.io/badge/Compatible%20With-OpenCode%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Hermes-orange.svg?style=for-the-badge)](#-runtime-compatibility)
+[![Runtime Compatibility](https://img.shields.io/badge/Compatible%20With-OpenCode%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Hermes%20%7C%20OpenClaw-orange.svg?style=for-the-badge)](#-runtime-compatibility)
 
 </div>
 
@@ -19,7 +19,7 @@
 npx skills add harshsinghmp/muse-skills
 
 # 🚀 Option B: Instant Remote Setup (46 Skills + 471 Slash Commands Per Harness — No Clone Needed)
-curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v10.3.0/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v10.4.0/scripts/install.sh | bash
 
 # 🛠️ Option C: Manual Setup (From Source)
 git clone https://github.com/harshsinghmp/muse-skills.git && cd muse-skills && bun run setup
@@ -305,15 +305,23 @@ Export native slash commands into every detected agent harness — each one in t
 | Cursor | ✅ active | `.cursor/commands` | — | `.md` (markdown) |
 | Roo Code | ✅ active | `.roo/commands` | `~/.roo/commands` | `.md` (markdown) |
 | Qwen Code | ✅ active | `.qwen/commands` | `~/.qwen/commands` | `.md` (markdown) |
+| Kilo Code | ✅ active | `.kilo/commands` | `~/.config/kilo/commands` | `.md` (markdown) |
+| Factory Droid | ✅ active | `.factory/commands` | `~/.factory/commands` | `.md` (markdown) |
 | GitHub Copilot | ✅ active | `.github/prompts` | — | `.prompt.md` (copilot) |
 | Continue | ✅ active | `.continue/prompts` | `~/.continue/prompts` | `.prompt` (continue) |
 | Windsurf | ✅ active | `.windsurf/workflows` | — | `.md` (workflow) |
 | Gemini CLI | ⚠️ legacy | `.gemini/commands` | `~/.gemini/commands` | `.toml` (toml) |
 | Antigravity | 🧩 skills-only | — | — | `SKILL.md` only |
 | Amp | 🧩 skills-only | — | — | `SKILL.md` only |
+| Hermes Agent | 🧩 skills-only | — | — | `SKILL.md` only |
+| OpenClaw | 🧩 skills-only | — | — | `SKILL.md` only |
 
-**8 active · 3 skills-only · 1 legacy.** Skill roots read directly by these harnesses: `~/.agents/skills`, `.agents/skills`, `~/.claude/skills`, `.claude/skills`, `~/.config/agents/skills`.
+**10 active · 5 skills-only · 1 legacy.** Skill roots declared by these harnesses: `~/.agents/skills`, `.agents/skills`, `~/.claude/skills`, `.claude/skills`, `~/.config/agents/skills`, `~/.hermes/skills`.
 <!-- harness-matrix:end -->
+
+Hermes Agent reads `~/.hermes/skills/` directly and also scans `~/.agents/skills/` when it is listed under `skills.external_dirs` in `~/.hermes/config.yaml`; OpenClaw reads `~/.agents/skills/` and `<workspace>/.agents/skills` directly. Both load standard `SKILL.md` files and derive slash commands from each skill's `name`, so no separate command files are exported for them.
+
+Kilo Code reads Markdown slash commands from `.kilo/commands/` (project) and `~/.config/kilo/commands/` (global), and Factory Droid reads `.factory/commands` (workspace) and `~/.factory/commands` (personal); both also load skills from `~/.agents/skills/` and `.agents/skills/`.
 
 ### Router Quality (measured, including the unflattering part)
 

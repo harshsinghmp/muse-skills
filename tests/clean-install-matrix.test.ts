@@ -16,7 +16,7 @@ describe("clean-install matrix", () => {
       expect(entry.ok).toBe(true);
       expect(entry.version).toBe(`v${pkg.version}`);
       expect(entry.skills).toBeGreaterThanOrEqual(45);
-      expect(entry.destinations).toHaveLength(2);
+      expect(entry.destinations).toHaveLength(4);
     }
   }, 120_000);
 
