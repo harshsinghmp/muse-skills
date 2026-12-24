@@ -69,12 +69,16 @@ Content plan: keyword universe with intent and difficulty, topic clusters mapped
   - *Established money/client site*: max `~1` targeted post/day (`~10–30/mo`), manually edited, matching historical cadence.
   - *Partner / third-party host*: strictly match host's historic daily cadence.
   - *Warning*: mass AI blasts (`100–1,000+` posts/month on a money site) spike temporarily then trigger sitewide classifiers; never point burner/spam sites at a money site. Prompt your configured frontier model directly with real competitor outlines and primary evidence (skip autoblogging/wrapper SaaS).
-- **Competitor Gap Heist & SERP-Overlap Clustering**:
-  1. List 5–10 true organic peers (exclude `reddit.com`, `youtube.com`, `quora.com`, `wikipedia.org`, `medium.com`, `linkedin.com`; keep `keywords_common >= 50`, `keywords_competitor >= 200` when tool data is available).
+- **Competitor Gap Heist & SERP-Overlap Clustering** (full keyword-steal loop):
+  1. List 5–10 true organic peers, preferring low-DR ones you can realistically outrank (exclude `reddit.com`, `youtube.com`, `quora.com`, `wikipedia.org`, `medium.com`, `linkedin.com`; keep `keywords_common >= 50`, `keywords_competitor >= 200` when tool data is available).
   2. Grep your repo/sitemap before writing so existing unranked URLs go to **Refresh** instead of creating cannibals. Prioritize gaps with:
      `Score = (Estimated Traffic Value × Peers Ranking) ÷ (1 + Median Referring Domains ÷ 10)`
   3. **KD ceilings** (directional, when difficulty data exists): DR `< 10` → `KD <= 30` · small niche → `KD <= 20` · DR `50–65` → `KD <= 50` · DR `70+` → target Questions & formula keywords (`X calculator`, `X template`, `X vs Y`).
   4. **SERP-overlap clustering**: compare top-10 URLs for two keywords — **`3+` shared URLs = 1 page**, **`2` = inspect dominant format**, **`< 2` = separate pages**.
+  5. **Pull peer ranking keywords**: export `keyword, URL, position, search volume` per peer via DataForSEO Labs `google/ranked_keywords` (BYO key, metered — quote the `maxCostUsd` cap first) or any equivalent rank-tracker export, then merge the 5–10 peer sheets into one dataset.
+  6. **AI weakness triage**: feed the merged export to an AI agent and have it flag every keyword where the ranking page shows weak search-intent matching, thin content, or missing subtopics the query deserves — those are the stealable slots.
+  7. **Rank-window filter**: keep only keywords where a peer holds positions `1–10` (proven winnable traffic); park anything below position `10` as a long-term play.
+  8. **Outbuild them**: brief the better, more targeted piece per surviving keyword (`content` blog mode drafts it), then pass the draft through the onpage gate + 20-Point Editorial Unslop Filter before publish.
 - **Editorial CRO Editing SOP**:
   - Royalty-free visuals only (never scrape search-engine images; never alter official marketplace listing images).
   - Fact-check every pick and verify your highest-converting accurate offer leads cleanly.

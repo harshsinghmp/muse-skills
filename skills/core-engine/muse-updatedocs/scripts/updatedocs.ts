@@ -1431,22 +1431,40 @@ export function verifyCodeSnippets(targetDir: string): { tested: number; valid: 
           });
         }
       } else {
-        // Basic syntax check for JS/TS: ensure braces & parentheses balance
-        const openBraces = (code.match(/\{/g) || []).length;
-        const closeBraces = (code.match(/\}/g) || []).length;
-        const openParens = (code.match(/\(/g) || []).length;
-        const closeParens = (code.match(/\)/g) || []).length;
-
-        if (openBraces !== closeBraces || openParens !== closeParens) {
-          errors.push({
-            file: relative(targetDir, file),
-            language: lang,
-            code: code.slice(0, 80),
-            valid: false,
-            error: `Unbalanced syntax: braces ({: ${openBraces}, }: ${closeBraces}), parens ((: ${openParens}, ): ${closeParens})`,
-          });
-        } else {
+        // Parse real JS/TS syntax with Bun.Transpiler first so regex literals,
+        // template strings, and comments never cause false-positive imbalances.
+        const loader = lang === "ts" || lang === "typescript" ? "tsx" : "jsx";
+        let parsed = false;
+        try {
+          new Bun.Transpiler({ loader }).transformSync(code.trimStart());
+          parsed = true;
+        } catch {
+          // Incomplete doc fragments (e.g., ellipses) fall back to balance check.
+        }
+        if (parsed) {
           valid++;
+        } else {
+          // Strip comments and quoted strings before fallback balance counting.
+          const stripped = code
+            .replace(/\/\*[\s\S]*?\*\//g, "")
+            .replace(/\/\/[^\n]*/g, "")
+            .replace(/'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"/g, "");
+          const openBraces = (stripped.match(/\{/g) || []).length;
+          const closeBraces = (stripped.match(/\}/g) || []).length;
+          const openParens = (stripped.match(/\(/g) || []).length;
+          const closeParens = (stripped.match(/\)/g) || []).length;
+
+          if (openBraces !== closeBraces || openParens !== closeParens) {
+            errors.push({
+              file: relative(targetDir, file),
+              language: lang,
+              code: code.slice(0, 80),
+              valid: false,
+              error: `Unbalanced syntax: braces ({: ${openBraces}, }: ${closeBraces}), parens ((: ${openParens}, ): ${closeParens})`,
+            });
+          } else {
+            valid++;
+          }
         }
       }
       match = codeBlockRegex.exec(content);

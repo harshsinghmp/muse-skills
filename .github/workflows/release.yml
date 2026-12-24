@@ -147,7 +147,7 @@ jobs:
           cat checksums.txt
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
           # The curated RELEASE_NOTES.md section is the whole body; generated
           # notes would append a raw PR list and duplicate the compare link.

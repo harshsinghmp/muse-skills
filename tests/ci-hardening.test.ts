@@ -112,6 +112,15 @@ describe("CI and supply-chain hardening (#395)", () => {
     expect((ci.match(/name: Install dependencies/g) ?? []).length).toBe(3);
   });
 
+  test("CI platform smoke is Windows-only", () => {
+    const ci = read(".github/workflows/ci.yml");
+    expect(ci).toContain("platform-smoke:");
+    expect(ci).toContain("runs-on: windows-latest");
+    expect(ci).not.toContain("macos-latest");
+    expect(ci).not.toContain("macOS");
+    expect(read("CONTRIBUTING.md")).not.toContain("macos-latest");
+  });
+
   test("workflows do not cache the Bun binary or swallow setup failures", () => {
     for (const file of workflowFiles(WORKFLOWS)) {
       const content = fs.readFileSync(path.join(WORKFLOWS, file), "utf8");

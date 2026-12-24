@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22",
-  "total": 416,
-  "curated": 196,
+  "generatedAt": "2026-12-24",
+  "total": 415,
+  "curated": 200,
   "nameOnly": [
     "muse-accounts:cashflow",
     "muse-accounts:pricing",
@@ -108,11 +108,6 @@
     "muse-growth:cro",
     "muse-growth:funnels",
     "muse-growth:programmatic-cro",
-    "muse-gtm:audit",
-    "muse-gtm:discovery",
-    "muse-gtm:handover",
-    "muse-gtm:list",
-    "muse-gtm:score",
     "muse-humanize:ast-shield-and-cadence",
     "muse-humanize:verification",
     "muse-incident-response:audit",

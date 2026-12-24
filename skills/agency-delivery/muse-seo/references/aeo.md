@@ -30,6 +30,7 @@ An evidence-cited AEO execution plan inside `.agents/artifacts/aeo/<domain>/` (o
    - Build **20–25 discovery prompts** (expand to 50 for full-funnel sprints) across 6 types: `best`, `persona`, `alternatives`, `vs`, `price`, `howto` — **never naming the target brand**.
    - Maintain an even split between `category` words (industry terms) and `buyer` words (problem description with product jargon banned). The gap between category and buyer visibility is routinely the single largest finding.
    - Add **5 branded prompts** (`b01`–`b05`) kept strictly separate from visibility scores for factual accuracy checking only.
+   - **Generated prompts are hypotheses, not demand data**: treat generated or illustrative prompts as untested examples, never as measured AI demand or search volume. When generating niche prompts from project context, keep exact product, audience, and workflow detail; one cited answer is an observation of that answer, not proof of frequency.
 
 4. **Collect Clean-Room & Real-UI Answers (`--paste-pack`)**:
    - Run `bun skills/agency-delivery/muse-seo/scripts/aeo-workflow.ts --paste-pack <aeoDir>` to emit `paste-pack.md`.
@@ -137,6 +138,7 @@ An evidence-cited AEO execution plan inside `.agents/artifacts/aeo/<domain>/` (o
 
 - [ ] Upstream OpenAEO sync checked (or offline cache noted) with zero harness lock-in and zero paid services required.
 - [ ] Prompt set separates category words vs. buyer words (and excludes branded prompts from visibility scores).
+- [ ] Prompt set is labelled as generated examples/hypotheses, with no observed demand or search-volume claims attached.
 - [ ] Answers collected in clean-room sessions (real UI temporary/incognito chat or isolated temp workspace) with 3-sample variance on top commercial prompts.
 - [ ] Mention vs. Citation vs. Recommendation separated; Response Quality Gate, Question-Only cap, Absolute Rank, Parent-Brand deduplication, and Composite GEO Score anti-inflation rules applied.
 - [ ] 5-label loss triage and `Citation SoV` benchmarked across the 6-platform matrix (`ChatGPT Search`, `Perplexity`, `Google Gemini/AI Overviews`, Copilot, `Claude`, Grok).

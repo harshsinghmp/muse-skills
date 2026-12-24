@@ -1,22 +1,22 @@
 [
   {
     "id": "v6-01",
-    "prompt": "I've got to jump on an incident bridge in ten minutes, right in the middle of this billing refactor — when I come back to this same session I don't want to re-derive what I already ruled out",
+    "prompt": "I've got to jump on an incident bridge in ten minutes, right in the middle of this billing refactor \u2014 when I come back to this same session I don't want to re-derive what I already ruled out",
     "expect": "muse-context-anchor:task-interruption-and-recovery"
   },
   {
     "id": "v6-02",
-    "prompt": "opened this repo on a new laptop after ten days off and there's no handoff doc anywhere — what state was the billing rewrite actually in",
+    "prompt": "opened this repo on a new laptop after ten days off and there's no handoff doc anywhere \u2014 what state was the billing rewrite actually in",
     "expect": "muse-relay:resumption-protocol"
   },
   {
     "id": "v6-03",
-    "prompt": "half the market numbers in this investor deck were pulled last spring and I'm presenting Thursday — flag everything that's gone stale",
+    "prompt": "half the market numbers in this investor deck were pulled last spring and I'm presenting Thursday \u2014 flag everything that's gone stale",
     "expect": "muse-evidence-ledger:staleness-rules"
   },
   {
     "id": "v6-04",
-    "prompt": "eleven tickets are sitting in blocked and I'm fairly sure six of them are the same bug wearing different hats — cluster them",
+    "prompt": "eleven tickets are sitting in blocked and I'm fairly sure six of them are the same bug wearing different hats \u2014 cluster them",
     "expect": "muse-dead-letter:sweep-protocol"
   },
   {
@@ -26,7 +26,7 @@
   },
   {
     "id": "v6-06",
-    "prompt": "before we commit to this roadmap, tear it apart properly — I want the strongest case against it written down, not just a nod and a yes",
+    "prompt": "before we commit to this roadmap, tear it apart properly \u2014 I want the strongest case against it written down, not just a nod and a yes",
     "expect": "muse-secretary:socratic-adversarial-gate"
   },
   {
@@ -41,7 +41,7 @@
   },
   {
     "id": "v6-09",
-    "prompt": "our commit log is half 'fix', half 'wip', and one person writes essays — what convention does this repo actually follow",
+    "prompt": "our commit log is half 'fix', half 'wip', and one person writes essays \u2014 what convention does this repo actually follow",
     "expect": "muse-git:convention-mining"
   },
   {
@@ -51,13 +51,13 @@
   },
   {
     "id": "v6-11",
-    "prompt": "we need a four-email activation drip for new signups, all wired up in Klaviyo — I'll polish the wording afterwards",
+    "prompt": "we need a four-email activation drip for new signups, all wired up in Klaviyo \u2014 I'll polish the wording afterwards",
     "expect": "muse-crm:onboard",
-    "note": "Lifecycle flow setup in the ESP, not email copy craft — a copy request would land in content:email."
+    "note": "Lifecycle flow setup in the ESP, not email copy craft \u2014 a copy request would land in content:email."
   },
   {
     "id": "v6-12",
-    "prompt": "the same card component is styled five different ways across the app — one pass, one version, everything consistent",
+    "prompt": "the same card component is styled five different ways across the app \u2014 one pass, one version, everything consistent",
     "expect": "muse-refactor:sweep"
   },
   {
@@ -67,7 +67,7 @@
   },
   {
     "id": "v6-14",
-    "prompt": "we pulled in six MCP servers from random GitHub repos last month and one of them can shell out — vet them before I use any",
+    "prompt": "we pulled in six MCP servers from random GitHub repos last month and one of them can shell out \u2014 vet them before I use any",
     "expect": "muse-security:mcp-guard"
   },
   {
@@ -82,18 +82,18 @@
   },
   {
     "id": "v6-17",
-    "prompt": "this 2014 PHP site has no docs and the original dev is gone — I need a spec we can actually rebuild from",
+    "prompt": "this 2014 PHP site has no docs and the original dev is gone \u2014 I need a spec we can actually rebuild from",
     "expect": "muse-webdev:spec"
   },
   {
     "id": "v6-18",
-    "prompt": "design signed off on the pricing section but in the browser the columns collapse on tablet and the CTA jumps — the spacing is nothing like the file",
+    "prompt": "design signed off on the pricing section but in the browser the columns collapse on tablet and the CTA jumps \u2014 the spacing is nothing like the file",
     "expect": "muse-webdev:frontend",
-    "note": "Implementation bug in the browser, not a design decision — the fix lives in code."
+    "note": "Implementation bug in the browser, not a design decision \u2014 the fix lives in code."
   },
   {
     "id": "v6-19",
-    "prompt": "our semantic search over 40k support articles gets dumber every month — once it passed a million chunks the results are mush",
+    "prompt": "our semantic search over 40k support articles gets dumber every month \u2014 once it passed a million chunks the results are mush",
     "expect": "muse-database:vector-search"
   },
   {
@@ -108,7 +108,7 @@
   },
   {
     "id": "v6-22",
-    "prompt": "customers churn at month three like clockwork no matter what we ship — I want an actual retention strategy, not another check-in email",
+    "prompt": "customers churn at month three like clockwork no matter what we ship \u2014 I want an actual retention strategy, not another check-in email",
     "expect": "muse-growth:retention",
     "note": "Churn strategy and retention modelling sit in growth; the post-delivery follow-up loop is retain."
   },
@@ -119,13 +119,13 @@
   },
   {
     "id": "v6-24",
-    "prompt": "the client's board wants the launch plan for the new product line — sequence, dates, and what we do if week one flops",
+    "prompt": "the client's board wants the launch plan for the new product line \u2014 sequence, dates, and what we do if week one flops",
     "expect": "muse-growth:launch",
     "note": "Launch strategy and contingency planning, not a formatted ops document."
   },
   {
     "id": "v6-25",
-    "prompt": "we have competitor × city data for 2,100 combinations and nowhere to put it — I want a page per combination",
+    "prompt": "we have competitor \u00d7 city data for 2,100 combinations and nowhere to put it \u2014 I want a page per combination",
     "expect": "muse-seo:programmatic"
   },
   {
@@ -135,7 +135,7 @@
   },
   {
     "id": "v6-27",
-    "prompt": "our X account has 200 followers and posts into the void — I want a path from here to monetisation",
+    "prompt": "our X account has 200 followers and posts into the void \u2014 I want a path from here to monetisation",
     "expect": "muse-smm:x"
   },
   {
@@ -150,19 +150,19 @@
   },
   {
     "id": "v6-30",
-    "prompt": "job shipped five weeks ago and we've gone completely silent — I want to check in without it reading like a disguised sales email",
+    "prompt": "job shipped five weeks ago and we've gone completely silent \u2014 I want to check in without it reading like a disguised sales email",
     "expect": "muse-retain:check-in",
     "note": "Post-delivery retention touch, not a status report on live work."
   },
   {
     "id": "v6-31",
-    "prompt": "strip the AI cadence out of this draft — do not touch a single fact, quote or number, just make it sound like a person wrote it",
+    "prompt": "strip the AI cadence out of this draft \u2014 do not touch a single fact, quote or number, just make it sound like a person wrote it",
     "expect": "muse-humanize:ast-shield-and-cadence",
     "note": "Editorial de-AI pass with facts locked; drafting new copy would be content."
   },
   {
     "id": "v6-32",
-    "prompt": "screenshot of a competitor's dashboard attached — I want their colour and spacing scale in a form I can hand to the devs",
+    "prompt": "screenshot of a competitor's dashboard attached \u2014 I want their colour and spacing scale in a form I can hand to the devs",
     "expect": "muse-design:scope"
   },
   {
@@ -183,26 +183,26 @@
   {
     "id": "v6-36",
     "prompt": "our buyers are engineers who read changelogs, but every email we send is pitched at a VP of Operations",
-    "expect": "muse-gtm:dev-to-buyer"
+    "expect": "muse-sales-enablement:playbook"
   },
   {
     "id": "v6-37",
-    "prompt": "we're about to sign this prospect and something feels off about the founder's background — I want it checked properly, not vibes",
+    "prompt": "we're about to sign this prospect and something feels off about the founder's background \u2014 I want it checked properly, not vibes",
     "expect": "muse-research:entity-dossier"
   },
   {
     "id": "v6-38",
-    "prompt": "the client's new sales hire has never demoed the product — she needs something she can run a whole conversation from, not a slide deck",
+    "prompt": "the client's new sales hire has never demoed the product \u2014 she needs something she can run a whole conversation from, not a slide deck",
     "expect": "muse-sales-enablement:playbook"
   },
   {
     "id": "v6-39",
-    "prompt": "we ship Thursday. I want to see what happens if the database disappears mid-checkout — do we lose orders",
+    "prompt": "we ship Thursday. I want to see what happens if the database disappears mid-checkout \u2014 do we lose orders",
     "expect": "muse-qa-launch:chaos"
   },
   {
     "id": "v6-40",
-    "prompt": "client replied to the timeline with 'a few small tweaks' and it's actually two extra pages — I need to know whether we push back and what we say to them",
+    "prompt": "client replied to the timeline with 'a few small tweaks' and it's actually two extra pages \u2014 I need to know whether we push back and what we say to them",
     "expect": "muse-client-comms:change",
     "note": "Client-facing scope triage and response; the contract instrument itself is ops."
   }

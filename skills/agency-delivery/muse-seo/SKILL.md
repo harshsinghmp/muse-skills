@@ -94,7 +94,7 @@ No baseline → gather it first. Proposing changes without one is guessing.
 
 ### Revenue-first ranking & triage doctrine
 
-Never open an audit with a vanity score out of 100. Open with a single blunt verdict sentence naming the exact revenue bottleneck, then work strictly top-down: **`FATAL → REVENUE → COMPOUNDING → FLUFF`** (details and 10-row pass/fail scorecard in [references/audit.md](references/audit.md)). Never spend cycles on alt text, meta-description character policing, or `<30`-word wording tweaks while a `FATAL` or `REVENUE` blocker remains.
+Never open an audit with a vanity score out of 100. Open with a blunt two-sentence verdict: first name the revenue bottleneck and the change to make, then give the deciding observation separately (keep supporting figures in Facts or the plan). Then work strictly top-down: **`FATAL → REVENUE → COMPOUNDING → FLUFF`** (details and 10-row pass/fail scorecard in [references/audit.md](references/audit.md)). Never spend cycles on alt text, meta-description character policing, or `<30`-word wording tweaks while a `FATAL` or `REVENUE` blocker remains.
 
 ### Asset-type routing
 

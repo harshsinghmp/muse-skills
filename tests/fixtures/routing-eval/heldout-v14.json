@@ -172,7 +172,7 @@
   {
     "id": "v14-35",
     "prompt": "we have two hundred accounts; write the first touch that gets a reply",
-    "expect": "muse-gtm:outreach"
+    "expect": "muse-growth:cold"
   },
   {
     "id": "v14-36",

@@ -71,6 +71,19 @@ A launch plan: pre-launch/warm-up, launch-day, and post-launch phases with chann
 ## Routing
 
 - Extended adversarial review → secretary socratic-gate mode; asset production → content/design modes.
+- Google Tag Manager/container implementation → `gtm`; tag-level conversion/click-ID plumbing → `gtm:conversions`.
+- Customer discovery/validation → `research:user-research`; cold outreach launch sequence → `growth:cold`.
+
+## Launch-readiness & anti-puffery audit
+
+Run before launch or when auditing launch assets:
+
+1. **Infrastructure readiness:** landing page live/responsive/matches approved design; pricing page and payment flow tested end-to-end; welcome → nurture → convert email sequence wired and deliverability tested; social profiles and GitHub repo updated; analytics events verified (`analytics:audit`; GTM implementation via `gtm`); SEO fundamentals checked (`seo:audit`).
+2. **Developer quickstart / Time-to-First-Value (TTFV):** single install or clone command above the fold on homepage and README; clean-terminal quickstart reaches working local execution in **under 15 minutes**; copy-paste snippets use real syntax; prerequisites (Node version, package managers, API keys) are documented before step 1.
+3. **Anti-puffery / credibility gate:** zero unprovable superlatives ("powerful", "seamless", "next-gen", "revolutionary", "best-in-class") replaced with concrete metrics; value proposition states a quantified delta (e.g. "cut deploy time from 45 min to 6 min"); the user is the hero and the product the tool/advisor; strip em-dash cadence from developer copy where it reads robotic.
+4. **Evidence gate:** every claim in `.agents/context/product.md` is tagged `[validated]` or `[assumption]`; load-bearing `[assumption]` items route to `research:user-research` (TAB discovery) before they appear in public copy.
+5. **Severity & routing:** broken payment flow → block launch (`qa-launch`); landing page not live → `webdev`; TTFV > 15 min → `webdev`/`new-project`; puffery → `content:copy`/`humanize`; email sequence not wired → `content`/`crm:deliverability`; analytics events not firing → `analytics:audit`/`gtm:debug`; untagged product claims → `research:user-research`; incomplete checklist → `secretary` approval gate.
+6. **Output:** `.agents/artifacts/audit-gtm-<ts>.md` or launch audit artifact with a findings table, severity action class, owner, and evidence.
 
 ## Sources
 

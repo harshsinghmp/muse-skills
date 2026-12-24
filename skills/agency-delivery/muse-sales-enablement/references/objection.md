@@ -30,6 +30,17 @@ An objection handbook: per objection — the buyer's real concern, an honest ans
 
 - Pricing objections → `growth` (pricing mode).
 - Competitor objections → `growth` (competitor mode) / `research`.
+- Cold reply classification, objection logging, and cadence stop rules → `growth:cold`.
+- Pricing packaging → `growth:pricing`; technical proof/security sheet → `research` / `webdev`.
+
+## Technical-sales stall counters (adapt to the buyer's real language)
+
+| Objection | Underlying concern | Honest counter frame |
+| :--- | :--- | :--- |
+| "We can build this ourselves in a weekend." | Ongoing maintenance and edge-case burden | "You could prototype it in a weekend. Most teams switch when senior engineers spend ~15 hours/month on upstream API breaks and edge cases instead of core product. What is your team's current backlog priority?" |
+| "Let me think about it / send me an email." | Pain not urgent enough, or evaluation path unclear | "Usually that means either it isn't top-3 right now or something didn't fit. Which is it for your team?" Then agree on a concrete trigger/date or disqualify. |
+| "Isn't this just an AI wrapper?" | Fear of model upgrades making it obsolete | Show the defensible layer: workflow state/system of record, proprietary data/evals, deterministic guardrails, integration depth — not prompt wording. |
+| "Your price is too high." | Price not tied to quantified value/risk | Ask "compared to what benchmark?" Then show the math for hours saved, risk reduced, or engineering capacity bought back; do not discount before establishing value. |
 
 ## Sources
 

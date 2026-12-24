@@ -29,7 +29,7 @@ A single timed offer — referral ask or repurchase/renewal proposal — sent af
 
 - Won offer → `ops` win/sow mode (signed SOW + deposit motion).
 - Pricing the renewal → `growth` pricing mode.
-- Outreach wording at scale → `gtm` outreach mode.
+- Partner/customer outreach wording at scale → `growth:cold`; final copy polish → `content:copy`.
 
 ## Sources
 

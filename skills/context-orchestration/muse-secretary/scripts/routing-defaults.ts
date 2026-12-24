@@ -72,7 +72,7 @@ export const DEFAULT_MODE: Record<string, string> = {
   "muse-gauntlet-loop": "gauntlet-protocol",
   "muse-git": "branching-and-release-matrix",
   "muse-growth": "positioning",
-  "muse-gtm": "outreach",
+  "muse-gtm": "setup",
   "muse-humanize": "style-guide",
   "muse-incident-response": "triage",
   "muse-mobile": "cross",

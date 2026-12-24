@@ -10,7 +10,7 @@ Intake rule: copy this template to `.agents/product-marketing.md` at intake, the
 
 ## 2. Ideal customer profile
 
-- Firmographics, titles, triggers. Single source of truth; `gtm` research/score must not redefine without updating here.
+- Firmographics, titles, triggers. Single source of truth; `growth:cold` research/score must not redefine without updating here.
 
 ## 3. Jobs-to-be-done + four forces
 

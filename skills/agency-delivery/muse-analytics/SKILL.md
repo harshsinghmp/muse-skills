@@ -1,7 +1,7 @@
 ---
 name: muse-analytics
 aliases: ["data-analytics", "measurement", "tracking", "dashboards", "attribution", "cro", "reporting", "events", "event-collector", "analytics"]
-description: "Full data and analytics department: measurement tracking, dashboards, marketing attribution, performance reporting, conversion-rate optimization, server-side event ingestion, and multi-touch Shapley attribution graphs — routed through eight modes. Use when asked to set up analytics or event tracking, build a KPI dashboard, work out which channel drives conversions, calculate game theory Shapley attribution, report on marketing performance, run a CRO audit, or ingest server-side events. Not for ad platform management (paidads) or content performance alone (smm analytics)."
+description: "Full data and analytics department: measurement tracking, dashboards, marketing attribution, performance reporting, conversion-rate optimization, server-side event ingestion, and multi-touch Shapley attribution graphs — routed through eight modes. Use when asked to set up analytics or event tracking, build a KPI dashboard, work out which channel drives conversions, calculate game theory Shapley attribution, report on marketing performance, run a CRO audit, or ingest server-side events. Not for ad platform management (paidads), Google Tag Manager implementation/tag plumbing (gtm), or content performance alone (smm analytics)."
 argument-hint: "[tracking|dashboards|attribution|reporting|cro|events|attribution-graph|audit]"
 user-invocable: true
 version: 2.0.0
@@ -13,15 +13,15 @@ metadata:
   category: agency-delivery
   priority: 30
   aliases: ["data-analytics", "measurement", "tracking", "dashboards", "attribution", "cro", "reporting", "utm-sanitizer", "utm-builder", "analytics"]
-  suggested_skills: ["muse-seo", "muse-paidads", "muse-webdev", "muse-growth"]
+  suggested_skills: ["muse-seo", "muse-paidads", "muse-webdev", "muse-growth", "muse-gtm"]
   hermes:
     tags: ["analytics", "tracking", "ga4", "events", "dashboards", "kpis", "attribution", "reporting", "cro", "experimentation", "ab-testing", "funnels", "conversion", "utm", "utm-sanitizer"]
-    related_skills: ["muse-seo", "muse-paidads", "muse-webdev", "muse-growth"]
-    suggested_skills: ["muse-seo", "muse-paidads", "muse-webdev", "muse-growth"]
+    related_skills: ["muse-seo", "muse-paidads", "muse-webdev", "muse-growth", "muse-gtm"]
+    suggested_skills: ["muse-seo", "muse-paidads", "muse-webdev", "muse-growth", "muse-gtm"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
     category: agency-delivery
-    suggested_skills: ["muse-seo", "muse-paidads", "muse-webdev", "muse-growth"]
+    suggested_skills: ["muse-seo", "muse-paidads", "muse-webdev", "muse-growth", "muse-gtm"]
     primary_triggers: ["set up analytics", "event tracking", "build a dashboard", "attribution", "marketing report", "increase conversions", "cro audit", "kpi dashboard", "utm sanitizer", "utm tag normalizer", "campaign link builder"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
@@ -39,7 +39,7 @@ Every invocation resolves to exactly **one** mode. Match the request, then load 
 
 | Mode | Trigger phrases | Behavior | Reference |
 |:---|:---|:---|:---|
-| **tracking** | "set up tracking", "GA4 events", "GTM", "event tracking", "tag setup", "dream funnel", "developer funnel", "telemetry", "utm tags" | Event/tag plan, DREAM developer adoption telemetry, UTM parameter sanitizer, and live verification | [references/tracking.md](references/tracking.md) |
+| **tracking** | "set up tracking", "GA4 events", "measurement plan", "event taxonomy", "event tracking", "dream funnel", "developer funnel", "telemetry", "utm tags" | Event/tag plan, DREAM developer adoption telemetry, UTM parameter sanitizer, and live verification | [references/tracking.md](references/tracking.md) |
 | **dashboards** | "build a dashboard", "looker studio", "kpi dashboard", "reporting view", "ndr", "net developer retention", "developer metrics" | KPI and Net Developer Retention (NDR) dashboards built for a decision-making audience | [references/dashboards.md](references/dashboards.md) |
 | **attribution** | "attribution", "which channel converts", "marketing mix", "hero channel" | Multi-touch attribution and channel contribution analysis | [references/attribution.md](references/attribution.md) |
 | **reporting** | "marketing report", "monthly report", "performance report", "client report" | Recurring performance reports that end in decisions | [references/reporting.md](references/reporting.md) |
@@ -54,7 +54,7 @@ Only the resolved mode's reference is loaded — the rest stay on disk, saving t
 
 ## When to Use
 
-- Designing or auditing event/tag tracking (GA4, GTM, product events).
+- Designing measurement plans, event taxonomies, and analytics audits (GA4, product events).
 - Building KPI dashboards for a client or marketing team.
 - Understanding which channels and touchpoints drive conversions.
 - Producing recurring performance reports.
@@ -63,6 +63,7 @@ Only the resolved mode's reference is loaded — the rest stay on disk, saving t
 ### Anti-Triggers
 
 - Managing paid campaigns and budgets → `paidads`.
+- Google Tag Manager container, dataLayer, server-side tagging, consent mode, conversion/click-ID plumbing, or tag debugging → `gtm`.
 - Keyword and indexation work → `seo`.
 - Building the pages/funnels themselves → `webdev` or `design`.
 - Social-only performance → `smm` (analytics mode).
@@ -92,7 +93,8 @@ Order: tracking → attribution → reporting → dashboards → cro. Instrument
 
 ### Suite contracts
 
-- Tag implementation in page code → `webdev` (frontend mode).
+- Tag manager/container implementation, dataLayer pushes, consent gating, and conversion/click-ID plumbing → `gtm`.
+- Application event ingestion code and server-side payloads → `analytics:events` + `webdev`.
 - Channel definitions and spend → `paidads`.
 - Experiment page variants → `design` / `webdev`.
 

@@ -177,7 +177,7 @@
   {
     "id": "v11-36",
     "prompt": "we think we know the buyer; test the problem with ten interviews before the deck",
-    "expect": "muse-gtm:discovery"
+    "expect": "muse-research:user-research"
   },
   {
     "id": "v11-37",

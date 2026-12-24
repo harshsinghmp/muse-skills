@@ -73,4 +73,4 @@ A structured Social Intelligence Dossier containing audience sentiment, viral ho
 
 - Social content scheduling and multi-channel publishing → `smm` (postiz or calendar mode).
 - Sales copywriting and landing page transformation → `content` / `growth`.
-- Product feature positioning and Go-To-Market strategy → `gtm`.
+- Product feature positioning and Go-To-Market strategy → `growth` (positioning/launch).

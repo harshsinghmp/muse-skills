@@ -2503,11 +2503,11 @@
         "Content freshness audit: Identify stale content needing update",
         "Blunt Verdict, Triage Tiers & Master 10-Row Scorecard",
         "Never open an audit with a vanity score out of 100.",
-        "Open with a single blunt verdict sentence naming the exact revenue bottleneck and the…",
-        "Work strictly top-down (FATAL → REVENUE → COMPOUNDING → FLUFF).",
-        "Do not burn cycles on alt text, meta-description character policing, or <30-word wording…"
+        "Open with a two-sentence blunt verdict: first name the revenue bottleneck and the change…",
+        "Keep supporting figures in Facts or the plan.",
+        "Work strictly top-down (FATAL → REVENUE → COMPOUNDING → FLUFF)."
       ],
-      "text": "- **SERP audit**: On-page, off-page, technical SEO health - **Content freshness audit**: Identify stale content needing update **Standing rules**: - **Never open an audit with a vanity score out of 100.** Open with a single blunt verdict sentence naming the exact revenue bottleneck and the deciding number. - **Work strictly top-down (`FATAL → REVENUE → COMPOUNDING → FLUFF`)**. Do not burn cycles on alt text, meta-des"
+      "text": "- **SERP audit**: On-page, off-page, technical SEO health - **Content freshness audit**: Identify stale content needing update **Standing rules**: - **Never open an audit with a vanity score out of 100.** Open with a two-sentence blunt verdict: first name the revenue bottleneck and the change to make, then give the observation that decides it. Keep supporting figures in Facts or the plan. - **Work strictly top-down ("
     },
     "content": {
       "heading": "content — Content strategy: keyword universe, topic clusters, briefs handed to content.",
@@ -3584,7 +3584,7 @@
       "text": "- Audience (client, exec, team) and their questions - KPIs, targets, and prior-period baselines - Data sources and reporting cadence - Format (deck, doc, dashboard link) - Default stack: Looker Studio for the recurring view; else any scheduled report format on available sources. A performance report: headline result vs target, KPI scorecard with trend, wins and misses with causes, channel/pillar breakdown, and a prio"
     },
     "tracking": {
-      "heading": "tracking — Tracking: a decision-driven event plan, implemented and verified live.",
+      "heading": "tracking — Tracking: a decision-driven event plan, specced and verified live.",
       "anchors": [
         "Intake",
         "Questions the data must answer and their decisions",
@@ -4165,6 +4165,20 @@
       ],
       "text": "- **Experiment audit**: Verify growth experiments have clear hypotheses, end dates, and recorded results - **Channel audit**: Check each growth channel has documented strategy + ROI - [ ] Each active experiment has a documented hypothesis - [ ] Experiments have end dates (no open-ended \"let's see\") - [ ] Results recorded (win/loss/neutral) with data > [ ] Each growth channel has documented strategy and target metric "
     },
+    "cold": {
+      "heading": "cold — Cold outreach: one playbook from target list to booked conversation.",
+      "anchors": [
+        "> Scope: the single integrated playbook for growing a customer base through cold outreach:…",
+        "Generic craft stays in its owning skill and is referenced here at the step where it…",
+        "Intake",
+        "Ground truth: read ./.agents/context/product.md, ./.agents/context/roadmap.md, and the…",
+        "Offer, segment, and outbound goal (replies, meetings, pipeline) — default: infer the…",
+        "List or source material and current lifecycle stage — default: build a fresh segment list…",
+        "Sending identity, domains, and warm-up state — default: assume a separate cold domain with…",
+        "Sales owner / handover destination — default: unassigned sales queue, packet as a markdown…"
+      ],
+      "text": "> **Scope:** the single integrated playbook for growing a customer base through cold outreach: prospecting, list building and lead scoring, cold email and LinkedIn copy, follow-up sequences, deliverability and sending operations, reply handling, sales handover, and cold-outreach experiments. Generic craft stays in its owning skill and is referenced here at the step where it applies — this mode owns the sequence, the "
+    },
     "community": {
       "heading": "community — Community Architecture, Member Lifecycle & Engagement Loops",
       "anchors": [
@@ -4620,130 +4634,102 @@
   },
   "muse-gtm": {
     "audit": {
-      "heading": "audit — gtm audit mode",
+      "heading": "audit — GTM container audit: inventory, duplicate fires, consent, and hygiene",
       "anchors": [
-        "When to Use",
-        "Launch-readiness audit: Verify all GTM assets present, channels wired, pricing/payments…",
-        "Messaging & anti-puffery audit: Eliminate marketing fluff, enforce provable metrics, and…",
-        "Developer quickstart audit: Audit time-to-first-value (< 15 min), install ergonomics, and…",
-        "Evidence validation gate: Verify all claims in ./.agents/context/product.md are tagged…",
-        "Checklist",
-        "[ ] Landing page live, responsive, and matches approved design.",
-        "[ ] Pricing page and payment integration tested end-to-end."
-      ],
-      "text": "- **Launch-readiness audit**: Verify all GTM assets present, channels wired, pricing/payments flow works. - **Messaging & anti-puffery audit**: Eliminate marketing fluff, enforce provable metrics, and verify consistency across all surfaces. - **Developer quickstart audit**: Audit time-to-first-value (< 15 min), install ergonomics, and code snippets. - **Evidence validation gate**: Verify all claims in `./.agents/cont"
-    },
-    "dev-to-buyer": {
-      "heading": "dev-to-buyer — Developer champion enablement & enterprise conversion",
-      "anchors": [
-        "> Turn bottom-up developer love, open-source adoption, and free-tier usage into paid…",
-        "Arms the internal developer champion with executive ROI, compliance, and business packets…",
         "Intake",
-        "Target account with existing developer adoption (free-tier accounts, GitHub stars, active…",
-        "Identified Champion (staff engineer, tech lead, DevOps practitioner using the tool).",
-        "Identified Economic Buyer (VP Engineering, CTO, Head of Infrastructure, CISO).",
-        "Pricing tiers and enterprise governance differentiators (SSO, audit logs, SLAs, dedicated…",
-        "Deliverable"
-      ],
-      "text": "> Turn bottom-up developer love, open-source adoption, and free-tier usage into paid enterprise contracts. Arms the internal developer champion with executive ROI, compliance, and business packets to close the economic buyer. --- - Target account with existing developer adoption (free-tier accounts, GitHub stars, active CLI users, community members). - Identified Champion (staff engineer, tech lead, DevOps practition"
-    },
-    "discovery": {
-      "heading": "discovery — Developer customer discovery via Technical Advisory Board (TAB)",
-      "anchors": [
-        "> Validates ICP, core problem, and status quo through structured technical advisory…",
-        "Turns [assumption] tags into [validated] facts in .agents/context/product.md.",
-        "Intake",
-        "./.agents/context/product.md: Current ICP, core problem, status quo, and assumptions to…",
-        "Target technical roles to interview (e.g., Staff Engineers, DevOps Leads, Tech Leads,…",
-        "Minimum interview target: 5 non-affiliated technical practitioners (never friends or…",
-        "Default stack: Recorded transcripts, synthesis in…",
-        "Deliverable"
-      ],
-      "text": "> Validates ICP, core problem, and status quo through structured technical advisory interviews without pitching. Turns `[assumption]` tags into `[validated]` facts in `.agents/context/product.md`. --- - `./.agents/context/product.md`: Current ICP, core problem, status quo, and assumptions to test. - Target technical roles to interview (e.g., Staff Engineers, DevOps Leads, Tech Leads, Engineering Directors). - Minimum"
-    },
-    "founder-sales": {
-      "heading": "founder-sales — Founder-led technical sales & objection handling",
-      "anchors": [
-        "> Coach and execute technical sales conversations: discovery qualification, pain-specific…",
-        "Intake",
-        "Target lead / prospect attending a scheduled demo or discovery call.",
-        "./.agents/context/product.md: Pricing tiers, core problem, status quo, and strongest proof…",
-        "Call objective: Qualify fit, demonstrate solution to their specific bottleneck, agree on…",
+        "Container/workspace/version inventory, access list, environments, and publish history.",
+        "Measurement plan, event/conversion spec, and known discrepancies from analytics or…",
+        "Region/consent requirements and server-side architecture (if any).",
         "Deliverable",
-        "30-Minute Call Blueprint: Time-boxed agenda (Diagnosis → Solution Demo → Commercial…",
-        "Objection Response Battlecard: Concrete counters for top developer objections (\"We can…"
+        "A GTM audit report: tag/trigger/variable inventory, duplicate and dead-tag findings,…",
+        "Procedure",
+        "Snapshot the container export and current published version; record users, permissions,…"
       ],
-      "text": "> Coach and execute technical sales conversations: discovery qualification, pain-specific demos, overcoming \"we'll think about it,\" and closing the first 10 paying customers. --- - Target lead / prospect attending a scheduled demo or discovery call. - `./.agents/context/product.md`: Pricing tiers, core problem, status quo, and strongest proof point. - Call objective: Qualify fit, demonstrate solution to their specifi"
+      "text": "- Container/workspace/version inventory, access list, environments, and publish history. - Measurement plan, event/conversion spec, and known discrepancies from `analytics` or `paidads`. - Region/consent requirements and server-side architecture (if any). A GTM audit report: tag/trigger/variable inventory, duplicate and dead-tag findings, consent/PII risks, naming/governance gaps, severity-ranked remediation plan wit"
     },
-    "handover": {
-      "heading": "handover — Sales handover with a context packet, routed to ops.",
+    "consent": {
+      "heading": "consent — Consent Mode v2, regional gating, and privacy-safe tag firing",
       "anchors": [
         "Intake",
-        "Qualified lead or meeting-ready account with research, score, and outreach history —…",
-        "Sales owner and first-call date — default: unassigned; packet addressed to the sales…",
-        "CRM destination — default: Twenty CRM records where available, else a markdown packet.",
-        "Default stack: Twenty CRM records for the packet where available, else markdown; status…",
+        "Markets/regions served and applicable privacy/consent rules (GDPR/ePrivacy, UK PECR, US…",
+        "Consent management platform (CMP), banner categories, and current default/update signals.",
+        "Tags by category (analytics, ads, personalization) and any server-side endpoints.",
         "Deliverable",
-        "A sales context packet: account summary, contact history, research highlights, score…",
+        "A consent implementation spec: default consent state, region overrides, CMP-to-GTM update…",
+        "Procedure",
+        "Confirm the legal basis and regions with ops:legal; do not infer consent requirements from…"
+      ],
+      "text": "- Markets/regions served and applicable privacy/consent rules (GDPR/ePrivacy, UK PECR, US state laws). - Consent management platform (CMP), banner categories, and current default/update signals. - Tags by category (analytics, ads, personalization) and any server-side endpoints. A consent implementation spec: default consent state, region overrides, CMP-to-GTM update contract, category-to-tag map, verification results"
+    },
+    "conversions": {
+      "heading": "conversions — conversion tags, click-ID capture, and attribution plumbing",
+      "anchors": [
+        "Intake",
+        "Conversion actions and values from analytics / paidads, plus destination accounts (GA4,…",
+        "Current tags, triggers, click-ID variables, deduplication rules, and offline upload…",
+        "Consent and PII constraints.",
+        "Deliverable",
+        "A conversion tracking plan: action → trigger → tag/vendor mapping, click-ID capture and…",
+        "Procedure",
+        "Name each conversion action, its value/currency, counting method (once vs every), and…"
+      ],
+      "text": "- Conversion actions and values from `analytics` / `paidads`, plus destination accounts (GA4, Google Ads, Meta, LinkedIn, CRM). - Current tags, triggers, click-ID variables, deduplication rules, and offline upload process. - Consent and PII constraints. A conversion tracking plan: action → trigger → tag/vendor mapping, click-ID capture and storage contract, deduplication keys, enhanced-conversion rules, offline uploa"
+    },
+    "debug": {
+      "heading": "debug — GTM Preview, Tag Assistant, and firing QA",
+      "anchors": [
+        "Intake",
+        "Container/workspace, environment/preview link, target URL(s), and test plan.",
+        "Expected events/tags and their triggers, parameters, consent state, and conversion…",
+        "Access to browser devtools/network logs and any server container debug output.",
+        "Deliverable",
+        "A QA report: test matrix (action → expected tag → actual result → evidence), defects with…",
+        "Procedure",
+        "Build a test matrix from the event/conversion spec: page views, key CTA clicks, forms,…"
+      ],
+      "text": "- Container/workspace, environment/preview link, target URL(s), and test plan. - Expected events/tags and their triggers, parameters, consent state, and conversion actions. - Access to browser devtools/network logs and any server container debug output. A QA report: test matrix (action → expected tag → actual result → evidence), defects with reproduction, parameter/consent/network checks, and a pass/fail sign-off bef"
+    },
+    "events": {
+      "heading": "events — dataLayer event schema, triggers, variables, and front-end contract",
+      "anchors": [
+        "Intake",
+        "Measurement question and event taxonomy from analytics (event names, required parameters,…",
+        "Site/app stack, framework, and route model (SPA, SSR, checkout, forms, auth).",
+        "Existing dataLayer pushes, GTM variables/triggers, and known missing/duplicate events.",
+        "Deliverable",
+        "A dataLayer specification: event table (name, trigger condition, required/optional…",
+        "Procedure",
+        "Start from the decision each event serves; remove events with no owner or action."
+      ],
+      "text": "- Measurement question and event taxonomy from `analytics` (event names, required parameters, owners). - Site/app stack, framework, and route model (SPA, SSR, checkout, forms, auth). - Existing dataLayer pushes, GTM variables/triggers, and known missing/duplicate events. A dataLayer specification: event table (name, trigger condition, required/optional parameters, PII posture), sample pushes, GTM trigger/variable mat"
+    },
+    "server": {
+      "heading": "server — Server-side tagging architecture, first-party domain, and data hygiene",
+      "anchors": [
+        "Intake",
+        "Existing web container, GA4 property, ad accounts, and conversion endpoints.",
+        "Hosting/DNS access, custom subdomain plan, and server-container provisioning status.",
+        "Privacy/consent requirements and data residency constraints.",
+        "Deliverable",
+        "A server-side tagging design: container architecture, custom domain/DNS plan, client and…",
+        "Procedure",
+        "Confirm the need for server-side tagging: privacy control, first-party measurement,…"
+      ],
+      "text": "- Existing web container, GA4 property, ad accounts, and conversion endpoints. - Hosting/DNS access, custom subdomain plan, and server-container provisioning status. - Privacy/consent requirements and data residency constraints. A server-side tagging design: container architecture, custom domain/DNS plan, client and tag map, transformation rules, data minimization checklist, and validation plan. 1. Confirm the need f"
+    },
+    "setup": {
+      "heading": "setup — GTM container, workspace, environment, and access governance",
+      "anchors": [
+        "Intake",
+        "Organization, client/brand, and properties/ad accounts the container serves.",
+        "Current GTM account/container/workspace, environments, users, and publish state.",
+        "Measurement plan or conversion list from muse-analytics — default: flag missing plan and…",
+        "Change owner and approval path.",
+        "Deliverable",
+        "A container governance blueprint: account/container structure, workspace/environment map,…",
         "Procedure"
       ],
-      "text": "- Qualified lead or meeting-ready account with research, score, and outreach history — default: compile from whatever exists, mark gaps, proceed. - Sales owner and first-call date — default: unassigned; packet addressed to the sales queue. - CRM destination — default: Twenty CRM records where available, else a markdown packet. - Default stack: Twenty CRM records for the packet where available, else markdown; status t"
-    },
-    "list": {
-      "heading": "list — List building with CSV hygiene and enrichment verification.",
-      "anchors": [
-        "Intake",
-        "ICP and target count — default: 100 accounts from the ICP, state the number, proceed.",
-        "Source for net-new records — default: manual research plus existing CRM exports; no…",
-        "Enrichment fields required (title, email, company size) — default: name, title, verified…",
-        "Default stack: spreadsheet log plus CSV export where available, else a markdown table…",
-        "Deliverable",
-        "A clean prospect CSV: deduplicated, de-role-based, email-verified, enrichment-checked,…",
-        "Procedure"
-      ],
-      "text": "- ICP and target count — default: 100 accounts from the ICP, state the number, proceed. - Source for net-new records — default: manual research plus existing CRM exports; no scraped data without consent basis. - Enrichment fields required (title, email, company size) — default: name, title, verified email, company, size. - Default stack: spreadsheet log plus CSV export where available, else a markdown table convertib"
-    },
-    "outreach": {
-      "heading": "outreach — Email sequences with deliverability, caps, and breakup.",
-      "anchors": [
-        "Intake",
-        "A-tier lead list from score mode — default: use the list as given, state the assumption it…",
-        "Offer, one proof point, and the ask (reply, meeting link) — default: one low-friction ask;…",
-        "Sending identity and warm-up state — default: assume cold domain, cap 30 sends per day per…",
-        "Default stack: listmonk/Mailgun sending with Kutt links for tracking where available, else…",
-        "Deliverable",
-        "A sequenced outbound campaign: touches with spacing, subject angles, interest CTAs, caps,…",
-        "Procedure"
-      ],
-      "text": "- A-tier lead list from score mode — default: use the list as given, state the assumption it is scored, proceed. - Offer, one proof point, and the ask (reply, meeting link) — default: one low-friction ask; interest CTAs only, never hard-close. - Sending identity and warm-up state — default: assume cold domain, cap 30 sends per day per inbox, proceed. - Default stack: listmonk/Mailgun sending with Kutt links for track"
-    },
-    "research": {
-      "heading": "research — Account and lead research with spine-always depth.",
-      "anchors": [
-        "Intake",
-        "Ideal customer profile (industry, size, geography, titles) — default: infer from the offer…",
-        "Target account or lead list, or permission to build one from the ICP.",
-        "Offer and the outbound goal (meetings, replies, pipeline).",
-        "Default stack: Twenty CRM records for account notes where available, else a markdown brief…",
-        "Deliverable",
-        "Sourced account and lead briefs: firmographics, key people, trigger events, fit notes, and…",
-        "Procedure"
-      ],
-      "text": "- Ideal customer profile (industry, size, geography, titles) — default: infer from the offer and state it inline, proceed. - Target account or lead list, or permission to build one from the ICP. - Offer and the outbound goal (meetings, replies, pipeline). - Default stack: Twenty CRM records for account notes where available, else a markdown brief per account. Sourced account and lead briefs: firmographics, key people"
-    },
-    "score": {
-      "heading": "score — Lead scoring, TAM/SAM sizing, and signal ladders.",
-      "anchors": [
-        "Intake",
-        "Lead or account list with available fields — default: score on fit signals present, mark…",
-        "ICP and the conversion event being optimized (reply, meeting, close).",
-        "Any historical conversion data — default: none; use equal-weighted fit plus intent, state…",
-        "Default stack: spreadsheet log for the scored list where available, else a markdown table.",
-        "Deliverable",
-        "A ranked lead list with scores, the scoring rubric, TAM/SAM sizing, and signal ladders…",
-        "Procedure"
-      ],
-      "text": "- Lead or account list with available fields — default: score on fit signals present, mark missing fields as unscored, proceed. - ICP and the conversion event being optimized (reply, meeting, close). - Any historical conversion data — default: none; use equal-weighted fit plus intent, state it. - Default stack: spreadsheet log for the scored list where available, else a markdown table. A ranked lead list with scores,"
+      "text": "- Organization, client/brand, and properties/ad accounts the container serves. - Current GTM account/container/workspace, environments, users, and publish state. - Measurement plan or conversion list from `muse-analytics` — default: flag missing plan and proceed with inventory only. - Change owner and approval path. A container governance blueprint: account/container structure, workspace/environment map, naming conve"
     }
   },
   "muse-incident-response": {
@@ -5699,7 +5685,7 @@
         "M[\"Master Brand Dossier: brand.md\"] --> B1[\"Design Brief: design\"]",
         "M --> B2[\"Engineering Brief: webdev\"]"
       ],
-      "text": "> **Operating Principle**: Raw client onboarding notes and sprawling questionnaires are useless to execution engineers and designers. The `brief` mode acts as the authoritative synthesizer, translating discovery data into crisp, highly structured departmental sub-briefs tailored specifically for `design`, `webdev`, `content`, `growth` & `gtm`, `paidads`, and `qa-launch`. --- Upon completion of `intake`, `research`, a"
+      "text": "> **Operating Principle**: Raw client onboarding notes and sprawling questionnaires are useless to execution engineers and designers. The `brief` mode acts as the authoritative synthesizer, translating discovery data into crisp, highly structured departmental sub-briefs tailored specifically for `design`, `webdev`, `content`, `growth` & `gtm`, `paidads`, and `qa-launch` (with `gtm` scoped to tag management and attrib"
     },
     "ecommerce": {
       "heading": "brand:ecommerce — Cross-Border E-Commerce & Global Marketplace Operations Reference",

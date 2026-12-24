@@ -4,6 +4,29 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [10.2.0] - 2026-12-24
+
+### Added
+
+- **DataForSEO + AI competitor keyword-steal pipeline in `muse-seo:content`** (`muse-seo`): extended the Competitor Gap Heist & SERP-Overlap Clustering playbook in `references/content.md` with steps 5-8 — DataForSEO Labs `google/ranked_keywords` peer export (`keyword, URL, position, search volume`, BYO key, `maxCostUsd` cap quoted first), AI-agent weakness triage (weak search-intent matching, thin content, missing subtopics), positions `1-10` rank-window filter, and a brief-to-draft handoff through the onpage gate + 20-Point Editorial Unslop Filter; step 1 now prefers low-DR peers you can realistically outrank. ([#622](https://github.com/harshsinghmp/muse-skills/pull/622))
+
+### Changed
+
+- **Unified cold-outreach playbook and repurposed `muse-gtm`** (`muse-growth`, `muse-gtm`, `muse-paidads`, `muse-research`, `muse-sales-enablement`, `muse-analytics`): consolidated cold email, prospecting/list building, lead scoring, follow-ups, multichannel cadence, reply handling, sales handover, and cold-outreach experiments into one integrated `muse-growth:cold` playbook that references owning `skill:mode` craft at each step; repurposed `muse-gtm` as a focused Google Tag Manager and tag-level attribution department with seven modes (`setup`, `events`, `server`, `consent`, `conversions`, `debug`, `audit`); folded former outbound content into research, sales-enablement, launch, analytics, and cold playbooks; incorporated account-change safety guardrails into `muse-paidads` and removed the retired third-party integration name from shipped content.
+- **Windows-only platform smoke** (`ci`, `CONTRIBUTING.md`): removed the `macos-latest` cache-cleaner job from CI and the contributor guidance for macOS smoke coverage, leaving the real Windows batch/PowerShell smoke intact; added a CI hardening regression check.
+- **Upstream SEO/AEO report and algorithm-timing guidance** (`muse-seo`): updated `references/audit.md`, `references/aeo.md`, `references/drift.md`, `data/algorithm-updates.json`, `README.md`, and `upstream-lock.json` for issue [#616](https://github.com/harshsinghmp/muse-skills/issues/616) — adopted open-seo's two-sentence verdict, plain-language editing pass, cut-only-the-failing-part copy ladder, verify-before-saving check, and generated-prompt hypothesis guardrail; adopted everyinfra's Dec 2–18 core update overlap/baseline timing and Dec 16 Jan 2027 preannouncement status; advanced reviewed lock SHAs (marketingskills cold-email/prospecting now consolidates into `muse-growth:cold` — with pure copy craft via `muse-content`, deliverability/suppression via `muse-crm`, and sales playbook/objection execution via `muse-sales-enablement`; none merged into `muse-seo`). A follow-up review advanced `claude-seo` to `63e1a590` (3.0.1 version bump only; the DataForSEO price change landed earlier in `f599db7b`) and `everyinfra` to `21ade9ea` (state bookkeeping only), with no prompt text adopted.
+
+### Fixed
+
+- **JS/TS code-snippet parser in `verifyCodeSnippets`** (`muse-updatedocs`, `tests/`): parse fenced JS/TS snippets with `Bun.Transpiler` first (`tsx`/`jsx`) and fall back to comment- and string-stripped brace/paren balancing for incomplete doc fragments — clearing the false positive on `internal-link-graph.mjs` regex literals in `muse-seo/references/onpage.md` (`97/97` valid blocks, `0` errors); added regression tests in `tests/docs-ledger.test.ts`. ([#620](https://github.com/harshsinghmp/muse-skills/pull/620))
+
+### Dependencies
+
+- **GitHub Actions pins**: bumped `softprops/action-gh-release` from `3.0.5` to `3.0.6` in `.github/workflows/release.yml` ([#617](https://github.com/harshsinghmp/muse-skills/pull/617)) and `github/codeql-action/upload-sarif` from `4.39.6` to `4.39.7` in `.github/workflows/ci.yml` ([#618](https://github.com/harshsinghmp/muse-skills/pull/618)).
+- **Dependency refresh**: bumped `@biomejs/biome` from `2.6.11` to `2.6.12` with the matching `biome.json` schema, and refreshed `bun.lock` to `musememory` `3.7.1` (`@modelcontextprotocol/sdk` `1.32.3`); no runtime behavior change. ([#630](https://github.com/harshsinghmp/muse-skills/pull/630))
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.1.0...v10.2.0
+
 ## [10.1.0] - 2026-12-22
 
 ### Added
