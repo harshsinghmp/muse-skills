@@ -64,8 +64,17 @@ function isDir(target: string): boolean {
   }
 }
 
-/** Project-scoped install wins over the global one, matching the installer. */
-export function resolveSkillsRoot(home: string, workspace: string): string {
+export type DoctorScope = "all" | "global" | "project";
+
+/**
+ * Resolve the skills root the installer targeted. Explicit scope never falls
+ * back to the other root: a project install must not verify (or repair) a
+ * global install, and a global install must not verify a project one.
+ * Without a scope, a project-scoped install wins over the global one.
+ */
+export function resolveSkillsRoot(home: string, workspace: string, scope: DoctorScope = "all"): string {
+  if (scope === "project") return path.join(workspace, ".agents", "skills");
+  if (scope === "global") return path.join(home, ".agents", "skills");
   const project = path.join(workspace, ".agents", "skills");
   return isDir(project) ? project : path.join(home, ".agents", "skills");
 }
@@ -111,7 +120,9 @@ function expand(template: string, home: string, workspace: string): string {
   return path.isAbsolute(expanded) ? expanded : path.join(workspace, expanded);
 }
 
-export function runPortableDoctor(options: { home?: string; workspace?: string; fix?: boolean } = {}): {
+export function runPortableDoctor(
+  options: { home?: string; workspace?: string; fix?: boolean; scope?: DoctorScope } = {},
+): {
   ok: boolean;
   skillsRoot: string;
   version: string | null;
@@ -121,7 +132,8 @@ export function runPortableDoctor(options: { home?: string; workspace?: string; 
 } {
   const home = options.home ?? process.env.HOME ?? os.homedir();
   const workspace = options.workspace ?? process.cwd();
-  const skillsRoot = resolveSkillsRoot(home, workspace);
+  const scope = options.scope ?? "all";
+  const skillsRoot = resolveSkillsRoot(home, workspace, scope);
   const checks: Check[] = [];
 
   // Repair BEFORE evaluating, into the tree the checks actually read. A global
@@ -131,7 +143,7 @@ export function runPortableDoctor(options: { home?: string; workspace?: string; 
   const exporter = path.join(workspace, "scripts", "export-commands.ts");
   const canReexport = fs.existsSync(exporter);
   if (options.fix && canReexport) {
-    const result = Bun.spawnSync(["bun", exporter, "--skills-dest", skillsRoot], {
+    const result = Bun.spawnSync(["bun", exporter, "--skills-dest", skillsRoot, "--scope", scope], {
       cwd: workspace,
       stdout: "pipe",
       stderr: "pipe",
@@ -235,8 +247,9 @@ export function runPortableDoctor(options: { home?: string; workspace?: string; 
     const detail: string[] = [];
     for (const harness of registry.harnesses) {
       if (!harness.commands) continue;
-      for (const scope of ["global", "project"] as const) {
-        const template = scope === "global" ? harness.commands.global : harness.commands.project;
+      for (const destinationScope of ["global", "project"] as const) {
+        if (scope !== "all" && scope !== destinationScope) continue;
+        const template = destinationScope === "global" ? harness.commands.global : harness.commands.project;
         if (!template) continue;
         const dir = expand(template, home, workspace);
         if (!isDir(path.dirname(dir))) continue; // harness not installed on this machine
@@ -249,7 +262,9 @@ export function runPortableDoctor(options: { home?: string; workspace?: string; 
             if (!present.has(`${skill}-${mode}${harness.commands?.extension}`)) missingCommands += 1;
           }
         }
-        if (missing.length > 0) detail.push(`${harness.id} (${scope}): ${missing.length} skill command(s) missing`);
+        if (missing.length > 0) {
+          detail.push(`${harness.id} (${destinationScope}): ${missing.length} skill command(s) missing`);
+        }
       }
     }
     checks.push({
@@ -264,9 +279,13 @@ export function runPortableDoctor(options: { home?: string; workspace?: string; 
     });
   }
 
-  // Claude Code reads its own root; keep the mirror resolvable.
+  // Claude Code reads its own root; keep the mirror resolvable. Scope filters
+  // the mirror so a project install does not report a missing global mirror
+  // (or vice versa) for a root it was never meant to touch.
   for (const mirrorTemplate of registry?.skillRoots?.mirrors ?? []) {
     if (!mirrorTemplate.includes(".claude")) continue;
+    if (scope === "global" && !mirrorTemplate.startsWith("~")) continue;
+    if (scope === "project" && !mirrorTemplate.startsWith("<project>")) continue;
     const mirror = expand(mirrorTemplate, home, workspace);
     if (!isDir(path.dirname(mirror))) continue;
     let repaired = 0;
@@ -342,7 +361,12 @@ const ADVISORY = new Set(["version-marker", "branch-guard"]);
 function main(): void {
   const args = Bun.argv.slice(2);
   const json = args.includes("--json");
-  const report = runPortableDoctor({ fix: args.includes("--fix") });
+  if (args.includes("--project") && args.includes("--global")) {
+    console.error("❌ --project and --global are mutually exclusive.");
+    process.exit(2);
+  }
+  const scope: DoctorScope = args.includes("--project") ? "project" : args.includes("--global") ? "global" : "all";
+  const report = runPortableDoctor({ fix: args.includes("--fix"), scope });
   if (json) {
     console.log(JSON.stringify(report, null, 2));
   } else {

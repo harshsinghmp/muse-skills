@@ -32,7 +32,7 @@ import {
   pruneLegacyArtifacts,
   SUBMODE_ALIASES,
 } from "./export-commands";
-import { commandDestinations, expandHarnessPath, loadHarnessRegistry } from "./harness-registry";
+import { commandDestinations, expandHarnessPath, type InstallScope, loadHarnessRegistry } from "./harness-registry";
 import { formatPrivilegeSummary, loadPrivilegeRegistry, summarizePrivileges } from "./skill-privileges";
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
@@ -73,8 +73,15 @@ export interface MusePathOptions {
   dryRun?: boolean;
 }
 
-export function resolveSkillsRoot(home: string, workspace: string, skillsRootOverride?: string): string {
+export function resolveSkillsRoot(
+  home: string,
+  workspace: string,
+  skillsRootOverride?: string,
+  scope: InstallScope = "all",
+): string {
   if (skillsRootOverride) return path.resolve(skillsRootOverride);
+  if (scope === "project") return path.join(workspace, ".agents", "skills");
+  if (scope === "global") return path.join(home, ".agents", "skills");
   const project = path.join(workspace, ".agents", "skills");
   if (fs.existsSync(project)) return project;
   return path.join(home, ".agents", "skills");
@@ -211,6 +218,7 @@ export function runDoctor(
     home?: string;
     workspace?: string;
     skillsRoot?: string;
+    scope?: InstallScope;
     fix?: boolean;
     dryRun?: boolean;
     backupRoot?: string;
@@ -219,8 +227,9 @@ export function runDoctor(
 ): DoctorReport {
   const home = options.home ?? process.env.HOME ?? os.homedir();
   const workspace = options.workspace ?? process.cwd();
+  const scope = options.scope ?? "all";
   const skills = getSkills();
-  const skillsRoot = resolveSkillsRoot(home, workspace, options.skillsRoot);
+  const skillsRoot = resolveSkillsRoot(home, workspace, options.skillsRoot, scope);
   const expected = commandSurfaceCounts(skills).total;
   const checks: DoctorCheck[] = [];
   const dryRun = options.dryRun === true;
@@ -251,7 +260,7 @@ export function runDoctor(
     }
     const setup = spawnSync(
       "bun",
-      [path.join(REPO_ROOT, "scripts", "export-commands.ts"), "--setup", "--skills-dest", skillsRoot],
+      [path.join(REPO_ROOT, "scripts", "export-commands.ts"), "--setup", "--skills-dest", skillsRoot, "--scope", scope],
       {
         cwd: workspace,
         encoding: "utf8",
@@ -311,7 +320,13 @@ export function runDoctor(
 
   // Claude Code (and Amp's fallback) read their own skill root; if it exists it
   // must mirror the canonical tree rather than hold a stale copy.
-  for (const mirror of [path.join(home, ".claude", "skills"), path.join(workspace, ".claude", "skills")]) {
+  const mirrors =
+    scope === "global"
+      ? [path.join(home, ".claude", "skills")]
+      : scope === "project"
+        ? [path.join(workspace, ".claude", "skills")]
+        : [path.join(home, ".claude", "skills"), path.join(workspace, ".claude", "skills")];
+  for (const mirror of mirrors) {
     if (!fs.existsSync(path.dirname(mirror))) continue;
     const missing = skills.filter((skill) => !fs.existsSync(path.join(mirror, skill.name, "SKILL.md")));
     checks.push({
@@ -328,7 +343,7 @@ export function runDoctor(
   const registry = loadHarnessRegistry();
   const foreignSkillNames = discoverForeignSkillNames(skillsRoot, skills);
   const harnesses: DoctorReport["harnesses"] = [];
-  for (const destination of commandDestinations(registry, { home, workspace })) {
+  for (const destination of commandDestinations(registry, { home, workspace }, scope)) {
     if (!fs.existsSync(destination.gate)) continue; // harness not installed on this device
     const entries = fs.existsSync(destination.dir)
       ? fs.readdirSync(destination.dir).filter((file) => file.endsWith(destination.extension))
@@ -507,12 +522,18 @@ function main(): void {
   const backupRootArg = argValue("--backup-dir");
 
   if (command === "doctor") {
+    if (args.includes("--project") && args.includes("--global")) {
+      console.error("❌ --project and --global are mutually exclusive.");
+      process.exit(2);
+    }
+    const scope: InstallScope = args.includes("--project") ? "project" : args.includes("--global") ? "global" : "all";
     const reportValue = runDoctor({
       fix: args.includes("--fix"),
       dryRun,
       home,
       workspace,
       skillsRoot: skillsRootArg,
+      scope,
       backupRoot: backupRootArg,
       quiet: json,
     });

@@ -111,6 +111,9 @@ export interface PathContext {
   workspace: string;
 }
 
+/** Install target. `all` keeps the historical setup behaviour (both roots). */
+export type InstallScope = "all" | "global" | "project";
+
 /** Expands `~` and the `<project>` placeholder used in harness.json. */
 export function expandHarnessPath(template: string, context: PathContext): string {
   const expanded = template.replace(/^~/, context.home).replace(/^<project>/, context.workspace);
@@ -128,19 +131,29 @@ export interface CommandDestination {
   gate: string;
 }
 
-/** Every command destination the exporter, matrix, and doctor must agree on. */
-export function commandDestinations(registry: HarnessRegistry, context: PathContext): CommandDestination[] {
+/**
+ * Every command destination the exporter, matrix, and doctor must agree on.
+ * Passing a scope keeps global installs out of the user's project and project
+ * installs out of the user's home — the root cause of exports that landed in
+ * an ephemeral clone.
+ */
+export function commandDestinations(
+  registry: HarnessRegistry,
+  context: PathContext,
+  scope: InstallScope = "all",
+): CommandDestination[] {
   const destinations: CommandDestination[] = [];
   for (const harness of registry.harnesses) {
     const commands = harness.commands;
     if (!commands) continue;
-    for (const scope of ["global", "project"] as const) {
-      const template = scope === "global" ? commands.global : commands.project;
+    for (const destinationScope of ["global", "project"] as const) {
+      if (scope !== "all" && scope !== destinationScope) continue;
+      const template = destinationScope === "global" ? commands.global : commands.project;
       if (!template) continue;
       const dir = expandHarnessPath(template, context);
       destinations.push({
         harness,
-        scope,
+        scope: destinationScope,
         format: commands.format,
         extension: commands.extension,
         dir,
