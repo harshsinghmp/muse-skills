@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-24T17:36:47.267Z",
-  "head": "e639b123d1151687151d08c450afdb31a05bc969",
+  "updatedAt": "2026-12-24T17:38:53.987Z",
+  "head": "7226619790ac468cce07c3ab2c3f25e68315298f",
   "watermark": {
     "point": 331,
     "commit": "e639b123d1151687151d08c450afdb31a05bc969",
     "date": "2026-12-24T17:36:47.268Z",
-    "releaseTag": "v10.2.0"
+    "releaseTag": "v10.3.0"
   },
   "agentWatermark": {
     "point": 321,
@@ -15765,8 +15765,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.3.0",
       "createdAt": "2026-12-24T16:50:48.740Z"
     },
     {
@@ -15800,8 +15800,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.3.0",
       "createdAt": "2026-12-24T16:50:48.740Z"
     },
     {
@@ -15842,8 +15842,8 @@
           "evidence": "phrase \"project installs\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.3.0",
       "createdAt": "2026-12-24T17:36:13.882Z"
     },
     {
@@ -15877,8 +15877,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.3.0",
       "createdAt": "2026-12-24T17:36:13.882Z"
     },
     {
@@ -15912,8 +15912,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.3.0",
       "createdAt": "2026-12-24T17:36:13.882Z"
     },
     {
@@ -15947,8 +15947,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.3.0",
       "createdAt": "2026-12-24T17:36:13.882Z"
     },
     {
@@ -15990,8 +15990,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.3.0",
       "createdAt": "2026-12-24T17:36:13.882Z"
     },
     {
@@ -16025,9 +16025,44 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.3.0",
       "createdAt": "2026-12-24T17:36:13.882Z"
+    },
+    {
+      "id": "DP-0332",
+      "point": 332,
+      "commit": "7226619790ac468cce07c3ab2c3f25e68315298f",
+      "shortCommit": "7226619",
+      "date": "2026-12-24",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #639 from harshsinghmp/docs/v10.3-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.3.0",
+      "createdAt": "2026-12-24T17:38:49.783Z"
     }
   ]
 }

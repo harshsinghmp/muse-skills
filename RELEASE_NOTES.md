@@ -1,3 +1,59 @@
+# 🏛️ Muse Skills v10.3.0 — Clean-Install & Upgrade Trust: Scoped Installs, Truthful Reporting, Copy Guards, and Release Matrix
+
+> **Minor release: makes a green install/doctor result match what is actually on disk — project installs stay in the invoking workspace with no duplicate global copy, global logs count only persisted harness destinations, installer license and skill-count copy is drift-guarded, and release preflight now proves clean global and project installs.** 1,067 automated tests across 95 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## ✨ Highlights
+
+### 📁 Project-Scope Install & Doctor Truth (`scripts/install.sh`, `scripts/export-commands.ts`, `scripts/harness-registry.ts`, `scripts/muse.ts`, `muse-updateagents`)
+- `scripts/install.sh` now stays in the invoking directory instead of `cd`-ing into the ephemeral clone; it runs the cloned exporter and doctor by absolute path and forwards the explicit `--project` / `--global` target scope.
+- Added `InstallScope` filtering to the harness registry, exporter, portable doctor, and `muse doctor`: project installs use `<workspace>/.agents/skills`, write Claude skill mirrors and native commands into the project, and leave global destinations untouched. `doctor --project` and `doctor --fix` verify the same root and no longer create a duplicate `~/.agents/skills` install by @harshsinghmp in #636.
+- Added the end-to-end `tests/installer-project-scope.test.ts` regression using the real installer CLI, a local snapshot, and a clone shim: 46 project skills, 471 Claude commands, 471 Copilot prompts, 46 project Claude mirrors, no HOME install, and both installed and repository doctors green.
+
+### 🔎 Truthful Global Harness Reporting (`scripts/export-commands.ts`)
+- Global installs now explicitly skip project-scoped destinations (`Project harness destinations left untouched by this global install: claude-code (project), copilot (project)`) instead of exporting local-only Copilot prompts into the deleted temp clone and counting them in the success total by @harshsinghmp in #637.
+- Project installs likewise note global destinations left untouched; only destinations that persist in the selected scope are counted and printed.
+- Added the end-to-end `tests/installer-global-scope.test.ts` regression: only 2 global destinations persist under HOME, no phantom Copilot export is logged, project paths stay absent, and both installed and repository doctors verify the global root.
+
+### 🛡️ Installer Copy Guards & Clean-Install Release Gate (`scripts/install.sh`, `scripts/clean-install-matrix.ts`, `scripts/release-smoke.ts`, `scripts/check-release-ready.ts`)
+- Fixed installer copy drift: the banner now matches `package.json` (`Apache-2.0 License.`) and the help text advertises `46 skills` from `skills.json`; `tests/installer-copy.test.ts` fails on future drift by reading those manifests directly by @harshsinghmp in #638.
+- Added `scripts/clean-install-matrix.ts` (`runCleanInstallMatrix`): runs the real installer from a network-free local snapshot in isolated fresh global and project sandboxes, verifies every reported destination persists with no cross-scope writes, checks explicit skip notices, and runs installed and repository doctors (`root`, `version`, `skills`, `harness-surfaces`, mirror) — wired into both `release:smoke` and `check:release-ready`, with `tests/clean-install-matrix.test.ts` and updated CI hardening assertions.
+- Documented pinned installer scopes, truthful reporting, and copy guards in `README.md` and `llms.txt`; added CHANGELOG entries and checkpointed `.docs-ledger.json` through `DP-0332` by @harshsinghmp in #639.
+
+---
+
+## 🛠️ What's Changed
+
+### 🐛 Fixes
+- Scope project installs to the invoking workspace and make `doctor --project` verify the same root without duplicate global installs by @harshsinghmp in #636
+- Report only persisted global harness destinations and explicitly skip other-scope surfaces by @harshsinghmp in #637
+- Align installer license and 46-skill copy with manifest-keyed drift guards and gate clean global + project installs in release preflight by @harshsinghmp in #638
+
+### 📚 Documentation
+- Document pinned installer scopes, truthful reporting, and clean-install verification; sync CHANGELOG and checkpoint the docs ledger through `DP-0332` by @harshsinghmp in #639
+
+---
+
+## 📊 Verification
+
+| Metric | v10.2.0 | v10.3.0 |
+|:---|:---|:---|
+| Automated Tests | 1,061 | **1,067** |
+| Test Files | 91 | **95** |
+| Slash Commands per Harness | 471 | **471** |
+| Clean-Install Scopes Gated | global | **global + project** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.2.0...v10.3.0
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
 # 🏛️ Muse Skills v10.2.0 — Focused GTM Tag Management, Unified Cold Outreach, and SEO Upstream Refresh
 
 > **Minor release: consolidates cold outreach into `muse-growth:cold`, repurposes `muse-gtm` around Google Tag Manager and tag-level attribution, adds the DataForSEO competitor keyword-steal pipeline, adopts upstream SEO/AEO reporting and timing guidance while retiring issue #616, fixes JS/TS doc-snippet parsing, drops the macOS smoke job, and refreshes dependencies and the docs ledger.** 1,061 automated tests across 91 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
