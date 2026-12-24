@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# install.sh — Interactive & Remote Installer for Muse Skills (v10.2.0)
+# install.sh — Interactive & Remote Installer for Muse Skills (v10.3.0)
 # Usage (pinned tag, not a mutable branch):
-#   curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v10.2.0/scripts/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v10.3.0/scripts/install.sh | bash
 #
 # Supply-chain overrides:
 #   MUSE_SKILLS_REF=<tag>     install from this git tag (default: the latest release)
@@ -9,8 +9,8 @@
 #   MUSE_SKILLS_ALLOW_UNVERIFIED=1  proceed when a release has no checksum asset (not recommended)
 #
 # Flags (for non-interactive / CI automation):
-#   --all                 Install all 45 skills & native slash commands (default)
-#   --skills-only         Install 45 skills only
+#   --all                 Install all 46 skills & native slash commands (default)
+#   --skills-only         Install 46 skills only
 #   --commands-only       Export slash commands only
 #   --sync-agents         Automatically run updateagents to modernize workspace context
 #   --new-project [dir]   Automatically launch new-project scaffolder in specified directory
@@ -47,7 +47,7 @@ physical_path() {
 # the releases API is unreachable, and is the version this installer was cut
 # from. Whichever tag is chosen is still verified against that release's
 # checksums asset, so "latest" never means "unverified".
-PINNED_REF="v10.2.0"
+PINNED_REF="v10.3.0"
 LATEST_REF=""
 if [ -z "${MUSE_SKILLS_REF:-}" ]; then
   LATEST_REF="$(curl -fsSL --max-time 10 \
@@ -68,8 +68,8 @@ YELLOW="\033[33m"
 CYAN="\033[36m"
 RESET="\033[0m"
 
-echo -e "${BOLD}${BLUE}🏛️  Muse Skills Universal Installer (v10.2.0)${RESET}"
-echo -e "Curated suite of 46 universal AI agent skills. MIT License."
+echo -e "${BOLD}${BLUE}🏛️  Muse Skills Universal Installer (v10.3.0)${RESET}"
+echo -e "Curated suite of 46 universal AI agent skills. Apache-2.0 License."
 echo "================================================================"
 
 # ─── 1. Verify Runtime (Bun preferred, Node fallback) ────────────────────────
@@ -220,7 +220,10 @@ run_ts() {
 }
 
 # ─── 5. Prepare Flags & Execute Setup Engine ─────────────────────────────────
-EXPORT_ARGS=()
+# Stay in the invoking directory: the exporter and doctor resolve local harness
+# destinations and the workspace root from the caller, not from the ephemeral
+# clone. Passing the scope keeps global and project installs in their own root.
+EXPORT_ARGS=("--scope" "${TARGET}")
 
 if [ "$MODE" = "skills" ]; then
   EXPORT_ARGS+=("--skills-only")
@@ -229,28 +232,29 @@ elif [ "$MODE" = "commands" ]; then
 fi
 
 if [ "$TARGET" = "project" ]; then
-  EXPORT_ARGS+=("--skills-dest" "${ORIGINAL_PWD}/.agents/skills")
+  SKILLS_DEST="${ORIGINAL_PWD}/.agents/skills"
 else
-  EXPORT_ARGS+=("--skills-dest" "${HOME}/.agents/skills")
+  SKILLS_DEST="${HOME}/.agents/skills"
 fi
+EXPORT_ARGS+=("--skills-dest" "${SKILLS_DEST}")
 
-cd "${TMP_DIR}"
 echo -e "⚡ ${CYAN}Running setup engine...${RESET}\n"
 
-if ! run_ts scripts/export-commands.ts "${EXPORT_ARGS[@]}"; then
+if ! run_ts "${TMP_DIR}/scripts/export-commands.ts" "${EXPORT_ARGS[@]}"; then
   echo -e "❌ Setup engine failed. Aborting; no success message was printed." >&2
   exit 1
 fi
 
 # 5.1 Verify what was just installed, and repair what the check can repair.
 # Running this here means an install never finishes "successfully" with a
-# surface that does not resolve.
+# surface that does not resolve. The scope argument makes the doctor inspect
+# the root this install targeted instead of guessing from the temp clone.
 echo -e "\n🩺 Verifying the install…"
-if run_ts skills/core-engine/muse-updateagents/scripts/doctor.ts --fix; then
+if run_ts "${TMP_DIR}/skills/core-engine/muse-updateagents/scripts/doctor.ts" --fix "--${TARGET}"; then
   echo -e "✅ Install verified."
 else
   echo -e "⚠️  Doctor reported problems it could not repair — run it again for details:"
-  echo -e "   bun skills/core-engine/muse-updateagents/scripts/doctor.ts"
+  echo -e "   bun \"${SKILLS_DEST}/muse-updateagents/scripts/doctor.ts\" --fix --${TARGET}"
 fi
 
 # ─── 5.5 Optional Global Identity Onboarding ─────────────────────────────────

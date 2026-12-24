@@ -12,9 +12,9 @@
  *   bun scripts/release-smoke.ts [tag]
  */
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { runCleanInstallMatrix } from "./clean-install-matrix";
 
 const REPO_ROOT = join(import.meta.dir, "..");
 const pkg = JSON.parse(readFileSync(join(REPO_ROOT, "package.json"), "utf8")) as { version: string };
@@ -137,55 +137,28 @@ export function checkReleaseBodyParity(notes: string, version: string, published
       };
 }
 
-export function installSmoke(): { version: string; destinations: number; skills: number } {
-  const root = mkdtempSync(join(tmpdir(), "release-smoke-install-"));
-  const home = join(root, "home");
-  const workspace = join(root, "workspace");
-  try {
-    mkdirSync(home, { recursive: true });
-    mkdirSync(workspace, { recursive: true });
-    // Two harnesses present => two destinations the doctor will verify.
-    for (const dir of [join(home, ".claude"), join(home, ".qwen")]) mkdirSync(dir, { recursive: true });
-
-    const env = { ...process.env, HOME: home };
-    const setup = spawnSync("bun", [join(REPO_ROOT, "scripts/export-commands.ts"), "--setup"], {
-      cwd: workspace,
-      encoding: "utf8",
-      env,
-    });
-    if (setup.status !== 0) fail(`install into a clean sandbox failed: ${setup.stderr.trim() || setup.stdout.trim()}`);
-
-    const doctor = spawnSync(
-      "bun",
-      [join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/doctor.ts"), "--json"],
-      {
-        cwd: workspace,
-        encoding: "utf8",
-        env,
-      },
-    );
-    let report: {
-      ok: boolean;
-      version: string | null;
-      skills: number;
-      checks: Array<{ id: string; ok: boolean; detail: string }>;
-    };
-    try {
-      report = JSON.parse(doctor.stdout);
-    } catch {
-      fail(`doctor produced no parseable report: ${doctor.stderr.trim() || doctor.stdout.trim()}`);
-    }
-    const failed = report.checks.filter((check) => !check.ok).map((check) => `${check.id}: ${check.detail}`);
-    if (!report.ok || failed.length > 0) fail(`installed tree is inconsistent: ${failed.join("; ")}`);
-    if (report.version !== tag) fail(`installed version marker is ${report.version ?? "missing"}, expected ${tag}`);
-    if (doctor.status !== 0) fail(`doctor exited ${doctor.status} despite reporting ok`);
-
-    const surfaces = report.checks.find((check) => check.id === "harness-surfaces");
-    if (!surfaces?.ok) fail(`installed harness surfaces incomplete: ${surfaces?.detail ?? "missing check"}`);
-    return { version: report.version, destinations: 2, skills: report.skills };
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
+export function installSmoke(): {
+  version: string;
+  destinations: number;
+  skills: number;
+  scopes: Array<{ scope: string; destinations: number; skills: number }>;
+} {
+  const matrix = runCleanInstallMatrix({ repoRoot: REPO_ROOT, expectedTag: tag });
+  if (!matrix.ok) fail(`clean-install matrix failed: ${matrix.issues.join("; ")}`);
+  const cases = matrix.cases;
+  const global = cases.find((entry) => entry.scope === "global");
+  const project = cases.find((entry) => entry.scope === "project");
+  if (!global || !project) fail("clean-install matrix did not run both global and project scopes");
+  return {
+    version: global.version ?? tag,
+    destinations: global.destinations.length + project.destinations.length,
+    skills: Math.min(global.skills, project.skills),
+    scopes: cases.map((entry) => ({
+      scope: entry.scope,
+      destinations: entry.destinations.length,
+      skills: entry.skills,
+    })),
+  };
 }
 
 function main(): void {
@@ -267,7 +240,9 @@ function main(): void {
       `   body:     ${bodyCheck.status}`,
       `   asset:    checksums.txt (source-commit verified)`,
       `   installer default: latest release (fallback ${tag})`,
-      `   install smoke: ${installed.skills} skills, ${installed.destinations} harness destinations, doctor green (${installed.version})`,
+      `   clean-install smoke: ${installed.skills} skills, ${installed.destinations} harness destinations across ${installed.scopes
+        .map((entry) => entry.scope)
+        .join(" + ")}, doctor green (${installed.version})`,
     ].join("\n"),
   );
 }

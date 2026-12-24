@@ -7,7 +7,7 @@
 **Production-grade skills for AI coding agents. Turn any coding assistant into an autonomous senior engineering team and full-service digital agency with persistent context, automated verification gates, and zero external dependencies.**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=for-the-badge)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-10.2.0-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
+[![Version](https://img.shields.io/badge/Version-10.3.0-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
 [![Skills Count](https://img.shields.io/badge/Skills-46%20Available-purple.svg?style=for-the-badge)](#-complete-skill-catalog)
 [![Tests Passing](https://img.shields.io/badge/Tests-CI%20Green%20Required-brightgreen.svg?style=for-the-badge)](.github/workflows/ci.yml)
 [![Runtime Compatibility](https://img.shields.io/badge/Compatible%20With-OpenCode%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Hermes-orange.svg?style=for-the-badge)](#-runtime-compatibility)
@@ -19,7 +19,7 @@
 npx skills add harshsinghmp/muse-skills
 
 # 🚀 Option B: Instant Remote Setup (46 Skills + 471 Slash Commands Per Harness — No Clone Needed)
-curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v10.2.0/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v10.3.0/scripts/install.sh | bash
 
 # 🛠️ Option C: Manual Setup (From Source)
 git clone https://github.com/harshsinghmp/muse-skills.git && cd muse-skills && bun run setup
@@ -250,6 +250,17 @@ Or install scoped specifically to your current project:
 npx skills add harshsinghmp/muse-skills --scope project
 ```
 
+### Pinned Installer Scopes
+
+The repository installer (`scripts/install.sh`) keeps the invoking directory as its working root. Pass `--project` or `--global` to select the scope explicitly; the exporter and doctor receive the same scope, so skills, Claude skill mirrors, and native commands land in that root, the other scope is left untouched, and the success log lists only destinations that persist:
+
+```bash
+bash scripts/install.sh --non-interactive --project   # <project>/.agents/skills + project commands/mirrors
+bash scripts/install.sh --non-interactive --global    # ~/.agents/skills + global commands/mirrors
+bun scripts/muse.ts doctor --project                  # verify the project root
+bun scripts/muse.ts doctor --global                   # verify the global root
+```
+
 ### Standard vs. Full Selection
 
 All 46 skills are available by default, but three carry first-class destructive modes: `muse-database`, `muse-clean-system-cache`, and `muse-obliterate`. The `standard` selection covers the other 43:
@@ -476,6 +487,10 @@ bun run check:mcp
 
 # Verify a published release: tag commit, checksums.txt asset, installer pin (scripts/release-smoke.ts)
 bun run release:smoke
+
+# Verify clean global and project installs in isolated sandboxes (scripts/clean-install-matrix.ts)
+# Also runs inside release:smoke and check:release-ready
+bun scripts/clean-install-matrix.ts
 
 # Dependency + docs-ledger gates (scripts/check-deps.ts, scripts/check-docs-ledger.ts)
 bun run check:deps

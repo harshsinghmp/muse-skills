@@ -20,7 +20,13 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { commandDestinations, expandHarnessPath, type HarnessFormat, loadHarnessRegistry } from "./harness-registry";
+import {
+  commandDestinations,
+  expandHarnessPath,
+  type HarnessFormat,
+  type InstallScope,
+  loadHarnessRegistry,
+} from "./harness-registry";
 import { isNonRoutedSupportReference } from "./support-references";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -565,6 +571,8 @@ ${SECRETARY_ROUTER_END}
 
 export interface SetupOptions {
   workspaceRoot?: string;
+  /** Defaults to `all` for direct `--setup`; the installer always passes a scope. */
+  scope?: InstallScope;
   installSkills?: boolean;
   skillsDest?: string;
   exportCommands?: boolean;
@@ -575,6 +583,7 @@ export function runSetup(options: SetupOptions = {}): void {
   const workspaceRoot = options.workspaceRoot || process.cwd();
   const userHome = process.env.HOME || os.homedir();
   const skills = getSkills();
+  const scope = options.scope ?? "all";
 
   console.log("🚀 [Muse Engine] Initializing Multi-Harness Command Exporter & Onboarding...\n");
   console.log(`📦 Loaded ${skills.length} canonical Muse skills from skills.json`);
@@ -586,14 +595,24 @@ export function runSetup(options: SetupOptions = {}): void {
   const doWire = options.wireAgentsMd === true;
 
   // 1. Install Skills
-  const canonicalSkillsRoot = options.skillsDest || path.join(userHome, ".agents", "skills");
+  const defaultSkillsRoot =
+    scope === "project" ? path.join(workspaceRoot, ".agents", "skills") : path.join(userHome, ".agents", "skills");
+  const canonicalSkillsRoot = options.skillsDest || defaultSkillsRoot;
   if (doSkills) {
     const count = exportSkills(canonicalSkillsRoot, skills);
     console.log(`✅ Skills: Installed ${count} canonical departments → ${canonicalSkillsRoot}`);
 
     // Amp reads ~/.agents/skills already; Claude Code reads its own root, and
     // Amp also falls back to it. Mirror by symlink so refreshes propagate.
-    for (const mirror of [path.join(userHome, ".claude", "skills"), path.join(workspaceRoot, ".claude", "skills")]) {
+    // Scope keeps a global install out of the workspace and a project install
+    // out of the user's home.
+    const mirrors =
+      scope === "global"
+        ? [path.join(userHome, ".claude", "skills")]
+        : scope === "project"
+          ? [path.join(workspaceRoot, ".claude", "skills")]
+          : [path.join(userHome, ".claude", "skills"), path.join(workspaceRoot, ".claude", "skills")];
+    for (const mirror of mirrors) {
       if (!fs.existsSync(path.dirname(mirror))) continue;
       const mirrored = exportSkillMirror(mirror, skills, canonicalSkillsRoot);
       console.log(`✅ Skills (Claude Code / Amp): ${mirrored} linked → ${mirror}`);
@@ -615,7 +634,7 @@ export function runSetup(options: SetupOptions = {}): void {
       workflow: generateWorkflowMarkdown,
     };
 
-    for (const destination of commandDestinations(registry, { home: userHome, workspace: workspaceRoot })) {
+    for (const destination of commandDestinations(registry, { home: userHome, workspace: workspaceRoot }, scope)) {
       if (!fs.existsSync(destination.gate)) continue;
       // Gemini's writer also prunes markdown left by the pre-TOML releases.
       const count =
@@ -625,12 +644,30 @@ export function runSetup(options: SetupOptions = {}): void {
               extension: destination.extension,
               generate: generators[destination.format],
             });
-      const scope = destination.scope === "global" ? "Global" : "Local";
+      const destinationScope = destination.scope === "global" ? "Global" : "Local";
       const label =
         destination.harness.status === "legacy" ? `${destination.harness.label} (legacy)` : destination.harness.label;
       const noun = destination.format === "workflow" ? "workflows" : "commands";
-      console.log(`✅ ${label} (${scope}): Exported ${count} ${noun} → ${destination.dir}`);
+      console.log(`✅ ${label} (${destinationScope}): Exported ${count} ${noun} → ${destination.dir}`);
       totalCommands += count;
+    }
+
+    // Say explicitly what was left untouched instead of pretending a
+    // destination in the other scope was installed (or writing it into a
+    // throwaway clone).
+    const otherScope = scope === "global" ? "project" : scope === "project" ? "global" : null;
+    if (otherScope) {
+      const skipped = commandDestinations(registry, { home: userHome, workspace: workspaceRoot }, otherScope).filter(
+        (destination) => fs.existsSync(destination.gate),
+      );
+      if (skipped.length > 0) {
+        const labels = skipped.map((destination) => `${destination.harness.id} (${destination.scope})`).join(", ");
+        console.log(
+          `ℹ️  ${otherScope === "project" ? "Project" : "Global"} harness destinations left untouched by this ${
+            scope
+          } install: ${labels}`,
+        );
+      }
     }
   }
 
@@ -1213,6 +1250,18 @@ if (import.meta.main) {
   if (args.includes("--wire-agents")) {
     opts.wireAgentsMd = true;
   }
+
+  if (args.includes("--project") && args.includes("--global")) {
+    console.error("❌ --project and --global are mutually exclusive.");
+    process.exit(2);
+  }
+  const scopeArg = argValue("--scope");
+  const scope = scopeArg ?? (args.includes("--project") ? "project" : args.includes("--global") ? "global" : "all");
+  if (!["all", "global", "project"].includes(scope)) {
+    console.error(`❌ Invalid scope '${scope}': expected all, global, or project.`);
+    process.exit(2);
+  }
+  opts.scope = scope as InstallScope;
 
   if (args.includes("--skills-only")) {
     opts.exportCommands = false;
