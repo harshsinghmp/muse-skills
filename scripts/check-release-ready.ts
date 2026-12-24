@@ -17,6 +17,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { runCleanInstallMatrix } from "./clean-install-matrix";
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
 
@@ -126,7 +127,18 @@ if (import.meta.main) {
     for (const issue of issues) console.error(`   - ${issue}`);
     process.exit(1);
   }
+
+  // A coherent version surface is not enough if a clean machine cannot install
+  // it. Verify global and project installs from the candidate tree before the
+  // tag is allowed to exist.
+  const matrix = runCleanInstallMatrix({ repoRoot: REPO_ROOT, expectedTag: facts.tag });
+  if (!matrix.ok) {
+    console.error(`❌ release ${facts.tag} failed clean-install checks:`);
+    for (const issue of matrix.issues) console.error(`   - ${issue}`);
+    process.exit(1);
+  }
+
   console.log(
-    `✅ release ${facts.tag} is ready: HEAD == origin/main (${facts.head.slice(0, 12)}), tag free, docs agree.`,
+    `✅ release ${facts.tag} is ready: HEAD == origin/main (${facts.head.slice(0, 12)}), tag free, docs agree, clean global + project installs pass.`,
   );
 }

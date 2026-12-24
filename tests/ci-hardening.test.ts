@@ -71,10 +71,15 @@ describe("CI and supply-chain hardening (#395)", () => {
     expect(ci).toContain("bun run check:routing:matrix");
     expect(read(".github/workflows/landing-gate.yml")).toContain('"routing-matrix"');
 
-    // Checksums prove the artifact is intact; the install smoke proves it is usable.
+    // Checksums prove the artifact is intact; the clean-install matrix proves
+    // both global and project installs are usable on an empty machine.
     const smokeScript = read("scripts/release-smoke.ts");
     expect(smokeScript).toContain("installSmoke");
-    expect(smokeScript).toContain("updateagents/scripts/doctor.ts");
+    expect(smokeScript).toContain("runCleanInstallMatrix");
+    const cleanInstall = read("scripts/clean-install-matrix.ts");
+    expect(cleanInstall).toContain("muse-updateagents");
+    expect(cleanInstall).toContain("doctor.ts");
+    expect(read("scripts/check-release-ready.ts")).toContain("runCleanInstallMatrix");
   });
 
   test("the release smoke installs the tag and runs the shipped doctor", async () => {
@@ -82,8 +87,9 @@ describe("CI and supply-chain hardening (#395)", () => {
     const result = installSmoke();
     const { version } = JSON.parse(read("package.json")) as { version: string };
     expect(result.version).toBe(`v${version}`);
-    expect(result.destinations).toBeGreaterThanOrEqual(2);
+    expect(result.destinations).toBeGreaterThanOrEqual(4);
     expect(result.skills).toBeGreaterThanOrEqual(45);
+    expect(result.scopes.map((entry) => entry.scope).sort()).toEqual(["global", "project"]);
   }, 120_000);
 
   test("harness baseline refresh cannot auto-accept a removed signal", () => {
