@@ -1,3 +1,38 @@
+# 🏛️ Muse Skills v10.3.0 — <one line for humans>
+
+> **<Patch|Minor> release: <what changed and why it matters>.** <N> automated tests. <F> test files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## 🛠️ What Changed in v10.3.0
+
+- **Merge branch 'main' into dev** (`dac512a`, other): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #634 from harshsinghmp/chore/backmerge-v10.2.0** (`3691a86`, other): see the CHANGELOG entry for the detailed evidence.
+- **scope project installs to the invoking workspace** (`d63493c`, fix(install)): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #636 from harshsinghmp/fix/install-project-scope** (`ac3ae9b`, other): see the CHANGELOG entry for the detailed evidence.
+- **report only persisted global harness destinations** (`cac0127`, fix(install)): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #637 from harshsinghmp/fix/install-global-truth** (`ab0af4b`, other): see the CHANGELOG entry for the detailed evidence.
+- **align installer copy and gate clean installs in release preflight** (`ee3fd36`, fix(install)): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #638 from harshsinghmp/fix/install-copy-guards** (`e639b12`, other): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #639 from harshsinghmp/docs/v10.3-ledger** (`7226619`, other): see the CHANGELOG entry for the detailed evidence.
+
+## 📊 Verification
+
+| Metric | v10.2.0 | v10.3.0 |
+|:---|:---|:---|
+| Automated Tests | <n> | **<n>** |
+| Test Files | <n> | **<n>** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.2.0...v10.3.0
+
 # 🏛️ Muse Skills v10.2.0 — Focused GTM Tag Management, Unified Cold Outreach, and SEO Upstream Refresh
 
 > **Minor release: consolidates cold outreach into `muse-growth:cold`, repurposes `muse-gtm` around Google Tag Manager and tag-level attribution, adds the DataForSEO competitor keyword-steal pipeline, adopts upstream SEO/AEO reporting and timing guidance while retiring issue #616, fixes JS/TS doc-snippet parsing, drops the macOS smoke job, and refreshes dependencies and the docs ledger.** 1,061 automated tests across 91 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.

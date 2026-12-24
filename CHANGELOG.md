@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [10.3.0] - 2026-12-24
+
 ### Added
 
 - **Clean-install matrix in release gates** (`scripts/clean-install-matrix.ts`): runs the real installer from a network-free local snapshot in isolated fresh global and project sandboxes, asserts every reported destination persists under the selected scope with no cross-scope writes, and verifies installed and repository doctors. `release:smoke` and `check:release-ready` now both require the global and project clean installs to pass.
@@ -13,6 +15,8 @@ All notable changes to this project are documented in this file.
 - **Project-scope install and doctor truth** (`scripts/install.sh`, `scripts/export-commands.ts`, `scripts/harness-registry.ts`, `scripts/muse.ts`, `muse-updateagents`): the installer no longer changes into the ephemeral clone before exporting; it runs the cloned scripts by absolute path from the invoking workspace and passes an explicit `global`/`project` scope. Project installs now write skills, Claude mirrors, and harness commands into the project, `doctor --project` and `doctor --fix` verify that same root without creating a duplicate `~/.agents/skills` install, and an end-to-end regression test covers the real installer CLI. ([#636](https://github.com/harshsinghmp/muse-skills/pull/636))
 - **Truthful global harness reporting** (`scripts/export-commands.ts`): a global install explicitly logs other-scope harness destinations as left untouched instead of exporting local-only Copilot prompts into the deleted clone and counting them; only persisted destinations are counted and printed, with an end-to-end `--global` regression test. ([#637](https://github.com/harshsinghmp/muse-skills/pull/637))
 - **Installer copy drift** (`scripts/install.sh`): the banner now matches `package.json` (`Apache-2.0 License.`) and the help text advertises the manifest count (`46 skills`); drift guards key both to `package.json` and `skills.json`. ([#638](https://github.com/harshsinghmp/muse-skills/pull/638))
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.2.0...v10.3.0
 
 ## [10.2.0] - 2026-12-24
 
