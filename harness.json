@@ -173,6 +173,28 @@
       "skills": ["~/.config/agents/skills", "~/.agents/skills", ".agents/skills", "~/.claude/skills", ".claude/skills"],
       "note": "Custom commands were removed in favour of skills; ~/.agents/skills is its second search root.",
       "docs": "https://ampcode.com/docs/customize/skills"
+    },
+    {
+      "id": "hermes",
+      "label": "Hermes Agent",
+      "status": "skills-only",
+      "invocation": "/",
+      "commands": null,
+      "skills": ["~/.hermes/skills", "~/.agents/skills"],
+      "note": "Reads standard SKILL.md files from ~/.hermes/skills/ and derives slash commands from each skill name; scans ~/.agents/skills/ when listed under skills.external_dirs in ~/.hermes/config.yaml.",
+      "docs": "https://hermesagent.com/docs/user-guide/features/skills",
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "openclaw",
+      "label": "OpenClaw",
+      "status": "skills-only",
+      "invocation": "/",
+      "commands": null,
+      "skills": ["~/.agents/skills", ".agents/skills"],
+      "note": "Reads standard SKILL.md files directly from ~/.agents/skills (default state) and <workspace>/.agents/skills; the skill name becomes its slash command.",
+      "docs": "https://docs.openclaw.ai/tools/skills",
+      "reviewedAt": "2026-12-25"
     }
   ]
 }

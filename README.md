@@ -10,7 +10,7 @@
 [![Version](https://img.shields.io/badge/Version-10.3.0-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
 [![Skills Count](https://img.shields.io/badge/Skills-46%20Available-purple.svg?style=for-the-badge)](#-complete-skill-catalog)
 [![Tests Passing](https://img.shields.io/badge/Tests-CI%20Green%20Required-brightgreen.svg?style=for-the-badge)](.github/workflows/ci.yml)
-[![Runtime Compatibility](https://img.shields.io/badge/Compatible%20With-OpenCode%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Hermes-orange.svg?style=for-the-badge)](#-runtime-compatibility)
+[![Runtime Compatibility](https://img.shields.io/badge/Compatible%20With-OpenCode%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Hermes%20%7C%20OpenClaw-orange.svg?style=for-the-badge)](#-runtime-compatibility)
 
 </div>
 
@@ -311,9 +311,13 @@ Export native slash commands into every detected agent harness — each one in t
 | Gemini CLI | ⚠️ legacy | `.gemini/commands` | `~/.gemini/commands` | `.toml` (toml) |
 | Antigravity | 🧩 skills-only | — | — | `SKILL.md` only |
 | Amp | 🧩 skills-only | — | — | `SKILL.md` only |
+| Hermes Agent | 🧩 skills-only | — | — | `SKILL.md` only |
+| OpenClaw | 🧩 skills-only | — | — | `SKILL.md` only |
 
-**8 active · 3 skills-only · 1 legacy.** Skill roots read directly by these harnesses: `~/.agents/skills`, `.agents/skills`, `~/.claude/skills`, `.claude/skills`, `~/.config/agents/skills`.
+**8 active · 5 skills-only · 1 legacy.** Skill roots declared by these harnesses: `~/.agents/skills`, `.agents/skills`, `~/.claude/skills`, `.claude/skills`, `~/.config/agents/skills`, `~/.hermes/skills`.
 <!-- harness-matrix:end -->
+
+Hermes Agent reads `~/.hermes/skills/` directly and also scans `~/.agents/skills/` when it is listed under `skills.external_dirs` in `~/.hermes/config.yaml`; OpenClaw reads `~/.agents/skills/` and `<workspace>/.agents/skills` directly. Both load standard `SKILL.md` files and derive slash commands from each skill's `name`, so no separate command files are exported for them.
 
 ### Router Quality (measured, including the unflattering part)
 

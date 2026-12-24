@@ -59,7 +59,7 @@ export function renderHarnessTable(): string {
     "| :--- | :--- | :--- | :--- | :--- |",
     ...rows,
     "",
-    `**${active} active · ${skillsOnly} skills-only · ${legacy} legacy.** Skill roots read directly by these harnesses: ${skillRoots}.`,
+    `**${active} active · ${skillsOnly} skills-only · ${legacy} legacy.** Skill roots declared by these harnesses: ${skillRoots}.`,
   ].join("\n");
 }
 

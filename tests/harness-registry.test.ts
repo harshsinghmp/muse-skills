@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { spawnSync } from "node:child_process";
+import fs from "node:fs";
 import { join } from "node:path";
 import {
   commandDestinations,
@@ -58,7 +59,38 @@ describe("harness registry", () => {
       harnessesByStatus(registry, "skills-only")
         .map((h) => h.id)
         .sort(),
-    ).toEqual(["amp", "antigravity", "codex"]);
+    ).toEqual(["amp", "antigravity", "codex", "hermes", "openclaw"]);
+  });
+
+  test("every SKILL.md compatibility claim resolves to a harness.json entry", () => {
+    const registry = loadHarnessRegistry();
+    const ids = new Set(registry.harnesses.map((harness) => harness.id));
+    // SKILL.md metadata uses the vendor-style "gemini-cli" label; the registry id is "gemini".
+    const compatibilityAliases: Record<string, string> = { "gemini-cli": "gemini" };
+    const catalog = JSON.parse(fs.readFileSync(join(REPO_ROOT, "skills.json"), "utf8")) as {
+      skills: Array<{ name: string; path: string }>;
+    };
+    const problems: string[] = [];
+    for (const skill of catalog.skills) {
+      const source = fs.readFileSync(join(REPO_ROOT, skill.path), "utf8");
+      const match = /^ {2}compatibility:\s*\[([^\]]+)\]\s*$/m.exec(source);
+      if (!match) {
+        problems.push(`${skill.name}: missing metadata.compatibility`);
+        continue;
+      }
+      for (const rawToken of match[1].split(",")) {
+        const token = rawToken.trim();
+        const id = compatibilityAliases[token] ?? token;
+        if (!ids.has(id)) problems.push(`${skill.name}: compatibility "${token}" has no harness.json entry`);
+      }
+    }
+    expect(problems).toEqual([]);
+    // The Hermes/OpenClaw claims above are real SKILL.md readers, not command surfaces.
+    for (const id of ["hermes", "openclaw"]) {
+      const harness = registry.harnesses.find((entry) => entry.id === id);
+      expect(harness?.status).toBe("skills-only");
+      expect(harness?.commands).toBeNull();
+    }
   });
 
   test("the README harness table is generated from the registry", () => {
