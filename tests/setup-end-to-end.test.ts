@@ -121,6 +121,30 @@ function harnessTargets(home: string, workspace: string): HarnessTarget[] {
     },
     { label: "qwen (global)", dir: path.join(home, ".qwen", "commands"), extension: ".md", noun: "commands" },
     { label: "qwen (workspace)", dir: path.join(workspace, ".qwen", "commands"), extension: ".md", noun: "commands" },
+    {
+      label: "kilo (global)",
+      dir: path.join(home, ".config", "kilo", "commands"),
+      extension: ".md",
+      noun: "commands",
+    },
+    {
+      label: "kilo (workspace)",
+      dir: path.join(workspace, ".kilo", "commands"),
+      extension: ".md",
+      noun: "commands",
+    },
+    {
+      label: "factory (global)",
+      dir: path.join(home, ".factory", "commands"),
+      extension: ".md",
+      noun: "commands",
+    },
+    {
+      label: "factory (workspace)",
+      dir: path.join(workspace, ".factory", "commands"),
+      extension: ".md",
+      noun: "commands",
+    },
   ];
 }
 
@@ -170,7 +194,17 @@ beforeEach(() => {
   installedSkillsRoot = path.join(fakeHome, ".agents", "skills");
 
   // Global harnesses the CLI detects by directory existence.
-  for (const dir of [".config/opencode", ".gemini", ".claude", ".codex", ".roo", ".continue", ".qwen"]) {
+  for (const dir of [
+    ".config/opencode",
+    ".config/kilo",
+    ".factory",
+    ".gemini",
+    ".claude",
+    ".codex",
+    ".roo",
+    ".continue",
+    ".qwen",
+  ]) {
     fs.mkdirSync(path.join(fakeHome, dir), { recursive: true });
   }
   // Workspace harnesses.
@@ -184,6 +218,8 @@ beforeEach(() => {
     ".github",
     ".continue",
     ".qwen",
+    ".kilo",
+    ".factory",
   ]) {
     fs.mkdirSync(path.join(fakeWorkspace, dir), { recursive: true });
   }

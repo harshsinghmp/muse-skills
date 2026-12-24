@@ -305,6 +305,8 @@ Export native slash commands into every detected agent harness — each one in t
 | Cursor | ✅ active | `.cursor/commands` | — | `.md` (markdown) |
 | Roo Code | ✅ active | `.roo/commands` | `~/.roo/commands` | `.md` (markdown) |
 | Qwen Code | ✅ active | `.qwen/commands` | `~/.qwen/commands` | `.md` (markdown) |
+| Kilo Code | ✅ active | `.kilo/commands` | `~/.config/kilo/commands` | `.md` (markdown) |
+| Factory Droid | ✅ active | `.factory/commands` | `~/.factory/commands` | `.md` (markdown) |
 | GitHub Copilot | ✅ active | `.github/prompts` | — | `.prompt.md` (copilot) |
 | Continue | ✅ active | `.continue/prompts` | `~/.continue/prompts` | `.prompt` (continue) |
 | Windsurf | ✅ active | `.windsurf/workflows` | — | `.md` (workflow) |
@@ -314,10 +316,12 @@ Export native slash commands into every detected agent harness — each one in t
 | Hermes Agent | 🧩 skills-only | — | — | `SKILL.md` only |
 | OpenClaw | 🧩 skills-only | — | — | `SKILL.md` only |
 
-**8 active · 5 skills-only · 1 legacy.** Skill roots declared by these harnesses: `~/.agents/skills`, `.agents/skills`, `~/.claude/skills`, `.claude/skills`, `~/.config/agents/skills`, `~/.hermes/skills`.
+**10 active · 5 skills-only · 1 legacy.** Skill roots declared by these harnesses: `~/.agents/skills`, `.agents/skills`, `~/.claude/skills`, `.claude/skills`, `~/.config/agents/skills`, `~/.hermes/skills`.
 <!-- harness-matrix:end -->
 
 Hermes Agent reads `~/.hermes/skills/` directly and also scans `~/.agents/skills/` when it is listed under `skills.external_dirs` in `~/.hermes/config.yaml`; OpenClaw reads `~/.agents/skills/` and `<workspace>/.agents/skills` directly. Both load standard `SKILL.md` files and derive slash commands from each skill's `name`, so no separate command files are exported for them.
+
+Kilo Code reads Markdown slash commands from `.kilo/commands/` (project) and `~/.config/kilo/commands/` (global), and Factory Droid reads `.factory/commands` (workspace) and `~/.factory/commands` (personal); both also load skills from `~/.agents/skills/` and `.agents/skills/`.
 
 ### Router Quality (measured, including the unflattering part)
 

@@ -62,6 +62,26 @@ describe("harness registry", () => {
     ).toEqual(["amp", "antigravity", "codex", "hermes", "openclaw"]);
   });
 
+  test("Kilo Code and Factory Droid are active Markdown command surfaces", () => {
+    const registry = loadHarnessRegistry();
+    for (const [id, globalDir, projectDir] of [
+      ["kilo", "~/.config/kilo/commands", ".kilo/commands"],
+      ["factory", "~/.factory/commands", ".factory/commands"],
+    ] as const) {
+      const harness = registry.harnesses.find((entry) => entry.id === id);
+      expect(harness?.status).toBe("active");
+      expect(harness?.commands).toEqual({
+        format: "markdown",
+        extension: ".md",
+        global: globalDir,
+        project: projectDir,
+      });
+      expect(harness?.skills).toEqual(["~/.agents/skills", ".agents/skills"]);
+      expect(harness?.docs.startsWith("https://")).toBe(true);
+      expect(harness?.reviewedAt).toBe("2026-12-25");
+    }
+  });
+
   test("every SKILL.md compatibility claim resolves to a harness.json entry", () => {
     const registry = loadHarnessRegistry();
     const ids = new Set(registry.harnesses.map((harness) => harness.id));

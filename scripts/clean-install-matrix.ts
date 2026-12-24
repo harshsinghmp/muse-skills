@@ -129,8 +129,12 @@ function checkCase(
 
   // Both scopes start with real harness directories on the machine so the
   // "other scope" path is exercised, not merely absent.
-  for (const dir of [".claude", ".qwen"]) mkdirSync(join(home, dir), { recursive: true });
-  for (const dir of [".git/hooks", ".claude", ".github"]) mkdirSync(join(workspace, dir), { recursive: true });
+  for (const dir of [".claude", ".qwen", ".config/kilo", ".factory"]) {
+    mkdirSync(join(home, dir), { recursive: true });
+  }
+  for (const dir of [".git/hooks", ".claude", ".github", ".kilo", ".factory"]) {
+    mkdirSync(join(workspace, dir), { recursive: true });
+  }
   writeCloneShim(bin, snapshot.repo, realGit);
 
   const env: NodeJS.ProcessEnv = {
@@ -163,12 +167,22 @@ function checkCase(
   const targetRoot = scope === "global" ? home : workspace;
   const expectedDestinations =
     scope === "global"
-      ? [join(home, ".claude", "commands"), join(home, ".qwen", "commands")]
-      : [join(workspace, ".claude", "commands"), join(workspace, ".github", "prompts")];
+      ? [
+          join(home, ".claude", "commands"),
+          join(home, ".qwen", "commands"),
+          join(home, ".config", "kilo", "commands"),
+          join(home, ".factory", "commands"),
+        ]
+      : [
+          join(workspace, ".claude", "commands"),
+          join(workspace, ".kilo", "commands"),
+          join(workspace, ".factory", "commands"),
+          join(workspace, ".github", "prompts"),
+        ];
   const expectedSkipped =
     scope === "global"
-      ? "Project harness destinations left untouched by this global install: claude-code (project), copilot (project)"
-      : "Global harness destinations left untouched by this project install: claude-code (global), qwen (global)";
+      ? "Project harness destinations left untouched by this global install: claude-code (project), kilo (project), factory (project), copilot (project)"
+      : "Global harness destinations left untouched by this project install: claude-code (global), qwen (global), kilo (global), factory (global)";
 
   const exported = [...output.matchAll(/Exported (\d+) (?:commands|workflows) → (.+)$/gm)].map((match) => ({
     count: Number(match[1]),
@@ -219,6 +233,8 @@ function checkCase(
       join(workspace, ".agents", "skills"),
       join(workspace, ".claude", "skills"),
       join(workspace, ".claude", "commands"),
+      join(workspace, ".kilo", "commands"),
+      join(workspace, ".factory", "commands"),
       join(workspace, ".github", "prompts"),
     ]) {
       if (existsSync(forbidden)) issues.push(`global install wrote project path: ${forbidden}`);
@@ -229,6 +245,8 @@ function checkCase(
       join(home, ".claude", "skills"),
       join(home, ".claude", "commands"),
       join(home, ".qwen", "commands"),
+      join(home, ".config", "kilo", "commands"),
+      join(home, ".factory", "commands"),
     ]) {
       if (existsSync(forbidden)) issues.push(`project install wrote global path: ${forbidden}`);
     }
@@ -275,7 +293,7 @@ function checkCase(
     const surfaces = report.checks.find((check) => check.id === "harness-surfaces");
     if (!surfaces?.ok) {
       issues.push(`doctor harness-surfaces failed: ${surfaces?.detail ?? "missing check"}`);
-    } else if (!surfaces.detail.includes("2 destination(s) complete")) {
+    } else if (!surfaces.detail.includes(`${expectedDestinations.length} destination(s) complete`)) {
       issues.push(`doctor harness-surfaces unexpected detail: ${surfaces.detail}`);
     }
     const mirrorCheck = report.checks.find((check) => check.id === "skill-mirror");
