@@ -5,7 +5,7 @@
 ## Overview
 
 Installable via `npx skills add harshsinghmp/muse-skills` or individually per skill.
-All skills conform to RFC specifications with YAML frontmatter, standardized sections (When to Use, Quick Reference, Procedure, Pitfalls, Verification), companion READMEs, and runtime tool definitions compatible with Hermes, OpenClaw, Claude Code, Codex, Cursor, Gemini CLI, and OpenCode.
+All skills conform to RFC specifications with YAML frontmatter, standardized sections (When to Use, Quick Reference, Procedure, Pitfalls, Verification), companion READMEs, and runtime tool definitions compatible with Hermes, OpenClaw, Claude Code, Codex, Cursor, Gemini CLI, Kilo Code, Factory Droid, and OpenCode.
 
 ## Operational Standards (shipped with the suite and auto-scaffolded into projects)
 
