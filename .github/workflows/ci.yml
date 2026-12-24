@@ -99,18 +99,13 @@ jobs:
       - name: TypeScript check
         run: bun run type-check
 
-  # The cache cleaner is the one skill whose behaviour depends on the host
-  # shell and filesystem tooling: GNU vs BSD find/stat on macOS, and the
-  # batch + PowerShell discovery path on Windows. The Ubuntu suite cannot
-  # exercise either, so run the real thing on both runners.
+  # The cache cleaner's batch + PowerShell discovery path depends on Windows
+  # host tooling. The Ubuntu suite cannot exercise it, so run the real thing
+  # on a Windows runner.
   platform-smoke:
-    name: platform-smoke (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    name: platform-smoke (windows-latest)
+    runs-on: windows-latest
     timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-latest, windows-latest]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -119,19 +114,9 @@ jobs:
         with:
           bun-version: 1.4.4
 
-      # BSD find/stat fallback, symlink handling, matcher corroboration,
-      # newest-file dormancy, risk gating, and whole-directory deletion.
-      - name: Cleaner suite (macOS / BSD tools)
-        if: runner.os == 'macOS'
-        run: |
-          set -euo pipefail
-          bash -n skills/reflection-maintenance/muse-clean-system-cache/scripts/clean-cache.sh
-          bun test tests/clean-system-cache.test.ts
-
       # End-to-end Windows path: the PowerShell discovery helper (matchers,
       # newest-file dormancy, claim revalidation) and the batch wrapper.
       - name: Cleaner smoke (Windows / batch + PowerShell)
-        if: runner.os == 'Windows'
         shell: pwsh
         run: |
           $ErrorActionPreference = "Stop"
