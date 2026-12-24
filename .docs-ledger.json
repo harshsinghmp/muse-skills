@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-24T18:05:33.483Z",
-  "head": "cb218de7492ca2f2c1b86564cf36e237efee2072",
+  "updatedAt": "2026-12-24T20:31:27.561Z",
+  "head": "48ff0726b28c48f11014caf3df8a14cc68943ae2",
   "watermark": {
-    "point": 339,
-    "commit": "cb218de7492ca2f2c1b86564cf36e237efee2072",
-    "date": "2026-12-24T18:05:33.432Z",
+    "point": 346,
+    "commit": "48ff0726b28c48f11014caf3df8a14cc68943ae2",
+    "date": "2026-12-24T20:31:27.562Z",
     "releaseTag": "v10.3.0"
   },
   "agentWatermark": {
@@ -1814,8 +1814,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/invariants.md"],
-          "evidence": "phrase \"merge sync\" found in .agents/context/invariants.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"merge sync\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -2158,8 +2158,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"entry point\" found in .agents/context/current.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"entry point\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -4019,8 +4019,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/decisions.md"],
-          "evidence": "phrase \"secret scan\" found in .agents/context/decisions.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"secret scan\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -4054,8 +4054,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/invariants.md"],
-          "evidence": "phrase \"sync gate\" found in .agents/context/invariants.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"sync gate\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -13170,8 +13170,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"post merge\" found in .agents/context/current.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"post merge\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -16315,6 +16315,276 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-24T18:05:31.064Z"
+    },
+    {
+      "id": "DP-0340",
+      "point": 340,
+      "commit": "73ad782edab304fc9688331171ac8313010f7004",
+      "shortCommit": "73ad782",
+      "date": "2026-12-24",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #645 from harshsinghmp/feat/muse-seo-upstream-lock-238e7ea",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T20:31:04.092Z"
+    },
+    {
+      "id": "DP-0341",
+      "point": 341,
+      "commit": "6ab679dc419a78e6969e20d2e47c50ed42058b7a",
+      "shortCommit": "6ab679d",
+      "date": "2026-12-25",
+      "type": "fix",
+      "scope": "harness",
+      "summary": "point docs URLs at canonical pages and match wbr paths",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "harness-health.baseline.json",
+        "harness.json",
+        "scripts/check-harness-health.ts",
+        "tests/harness-health.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"Harness docs URLs after upstream moves\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"Harness docs URLs after upstream moves\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T20:31:04.092Z"
+    },
+    {
+      "id": "DP-0342",
+      "point": 342,
+      "commit": "feb934a55940633cf916d8f622ec70748470739b",
+      "shortCommit": "feb934a",
+      "date": "2026-12-24",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #646 from harshsinghmp/feat/harness-docs-truth",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T20:31:04.092Z"
+    },
+    {
+      "id": "DP-0343",
+      "point": 343,
+      "commit": "bafdcb0b339f60399660680dd523d66a3fb10196",
+      "shortCommit": "bafdcb0",
+      "date": "2026-12-25",
+      "type": "feat",
+      "scope": "harness",
+      "summary": "register verified Hermes and OpenClaw skill surfaces",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "README.md",
+        "harness.json",
+        "scripts/sync-harness-docs.ts",
+        "tests/harness-registry.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"hermes openclaw\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"verified hermes\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"hermes openclaw\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T20:31:04.092Z"
+    },
+    {
+      "id": "DP-0344",
+      "point": 344,
+      "commit": "1c40a058105afcc7d760731538eefb4124b5c4ff",
+      "shortCommit": "1c40a05",
+      "date": "2026-12-24",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #647 from harshsinghmp/feat/harness-hermes-openclaw",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T20:31:04.092Z"
+    },
+    {
+      "id": "DP-0345",
+      "point": 345,
+      "commit": "3bb360a1155aee9ee4b4a90a114a38eb318744c5",
+      "shortCommit": "3bb360a",
+      "date": "2026-12-25",
+      "type": "feat",
+      "scope": "harness",
+      "summary": "add verified Kilo Code and Factory Droid command surfaces",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "README.md",
+        "harness-health.baseline.json",
+        "harness.json",
+        "scripts/clean-install-matrix.ts",
+        "tests/clean-install-matrix.test.ts",
+        "tests/harness-registry.test.ts",
+        "tests/setup-end-to-end.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"kilo code\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"kilo code\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"Kilo Code, Factory Droid\" found in llms.txt",
+          "manual": true
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T20:31:04.092Z"
+    },
+    {
+      "id": "DP-0346",
+      "point": 346,
+      "commit": "48ff0726b28c48f11014caf3df8a14cc68943ae2",
+      "shortCommit": "48ff072",
+      "date": "2026-12-24",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #648 from harshsinghmp/feat/harness-kilo-factory",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T20:31:04.092Z"
     }
   ]
 }
