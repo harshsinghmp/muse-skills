@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "note": "Pinned commit SHAs for read-only SEO/AEO reference tracking. Never auto-execute or auto-merge remote prompt text into SKILL.md.",
   "sources": {
     "open-seo": {
@@ -30,7 +30,7 @@
     "everyinfra": {
       "repo": "everyinfra/seo-skills",
       "license": "Apache-2.0",
-      "sha": "21ade9eafb2da5dfd88defa358bc649159fbda89",
+      "sha": "238e7ea6291289ffebbaedba256e70d70aa29dca",
       "role": "Algorithm-update attribution, server-log AI visits, lifecycle/site-type playbooks, migrations, YouTube GEO"
     },
     "marketingskills": {

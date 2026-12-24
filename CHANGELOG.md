@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- **Upstream SEO/AEO lock refresh** (`muse-seo`): advanced the reviewed `everyinfra/seo-skills` lock from `21ade9ea` to `238e7ea6` after inspecting the two-commit range (`README.md` catalog stats only: 156 → 171 platforms, 1,595 → 1,753 APIs; no skill, reference, script, or prompt changes). No upstream text was adopted; `seo-upstream-sync --check-only` now reports 0 updates across all six sources.
+
 ### Fixed
 
 - **Flaky concurrent swarm-dispatch test** (`tests/swarm-mesh-dispatch.test.ts`): wait for both dispatchers to exit and reconcile final mesh state from the persisted ledger instead of asserting transient per-process snapshots, which could briefly report `UNCLAIMED_TASK` and fail the first v10.3.0 Release workflow. ([#641](https://github.com/harshsinghmp/muse-skills/pull/641))
