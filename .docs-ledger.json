@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-24T16:28:39.820Z",
-  "head": "c3bb477f5cb9015414ec1a59ff6d40b5f2ee31ef",
+  "updatedAt": "2026-12-24T16:37:00.388Z",
+  "head": "dc464d327539e818d2e13d32388ec4529f623852",
   "watermark": {
-    "point": 320,
-    "commit": "c3bb477f5cb9015414ec1a59ff6d40b5f2ee31ef",
-    "date": "2026-12-24T16:28:39.821Z",
+    "point": 321,
+    "commit": "dc464d327539e818d2e13d32388ec4529f623852",
+    "date": "2026-12-24T16:37:00.388Z",
     "releaseTag": "v10.1.0"
   },
   "agentWatermark": {
-    "point": 320,
-    "commit": "c3bb477f5cb9015414ec1a59ff6d40b5f2ee31ef",
-    "syncedAt": "2026-12-24T16:28:37.788Z"
+    "point": 321,
+    "commit": "dc464d327539e818d2e13d32388ec4529f623852",
+    "syncedAt": "2026-12-24T16:36:58.342Z"
   },
   "points": [
     {
@@ -10325,7 +10325,7 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"github codeql\" found in .agents/context/current.md"
+          "evidence": "phrase \"bump github\" found in .agents/context/current.md"
         }
       },
       "shipped": true,
@@ -13482,7 +13482,7 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"github codeql\" found in .agents/context/current.md"
+          "evidence": "phrase \"bump github\" found in .agents/context/current.md"
         }
       },
       "shipped": true,
@@ -15466,7 +15466,7 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"platform smoke\" found in .agents/context/current.md"
+          "evidence": "phrase \"macos platform\" found in .agents/context/current.md"
         }
       },
       "shipped": false,
@@ -15511,7 +15511,7 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"algorithm timing\" found in .agents/context/current.md"
+          "evidence": "phrase \"adopt upstream\" found in .agents/context/current.md"
         }
       },
       "shipped": false,
@@ -15621,6 +15621,41 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-24T16:28:16.839Z"
+    },
+    {
+      "id": "DP-0321",
+      "point": 321,
+      "commit": "dc464d327539e818d2e13d32388ec4529f623852",
+      "shortCommit": "dc464d3",
+      "date": "2026-12-24",
+      "type": "chore",
+      "scope": "deps",
+      "summary": "refresh biome, musememory, and lockfile pins (#630)",
+      "breaking": false,
+      "files": ["biome.json", "bun.lock", "package.json"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["RELEASE_NOTES.md"],
+          "evidence": "phrase \"refresh biome\" found in RELEASE_NOTES.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["RELEASE_NOTES.md"],
+          "evidence": "phrase \"refresh biome\" found in RELEASE_NOTES.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"refresh biome\" found in .agents/context/current.md"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T16:36:49.798Z"
     }
   ]
 }
