@@ -21,6 +21,7 @@ All notable changes to this project are documented in this file.
 ### Dependencies
 
 - **GitHub Actions pins**: bumped `softprops/action-gh-release` from `3.0.5` to `3.0.6` in `.github/workflows/release.yml` ([#617](https://github.com/harshsinghmp/muse-skills/pull/617)) and `github/codeql-action/upload-sarif` from `4.39.6` to `4.39.7` in `.github/workflows/ci.yml` ([#618](https://github.com/harshsinghmp/muse-skills/pull/618)).
+- **Dependency refresh**: bumped `@biomejs/biome` from `2.6.11` to `2.6.12` with the matching `biome.json` schema, and refreshed `bun.lock` to `musememory` `3.7.1` (`@modelcontextprotocol/sdk` `1.32.3`); no runtime behavior change. ([#630](https://github.com/harshsinghmp/muse-skills/pull/630))
 
 ## [10.1.0] - 2026-12-22
 
