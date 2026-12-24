@@ -651,6 +651,24 @@ export function runSetup(options: SetupOptions = {}): void {
       console.log(`✅ ${label} (${destinationScope}): Exported ${count} ${noun} → ${destination.dir}`);
       totalCommands += count;
     }
+
+    // Say explicitly what was left untouched instead of pretending a
+    // destination in the other scope was installed (or writing it into a
+    // throwaway clone).
+    const otherScope = scope === "global" ? "project" : scope === "project" ? "global" : null;
+    if (otherScope) {
+      const skipped = commandDestinations(registry, { home: userHome, workspace: workspaceRoot }, otherScope).filter(
+        (destination) => fs.existsSync(destination.gate),
+      );
+      if (skipped.length > 0) {
+        const labels = skipped.map((destination) => `${destination.harness.id} (${destination.scope})`).join(", ");
+        console.log(
+          `ℹ️  ${otherScope === "project" ? "Project" : "Global"} harness destinations left untouched by this ${
+            scope
+          } install: ${labels}`,
+        );
+      }
+    }
   }
 
   // 3. Wire Secretary into AGENTS.md
