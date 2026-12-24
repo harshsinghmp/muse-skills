@@ -9,8 +9,8 @@
 #   MUSE_SKILLS_ALLOW_UNVERIFIED=1  proceed when a release has no checksum asset (not recommended)
 #
 # Flags (for non-interactive / CI automation):
-#   --all                 Install all 45 skills & native slash commands (default)
-#   --skills-only         Install 45 skills only
+#   --all                 Install all 46 skills & native slash commands (default)
+#   --skills-only         Install 46 skills only
 #   --commands-only       Export slash commands only
 #   --sync-agents         Automatically run updateagents to modernize workspace context
 #   --new-project [dir]   Automatically launch new-project scaffolder in specified directory
@@ -69,7 +69,7 @@ CYAN="\033[36m"
 RESET="\033[0m"
 
 echo -e "${BOLD}${BLUE}🏛️  Muse Skills Universal Installer (v10.2.0)${RESET}"
-echo -e "Curated suite of 46 universal AI agent skills. MIT License."
+echo -e "Curated suite of 46 universal AI agent skills. Apache-2.0 License."
 echo "================================================================"
 
 # ─── 1. Verify Runtime (Bun preferred, Node fallback) ────────────────────────
