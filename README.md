@@ -250,6 +250,17 @@ Or install scoped specifically to your current project:
 npx skills add harshsinghmp/muse-skills --scope project
 ```
 
+### Pinned Installer Scopes
+
+The repository installer (`scripts/install.sh`) keeps the invoking directory as its working root. Pass `--project` or `--global` to select the scope explicitly; the exporter and doctor receive the same scope, so skills, Claude skill mirrors, and native commands land in that root, the other scope is left untouched, and the success log lists only destinations that persist:
+
+```bash
+bash scripts/install.sh --non-interactive --project   # <project>/.agents/skills + project commands/mirrors
+bash scripts/install.sh --non-interactive --global    # ~/.agents/skills + global commands/mirrors
+bun scripts/muse.ts doctor --project                  # verify the project root
+bun scripts/muse.ts doctor --global                   # verify the global root
+```
+
 ### Standard vs. Full Selection
 
 All 46 skills are available by default, but three carry first-class destructive modes: `muse-database`, `muse-clean-system-cache`, and `muse-obliterate`. The `standard` selection covers the other 43:
