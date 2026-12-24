@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-22T16:16:00.663Z",
-  "head": "c5b0e6f7ab2146ece7010e420fe40ce9c7fc1e04",
+  "updatedAt": "2026-12-23T20:06:08.668Z",
+  "head": "322644f2824ebe037667b8878689a9c76eccd70f",
   "watermark": {
-    "point": 316,
-    "commit": "c5b0e6f7ab2146ece7010e420fe40ce9c7fc1e04",
-    "date": "2026-12-22T16:16:00.664Z",
+    "point": 317,
+    "commit": "322644f2824ebe037667b8878689a9c76eccd70f",
+    "date": "2026-12-23T20:06:08.669Z",
     "releaseTag": "v10.1.0"
   },
   "agentWatermark": {
@@ -15401,6 +15401,42 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-22T16:15:31.767Z"
+    },
+    {
+      "id": "DP-0317",
+      "point": 317,
+      "commit": "322644f2824ebe037667b8878689a9c76eccd70f",
+      "shortCommit": "322644f",
+      "date": "2026-12-23",
+      "type": "feat",
+      "scope": "seo",
+      "summary": "competitor keyword-steal pipeline in muse-seo content mode (#622)",
+      "breaking": false,
+      "files": ["CHANGELOG.md", "skills/agency-delivery/muse-seo/references/content.md"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"competitor keyword\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"keyword-steal\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-23T20:06:04.661Z"
     }
   ]
 }
