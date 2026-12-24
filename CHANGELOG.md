@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Clean-install matrix in release gates** (`scripts/clean-install-matrix.ts`): runs the real installer from a network-free local snapshot in isolated fresh global and project sandboxes, asserts every reported destination persists under the selected scope with no cross-scope writes, and verifies installed and repository doctors. `release:smoke` and `check:release-ready` now both require the global and project clean installs to pass.
+
 ## [10.2.0] - 2026-12-24
 
 ### Added

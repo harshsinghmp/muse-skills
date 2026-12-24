@@ -477,6 +477,10 @@ bun run check:mcp
 # Verify a published release: tag commit, checksums.txt asset, installer pin (scripts/release-smoke.ts)
 bun run release:smoke
 
+# Verify clean global and project installs in isolated sandboxes (scripts/clean-install-matrix.ts)
+# Also runs inside release:smoke and check:release-ready
+bun scripts/clean-install-matrix.ts
+
 # Dependency + docs-ledger gates (scripts/check-deps.ts, scripts/check-docs-ledger.ts)
 bun run check:deps
 bun run check:ledger
