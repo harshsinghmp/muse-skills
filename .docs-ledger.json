@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-24T16:50:50.861Z",
-  "head": "3691a869e643ebec705d534a1cc16825f0c25d54",
+  "updatedAt": "2026-12-24T17:36:47.267Z",
+  "head": "e639b123d1151687151d08c450afdb31a05bc969",
   "watermark": {
-    "point": 325,
-    "commit": "3691a869e643ebec705d534a1cc16825f0c25d54",
-    "date": "2026-12-24T16:50:50.862Z",
+    "point": 331,
+    "commit": "e639b123d1151687151d08c450afdb31a05bc969",
+    "date": "2026-12-24T17:36:47.268Z",
     "releaseTag": "v10.2.0"
   },
   "agentWatermark": {
@@ -7235,8 +7235,8 @@
         "developer": {
           "required": true,
           "status": "documented",
-          "docs": ["CHANGELOG.md"],
-          "evidence": "phrase \"release preflight\" found in CHANGELOG.md"
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release preflight\" found in llms.txt"
         },
         "user": {
           "required": true,
@@ -15803,6 +15803,231 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-24T16:50:48.740Z"
+    },
+    {
+      "id": "DP-0326",
+      "point": 326,
+      "commit": "d63493cc1bbdef2e56b1a9898eb98519265ec48b",
+      "shortCommit": "d63493c",
+      "date": "2026-12-24",
+      "type": "fix",
+      "scope": "install",
+      "summary": "scope project installs to the invoking workspace",
+      "breaking": false,
+      "files": [
+        "scripts/export-commands.ts",
+        "scripts/harness-registry.ts",
+        "scripts/install.sh",
+        "scripts/muse.ts",
+        "skills/core-engine/muse-updateagents/scripts/doctor.ts",
+        "tests/installer-project-scope.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"project installs\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"scope project\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"project installs\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T17:36:13.882Z"
+    },
+    {
+      "id": "DP-0327",
+      "point": 327,
+      "commit": "ac3ae9b1208183b34244e90e38897b90ea063365",
+      "shortCommit": "ac3ae9b",
+      "date": "2026-12-24",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #636 from harshsinghmp/fix/install-project-scope",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T17:36:13.882Z"
+    },
+    {
+      "id": "DP-0328",
+      "point": 328,
+      "commit": "cac0127cb7bbd80e573aebd976190de6ecfe759a",
+      "shortCommit": "cac0127",
+      "date": "2026-12-24",
+      "type": "fix",
+      "scope": "install",
+      "summary": "report only persisted global harness destinations",
+      "breaking": false,
+      "files": ["scripts/export-commands.ts", "tests/installer-global-scope.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"report only\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"report only\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T17:36:13.882Z"
+    },
+    {
+      "id": "DP-0329",
+      "point": 329,
+      "commit": "ab0af4b4a3f8ebb7cee8a216deec7a492ac9ec81",
+      "shortCommit": "ab0af4b",
+      "date": "2026-12-24",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #637 from harshsinghmp/fix/install-global-truth",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T17:36:13.882Z"
+    },
+    {
+      "id": "DP-0330",
+      "point": 330,
+      "commit": "ee3fd36db3ea78cb38d09bab056078b71067298e",
+      "shortCommit": "ee3fd36",
+      "date": "2026-12-24",
+      "type": "fix",
+      "scope": "install",
+      "summary": "align installer copy and gate clean installs in release preflight",
+      "breaking": false,
+      "files": [
+        "scripts/check-release-ready.ts",
+        "scripts/clean-install-matrix.ts",
+        "scripts/install.sh",
+        "scripts/release-smoke.ts",
+        "tests/ci-hardening.test.ts",
+        "tests/clean-install-matrix.test.ts",
+        "tests/installer-copy.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"installer copy\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"installer copy\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T17:36:13.882Z"
+    },
+    {
+      "id": "DP-0331",
+      "point": 331,
+      "commit": "e639b123d1151687151d08c450afdb31a05bc969",
+      "shortCommit": "e639b12",
+      "date": "2026-12-24",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #638 from harshsinghmp/fix/install-copy-guards",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T17:36:13.882Z"
     }
   ]
 }
