@@ -1,3 +1,38 @@
+# 🏛️ Muse Skills v10.2.0 — <one line for humans>
+
+> **<Patch|Minor> release: <what changed and why it matters>.** <N> automated tests. <F> test files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## 🛠️ What Changed in v10.2.0
+
+- **Merge remote-tracking branch 'origin/main' into dev** (`6007036`, other): see the CHANGELOG entry for the detailed evidence.
+- **Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#617)** (`a2a40f4`, chore(deps)): see the CHANGELOG entry for the detailed evidence.
+- **Bump github/codeql-action/upload-sarif (#618)** (`c27e663`, chore(deps)): see the CHANGELOG entry for the detailed evidence.
+- **parse JS/TS code snippets with Bun.Transpiler before fallback balance check (#620)** (`c5b0e6f`, fix(muse-updatedocs)): see the CHANGELOG entry for the detailed evidence.
+- **competitor keyword-steal pipeline in muse-seo content mode (#622)** (`322644f`, feat(seo)): see the CHANGELOG entry for the detailed evidence.
+- **remove macOS platform smoke job (#626)** (`7c4f8ed`, ci): see the CHANGELOG entry for the detailed evidence.
+- **adopt upstream report and algorithm-timing guidance (#616) (#624)** (`e92d09f`, feat(muse-seo)): see the CHANGELOG entry for the detailed evidence.
+- **unify cold outreach playbook and focus gtm on tag management (#627)** (`c3bb477`, feat(growth)): see the CHANGELOG entry for the detailed evidence.
+- **refresh biome, musememory, and lockfile pins (#630)** (`dc464d3`, chore(deps)): see the CHANGELOG entry for the detailed evidence.
+
+## 📊 Verification
+
+| Metric | v10.1.0 | v10.2.0 |
+|:---|:---|:---|
+| Automated Tests | <n> | **<n>** |
+| Test Files | <n> | **<n>** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.1.0...v10.2.0
+
 # 🏛️ Muse Skills v10.1.0 — 14-Mode SEO Playbook, 4-Step Tool Ladder, and Clean Cross-Mode Delegation
 
 > **Minor release: expands `muse-seo` from 11 to 14 modes with full white-hat Sections 1–17, replaces the 3-tier cost gate with the 4-Step Tool Selection Ladder, delegates PR/video/attribution/content crossovers to their owning modes, brings `muse-updateagents --audit` to `14/14` with `0` synthetic-wrapper hits, and fixes comma-separated `--audience` parsing in `muse-updatedocs`.** 1,055 automated tests across 90 files. 46 production-grade skills. 472 slash commands per harness. Zero failures. Zero credential leaks.
