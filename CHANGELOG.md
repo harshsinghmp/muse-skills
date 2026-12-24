@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [10.2.0] - 2026-12-24
+
 ### Added
 
 - **DataForSEO + AI competitor keyword-steal pipeline in `muse-seo:content`** (`muse-seo`): extended the Competitor Gap Heist & SERP-Overlap Clustering playbook in `references/content.md` with steps 5-8 — DataForSEO Labs `google/ranked_keywords` peer export (`keyword, URL, position, search volume`, BYO key, `maxCostUsd` cap quoted first), AI-agent weakness triage (weak search-intent matching, thin content, missing subtopics), positions `1-10` rank-window filter, and a brief-to-draft handoff through the onpage gate + 20-Point Editorial Unslop Filter; step 1 now prefers low-DR peers you can realistically outrank. ([#622](https://github.com/harshsinghmp/muse-skills/pull/622))
@@ -22,6 +24,8 @@ All notable changes to this project are documented in this file.
 
 - **GitHub Actions pins**: bumped `softprops/action-gh-release` from `3.0.5` to `3.0.6` in `.github/workflows/release.yml` ([#617](https://github.com/harshsinghmp/muse-skills/pull/617)) and `github/codeql-action/upload-sarif` from `4.39.6` to `4.39.7` in `.github/workflows/ci.yml` ([#618](https://github.com/harshsinghmp/muse-skills/pull/618)).
 - **Dependency refresh**: bumped `@biomejs/biome` from `2.6.11` to `2.6.12` with the matching `biome.json` schema, and refreshed `bun.lock` to `musememory` `3.7.1` (`@modelcontextprotocol/sdk` `1.32.3`); no runtime behavior change. ([#630](https://github.com/harshsinghmp/muse-skills/pull/630))
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.1.0...v10.2.0
 
 ## [10.1.0] - 2026-12-22
 

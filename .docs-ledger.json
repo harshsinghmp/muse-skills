@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-24T16:37:00.388Z",
-  "head": "dc464d327539e818d2e13d32388ec4529f623852",
+  "updatedAt": "2026-12-24T16:40:42.356Z",
+  "head": "7a34569fa7008939c496b5ee829659e2b0bea223",
   "watermark": {
     "point": 321,
     "commit": "dc464d327539e818d2e13d32388ec4529f623852",
     "date": "2026-12-24T16:37:00.388Z",
-    "releaseTag": "v10.1.0"
+    "releaseTag": "v10.2.0"
   },
   "agentWatermark": {
     "point": 321,
@@ -15288,8 +15288,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.2.0",
       "createdAt": "2026-12-22T16:15:31.767Z"
     },
     {
@@ -15324,8 +15324,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.2.0",
       "createdAt": "2026-12-22T16:15:31.767Z"
     },
     {
@@ -15360,8 +15360,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.2.0",
       "createdAt": "2026-12-22T16:15:31.767Z"
     },
     {
@@ -15398,8 +15398,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.2.0",
       "createdAt": "2026-12-22T16:15:31.767Z"
     },
     {
@@ -15434,8 +15434,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.2.0",
       "createdAt": "2026-12-23T20:06:04.661Z"
     },
     {
@@ -15469,8 +15469,8 @@
           "evidence": "phrase \"macos platform\" found in .agents/context/current.md"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.2.0",
       "createdAt": "2026-12-24T16:28:16.838Z"
     },
     {
@@ -15514,8 +15514,8 @@
           "evidence": "phrase \"adopt upstream\" found in .agents/context/current.md"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.2.0",
       "createdAt": "2026-12-24T16:28:16.839Z"
     },
     {
@@ -15618,8 +15618,8 @@
           "evidence": "phrase \"cold outreach\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.2.0",
       "createdAt": "2026-12-24T16:28:16.839Z"
     },
     {
@@ -15653,8 +15653,8 @@
           "evidence": "phrase \"refresh biome\" found in .agents/context/current.md"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.2.0",
       "createdAt": "2026-12-24T16:36:49.798Z"
     }
   ]
