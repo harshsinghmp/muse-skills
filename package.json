@@ -109,7 +109,7 @@
     "change:skill": "bun scripts/change-skill.ts"
   },
   "type": "module",
-  "version": "10.2.0",
+  "version": "10.3.0",
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
     "bun-types": "1.5.0",

@@ -6,7 +6,11 @@ import {
   dispatchSwarmPlanOnMesh,
   type SwarmPlan,
 } from "../skills/context-orchestration/muse-coupling-router/scripts/swarm-dispatcher";
-import { type MeshLedger, meshStatus } from "../skills/context-orchestration/muse-coupling-router/scripts/swarm-mesh";
+import {
+  type MeshLedger,
+  meshStatus,
+  reconcileMesh,
+} from "../skills/context-orchestration/muse-coupling-router/scripts/swarm-mesh";
 import { withTempDir } from "./helpers";
 
 const REPO_ROOT = join(import.meta.dir, "..");
@@ -152,7 +156,13 @@ describe("mesh-backed swarm dispatch", () => {
         const done = persisted.claims.filter((claim) => claim.status === "DONE").map((claim) => claim.taskId);
         expect(done.sort()).toEqual(plan.tasks.map((task) => task.id).sort());
         expect(persisted.claims.filter((claim) => claim.stale)).toEqual([]);
-        expect([firstOut.mesh.anomalies, secondOut.mesh.anomalies].flat()).toEqual([]);
+        // Per-dispatcher reconcile snapshots are timing-dependent: one process
+        // can finish while the other has not yet claimed its remaining task, so
+        // its snapshot briefly reports UNCLAIMED_TASK. Only the final persisted
+        // reconciliation after both exits can prove the run is anomaly-free.
+        const finalMesh = reconcileMesh(stateDir);
+        expect(finalMesh.completed).toBe(plan.tasks.length);
+        expect(finalMesh.anomalies).toEqual([]);
       }),
     60_000,
   );
