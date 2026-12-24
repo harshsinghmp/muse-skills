@@ -1,29 +1,65 @@
-# 🏛️ Muse Skills v10.2.0 — <one line for humans>
+# 🏛️ Muse Skills v10.2.0 — Focused GTM Tag Management, Unified Cold Outreach, and SEO Upstream Refresh
 
-> **<Patch|Minor> release: <what changed and why it matters>.** <N> automated tests. <F> test files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+> **Minor release: consolidates cold outreach into `muse-growth:cold`, repurposes `muse-gtm` around Google Tag Manager and tag-level attribution, adds the DataForSEO competitor keyword-steal pipeline, adopts upstream SEO/AEO reporting and timing guidance while retiring issue #616, fixes JS/TS doc-snippet parsing, drops the macOS smoke job, and refreshes dependencies and the docs ledger.** 1,061 automated tests across 91 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
 
 ---
 
-## 🛠️ What Changed in v10.2.0
+## ✨ Highlights
 
-- **Merge remote-tracking branch 'origin/main' into dev** (`6007036`, other): see the CHANGELOG entry for the detailed evidence.
-- **Bump softprops/action-gh-release from 3.0.5 to 3.0.6 (#617)** (`a2a40f4`, chore(deps)): see the CHANGELOG entry for the detailed evidence.
-- **Bump github/codeql-action/upload-sarif (#618)** (`c27e663`, chore(deps)): see the CHANGELOG entry for the detailed evidence.
-- **parse JS/TS code snippets with Bun.Transpiler before fallback balance check (#620)** (`c5b0e6f`, fix(muse-updatedocs)): see the CHANGELOG entry for the detailed evidence.
-- **competitor keyword-steal pipeline in muse-seo content mode (#622)** (`322644f`, feat(seo)): see the CHANGELOG entry for the detailed evidence.
-- **remove macOS platform smoke job (#626)** (`7c4f8ed`, ci): see the CHANGELOG entry for the detailed evidence.
-- **adopt upstream report and algorithm-timing guidance (#616) (#624)** (`e92d09f`, feat(muse-seo)): see the CHANGELOG entry for the detailed evidence.
-- **unify cold outreach playbook and focus gtm on tag management (#627)** (`c3bb477`, feat(growth)): see the CHANGELOG entry for the detailed evidence.
-- **refresh biome, musememory, and lockfile pins (#630)** (`dc464d3`, chore(deps)): see the CHANGELOG entry for the detailed evidence.
+### 🧊 Unified Cold Outreach & Repurposed `muse-gtm` (`muse-growth`, `muse-gtm`, `muse-paidads`)
+- Consolidated cold email, prospecting/list building, lead scoring, follow-ups, multichannel cadence, reply handling, sales handover, and outreach experiments into one integrated **`muse-growth:cold`** playbook (`muse-growth` 14 → 15 modes) that references the owning `skill:mode` craft at each step by @harshsinghmp in #627.
+- Repurposed **`muse-gtm`** as a focused **Google Tag Manager and tag-level attribution** department with seven modes (`setup`, `events`, `server`, `consent`, `conversions`, `debug`, `audit`), folding displaced outbound content into research, sales-enablement, launch, analytics, and cold playbooks, moving account-change safety guardrails into `muse-paidads`, and removing the retired third-party integration name from shipped content by @harshsinghmp in #627.
+- Net command surface: **471 slash commands per harness** (`46` skills + `415` mode commands + `10` aliases), with README and release-script counts synced by @harshsinghmp in #632.
+
+### 🔎 SEO Content Pipeline & Upstream #616 Triage (`muse-seo`)
+- Extended the Competitor Gap Heist & SERP-Overlap Clustering playbook in `muse-seo:content` with **steps 5–8**: DataForSEO Labs `google/ranked_keywords` peer export (`keyword, URL, position, search volume`, BYO key, `maxCostUsd` cap quoted first), AI-agent weakness triage, positions `1–10` rank-window filter, and a brief-to-draft handoff through the onpage gate and 20-Point Editorial Unslop Filter by @harshsinghmp in #622.
+- Adopted upstream report and algorithm-timing guidance across `muse-seo/references/{audit,aeo,drift}.md` and `data/algorithm-updates.json`: open-seo's two-sentence verdict, plain-language editing pass, cut-only-the-failing-part copy ladder, verify-before-saving check, and generated-prompt hypothesis guardrail; everyinfra's Dec 2–18 core update overlap/baseline timing and Dec 16 Jan 2027 preannouncement status by @harshsinghmp in #624.
+- Follow-up review of the two remaining 2026-12-24 watcher heads (`claude-seo` `63e1a590`, `everyinfra` `21ade9ea`) skipped text adoption, advanced reviewed lock SHAs, confirmed `seo-upstream-sync.ts --check-only` reports **0 updates** across all six tracked sources, and retired issue #616 by @harshsinghmp in #629.
+
+### 🛠️ Reliability, CI & Dependencies (`muse-updatedocs`, CI, `package.json`)
+- Fixed `verifyCodeSnippets` to parse fenced JS/TS snippets with `Bun.Transpiler` before fallback brace/paren balancing, clearing the false positive on `internal-link-graph.mjs` regex literals in `muse-seo/references/onpage.md` (`97/97` valid blocks, `0` errors) by @harshsinghmp in #620.
+- Removed the `macos-latest` cache-cleaner job from the CI `platform-smoke` matrix, kept the real Windows batch/PowerShell smoke intact, updated `CONTRIBUTING.md`, and added a CI hardening regression test by @harshsinghmp in #626.
+- Refreshed dependencies: `@biomejs/biome` `2.6.11 → 2.6.12` with matching schema, `musememory` `3.6.0 → 3.7.1` (`@modelcontextprotocol/sdk` `1.32.3`), `softprops/action-gh-release` `3.0.5 → 3.0.6`, and `github/codeql-action/upload-sarif` `4.39.6 → 4.39.7` by @harshsinghmp in #617, #618, #630.
+- Checkpointed the docs ledger through `DP-0321` (`321/321` complete, `0` pending) and advanced `agentWatermark` to `DP-0321` by @harshsinghmp in #628, #631.
+
+---
+
+## 🛠️ What's Changed
+
+### ✨ Features
+- Add DataForSEO Labs + AI competitor keyword-steal pipeline steps to `muse-seo:content` by @harshsinghmp in #622
+- Adopt upstream SEO/AEO report and algorithm-timing guidance in `muse-seo` by @harshsinghmp in #624
+
+### ♻️ Refactors
+- Unify cold outreach into `muse-growth:cold` and repurpose `muse-gtm` for Google Tag Manager/tag-level attribution by @harshsinghmp in #627
+
+### 🐛 Fixes
+- Parse JS/TS documentation snippets with `Bun.Transpiler` before fallback balance check by @harshsinghmp in #620
+- Remove macOS platform smoke job while keeping Windows-only CI coverage by @harshsinghmp in #626
+
+### 📚 Documentation
+- Refresh reviewed `muse-seo` upstream lock SHAs and retire issue #616 by @harshsinghmp in #629
+- Checkpoint `.docs-ledger.json` through `DP-0321`, sync local agent context, and align command-surface counts to 471 by @harshsinghmp in #628, #631, #632
+
+### 📦 Dependencies
+- Bump GitHub Actions pins (`action-gh-release`, `codeql-action/upload-sarif`) by @harshsinghmp in #617, #618
+- Refresh `@biomejs/biome`, `musememory`, and `bun.lock` by @harshsinghmp in #630
+
+---
 
 ## 📊 Verification
 
 | Metric | v10.1.0 | v10.2.0 |
 |:---|:---|:---|
-| Automated Tests | <n> | **<n>** |
-| Test Files | <n> | **<n>** |
+| Automated Tests | 1,055 | **1,061** |
+| Test Files | 90 | **91** |
+| Slash Commands per Harness | 472 | **471** |
+| `muse-gtm` Modes | 9 | **7** |
+| `muse-growth` Modes | 14 | **15** |
 | Test Failures | 0 | **0** |
 | Secret Leaks | 0 | **0** |
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.1.0...v10.2.0
 
 ## 🚀 Install
 
@@ -31,7 +67,7 @@
 npx skills add harshsinghmp/muse-skills
 ```
 
-**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.1.0...v10.2.0
+---
 
 # 🏛️ Muse Skills v10.1.0 — 14-Mode SEO Playbook, 4-Step Tool Ladder, and Clean Cross-Mode Delegation
 
