@@ -47,9 +47,20 @@ Boundary: meeting decisions are not logged here — route to retain qbr.
 - [ ] KPIs carry full definitions with baselines; artefacts ruled out before hypotheses; data/research conflicts resolved by source, not averaged.
 - [ ] Quarterly cut shows prior-quarter trend, a risk register (owner/mitigation/date), and a next-quarter plan (owner/date).
 
+## GTM metrics loop (pipeline and growth reporting)
+
+Use this loop for recurring growth/pipeline reports; deep attribution modeling stays in `attribution` and tag implementation in `gtm`.
+
+1. **Select 5–7 metrics max:** pipeline coverage (3–4× sales-led, 2–3× PLG), CAC payback (<8 months), Magic Number (>0.75 efficient, >1.0 excellent, <0.5 red flag), NRR (>106% median, >120% best-in-class), TTFV (<15 min self-serve, <1 day sales-led), slippage (<15% weekly), speed-to-lead (<5 min).
+2. **Three dashboard tiers:** board 5–7 metrics monthly → executive 10–12 weekly → operator 15–25 daily. Every metric comes from system-of-record APIs — no hand-edited slides; every metric carries a benchmark, target, or trend line.
+3. **Attribution inputs:** match lookback to sales cycle (90d SMB, 180d mid-market, 365d enterprise); pre-revenue first-touch, $1–5M U-shaped, $5–20M W-shaped; tag agent/AI-SDR touches `source=AI-SDR`. Modeling detail belongs in `attribution`; instrumentation/click IDs in `gtm:conversions`.
+4. **Weekly cadence (30–45 min):** scorecard → pipeline movements → leading indicators → deals at risk → 2–3 owned actions → one rotating deep-dive. Keep ~60% leading / 40% lagging indicators.
+5. **Data-health gate:** score CRM completeness/accuracy/recency/consistency before trusting reports; below 70% means stop trusting reports and clean first (data decays ~2.1%/month).
+
 ## Routing
 
 - Deep instrumentation or event-definition work → tracking mode.
+- GTM container/tag/conversion plumbing → `gtm`; ambiguous source/tag failure → `gtm:debug` / `gtm:audit`.
 - Meeting decisions → retain qbr.
 
 ## Sources

@@ -50,6 +50,17 @@ State your sample and saturation plan up front. Use the shared `sample-size` scr
 - Larger quant read-outs → `analytics` (cro/experimentation harness).
 - Personas/journeys turned into content → `content`.
 - Findings logged → `evidence-ledger`.
+- Cold prospect list scoring/sequencing → `growth:cold`.
+- Sales demo/playbook/objection execution → `sales-enablement`.
+- Positioning narrative from validated findings → `growth:positioning`.
+
+## Technical Advisory Board (TAB) discovery frame
+
+1. **Invitation:** frame as architecture research, never as a demo or sales call: *"We're doing architecture research on how engineering teams handle [specific bottleneck] in [stack]. Not selling — looking for 20 minutes of technical advice on how your team tackles this."* Recruit at least 5 unaffiliated practitioners; never friends or colleagues.
+2. **20-minute, 4-phase script:** (a) current reality and past behavior, 7 min — walk through the last time the failure happened and what they touched, only past 6 months; (b) status quo and breaking point, 5 min — what they use instead, why it sticks, what would make them abandon it; (c) pain and budget precedent, 5 min — active search/sprints spent, whose budget a solution comes from; (d) network expansion and referrals, 3 min — who else deals with this exact problem.
+3. **Filter polite fiction from validation:** discard "sounds cool", "I'd use that", "add AI"; keep past actions — built a script, spent budget, paid for a broken tool, asked to test on staging today.
+4. **Update ground truth:** tag verified points `[validated]` with citation notes in `.agents/context/product.md`, remove/refine invalidated assumptions, log evidence in `evidence-ledger`, and define an explicit **Anti-ICP** (who is not a fit and gets a "no").
+5. **Quality gate:** ≥5 unaffiliated interviews, findings grounded in past actions, verbatim language captured, ground truth updated, anti-ICP stated.
 
 ## Sources
 

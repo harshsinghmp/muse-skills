@@ -197,6 +197,6 @@
   {
     "id": "v12-40",
     "prompt": "the founder is doing every demo; build a repeatable sales motion",
-    "expect": "muse-gtm:founder-sales"
+    "expect": "muse-sales-enablement:playbook"
   }
 ]

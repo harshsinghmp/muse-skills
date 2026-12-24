@@ -1,10 +1,10 @@
 ---
 name: muse-growth
-aliases: ["strategy", "scaling", "positioning", "go-to-market", "gtm", "pricing-strategy", "competitive-analysis", "producthunt", "product-hunt", "viral-loop", "k-factor", "growth"]
-description: "Full strategy and scaling department: positioning, marketing funnels, pricing, product launch, competitor analysis, referral/partnership growth, churn prevention, public relations, community building, conversion rate optimization (CRO), viral loop coefficient engineering (K-factor), and growth audits — routed through fourteen modes. Use when asked to sharpen positioning or a value proposition, map an acquisition/conversion funnel, set or test pricing, plan a product or feature launch, analyze competitors and the market, audit landing page conversion rates, model viral loops and K-factors, build a referral or affiliate program, reduce churn and drive renewals, draft press releases and media pitches, architect and engage Discord/Skool/Slack communities, or audit growth experiments. Not for executing channels (paidads/seo/smm) or measuring results (analytics)."
-argument-hint: "[positioning|funnels|pricing|launch|competitor|referral|retention|pr|community|cro|viral|programmatic-cro|audit|affiliates-referrals]"
+aliases: ["strategy", "scaling", "positioning", "go-to-market", "pricing-strategy", "competitive-analysis", "producthunt", "product-hunt", "viral-loop", "k-factor", "growth", "cold-email", "cold-outreach", "prospecting", "cold-outbound"]
+description: "Full strategy and scaling department: positioning, marketing funnels, pricing, product launch, competitor analysis, referral/partnership growth, churn prevention, public relations, community building, conversion rate optimization (CRO), viral loop coefficient engineering (K-factor), cold outreach, and growth audits — routed through fifteen modes. Use when asked to sharpen positioning or a value proposition, map an acquisition/conversion funnel, set or test pricing, plan a product or feature launch, analyze competitors and the market, audit landing page conversion rates, model viral loops and K-factors, build a referral or affiliate program, reduce churn and drive renewals, draft press releases and media pitches, architect Discord/Skool/Slack communities, run cold email/prospecting/follow-up/reply-handover/outreach experiments, or audit growth experiments. Not for executing channels (paidads/seo/smm) or measuring results (analytics)."
+argument-hint: "[positioning|funnels|pricing|launch|cold|competitor|referral|retention|pr|community|cro|viral|programmatic-cro|audit|affiliates-referrals]"
 user-invocable: true
-version: 2.0.0
+version: 2.1.0
 author: Harsh Singh
 license: Apache-2.0
 platforms: [macos, linux, windows]
@@ -12,17 +12,17 @@ category: agency-delivery
 metadata:
   category: agency-delivery
   priority: 34
-  aliases: ["strategy", "scaling", "positioning", "go-to-market", "gtm", "pricing-strategy", "competitive-analysis", "producthunt", "product-hunt", "viral-loop", "k-factor", "growth"]
-  suggested_skills: ["muse-analytics", "muse-content", "muse-paidads", "muse-seo"]
+  aliases: ["strategy", "scaling", "positioning", "go-to-market", "pricing-strategy", "competitive-analysis", "producthunt", "product-hunt", "viral-loop", "k-factor", "growth", "cold-email", "cold-outreach", "prospecting", "cold-outbound"]
+  suggested_skills: ["muse-analytics", "muse-content", "muse-paidads", "muse-seo", "muse-crm", "muse-sales-enablement", "muse-research"]
   hermes:
-    tags: ["growth", "strategy", "positioning", "messaging", "funnels", "pricing", "launch", "go-to-market", "competitor-analysis", "market", "scaling", "value-proposition", "producthunt", "product-hunt", "pr", "public-relations", "earned-media", "press-release", "community", "community-building", "discord", "skool", "slack", "viral-loop", "k-factor", "referral-mechanics"]
-    related_skills: ["muse-analytics", "muse-content", "muse-paidads", "muse-seo"]
-    suggested_skills: ["muse-analytics", "muse-content", "muse-paidads", "muse-seo"]
+    tags: ["growth", "strategy", "positioning", "messaging", "funnels", "pricing", "launch", "go-to-market", "competitor-analysis", "market", "scaling", "value-proposition", "producthunt", "product-hunt", "pr", "public-relations", "earned-media", "press-release", "community", "community-building", "discord", "skool", "slack", "viral-loop", "k-factor", "referral-mechanics", "cold-outreach", "cold-email", "prospecting", "lead-generation", "follow-up", "reply-handling", "sales-handover"]
+    related_skills: ["muse-analytics", "muse-content", "muse-paidads", "muse-seo", "muse-crm", "muse-sales-enablement", "muse-research"]
+    suggested_skills: ["muse-analytics", "muse-content", "muse-paidads", "muse-seo", "muse-crm", "muse-sales-enablement", "muse-research"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
     category: agency-delivery
-    suggested_skills: ["muse-analytics", "muse-content", "muse-paidads", "muse-seo"]
-    primary_triggers: ["positioning", "value proposition", "funnel strategy", "pricing strategy", "product launch", "go to market", "competitor analysis", "market analysis", "producthunt", "product hunt launch", "press release", "public relations", "media pitch", "crisis comms", "community", "discord community", "skool", "slack community", "viral loop", "viral coefficient", "k factor", "referral engine"]
+    suggested_skills: ["muse-analytics", "muse-content", "muse-paidads", "muse-seo", "muse-crm", "muse-sales-enablement", "muse-research"]
+    primary_triggers: ["positioning", "value proposition", "funnel strategy", "pricing strategy", "product launch", "go to market", "competitor analysis", "market analysis", "producthunt", "product hunt launch", "press release", "public relations", "media pitch", "crisis comms", "community", "discord community", "skool", "slack community", "viral loop", "viral coefficient", "k factor", "referral engine", "cold email", "cold outreach", "prospecting", "prospect list", "lead scoring", "outbound sequence", "follow up email", "cold linkedin dm", "reply handling", "sales handover"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
@@ -42,7 +42,8 @@ Every invocation resolves to exactly **one** mode. Match the request, then load 
 | **positioning** | "positioning", "value proposition", "messaging", "differentiation", "ai defensibility", "moat", "beyond the wrapper" | Positioning and value proposition from audience, competitive gap, and AI defensibility moats | [references/positioning.md](references/positioning.md) |
 | **funnels** | "funnel", "acquisition funnel", "conversion funnel", "customer journey" | Funnel mapping and stage-by-stage improvement plan | [references/funnels.md](references/funnels.md) |
 | **pricing** | "pricing", "pricing strategy", "how much to charge", "pricing tiers" | Pricing structure from value, willingness, and positioning | [references/pricing.md](references/pricing.md) |
-| **launch** | "launch plan", "go to market", "gtm", "product launch", "producthunt", "product hunt launch", "show hn", "hacker news launch", "reddit launch", "developer launch" | Go-to-market launch plan with sequencing, Product Hunt, Show HN, and technical Reddit playbooks | [references/launch.md](references/launch.md) |
+| **launch** | "launch plan", "go to market", "product launch", "producthunt", "product hunt launch", "show hn", "hacker news launch", "reddit launch", "developer launch", "launch audit", "anti-puffery" | Go-to-market launch plan with sequencing, Product Hunt, Show HN, technical Reddit playbooks, launch-readiness and anti-puffery audit | [references/launch.md](references/launch.md) |
+| **cold** | "cold email", "cold outreach", "prospecting", "prospect list", "lead scoring", "target accounts", "outbound sequence", "follow up email", "breakup email", "cold linkedin dm", "reply handling", "sales handover", "cold outreach experiment" | One integrated cold-outreach playbook: list, score, sequence, deliverability, reply handling, handover, and readout | [references/cold.md](references/cold.md) |
 | **competitor** | "competitor analysis", "competitive landscape", "market analysis", "who else does this" | Competitor and market analysis with actionable gaps | [references/competitor.md](references/competitor.md) |
 | **referral** | "referral program", "affiliate program", "co-marketing", "refer a friend" | Referral/affiliate/co-marketing program design and partner-fit analysis | [references/referral.md](references/referral.md) |
 | **retention** | "churn", "reduce churn", "retention", "win back", "cancel flow", "dunning" | Churn prevention and renewal strategy (voluntary vs involuntary) | [references/retention.md](references/retention.md) |
@@ -71,6 +72,7 @@ Loadable by topic; also routable as `/growth-<file>` commands (not separate rout
 - Mapping and improving an acquisition → conversion funnel.
 - Setting, testing, or restructuring pricing.
 - Planning a product, feature, or market launch.
+- Running cold outreach end to end: prospecting and list building, lead scoring, cold email/LinkedIn sequences, follow-ups, reply handling, sales handover, and cold-outreach experiments.
 - Analyzing competitors and the competitive landscape.
 - Auditing and optimizing landing page conversion rates (CRO) and hero value proposition density.
 
@@ -80,6 +82,8 @@ Loadable by topic; also routable as `/growth-<file>` commands (not separate rout
 - Measuring and reporting results → `analytics`.
 - Producing the launch asset copy → `content`.
 - Visual brand identity → `design`.
+- Google Tag Manager implementation, dataLayer, server-side tagging, consent mode, or tag/conversion plumbing → `gtm`.
+- Complex objection handbooks, sales playbooks, or demos → `sales-enablement`; CRM deliverability/contact plumbing → `crm`.
 
 ---
 
@@ -94,13 +98,14 @@ Loadable by topic; also routable as `/growth-<file>` commands (not separate rout
 | 'How do we convert landing page visitors into customers?' | cro |
 | 'What should we charge, and how?' | pricing |
 | 'How do we take this to market?' | launch |
+| 'How do we build and convert a cold prospect list into conversations?' | cold |
 | 'What is everyone else doing?' | competitor |
 | 'How do we grow via referrals/partners?' | referral |
 | 'How do we engineer viral compounding and K-factor loops?' | viral |
 | 'How do we keep what we won?' | retention |
 | 'How do we build belonging and peer rituals?' | community |
 
-Order: competitor → positioning → cro → funnels → pricing → launch → referral → retention → community. Know the landscape, choose the position, optimize conversion, build the path, then protect and compound what you earn.
+Order: competitor → positioning → cro → funnels → pricing → launch → cold → referral → retention → community. Know the landscape, choose the position, optimize conversion, build the path, then protect and compound what you earn.
 
 ### Verification gate (every mode)
 
@@ -114,6 +119,7 @@ Order: competitor → positioning → cro → funnels → pricing → launch →
 - Executing the chosen channels → `paidads` / `seo` / `smm` / `content`.
 - Measuring the bet → `analytics`.
 - Launch assets → `content` + `design`.
+- Tag implementation and conversion plumbing → `gtm`; domain deliverability and contacts → `crm`; objection/sales playbook → `sales-enablement`; user interviews → `research:user-research`.
 
 ---
 
@@ -147,6 +153,7 @@ a mutation failure with `|| true` or `2>/dev/null`.
 - Launch with no audience warmed beforehand.
 - Competitor analysis that lists features without insight.
 - Unsourced market claims presented as fact.
+- Cold outreach that mixes segments, skips verification/suppression, or measures raw replies instead of positive replies and booked calls.
 
 ---
 
@@ -158,3 +165,4 @@ a mutation failure with `|| true` or `2>/dev/null`.
 - [ ] The plan is a testable bet with a metric and review point.
 - [ ] Pricing reflects perceived value, not cost alone.
 - [ ] Launch sequences audience warming before the ask.
+- [ ] Cold outreach plan has an ICP, verified unique list, compliant suppression ledger, 2–3 touch sequence, reply handling, handover packet, and keep/extend/kill readout.

@@ -1,7 +1,7 @@
 ---
 name: muse-sales-enablement
 aliases: ["sales-enablement", "demo-scripting", "objection-handling", "sales-playbook", "sales-assets"]
-description: "Pre-sale sales enablement department: demo scripts and narration, objection-handling handbooks, one-pagers, and sales playbooks — routed through five modes. Use when asked to write a sales demo script, draft objection-handling answers, build a one-pager or leave-behind, or assemble a sales playbook for a client's sales team. Not for proposals or deal terms (ops), outbound pipeline (gtm), or marketing content (content)."
+description: "Pre-sale sales enablement department: demo scripts and narration, objection-handling handbooks, one-pagers, and sales playbooks — routed through five modes. Use when asked to write a sales demo script, draft objection-handling answers, build a one-pager or leave-behind, or assemble a sales playbook for a client's sales team. Not for proposals or deal terms (ops), outbound pipeline/cold outreach (growth:cold), or marketing content (content)."
 argument-hint: "[demo|objection|one-pager|playbook|audit]"
 user-invocable: true
 version: 2.0.0
@@ -13,15 +13,15 @@ metadata:
   category: agency-delivery
   priority: 42
   aliases: ["sales-enablement", "demo-scripting", "objection-handling", "sales-playbook", "sales-assets"]
-  suggested_skills: ["muse-growth", "muse-ops", "muse-gtm", "muse-content", "muse-client-comms"]
+  suggested_skills: ["muse-growth", "muse-ops", "muse-research", "muse-content", "muse-client-comms"]
   hermes:
     tags: ["sales", "sales-enablement", "demo", "objection-handling", "one-pager", "playbook", "pitch", "closing"]
-    related_skills: ["muse-growth", "muse-ops", "muse-gtm", "muse-content", "muse-client-comms"]
-    suggested_skills: ["muse-growth", "muse-ops", "muse-gtm", "muse-content", "muse-client-comms"]
+    related_skills: ["muse-growth", "muse-ops", "muse-research", "muse-content", "muse-client-comms"]
+    suggested_skills: ["muse-growth", "muse-ops", "muse-research", "muse-content", "muse-client-comms"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   openclaw:
     category: agency-delivery
-    suggested_skills: ["muse-growth", "muse-ops", "muse-gtm", "muse-content", "muse-client-comms"]
+    suggested_skills: ["muse-growth", "muse-ops", "muse-research", "muse-content", "muse-client-comms"]
     primary_triggers: ["sales demo script", "objection handling", "sales playbook", "one pager", "pitch deck narration", "close the deal"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "run_command", "grep_search"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
@@ -40,9 +40,9 @@ Every invocation resolves to exactly **one** mode. Match the request, then load 
 | Mode | Trigger phrases | Behavior | Reference |
 |:---|:---|:---|:---|
 | **demo** | "demo script", "sales demo", "walk me through the pitch", "demo narration" | Outcome-led demo script and narration with pause points and proof | [references/demo.md](references/demo.md) |
-| **objection** | "objection handling", "faq for sales", "competitor objection", "price objection" | Honest objection-handling handbook keyed to real buyer concerns | [references/objection.md](references/objection.md) |
+| **objection** | "objection handling", "faq for sales", "competitor objection", "price objection", "let me think about it", "we can build it ourselves" | Honest objection-handling handbook keyed to real buyer concerns | [references/objection.md](references/objection.md) |
 | **one-pager** | "one pager", "leave-behind", "sales one sheet", "why us" | One-pager: the value in one scannable page for reps to leave behind | [references/one-pager.md](references/one-pager.md) |
-| **playbook** | "sales playbook", "sales process", "rep onboarding", "deal playbook" | Sales playbook: stages, scripts, disqualify rules, and pitch paths | [references/playbook.md](references/playbook.md) |
+| **playbook** | "sales playbook", "sales process", "rep onboarding", "deal playbook", "founder sales", "repeatable sales motion", "developer champion", "dev-to-buyer" | Sales playbook: stages, scripts, disqualify rules, and pitch paths | [references/playbook.md](references/playbook.md) |
 | **audit** | "audit sales assets", "enablement audit", "demo review" | Audit of existing sales assets for consistency and buyer truth | [references/audit.md](references/audit.md) |
 
 Only the resolved mode's reference is loaded — the rest stay on disk, saving tokens on every run.
@@ -58,7 +58,7 @@ Only the resolved mode's reference is loaded — the rest stay on disk, saving t
 ### Anti-Triggers
 
 - Proposal, SOW, deal terms → `ops`.
-- Outbound pipeline, lead scoring, cold outreach → `gtm`.
+- Outbound pipeline, lead scoring, cold outreach → `growth:cold`.
 - Marketing copy, case-study, blog → `content`.
 - Positioning / pricing strategy behind the assets → `growth`.
 
@@ -86,7 +86,7 @@ Order: know the real objections (from win/loss + calls) → one-pager → demo �
 ### Suite contracts
 
 - Strategy inputs → `growth` (positioning/pricing); buyer intelligence → `research` (entity-dossier/market-pulse).
-- The assets execute GTM; outbound leads → `gtm`.
+- The assets execute the sale; cold outreach/list/handover → `growth:cold`; discovery interviews → `research:user-research`.
 - Client status on the program → `client-comms`.
 
 ---

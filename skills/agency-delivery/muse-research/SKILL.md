@@ -68,7 +68,7 @@ Loadable by topic; also routable as `/research-<file>` commands (not separate ro
 - Publishing findings as blog/social copy → `content` / `smm`.
 - Measuring live results / dashboards → `analytics`.
 - Competitive positioning strategy execution → `growth` (research informs it here).
-- Cold outreach target research → `gtm`.
+- Cold outreach target list, scoring, and sequencing → `growth:cold` (account/person facts may use `entity-dossier` here).
 
 ---
 

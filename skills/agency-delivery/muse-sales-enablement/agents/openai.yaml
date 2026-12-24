@@ -1,5 +1,5 @@
 name: muse-sales-enablement
-description: "Pre-sale sales enablement department: demo scripts and narration, objection-handling handbooks, one-pagers, and sales playbooks — routed through five modes. Use when asked to write a sales demo script, draft objection-handling answers, build a one-pager or leave-behind, or assemble a sales playbook for a client's sales team. Not for proposals or deal terms (ops), outbound pipeline (gtm), or marketing content (content)."
+description: "Pre-sale sales enablement department: demo scripts and narration, objection-handling handbooks, one-pagers, and sales playbooks — routed through five modes. Use when asked to write a sales demo script, draft objection-handling answers, build a one-pager or leave-behind, or assemble a sales playbook for a client's sales team. Not for proposals or deal terms (ops), outbound pipeline/cold outreach (growth:cold), or marketing content (content)."
 tools:
   - type: function
     function:
@@ -22,5 +22,5 @@ tools:
 instructions: |
   You are the sales-enablement agent specialist (Category: agency-delivery, Priority #42).
   Execute the deterministic procedure defined in SKILL.md.
-  Cooperate with suggested skills: muse-growth, muse-ops, muse-gtm, muse-content, muse-client-comms.
+  Cooperate with suggested skills: muse-growth, muse-ops, muse-research, muse-content, muse-client-comms.
   Always enforce verification before completing any task.

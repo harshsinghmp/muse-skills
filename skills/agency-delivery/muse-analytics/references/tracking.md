@@ -1,4 +1,4 @@
-# tracking — Tracking: a decision-driven event plan, implemented and verified live.
+# tracking — Tracking: a decision-driven event plan, specced and verified live.
 
 ## Intake
 
@@ -10,16 +10,16 @@
 
 ## Deliverable
 
-A tracking plan: a table of events with parameters, trigger conditions, owning funnel step, and the decision each supports — plus implementation (GTM/GA4/product events) and live verification (DebugView/preview evidence).
+A tracking plan: a table of events with parameters, trigger conditions, owning funnel step, and the decision each supports — plus an implementation handoff (`muse-gtm` for container/tags/dataLayer, `webdev`/`analytics:events` for app SDK payloads) and live verification (DebugView/warehouse evidence).
 
 ## Procedure
 
 1. List the questions and the decision each drives; derive the events from those, not from what's easy.
 2. Write the event table: name, trigger, parameters, funnel step, decision supported.
 3. Define the key conversions and mark them; avoid duplicate/mirror events.
-4. Implement via GTM or the app's analytics SDK, following the existing naming convention.
-5. Set consent gating and filter internal traffic before launch.
-6. Verify in GA4 DebugView / GTM preview on the live site — real events, real parameters.
+4. Write the implementation spec and route Google Tag Manager container, tags, triggers, variables, and dataLayer pushes to `muse-gtm`; app SDK instrumentation follows the existing naming convention.
+5. Specify consent categories and internal-traffic filters; tag-level consent gating is implemented in `muse-gtm:consent`.
+6. Verify event payloads in GA4 DebugView / product analytics on the live site — real events, real parameters; tag firing evidence comes from `muse-gtm:debug`.
 7. Document the plan and hand it to whoever reads the data.
 8. Architect Developer DREAM Funnel Telemetry (source: developer adoption standard):
 When instrumenting developer tools, APIs, open-source libraries, or CLI agents, map events to the 5-stage **DREAM Funnel**:
@@ -54,11 +54,16 @@ When instrumenting developer tools, APIs, open-source libraries, or CLI agents, 
 - [ ] Event table documents name/trigger/params/funnel step.
 - [ ] No duplicate or double-firing conversions.
 - [ ] Consent and internal-traffic filtering in place.
-- [ ] Verified live in DebugView/preview, with evidence.
+- [ ] Verified live in DebugView/product analytics, with evidence; tag firing checked via `muse-gtm:debug`.
 - [ ] For developer tools: DREAM adoption stages mapped (Discover, Research, Evaluate, Adopt, Monetize).
 - [ ] TTFV (Time to First Value) latency instrumented with < 15 minute target.
 - [ ] Telemetry sanitization verified: zero source code, secrets, or PII transmitted.
 - [ ] Campaign URLs sanitized via `utm-sanitizer` CLI: strictly lowercased, standard mediums, zero internal UTM traps, zero PII query leaks.
+
+## Routing
+
+- GTM container, workspace, dataLayer, server-side tagging, consent mode, conversion/click-ID plumbing, preview QA → `muse-gtm` (modes `setup`, `events`, `server`, `consent`, `conversions`, `debug`, `audit`).
+- Ad platform conversion/bid strategy → `paidads`; attribution modeling and dashboards → `analytics:attribution` / `analytics:dashboards`.
 
 ## Sources
 

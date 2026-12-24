@@ -1,6 +1,6 @@
 # 📈 growth
 
-The strategy and scaling department head: one skill across fourteen modes — positioning, funnels, pricing, launch, competitor, referral, retention, pr, community, cro, viral, programmatic-cro, audit, affiliates-referrals affiliates-referrals. Choose the playing field, then make the bets measurable.
+The strategy and scaling department head: one skill across fifteen modes — positioning, funnels, pricing, launch, cold, competitor, referral, retention, pr, community, cro, viral, programmatic-cro, audit, affiliates-referrals. Choose the playing field, then make the bets measurable.
 
 ## Install
 
@@ -32,6 +32,7 @@ Run a CRO audit on our landing page hero section, enforce anti-slop copy, and ch
 | **funnels** | funnel strategy & mapping | Funnels: map acquisition → conversion → retention, then fix the weakest stage. |
 | **pricing** | pricing strategy | Pricing: value-based tiers, tested and aligned to positioning. |
 | **launch** | product launch / GTM | Launch: warmed audience, sequenced channels, and launch-day metrics. |
+| **cold** | cold email / prospecting / follow-up sequence / reply handling | Cold outreach: one integrated playbook from target list to booked conversation, including scoring, sequence, deliverability, handover, and readout. |
 | **competitor** | competitor analysis | Competitor: sourced landscape analysis that surfaces a usable gap. |
 | **referral** | referral & affiliate programs | Referral/affiliate program design and partner-fit economics. |
 | **retention** | churn reduction & renewals | Voluntary/involuntary churn prevention, dunning cadences, and winback flows. |
@@ -46,7 +47,7 @@ Run a CRO audit on our landing page hero section, enforce anti-slop copy, and ch
 ## How it works
 
 1. **Intake** — the department gate in SKILL.md Quick Reference.
-2. **Mode resolution** — fourteen mode per run; only its reference loads (token-efficient).
+2. **Mode resolution** — fifteen mode per run; only its reference loads (token-efficient).
 3. **Execute** — the mode playbook in `references/`.
 4. **Gate** — verification checklist before delivery.
 

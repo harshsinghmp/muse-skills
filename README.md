@@ -18,7 +18,7 @@
 # ⚡ Option A: Quick Install (Agent Natural Language Discovery)
 npx skills add harshsinghmp/muse-skills
 
-# 🚀 Option B: Instant Remote Setup (46 Skills + 472 Slash Commands Per Harness — No Clone Needed)
+# 🚀 Option B: Instant Remote Setup (46 Skills + 471 Slash Commands Per Harness — No Clone Needed)
 curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v10.1.0/scripts/install.sh | bash
 
 # 🛠️ Option C: Manual Setup (From Source)
@@ -194,8 +194,8 @@ The hardening gate that audits every line of code, design asset, and deployment.
 | [`muse-evidence-ledger`](skills/context-orchestration/muse-evidence-ledger/README.md) | Persistent per-project evidence tracking and source-cited claim verification gate enforcing 'No source, no claim. No verification path, no release.' |
 | [`muse-gauntlet-loop`](skills/quality-review/muse-gauntlet-loop/README.md) | Bounded multi-agent quality improvement loop preventing infinite iterations, self-grading delusions, and regression churn. |
 | [`muse-git`](skills/core-engine/muse-git/README.md) | Autonomous end-to-end Git & GitHub release engine: 9-tier anti-slop triage, 4-phase branching, surgical test gating, and semver release automation. |
-| [`muse-growth`](skills/agency-delivery/muse-growth/README.md) | Full strategy and scaling department: positioning, marketing funnels, pricing, product launch, competitor analysis, conversion rate optimization (CRO), viral loop coefficient engineering ($K$-factor), community building, and growth audits across 14 modes. |
-| [`muse-gtm`](skills/agency-delivery/muse-gtm/README.md) | Outbound & developer GTM department: account research, lead scoring, cold email, TAB customer discovery, champion enablement, and founder sales across 9 modes. |
+| [`muse-growth`](skills/agency-delivery/muse-growth/README.md) | Full strategy and scaling department: positioning, marketing funnels, pricing, product launch, competitor analysis, referral/partnership growth, churn prevention, PR, community, conversion rate optimization (CRO), viral loop coefficient engineering ($K$-factor), cold outreach, and growth audits across 15 modes. |
+| [`muse-gtm`](skills/agency-delivery/muse-gtm/README.md) | Google Tag Manager and tag-level attribution department: container and workspace governance, dataLayer events, server-side tagging, consent mode, conversion/click-ID plumbing, debug QA, and GTM audits across 7 modes. |
 | [`muse-humanize`](skills/quality-review/muse-humanize/README.md) | Editorial review and prose humanization system eliminating AI writing artifacts, formulaic patterns, and robotic cadence without altering facts or voice. |
 | [`muse-incident-response`](skills/agency-delivery/muse-incident-response/README.md) | Live incident command: severity triage, stop-the-bleeding mitigation playbooks, status communication, and blameless post-mortems across 5 modes. |
 | [`muse-mobile`](skills/agency-delivery/muse-mobile/README.md) | Full mobile app department: iOS (SwiftUI), Android (Compose), cross-platform (React Native/Expo, Flutter), progressive web apps, and app store optimization across 7 modes. |
@@ -327,7 +327,7 @@ The router picks a department and a mode from a prompt. Its accuracy is measured
 | `v9` | unseen | 40 | 2 (5.0%) | 14 (35.0%) |
 
 
-**Mode coverage**: 196 of 416 routable modes (47%) carry a curated routing signal; the other 220 are reachable only by name/description matching (`routing-coverage.json`, gated by `bun run check:routing:coverage`).
+**Mode coverage**: 200 of 415 routable modes (48%) carry a curated routing signal; the other 215 are reachable only by name/description matching (`routing-coverage.json`, gated by `bun run check:routing:coverage`).
 
 Measured 2026-12-03. The **tuned** set is where the router's vocabulary exists; the **unseen** sets are prompts written blind by independent agents, never used for tuning. Read the unseen rows as the honest state of the routing long tail — `bun run check:routing:matrix` fails if any row drops, and `bun run sync:routing:baseline` is the only way to accept a lower number.
 <!-- routing-matrix:end -->

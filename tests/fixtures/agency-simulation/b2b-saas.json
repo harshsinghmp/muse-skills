@@ -13,9 +13,9 @@
   "tasks": [
     {
       "id": "gtm-research",
-      "name": "ICP and competitor research",
+      "name": "GTM container and conversion event setup",
       "skill": "muse-gtm",
-      "mode": "research",
+      "mode": "setup",
       "assignedDivision": "Nexus",
       "estimatedTokens": 11000
     },

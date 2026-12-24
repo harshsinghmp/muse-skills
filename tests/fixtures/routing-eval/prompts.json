@@ -277,12 +277,12 @@
   {
     "id": "gtm-outreach",
     "prompt": "write a cold outreach email sequence for leads",
-    "expect": "muse-gtm:outreach"
+    "expect": "muse-growth:cold"
   },
   {
     "id": "gtm-list",
     "prompt": "score inbound leads and build a cold email list",
-    "expect": "muse-gtm:list"
+    "expect": "muse-growth:cold"
   },
   {
     "id": "sales-demo",
@@ -517,7 +517,7 @@
   {
     "id": "h17",
     "prompt": "write a cold email to 200 CTOs",
-    "expect": "muse-gtm:outreach"
+    "expect": "muse-growth:cold"
   },
   {
     "id": "h18",
@@ -827,7 +827,7 @@
   {
     "id": "v2-39",
     "prompt": "write a cold LinkedIn DM sequence",
-    "expect": "muse-gtm:outreach"
+    "expect": "muse-growth:cold"
   },
   {
     "id": "v2-40",

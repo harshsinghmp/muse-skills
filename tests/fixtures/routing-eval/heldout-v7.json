@@ -21,7 +21,7 @@
   },
   {
     "id": "v7-05",
-    "prompt": "two people on the same doc and the cursors jump all over, we're polling every 2s and it looks drunk — want proper presence",
+    "prompt": "two people on the same doc and the cursors jump all over, we're polling every 2s and it looks drunk \u2014 want proper presence",
     "expect": "muse-webdev:realtime-bus"
   },
   {
@@ -36,7 +36,7 @@
   },
   {
     "id": "v7-08",
-    "prompt": "our bookkeeper left in june, i'm carrying three clients, and i'm fairly sure we've under-billed one of them for months — sweep it and tell me where the money leaks",
+    "prompt": "our bookkeeper left in june, i'm carrying three clients, and i'm fairly sure we've under-billed one of them for months \u2014 sweep it and tell me where the money leaks",
     "expect": "muse-accounts:audit"
   },
   {
@@ -51,17 +51,17 @@
   },
   {
     "id": "v7-11",
-    "prompt": "the retainer says four-hour response and we've blown it three weeks running — i need the commitment written down and something that tells me when we're about to miss it",
+    "prompt": "the retainer says four-hour response and we've blown it three weeks running \u2014 i need the commitment written down and something that tells me when we're about to miss it",
     "expect": "muse-retain:sla"
   },
   {
     "id": "v7-12",
     "prompt": "300 inbound forms a month and sales works them in arrival order, so a two-person shop in ohio gets the same afternoon as a 900-seat logistics company",
-    "expect": "muse-gtm:score"
+    "expect": "muse-growth:cold"
   },
   {
     "id": "v7-13",
-    "prompt": "what is the category actually saying about us on reddit and g2 this quarter — sentiment, not a list of links i have to read myself",
+    "prompt": "what is the category actually saying about us on reddit and g2 this quarter \u2014 sentiment, not a list of links i have to read myself",
     "expect": "muse-research:market-pulse"
   },
   {
@@ -91,7 +91,7 @@
   },
   {
     "id": "v7-19",
-    "prompt": "product listing page: lcp 4.2s, inp 380, we launch monday — i want to know where that time actually goes before someone buys a cdn",
+    "prompt": "product listing page: lcp 4.2s, inp 380, we launch monday \u2014 i want to know where that time actually goes before someone buys a cdn",
     "expect": "muse-qa-launch:vitals"
   },
   {
@@ -101,7 +101,7 @@
   },
   {
     "id": "v7-21",
-    "prompt": "two features have to land the same week and both rewrite package-lock — last time one of them quietly wiped the other's changes",
+    "prompt": "two features have to land the same week and both rewrite package-lock \u2014 last time one of them quietly wiped the other's changes",
     "expect": "muse-git:worktree-parallel-lanes"
   },
   {
@@ -116,7 +116,7 @@
   },
   {
     "id": "v7-24",
-    "prompt": "reviewer dumped 31 comments on the PR, half of them are naming opinions — tell me which ones actually block the merge",
+    "prompt": "reviewer dumped 31 comments on the PR, half of them are naming opinions \u2014 tell me which ones actually block the merge",
     "expect": "muse-code-review:triage-matrix"
   },
   {
@@ -126,7 +126,7 @@
   },
   {
     "id": "v7-26",
-    "prompt": "every paragraph on this page opens with a three-word fragment then explains why it matters — fix the rhythm, don't change a single claim",
+    "prompt": "every paragraph on this page opens with a three-word fragment then explains why it matters \u2014 fix the rhythm, don't change a single claim",
     "expect": "muse-humanize:patterns"
   },
   {
@@ -141,7 +141,7 @@
   },
   {
     "id": "v7-29",
-    "prompt": "i don't trust our scores on the new pricing page, the three people who built it also graded it — i want a critic who wasn't in the room and a hard stop on rounds",
+    "prompt": "i don't trust our scores on the new pricing page, the three people who built it also graded it \u2014 i want a critic who wasn't in the room and a hard stop on rounds",
     "expect": "muse-gauntlet-loop:bar-selection-and-blind-critique"
   },
   {
@@ -166,17 +166,17 @@
   },
   {
     "id": "v7-34",
-    "prompt": "i'm taking the northwind engagement over mid-flight on monday — brief me on where it actually stands and who decides what before i open a single file",
+    "prompt": "i'm taking the northwind engagement over mid-flight on monday \u2014 brief me on where it actually stands and who decides what before i open a single file",
     "expect": "muse-secretary:onboard"
   },
   {
     "id": "v7-35",
-    "prompt": "'40% faster onboarding' is on slide 6 of the sales deck — who measured it, on what sample, and how comfortable are we putting that in front of a bank",
+    "prompt": "'40% faster onboarding' is on slide 6 of the sales deck \u2014 who measured it, on what sample, and how comfortable are we putting that in front of a bank",
     "expect": "muse-evidence-ledger:claim-verification-taxonomy"
   },
   {
     "id": "v7-36",
-    "prompt": "the agent stopped following our migration rules after we moved everything under src/ — the rules are still in the file, it just ignores them now",
+    "prompt": "the agent stopped following our migration rules after we moved everything under src/ \u2014 the rules are still in the file, it just ignores them now",
     "expect": "muse-updateagents:doctor"
   },
   {
@@ -186,7 +186,7 @@
   },
   {
     "id": "v7-38",
-    "prompt": "signed the retainer friday — run the intake interview on me properly this time so the Client-Intake docs and start-here come out of my actual answers, not placeholder text",
+    "prompt": "signed the retainer friday \u2014 run the intake interview on me properly this time so the Client-Intake docs and start-here come out of my actual answers, not placeholder text",
     "expect": "muse-new-project:client-onboarding"
   },
   {
@@ -196,7 +196,7 @@
   },
   {
     "id": "v7-40",
-    "prompt": "transitions feel floaty and slightly too slow and the drawer bounce is just odd — go through the motion we already have before anyone adds more",
+    "prompt": "transitions feel floaty and slightly too slow and the drawer bounce is just odd \u2014 go through the motion we already have before anyone adds more",
     "expect": "muse-animate:review-checklist"
   }
 ]

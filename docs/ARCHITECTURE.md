@@ -201,7 +201,7 @@ muse-skills/
 ├── muse-growth/                    # Strategy & scaling department head (14 modes: positioning, pricing, launch, referrals, etc.)
 ├── muse-qa-launch/                 # Pre-launch quality gate (10 modes: matrix, functional, gate, regression, etc.)
 ├── muse-client-comms/              # Client communications & triage (10 modes: status, change, handover, feedback, etc.)
-├── muse-gtm/                       # Outbound GTM & pipeline department head (9 modes: research, score, outreach, etc.)
+├── muse-gtm/                       # Google Tag Manager & tag-level attribution department (7 modes: setup, events, server, consent, conversions, debug, audit)
 ├── muse-incident-response/         # Live incident command (5 modes: triage, mitigate, communicate, retro, audit)
 ├── muse-database/                  # Unified database department (13 modes: query, diagnose, index, guard, operate, etc.)
 ├── muse-telegram/                  # Telegram messaging department (7 modes: notify, approve, hook, route, setup, webhook, audit)

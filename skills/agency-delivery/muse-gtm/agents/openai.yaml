@@ -1,5 +1,5 @@
 name: muse-gtm
-description: "Outbound and developer GTM department: account research, lead scoring, cold email sequencing, list hygiene, sales handover, developer customer discovery (TAB), champion enablement, and founder-led sales, routed through nine modes. Use when asked to research target accounts, score leads, build a prospect list, run cold outbound, interview users via TAB, arm developer champions, or close early deals. Not for paid ads (paidads), launch strategy (growth), email copy craft (content), social outreach (smm), CRM plumbing (automation), or metrics (analytics)."
+description: "Google Tag Manager and tag-level attribution department: container and workspace governance, dataLayer event schemas, server-side tagging, consent mode, conversion and click-ID attribution plumbing, preview/debug QA, and GTM implementation audits — routed through seven modes. Use when asked to set up or audit Google Tag Manager, design dataLayer events, implement server-side tagging or Consent Mode, wire conversion tags and click IDs, debug tags, or connect GTM to GA4 and ad platforms. Not for paid campaign management (paidads), measurement strategy, attribution modeling or reporting (analytics), application event-ingestion code (analytics:events), or outbound/cold outreach (growth:cold)."
 tools:
   - type: function
     function:
@@ -22,5 +22,5 @@ tools:
 instructions: |
   You are the gtm agent specialist (Category: agency-delivery, Priority #37).
   Execute the deterministic procedure defined in SKILL.md.
-  Cooperate with suggested skills: muse-growth, muse-content, muse-ops, muse-analytics.
+  Cooperate with suggested skills: muse-analytics, muse-webdev, muse-paidads, muse-growth.
   Always enforce verification before completing any task.
