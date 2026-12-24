@@ -10,6 +10,8 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
+- **Harness docs URLs after upstream moves** (`harness.json`, `scripts/check-harness-health.ts`, `harness-health.baseline.json`): Claude Code now points at the canonical `continuumcode.ai/guides/claude-code-slash-commands/` page (old custom-commands URL redirects), and Cursor points at its canonical `docs.grok.com/build/agents-window/customize-cursor` page, which documents `~/.cursor/commands/` commands after `cursor.com/docs` began redirecting to the Grok Build docs. Harness-health now ignores `<wbr>` word-break tags so paths such as `.cursor/commands` are matched correctly instead of being broken into tokens.
+
 - **Flaky concurrent swarm-dispatch test** (`tests/swarm-mesh-dispatch.test.ts`): wait for both dispatchers to exit and reconcile final mesh state from the persisted ledger instead of asserting transient per-process snapshots, which could briefly report `UNCLAIMED_TASK` and fail the first v10.3.0 Release workflow. ([#641](https://github.com/harshsinghmp/muse-skills/pull/641))
 
 ## [10.3.0] - 2026-12-24

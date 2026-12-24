@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-10",
+  "updated": "2026-12-25",
   "skillRoots": {
     "canonical": "~/.agents/skills",
     "project": ".agents/skills",
@@ -35,7 +35,7 @@
         "project": ".claude/commands"
       },
       "skills": ["~/.claude/skills", ".claude/skills"],
-      "docs": "https://continuumcode.ai/guides/claude-code-custom-commands/",
+      "docs": "https://continuumcode.ai/guides/claude-code-slash-commands/",
       "docsSignals": [".claude/commands"]
     },
     {
@@ -60,8 +60,8 @@
         "project": ".cursor/commands"
       },
       "skills": [".agents/skills"],
-      "docs": "https://cursor.com/docs",
-      "docsSignals": ["commands", "command"]
+      "docs": "https://docs.grok.com/build/agents-window/customize-cursor",
+      "docsSignals": [".cursor/commands"]
     },
     {
       "id": "roo",
