@@ -1,3 +1,40 @@
+# 🏛️ Muse Skills v10.4.0 — <one line for humans>
+
+> **<Patch|Minor> release: <what changed and why it matters>.** <N> automated tests. <F> test files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## 🛠️ What Changed in v10.4.0
+
+- **Merge branch 'main' into dev** (`d1f543d`, other): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #642 from harshsinghmp/chore/backmerge-v10.3.0** (`d29e4ca`, other): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #643 from harshsinghmp/docs/v10.3-ledger-backlog** (`cb218de`, other): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #645 from harshsinghmp/feat/muse-seo-upstream-lock-238e7ea** (`73ad782`, other): see the CHANGELOG entry for the detailed evidence.
+- **point docs URLs at canonical pages and match wbr paths** (`6ab679d`, fix(harness)): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #646 from harshsinghmp/feat/harness-docs-truth** (`feb934a`, other): see the CHANGELOG entry for the detailed evidence.
+- **register verified Hermes and OpenClaw skill surfaces** (`bafdcb0`, feat(harness)): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #647 from harshsinghmp/feat/harness-hermes-openclaw** (`1c40a05`, other): see the CHANGELOG entry for the detailed evidence.
+- **add verified Kilo Code and Factory Droid command surfaces** (`3bb360a`, feat(harness)): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #648 from harshsinghmp/feat/harness-kilo-factory** (`48ff072`, other): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #649 from harshsinghmp/docs/v10.4.0-ledger** (`bb7da87`, other): see the CHANGELOG entry for the detailed evidence.
+
+## 📊 Verification
+
+| Metric | v10.3.0 | v10.4.0 |
+|:---|:---|:---|
+| Automated Tests | <n> | **<n>** |
+| Test Files | <n> | **<n>** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.3.0...v10.4.0
+
 # 🏛️ Muse Skills v10.3.0 — Clean-Install & Upgrade Trust: Scoped Installs, Truthful Reporting, Copy Guards, and Release Matrix
 
 > **Minor release: makes a green install/doctor result match what is actually on disk — project installs stay in the invoking workspace with no duplicate global copy, global logs count only persisted harness destinations, installer license and skill-count copy is drift-guarded, and release preflight now proves clean global and project installs.** 1,067 automated tests across 95 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
