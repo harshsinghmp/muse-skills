@@ -1,6 +1,6 @@
 # brief — Master Cross-Department Synthesis Dossier
 
-> **Operating Principle**: Raw client onboarding notes and sprawling questionnaires are useless to execution engineers and designers. The `brief` mode acts as the authoritative synthesizer, translating discovery data into crisp, highly structured departmental sub-briefs tailored specifically for `design`, `webdev`, `content`, `growth` & `gtm`, `paidads`, and `qa-launch`.
+> **Operating Principle**: Raw client onboarding notes and sprawling questionnaires are useless to execution engineers and designers. The `brief` mode acts as the authoritative synthesizer, translating discovery data into crisp, highly structured departmental sub-briefs tailored specifically for `design`, `webdev`, `content`, `growth` & `gtm`, `paidads`, and `qa-launch` (with `gtm` scoped to tag management and attribution plumbing).
 
 ---
 
@@ -16,7 +16,7 @@ flowchart TD
     M["Master Brand Dossier: brand.md"] --> B1["Design Brief: design"]
     M --> B2["Engineering Brief: webdev"]
     M --> B3["Copy & Editorial Brief: content & smm"]
-    M --> B4["Growth & GTM Brief: growth & gtm"]
+    M --> B4["Growth Strategy & Measurement Brief: growth & gtm"]
     M --> B5["Paid Acquisition Brief: paidads"]
     M --> B6["Quality & Launch Brief: qa-launch"]
 ```
@@ -146,14 +146,14 @@ From the Master Dossier, synthesize 6 isolated sub-briefs into `.agents/artifact
 
 ---
 
-### Department Brief 4: For `growth` & `gtm` (Developer Discovery & Defensibility Moat)
-- **Defensibility Moat Index**: Score & Layer breakdown from the AI Moat Audit.
-- **N+1 Model Resilience Narrative**: Clear positioning statement proving why the product gets *better*, not obsolete, as foundation models advance.
-- **Target Developer Launch Channels**:
+### Department Brief 4: For `growth` & `gtm` (Launch Strategy & Measurement Plumbing)
+- **Growth Strategy Inputs**: Defensibility Moat Index and score breakdown from the AI Moat Audit; positioning statement proving why the product gets *better*, not obsolete, as models advance; ICP and segment priorities.
+- **Launch Channels (routed to `growth` modes)**:
   - Hacker News: Show HN headline, founder first-comment structure, architecture diagram.
   - Technical Reddit: Subreddit targeting (e.g. `r/selfhosted`, `r/webdev`, `r/rust`), 9:1 value ratio, text-first post.
   - GitHub Discovery: Above-the-fold README ergonomics, quickstart snippet, topic tags.
 - **Conversion Mechanisms**: Direct path to Time to First Value (TTFV $\le 5$ minutes via interactive playground, Docker one-liner, or CLI npx runner).
+- **Tagging & Attribution Plumbing (routed to `gtm` modes)**: GTM account/container/workspace IDs, environments and access owner; GA4 property and ad-platform conversion destinations; dataLayer event schema and push locations; consent mode/CMP categories and regions; click-ID/UTM capture fields; deduplication keys and offline conversion feed; tag verification owner and publish approval path.
 
 ---
 

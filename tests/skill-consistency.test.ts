@@ -77,9 +77,14 @@ describe("skill documentation consistency (#380)", () => {
     expect(ledger).not.toContain("invoke `handoff`");
   });
 
-  test("gtm does not claim the qa-launch trigger", () => {
+  test("gtm is scoped to Google Tag Manager and tag-level attribution, not launch or outbound", () => {
     const gtm = read("skills/agency-delivery/muse-gtm/SKILL.md");
     expect(gtm).not.toContain('"launch audit"');
-    expect(gtm).toContain('"gtm launch audit"');
+    expect(gtm).not.toContain("gtm launch audit");
+    expect(gtm).toContain("Google Tag Manager");
+    expect(gtm).not.toContain("cold email sequence");
+    expect(read("skills/agency-delivery/muse-growth/references/launch.md")).toContain(
+      "Launch-readiness & anti-puffery audit",
+    );
   });
 });

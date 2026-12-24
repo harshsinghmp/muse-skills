@@ -52,7 +52,7 @@ The velocity of referral compounding depends equally on Cycle Time ($ct$) — th
 ## Routing
 
 - Incentive economics / pricing → `pricing` mode; anti-churn savers → `retention` mode.
-- Execution of partner outreach → `gtm` / `paidads`; landing assets → `content`.
+- Execution of partner prospecting/outreach → `growth:cold`; paid amplification → `paidads`; landing assets → `content`.
 
 ## Sources
 

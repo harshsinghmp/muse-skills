@@ -1,62 +1,42 @@
-# audit — gtm audit mode
+# audit — GTM container audit: inventory, duplicate fires, consent, and hygiene
 
-## When to Use
+## Intake
 
-- **Launch-readiness audit**: Verify all GTM assets present, channels wired, pricing/payments flow works.
-- **Messaging & anti-puffery audit**: Eliminate marketing fluff, enforce provable metrics, and verify consistency across all surfaces.
-- **Developer quickstart audit**: Audit time-to-first-value (< 15 min), install ergonomics, and code snippets.
-- **Evidence validation gate**: Verify all claims in `./.agents/context/product.md` are tagged `[validated]` or `[assumption]`.
+- Container/workspace/version inventory, access list, environments, and publish history.
+- Measurement plan, event/conversion spec, and known discrepancies from `analytics` or `paidads`.
+- Region/consent requirements and server-side architecture (if any).
 
----
+## Deliverable
 
-## Checklist
+A GTM audit report: tag/trigger/variable inventory, duplicate and dead-tag findings, consent/PII risks, naming/governance gaps, severity-ranked remediation plan with owners, and quick wins.
 
-### 1. Launch & Infrastructure Readiness
-- [ ] Landing page live, responsive, and matches approved design.
-- [ ] Pricing page and payment integration tested end-to-end.
-- [ ] Email sequence wired and deliverability tested (welcome → nurture → convert).
-- [ ] Social profiles and GitHub repository updated with launch messaging.
-- [ ] Analytics events firing correctly (see `analytics` audit).
-- [ ] SEO fundamentals in place (see `seo` audit).
+## Procedure
 
-### 2. Developer Quickstart & Time-to-First-Value (TTFV)
-- [ ] Single install command or clone command visible above the fold on homepage and README.
-- [ ] Quickstart verified: a clean terminal clone reaches working local execution in under 15 minutes.
-- [ ] Copy-paste code snippets provided with real language syntax highlighting (no pseudo-code).
-- [ ] Prerequisites (Node version, package managers, API keys) explicitly documented before step 1.
+1. Snapshot the container export and current published version; record users, permissions, workspaces, and environments before changing anything.
+2. Inventory every tag, trigger, and variable: purpose, owner, destination, last fired/updated, and whether it maps to a measurement question.
+3. Find duplicate firing: overlapping triggers, multiple GA4 config tags, conversion tag + legacy pixel both firing, server+web double transport.
+4. Audit dataLayer/parameter hygiene: PII exposure, inconsistent event/parameter names, stale IDs, hard-coded values, and missing consent signals.
+5. Audit consent: default state, region rules, category gating, and evidence that blocked tags do not fire in denied state.
+6. Audit permissions and process: excessive access, shared logins, unpublished workspace drift, missing change log, no rollback version.
+7. Check server-side container health if present: client/tag map, custom domain/TLS, transformation failures, cost/error anomalies.
+8. Severity table: Critical (privacy leak, duplicate conversions, broken consent) = stop and propose fix; Warning (dead/stale tags, naming/gaps) = propose diff; Notice = document/batch.
+9. Deliver the remediation plan with owner, exact change, validation test, and rollback; do not mutate the container during the audit.
 
-### 3. Anti-Puffery & Credibility Gate
-- [ ] Zero unprovable superlatives: banned words (*"powerful"*, *"seamless"*, *"next-gen"*, *"revolutionary"*, *"best-in-class"*) replaced with concrete metrics.
-- [ ] Value proposition states clear quantified delta (e.g., *"cut deploy time from 45 min to 6 min"*).
-- [ ] The developer is positioned as the hero; the product is positioned as the tool/advisor.
-- [ ] Em-dashes stripped from developer copy to avoid robotic cadence.
+## Quality gate
 
-### 4. Evidence & Assumptions Audit
-- [ ] `./.agents/context/product.md` audited: zero untagged claims. Every claim carries `[validated]` or `[assumption]`.
-- [ ] Critical load-bearing assumptions routed to `gtm:discovery` for TAB customer validation.
+- [ ] Container export, version, permissions, and environments inventoried.
+- [ ] Findings trace to a tag/trigger/variable and evidence.
+- [ ] Duplicate/conversion/consent/PII risks ranked by severity.
+- [ ] Every finding has owner, exact fix, validation, and rollback.
+- [ ] Audit changed no live container state without explicit approval.
 
----
+## Routing
 
-## Severity & routing
-
-| Severity | Action | Route to |
-|:---|:---|:---|
-| Payment flow broken | `PROPOSE-DIFF` | `qa-launch` (block launch) |
-| Landing page not live | `AUTO-REPAIR` | `webdev` |
-| Developer TTFV > 15 min | `PROPOSE-DIFF` | `webdev:docs` / `new-project` |
-| Unprovable fluff / puffery detected | `AUTO-REPAIR` | `content:copy` / `humanize` |
-| Email sequence not wired | `AUTO-REPAIR` | `content` |
-| Analytics events not firing | `REPORT-ONLY` | `analytics` audit |
-| Untagged product claims | `AUTO-REPAIR` | `gtm:discovery` |
-| Launch checklist incomplete | `REPORT-ONLY` | `secretary` (approval gate) |
-
----
-
-## Output
-
-`.agents/artifacts/audit-gtm-<ts>.md` with findings table per canonical spec: `skills/references/audit-mode-guidance.md`.
+- Tracking strategy/KPI questions → `analytics:tracking`.
+- Conversion bidding/attribution strategy → `paidads` / `analytics:attribution`.
+- App implementation → `webdev`; consent legal basis → `ops:legal`.
 
 ## Sources
 
-- `gtm/SKILL.md` — the department contract this audit verifies
-- `skills/references/audit-mode-guidance.md` — companion authority referenced above
+- Google Tag Manager Help: container export, audit hygiene, consent overview, and permissions.
+- Reference URLs provided for this mode are listed here. When a cited source conflicts with a default above, the source wins — record the override and why.

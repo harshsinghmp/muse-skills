@@ -300,9 +300,9 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(copyRef).toContain("TALE (Narrative Arc Gate)");
     });
 
-    test("gtm score reference contains Gooseworks 4-Tier Fit-Intent Matrix and intent signal harvesters", () => {
+    test("cold playbook contains Gooseworks 4-Tier Fit-Intent Matrix and intent signal harvesters", () => {
       const scoreRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-gtm", "references", "score.md"),
+        path.join(REPO_ROOT, "skills/agency-delivery/muse-growth", "references", "cold.md"),
         "utf8",
       );
       expect(scoreRef).toContain("Gooseworks 4-Tier Fit-Intent Matrix");
@@ -1199,7 +1199,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
         "utf8",
       );
       expect(growthSkill).toContain(
-        'argument-hint: "[positioning|funnels|pricing|launch|competitor|referral|retention|pr|community|cro|viral|programmatic-cro|audit|affiliates-referrals]"',
+        'argument-hint: "[positioning|funnels|pricing|launch|cold|competitor|referral|retention|pr|community|cro|viral|programmatic-cro|audit|affiliates-referrals]"',
       );
       expect(growthSkill).toContain("| **community** |");
       expect(growthSkill).toContain("references/community.md");
@@ -4876,7 +4876,7 @@ NextApp relies on RedisCache
 
     test("Jasper & Nexus: growth programmatic-cro mode implements Bayesian Thompson sampling, significance gate, zero-CLS fences, and revenue triangulation", () => {
       const growthSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency-delivery/muse-growth/SKILL.md"), "utf8");
-      expect(growthSkill).toContain("version: 2.0.0");
+      expect(growthSkill).toContain("version: 2.1.0");
       expect(growthSkill).toContain("| **programmatic-cro** |");
 
       const croRef = fs.readFileSync(

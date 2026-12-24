@@ -172,7 +172,7 @@
   {
     "id": "v15-35",
     "prompt": "score these fifty accounts against the icp and rank the top ten",
-    "expect": "muse-gtm:score"
+    "expect": "muse-growth:cold"
   },
   {
     "id": "v15-36",

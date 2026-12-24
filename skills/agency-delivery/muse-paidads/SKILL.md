@@ -132,6 +132,18 @@ a mutation failure with `|| true` or `2>/dev/null`.
 
 ---
 
+### Account-change safety (apply to every channel mode)
+
+- **Check status first.** Read the account's current state (campaigns, budgets, rules, team access) before proposing or making any change; never act from memory or a stale screenshot.
+- **Preview before every change.** Show the exact campaign/ad set/ad, field, old value, new value, and expected blast radius; wait for explicit approval before applying it.
+- **Name the account and get an explicit "yes".** Confirm the platform and account name/ID with the user before any mutation; do not rely on a prior yes for a different account or later change.
+- **New campaigns launch paused or draft by default.** Google, Microsoft, and Reddit campaigns start paused unless the user explicitly asks for them live; Meta campaigns are always created paused; LinkedIn campaigns start as drafts; automated rules are created off. Never auto-enable spend, rules, or live delivery.
+- **Respect view-only teammates.** If the connected user has read-only access, report findings and provide an exact change plan for an authorized owner instead of attempting writes.
+- **Log account calls and change history.** Record every status read, write, approval, and rollback (who, what, when, result) in the account log so the next session can audit it.
+- **Credential boundary.** Any personal server URL, API key, or connector secret belongs only in a secret manager — never in the repo, a note, or chat. Connect only the specific platform account needed for the task; do not grant broad account access.
+- **No auto-install.** Never automatically run installation, onboarding, or CLI setup commands on the user's behalf; show the command and let the user run or approve it.
+- **Mutation failure is visible.** Never hide a failed account call with `|| true` or `2>/dev/null`; surface the error and state what was not changed.
+
 ## Procedure
 
 1. **Intake.** confirm the campaign objective (one of awareness / traffic / leads / sales / retention) — every downstream choice (channel, audience, bid, creative, KPI) is derived from it.
@@ -163,3 +175,4 @@ a mutation failure with `|| true` or `2>/dev/null`.
 - [ ] Budget floor respected: ≥ 10× target CPA per ad set.
 - [ ] Kill criteria stated upfront (target CPA/ROAS, data window).
 - [ ] Findings and optimizations cite the platform metric they came from.
+- [ ] Account status checked first; every change previewed, account named, and explicitly approved; new campaigns paused/draft; change history logged.

@@ -73,7 +73,7 @@
     "muse-gauntlet-loop": "gauntlet-protocol",
     "muse-git": "branching-and-release-matrix",
     "muse-growth": "positioning",
-    "muse-gtm": "outreach",
+    "muse-gtm": "setup",
     "muse-humanize": "style-guide",
     "muse-incident-response": "triage",
     "muse-mobile": "cross",
@@ -701,12 +701,125 @@
       "mode": "tracking",
       "boost": 9,
       "tokens": [
-        "event",
-        "tracking",
-        "ga4",
-        "segment",
-        "pixel",
-        "payload"
+        "event taxonomy",
+        "measurement plan",
+        "analytics audit",
+        "tracking plan",
+        "server-side events"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "setup",
+      "boost": 12,
+      "tokens": [
+        "google tag manager",
+        "gtm container",
+        "gtm workspace",
+        "tag manager",
+        "container governance"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "events",
+      "boost": 12,
+      "tokens": [
+        "datalayer",
+        "data layer",
+        "data layer event",
+        "custom event",
+        "gtm trigger",
+        "gtag"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "server",
+      "boost": 12,
+      "tokens": [
+        "server-side tagging",
+        "server container",
+        "sgtm",
+        "first-party tags",
+        "google tag gateway"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "consent",
+      "boost": 12,
+      "tokens": [
+        "consent mode",
+        "consent management",
+        "cookie consent",
+        "privacy tags",
+        "gdpr tags"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "conversions",
+      "boost": 12,
+      "tokens": [
+        "conversion tracking",
+        "click id",
+        "gclid",
+        "fbclid",
+        "attribution plumbing",
+        "conversion linker",
+        "offline conversions"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "debug",
+      "boost": 12,
+      "tokens": [
+        "gtm preview",
+        "tag assistant",
+        "debug tags",
+        "tags not firing",
+        "gtm qa"
+      ]
+    },
+    {
+      "department": "muse-gtm",
+      "mode": "audit",
+      "boost": 12,
+      "tokens": [
+        "gtm audit",
+        "tag audit",
+        "container audit",
+        "tracking audit",
+        "tag hygiene"
+      ]
+    },
+    {
+      "department": "muse-growth",
+      "mode": "cold",
+      "boost": 12,
+      "tokens": [
+        "cold email",
+        "cold outreach",
+        "cold email list",
+        "prospect list",
+        "prospecting",
+        "lead scoring",
+        "outbound sequence",
+        "follow up email",
+        "breakup email",
+        "cold linkedin",
+        "first touch",
+        "gets a reply",
+        "score these",
+        "score inbound leads",
+        "match the icp",
+        "trigger event",
+        "fifty accounts",
+        "two hundred accounts",
+        "sales handover",
+        "cold outreach experiment"
       ]
     },
     {
@@ -1363,14 +1476,16 @@
       ]
     },
     {
-      "department": "muse-gtm",
-      "mode": "dev-to-buyer",
+      "department": "muse-sales-enablement",
+      "mode": "playbook",
       "boost": 10,
       "tokens": [
         "changelogs",
         "engineers",
         "developers",
-        "technical-buyers"
+        "technical-buyers",
+        "champion enablement",
+        "dev-to-buyer"
       ]
     },
     {
@@ -1583,6 +1698,17 @@
       ]
     },
     {
+      "department": "muse-context-anchor",
+      "mode": "task-interruption-and-recovery",
+      "boost": 14,
+      "tokens": [
+        "reset the conversation",
+        "roll the workspace back",
+        "last green commit",
+        "editing the same file"
+      ]
+    },
+    {
       "department": "muse-dead-letter",
       "mode": "sweep-protocol",
       "boost": 10,
@@ -1752,12 +1878,14 @@
       ]
     },
     {
-      "department": "muse-gtm",
-      "mode": "founder-sales",
+      "department": "muse-sales-enablement",
+      "mode": "playbook",
       "boost": 10,
       "tokens": [
         "founder",
-        "repeatable sales motion"
+        "repeatable sales motion",
+        "founder sales",
+        "founder-led sales"
       ]
     },
     {
@@ -2071,8 +2199,8 @@
       ]
     },
     {
-      "department": "muse-gtm",
-      "mode": "research",
+      "department": "muse-growth",
+      "mode": "cold",
       "boost": 10,
       "tokens": [
         "match the icp",
@@ -2435,13 +2563,13 @@
       ]
     },
     {
-      "department": "muse-gtm",
-      "mode": "outreach",
+      "department": "muse-growth",
+      "mode": "cold",
       "boost": 10,
       "tokens": [
         "first touch",
         "gets a reply",
-        "accounts"
+        "outreach sequence"
       ]
     },
     {

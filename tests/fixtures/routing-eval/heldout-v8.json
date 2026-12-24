@@ -21,7 +21,7 @@
   },
   {
     "id": "v8-05",
-    "prompt": "the agent context file hasn't been touched since february and we've merged sixty-odd changes since — catch it up without making me re-read git",
+    "prompt": "the agent context file hasn't been touched since february and we've merged sixty-odd changes since \u2014 catch it up without making me re-read git",
     "expect": "muse-updateagents:docs-backlog"
   },
   {
@@ -31,7 +31,7 @@
   },
   {
     "id": "v8-07",
-    "prompt": "six things landed this morning: a client escalation, two quote requests, a bug, a contract question and a podcast invite — tell me what I actually do this week",
+    "prompt": "six things landed this morning: a client escalation, two quote requests, a bug, a contract question and a podcast invite \u2014 tell me what I actually do this week",
     "expect": "muse-secretary:dispatch"
   },
   {
@@ -46,7 +46,7 @@
   },
   {
     "id": "v8-10",
-    "prompt": "eighty messages in and you're still quoting the draft from the top of the thread — I want you working off the current one",
+    "prompt": "eighty messages in and you're still quoting the draft from the top of the thread \u2014 I want you working off the current one",
     "expect": "muse-context-anchor:attention-hygiene"
   },
   {
@@ -66,7 +66,7 @@
   },
   {
     "id": "v8-14",
-    "prompt": "every worker should have to prove who it is before it touches the shared queue — short-lived certs, nothing long-lived sitting in env",
+    "prompt": "every worker should have to prove who it is before it touches the shared queue \u2014 short-lived certs, nothing long-lived sitting in env",
     "expect": "muse-security:zero-trust"
   },
   {
@@ -81,7 +81,7 @@
   },
   {
     "id": "v8-17",
-    "prompt": "we've reworked this page six times and each round somebody declares it better — I want the rounds and a stopping rule agreed before round seven",
+    "prompt": "we've reworked this page six times and each round somebody declares it better \u2014 I want the rounds and a stopping rule agreed before round seven",
     "expect": "muse-gauntlet-loop:gauntlet-protocol"
   },
   {
@@ -96,7 +96,7 @@
   },
   {
     "id": "v8-20",
-    "prompt": "no react on this one, it's static html — I just want the cards to drift up as you scroll past",
+    "prompt": "no react on this one, it's static html \u2014 I just want the cards to drift up as you scroll past",
     "expect": "muse-animate:css-animations"
   },
   {
@@ -106,12 +106,12 @@
   },
   {
     "id": "v8-22",
-    "prompt": "this navbar, exactly as it behaves — I want a spec our react devs can rebuild it from without asking me questions",
+    "prompt": "this navbar, exactly as it behaves \u2014 I want a spec our react devs can rebuild it from without asking me questions",
     "expect": "muse-design:scope"
   },
   {
     "id": "v8-23",
-    "prompt": "end of week look at my own work — score what I could actually control, not how busy it felt",
+    "prompt": "end of week look at my own work \u2014 score what I could actually control, not how busy it felt",
     "expect": "muse-coach:effort-rubric"
   },
   {
@@ -121,7 +121,7 @@
   },
   {
     "id": "v8-25",
-    "prompt": "laptop's down to 9GB — before anything gets deleted I want to see what's actually takeable, project by project",
+    "prompt": "laptop's down to 9GB \u2014 before anything gets deleted I want to see what's actually takeable, project by project",
     "expect": "muse-clean-system-cache:candidate-catalog"
   },
   {
@@ -166,7 +166,7 @@
   },
   {
     "id": "v8-34",
-    "prompt": "everything is served out of frankfurt and são paulo gets 900ms",
+    "prompt": "everything is served out of frankfurt and s\u00e3o paulo gets 900ms",
     "expect": "muse-devops:edge-mesh"
   },
   {
@@ -176,7 +176,7 @@
   },
   {
     "id": "v8-36",
-    "prompt": "the supplier has no api — someone logs in every morning and downloads a csv",
+    "prompt": "the supplier has no api \u2014 someone logs in every morning and downloads a csv",
     "expect": "muse-automation:browser-relay"
   },
   {
@@ -187,7 +187,7 @@
   {
     "id": "v8-38",
     "prompt": "I'm the founder, I take every call, and I couldn't tell you what I do differently when one actually closes.",
-    "expect": "muse-gtm:founder-sales"
+    "expect": "muse-sales-enablement:playbook"
   },
   {
     "id": "v8-39",

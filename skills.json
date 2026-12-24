@@ -1021,7 +1021,7 @@
     },
     {
       "name": "muse-analytics",
-      "description": "Full data and analytics department: measurement tracking, dashboards, marketing attribution, performance reporting, conversion-rate optimization, server-side event ingestion, and multi-touch Shapley attribution graphs — routed through eight modes. Use when asked to set up analytics or event tracking, build a KPI dashboard, work out which channel drives conversions, calculate game theory Shapley attribution, report on marketing performance, run a CRO audit, or ingest server-side events. Not for ad platform management (paidads) or content performance alone (smm analytics).",
+      "description": "Full data and analytics department: measurement tracking, dashboards, marketing attribution, performance reporting, conversion-rate optimization, server-side event ingestion, and multi-touch Shapley attribution graphs — routed through eight modes. Use when asked to set up analytics or event tracking, build a KPI dashboard, work out which channel drives conversions, calculate game theory Shapley attribution, report on marketing performance, run a CRO audit, or ingest server-side events. Not for ad platform management (paidads), Google Tag Manager implementation/tag plumbing (gtm), or content performance alone (smm analytics).",
       "path": "skills/agency-delivery/muse-analytics/SKILL.md",
       "version": "2.0.0",
       "category": "agency-delivery",
@@ -1045,7 +1045,7 @@
         "event-tracking",
         "marketing-performance"
       ],
-      "suggested_skills": ["muse-seo", "muse-paidads", "muse-webdev", "muse-growth"],
+      "suggested_skills": ["muse-seo", "muse-paidads", "muse-webdev", "muse-growth", "muse-gtm"],
       "aliases": ["analytics", "data-analytics", "measurement", "dashboards", "kpi"],
       "scope": "local",
       "councilLead": "Nexus",
@@ -1176,9 +1176,9 @@
     },
     {
       "name": "muse-growth",
-      "description": "Full strategy and scaling department: positioning, marketing funnels, pricing, product launch, competitor analysis, referral/partnership growth, churn prevention, public relations, community building, conversion rate optimization (CRO), viral loop coefficient engineering (K-factor), and growth audits — routed through fourteen modes. Use when asked to sharpen positioning or a value proposition, map an acquisition/conversion funnel, set or test pricing, plan a product or feature launch, analyze competitors and the market, audit landing page conversion rates, model viral loops and K-factors, build a referral or affiliate program, reduce churn and drive renewals, draft press releases and media pitches, architect and engage Discord/Skool/Slack communities, or audit growth experiments. Not for executing channels (paidads/seo/smm) or measuring results (analytics).",
+      "description": "Full strategy and scaling department: positioning, marketing funnels, pricing, product launch, competitor analysis, referral/partnership growth, churn prevention, public relations, community building, conversion rate optimization (CRO), viral loop coefficient engineering (K-factor), cold outreach, and growth audits — routed through fifteen modes. Use when asked to sharpen positioning or a value proposition, map an acquisition/conversion funnel, set or test pricing, plan a product or feature launch, analyze competitors and the market, audit landing page conversion rates, model viral loops and K-factors, build a referral or affiliate program, reduce churn and drive renewals, draft press releases and media pitches, architect Discord/Skool/Slack communities, run cold email/prospecting/follow-up/reply-handover/outreach experiments, or audit growth experiments. Not for executing channels (paidads/seo/smm) or measuring results (analytics).",
       "path": "skills/agency-delivery/muse-growth/SKILL.md",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "web_search", "web_fetch", "grep_search"],
       "tags": [
@@ -1198,8 +1198,27 @@
         "growth-strategy",
         "scaling-strategy"
       ],
-      "suggested_skills": ["muse-analytics", "muse-content", "muse-paidads", "muse-seo"],
-      "aliases": ["growth", "growth-strategy", "scaling", "positioning", "pricing-strategy", "product-launch"],
+      "suggested_skills": [
+        "muse-analytics",
+        "muse-content",
+        "muse-paidads",
+        "muse-seo",
+        "muse-crm",
+        "muse-sales-enablement",
+        "muse-research"
+      ],
+      "aliases": [
+        "growth",
+        "growth-strategy",
+        "scaling",
+        "positioning",
+        "pricing-strategy",
+        "product-launch",
+        "go-to-market",
+        "cold-email",
+        "cold-outreach",
+        "prospecting"
+      ],
       "scope": "local",
       "councilLead": "Jasper & Crew",
       "defaultMode": "positioning"
@@ -1265,38 +1284,46 @@
     },
     {
       "name": "muse-gtm",
-      "description": "Outbound and developer GTM department: account research, lead scoring, cold email sequencing, list hygiene, sales handover, developer customer discovery (TAB), champion enablement, and founder-led sales, routed through nine modes. Use when asked to research target accounts, score leads, build a prospect list, run cold outbound, interview users via TAB, arm developer champions, or close early deals. Not for paid ads (paidads), launch strategy (growth), email copy craft (content), social outreach (smm), CRM plumbing (automation), or metrics (analytics).",
+      "description": "Google Tag Manager and tag-level attribution department: container and workspace governance, dataLayer event schemas, server-side tagging, consent mode, conversion and click-ID attribution plumbing, preview/debug QA, and GTM implementation audits — routed through seven modes. Use when asked to set up or audit Google Tag Manager, design dataLayer events, implement server-side tagging or Consent Mode, wire conversion tags and click IDs, debug tags, or connect GTM to GA4 and ad platforms. Not for paid campaign management (paidads), measurement strategy, attribution modeling or reporting (analytics), application event-ingestion code (analytics:events), or outbound/cold outreach (growth:cold).",
       "path": "skills/agency-delivery/muse-gtm/SKILL.md",
-      "version": "2.0.0",
+      "version": "3.0.0",
       "category": "agency-delivery",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "web_search", "web_fetch", "grep_search"],
       "tags": [
         "gtm",
-        "go-to-market",
-        "outbound",
-        "account-research",
-        "lead-research",
-        "lead-scoring",
-        "tam",
-        "sam",
-        "total-addressable-market",
-        "serviceable-addressable-market",
-        "cold-email",
-        "email-sequencing",
-        "deliverability",
-        "list-building",
-        "list-hygiene",
-        "enrichment",
-        "sales-handover",
-        "context-packets",
-        "prospect-list",
-        "qualified-pipeline"
+        "google-tag-manager",
+        "tag-manager",
+        "container",
+        "workspace",
+        "datalayer",
+        "data-layer",
+        "server-side-tagging",
+        "sgtm",
+        "consent-mode",
+        "conversion-tracking",
+        "click-id",
+        "gclid",
+        "fbclid",
+        "ga4",
+        "pixel",
+        "tag-audit",
+        "attribution-plumbing"
       ],
-      "suggested_skills": ["muse-growth", "muse-content", "muse-ops", "muse-analytics"],
-      "aliases": ["gtm", "go-to-market", "outbound-gtm", "lead-generation", "cold-outreach"],
+      "suggested_skills": ["muse-analytics", "muse-webdev", "muse-paidads", "muse-growth"],
+      "aliases": [
+        "gtm",
+        "google-tag-manager",
+        "tag-manager",
+        "tag-management",
+        "server-side-tagging",
+        "data-layer",
+        "datalayer",
+        "tracking-tags",
+        "tag-audit"
+      ],
       "scope": "local",
       "councilLead": "Crew",
-      "defaultMode": "outreach"
+      "defaultMode": "setup"
     },
     {
       "name": "muse-incident-response",
@@ -1423,7 +1450,7 @@
     },
     {
       "name": "muse-sales-enablement",
-      "description": "Pre-sale sales enablement department: demo scripts and narration, objection-handling handbooks, one-pagers, and sales playbooks — routed through five modes. Use when asked to write a sales demo script, draft objection-handling answers, build a one-pager or leave-behind, or assemble a sales playbook for a client's sales team. Not for proposals or deal terms (ops), outbound pipeline (gtm), or marketing content (content).",
+      "description": "Pre-sale sales enablement department: demo scripts and narration, objection-handling handbooks, one-pagers, and sales playbooks — routed through five modes. Use when asked to write a sales demo script, draft objection-handling answers, build a one-pager or leave-behind, or assemble a sales playbook for a client's sales team. Not for proposals or deal terms (ops), outbound pipeline/cold outreach (growth:cold), or marketing content (content).",
       "path": "skills/agency-delivery/muse-sales-enablement/SKILL.md",
       "version": "2.0.0",
       "category": "agency-delivery",
@@ -1432,7 +1459,8 @@
       "tags": ["sales", "sales-enablement", "demo", "objection-handling", "one-pager", "playbook", "pitch", "closing"],
       "councilLead": "Crew",
       "defaultMode": "demo",
-      "aliases": ["sales-enablement"]
+      "aliases": ["sales-enablement"],
+      "suggested_skills": ["muse-growth", "muse-ops", "muse-research", "muse-content", "muse-client-comms"]
     },
     {
       "name": "muse-retain",
@@ -1513,7 +1541,7 @@
         "vat",
         "financial-audit"
       ],
-      "suggested_skills": ["muse-ops", "muse-retain", "muse-client-comms", "muse-growth", "muse-gtm", "muse-webdev"],
+      "suggested_skills": ["muse-ops", "muse-retain", "muse-client-comms", "muse-growth", "muse-webdev"],
       "aliases": ["accounts", "finance", "invoicing", "billing", "bookkeeping", "cfo", "agency-accounts"],
       "scope": "local",
       "councilLead": "Crew",

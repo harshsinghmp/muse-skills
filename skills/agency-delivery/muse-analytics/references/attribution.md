@@ -44,9 +44,16 @@ An attribution analysis: channel/touchpoint contribution under the chosen model(
  - [ ] Self-reported input collected at conversion; one count-of-record fixed, platforms de-duped against it; branded/non-branded split.
  - [ ] First-party track hardened (identify-gap audited, cross-domain stitch via decorator+$identify merge, anonymity fail-closed, exclusions + single cookie, CRM write-back with confidence).
 
+## Growth pipeline attribution defaults
+
+- Match lookback to sales cycle: 90 days SMB, 180 days mid-market, 365 days enterprise; keep click and view windows separate.
+- Model by stage: first-touch pre-revenue, U-shaped at $1–5M, W-shaped at $5–20M; revisit quarterly.
+- Tag agent/AI-SDR touches with `source=AI-SDR` so agent-led pipeline remains visible; pair with self-reported attribution and one system-of-record count.
+- Click-ID/UTM capture and conversion tag plumbing belong in `gtm:conversions`; this mode owns the model choice, limits, and budget recommendation.
+
 ## Routing
 
-- Event-definition or UTM/tagging fixes → tracking mode; spend shifts → paidads audit mode; AI visibility prompt scoring & rerun diffs → `muse-seo` (`aeo` mode); GSC impression diagnostics → `muse-seo` (`gsc` mode).
+- Event-definition or UTM/tagging fixes → tracking mode; click-ID/conversion tag plumbing → `gtm:conversions`; spend shifts → paidads audit mode; AI visibility prompt scoring & rerun diffs → `muse-seo` (`aeo` mode); GSC impression diagnostics → `muse-seo` (`gsc` mode).
 
 ## Sources
 

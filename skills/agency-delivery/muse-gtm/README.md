@@ -1,6 +1,6 @@
-# 📤 gtm
+# 🏷️ gtm
 
-The outbound and developer GTM department head: one skill, nine modes — research, score, outreach, list, handover, audit, discovery, dev-to-buyer, founder-sales. Build the pipeline, validate user pain, arm developer champions, and coach founder-led sales.
+The Google Tag Manager and tag-level attribution department: one skill, seven modes — setup, events, server, consent, conversions, debug, audit. Define the measurement question with `muse-analytics`, then implement and verify the container, dataLayer, consent, server-side path, and conversion/click-ID plumbing here.
 
 ## Install
 
@@ -13,35 +13,33 @@ npx skills add harshsinghmp/muse-skills --skill muse-gtm
 Describe the task in plain language; the frontmatter triggers discovery:
 
 ```text
-Run customer discovery interviews via TAB for our developer tool.
+Set up our Google Tag Manager container, workspaces, and publish permissions.
 ```
 
 ```text
-Arm our developer champions with an executive ROI and compliance packet for their CTO.
+Design the dataLayer event schema and triggers for signup and demo requests.
 ```
 
 ```text
-Research these ten target accounts and score the leads against our ICP.
+Audit the GTM container for duplicate conversion tags and consent gaps.
 ```
 
 ## Modes
 
 | Mode | Request it with | Deliverable |
 |:---|:---|:---|
-| **discovery** | customer discovery / TAB interview | Discovery: validated customer pain, status quo breakdown, and assumption updates. |
-| **dev-to-buyer** | market to devs sell to buyers / champion enablement | Dev-to-buyer: internal champion ROI sheet, compliance briefing, and draft PO email. |
-| **founder-sales** | founder sales / live demo / objection handling | Founder-sales: diagnostic call agenda, surgical demo plan, and objection battlecard. |
-| **research** | target account / lead research | Research: sourced account and lead briefs with spine-always depth. |
-| **score** | lead scoring / TAM-SAM sizing | Score: ranked leads, TAM/SAM sizing, and signal ladders. |
-| **outreach** | cold email sequence | Outreach: sequenced touches with deliverability rules, caps, and breakup. |
-| **list** | prospect list building | List: deduplicated, verified, enriched CSV ready to send. |
-| **handover** | sales handover | Handover: context packet sales can run the first call from. |
-| **audit** | gtm launch audit / anti-puffery audit | Audit: launch readiness, developer quickstart TTFV, and anti-puffery report. |
+| **setup** | GTM container / workspace / permissions | Container governance blueprint: account/container structure, environments, naming, permissions, and rollback log. |
+| **events** | dataLayer / event schema / triggers | dataLayer specification with event table, parameters, sample pushes, and trigger/variable matrix. |
+| **server** | server-side tagging / server container | Server-side tagging design with custom domain/DNS, client/tag map, transformations, and validation plan. |
+| **consent** | consent mode / cookie consent / privacy tags | Consent Mode v2 implementation spec with default states, regional rules, CMP contract, and verification log. |
+| **conversions** | conversion tracking / click ID / pixels | Conversion tracking plan with tags, click-ID capture, deduplication keys, and offline upload plumbing. |
+| **debug** | GTM preview / Tag Assistant / tags not firing | QA report with test matrix, firing evidence, consent checks, and pass/fail sign-off. |
+| **audit** | GTM audit / tag audit / container audit | GTM audit report: inventory, duplicate/dead tags, consent/PII risks, and remediation plan. |
 
 ## How it works
 
-1. **Context Grounding** — reads `./.agents/context/product.md` and `./.agents/context/roadmap.md`.
-2. **Mode resolution** — nine mode per run; only its reference loads (token-efficient).
+1. **Context Grounding** — reads `./.agents/context/product.md`, `./.agents/context/roadmap.md`, and the measurement plan.
+2. **Mode resolution** — seven mode per run; only its reference loads (token-efficient).
 3. **Execute** — the mode playbook in `references/`.
 4. **Gate** — verification checklist before delivery.
 
