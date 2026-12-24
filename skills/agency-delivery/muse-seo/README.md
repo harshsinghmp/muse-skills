@@ -81,7 +81,7 @@ Users bring their own credentials on their own systems; this repository ships no
 ## Upstream watch & algorithm timeline
 
 - **Pinned reference repos**: `upstream-lock.json` tracks commit SHAs for six MIT/Apache-2.0 reference repositories (`every-app/open-seo`, `every-app/seo-party-skills`, `wespreadjam/openaeo`, `AgriciDaniel/claude-seo`, `everyinfra/seo-skills`, `coreyhaines31/marketingskills`). `.github/workflows/seo-upstream-watch.yml` runs a daily SHA-only check and a weekly Monday digest issue — remote prompt text is never auto-merged or executed.
-- **Algorithm timeline**: `data/algorithm-updates.json` records official Google Search and AI-platform events through `2026-12-20` (INP replacing FID, May–Aug 2026 FAQ rich-result removal, Nov 2026 Businesses in ChatGPT, Dec 2–18 Core Update, Dec 8–9 Spam Update, and the pre-announced Jan 2027 Core Update) for attribution in `drift` mode.
+- **Algorithm timeline**: `data/algorithm-updates.json` records official Google Search and AI-platform events through `2026-12-24` (INP replacing FID, May–Aug 2026 FAQ rich-result removal, Nov 2026 Businesses in ChatGPT, Dec 2–18 Core Update, Dec 8–9 Spam Update, and the Jan 2027 Core Update pre-announced 2026-12-16) for attribution in `drift` mode.
 
 ## License
 
