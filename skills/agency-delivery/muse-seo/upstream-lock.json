@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-24",
   "note": "Pinned commit SHAs for read-only SEO/AEO reference tracking. Never auto-execute or auto-merge remote prompt text into SKILL.md.",
   "sources": {
     "open-seo": {
       "repo": "every-app/open-seo",
       "license": "MIT",
-      "sha": "90ec204eea64ac7ee6347f01ddd50f3c8edbd246",
+      "sha": "0c8af8d291f42416aa86535eaf107b08538eaae0",
       "role": "Universal audit issue taxonomy, report format, 4-rung copy ladder, badseo fixtures, optional self-hosted Step 1 MCP"
     },
     "seo-party": {
@@ -30,13 +30,13 @@
     "everyinfra": {
       "repo": "everyinfra/seo-skills",
       "license": "Apache-2.0",
-      "sha": "b6e9867f9ae70fa38537ea383d22b2d3acf4e5cb",
+      "sha": "7e418b919a69494b8756b9a5f83319f4b58f2b23",
       "role": "Algorithm-update attribution, server-log AI visits, lifecycle/site-type playbooks, migrations, YouTube GEO"
     },
     "marketingskills": {
       "repo": "coreyhaines31/marketingskills",
       "license": "MIT",
-      "sha": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "sha": "52e78c716af775e50b80f72025413872aa0b09b5",
       "role": "Site architecture, schema, and competitor profiling references"
     }
   }

@@ -14,7 +14,7 @@ A dated drift & attribution report showing exact deploy/SEO regressions (status,
 ## Procedure
 
 1. **Capture Baseline Snapshots (`--snapshot`)**:
-   - Before any redesign, migration, CMS upgrade, or pre-announced core update (e.g., **January 2027 Core Update**), run:
+   - Before any redesign, migration, CMS upgrade, or pre-announced core update (e.g., **January 2027 Core Update**, pre-announced **2026-12-16**), run:
      `bun skills/agency-delivery/muse-seo/scripts/seo-drift.ts --snapshot <site-check.json> --out .agents/artifacts/seo/drift-baseline.json`
 2. **Diff Against Post-Deploy State (`--diff`)**:
    - After deploy or weekly check-in, run `aeo-audit.ts --live <domain> --crawl 20 --out site-check-now.json`, then:
@@ -22,9 +22,10 @@ A dated drift & attribution report showing exact deploy/SEO regressions (status,
    - Flag **critical regressions** immediately: HTTP `200 → 4xx/5xx`, `noindex` added, canonical changed/removed, JSON-LD types dropped, `<title>`/`<h1>` lost, or raw HTML text dropped >40% (classic accidental client-only render regression!).
 3. **Algorithm-Update Attribution (`data/algorithm-updates.json`)**:
    - Overlay GSC click/impression shifts against official rollouts in `skills/agency-delivery/muse-seo/data/algorithm-updates.json`:
-     - **Dec 2–18, 2026 Broad Core Update** (`#December2026CoreUpdate`; wait until **Dec 25** for a clean comparative week avoiding holiday noise).
-     - **Dec 8–9, 2026 Spam Update** (5th spam update of 2026 — scaled AI content / AIO manipulation).
-     - **Jan 2027 Core Update** (pre-announced — keep clean baselines ready).
+     - **Dec 2–18, 2026 Broad Core Update** (`#December2026CoreUpdate`; pre-announced Nov 24, rollout acknowledged Dec 16, completed Dec 18 02:10 PT / 10:10 UTC after ~16 days across all locations and languages). It fully overlapped the Dec 8–9 spam update: compare against the week before **Dec 2**, and wait until after **Dec 25** (official lower bound one week; use 10–14 days) before assessing damage, avoiding holiday noise.
+     - **Dec 8–9, 2026 Spam Update** (5th spam update of 2026; scaled AI content / AIO manipulation).
+     - **Jan 2027 Core Update** (pre-announced **2026-12-16**, incident `fU879N8NogSGvAqh2dqp`; focus on content quality/freshness, especially longer complex questions; all locations and languages; status `preannounced`, `end: null`). Keep clean baselines ready and **exclude it from attribution until Google announces rollout start**.
+   - Use the official Google Search Status Dashboard incidents as the source of record (`https://status.search.google.com/incidents.json`).
    - Separate **deploy/technical regression** (sudden step-change on exact deploy date, visible in `--diff`) from **algorithmic shift** (gradual/broad movement overlapping an update window) from **seasonality/holiday distortion**.
 4. **Diagnose Truth First, Manual Action Reconsideration & Algorithmic Recovery Ladder**:
    - **Check GSC & Analytics BEFORE rank trackers** (Google regularly breaks rank-tracker scrapers). If only ad revenue dropped, inspect `ads.txt` and ad-crawler `robots.txt` rules first.
@@ -44,6 +45,7 @@ A dated drift & attribution report showing exact deploy/SEO regressions (status,
 - [ ] Baseline snapshot saved with timestamp before major deploys/migrations.
 - [ ] Every traffic shift cross-checked against both deploy `--diff` and `data/algorithm-updates.json`.
 - [ ] Holiday/seasonality distortion explicitly called out before attributing cause.
+- [ ] Pre-announced updates excluded from attribution until rollout starts; update overlap and timing caveats (baseline week before Dec 2, post-Dec 25) applied.
 - [ ] Critical regressions (`noindex`, `5xx`, dropped canonical/schema, >40% HTML text drop) routed to immediate rollback or `technical`.
 - [ ] Upstream `muse-seo` lockfile drift reviewed manually (never auto-merged blindly).
 
@@ -53,4 +55,4 @@ A dated drift & attribution report showing exact deploy/SEO regressions (status,
 
 ## Sources
 
-- Synthesized from `everyinfra/seo-skills` (Apache-2.0), `AgriciDaniel/claude-seo` (MIT), and official Google Search Status Dashboard records through `2026-12-20`.
+- Synthesized from `everyinfra/seo-skills` (Apache-2.0, commit `99e25837f0`), `AgriciDaniel/claude-seo` (MIT), and official Google Search Status Dashboard records through `2026-12-24` — [December 2026 core update](https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X) (rollout acknowledged Dec 16, completed Dec 18) and [January 2027 core update pre-announcement](https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp) (Dec 16).

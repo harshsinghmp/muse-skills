@@ -8,7 +8,7 @@
 ## Blunt Verdict, Triage Tiers & Master 10-Row Scorecard
 
 **Standing rules**:
-- **Never open an audit with a vanity score out of 100.** Open with a single blunt verdict sentence naming the exact revenue bottleneck and the deciding number.
+- **Never open an audit with a vanity score out of 100.** Open with a two-sentence blunt verdict: first name the revenue bottleneck and the change to make, then give the observation that decides it. Keep supporting figures in Facts or the plan.
 - **Work strictly top-down (`FATAL → REVENUE → COMPOUNDING → FLUFF`)**. Do not burn cycles on alt text, meta-description character policing, or `<30`-word wording tweaks while a `FATAL` or `REVENUE` blocker remains.
 - **Verify live, never guess**: run `curl` checks against raw SSR HTML and pull real GSC/Bing data; never write `"likely missing"` or `"not verified"`.
 
@@ -80,10 +80,12 @@ Run these steps strictly in order on every task. **Never** call paid APIs automa
 ## Report Discipline, Shortlist & Copy-Cleaning Ladder
 
 1. **Shortlist first**: Record 5–10 candidate opportunities (drawn from ≥3 distinct problem types) before selecting recommendations. Never rewrite a page that already ranks near the top for its target query.
-2. **Lead with 1–3 moves + runner-up defense**: Output Verdict (one sentence with the deciding number) → 1–3 Moves (Facts, verb-first `Do this` naming exact URLs/drafts, `Why` with benefit + uncertainty) → **"What else we checked"** table starting with the runner-up and why the leader beat it.
+2. **Lead with 1–3 moves + runner-up defense**: Output Verdict (two short sentences: name the first change, then give the observation that makes it worthwhile; keep supporting figures in Facts or the plan) → 1–3 Moves (Facts with 2–3 figures, verb-first `Do this` naming exact URLs/drafts, `Why` with benefit + uncertainty, optional table only when rows change the action) → **"What else we checked"** table starting with the runner-up and why the leader beat it.
 3. **Devil's advocate self-review**: Before finalizing, argue the case for the strongest rejected candidate, confirm every material diagnosis survived, verify dates/geography/rank conventions, and separate **measured / estimated / hypothetical** numbers. Never invent conversion rates or revenue; retrieval date ≠ observation date; missing data ≠ penalty.
-4. **4-rung "Clean the copy" deletion ladder**: Walk every report line in order and delete at the first match: (1) Would the reader ever wonder this unprompted? (2) Does the heading/column already say it? (3) Is it hedging or describing internal tool mechanics instead of findings? (4) Remove dead clauses instead of shortening stubs. Gloss jargon on first use.
-5. **Algorithm-update caution**: Cross-check traffic drops against `data/algorithm-updates.json` (Dec 2–18, 2026 Core Update; Dec 8–9, 2026 Spam Update; pre-announced Jan 2027 Core Update). Wait until **Dec 25** for a clean comparative GSC week after the Dec 2026 Core Update (avoid holiday distortion).
+4. **Make it easy to understand**: Four-step editing pass: (1) read the heading and `Do this` alone; (2) separate the work from the proof; (3) aim for about 12 words per sentence, and split at 20 when a second thought appears; (4) use everyday words and explain any technical term on first use. Write for a business owner who knows the business and has never done SEO.
+5. **4-rung "Clean the copy" ladder — cut only the part that fails**: Check each line in order and cut only what fails the rung: (1) Would the reader ever wonder this unprompted? (2) Does the heading or column already say it? (3) Is it hedging, pre-empting something the reader would never have to consider, or describing internal tool mechanics instead of findings? (4) Is it a dead clause? Delete only the offending part; delete the whole element only if nothing remains. What survives: real consequence, scope fact, empty-result meaning, units/scale. Gloss jargon on first use.
+6. **Verify before saving**: Read the edited steps without the evidence and restore any missing detail. Check the verdict, first move, summary, and chat agree; compare numbers, units, dates, and links against the research; keep material uncertainty.
+7. **Algorithm-update caution**: Cross-check traffic drops against `data/algorithm-updates.json` (Dec 2–18, 2026 Core Update; Dec 8–9, 2026 Spam Update; pre-announced Jan 2027 Core Update). The Dec 2026 core actually ran Dec 2–18 and fully overlapped the Dec 8–9 spam update, so compare against the week before Dec 2 and wait until after **Dec 25** (official lower bound one week; preferably 10–14 days) before assessing damage and avoiding holiday distortion. The Jan 2027 core was pre-announced Dec 16, 2026: keep a baseline snapshot and exclude it from attribution until Google announces rollout start.
 
 ## Severity & routing
 
@@ -147,7 +149,7 @@ Audit <domain> using this SEO Playbook (follow the 4-Step Tool Selection Ladder:
 Inspect live HTML with curl (robots.txt, AI bot 200s, soft 404, canonicals, single H1, SSR pricing/nav);
 NEVER write "likely" or "not verified".
 Deliver:
-1. One-line blunt verdict (no /100 score).
+1. Two-sentence blunt verdict (first change + deciding observation; no /100 score).
 2. 10-row Scorecard (Check | Status | Action).
 3. FATAL / REVENUE / COMPOUNDING / FLUFF triage tables ordered by revenue impact.
 4. Keyword-to-page-type map + missing collections/service-area/vs routes.
@@ -157,7 +159,7 @@ Deliver:
 
 ## Master Done Checklist (Verify Before Closing Any Engagement)
 
-- [ ] Opened with a blunt 1-line verdict (zero vanity `/100` scores); `FATAL` tier completely empty.
+- [ ] Opened with a blunt verdict (zero vanity `/100` scores); `FATAL` tier completely empty.
 - [ ] All live `curl` technical checks passed (`200`, self-canonical, `404` soft-404, 1-hop `301`/`308`, SSR HTML/nav/price, `Bingbot`/`OAI-SearchBot` `200`).
 - [ ] Every money keyword mapped 1:1 to its SERP-matched page type with strictly ONE `<h1>`.
 - [ ] Structural upgrades shipped (`40–120`w lead, Q&A `<h2>`s, real SSR `<table>`, visible Q&A, Unslop `0` hits).
@@ -186,3 +188,4 @@ Omit this slot for internal, open-source, or purely technical audits.
 
 - `seo/SKILL.md` — the department contract this audit verifies
 - `skills/references/audit-mode-guidance.md` — companion authority referenced above
+- Report-format, plain-language, and copy-ladder conventions adapted from `every-app/open-seo` (MIT, Copyright (c) 2026 Ben Senescu, commit `96899fa9ce`); algorithm timing adapted from `everyinfra/seo-skills` (Apache-2.0, commit `99e25837f0`) and Google Search Status Dashboard records through 2026-12-24.

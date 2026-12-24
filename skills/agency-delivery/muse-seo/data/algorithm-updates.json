@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-24",
   "note": "Official Google Search algorithm updates relevant to attribution & drift checks. Always exclude holiday weeks when comparing GSC traffic.",
   "updates": [
     {
@@ -31,7 +31,7 @@
       "endDate": "2026-12-18",
       "type": "core",
       "name": "December 2026 Broad Core Update",
-      "impact": "Global language-agnostic core update (announced Dec 16; #December2026CoreUpdate) improving relevance, complex queries, and personalization. Wait until Dec 25 for a clean post-update GSC week."
+      "impact": "Global all-language core update (pre-announced Nov 24; rollout acknowledged Dec 16; completed Dec 18 02:10 PT / 10:10 UTC after ~16 days; #December2026CoreUpdate) improving relevance, complex queries, and personalization. Fully overlapped the Dec 8–9 spam update: compare against the week before Dec 2 and wait until after Dec 25 (official lower bound one week; 10–14 days preferred) before assessing damage."
     },
     {
       "id": "2026-12-spam",
@@ -43,10 +43,12 @@
     },
     {
       "id": "2027-01-core-preannounced",
-      "date": "2027-01-01",
+      "date": "2026-12-16",
+      "expectedRelease": "2027-01",
+      "status": "preannounced",
       "type": "core-preannounced",
       "name": "January 2027 Core Update (pre-announced)",
-      "impact": "Pre-announced immediately after Dec 18 completion; leave a clean baseline snapshot before rollout begins."
+      "impact": "Pre-announced Dec 16, 2026 14:51 PT (incident fU879N8NogSGvAqh2dqp; end: null); focus on content quality/freshness, especially longer, more complex questions; all locations and languages. Exclude from attribution until Google announces rollout start; leave a clean baseline snapshot before rollout begins."
     }
   ]
 }

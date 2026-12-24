@@ -11,6 +11,7 @@ All notable changes to this project are documented in this file.
 ### Changed
 
 - **Windows-only platform smoke** (`ci`, `CONTRIBUTING.md`): removed the `macos-latest` cache-cleaner job from CI and the contributor guidance for macOS smoke coverage, leaving the real Windows batch/PowerShell smoke intact; added a CI hardening regression check.
+- **Upstream SEO/AEO report and algorithm-timing guidance** (`muse-seo`): updated `references/audit.md`, `references/aeo.md`, `references/drift.md`, `data/algorithm-updates.json`, `README.md`, and `upstream-lock.json` for issue [#616](https://github.com/harshsinghmp/muse-skills/issues/616) — adopted open-seo's two-sentence verdict, plain-language editing pass, cut-only-the-failing-part copy ladder, verify-before-saving check, and generated-prompt hypothesis guardrail; adopted everyinfra's Dec 2–18 core update overlap/baseline timing and Dec 16 Jan 2027 preannouncement status; advanced reviewed lock SHAs (marketingskills cold-email/prospecting is routed outside `muse-gtm` — copy craft to `muse-content`, deliverability/suppression to `muse-crm`, prospecting/list strategy to `muse-growth`, and reply/call scripts to `muse-sales-enablement`; AdPlug is skipped unless deliberately adopted by `muse-paidads`; none merged into `muse-seo`).
 
 ### Fixed
 

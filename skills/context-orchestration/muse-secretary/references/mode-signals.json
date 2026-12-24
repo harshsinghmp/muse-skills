@@ -2503,11 +2503,11 @@
         "Content freshness audit: Identify stale content needing update",
         "Blunt Verdict, Triage Tiers & Master 10-Row Scorecard",
         "Never open an audit with a vanity score out of 100.",
-        "Open with a single blunt verdict sentence naming the exact revenue bottleneck and the…",
-        "Work strictly top-down (FATAL → REVENUE → COMPOUNDING → FLUFF).",
-        "Do not burn cycles on alt text, meta-description character policing, or <30-word wording…"
+        "Open with a two-sentence blunt verdict: first name the revenue bottleneck and the change…",
+        "Keep supporting figures in Facts or the plan.",
+        "Work strictly top-down (FATAL → REVENUE → COMPOUNDING → FLUFF)."
       ],
-      "text": "- **SERP audit**: On-page, off-page, technical SEO health - **Content freshness audit**: Identify stale content needing update **Standing rules**: - **Never open an audit with a vanity score out of 100.** Open with a single blunt verdict sentence naming the exact revenue bottleneck and the deciding number. - **Work strictly top-down (`FATAL → REVENUE → COMPOUNDING → FLUFF`)**. Do not burn cycles on alt text, meta-des"
+      "text": "- **SERP audit**: On-page, off-page, technical SEO health - **Content freshness audit**: Identify stale content needing update **Standing rules**: - **Never open an audit with a vanity score out of 100.** Open with a two-sentence blunt verdict: first name the revenue bottleneck and the change to make, then give the observation that decides it. Keep supporting figures in Facts or the plan. - **Work strictly top-down ("
     },
     "content": {
       "heading": "content — Content strategy: keyword universe, topic clusters, briefs handed to content.",
