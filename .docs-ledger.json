@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-24T20:31:27.561Z",
-  "head": "48ff0726b28c48f11014caf3df8a14cc68943ae2",
+  "updatedAt": "2026-12-24T20:33:57.398Z",
+  "head": "bb7da87c04c73ab41479f7f9d8d15a029136a89f",
   "watermark": {
     "point": 346,
     "commit": "48ff0726b28c48f11014caf3df8a14cc68943ae2",
     "date": "2026-12-24T20:31:27.562Z",
-    "releaseTag": "v10.3.0"
+    "releaseTag": "v10.4.0"
   },
   "agentWatermark": {
     "point": 339,
@@ -16242,8 +16242,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.4.0",
       "createdAt": "2026-12-24T17:59:30.229Z"
     },
     {
@@ -16277,8 +16277,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.4.0",
       "createdAt": "2026-12-24T17:59:30.229Z"
     },
     {
@@ -16312,8 +16312,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.4.0",
       "createdAt": "2026-12-24T18:05:31.064Z"
     },
     {
@@ -16347,8 +16347,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.4.0",
       "createdAt": "2026-12-24T20:31:04.092Z"
     },
     {
@@ -16390,8 +16390,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.4.0",
       "createdAt": "2026-12-24T20:31:04.092Z"
     },
     {
@@ -16425,8 +16425,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.4.0",
       "createdAt": "2026-12-24T20:31:04.092Z"
     },
     {
@@ -16467,8 +16467,8 @@
           "evidence": "phrase \"hermes openclaw\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.4.0",
       "createdAt": "2026-12-24T20:31:04.092Z"
     },
     {
@@ -16502,8 +16502,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.4.0",
       "createdAt": "2026-12-24T20:31:04.092Z"
     },
     {
@@ -16547,8 +16547,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.4.0",
       "createdAt": "2026-12-24T20:31:04.092Z"
     },
     {
@@ -16582,9 +16582,44 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.4.0",
       "createdAt": "2026-12-24T20:31:04.092Z"
+    },
+    {
+      "id": "DP-0347",
+      "point": 347,
+      "commit": "bb7da87c04c73ab41479f7f9d8d15a029136a89f",
+      "shortCommit": "bb7da87",
+      "date": "2026-12-24",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #649 from harshsinghmp/docs/v10.4.0-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.4.0",
+      "createdAt": "2026-12-24T20:33:53.073Z"
     }
   ]
 }
