@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file.
 
 ### Added
 
+- **Kilo Code and Factory Droid command surfaces** (`harness.json`, `harness-health.baseline.json`, `scripts/clean-install-matrix.ts`, `tests/harness-registry.test.ts`, `tests/setup-end-to-end.test.ts`, `tests/clean-install-matrix.test.ts`): verified both vendors' current docs and registered them as active Markdown command harnesses — Kilo Code reads `.kilo/commands` (project) and `~/.config/kilo/commands` (global), Factory Droid reads `.factory/commands` (workspace) and `~/.factory/commands` (personal), and both also load `~/.agents/skills` and `.agents/skills`. Harness-health pins their docs signals, and the clean-install matrix, clean-install test, and setup end-to-end test now exercise both harnesses in global and project scope alongside the existing destinations.
+
 - **Verified Hermes Agent and OpenClaw skill surfaces** (`harness.json`, `README.md`, `scripts/sync-harness-docs.ts`): all 46 `SKILL.md` files already declared `hermes` and `openclaw` compatibility without backed registry entries, so the two vendors' current docs were verified (Hermes reads standard `SKILL.md` from `~/.hermes/skills/` and optional `skills.external_dirs` including `~/.agents/skills`; OpenClaw reads `~/.agents/skills` and `<workspace>/.agents/skills`) and both are now registered as `skills-only` harnesses. A drift-guard test fails when any `SKILL.md` compatibility claim lacks a matching `harness.json` entry.
 
 ### Changed

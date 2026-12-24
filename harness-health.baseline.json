@@ -21,6 +21,14 @@
       "matched": [".qwen/commands"],
       "signals": []
     },
+    "kilo": {
+      "matched": [".kilo/commands", ".config/kilo/commands"],
+      "signals": []
+    },
+    "factory": {
+      "matched": [".factory/commands", "~/.factory/commands"],
+      "signals": []
+    },
     "copilot": {
       "matched": [".github/prompts", ".prompt.md"],
       "signals": []

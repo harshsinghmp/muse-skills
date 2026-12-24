@@ -94,6 +94,40 @@
       "docsSignals": [".qwen/commands"]
     },
     {
+      "id": "kilo",
+      "label": "Kilo Code",
+      "status": "active",
+      "invocation": "/",
+      "commands": {
+        "format": "markdown",
+        "extension": ".md",
+        "global": "~/.config/kilo/commands",
+        "project": ".kilo/commands"
+      },
+      "skills": ["~/.agents/skills", ".agents/skills"],
+      "docs": "https://kilo.ai/docs/customize/workflows",
+      "docsSignals": [".kilo/commands", ".config/kilo/commands"],
+      "note": "Current VS Code extension and CLI read Markdown slash commands from .kilo/commands/ (project) and ~/.config/kilo/commands/ (global), named by filename; legacy .kilocode/workflows/ files are migrated on startup, and ~/.agents/skills plus .agents/skills are loaded by default.",
+      "reviewedAt": "2026-12-25"
+    },
+    {
+      "id": "factory",
+      "label": "Factory Droid",
+      "status": "active",
+      "invocation": "/",
+      "commands": {
+        "format": "markdown",
+        "extension": ".md",
+        "global": "~/.factory/commands",
+        "project": ".factory/commands"
+      },
+      "skills": ["~/.agents/skills", ".agents/skills"],
+      "docs": "https://docs.factory.com/harness/custom-slash-commands",
+      "docsSignals": [".factory/commands", "~/.factory/commands"],
+      "note": "Droid reads Markdown command files from .factory/commands (workspace) and ~/.factory/commands (personal), named by slugged filename; docs recommend skills for new workflows while existing command files remain supported, and compatibility skills load from ~/.agents/skills and .agents/skills.",
+      "reviewedAt": "2026-12-25"
+    },
+    {
       "id": "copilot",
       "label": "GitHub Copilot",
       "status": "active",
