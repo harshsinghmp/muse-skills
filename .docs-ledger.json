@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-23T20:06:08.668Z",
-  "head": "322644f2824ebe037667b8878689a9c76eccd70f",
+  "updatedAt": "2026-12-24T16:28:39.820Z",
+  "head": "c3bb477f5cb9015414ec1a59ff6d40b5f2ee31ef",
   "watermark": {
-    "point": 317,
-    "commit": "322644f2824ebe037667b8878689a9c76eccd70f",
-    "date": "2026-12-23T20:06:08.669Z",
+    "point": 320,
+    "commit": "c3bb477f5cb9015414ec1a59ff6d40b5f2ee31ef",
+    "date": "2026-12-24T16:28:39.821Z",
     "releaseTag": "v10.1.0"
   },
   "agentWatermark": {
-    "point": 310,
-    "commit": "16daab8d1d1e888cda6355f929f78fc3c086bd51",
-    "syncedAt": "2026-12-22T14:22:34.342038Z"
+    "point": 320,
+    "commit": "c3bb477f5cb9015414ec1a59ff6d40b5f2ee31ef",
+    "syncedAt": "2026-12-24T16:28:37.788Z"
   },
   "points": [
     {
@@ -10325,7 +10325,7 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"codeql action\" found in .agents/context/current.md"
+          "evidence": "phrase \"github codeql\" found in .agents/context/current.md"
         }
       },
       "shipped": true,
@@ -13482,7 +13482,7 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"codeql action\" found in .agents/context/current.md"
+          "evidence": "phrase \"github codeql\" found in .agents/context/current.md"
         }
       },
       "shipped": true,
@@ -15437,6 +15437,190 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-23T20:06:04.661Z"
+    },
+    {
+      "id": "DP-0318",
+      "point": 318,
+      "commit": "7c4f8ed5d2ef321408bd4a8c0cf4e2a3cc7b0064",
+      "shortCommit": "7c4f8ed",
+      "date": "2026-12-24",
+      "type": "ci",
+      "scope": "",
+      "summary": "remove macOS platform smoke job (#626)",
+      "breaking": false,
+      "files": [".github/workflows/ci.yml", "CHANGELOG.md", "CONTRIBUTING.md", "tests/ci-hardening.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"platform smoke\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"platform smoke\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"platform smoke\" found in .agents/context/current.md"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T16:28:16.838Z"
+    },
+    {
+      "id": "DP-0319",
+      "point": 319,
+      "commit": "e92d09f0cc26872a71c451788a2548aeb7a77b03",
+      "shortCommit": "e92d09f",
+      "date": "2026-12-24",
+      "type": "feat",
+      "scope": "muse-seo",
+      "summary": "adopt upstream report and algorithm-timing guidance (#616) (#624)",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "skills/agency-delivery/muse-seo/README.md",
+        "skills/agency-delivery/muse-seo/SKILL.md",
+        "skills/agency-delivery/muse-seo/data/algorithm-updates.json",
+        "skills/agency-delivery/muse-seo/references/aeo.md",
+        "skills/agency-delivery/muse-seo/references/audit.md",
+        "skills/agency-delivery/muse-seo/references/drift.md",
+        "skills/agency-delivery/muse-seo/upstream-lock.json",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"algorithm timing\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"algorithm timing\" found in .agents/context/current.md"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T16:28:16.839Z"
+    },
+    {
+      "id": "DP-0320",
+      "point": 320,
+      "commit": "c3bb477f5cb9015414ec1a59ff6d40b5f2ee31ef",
+      "shortCommit": "c3bb477",
+      "date": "2026-12-24",
+      "type": "feat",
+      "scope": "growth",
+      "summary": "unify cold outreach playbook and focus gtm on tag management (#627)",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "README.md",
+        "docs/ARCHITECTURE.md",
+        "docs/credits.html",
+        "llms.txt",
+        "routing-coverage.json",
+        "skills.json",
+        "skills/agency-delivery/muse-accounts/SKILL.md",
+        "skills/agency-delivery/muse-accounts/agents/openai.yaml",
+        "skills/agency-delivery/muse-analytics/SKILL.md",
+        "skills/agency-delivery/muse-analytics/agents/openai.yaml",
+        "skills/agency-delivery/muse-analytics/references/attribution.md",
+        "skills/agency-delivery/muse-analytics/references/reporting.md",
+        "skills/agency-delivery/muse-analytics/references/tracking.md",
+        "skills/agency-delivery/muse-brand/references/brief.md",
+        "skills/agency-delivery/muse-growth/README.md",
+        "skills/agency-delivery/muse-growth/SKILL.md",
+        "skills/agency-delivery/muse-growth/agents/openai.yaml",
+        "skills/agency-delivery/muse-growth/references/cold.md",
+        "skills/agency-delivery/muse-growth/references/launch.md",
+        "skills/agency-delivery/muse-growth/references/referral.md",
+        "skills/agency-delivery/muse-gtm/README.md",
+        "skills/agency-delivery/muse-gtm/SKILL.md",
+        "skills/agency-delivery/muse-gtm/agents/openai.yaml",
+        "skills/agency-delivery/muse-gtm/references/audit.md",
+        "skills/agency-delivery/muse-gtm/references/consent.md",
+        "skills/agency-delivery/muse-gtm/references/conversions.md",
+        "skills/agency-delivery/muse-gtm/references/debug.md",
+        "skills/agency-delivery/muse-gtm/references/dev-to-buyer.md",
+        "skills/agency-delivery/muse-gtm/references/discovery.md",
+        "skills/agency-delivery/muse-gtm/references/events.md",
+        "skills/agency-delivery/muse-gtm/references/founder-sales.md",
+        "skills/agency-delivery/muse-gtm/references/handover.md",
+        "skills/agency-delivery/muse-gtm/references/list.md",
+        "skills/agency-delivery/muse-gtm/references/outreach.md",
+        "skills/agency-delivery/muse-gtm/references/research.md",
+        "skills/agency-delivery/muse-gtm/references/score.md",
+        "skills/agency-delivery/muse-gtm/references/server.md",
+        "skills/agency-delivery/muse-gtm/references/setup.md",
+        "skills/agency-delivery/muse-ops/references/product-marketing-template.md",
+        "skills/agency-delivery/muse-paidads/SKILL.md",
+        "skills/agency-delivery/muse-research/SKILL.md",
+        "skills/agency-delivery/muse-research/references/user-research.md",
+        "skills/agency-delivery/muse-retain/references/referral-rebuy.md",
+        "skills/agency-delivery/muse-sales-enablement/SKILL.md",
+        "skills/agency-delivery/muse-sales-enablement/agents/openai.yaml",
+        "skills/agency-delivery/muse-sales-enablement/references/objection.md",
+        "skills/agency-delivery/muse-sales-enablement/references/playbook.md",
+        "skills/agency-delivery/muse-smm/references/social-intel.md",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/context-orchestration/muse-secretary/references/routing-signals.json",
+        "skills/context-orchestration/muse-secretary/scripts/routing-defaults.ts",
+        "skills/context-orchestration/muse-secretary/scripts/secretary.ts",
+        "tests/cold-outreach.test.ts",
+        "tests/fixtures/agency-simulation/b2b-saas.json",
+        "tests/fixtures/routing-eval/heldout-v11.json",
+        "tests/fixtures/routing-eval/heldout-v12.json",
+        "tests/fixtures/routing-eval/heldout-v13.json",
+        "tests/fixtures/routing-eval/heldout-v14.json",
+        "tests/fixtures/routing-eval/heldout-v15.json",
+        "tests/fixtures/routing-eval/heldout-v6.json",
+        "tests/fixtures/routing-eval/heldout-v7.json",
+        "tests/fixtures/routing-eval/heldout-v8.json",
+        "tests/fixtures/routing-eval/heldout-v9.json",
+        "tests/fixtures/routing-eval/prompts.json",
+        "tests/simulation-workflows.test.ts",
+        "tests/skill-consistency.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"cold outreach\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"cold outreach\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"cold outreach\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-24T16:28:16.839Z"
     }
   ]
 }
