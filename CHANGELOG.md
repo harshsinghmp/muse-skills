@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Verified Hermes Agent and OpenClaw skill surfaces** (`harness.json`, `README.md`, `scripts/sync-harness-docs.ts`): all 46 `SKILL.md` files already declared `hermes` and `openclaw` compatibility without backed registry entries, so the two vendors' current docs were verified (Hermes reads standard `SKILL.md` from `~/.hermes/skills/` and optional `skills.external_dirs` including `~/.agents/skills`; OpenClaw reads `~/.agents/skills` and `<workspace>/.agents/skills`) and both are now registered as `skills-only` harnesses. A drift-guard test fails when any `SKILL.md` compatibility claim lacks a matching `harness.json` entry.
+
 ### Changed
 
 - **Upstream SEO/AEO lock refresh** (`muse-seo`): advanced the reviewed `everyinfra/seo-skills` lock from `21ade9ea` to `238e7ea6` after inspecting the two-commit range (`README.md` catalog stats only: 156 → 171 platforms, 1,595 → 1,753 APIs; no skill, reference, script, or prompt changes). No upstream text was adopted; `seo-upstream-sync --check-only` now reports 0 updates across all six sources.
