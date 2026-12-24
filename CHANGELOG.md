@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Flaky concurrent swarm-dispatch test** (`tests/swarm-mesh-dispatch.test.ts`): wait for both dispatchers to exit and reconcile final mesh state from the persisted ledger instead of asserting transient per-process snapshots, which could briefly report `UNCLAIMED_TASK` and fail the first v10.3.0 Release workflow. ([#641](https://github.com/harshsinghmp/muse-skills/pull/641))
+
 ## [10.3.0] - 2026-12-24
 
 ### Added
