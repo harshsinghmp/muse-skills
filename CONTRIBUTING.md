@@ -242,6 +242,8 @@ Add a `platform-smoke` matrix to `.github/workflows/ci.yml` when a change touche
 
 `muse-clean-system-cache` is the reference implementation: the `platform-smoke` job in `ci.yml` and the fixture in `scripts/discover-projects.ps1` cover all of the above.
 
+> **macOS contributors wanted:** GitHub-hosted macOS arm64 runners are sometimes unavailable, so the `platform-smoke (macos-latest)` CI job can stay queued for about 15 minutes and be cancelled before any step runs. That is a runner capacity issue, not a test failure, and it can remain pending or cancelled on PRs even when the Ubuntu and Windows checks pass. If you have access to a Mac and can help verify macOS/BSD behaviour locally, or can help investigate a reliable CI fallback, open an issue or PR with your macOS version and the output of `uname -m`.
+
 ---
 
 ## 📄 License
