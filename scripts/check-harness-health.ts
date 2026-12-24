@@ -70,16 +70,18 @@ export interface HealthFinding {
 
 /** Strip tags once, for both the sentence and the surface checks. */
 function pageText(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    // Vendors break long paths with <wbr> so they can wrap; it is not whitespace.
-    // Stripping it as a normal tag would turn ".cursor/commands" into ". cursor/ commands".
-    .replace(/<wbr\b[^>]*>/gi, "")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&[a-z]+;/gi, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return (
+    html
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      // Vendors break long paths with <wbr> so they can wrap; it is not whitespace.
+      // Stripping it as a normal tag would turn ".cursor/commands" into ". cursor/ commands".
+      .replace(/<wbr\b[^>]*>/gi, "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/&[a-z]+;/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
 }
 
 /**
