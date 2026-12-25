@@ -1,3 +1,34 @@
+# 🏛️ Muse Skills v10.4.1 — <one line for humans>
+
+> **<Patch|Minor> release: <what changed and why it matters>.** <N> automated tests. <F> test files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## 🛠️ What Changed in v10.4.1
+
+- **Merge pull request #651 from harshsinghmp/chore/backmerge-v10.4.0** (`5f252c0`, other): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #652 from harshsinghmp/docs/v10.4.0-post-release-ledger** (`c2e837f`, other): see the CHANGELOG entry for the detailed evidence.
+- **use vendor-owned docs URLs and allowlist official hosts** (`bc09987`, fix(harness)): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #653 from harshsinghmp/feat/harness-official-sources** (`4a148a3`, other): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #654 from harshsinghmp/docs/harness-official-sources-ledger** (`2176c5c`, other): see the CHANGELOG entry for the detailed evidence.
+
+## 📊 Verification
+
+| Metric | v10.4.0 | v10.4.1 |
+|:---|:---|:---|
+| Automated Tests | <n> | **<n>** |
+| Test Files | <n> | **<n>** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.4.0...v10.4.1
+
 # 🏛️ Muse Skills v10.4.0 — Harness Surface Truth & Coverage: Official Docs, Verified Hermes/OpenClaw Skills, and Kilo Code + Factory Droid Commands
 
 > **Minor release: makes every advertised harness surface match current vendor documentation — fixes moved Claude Code and Cursor docs URLs plus `<wbr>` path matching, reconciles Hermes and OpenClaw compatibility claims with verified `skills-only` registry entries and a drift guard, adds verified Kilo Code and Factory Droid active Markdown command surfaces with global/project clean-install coverage, and advances the docs-only `muse-seo` upstream lock.** 1,070 automated tests across 95 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
