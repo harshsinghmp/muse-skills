@@ -9,6 +9,10 @@
       "matched": [".claude/commands"],
       "signals": []
     },
+    "codex": {
+      "matched": [".agents/skills"],
+      "signals": []
+    },
     "cursor": {
       "matched": [".cursor/commands"],
       "signals": []

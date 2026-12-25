@@ -35,8 +35,10 @@
         "project": ".claude/commands"
       },
       "skills": ["~/.claude/skills", ".claude/skills"],
-      "docs": "https://continuumcode.ai/guides/claude-code-slash-commands/",
-      "docsSignals": [".claude/commands"]
+      "docs": "https://code.claude.com/docs/en/skills",
+      "docsSignals": [".claude/commands"],
+      "note": "Official Anthropic docs: custom commands have been merged into skills; existing .claude/commands/ files keep working, so the harness stays active.",
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "codex",
@@ -45,9 +47,11 @@
       "invocation": "/",
       "commands": null,
       "skills": [".agents/skills", "~/.agents/skills"],
-      "note": "Custom prompts were removed in v0.117.0 (the subsystem is gone, not just deprecated). Skills in .agents/skills replace them, so no prompt files are written.",
-      "docs": "https://codex.danielvaughan.com/2026/04/10/migrating-custom-prompts-to-skills/",
-      "retiredPaths": ["~/.codex/prompts"]
+      "note": "Custom prompts are deprecated in favour of skills (official OpenAI docs); Codex reads .agents/skills and ~/.agents/skills, so no prompt files are written.",
+      "docs": "https://learn.chatgpt.com/docs/build-skills",
+      "docsSignals": [".agents/skills"],
+      "retiredPaths": ["~/.codex/prompts"],
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "cursor",
@@ -61,7 +65,9 @@
       },
       "skills": [".agents/skills"],
       "docs": "https://docs.grok.com/build/agents-window/customize-cursor",
-      "docsSignals": [".cursor/commands"]
+      "docsSignals": [".cursor/commands"],
+      "note": "Cursor is now Grok Build; cursor.com/docs redirects to docs.grok.com, the vendor's official docs, which still document .cursor/commands for the Cursor harness.",
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "roo",
@@ -76,7 +82,9 @@
       },
       "skills": [".agents/skills"],
       "docs": "https://roocodeinc.github.io/Roo-Code/features/slash-commands/",
-      "docsSignals": [".roo/commands"]
+      "docsSignals": [".roo/commands"],
+      "note": "Official Roo Code docs are published on the vendor-controlled GitHub Pages site roocodeinc.github.io (docs.roocode.com redirects there).",
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "qwen",
@@ -91,7 +99,9 @@
       },
       "skills": [".agents/skills"],
       "docs": "https://qwenlm.github.io/qwen-code-docs/en/users/features/commands/",
-      "docsSignals": [".qwen/commands"]
+      "docsSignals": [".qwen/commands"],
+      "note": "Official Qwen Code docs are published by the QwenLM org on qwenlm.github.io; the page documents .qwen/commands.",
+      "reviewedAt": "2026-12-25"
     },
     {
       "id": "kilo",
@@ -196,7 +206,7 @@
       "commands": null,
       "skills": ["~/.agents/skills", ".agents/skills"],
       "note": "Reads skills directly; its built-in slash commands are not extensible by files.",
-      "docs": "https://antigravity.google/docs/slash-commands"
+      "docs": "https://antigravity.google/docs/slash-commands/"
     },
     {
       "id": "amp",

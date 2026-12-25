@@ -58,6 +58,44 @@ const FORMAT_EXTENSIONS: Record<HarnessFormat, string> = {
   workflow: ".md",
 };
 
+/**
+ * Vendor-owned documentation hosts per harness. A harness's `docs` URL must stay
+ * on one of these hosts: third-party blogs and SEO guides are not authoritative
+ * sources even when they rank first or an old official URL redirects to them.
+ * Updating a docs host is a deliberate code change here, reviewed with the URL.
+ */
+export const OFFICIAL_DOCS_HOSTS: Record<string, readonly string[]> = {
+  opencode: ["opencode.ai"],
+  "claude-code": ["code.claude.com", "docs.anthropic.com"],
+  codex: ["learn.chatgpt.com", "developers.openai.com"],
+  cursor: ["docs.grok.com", "cursor.com"],
+  roo: ["roocodeinc.github.io", "docs.roocode.com"],
+  qwen: ["qwenlm.github.io"],
+  kilo: ["kilo.ai"],
+  factory: ["docs.factory.com", "factory.ai"],
+  copilot: ["docs.github.com", "github.com"],
+  continue: ["docs.continue.dev", "continue.dev"],
+  windsurf: ["docs.devin.ai", "docs.windsurf.com"],
+  gemini: ["developers.googleblog.com", "blog.google"],
+  antigravity: ["antigravity.google"],
+  amp: ["ampcode.com"],
+  hermes: ["hermesagent.com", "hermes-agent.nousresearch.com"],
+  openclaw: ["docs.openclaw.ai", "openclaw.ai"],
+};
+
+/** True when `docs` is an https URL on an allowlisted vendor-owned host for this harness. */
+export function isOfficialDocsUrl(harnessId: string, docs: string): boolean {
+  let url: URL;
+  try {
+    url = new URL(docs);
+  } catch {
+    return false;
+  }
+  if (url.protocol !== "https:") return false;
+  const host = url.hostname.toLowerCase().replace(/^www\./, "");
+  return (OFFICIAL_DOCS_HOSTS[harnessId] ?? []).includes(host);
+}
+
 export function loadHarnessRegistry(file = REGISTRY_PATH): HarnessRegistry {
   return JSON.parse(fs.readFileSync(file, "utf8")) as HarnessRegistry;
 }
@@ -73,7 +111,22 @@ export function validateHarnessRegistry(registry: HarnessRegistry): string[] {
     if (!["active", "legacy", "skills-only"].includes(harness.status)) {
       problems.push(`${harness.id}: status must be active, legacy, or skills-only`);
     }
-    if (!harness.docs?.startsWith("https://")) problems.push(`${harness.id}: docs must be an https URL`);
+    if (!harness.docs?.startsWith("https://")) {
+      problems.push(`${harness.id}: docs must be an https URL`);
+    } else if (!isOfficialDocsUrl(harness.id, harness.docs)) {
+      let host = "invalid URL";
+      try {
+        host = new URL(harness.docs).hostname;
+      } catch {
+        // keep the generic label
+      }
+      const allowed = OFFICIAL_DOCS_HOSTS[harness.id];
+      problems.push(
+        allowed
+          ? `${harness.id}: docs host "${host}" is not an official vendor domain (allowed: ${allowed.join(", ")})`
+          : `${harness.id}: no official docs host allowlist entry exists for this harness`,
+      );
+    }
     if (harness.reviewedAt && !/^\d{4}-\d{2}-\d{2}$/.test(harness.reviewedAt)) {
       problems.push(`${harness.id}: reviewedAt must be YYYY-MM-DD`);
     }
