@@ -1,4 +1,4 @@
-# 🏛️ Muse Skills v10.4.0 — Harness Surface Truth & Coverage: Canonical Docs, Verified Hermes/OpenClaw Skills, and Kilo Code + Factory Droid Commands
+# 🏛️ Muse Skills v10.4.0 — Harness Surface Truth & Coverage: Official Docs, Verified Hermes/OpenClaw Skills, and Kilo Code + Factory Droid Commands
 
 > **Minor release: makes every advertised harness surface match current vendor documentation — fixes moved Claude Code and Cursor docs URLs plus `<wbr>` path matching, reconciles Hermes and OpenClaw compatibility claims with verified `skills-only` registry entries and a drift guard, adds verified Kilo Code and Factory Droid active Markdown command surfaces with global/project clean-install coverage, and advances the docs-only `muse-seo` upstream lock.** 1,070 automated tests across 95 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
 
@@ -6,8 +6,8 @@
 
 ## ✨ Highlights
 
-### 🧭 Canonical Harness Docs & Health Matcher (`harness.json`, `scripts/check-harness-health.ts`, `harness-health.baseline.json`)
-- Moved `claude-code` docs to the canonical `continuumcode.ai/guides/claude-code-slash-commands/` page after the old custom-commands URL redirected, and `cursor` docs to `docs.grok.com/build/agents-window/customize-cursor` after `cursor.com/docs` began redirecting to Grok Build; the Cursor page documents `~/.cursor/commands/` and `.cursor/commands` is confirmed on the same docs site, so `docsSignals` tightened to `[".cursor/commands"]` by @harshsinghmp in #646.
+### 🧭 Harness Docs & Health Matcher (`harness.json`, `scripts/check-harness-health.ts`, `harness-health.baseline.json`)
+- Moved `claude-code` and `cursor` docs URLs after upstream redirects (the Claude Code URL was corrected to Anthropic's official docs in v10.4.1), and pointed `cursor` at `docs.grok.com/build/agents-window/customize-cursor` after `cursor.com/docs` began redirecting to Grok Build; the Cursor page documents `~/.cursor/commands/` and `.cursor/commands` is confirmed on the same docs site, so `docsSignals` tightened to `[".cursor/commands"]` by @harshsinghmp in #646.
 - Fixed the health scanner to strip `<wbr>` word-break tags before tag stripping so vendor-wrapped paths such as `.cursor/commands` match again, and attached `matched` signals to `regressed` findings so `--update-baseline` can recover a harness instead of dropping its baseline entry; added a `<wbr>` regression test.
 
 ### 🤝 Hermes Agent & OpenClaw Compatibility Truth (`harness.json`, `README.md`, `scripts/sync-harness-docs.ts`, `tests/harness-registry.test.ts`)
