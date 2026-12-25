@@ -1,23 +1,23 @@
-# 🏛️ Muse Skills v10.4.1 — <one line for humans>
+# 🏛️ Muse Skills v10.4.1 — Official Harness Docs Sources & Vendor-Domain Guard
 
-> **<Patch|Minor> release: <what changed and why it matters>.** <N> automated tests. <F> test files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+> **Patch hotfix: replaces the two unofficial pages v10.4.0 mistakenly treated as canonical harness docs with vendor-owned documentation, and adds an allowlist guard so third-party blogs and SEO guides cannot enter the registry again.** 1,072 automated tests across 95 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
 
 ---
 
 ## 🛠️ What Changed in v10.4.1
 
-- **Merge pull request #651 from harshsinghmp/chore/backmerge-v10.4.0** (`5f252c0`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #652 from harshsinghmp/docs/v10.4.0-post-release-ledger** (`c2e837f`, other): see the CHANGELOG entry for the detailed evidence.
-- **use vendor-owned docs URLs and allowlist official hosts** (`bc09987`, fix(harness)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #653 from harshsinghmp/feat/harness-official-sources** (`4a148a3`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #654 from harshsinghmp/docs/harness-official-sources-ledger** (`2176c5c`, other): see the CHANGELOG entry for the detailed evidence.
+### Fixed
+- **Official Anthropic and OpenAI documentation URLs** (`harness.json`): `claude-code` now points at `https://code.claude.com/docs/en/skills` (official Claude Code docs, confirming `.claude/commands/` files still work as custom commands merge into skills) and `codex` points at `https://learn.chatgpt.com/docs/build-skills` (official OpenAI docs, documenting `.agents/skills` and deprecating custom prompts), replacing `continuumcode.ai` and `codex.danielvaughan.com`. Recorded `reviewedAt: 2026-12-25` verdicts for `claude-code`, `codex`, `cursor` (now Grok Build at `docs.grok.com`), `roo` (vendor GitHub Pages `roocodeinc.github.io`), and `qwen` (`qwenlm.github.io`), and canonicalised the Antigravity trailing-slash URL.
+- **Vendor-domain allowlist guard** (`scripts/harness-registry.ts`, `tests/harness-registry.test.ts`): `OFFICIAL_DOCS_HOSTS` maps every harness id to its vendor-owned documentation hosts; `validateHarnessRegistry` rejects any `docs` URL outside the allowlist (including unknown harness ids), so registry checks, tests, install checks, and `muse doctor` fail closed on third-party blogs and SEO guides. Added regression tests for both rejected hosts and unknown harness ids.
+- **Codex health signal and baseline** (`harness.json`, `harness-health.baseline.json`): added `docsSignals: [".agents/skills"]` for Codex and pinned it in the baseline; `check-harness-health --all` now reports all active harnesses `ok` with no baseline growth.
+- **Documentation corrections** (`README.md`, `CHANGELOG.md`, `RELEASE_NOTES.md`): documented the official-host allowlist in the harness registry section, added the v10.4.1 changelog entry, and removed the incorrect "canonical" description of the third-party Claude Code guide from the v10.4.0 notes.
 
 ## 📊 Verification
 
 | Metric | v10.4.0 | v10.4.1 |
 |:---|:---|:---|
-| Automated Tests | <n> | **<n>** |
-| Test Files | <n> | **<n>** |
+| Automated Tests | 1,070 | **1,072** |
+| Test Files | 95 | **95** |
 | Test Failures | 0 | **0** |
 | Secret Leaks | 0 | **0** |
 
@@ -63,7 +63,7 @@ npx skills add harshsinghmp/muse-skills
 - Add verified Kilo Code and Factory Droid active Markdown command surfaces with clean-install and setup E2E coverage by @harshsinghmp in #648
 
 ### 🐛 Fixes
-- Point Claude Code and Cursor docs at canonical pages, ignore `<wbr>` path breaks, and record matched signals on regressed findings by @harshsinghmp in #646
+- Point Claude Code and Cursor docs at updated pages, ignore `<wbr>` path breaks, and record matched signals on regressed findings by @harshsinghmp in #646
 
 ### ♻️ Changed
 - Advance the reviewed `everyinfra/seo-skills` lock after docs-only review by @harshsinghmp in #645
