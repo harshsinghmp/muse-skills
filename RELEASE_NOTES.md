@@ -1,3 +1,41 @@
+# 🏛️ Muse Skills v10.4.2 — <one line for humans>
+
+> **<Patch|Minor> release: <what changed and why it matters>.** <N> automated tests. <F> test files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## 🛠️ What Changed in v10.4.2
+
+- **Merge v10.4.1 release into dev** (`f91c27b`, other): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #656 from harshsinghmp/chore/backmerge-v10.4.1** (`22d681e`, other): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #657 from harshsinghmp/docs/v10.4.1-post-release-ledger** (`29adbfd`, other): see the CHANGELOG entry for the detailed evidence.
+- **enforce live official-host redirects and weekly health preflight** (`97ed5ef`, fix(harness)): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #658 from harshsinghmp/fix/harness-health-live-guards** (`fb4a0f7`, other): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #659 from harshsinghmp/docs/harness-health-live-guards-ledger** (`c5c8d77`, other): see the CHANGELOG entry for the detailed evidence.
+- **skip compiled IDE destinations in discovery** (`b6b3730`, fix(updateagents)): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #660 from harshsinghmp/fix/updateagents-compiled-ide-discovery** (`41bc9cf`, other): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #661 from harshsinghmp/docs/updateagents-compiled-ide-ledger** (`ac2f199`, other): see the CHANGELOG entry for the detailed evidence.
+- **resolve worktree release state and preflight exit status** (`4b3fece`, fix(git)): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #662 from harshsinghmp/fix/git-worktree-release-preflight** (`ffcaa38`, other): see the CHANGELOG entry for the detailed evidence.
+- **Merge pull request #663 from harshsinghmp/test/git-release-cut-resume-isolation** (`39a7451`, other): see the CHANGELOG entry for the detailed evidence.
+
+## 📊 Verification
+
+| Metric | v10.4.1 | v10.4.2 |
+|:---|:---|:---|
+| Automated Tests | <n> | **<n>** |
+| Test Files | <n> | **<n>** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.4.1...v10.4.2
+
 # 🏛️ Muse Skills v10.4.1 — Official Harness Docs Sources & Vendor-Domain Guard
 
 > **Patch hotfix: replaces the two unofficial pages v10.4.0 mistakenly treated as canonical harness docs with vendor-owned documentation, and adds an allowlist guard so third-party blogs and SEO guides cannot enter the registry again.** 1,072 automated tests across 95 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
