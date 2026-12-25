@@ -251,5 +251,5 @@ Options:
     }
     console.log(`  Reason:   ${runResult.reason}`);
   }
-  process.exit(0);
+  process.exit(runResult.success ? 0 : 1);
 }
