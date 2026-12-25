@@ -671,8 +671,8 @@ or element-screenshot tools) instead of any bundled script:
 4. If the tool exposes rendered DOM/HTML, save or read it alongside the screenshot.
 
 **Multi-viewport** (for responsive analysis — Layer 4 of the framework needs this):
-capture the same URL at desktop, tablet, and mobile viewport sizes (sensible defaults:
-1440×900, 768×1024, 375×812). Name the captures `capture-desktop.png`, `capture-tablet.png`,
+capture the same URL at desktop, tablet, and mobile viewport sizes (baseline defaults:
+1280×800, 1024×768, 390×844). Name the captures `capture-desktop.png`, `capture-tablet.png`,
 `capture-mobile.png`. Pair this with the rendered HTML to give the analysis layer responsive
 evidence.
 

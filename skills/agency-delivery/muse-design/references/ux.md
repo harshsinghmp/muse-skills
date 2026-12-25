@@ -23,7 +23,7 @@ Problem statement; evidence summary; assumptions and `We believe...` hypotheses;
 ## Procedure
 
 1. **Frame + evidence.** State the problem in user terms; inventory known/unknown/assumed. Choose research by risk: `risk -> method -> sample caveat -> synthesis output`.
-2. **Collect + synthesise.** Gather qualitative and quantitative evidence; produce affinity notes, empathy map, insights, hypotheses. Distinguish data-informed from data-driven; label small samples `provisional`.
+2. **Collect + synthesise.** Gather qualitative and quantitative evidence; produce affinity notes, empathy map, insights, hypotheses. Distinguish data-informed from data-driven; label small samples `provisional`. For creative block, mine observation notes or support tickets for real language and friction before inventing new directions.
 3. **Model IA and flows.** Group by user mental model; map entry -> happy path -> edge cases -> error/empty/recovery -> exits. Remove, merge, or defer steps before adding screens; keep primary destinations within the 3-click / 3-level rule where feasible.
 4. **Behavioural design (AI-product sub-workflow).** For AI, agentic, or unpredictable surfaces specify: interaction model (assistant/embedded/agentic); streaming, thinking, partial states; citations and confidence; approvals/undo; refusal, retry, recovery; human handoff; memory/privacy expectations; trust copy; measurement plan. Pipelines stay `muse-automation`; app code stays `muse-webdev`.
 5. **Onboarding choice.** Pick the lightest fit for complexity and required knowledge: contextual hint, checklist, interactive empty state, or short guided setup. No mandatory blocking tours; always offer skip/resume.
@@ -35,8 +35,9 @@ Problem statement; evidence summary; assumptions and `We believe...` hypotheses;
 | Method | Use when | Caveat / output |
 |:---|:---|:---|
 | Interview / contextual inquiry | Need language, goals, workarounds | Small n; insights/quotes |
-| Observation / diary study | Real-context behaviour over time | Logging burden; journey events |
+| Observation / diary study / support-ticket mining | Real-context behaviour or recurring friction themes over time | Logging/resolution bias; journey events, coded themes |
 | Survey | Directional prevalence at scale | Self-report bias; distributions |
+| Stakeholder / listening tour | New team, unclear mandate, or missing power map | Small n; decision path, incentives, vocabulary; findings `provisional` |
 | Card sort / tree test | Validate IA labels and findability | Artificial; grouping/navigation |
 | Usability test / think-aloud | Watch task friction before launch | Small n; severity-ranked issues |
 | First-click / 5-second test | Check entry clarity and first action | Narrow signal; clarity failures |
@@ -125,7 +126,7 @@ Within 5 seconds a tired first-time visitor must answer: What is this? Is it rel
 
 ## Mode-specific checks
 
-- [ ] Every persona/segment traces to evidence or is marked `provisional`; every flow maps entry, success, error, empty, recovery, exit.
+- [ ] Every persona/segment/finding traces to evidence or is marked `provisional`; stakeholder maps record decision path, incentives, vocabulary; every flow maps entry, success, error, empty, recovery, exit.
 - [ ] Primary path steps are challenged (remove/merge) rather than assumed; flow is shortest viable path.
 - [ ] AI/variable surfaces specify streaming/partial/refusal/retry/handoff states and measurement plan.
 - [ ] Onboarding choice matches complexity; no mandatory blocking tour; skip/resume present.
@@ -146,4 +147,4 @@ Load only the linked sections:
 
 - `interface-patterns.md` §1 States, §2 Controls/forms, §3 Navigation, §4 Cards/lists, §5 Feedback, §6 Mobile
 - `visual-foundations.md` §4 Spacing/grid, §5 Layout/hierarchy, §7 Copy-first
-- `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts, §6 Report
+- `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts, §6 Report; `decision-adoption.md` §1 Decision and stakeholder map, §2 Incentive and business-model fit, §4 Objection and evidence pack

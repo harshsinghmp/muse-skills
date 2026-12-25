@@ -49,7 +49,12 @@ const ROUTED_MODES = [
   "wireframe",
 ];
 
-const SUPPORT_FILES = ["evidence-protocol.md", "interface-patterns.md", "visual-foundations.md"];
+const SUPPORT_FILES = [
+  "decision-adoption.md",
+  "evidence-protocol.md",
+  "interface-patterns.md",
+  "visual-foundations.md",
+];
 
 const UPGRADED_MODE_REFS = [
   "ui.md",
@@ -62,13 +67,14 @@ const UPGRADED_MODE_REFS = [
   "dashboard.md",
 ];
 
-const P0_TEMPLATES = ["handoff-packet.md", "state-matrix.md", "component-doc.md"];
+const P0_TEMPLATES = ["handoff-packet.md", "state-matrix.md", "component-doc.md", "decision-brief.md"];
 
 const UPGRADE_FILES = [
   "skills/agency-delivery/muse-design/SKILL.md",
   "skills/agency-delivery/muse-design/README.md",
   "skills/agency-delivery/muse-design/agents/openai.yaml",
   "skills/agency-delivery/muse-design/scripts/brand-assets.ts",
+  "skills/agency-delivery/muse-design/references/decision-adoption.md",
   ...UPGRADED_MODE_REFS.map((file) => `skills/agency-delivery/muse-design/references/${file}`),
   ...P0_TEMPLATES.map((file) => `skills/agency-delivery/muse-design/templates/${file}`),
   "scripts/support-references.ts",
@@ -152,6 +158,7 @@ describe("muse-design upgrade — routed surface and progressive disclosure", ()
     expect([...supportReferencesFor("muse-design")].sort()).toEqual(SUPPORT_FILES);
     expect([...SUPPORT_REFERENCES["muse-design"]].sort()).toEqual(SUPPORT_FILES);
     expect(isSupportReference("muse-design", "visual-foundations.md")).toBe(true);
+    expect(isSupportReference("muse-design", "decision-adoption.md")).toBe(true);
     expect(isNonRoutedSupportReference("muse-design", "ux-writing.md")).toBe(false);
     // Legacy exception: this support file already ships as a routable command.
     expect(isSupportReference("muse-clean-system-cache", "candidate-catalog.md")).toBe(true);
@@ -213,6 +220,7 @@ describe("muse-design upgrade — routed surface and progressive disclosure", ()
     expect(headings(path.join(DESIGN_TEMPLATES, "handoff-packet.md"))).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(headings(path.join(DESIGN_TEMPLATES, "state-matrix.md"))).toEqual([1, 2, 3, 4, 5]);
     expect(headings(path.join(DESIGN_TEMPLATES, "component-doc.md"))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(headings(path.join(DESIGN_TEMPLATES, "decision-brief.md"))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
 
     const consumers = ["SKILL.md", ...UPGRADED_MODE_REFS.map((file) => `references/${file}`)]
       .map((file) => fs.readFileSync(path.join(DESIGN_DIR, file), "utf8"))
@@ -229,6 +237,7 @@ describe("muse-design upgrade — support-ref anchors and evidence vocabulary", 
       "visual-foundations.md": 9,
       "interface-patterns.md": 9,
       "evidence-protocol.md": 6,
+      "decision-adoption.md": 8,
     };
     for (const [file, count] of Object.entries(expected)) {
       const content = fs.readFileSync(path.join(DESIGN_REFS, file), "utf8");
@@ -258,6 +267,28 @@ describe("muse-design upgrade — support-ref anchors and evidence vocabulary", 
         });
         expect(sections.get(citation.file)?.has(citation.section)).toBe(true);
       }
+    }
+  });
+
+  test("decision-and-adoption support is cited by the five wired modes", () => {
+    const wiredModes = ["branding.md", "prototype.md", "slides.md", "ui.md", "ux.md"];
+    const sections = new Map<string, Set<number>>();
+    for (const file of SUPPORT_FILES) {
+      sections.set(file, new Set(headings(path.join(DESIGN_REFS, file))));
+    }
+    for (const file of wiredModes) {
+      const content = fs.readFileSync(path.join(DESIGN_REFS, file), "utf8");
+      const citations = citedSupportSections(content);
+      expect({ file, citesDecisionAdoption: citations.some((item) => item.file === "decision-adoption.md") }).toEqual({
+        file,
+        citesDecisionAdoption: true,
+      });
+      for (const citation of citations) {
+        expect(sections.get(citation.file)?.has(citation.section)).toBe(true);
+      }
+    }
+    for (const file of ["branding.md", "prototype.md", "slides.md", "ui.md"]) {
+      expect(fs.readFileSync(path.join(DESIGN_REFS, file), "utf8")).toContain("templates/decision-brief.md");
     }
   });
 

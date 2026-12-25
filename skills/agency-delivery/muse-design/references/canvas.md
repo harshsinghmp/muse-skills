@@ -4,7 +4,7 @@
 > **Direct Triggers**: "design canvas", "canvas relay", "live component preview", "component preview pipe", "oklch visualizer", "mermaid export", "visual sandbox", "token-gated canvas", "stream visual artifact"  
 > **Core Directives**: CNV-001 through CNV-004  
 
-The `canvas` mode bridges generative AI coding and visual design fidelity. It streams live UI components, interactive OKLCH design token palettes, and Mermaid architectural diagrams into a CSP-isolated visual canvas sandbox, providing instant client previews without manual deployment cycles. It enforces modern web design standards: a **1440px** high-resolution widescreen desktop baseline, dynamic viewport units (`dvh`/`dvw`), container queries, and fluid typography with zero static pixel fonts.
+The `canvas` mode bridges generative AI coding and visual design fidelity. It streams live UI components, interactive OKLCH design token palettes, and Mermaid architectural diagrams into a CSP-isolated visual canvas sandbox, providing instant client previews without manual deployment cycles. It enforces modern web design standards: **390px** mobile and **1280px** desktop baselines, dynamic viewport units (`dvh`/`dvw`), container queries, and fluid typography with zero static pixel fonts.
 
 ---
 
@@ -15,7 +15,7 @@ flowchart TD
     Asset["Design Component / OKLCH Tokens / Mermaid MMD"] --> Relay["canvas-relay CLI Engine"]
     
     Relay --> Pipe["CNV-001: Live Component Preview Pipe"]
-    Pipe --> Viewports["Responsive Viewports: 375px / 768px / 1440px (Modern Desktop Standard)"]
+    Pipe --> Viewports["Responsive Viewports: 390px mobile / 1024px optional tablet / 1280px desktop baseline"]
     Pipe --> Fluid["Modern Fluid CSS: Zero-Px Fonts, dvh/dvw, Container Queries, Logical Properties"]
     Pipe --> Runtime["UnoCSS / Tailwind JIT Runtime Injection"]
     
@@ -38,9 +38,9 @@ flowchart TD
 
 Eliminate blind code generation and fragile fixed-pixel styling. `canvas-relay` instantly renders generated UI components into a modern responsive preview harness:
 
-1. **Multi-Viewport Real-Time Simulation (Modern Standards)**:
-   - Generates isolated viewports for **Mobile** (`375px`), **Tablet** (`768px`), and **Desktop Standard** (`1440px` modern widescreen baseline, upgrading legacy 1280px).
-   - Simulates component behavior across modern high-density screens, MacBooks (14"/16"), and 1440p monitors.
+1. **Multi-Viewport Real-Time Simulation (Shared Baselines)**:
+   - Generates isolated viewports for **Mobile** (`390px`), optional **Tablet** (`1024px`), and **Desktop** (`1280px` baseline aligned with the rest of the skill).
+   - Simulates component behavior across mobile, tablet, desktop, and wider screens when the brief calls for them.
 2. **Modern Fluid CSS Guidelines (>80% Browser Support, Baseline 2023/2024)**:
    - **Zero-Pixel Typography Mandate**: Never use hardcoded static `px` font sizes (`font-size: 16px`, etc.). All typography scales dynamically using `clamp()` calculations with `rem` and dynamic viewport units (`dvw` or `cqw`):
      - Fluid Base Text: `clamp(1rem, 0.95rem + 0.25dvw, 1.125rem)` (16px to 18px smoothly)
@@ -103,7 +103,7 @@ Rendering dynamic HTML poses security and data leakage risks:
 ## 🛠️ CLI Usage & Practical Workflows
 
 ```bash
-# 1. Generate live responsive preview for a component (desktop defaults to 1440px modern widescreen)
+# 1. Generate live responsive preview for a component (desktop defaults to 1280px baseline)
 bun skills/agency-delivery/muse-design/scripts/canvas-relay.ts \
   --preview-component \
   --input hero-section.html \
@@ -132,7 +132,7 @@ bun skills/agency-delivery/muse-design/scripts/canvas-relay.ts \
 ## 📊 Quality Verification Checklist
 
 Before presenting any visual canvas artifact to a client:
-- [ ] Responsive viewport preview verified at 375px mobile, 768px tablet, and 1440px desktop standard (CNV-001).
+- [ ] Responsive viewport preview verified at 390px mobile and 1280px desktop baseline, plus optional 1024px tablet when relevant (CNV-001).
 - [ ] Typography adheres to zero-pixel mandate, using fluid `clamp()` calculations with `rem` and dynamic viewport units (CNV-001).
 - [ ] Dynamic viewport units (`100dvh` / `dvw`) and logical properties applied; no static pixel layouts (CNV-001).
 - [ ] OKLCH color palette meets minimum WCAG AA contrast on both light and dark backgrounds (CNV-002).

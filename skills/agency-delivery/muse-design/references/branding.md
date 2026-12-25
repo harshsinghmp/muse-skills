@@ -13,9 +13,9 @@
 
 ## Procedure
 
-1. Derive strategy first: category, audience, emotional promise, core metaphor, what to avoid — one ownable idea every token must serve. For greenfield exploration: generate 3+ genuinely independent directions from subject evidence (not mutations of one layout), present them visually before any rationale, and lock exactly one with the human before systematizing — tokens record a committed language, never generate it.
-2. Derive the color system from the mark: primary roles, neutrals ramp, semantic set; OKLCH with hex equivalents. One accent, saturation < 80%, a single gray family, off-black instead of pure `#000000`.
-3. Choose the type pairing (display + text) and scale (1.25 ratio default); state fallbacks.
+1. Derive strategy first: category, audience, emotional promise, core metaphor, what to avoid — one ownable idea every token must serve. For greenfield exploration: generate 3+ genuinely independent directions from subject evidence (not mutations of one layout), present them visually before any rationale, and lock exactly one with the human before systematizing — tokens record a committed language, never generate it. Map the decision owner/approver and actual approval path (mark `ASSUMED`/`UNKNOWN`), and keep a backup evidence slide ready: objection, proof receipt, tradeoff, ask.
+2. Derive the color system from the mark: primary roles, neutrals ramp, semantic set; OKLCH with hex equivalents. Default heuristics (override when brand evidence supports it): one accent, saturation < 80%, a single gray family, off-black instead of pure `#000000`.
+3. Choose the type pairing (display + text) and scale (1.25 ratio default heuristic, override with evidence); state fallbacks.
 4. Define spacing, radius, and elevation scales to match the brand feel (sharp = technical, rounded = friendly).
 5. Set imagery direction: photography style, illustration rules, iconography weight.
 6. Write voice principles in 3–5 rules with good/bad example pairs. Ban AI-copy clichés (Elevate, Seamless, Unleash, Next-Gen, Delve), lorem placeholders, and fake-round data — plain specific copy with realistic detail.
@@ -28,6 +28,7 @@
 - [ ] Every default text/background pair passes AA.
 - [ ] Voice rules have concrete good/bad examples.
 - [ ] No invented values where an existing brand asset was provided.
+- [ ] Approval map records decider/approver and actual path (or `N/A`); backup evidence slide is ready before direction sign-off.
 - [ ] Applied-asset audit passes: palette, type/weight, logo clear space, contrast minimums, imagery style, voice match, no prohibited uses.
 - [ ] Approval sign-off: correct format/resolution/naming, file size within platform limits; imagery licensed with provenance kept; no trademark/copy violations or unsupported claims.
 
@@ -43,7 +44,8 @@ Load only the linked sections:
 - `visual-foundations.md` §2 Colour, §3 Typography, §9 Styleguide checklist
 - `interface-patterns.md` §2 Controls/forms, §9 Measurements
 - `evidence-protocol.md` §1 Status vocabulary, §5 Before/after diffs
-- `templates/handoff-packet.md` for the brand-to-engineering handoff and readiness gate
+- `decision-adoption.md` §1 Decision and stakeholder map, §2 Incentive and business-model fit, §4 Objection and evidence pack
+- `templates/decision-brief.md` for high-stakes identity direction gates; `templates/handoff-packet.md` for the brand-to-engineering handoff and readiness gate
 
 ## Sources
 

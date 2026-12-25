@@ -52,7 +52,12 @@ const MODE_REF = /^[a-z0-9-]+\.md$/;
  * the installed surface check must not expect one.
  */
 const NON_ROUTED_REFERENCES: Record<string, Set<string>> = {
-  "muse-design": new Set(["visual-foundations.md", "interface-patterns.md", "evidence-protocol.md"]),
+  "muse-design": new Set([
+    "visual-foundations.md",
+    "interface-patterns.md",
+    "evidence-protocol.md",
+    "decision-adoption.md",
+  ]),
   "muse-obliterate": new Set(["pacman-orphans.md"]),
 };
 

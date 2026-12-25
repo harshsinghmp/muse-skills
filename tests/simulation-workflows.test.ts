@@ -3485,7 +3485,7 @@ window.alert('Blocking modal');`,
         theme: "dark",
       });
       expect(preview.viewport).toBe("mobile");
-      expect(preview.viewportWidthPx).toBe(375);
+      expect(preview.viewportWidthPx).toBe(390);
       expect(preview.isSandboxed).toBe(true);
       expect(preview.renderedHtml).toContain("Content-Security-Policy");
       expect(preview.renderedHtml).toContain("CANVAS_UPDATE");
@@ -3493,14 +3493,14 @@ window.alert('Blocking modal');`,
       expect(preview.renderedHtml).toContain("100dvh");
       expect(preview.renderedHtml).toContain("container-type: inline-size");
 
-      // Verify 1440px Modern Desktop Standard
+      // Verify 1280px Shared Desktop Baseline
       const desktopPreview = generateComponentPreview({
         componentCode: "<h1>Header</h1>",
         viewport: "desktop",
       });
       expect(desktopPreview.viewport).toBe("desktop");
-      expect(desktopPreview.viewportWidthPx).toBe(1440);
-      expect(desktopPreview.renderedHtml).toContain("max-inline-size: 1440px");
+      expect(desktopPreview.viewportWidthPx).toBe(1280);
+      expect(desktopPreview.renderedHtml).toContain("max-inline-size: 1280px");
 
       // 2. OKLCH Palette Visualizer (CNV-002)
       const palette = {
@@ -3552,7 +3552,7 @@ window.alert('Blocking modal');`,
         expect(cliRes.status).toBe(0);
         const parsed = JSON.parse(cliRes.stdout);
         expect(parsed.viewport).toBe("tablet");
-        expect(parsed.viewportWidthPx).toBe(768);
+        expect(parsed.viewportWidthPx).toBe(1024);
       } finally {
         fs.rmSync(tempDir, { recursive: true, force: true });
       }
