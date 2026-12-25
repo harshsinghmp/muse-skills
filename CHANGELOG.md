@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [10.4.1] - 2026-12-25
+
+### Fixed
+
+- **Official-only harness documentation sources** (`harness.json`, `scripts/harness-registry.ts`, `tests/harness-registry.test.ts`, `harness-health.baseline.json`, `README.md`): audited all 16 harness `docs` URLs and replaced the two unofficial pages treated as canonical in v10.4.0 — `claude-code` now points to Anthropic's official `code.claude.com/docs/en/skills` (custom commands merged into skills; `.claude/commands/` files still work) and `codex` to OpenAI's official `learn.chatgpt.com/docs/build-skills` (custom prompts deprecated; `.agents/skills` documented) — while keeping verified vendor-owned docs for Cursor (now Grok Build at `docs.grok.com`), Roo Code (`roocodeinc.github.io`), Qwen Code (`qwenlm.github.io`), Hermes Agent (`hermesagent.com`), and the rest. Added an `OFFICIAL_DOCS_HOSTS` allowlist keyed by harness id so registry validation, tests, install checks, and `muse doctor` reject third-party blogs and SEO guides; recorded verdicts for the five reviewed entries, added the Codex `.agents/skills` docs signal and baseline, and canonicalised the Antigravity docs URL. The v10.4.0 entry below was corrected so it no longer describes the third-party Claude Code guide as canonical.
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.4.0...v10.4.1
+
 ## [10.4.0] - 2026-12-24
 
 ### Added
@@ -18,7 +26,7 @@ All notable changes to this project are documented in this file.
 
 ### Fixed
 
-- **Harness docs URLs after upstream moves** (`harness.json`, `scripts/check-harness-health.ts`, `harness-health.baseline.json`): Claude Code now points at the canonical `continuumcode.ai/guides/claude-code-slash-commands/` page (old custom-commands URL redirects), and Cursor points at its canonical `docs.grok.com/build/agents-window/customize-cursor` page, which documents `~/.cursor/commands/` commands after `cursor.com/docs` began redirecting to the Grok Build docs. Harness-health now ignores `<wbr>` word-break tags so paths such as `.cursor/commands` are matched correctly instead of being broken into tokens.
+- **Harness docs URLs after upstream moves** (`harness.json`, `scripts/check-harness-health.ts`, `harness-health.baseline.json`): Claude Code and Cursor docs URLs were refreshed after upstream redirects, and Cursor's `docs.grok.com/build/agents-window/customize-cursor` page documents `~/.cursor/commands/` commands after `cursor.com/docs` began redirecting to the Grok Build docs. **Correction (v10.4.1):** the Claude Code URL chosen here was a third-party guide and has been replaced with Anthropic's official docs. Harness-health now ignores `<wbr>` word-break tags so paths such as `.cursor/commands` are matched correctly instead of being broken into tokens.
 
 - **Flaky concurrent swarm-dispatch test** (`tests/swarm-mesh-dispatch.test.ts`): wait for both dispatchers to exit and reconcile final mesh state from the persisted ledger instead of asserting transient per-process snapshots, which could briefly report `UNCLAIMED_TASK` and fail the first v10.3.0 Release workflow. ([#641](https://github.com/harshsinghmp/muse-skills/pull/641))
 

@@ -5,7 +5,9 @@ import { join } from "node:path";
 import {
   commandDestinations,
   harnessesByStatus,
+  isOfficialDocsUrl,
   loadHarnessRegistry,
+  OFFICIAL_DOCS_HOSTS,
   validateHarnessRegistry,
 } from "../scripts/harness-registry";
 
@@ -20,6 +22,40 @@ describe("harness registry", () => {
       expect(harness.docs.startsWith("https://")).toBe(true);
       expect(harness.skills.length).toBeGreaterThan(0);
     }
+  });
+
+  test("every harness docs URL points at an allowlisted vendor-owned domain", () => {
+    const registry = loadHarnessRegistry();
+    for (const harness of registry.harnesses) {
+      expect(OFFICIAL_DOCS_HOSTS[harness.id]?.length ?? 0).toBeGreaterThan(0);
+      expect(isOfficialDocsUrl(harness.id, harness.docs)).toBe(true);
+    }
+    const claude = registry.harnesses.find((harness) => harness.id === "claude-code");
+    expect(claude?.docs).toBe("https://code.claude.com/docs/en/skills");
+    const codex = registry.harnesses.find((harness) => harness.id === "codex");
+    expect(codex?.docs).toBe("https://learn.chatgpt.com/docs/build-skills");
+    expect(codex?.docsSignals).toContain(".agents/skills");
+  });
+
+  test("validation rejects third-party blog and SEO-guide docs URLs", () => {
+    const registry = loadHarnessRegistry();
+    const injected = structuredClone(registry);
+    const claude = injected.harnesses.find((harness) => harness.id === "claude-code");
+    const codex = injected.harnesses.find((harness) => harness.id === "codex");
+    if (!claude || !codex) throw new Error("registry missing claude-code or codex");
+    claude.docs = "https://continuumcode.ai/guides/claude-code-slash-commands/";
+    codex.docs = "https://codex.danielvaughan.com/2026/04/10/migrating-custom-prompts-to-skills/";
+    const problems = validateHarnessRegistry(injected);
+    expect(problems.some((problem) => problem.includes('claude-code: docs host "continuumcode.ai"'))).toBe(true);
+    expect(problems.some((problem) => problem.includes('codex: docs host "codex.danielvaughan.com"'))).toBe(true);
+
+    const unknown = structuredClone(registry);
+    const renamed = unknown.harnesses.find((harness) => harness.id === "opencode");
+    if (!renamed) throw new Error("registry missing opencode");
+    renamed.id = "new-harness";
+    expect(
+      validateHarnessRegistry(unknown).some((problem) => problem.includes("no official docs host allowlist")),
+    ).toBe(true);
   });
 
   test("command destinations carry the extension their format requires", () => {
