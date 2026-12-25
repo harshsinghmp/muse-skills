@@ -1,3 +1,34 @@
+# 🏛️ Muse Skills v10.4.1 — Official Harness Docs Sources & Vendor-Domain Guard
+
+> **Patch hotfix: replaces the two unofficial pages v10.4.0 mistakenly treated as canonical harness docs with vendor-owned documentation, and adds an allowlist guard so third-party blogs and SEO guides cannot enter the registry again.** 1,072 automated tests across 95 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## 🛠️ What Changed in v10.4.1
+
+### Fixed
+- **Official Anthropic and OpenAI documentation URLs** (`harness.json`): `claude-code` now points at `https://code.claude.com/docs/en/skills` (official Claude Code docs, confirming `.claude/commands/` files still work as custom commands merge into skills) and `codex` points at `https://learn.chatgpt.com/docs/build-skills` (official OpenAI docs, documenting `.agents/skills` and deprecating custom prompts), replacing `continuumcode.ai` and `codex.danielvaughan.com`. Recorded `reviewedAt: 2026-12-25` verdicts for `claude-code`, `codex`, `cursor` (now Grok Build at `docs.grok.com`), `roo` (vendor GitHub Pages `roocodeinc.github.io`), and `qwen` (`qwenlm.github.io`), and canonicalised the Antigravity trailing-slash URL.
+- **Vendor-domain allowlist guard** (`scripts/harness-registry.ts`, `tests/harness-registry.test.ts`): `OFFICIAL_DOCS_HOSTS` maps every harness id to its vendor-owned documentation hosts; `validateHarnessRegistry` rejects any `docs` URL outside the allowlist (including unknown harness ids), so registry checks, tests, install checks, and `muse doctor` fail closed on third-party blogs and SEO guides. Added regression tests for both rejected hosts and unknown harness ids.
+- **Codex health signal and baseline** (`harness.json`, `harness-health.baseline.json`): added `docsSignals: [".agents/skills"]` for Codex and pinned it in the baseline; `check-harness-health --all` now reports all active harnesses `ok` with no baseline growth.
+- **Documentation corrections** (`README.md`, `CHANGELOG.md`, `RELEASE_NOTES.md`): documented the official-host allowlist in the harness registry section, added the v10.4.1 changelog entry, and removed the incorrect "canonical" description of the third-party Claude Code guide from the v10.4.0 notes.
+
+## 📊 Verification
+
+| Metric | v10.4.0 | v10.4.1 |
+|:---|:---|:---|
+| Automated Tests | 1,070 | **1,072** |
+| Test Files | 95 | **95** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.4.0...v10.4.1
+
 # 🏛️ Muse Skills v10.4.0 — Harness Surface Truth & Coverage: Official Docs, Verified Hermes/OpenClaw Skills, and Kilo Code + Factory Droid Commands
 
 > **Minor release: makes every advertised harness surface match current vendor documentation — fixes moved Claude Code and Cursor docs URLs plus `<wbr>` path matching, reconciles Hermes and OpenClaw compatibility claims with verified `skills-only` registry entries and a drift guard, adds verified Kilo Code and Factory Droid active Markdown command surfaces with global/project clean-install coverage, and advances the docs-only `muse-seo` upstream lock.** 1,070 automated tests across 95 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
@@ -32,7 +63,7 @@
 - Add verified Kilo Code and Factory Droid active Markdown command surfaces with clean-install and setup E2E coverage by @harshsinghmp in #648
 
 ### 🐛 Fixes
-- Point Claude Code and Cursor docs at canonical pages, ignore `<wbr>` path breaks, and record matched signals on regressed findings by @harshsinghmp in #646
+- Point Claude Code and Cursor docs at updated pages, ignore `<wbr>` path breaks, and record matched signals on regressed findings by @harshsinghmp in #646
 
 ### ♻️ Changed
 - Advance the reviewed `everyinfra/seo-skills` lock after docs-only review by @harshsinghmp in #645
