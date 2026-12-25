@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -9,8 +10,10 @@ import {
   droppedSignals,
   growthSignals,
   readBaseline,
+  releaseHealthIssues,
+  strictFailures,
 } from "../scripts/check-harness-health";
-import { type Harness, loadHarnessRegistry } from "../scripts/harness-registry";
+import { type Harness, type HarnessRegistry, loadHarnessRegistry } from "../scripts/harness-registry";
 
 const registry = loadHarnessRegistry();
 const gemini = registry.harnesses.find((harness) => harness.id === "gemini") as Harness;
@@ -134,5 +137,101 @@ describe("harness retirement detection", () => {
     const findings = await checkHarnessHealth({ offline: true, includeAll: true });
     expect(findings.map((finding) => finding.harness)).toContain("codex");
     expect(findings.map((finding) => finding.harness)).toContain("gemini");
+  });
+});
+
+const REPO_ROOT = join(import.meta.dir, "..");
+const substantialPage = (signals: string[]) =>
+  `<html><body><p>${"Documentation about agent commands and configuration. ".repeat(60)}</p>${signals
+    .map((signal) => `<p>${signal}</p>`)
+    .join("")}</body></html>`;
+
+function oneHarness(harness: Harness): HarnessRegistry {
+  return { ...registry, harnesses: [harness] };
+}
+
+describe("live harness health offline-safe guards", () => {
+  test("a redirect to a non-allowlisted host is a strict and release failure", async () => {
+    const opencode = registry.harnesses.find((harness) => harness.id === "opencode") as Harness;
+    const findings = await checkHarnessHealth({
+      registry: oneHarness(opencode),
+      baseline: null,
+      fetcher: async () => ({
+        html: substantialPage([".opencode/commands"]),
+        finalUrl: "https://continuumcode.ai/guides/opencode-commands/",
+      }),
+    });
+    expect(findings).toHaveLength(1);
+    expect(findings[0].signal).toBe("redirected-unofficial");
+    expect(findings[0].evidence).toContain("continuumcode.ai");
+    expect(strictFailures(findings).map((finding) => finding.harness)).toEqual(["opencode"]);
+    expect(releaseHealthIssues(findings).map((finding) => finding.harness)).toEqual(["opencode"]);
+  });
+
+  test("an allowlisted redirect reports moved: release-blocking, strict-warning", async () => {
+    const opencode = registry.harnesses.find((harness) => harness.id === "opencode") as Harness;
+    const findings = await checkHarnessHealth({
+      registry: oneHarness(opencode),
+      baseline: null,
+      fetcher: async () => ({
+        html: substantialPage([".opencode/commands"]),
+        finalUrl: "https://opencode.ai/docs/agents/",
+      }),
+    });
+    expect(findings[0].signal).toBe("moved");
+    expect(findings[0].evidence).toContain("https://opencode.ai/docs/agents/");
+    expect(strictFailures(findings)).toEqual([]);
+    expect(releaseHealthIssues(findings).map((finding) => finding.harness)).toEqual(["opencode"]);
+  });
+
+  test("unreachable pages stay non-fatal for strict and release checks", async () => {
+    const opencode = registry.harnesses.find((harness) => harness.id === "opencode") as Harness;
+    const findings = await checkHarnessHealth({
+      registry: oneHarness(opencode),
+      baseline: null,
+      fetcher: async () => null,
+    });
+    expect(findings[0].signal).toBe("unreachable");
+    expect(strictFailures(findings)).toEqual([]);
+    expect(releaseHealthIssues(findings)).toEqual([]);
+  });
+
+  test("skills-only regressions fail strict, while legacy retirement stays informational", async () => {
+    const codex = registry.harnesses.find((harness) => harness.id === "codex") as Harness;
+    const codexFindings = await checkHarnessHealth({
+      registry: oneHarness(codex),
+      includeAll: true,
+      baseline: null,
+      fetcher: async () => ({
+        html: substantialPage(["skills"]),
+        finalUrl: codex.docs,
+      }),
+    });
+    expect(codexFindings[0].signal).toBe("surface-changed");
+    expect(strictFailures(codexFindings).map((finding) => finding.harness)).toEqual(["codex"]);
+
+    const legacyFindings = await checkHarnessHealth({
+      registry: oneHarness(gemini),
+      includeAll: true,
+      baseline: null,
+      fetcher: async () => ({
+        html: "<p>Gemini CLI is retiring in favour of Antigravity CLI.</p>",
+        finalUrl: gemini.docs,
+      }),
+    });
+    expect(legacyFindings[0].signal).toBe("retired");
+    expect(strictFailures(legacyFindings)).toEqual([]);
+    expect(releaseHealthIssues(legacyFindings)).toEqual([]);
+  });
+
+  test("--json prints parseable JSON only so the growth PR job can read it", () => {
+    const result = spawnSync("bun", ["scripts/check-harness-health.ts", "--offline", "--all", "--json"], {
+      cwd: REPO_ROOT,
+      encoding: "utf8",
+    });
+    expect(result.status, result.stderr).toBe(0);
+    const parsed = JSON.parse(result.stdout) as { findings: unknown[]; growth: Record<string, string[]> };
+    expect(parsed.findings).toHaveLength(registry.harnesses.length);
+    expect(parsed.growth).toEqual({});
   });
 });

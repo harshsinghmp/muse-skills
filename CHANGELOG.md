@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Weekly live harness health with official-host redirect guard and release preflight** (`scripts/check-harness-health.ts`, `scripts/check-release-ready.ts`, `.github/workflows/harness-health.yml`, `tests/harness-health.test.ts`, `tests/release-ready.test.ts`, `tests/ci-hardening.test.ts`, `README.md`, `CONTRIBUTING.md`): the scheduled scan now runs weekly (Mondays 07:00 UTC) with `--all --strict` so active, skills-only, and legacy entries are all checked, and `--strict` fails when an active or skills-only page is retired/changed/lost a baseline signal or when any scanned docs URL redirects to a host outside that harness's `OFFICIAL_DOCS_HOSTS` allowlist (new `redirected-unofficial` signal, reported through the workflow's tracked issue). Baseline growth still opens a refresh PR and shrinkage is never auto-accepted; `--json` now emits parseable JSON only so the growth job's `jq` step works. `bun run check:release-ready` now also runs the live harness-health scan and blocks releases on moved or retired vendor pages, changed/regressed surfaces, and unofficial redirects while leaving unreachable pages non-fatal; registry validation, doctor, and tests remain deterministic and offline.
+
 ## [10.4.1] - 2026-12-25
 
 ### Fixed

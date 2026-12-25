@@ -102,6 +102,23 @@ describe("CI and supply-chain hardening (#395)", () => {
     expect(read("scripts/check-harness-health.ts")).toContain("regressed");
   });
 
+  test("harness health runs weekly across every entry and release preflight is live", () => {
+    const health = read(".github/workflows/harness-health.yml");
+    expect(health).toContain('cron: "0 7 * * 1"');
+    expect(health).toContain("bun scripts/check-harness-health.ts --all --strict");
+    expect(health).toContain("Harness health check failed");
+
+    const healthScript = read("scripts/check-harness-health.ts");
+    expect(healthScript).toContain("isOfficialDocsUrl");
+    expect(healthScript).toContain("redirected-unofficial");
+    expect(healthScript).toContain("strictFailures");
+    expect(healthScript).toContain("releaseHealthIssues");
+
+    const preflight = read("scripts/check-release-ready.ts");
+    expect(preflight).toContain("checkHarnessHealth");
+    expect(preflight).toContain("releaseHealthIssues");
+  });
+
   test("weekly dependency refresh is tracked in an issue", () => {
     const refresh = read(".github/workflows/dependency-refresh.yml");
     expect(refresh).toContain("schedule:");
