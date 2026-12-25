@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-25T06:19:07.589Z",
-  "head": "fb4a0f7f6dea8f4781809c7a74b92ec1c02165ee",
+  "updatedAt": "2026-12-25T07:54:19.812Z",
+  "head": "c5c8d7702c71801d0c3e5459bd8bb11ab56cf416",
   "watermark": {
     "point": 361,
     "commit": "fb4a0f7f6dea8f4781809c7a74b92ec1c02165ee",
@@ -11,9 +11,9 @@
     "releaseTag": "v10.4.1"
   },
   "agentWatermark": {
-    "point": 358,
-    "commit": "22d681ec0af08435a970d9048408d6129bd202cb",
-    "syncedAt": "2026-12-25T05:16:43.179Z"
+    "point": 361,
+    "commit": "fb4a0f7f6dea8f4781809c7a74b92ec1c02165ee",
+    "syncedAt": "2026-12-25T07:53:05.592Z"
   },
   "points": [
     {
@@ -1814,8 +1814,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": ["AGENTS.md"],
-          "evidence": "phrase \"merge sync\" found in AGENTS.md"
+          "docs": [".agents/context/invariants.md"],
+          "evidence": "phrase \"merge sync\" found in .agents/context/invariants.md"
         }
       },
       "shipped": true,
@@ -2158,8 +2158,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": ["AGENTS.md"],
-          "evidence": "phrase \"entry point\" found in AGENTS.md"
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"entry point\" found in .agents/context/current.md"
         }
       },
       "shipped": true,
@@ -4019,8 +4019,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": ["AGENTS.md"],
-          "evidence": "phrase \"secret scan\" found in AGENTS.md"
+          "docs": [".agents/context/decisions.md"],
+          "evidence": "phrase \"secret scan\" found in .agents/context/decisions.md"
         }
       },
       "shipped": true,
@@ -4054,8 +4054,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": ["AGENTS.md"],
-          "evidence": "phrase \"sync gate\" found in AGENTS.md"
+          "docs": [".agents/context/invariants.md"],
+          "evidence": "phrase \"sync gate\" found in .agents/context/invariants.md"
         }
       },
       "shipped": true,
@@ -13170,8 +13170,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": ["AGENTS.md"],
-          "evidence": "phrase \"post merge\" found in AGENTS.md"
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"post merge\" found in .agents/context/current.md"
         }
       },
       "shipped": true,
@@ -17143,6 +17143,41 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-25T06:18:20.054Z"
+    },
+    {
+      "id": "DP-0362",
+      "point": 362,
+      "commit": "c5c8d7702c71801d0c3e5459bd8bb11ab56cf416",
+      "shortCommit": "c5c8d77",
+      "date": "2026-12-25",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #659 from harshsinghmp/docs/harness-health-live-guards-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-25T07:54:17.441Z"
     }
   ]
 }
