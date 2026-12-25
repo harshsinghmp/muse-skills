@@ -4,9 +4,13 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [10.4.1] - 2026-12-25
+
 ### Fixed
 
 - **Official-only harness documentation sources** (`harness.json`, `scripts/harness-registry.ts`, `tests/harness-registry.test.ts`, `harness-health.baseline.json`, `README.md`): audited all 16 harness `docs` URLs and replaced the two unofficial pages treated as canonical in v10.4.0 — `claude-code` now points to Anthropic's official `code.claude.com/docs/en/skills` (custom commands merged into skills; `.claude/commands/` files still work) and `codex` to OpenAI's official `learn.chatgpt.com/docs/build-skills` (custom prompts deprecated; `.agents/skills` documented) — while keeping verified vendor-owned docs for Cursor (now Grok Build at `docs.grok.com`), Roo Code (`roocodeinc.github.io`), Qwen Code (`qwenlm.github.io`), Hermes Agent (`hermesagent.com`), and the rest. Added an `OFFICIAL_DOCS_HOSTS` allowlist keyed by harness id so registry validation, tests, install checks, and `muse doctor` reject third-party blogs and SEO guides; recorded verdicts for the five reviewed entries, added the Codex `.agents/skills` docs signal and baseline, and canonicalised the Antigravity docs URL. The v10.4.0 entry below was corrected so it no longer describes the third-party Claude Code guide as canonical.
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.4.0...v10.4.1
 
 ## [10.4.0] - 2026-12-24
 
