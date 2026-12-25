@@ -52,8 +52,18 @@ interface CutState {
   done: string[];
 }
 
+function resolveGitDir(): string {
+  const result = Bun.spawnSync(["git", "rev-parse", "--absolute-git-dir"], {
+    cwd: ROOT,
+    stdout: "pipe",
+    stderr: "pipe",
+  });
+  const gitDir = result.success ? result.stdout.toString().trim() : "";
+  return gitDir || path.join(ROOT, ".git");
+}
+
 // Overridable so tests never touch a developer's real interrupted release.
-const STATE_PATH = process.env.MUSE_RELEASE_CUT_STATE ?? path.join(ROOT, ".git", "muse-release-cut.json");
+const STATE_PATH = process.env.MUSE_RELEASE_CUT_STATE || path.join(resolveGitDir(), "muse-release-cut.json");
 
 function loadState(): CutState | null {
   try {
