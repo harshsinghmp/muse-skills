@@ -29,7 +29,7 @@ unknown items `ASSUMED` or `UNKNOWN`; never invent names, numbers, or proof.
 - How this makes or saves money, cuts risk, or advances a mandated goal:
 - Design-for-sale versus design-for-use tension:
 - Who benefits from the status quo:
-- Status (`PASS / FAIL / NOT RUN / N/A`) and receipt:
+- Incentive-fit evidence and source (or `ASSUMED` / `UNKNOWN`):
 
 ## 5. Reframe
 
@@ -59,7 +59,7 @@ unknown items `ASSUMED` or `UNKNOWN`; never invent names, numbers, or proof.
 
 ## 8. Pre-wire and meeting plan
 
-- Pre-wire status and ally:
+- Pre-wire plan (who pre-wires whom, investigator/explainer/negotiator roles, ally speaking first, dissent recorded):
 - Meeting role / presenter:
 - Single ask:
 - Fallback if excluded:

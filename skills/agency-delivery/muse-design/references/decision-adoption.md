@@ -46,8 +46,9 @@ Use this before a formal review, pitch, or high-stakes direction gate.
   "should" into the decider's goal and tradeoff; a values claim alone is not a case.
 - Make one ask: a named approval, a funding decision, or a specific next step.
 - Attach a proof receipt to every factual claim: measured result, test,
-  baseline, or named evidence, with `PASS / FAIL / NOT RUN / N/A`. Mark
-  missing proof `NOT RUN` or `ASSUMED`; never invent proof.
+  baseline, or named evidence, with its check status as
+  `PASS / FAIL / NOT RUN / N/A`. Mark an unrun check `NOT RUN`; label an
+  unverified claim `ASSUMED`; never invent proof.
 - Keep accessibility and user evidence non-negotiable; a decider's preference
   does not overrule them.
 

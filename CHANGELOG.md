@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Decision and adoption layer for `muse-design`** (`skills/agency-delivery/muse-design/references/decision-adoption.md`, `skills/agency-delivery/muse-design/templates/decision-brief.md`, `skills/agency-delivery/muse-design/SKILL.md`): added a non-routed support reference and a one-page decision brief scaffold covering stakeholder incentives, objections, pre-wiring, adoption follow-through, and `N/A` handling for solo work without an approval gate.
+
+### Changed
+
+- **Decision-aware design modes and canvas baselines** (`skills/agency-delivery/muse-design/references/{ui,ux,branding,prototype,slides,evidence-protocol,canvas,scope}.md`, `skills/agency-delivery/muse-design/SKILL.md`, `skills/agency-delivery/muse-design/README.md`, `skills/agency-delivery/muse-design/scripts/canvas-relay.ts`, `skills/agency-delivery/muse-design/templates/saas.md`): wired decision and adoption guidance into `ui`, `ux`, `branding`, `prototype`, and `slides`, added approval/adoption receipt bullets to the evidence protocol, and aligned canvas preview baselines to 390px mobile and 1280px desktop (optional 1024px tablet).
+
 ## [10.4.2] - 2026-12-25
 
 ### Fixed

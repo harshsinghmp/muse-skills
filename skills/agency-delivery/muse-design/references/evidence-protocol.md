@@ -19,8 +19,8 @@ Use this section whenever a deliverable reports checks or verification.
   recommendations. Never present an assumption as a measurement.
 - No self-certification: the producer of a change is not the sole verifier when
   an independent reviewer or automated check is available.
-- Approval and adoption claims need receipts too: named approval, funding
-  record, or usage signal tied to the goal. Without them, report `NOT RUN`.
+- Approval and adoption claims need receipts too: named approval, budget line,
+  or usage signal tied to the goal. Without them, report `NOT RUN`.
 
 ## 2. Baseline and evidence receipts
 
@@ -97,7 +97,7 @@ Use this section as the default output shape for the checks table.
 
 - Keep receipts concise. Prefer one row per check with an exact number or
   command result; link paths instead of pasting logs.
-- Use the same table for decision gates: named approver, funding line, or
+- Use the same table for decision gates: named approver, budget line, or
   adoption/usage signal, with `NOT RUN` when absent.
 - End unresolved gates with the next owner/mode and the decision needed. Never
   label work "ready to ship" while a blocking check is `FAIL` or `NOT RUN`.

@@ -15,8 +15,10 @@ Playbook for decision-ready pitch decks, client proposals, product demos, case s
 2. **The ask**: make one ask — a named approval, a funding decision, or a specific next step — with options/tradeoffs and the cost of inaction.
 3. **Pre-wiring**: brief allies and record dissent before the formal meeting; assign a presenter, an objection owner, and a decision log (decision, owner, date, next check).
 4. **Objection slide**: put the top three objections in the decider's words beside the proof receipt and who answers each.
-5. **Evidence**: attach a receipt (measured result, test, baseline, or named evidence) to every factual claim; mark missing proof `NOT RUN` or `ASSUMED`; never invent statistics or quotes.
+5. **Evidence**: attach a receipt (measured result, test, baseline, or named evidence) to every factual claim; mark an unrun check `NOT RUN` and an unverified claim `ASSUMED`; never invent statistics or quotes.
 6. **Value fit**: name design-for-sale versus design-for-use tension; user evidence and accessibility stay non-negotiable.
+
+When no approval or funding decision exists (keynote, solo, or alignment-only deck), mark items 1-4 `N/A` with a reason and keep 5-6.
 
 ---
 
@@ -48,6 +50,8 @@ Treat target lengths and arcs as starting hypotheses, not proven rules; audience
 9. **Team**: Founders' unfair domain insights, previous exits, or technical pedigree.
 10. **The Ask / Use of Funds**: Exact round size, runway duration (18–24 mo), and concrete milestones to Series A.
 
+Layer §2 onto every arc above: name the decision requested, put the top three objections and who answers them on one slide, and keep a decision log.
+
 ---
 
 ## 5. Visual Layout Patterns (Default Heuristics)
@@ -77,7 +81,8 @@ Use these as defaults when they make the argument clearer; replace them when aud
 
 ---
 
-## 6. Agency Slide Delivery Guardrails
+## 6. Slide Delivery Default Heuristics
+Treat these as defaults; override when audience evidence or decision context calls for it.
 1. **One Idea Per Slide**: If a slide needs more than one major takeaway, split it into two slides.
 2. **Scannable in 3 Seconds**: The title should state the conclusion, not the topic (e.g. *"Revenue grew 4.2x QoQ across EMEA"* instead of *"Regional Revenue Overview"*).
 3. **Typography Contrast**: Default heuristic minimums of 24pt for body text and 44pt for headings; override with evidence, but never use unreadable faint gray text on projectors.

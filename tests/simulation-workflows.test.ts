@@ -3486,6 +3486,7 @@ window.alert('Blocking modal');`,
       });
       expect(preview.viewport).toBe("mobile");
       expect(preview.viewportWidthPx).toBe(390);
+      expect(preview.renderedHtml).toContain("max-inline-size: 390px");
       expect(preview.isSandboxed).toBe(true);
       expect(preview.renderedHtml).toContain("Content-Security-Policy");
       expect(preview.renderedHtml).toContain("CANVAS_UPDATE");
@@ -3501,6 +3502,14 @@ window.alert('Blocking modal');`,
       expect(desktopPreview.viewport).toBe("desktop");
       expect(desktopPreview.viewportWidthPx).toBe(1280);
       expect(desktopPreview.renderedHtml).toContain("max-inline-size: 1280px");
+
+      const fluidPreview = generateComponentPreview({
+        componentCode: "<main>Fluid</main>",
+        viewport: "fluid",
+      });
+      expect(fluidPreview.viewport).toBe("fluid");
+      expect(fluidPreview.viewportWidthPx).toBe(0);
+      expect(fluidPreview.renderedHtml).not.toContain("max-inline-size:");
 
       // 2. OKLCH Palette Visualizer (CNV-002)
       const palette = {

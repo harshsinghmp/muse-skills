@@ -34,7 +34,7 @@ Create a logo and brand identity for our new fintech client.
 | **prototype** | prototype flows, test risky screens | Clickable mocks, fast user tests, locked/iterate/kill verdicts. |
 | **uikit** | build component library or UI kit | Reusable component patterns, headless primitives, and token bindings. |
 | **story** | visual storytelling, storyboarding, data narrative | Visual narratives: story arcs, video storyboards, data infographics, cross-platform visual adaptations. |
-| **canvas** | live component preview / canvas relay / oklch visualizer | Canvas: Dynamic visual artifact streaming, live component preview pipe (390px/1024px/1280px), and OKLCH contrast visualizer. |
+| **canvas** | live component preview / canvas relay / oklch visualizer | Canvas: Dynamic visual artifact streaming, live component preview pipe (390px mobile / 1280px desktop baselines (optional 1024px tablet)), and OKLCH contrast visualizer. |
 | **`audit`** | design audit / design QA / contrast check | Score hierarchy, contrast, states, tokens, responsive integrity. |
 | **3d** | 3d scene, webgl, interactive 3d | Interactive 3D web scenes: embeds, render setups, and glTF optimization. |
 | **brand-immersion** | brand immersion | Brand Immersion & Adaptive Asset Standard |

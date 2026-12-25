@@ -254,7 +254,8 @@ describe("muse-design upgrade — support-ref anchors and evidence vocabulary", 
       sections.set(file, new Set(headings(path.join(DESIGN_REFS, file))));
     }
 
-    for (const file of UPGRADED_MODE_REFS) {
+    for (const mode of ROUTED_MODES) {
+      const file = `${mode}.md`;
       const content = fs.readFileSync(path.join(DESIGN_REFS, file), "utf8");
       const citations = citedSupportSections(content);
       expect({ file, citations: citations.length }).toEqual({ file, citations: expect.any(Number) });
@@ -270,26 +271,59 @@ describe("muse-design upgrade — support-ref anchors and evidence vocabulary", 
     }
   });
 
-  test("decision-and-adoption support is cited by the five wired modes", () => {
-    const wiredModes = ["branding.md", "prototype.md", "slides.md", "ui.md", "ux.md"];
+  test("decision-and-adoption support is cited by every linking mode with valid sections", () => {
     const sections = new Map<string, Set<number>>();
     for (const file of SUPPORT_FILES) {
       sections.set(file, new Set(headings(path.join(DESIGN_REFS, file))));
     }
-    for (const file of wiredModes) {
+
+    const decisionAdopters: string[] = [];
+    for (const mode of ROUTED_MODES) {
+      const file = `${mode}.md`;
       const content = fs.readFileSync(path.join(DESIGN_REFS, file), "utf8");
       const citations = citedSupportSections(content);
-      expect({ file, citesDecisionAdoption: citations.some((item) => item.file === "decision-adoption.md") }).toEqual({
-        file,
-        citesDecisionAdoption: true,
-      });
+      if (!citations.some((item) => item.file === "decision-adoption.md")) continue;
+      decisionAdopters.push(file);
       for (const citation of citations) {
+        expect({ file, citedFile: citation.file, section: citation.section }).toEqual({
+          file,
+          citedFile: citation.file,
+          section: expect.any(Number),
+        });
         expect(sections.get(citation.file)?.has(citation.section)).toBe(true);
       }
     }
+
+    expect(decisionAdopters).toEqual(
+      expect.arrayContaining(["branding.md", "prototype.md", "slides.md", "ui.md", "ux.md"]),
+    );
     for (const file of ["branding.md", "prototype.md", "slides.md", "ui.md"]) {
       expect(fs.readFileSync(path.join(DESIGN_REFS, file), "utf8")).toContain("templates/decision-brief.md");
     }
+    // ux.md sits at the 150-line mode budget; it cites decision-adoption.md
+    // directly and intentionally relies on SKILL.md's ladder loading rule for
+    // templates/decision-brief.md instead of adding another line.
+    const uxContent = fs.readFileSync(path.join(DESIGN_REFS, "ux.md"), "utf8");
+    const uxFile = path.join(DESIGN_REFS, "ux.md");
+    expect({
+      file: "ux.md",
+      templateDirectLink: uxContent.includes("templates/decision-brief.md"),
+      atLineCap: lineCount(uxFile) === 150,
+    }).toEqual({ file: "ux.md", templateDirectLink: false, atLineCap: true });
+  });
+
+  test("SKILL.md authorizes the decision support for any Deliverable ladder decision check", () => {
+    const skill = fs.readFileSync(SKILL_PATH, "utf8");
+    const normalized = skill.replace(/\s+/g, " ");
+    expect(normalized).toContain(
+      "**Decision-check exception:** whenever a Deliverable ladder decision check applies in any mode, load `references/decision-adoption.md` §1 and use `templates/decision-brief.md`, even if that mode does not list them.",
+    );
+    expect(normalized).toContain("Never load other unlinked support refs.");
+    const decisionRow = skill.split("\n").find((line) => line.startsWith("| [decision-adoption.md]"));
+    expect(decisionRow).toContain("any mode when a Deliverable ladder decision check applies");
+    expect(normalized).toContain(
+      "Any ladder decision check may load `decision-adoption.md` §1 and `templates/decision-brief.md` even when the current mode does not list them.",
+    );
   });
 
   test("changed mode guidance uses the shared status vocabulary and 390/1280 baselines", () => {

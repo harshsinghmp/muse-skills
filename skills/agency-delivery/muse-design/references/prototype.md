@@ -19,7 +19,7 @@ Clickable mock of the tested path only (real copy, fake data; motion only if the
 1. Name the one user question. Riskiest visual unknown first — everything else stays out of scope. Record the separate decider question and adoption signal if approval or funding is a gate.
 2. Build the thinnest clickable mock that can answer it: real copy on the tested path, fake data clearly flagged, grayscale-or-tokens (no new visual invention). Motion only if the question is motion (choreography itself routes to `animate`).
 3. Fast test with fresh eyes: 3-second gut check (what do you see? what is this for? where next?) + one task attempt on the tested path. Note what happened, not what was said.
-4. Verdict (each records who must fund or approve and what proof they need, or `N/A`):
+4. Verdict (each records who must fund or approve and what proof they need, or `N/A` with reason):
    - **Locked** → log surviving tokens/patterns to the design system, confirm decider/funding owner and required proof, hand the locked direction to engineering (`webdev` prototype/spec/implement rebuilds from it — the mock is never production markup).
    - **Iterate** → name the changes, set a new time-box, name the decider and proof needed to re-test.
    - **Kill** → capture learnings, log whether any follow-up is funded, delete the mock.
@@ -27,7 +27,7 @@ Clickable mock of the tested path only (real copy, fake data; motion only if the
 
 ## Quality gate
 
-- [ ] Exactly one question stated; riskiest visual unknown tested first.
+- [ ] Exactly one user/test question stated (separate from the decider question); riskiest visual unknown tested first.
 - [ ] Real copy on the tested path; fake data flagged, never presented as real.
 - [ ] Tested with fresh eyes: 3-second gut check + one task attempt recorded.
 - [ ] User question and decider question are separate; adoption gate names who must fund/approve and what proof they need, or `N/A` with reason.

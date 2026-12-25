@@ -21,8 +21,8 @@
 ## Intake
 
 - Page inventory and each page's single business goal; primary conversion/action.
-- Decision owner/approver and actual approval path (mark `ASSUMED`/`UNKNOWN`
-  when unstated); adoption signal.
+- Decision owner, decider/approvers and actual approval path (mark
+  `ASSUMED`/`UNKNOWN` when unstated); adoption signal.
 - Audience and primary device/context (mobile-first if unknown).
 - Brand tokens or brand doc (mandatory if the client has one); approved
   references/mood; existing stack and component library.
@@ -93,9 +93,10 @@ checks table with receipts (`PASS / FAIL / NOT RUN / N/A`).
 
 - [ ] Copy-first brief and real copy present; hero relevance and primary action
       clear in 3–5 seconds; no lorem or filler vocabulary in final.
-- [ ] Decision owner/approver and pre-wire status recorded; high-stakes
-      direction includes a one-slide rationale pack (recommendation,
-      alternative, tradeoff, proof).
+- [ ] Decision owner, decider/approvers and pre-wire status recorded (or
+      `N/A` with reason when solo or no approval gate); high-stakes direction
+      includes a one-slide rationale pack (recommendation, alternative,
+      tradeoff, proof).
 - [ ] Hierarchy readable at arm's length: one primary action per screen, one
       clear focal point, no unresolved "does it help?" element.
 - [ ] All text pairs AA contrast (4.5:1 body / 3:1 large) measured; no
