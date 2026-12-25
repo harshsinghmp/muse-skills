@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [10.4.2] - 2026-12-25
+
+### Fixed
+
+- **Worktree release state and preflight exit status** (`scripts/cut-release.ts`, `skills/core-engine/muse-git/scripts/git-preflight.ts`, `tests/tooling-scripts.test.ts`, `tests/skills.test.ts`): `release:cut` now stores resume state under the real `git rev-parse --absolute-git-dir` path, so worktree release state is resumable inside linked worktrees instead of failing because `.git` is a file; `git-preflight.ts --preflight-run` now exits 1 instead of 0 when a sync step fails, while still refusing to stamp freshness receipts.
+- **Compiled IDE destinations skipped by instruction discovery** (`skills/core-engine/muse-updateagents/scripts/instruction-migration.ts`, `tests/updateagents-instruction-migration.test.ts`, `AGENTS.md`): `updateagents .` default sync now treats `.github/copilot-instructions.md` and generated `.cursor/rules/*.mdc` files carrying the `--sync-ide` marker as compiled destinations rather than foreign instruction sources, so it no longer rewrites the Copilot file as an adapter or fights `--sync-ide`; hand-written `.cursor/rules/*.mdc` rules and `.github/instructions/*` still migrate. Running sync refreshed the generated Secretary Protocol and Imported Agent Instructions router blocks in `AGENTS.md` and consumed `DP-0359`–`DP-0361` into the local agent context.
+- **Weekly live harness health with official-host redirect guard and release preflight** (`scripts/check-harness-health.ts`, `scripts/check-release-ready.ts`, `.github/workflows/harness-health.yml`, `tests/harness-health.test.ts`, `tests/release-ready.test.ts`, `tests/ci-hardening.test.ts`, `README.md`, `CONTRIBUTING.md`): the scheduled scan now runs weekly (Mondays 07:00 UTC) with `--all --strict` so active, skills-only, and legacy entries are all checked, and `--strict` fails when an active or skills-only page is retired/changed/lost a baseline signal or when any scanned docs URL redirects to a host outside that harness's `OFFICIAL_DOCS_HOSTS` allowlist (new `redirected-unofficial` signal, reported through the workflow's tracked issue). Baseline growth still opens a refresh PR and shrinkage is never auto-accepted; `--json` now emits parseable JSON only so the growth job's `jq` step works. `bun run check:release-ready` now also runs the live harness-health scan and blocks releases on moved or retired vendor pages, changed/regressed surfaces, and unofficial redirects while leaving unreachable pages non-fatal; registry validation, doctor, and tests remain deterministic and offline.
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.4.1...v10.4.2
+
 ## [10.4.1] - 2026-12-25
 
 ### Fixed

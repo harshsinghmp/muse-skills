@@ -9,7 +9,10 @@
  *     commit that is not on production);
  *   - the tag already exists locally or on the remote;
  *   - `package.json`, the CHANGELOG heading, the release notes, and the docs
- *     ledger do not agree on the version.
+ *     ledger do not agree on the version;
+ *   - the live harness-health scan reports a retired/changed vendor page,
+ *     a lost baseline signal, a moved docs URL, or a redirect to a host outside
+ *     that harness's official allowlist. Unreachable pages warn but never block.
  *
  *   bun scripts/check-release-ready.ts           # tag inferred from package.json
  *   bun scripts/check-release-ready.ts --tag v9.0.0
@@ -17,6 +20,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { checkHarnessHealth, type HealthFinding, releaseHealthIssues } from "./check-harness-health";
 import { runCleanInstallMatrix } from "./clean-install-matrix";
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
@@ -33,6 +37,7 @@ export interface ReleaseFacts {
   notesCompareLink: boolean;
   notesPlaceholders: string[];
   ledgerTag: string | null;
+  healthFindings: HealthFinding[];
 }
 
 /** Only the current tag's section matters; older releases may quote history. */
@@ -81,11 +86,16 @@ export function checkReleaseReady(facts: ReleaseFacts): string[] {
   if (facts.ledgerTag !== facts.tag) {
     issues.push(`docs ledger is stamped ${facts.ledgerTag ?? "not at all"}, expected ${facts.tag}`);
   }
+  for (const finding of releaseHealthIssues(facts.healthFindings ?? [])) {
+    issues.push(
+      `harness docs for '${finding.harness}' failed live health check (${finding.signal})${finding.evidence ? `: ${finding.evidence}` : ""}`,
+    );
+  }
   return issues;
 }
 
 /** Reads the repo state into facts; the only place this script touches the disk. */
-export function collectFacts(tagOverride = ""): ReleaseFacts {
+export function collectFacts(tagOverride = ""): Omit<ReleaseFacts, "healthFindings"> {
   const run = (cmd: string, args: string[]): string => {
     const result = Bun.spawnSync([cmd, ...args], { cwd: REPO_ROOT, stdout: "pipe", stderr: "pipe" });
     return result.success ? result.stdout.toString().trim() : "";
@@ -116,16 +126,31 @@ export function collectFacts(tagOverride = ""): ReleaseFacts {
   };
 }
 
+function reportIssues(tag: string, issues: string[]): never {
+  console.error(`❌ release ${tag} is not ready:`);
+  for (const issue of issues) console.error(`   - ${issue}`);
+  process.exit(1);
+}
+
 if (import.meta.main) {
   const tagIndex = process.argv.indexOf("--tag");
   const tagOverride = tagIndex === -1 ? "" : (process.argv[tagIndex + 1] ?? "");
   const facts = collectFacts(tagOverride);
-  const issues = checkReleaseReady(facts);
+  const staticIssues = checkReleaseReady({ ...facts, healthFindings: [] });
+  if (staticIssues.length > 0) reportIssues(facts.tag, staticIssues);
 
-  if (issues.length > 0) {
-    console.error(`❌ release ${facts.tag} is not ready:`);
-    for (const issue of issues) console.error(`   - ${issue}`);
-    process.exit(1);
+  // Check live vendor docs before allowing a tag: a recent retirement, changed
+  // surface, moved URL, or redirect off the official allowlist should stop the
+  // release, while unreachable pages stay warnings so flaky networks cannot.
+  const healthFindings = await checkHarnessHealth({ includeAll: true });
+  const issues = checkReleaseReady({ ...facts, healthFindings });
+  if (issues.length > 0) reportIssues(facts.tag, issues);
+
+  const unreachable = healthFindings.filter((finding) => finding.signal === "unreachable");
+  if (unreachable.length > 0) {
+    console.log(
+      `⚠️  ${unreachable.length} harness docs page(s) unreachable — not blocking the release (${unreachable.map((finding) => finding.harness).join(", ")}).`,
+    );
   }
 
   // A coherent version surface is not enough if a clean machine cannot install
@@ -139,6 +164,6 @@ if (import.meta.main) {
   }
 
   console.log(
-    `✅ release ${facts.tag} is ready: HEAD == origin/main (${facts.head.slice(0, 12)}), tag free, docs agree, clean global + project installs pass.`,
+    `✅ release ${facts.tag} is ready: HEAD == origin/main (${facts.head.slice(0, 12)}), tag free, docs agree, live harness docs healthy, clean global + project installs pass.`,
   );
 }

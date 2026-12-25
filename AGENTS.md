@@ -53,11 +53,13 @@ User-facing work ends with the technical report, then an additive **Layman Repor
 [//]: # (muse-secretary-router:start)
 ## Secretary Protocol
 
-At the first prompt and every new task, activate `muse-secretary:dispatch` by reading `~/.agents/skills/muse-secretary/references/dispatch.md` (or `.agents/skills/muse-secretary/references/dispatch.md`). Triage the request, select department and mode, read the skill's `SKILL.md` and mode reference, then act via configured Council roles. Dispatch is instruction-driven, not a background process. Route Coach when fitting; it does not replace task closeout.
+At the first prompt and every new task, activate `muse-secretary:dispatch` by reading `~/.agents/skills/muse-secretary/references/dispatch.md` (or the project copy at `.agents/skills/muse-secretary/references/dispatch.md`). Triage the request, select the department and mode, read the selected skill's `SKILL.md` and mode reference, then act. Route through configured Council roles. Secretary dispatches by instruction; it is not a background process.
+
+Route Coach when its coaching modes fit; it is not a background process and does not replace task closeout.
 [//]: # (muse-secretary-router:end)
 
 [//]: # (updateagents:imported-instructions-router:start)
 ## Imported Agent Instructions
 
-Read `.agents/context/imported-agent-instructions.md` before every task when present. Preserves user-authored rules with source-path provenance; apply within recorded scope and ask about conflicts.
+Read `.agents/context/imported-agent-instructions.md` before every task when present. It preserves user-authored rules from earlier agent systems with source-path provenance; apply each within its recorded scope and ask the user about conflicts.
 [//]: # (updateagents:imported-instructions-router:end)

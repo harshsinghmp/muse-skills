@@ -2420,6 +2420,22 @@ describe("Two-Tier Identity Onboarding, Strategic Vision (vision.md) Convention 
     } finally {
       fs.rmSync(tempDir, { recursive: true, force: true });
     }
+
+    const failDir = fs.mkdtempSync(path.join(os.tmpdir(), "muse-git-preflight-fail-"));
+    try {
+      const failRes = spawnSync(
+        "bun",
+        ["skills/core-engine/muse-git/scripts/git-preflight.ts", failDir, "--preflight-run", "--json"],
+        { encoding: "utf8", cwd: REPO_ROOT },
+      );
+      expect(failRes.status).toBe(1);
+      const failData = JSON.parse(failRes.stdout);
+      expect(failData.success).toBe(false);
+      expect(fs.existsSync(path.join(failDir, ".agents/artifacts/.context_fresh"))).toBe(false);
+      expect(fs.existsSync(path.join(failDir, ".agents/artifacts/.docs_fresh"))).toBe(false);
+    } finally {
+      fs.rmSync(failDir, { recursive: true, force: true });
+    }
   });
 
   test("context-anchor CLI supports --drop, --park, --switch, --list, --pin, and --verify (ghost task detection)", () => {

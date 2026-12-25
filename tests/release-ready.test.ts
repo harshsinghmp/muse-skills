@@ -13,6 +13,7 @@ const GREEN: ReleaseFacts = {
   notesCompareLink: true,
   notesPlaceholders: [],
   ledgerTag: "v9.0.0",
+  healthFindings: [],
 };
 
 describe("release preflight", () => {
@@ -53,5 +54,58 @@ describe("release preflight", () => {
 
   test("an unresolved remote ref is reported rather than assumed", () => {
     expect(checkReleaseReady({ ...GREEN, main: "" })[0]).toContain("git fetch");
+  });
+
+  test("moved or retired harness docs block a release", () => {
+    const moved = checkReleaseReady({
+      ...GREEN,
+      healthFindings: [
+        { harness: "opencode", status: "active", signal: "moved", evidence: "redirected to https://opencode.ai/docs/" },
+      ],
+    });
+    expect(moved).toHaveLength(1);
+    expect(moved[0]).toContain("opencode");
+    expect(moved[0]).toContain("moved");
+
+    const retired = checkReleaseReady({
+      ...GREEN,
+      healthFindings: [
+        { harness: "codex", status: "skills-only", signal: "retired", evidence: "Codex CLI is retired." },
+      ],
+    });
+    expect(retired).toHaveLength(1);
+    expect(retired[0]).toContain("codex");
+    expect(retired[0]).toContain("retired");
+  });
+
+  test("unofficial redirects block a release; unreachable pages and legacy retirement do not", () => {
+    const redirected = checkReleaseReady({
+      ...GREEN,
+      healthFindings: [
+        {
+          harness: "claude-code",
+          status: "active",
+          signal: "redirected-unofficial",
+          evidence: "redirected to https://continuumcode.ai/guides/",
+        },
+      ],
+    });
+    expect(redirected).toHaveLength(1);
+    expect(redirected[0]).toContain("redirected-unofficial");
+    expect(redirected[0]).toContain("continuumcode.ai");
+
+    const nonBlocking = checkReleaseReady({
+      ...GREEN,
+      healthFindings: [
+        {
+          harness: "opencode",
+          status: "active",
+          signal: "unreachable",
+          evidence: "https://opencode.ai/docs/commands/",
+        },
+        { harness: "gemini", status: "legacy", signal: "retired", evidence: "Gemini CLI is retiring." },
+      ],
+    });
+    expect(nonBlocking).toEqual([]);
   });
 });

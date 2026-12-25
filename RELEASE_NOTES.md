@@ -1,3 +1,36 @@
+# 🏛️ Muse Skills v10.4.2 — Live Harness Health Guard & Updateagents Compiled-Destination Fix
+
+> **Patch release: makes the weekly harness health scan run live against every registry entry with an official-host redirect allowlist before release, stops `updateagents` from treating compiled IDE files as hand-written instruction sources, and fixes worktree-safe release state plus truthful git preflight exit status.** 1,082 automated tests across 95 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## 🛠️ What Changed in v10.4.2
+
+### Fixed
+- **Live official-host harness health preflight** (`scripts/check-harness-health.ts`, `scripts/check-release-ready.ts`, `.github/workflows/harness-health.yml`, `tests/harness-health.test.ts`, `tests/release-ready.test.ts`, `tests/ci-hardening.test.ts`): the weekly Monday 07:00 UTC scan now runs `--all --strict` across active, skills-only, and legacy entries, fails when a page is retired/changed/lost a baseline signal or when any docs URL redirects outside that harness's `OFFICIAL_DOCS_HOSTS` allowlist (`redirected-unofficial`, reported through the workflow's tracked issue), and lets `check:release-ready` block moved/retired/changed/regressed/unsafe redirects while keeping unreachable pages non-fatal; baseline growth still opens a refresh PR and shrinkage is never auto-accepted.
+- **Compiled IDE destinations in updateagents discovery** (`skills/core-engine/muse-updateagents/scripts/instruction-migration.ts`, `tests/updateagents-instruction-migration.test.ts`, `AGENTS.md`): default `updateagents .` sync now skips `.github/copilot-instructions.md` and `--sync-ide`-generated `.cursor/rules/*.mdc` files carrying the compiled marker instead of rewriting them as adapters; hand-written `.cursor/rules/*.mdc` rules and `.github/instructions/*` still migrate. Sync also refreshed the generated router blocks in `AGENTS.md` and consumed `DP-0359`–`DP-0361` into local agent context.
+- **Worktree release state and git preflight exit status** (`scripts/cut-release.ts`, `skills/core-engine/muse-git/scripts/git-preflight.ts`, `tests/tooling-scripts.test.ts`, `tests/skills.test.ts`): `release:cut` now stores interrupted-release resume state under `git rev-parse --absolute-git-dir`, so linked worktrees no longer hit `ENOTDIR` on `.git/muse-release-cut.json`; `git-preflight --preflight-run` now exits 1 when a sync step fails while still refusing to stamp freshness receipts.
+
+### Documentation
+- **Docs ledger checkpoint** (`.docs-ledger.json`, `llms.txt`, `CHANGELOG.md`): checkpointed `DP-0362`–`DP-0364` with agent and developer coverage for the updateagents compiled-IDE fix, then stamped the ledger for `v10.4.2`.
+
+## 📊 Verification
+
+| Metric | v10.4.1 | v10.4.2 |
+|:---|:---|:---|
+| Automated Tests | 1,072 | **1,082** |
+| Test Files | 95 | **95** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.4.1...v10.4.2
+
 # 🏛️ Muse Skills v10.4.1 — Official Harness Docs Sources & Vendor-Domain Guard
 
 > **Patch hotfix: replaces the two unofficial pages v10.4.0 mistakenly treated as canonical harness docs with vendor-owned documentation, and adds an allowlist guard so third-party blogs and SEO guides cannot enter the registry again.** 1,072 automated tests across 95 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.

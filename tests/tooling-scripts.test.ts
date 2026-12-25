@@ -70,6 +70,12 @@ describe("cut-release — refuses rather than guessing", () => {
     expect(result.status).not.toBe(0);
     expect(`${result.stdout}${result.stderr}`).toContain("--major");
   }, 30_000);
+
+  test("resolves interrupted-release state from the real git dir for linked worktrees", () => {
+    const source = readFileSync(join(ROOT, "scripts", "cut-release.ts"), "utf8");
+    expect(source).toContain("--absolute-git-dir");
+    expect(source).not.toContain('path.join(ROOT, ".git", "muse-release-cut.json")');
+  });
 });
 
 describe("branch guard", () => {

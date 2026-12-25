@@ -1,12 +1,13 @@
 name: Harness Health
 
-# Monthly vendor-retirement watch. harness.json promises each harness reads our
+# Weekly vendor-health watch. harness.json promises each harness reads our
 # files; vendors silently stop doing that (Gemini CLI retired 2026-06-18, Codex
-# removed custom prompts in v0.117.0). This scans each ACTIVE harness's docs
-# page and opens/updates a tracked issue when one looks retired upstream.
+# removed custom prompts in v0.117.0). Scans every registry entry (active,
+# skills-only, legacy) for retirement/changed surfaces, unofficial redirects,
+# and baseline growth/shrinkage, opening or updating a tracked issue on failure.
 on:
   schedule:
-    - cron: "0 7 1 * *"
+    - cron: "0 7 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -35,7 +36,7 @@ jobs:
         id: scan
         run: |
           set +e
-          bun scripts/check-harness-health.ts --strict > health.txt 2>&1
+          bun scripts/check-harness-health.ts --all --strict > health.txt 2>&1
           CODE=$?
           set -e
           cat health.txt
@@ -83,7 +84,7 @@ jobs:
           STATUS: ${{ steps.scan.outputs.status }}
         run: |
           set -euo pipefail
-          EXISTING=$(gh issue list --state open --search "Harness retirement detected" --json number --jq '.[0].number // empty')
+          EXISTING=$(gh issue list --state open --search "Harness health check failed" --json number --jq '.[0].number // empty')
           if [ "$STATUS" = "success" ]; then
             if [ -n "$EXISTING" ]; then
               gh issue comment "$EXISTING" --body "✅ Harness health check now passes as of $(date -u +%Y-%m-%d). Closing."
@@ -94,13 +95,13 @@ jobs:
 
           BODY_FILE="$(mktemp)"
           {
-            echo "A harness declared \`active\` in \`harness.json\` looks retired upstream."
+            echo "A watched harness in \`harness.json\` has a failing live health signal: retired/changed vendor docs, a lost baseline signal, a moved docs URL, or a redirect to a non-allowlisted host."
             echo ""
             echo '```text'
             cat health.txt
             echo '```'
             echo ""
-            echo "Update \`harness.json\` (status, retired paths), adjust the exporter, then run:"
+            echo "Update \`harness.json\` (status, docs URL, retired paths), or refresh the baseline after confirming a real docs change, then run:"
             echo '`bun run sync:harness && bun run check:install && bun run doctor`'
           } > "$BODY_FILE"
 
@@ -108,7 +109,7 @@ jobs:
             gh issue comment "$EXISTING" --body-file "$BODY_FILE"
           else
             gh issue create \
-              --title "Harness retirement detected ($(date -u +%Y-%m-%d))" \
+              --title "Harness health check failed ($(date -u +%Y-%m-%d))" \
               --body-file "$BODY_FILE" \
               --label dependencies --label area:ci --label p2
           fi

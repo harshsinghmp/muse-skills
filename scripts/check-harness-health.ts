@@ -8,14 +8,14 @@
  * each harness's docs page for a death sentence that names the harness.
  *
  *   bun scripts/check-harness-health.ts            # report, exit 0
- *   bun scripts/check-harness-health.ts --strict   # exit 1 when an ACTIVE harness looks retired
+ *   bun scripts/check-harness-health.ts --strict   # exit 1 on regressions or an unofficial redirect
  *   bun scripts/check-harness-health.ts --offline  # skip fetching (tests, no network)
  *   bun scripts/check-harness-health.ts --all      # also check legacy/skills-only entries
  */
 
 import fs from "node:fs";
 import path from "node:path";
-import { type Harness, loadHarnessRegistry } from "./harness-registry";
+import { type Harness, type HarnessRegistry, isOfficialDocsUrl, loadHarnessRegistry } from "./harness-registry";
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
 const BASELINE_PATH = path.join(REPO_ROOT, "harness-health.baseline.json");
@@ -58,14 +58,64 @@ const DEATH_SIGNAL =
 /** Words too generic to identify a harness inside a sentence. */
 const GENERIC = new Set(["cli", "code", "the", "custom", "commands"]);
 
+export type HealthSignal =
+  "retired" | "surface-changed" | "regressed" | "redirected-unofficial" | "moved" | "unreachable" | "ok";
+
 export interface HealthFinding {
   harness: string;
   status: Harness["status"];
   /** retired: announcement wording. surface-changed: docs no longer mention the path we write. */
-  signal: "retired" | "surface-changed" | "regressed" | "moved" | "unreachable" | "ok";
+  signal: HealthSignal;
   evidence?: string;
   /** Signals found on the page this run (used to refresh the baseline). */
   matched?: string[];
+}
+
+export interface FetchedDocs {
+  html: string;
+  finalUrl: string;
+}
+
+export type DocsFetcher = (url: string) => Promise<FetchedDocs | null>;
+
+export interface HarnessHealthOptions {
+  offline?: boolean;
+  includeAll?: boolean;
+  /** Test seam: replace the live fetch without touching the network. */
+  fetcher?: DocsFetcher;
+  /** Test seam: choose a baseline instead of the committed file. */
+  baseline?: Baseline | null;
+  /** Test seam: scan a subset of harnesses. */
+  registry?: HarnessRegistry;
+}
+
+const CONTENT_FAILURE_SIGNALS: ReadonlySet<HealthSignal> = new Set(["retired", "surface-changed", "regressed"]);
+
+/**
+ * Signals that make `--strict` fail. Active and skills-only entries must keep
+ * their documented surface; legacy entries are recorded but their expected
+ * retirement announcement is not a failure. A redirect to a non-allowlisted
+ * host fails for every scanned harness.
+ */
+export function strictFailures(findings: HealthFinding[]): HealthFinding[] {
+  return findings.filter((finding) => {
+    if (finding.signal === "redirected-unofficial") return true;
+    if (finding.status === "legacy") return false;
+    return CONTENT_FAILURE_SIGNALS.has(finding.signal);
+  });
+}
+
+/**
+ * Signals that block a release preflight. This is stricter than `--strict`:
+ * even a redirect that stays on a vendor host is a docs move worth fixing
+ * before tagging. Unreachable pages are intentionally ignored (network
+ * flakiness must not fail a release), as are known legacy retirements.
+ */
+export function releaseHealthIssues(findings: HealthFinding[]): HealthFinding[] {
+  const strict = new Set(strictFailures(findings));
+  return findings.filter(
+    (finding) => strict.has(finding) || (finding.status !== "legacy" && finding.signal === "moved"),
+  );
 }
 
 /** Strip tags once, for both the sentence and the surface checks. */
@@ -149,7 +199,7 @@ export function detectRetirementSignals(html: string, harness: Harness): string[
     .filter((sentence) => DEATH_SIGNAL.test(sentence) && mentions.test(sentence));
 }
 
-async function fetchDocs(url: string): Promise<{ html: string; finalUrl: string } | null> {
+async function fetchDocs(url: string): Promise<FetchedDocs | null> {
   try {
     const response = await fetch(url, {
       signal: AbortSignal.timeout(20_000),
@@ -163,10 +213,10 @@ async function fetchDocs(url: string): Promise<{ html: string; finalUrl: string 
   }
 }
 
-export async function checkHarnessHealth(
-  options: { offline?: boolean; includeAll?: boolean } = {},
-): Promise<HealthFinding[]> {
-  const registry = loadHarnessRegistry();
+export async function checkHarnessHealth(options: HarnessHealthOptions = {}): Promise<HealthFinding[]> {
+  const registry = options.registry ?? loadHarnessRegistry();
+  const fetcher = options.fetcher ?? fetchDocs;
+  const baseline = options.baseline === undefined ? readBaseline() : options.baseline;
   const findings: HealthFinding[] = [];
   for (const harness of registry.harnesses) {
     if (!options.includeAll && harness.status !== "active") continue;
@@ -174,9 +224,21 @@ export async function checkHarnessHealth(
       findings.push({ harness: harness.id, status: harness.status, signal: "ok", evidence: "offline: not fetched" });
       continue;
     }
-    const page = await fetchDocs(harness.docs);
+    const page = await fetcher(harness.docs);
     if (page === null) {
       findings.push({ harness: harness.id, status: harness.status, signal: "unreachable", evidence: harness.docs });
+      continue;
+    }
+    // Redirects are followed to read the docs page, but the final landing URL
+    // must stay on the harness's vendor-owned allowlist; an SEO guide or blog
+    // is never an acceptable substitute even when it mirrors the docs.
+    if (!isOfficialDocsUrl(harness.id, page.finalUrl)) {
+      findings.push({
+        harness: harness.id,
+        status: harness.status,
+        signal: "redirected-unofficial",
+        evidence: `redirected to ${page.finalUrl} — host is not on the official allowlist for ${harness.id}`,
+      });
       continue;
     }
     const signals = detectRetirementSignals(page.html, harness);
@@ -196,7 +258,6 @@ export async function checkHarnessHealth(
     }
     // A rewritten page can keep one signal while dropping another; compare
     // against the pinned baseline so a removal is still visible.
-    const baseline = readBaseline();
     const dropped = droppedSignals(baseline, harness.id, surface.matched);
     if (dropped.length > 0) {
       findings.push({
@@ -244,42 +305,46 @@ function main(): void {
         process.exit(0);
       }
 
+      const baseline = readBaseline();
+      const growth = growthSignals(baseline, findings);
       if (json) {
-        const baseline = readBaseline();
-        console.log(JSON.stringify({ findings, growth: growthSignals(baseline, findings) }, null, 2));
-      } else {
-        console.log("🩺 Harness health — docs pages scanned for retirement\n");
-        for (const finding of findings) {
-          const icon =
-            finding.signal === "retired" || finding.signal === "surface-changed" || finding.signal === "regressed"
-              ? "❌"
-              : finding.signal === "unreachable" || finding.signal === "moved"
-                ? "⚠️ "
-                : "✅";
-          const suffix = finding.status === "active" ? "" : ` (${finding.status})`;
-          console.log(`   ${icon} ${finding.harness.padEnd(14)}${suffix} ${finding.signal}`);
-          if (finding.evidence) console.log(`      ${finding.evidence.slice(0, 220)}`);
-        }
+        // Machine consumers pipe this into jq; keep stdout pure JSON.
+        console.log(JSON.stringify({ findings, growth }, null, 2));
+        process.exit(strict && strictFailures(findings).length > 0 ? 1 : 0);
       }
 
-      const retired = findings.filter((finding) => finding.signal === "retired" && finding.status === "active");
+      console.log("🩺 Harness health — docs pages scanned for retirement\n");
+      for (const finding of findings) {
+        const icon =
+          finding.signal === "retired" ||
+          finding.signal === "surface-changed" ||
+          finding.signal === "regressed" ||
+          finding.signal === "redirected-unofficial"
+            ? "❌"
+            : finding.signal === "unreachable" || finding.signal === "moved"
+              ? "⚠️ "
+              : "✅";
+        const suffix = finding.status === "active" ? "" : ` (${finding.status})`;
+        console.log(`   ${icon} ${finding.harness.padEnd(14)}${suffix} ${finding.signal}`);
+        if (finding.evidence) console.log(`      ${finding.evidence.slice(0, 220)}`);
+      }
+
+      const failures = strictFailures(findings);
       const unreachable = findings.filter((finding) => finding.signal === "unreachable");
-      if (retired.length > 0) {
+      if (failures.length > 0) {
         console.error(
-          `\n❌ ${retired.length} active harness(es) look retired upstream: ${retired.map((f) => f.harness).join(", ")}`,
+          `\n❌ ${failures.length} harness health failure(s): ${failures.map((finding) => finding.harness).join(", ")}`,
         );
-        console.error("   Update harness.json status and the affected exporter before the surface breaks silently.");
+        for (const failure of failures) {
+          console.error(
+            `   - ${failure.harness}: ${failure.signal}${failure.evidence ? ` — ${failure.evidence}` : ""}`,
+          );
+        }
+        console.error(
+          "   Update harness.json docs/status, point the page back at vendor-owned docs, or refresh the baseline only after confirming a real surface change.",
+        );
         process.exit(strict ? 1 : 0);
       }
-      const regressed = findings.filter((finding) => finding.signal === "regressed" && finding.status === "active");
-      if (regressed.length > 0) {
-        console.error(
-          `\n❌ ${regressed.length} active harness(es) lost a documented signal: ${regressed.map((f) => f.harness).join(", ")}`,
-        );
-        console.error("   Re-check the docs page, then run with --update-baseline once the surface is confirmed.");
-        process.exit(strict ? 1 : 0);
-      }
-      const growth = growthSignals(readBaseline(), findings);
       if (Object.keys(growth).length > 0) {
         console.log(
           `\n📈 Baseline growth: ${Object.entries(growth)
@@ -297,7 +362,7 @@ function main(): void {
         // Network flakiness must not fail the gate; it is reported instead.
         console.log(`\n⚠️  ${unreachable.length} docs page(s) unreachable — not treated as a retirement signal.`);
       }
-      console.log("\n✅ No retirement signals found for active harnesses.");
+      console.log("\n✅ No failing harness health signals found.");
       process.exit(0);
     })
     .catch((error) => {
