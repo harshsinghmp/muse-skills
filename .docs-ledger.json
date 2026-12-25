@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-25T07:54:19.812Z",
-  "head": "c5c8d7702c71801d0c3e5459bd8bb11ab56cf416",
+  "updatedAt": "2026-12-25T08:01:21.796Z",
+  "head": "41bc9cf0bd13b611b530167220cf8d2fceb00a06",
   "watermark": {
-    "point": 361,
-    "commit": "fb4a0f7f6dea8f4781809c7a74b92ec1c02165ee",
-    "date": "2026-12-25T06:19:07.590Z",
+    "point": 364,
+    "commit": "41bc9cf0bd13b611b530167220cf8d2fceb00a06",
+    "date": "2026-12-25T08:01:19.078Z",
     "releaseTag": "v10.4.1"
   },
   "agentWatermark": {
-    "point": 361,
-    "commit": "fb4a0f7f6dea8f4781809c7a74b92ec1c02165ee",
-    "syncedAt": "2026-12-25T07:53:05.592Z"
+    "point": 364,
+    "commit": "41bc9cf0bd13b611b530167220cf8d2fceb00a06",
+    "syncedAt": "2026-12-25T08:01:19.201Z"
   },
   "points": [
     {
@@ -17178,6 +17178,79 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-25T07:54:17.441Z"
+    },
+    {
+      "id": "DP-0363",
+      "point": 363,
+      "commit": "b6b373041ba7e98f38d9fd086ff5c405409d7a90",
+      "shortCommit": "b6b3730",
+      "date": "2026-12-25",
+      "type": "fix",
+      "scope": "updateagents",
+      "summary": "skip compiled IDE destinations in discovery",
+      "breaking": false,
+      "files": [
+        "skills/core-engine/muse-updateagents/scripts/instruction-migration.ts",
+        "tests/updateagents-instruction-migration.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"compiled destinations\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"compiled destinations\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"compiled destinations\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-25T08:00:26.647Z"
+    },
+    {
+      "id": "DP-0364",
+      "point": 364,
+      "commit": "41bc9cf0bd13b611b530167220cf8d2fceb00a06",
+      "shortCommit": "41bc9cf",
+      "date": "2026-12-25",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #660 from harshsinghmp/fix/updateagents-compiled-ide-discovery",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-25T08:00:26.647Z"
     }
   ]
 }
