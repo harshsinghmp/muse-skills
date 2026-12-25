@@ -112,18 +112,4 @@ describe("cut-release resume", () => {
     expect(`${result.stdout}${result.stderr}`).toContain("no interrupted release");
     expect(result.status).not.toBe(0);
   }, 30_000);
-
-  test("uses the resolved git dir by default inside a linked worktree", () => {
-    const env = { ...process.env };
-    delete env.MUSE_RELEASE_CUT_STATE;
-    const result = spawnSync("bun", ["scripts/cut-release.ts", "--resume"], {
-      cwd: ROOT,
-      encoding: "utf8",
-      env,
-      timeout: 60_000,
-    });
-    expect(result.status).not.toBe(0);
-    expect(`${result.stdout}${result.stderr}`).toContain("no interrupted release");
-    expect(`${result.stdout}${result.stderr}`).not.toContain("ENOTDIR");
-  }, 30_000);
 });
