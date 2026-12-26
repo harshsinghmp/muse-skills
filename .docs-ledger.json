@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-26T15:05:35.750Z",
-  "head": "43ee099276430030f7f6dd3b8de01e241ddd4e4d",
+  "updatedAt": "2026-12-26T15:14:45.771Z",
+  "head": "a031f5a1222c8b264b284bfc52b006635430a76b",
   "watermark": {
-    "point": 416,
-    "commit": "43ee099276430030f7f6dd3b8de01e241ddd4e4d",
-    "date": "2026-12-26T15:05:35.751Z",
+    "point": 419,
+    "commit": "a031f5a1222c8b264b284bfc52b006635430a76b",
+    "date": "2026-12-26T15:14:45.772Z",
     "releaseTag": "v10.4.2"
   },
   "agentWatermark": {
@@ -13396,8 +13396,8 @@
         "developer": {
           "required": true,
           "status": "documented",
-          "docs": ["CHANGELOG.md"],
-          "evidence": "phrase \"evidence first\" found in CHANGELOG.md"
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"design contracts\" found in llms.txt"
         },
         "user": {
           "required": true,
@@ -13408,8 +13408,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"evidence first\" found in .agents/context/current.md"
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"design contracts\" found in llms.txt"
         }
       },
       "shipped": true,
@@ -19347,6 +19347,125 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-26T15:05:28.218Z"
+    },
+    {
+      "id": "DP-0417",
+      "point": 417,
+      "commit": "576a0be662e2e62b3923d3fdfe30499307feb206",
+      "shortCommit": "576a0be",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #695 from harshsinghmp/docs/post-refactor-ui-cleanup-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T15:14:16.086Z"
+    },
+    {
+      "id": "DP-0418",
+      "point": 418,
+      "commit": "9ec0bf5ed4fe22b9dd2cee567a41a91dcdc37702",
+      "shortCommit": "9ec0bf5",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "webdev",
+      "summary": "consume design contracts in frontend and implement",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "llms.txt",
+        "skills.json",
+        "skills/agency-delivery/muse-webdev/README.md",
+        "skills/agency-delivery/muse-webdev/SKILL.md",
+        "skills/agency-delivery/muse-webdev/references/frontend.md",
+        "skills/agency-delivery/muse-webdev/references/implement.md",
+        "skills/agency-delivery/muse-webdev/scripts/contract-usage.ts",
+        "skills/agency-delivery/muse-webdev/templates/design-contract-usage.md",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/simulation-workflows.test.ts",
+        "tests/webdev-contract-usage.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"consume design\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"frontend implement\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"consume design\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T15:14:16.087Z"
+    },
+    {
+      "id": "DP-0419",
+      "point": 419,
+      "commit": "a031f5a1222c8b264b284bfc52b006635430a76b",
+      "shortCommit": "a031f5a",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #696 from harshsinghmp/feat/muse-webdev-design-contract",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T15:14:16.087Z"
     }
   ]
 }
