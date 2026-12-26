@@ -1,10 +1,10 @@
 ---
 name: muse-refactor
 aliases: ["refactor-ui", "refactoring", "code-refactor", "ui-polish", "ui-audit", "architecture-refactor", "perf-refactor", "database-refactor", "refactor-anything", "refactor"]
-description: "Universal refactoring engine: systematically evaluate, modernize, and refactor user interfaces, application code, software architecture, runtime performance, database schemas, and multi-page consistency — routed through twenty-one execution modes. Use when asked to refactor UI components or layouts, clean up code smells and reduce cyclomatic complexity, decouple architectural modules and boundaries, optimize runtime performance and bundle sizes, refactor database schemas with zero downtime, sweep consistency across an entire app, or run a pre-release polish pass. Not for novel feature creation from scratch (new-project/webdev) or full security vulnerability exploitation (muse-security)."
+description: "Universal refactoring engine: systematically evaluate, modernize, and refactor user interfaces, application code, software architecture, runtime performance, database schemas, and multi-page consistency — routed through twenty-one execution modes, with an audit-backed visual-only UI cleanup workflow. Use when asked to refactor UI components or layouts, clean up this UI, apply design-audit fixes, clean up code smells and reduce cyclomatic complexity, decouple architectural modules and boundaries, optimize runtime performance and bundle sizes, refactor database schemas with zero downtime, sweep consistency across an entire app, or run a pre-release polish pass. Not for novel feature creation from scratch (new-project/webdev) or full security vulnerability exploitation (muse-security)."
 argument-hint: "[ui|code|architecture|perf|database|sweep|polish|audit|01-visual-hierarchy|02-typography-scale|03-color-palette|04-spacing-layout|05-button-hierarchy|06-visual-clutter|07-empty-states|08-shadows-elevation|09-contrast-accessibility|10-grouping-alignment|11-five-state-anti-slop|modern-techniques|format-consistency]"
 user-invocable: true
-version: 2.0.0
+version: 2.1.0
 author: Harsh Singh
 license: Apache-2.0
 platforms: [macos, linux, windows]
@@ -19,14 +19,14 @@ metadata:
   aliases: ["refactor-ui", "refactoring", "code-refactor", "ui-polish", "ui-audit", "architecture-refactor", "perf-refactor", "database-refactor", "refactor-anything", "refactor"]
   suggested_skills: ["muse-design", "muse-gauntlet-loop", "muse-code-review", "muse-animate", "muse-database"]
   hermes:
-    tags: ["refactor", "refactor-ui", "code-refactoring", "architecture", "performance", "database-refactoring", "ui-design", "tailwind", "typography", "color-palette", "visual-hierarchy", "accessibility", "clean-code", "wcag-2.2", "container-queries", "ui-sweep", "polish"]
+    tags: ["refactor", "refactor-ui", "code-refactoring", "architecture", "performance", "database-refactoring", "ui-design", "tailwind", "typography", "color-palette", "visual-hierarchy", "accessibility", "clean-code", "wcag-2.2", "container-queries", "ui-sweep", "polish", "ui-cleanup", "cleanup-plan", "keep-protection"]
     related_skills: ["muse-design", "muse-gauntlet-loop", "muse-code-review", "muse-animate", "muse-database"]
     suggested_skills: ["muse-design", "muse-gauntlet-loop", "muse-code-review", "muse-animate", "muse-database"]
     requires_tools: ["view_file", "replace_file_content", "write_to_file", "run_command"]
   openclaw:
     category: design-interface
     suggested_skills: ["muse-design", "muse-gauntlet-loop", "muse-code-review", "muse-animate", "muse-database"]
-    primary_triggers: ["refactor this UI", "refactor this function", "clean up this code", "refactor architecture", "optimize performance", "refactor schema", "make pages consistent", "final polish before launch"]
+    primary_triggers: ["refactor this UI", "clean up this UI", "refactor this function", "clean up this code", "refactor architecture", "optimize performance", "refactor schema", "make pages consistent", "final polish before launch"]
     requires_tools: ["view_file", "replace_file_content", "write_to_file", "run_command"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
@@ -43,7 +43,7 @@ Every invocation resolves to exactly **one** mode. Match the request, then load 
 
 | Mode | Trigger phrases | Behavior | Reference |
 |:---|:---|:---|:---|
-| **ui** | "refactor this UI", "make this look professional", "improve design", "fix contrast", "refactoring-ui", "ui polish" | Visual and interface refactoring: 10 Refactoring UI atomic heuristics, spacing ladders, modern container queries, typography hierarchy, and WCAG 2.2 contrast parity | [references/ui.md](references/ui.md) |
+| **ui** | "refactor this UI", "clean up this UI", "UI cleanup", "apply design audit findings", "make this look professional", "improve design", "fix contrast", "refactoring-ui", "ui polish" | Visual and interface refactoring: 10 Refactoring UI atomic heuristics, spacing ladders, modern container queries, typography hierarchy, WCAG 2.2 contrast parity, and audit-backed visual-only UI cleanup workflow | [references/ui.md](references/ui.md) |
 | **code** | "refactor this function", "clean up this code", "reduce complexity", "make this DRY", "extract method" | Code-level refactoring: cyclomatic complexity reduction, SOLID principles, eliminating dead code, function extraction, and TypeScript strict typing | [references/code.md](references/code.md) |
 | **architecture** | "refactor codebase structure", "decouple modules", "clean architecture", "break circular dependency", "modularize" | Structural refactoring: modular boundaries, separating business logic from UI/framework, domain-driven organization, and dependency inversion | [references/architecture.md](references/architecture.md) |
 | **perf** | "optimize performance", "refactor for speed", "reduce bundle size", "fix memory leak", "perf refactor" | Runtime & build refactoring: algorithmic efficiency ($O(n^2) \rightarrow O(n)$), tree-shaking, component memoization, dynamic imports, and Core Web Vitals optimization | [references/perf.md](references/perf.md) |
@@ -90,6 +90,7 @@ Loadable by topic; also routable as `/refactor-<file>` commands (not separate ro
 ## When to Use
 
 - Refactoring a UI component, screen, or dashboard using the 10 atomic *Refactoring UI* heuristics.
+- Cleaning up an existing interface from a design audit and design contract (`templates/ui-cleanup.md`).
 - Simplifying complex functions, reducing cyclomatic complexity, or cleaning up messy procedural code.
 - Decoupling monolithic modules, breaking circular dependencies, or enforcing clean architecture boundaries.
 - Diagnosing and refactoring performance bottlenecks, memory leaks, and oversized bundles.
@@ -127,6 +128,17 @@ When executing the `ui` or `sweep` mode, adhere strictly to the 10 atomic heuris
 Ships zero-dependency Bun scripts under `scripts/`:
 - **Anti-Pattern Scanner**: `bun skills/design-interface/muse-refactor/scripts/audit-ui.ts <file_or_dir>`
 - **WCAG Contrast Checker**: `bun skills/design-interface/muse-refactor/scripts/check-contrast.ts "#3b82f6" "#ffffff" [--large|--ui] [--aaa]`
+- **UI Cleanup Plan Validator**: `bun skills/design-interface/muse-refactor/scripts/cleanup-plan.ts check <plan.json> [--json] [--strict] [--out <file>]`
+
+### UI cleanup workflow (`templates/ui-cleanup.md`, `scripts/cleanup-plan.ts`)
+
+When the request is to clean up or tidy an existing interface, apply design-audit findings, or align an app to its design system without redesigning it, stay in `ui` mode and follow `templates/ui-cleanup.md`:
+
+- **Authority and inputs**: read `.agents/brand/design-contract.json` and validate it with `muse-design/scripts/design-contract.ts validate`; read the latest kept report at `.agents/audits/<artifact>-audit.md` (copy finding IDs; never overwrite it); honor project taste controls (`Bans`/`Keep`/`Off`) with `Keep` items recorded and preserved.
+- **Visual-only boundary**: cleanup changes tokens, spacing, borders, type hierarchy, and visual states; it never adds features, changes behavior, rewrites copy claims, or invents a new direction. Route design decisions to `muse-design`, behavior/code changes to `muse-webdev` or a separate feature PR.
+- **Baseline and after evidence**: capture receipts at 1440, 390, and 320 mandatory plus 768, 1280, and 1920 for claimed-responsive pages; run `muse-design/scripts/tell-scan.ts check` before/after; measure contrast with `check-contrast.ts`; use `design-contract.ts diff` on token/contract changes and `rendered-motion.ts check` for scroll/motion touches.
+- **Plan validator**: write the plan JSON from `templates/ui-cleanup.md` and run `scripts/cleanup-plan.ts check <plan.json>`; it validates baseline/after views, contract validation/diff receipts, audit finding mapping, `Keep` protection, visual-only scope, tell-scan receipt, and explicit statuses.
+- **Honest labels**: `PASS / FAIL / NOT RUN / N/A` with `Verified / Not tested / Inferred / Blocked`; the offline validator never launches a browser, captures pixels, edits UI, or judges visual/accessibility/CWV results, and always reports the tool boundary `NOT RUN`.
 
 ---
 
@@ -153,7 +165,7 @@ a mutation failure with `|| true` or `2>/dev/null`.
    - Make small, incremental changes. Rerun tests after each atomic step.
    - Never combine refactoring with behavioral feature additions.
 4. **Verification**:
-   - For `ui`: check 5-state gate and run `check-contrast.ts`.
+   - For `ui`: check 5-state gate and run `check-contrast.ts`; for cleanup, follow `templates/ui-cleanup.md` and validate the plan with `cleanup-plan.ts check`.
    - For `code`: check complexity reduction and clean linting (`bun run lint`).
    - For `architecture`: verify dependency acyclicity.
    - For `perf`: confirm benchmark delta.
@@ -168,6 +180,7 @@ a mutation failure with `|| true` or `2>/dev/null`.
 - **Scope creep**: Adding "just one quick feature" while refactoring breaks the refactoring discipline.
 - **Over-abstraction**: Introducing 5 layers of design patterns for a simple 20-line utility function. Keep it lean and pragmatic.
 - **Pixel drift in tokens mode**: When centralizing design tokens, pixel values must remain visually identical.
+- **Cleanup without evidence or boundaries**: cleaning up a UI without a validated contract, audit finding IDs, before/after view receipts, `Keep`-item protection, or a contract diff; smuggling a behavior or copy change into a visual cleanup; or presenting tell-scan/text checks as visual or accessibility proof.
 
 ---
 
@@ -180,3 +193,4 @@ Run before reporting completion:
 - [ ] `bun test` passes with zero behavioral regressions.
 - [ ] `bun run lint` and `bun run type-check` pass cleanly.
 - [ ] Release verdict emitted (`SHIP READY` or `BLOCK`).
+- [ ] For UI cleanup: contract validated, audit findings mapped, `Keep` items preserved, before/after evidence at 1440/390/320 (plus claimed views), contract diff clean, tell-scan receipt recorded, and `cleanup-plan.ts check` verdict `PASS` with unrun rendered/a11y/CWV checks marked `NOT RUN`.
