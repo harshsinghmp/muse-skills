@@ -1236,13 +1236,29 @@ function escapeHtml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+const PREVIEW_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:";
+
 function sanitizeSvg(source: string): string {
-  return source
-    .replace(/<script\b[\s\S]*?<\/script>/gi, "")
-    .replace(/<style\b[\s\S]*?<\/style>/gi, "")
-    .replace(/<foreignObject\b[\s\S]*?<\/foreignObject>/gi, "")
-    .replace(/\son\w+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+  let safe = source;
+  for (const tag of ["script", "style", "foreignObject"]) {
+    safe = safe
+      .replace(new RegExp(`<${tag}\\b[^>]*>[\\s\\S]*?<\\/${tag}\\s*>`, "gi"), "")
+      .replace(new RegExp(`<${tag}\\b[^>]*/>`, "gi"), "")
+      .replace(new RegExp(`<${tag}\\b[^>]*>[\\s\\S]*$`, "gi"), "");
+  }
+  return safe
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
     .replace(/\s(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|[^\s>]+)/gi, "");
+}
+
+function ensureSvgNamespace(source: string): string {
+  const root = source.match(/<svg\b([^>]*)>/i);
+  if (!root) return source;
+  if (/\sxmlns\s*=\s*(?:"[^"]*"|'[^']*')/i.test(root[1] ?? "")) return source;
+  return source.replace(
+    /<svg\b([^>]*)>/i,
+    (_match, attrs: string) => `<svg xmlns="http://www.w3.org/2000/svg"${attrs}>`,
+  );
 }
 
 export function renderPreviewSheet(
@@ -1251,18 +1267,20 @@ export function renderPreviewSheet(
   metrics: LogoMetrics,
   comparison?: LogoComparison,
 ): string {
-  const safeSvg = sanitizeSvg(source);
+  const safeSvg = ensureSvgNamespace(sanitizeSvg(source));
+  const previewSrc = `data:image/svg+xml;base64,${Buffer.from(safeSvg, "utf8").toString("base64")}`;
+  const previewImage = (alt: string) => `<img src="${previewSrc}" alt="${escapeHtml(alt)}">`;
   const sizes = [16, 32, 64, 128, 256];
   const sizeCells = sizes
     .map(
       (size) =>
-        `<figure class="preview"><div class="stage" style="min-height:${Math.max(size, 32)}px"><div class="mark" style="width:${size}px;height:${size}px">${safeSvg}</div></div><figcaption>${size}px</figcaption></figure>`,
+        `<figure class="preview"><div class="stage" style="min-height:${Math.max(size, 32)}px"><div class="mark" style="width:${size}px;height:${size}px">${previewImage(`${name} logo preview at ${size}px`)}</div></div><figcaption>${size}px</figcaption></figure>`,
     )
     .join("\n");
   const contexts = (["light", "dark"] as const)
     .map(
       (theme) =>
-        `<section class="context ${theme}"><h3>${theme === "light" ? "Light background" : "Dark background"}</h3><div class="context-row"><div class="mark preview-128">${safeSvg}</div><div class="mark preview-128 mono">${safeSvg}</div></div><p class="caption">Colour and monochrome proxy; rendered legibility remains NOT RUN until reviewed at 16px.</p></section>`,
+        `<section class="context ${theme}"><h3>${theme === "light" ? "Light background" : "Dark background"}</h3><div class="context-row"><div class="mark preview-128">${previewImage(`${name} logo on ${theme} background`)}</div><div class="mark preview-128 mono">${previewImage(`${name} logo on ${theme} background, monochrome preview`)}</div></div><p class="caption">Colour and monochrome proxy; rendered legibility remains NOT RUN until reviewed at 16px.</p></section>`,
     )
     .join("\n");
   const contrastRows = metrics.contrast.length
@@ -1305,6 +1323,7 @@ ${comparison.references
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="${PREVIEW_CSP}">
 <title>Logo preview sheet — ${escapeHtml(name)}</title>
 <style>
   :root { color-scheme: light; --ink: #141414; --muted: #4a4a4a; --line: #d6d6d6; --paper: #f6f5f2; --card: #ffffff; --accent: #1b4d3e; }
@@ -1320,7 +1339,7 @@ ${comparison.references
   .preview { margin: 0; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
   .stage { display: grid; place-items: center; }
   .mark { display: grid; place-items: center; overflow: hidden; }
-  .mark svg { width: 100%; height: 100%; display: block; }
+  .mark img { width: 100%; height: 100%; display: block; object-fit: contain; }
   figcaption { margin-top: 8px; text-align: center; font-size: 12px; color: var(--muted); }
   .contexts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
   .context { padding: 18px; border-radius: 10px; border: 1px solid var(--line); }
@@ -1330,7 +1349,7 @@ ${comparison.references
   .preview-128 { width: 128px; height: 128px; }
   .context.dark .preview-128 { background: #111111; }
   .context.light .preview-128 { background: #ffffff; }
-  .mono svg { filter: grayscale(1); }
+  .mono img { filter: grayscale(1); }
   .caption { font-size: 12px; color: inherit; opacity: 0.8; margin: 12px 0 0; }
   table { width: 100%; border-collapse: collapse; background: var(--card); }
   th, td { text-align: left; vertical-align: top; padding: 8px 10px; border: 1px solid var(--line); font-size: 13px; }
