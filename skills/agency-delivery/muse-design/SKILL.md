@@ -4,7 +4,7 @@ aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "
 description: "Full website design department: evidence-guided visual and product design from a brief, idea, or reference — UI design, UX flows, in-product UX writing, dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, canvas previews, and 3D web scenes — routed through eighteen modes, with decision adoption, design authority precedence, validated-thesis gates, project taste controls, persistent design-contract validation, read-only source extraction, prompt craft, and generated-output curation. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, wireframe or mock up, design a logo or identity, build social templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, preview components, integrate 3D assets, craft prompts or curate AI output, or extract a design system from a screenshot, URL, or design file. Not for refactoring existing UI (refactor-ui) or animation (animate)."
 argument-hint: "[ui|ux|wireframe|logo|branding|socials|graphics|prototype|uikit|story|canvas|3d|audit|brand-immersion|slides|scope|ux-writing|dashboard]"
 user-invocable: true
-version: 2.8.0
+version: 2.9.0
 author: Harsh Singh
 license: Apache-2.0
 platforms: [macos, linux, windows]
@@ -15,14 +15,14 @@ metadata:
   aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "branding", "wireframe", "logo-design", "brandkit", "banner-creator", "uikit", "visual-storyteller", "storyboarding", "3d-design", "canvas", "canvas-relay", "extract-design", "design-tokens", "layout-tree", "design"]
   suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
   hermes:
-    tags: ["design", "ui", "ux", "wireframe", "logo", "branding", "brand-identity", "social-media-design", "graphics", "visual-design", "design-tokens", "typography", "color", "layout", "brandkit", "banner-creator", "uikit", "visual-storytelling", "storyboard", "narrative-arc", "data-storytelling", "3d", "interactive-3d", "webgl", "brand-immersion", "favicon", "canvas", "canvas-relay", "ux-writing", "dashboard", "prompt-craft", "prompt-library", "ai-curation", "logo-geometry", "logo-book", "deck-plan", "motion-storyboard", "story-timing"]
+    tags: ["design", "ui", "ux", "wireframe", "logo", "branding", "brand-identity", "social-media-design", "graphics", "visual-design", "design-tokens", "typography", "color", "layout", "brandkit", "banner-creator", "uikit", "visual-storytelling", "storyboard", "narrative-arc", "data-storytelling", "3d", "interactive-3d", "webgl", "brand-immersion", "favicon", "canvas", "canvas-relay", "ux-writing", "dashboard", "prompt-craft", "prompt-library", "ai-curation", "logo-geometry", "logo-book", "deck-plan", "motion-storyboard", "story-timing", "media-generation", "media-brief"]
     related_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
     suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"]
   openclaw:
     category: agency-delivery
     suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
-    primary_triggers: ["design a website", "design a landing page", "create a wireframe", "design a logo", "build a brand identity", "social media templates", "design our dashboard", "write UX copy", "error messages", "graphic design", "ui kit", "brandkit", "banner creator", "visual storytelling", "storyboard", "3d scene", "interactive 3d", "brand immersion", "adaptive favicon", "brand assets audit", "design canvas", "canvas relay", "live component preview", "prompt craft", "prompt library", "curate AI design output", "logo geometry", "logo preview sheet", "logo book", "slide plan", "deck preflight", "motion storyboard", "story timing"]
+    primary_triggers: ["design a website", "design a landing page", "create a wireframe", "design a logo", "build a brand identity", "social media templates", "design our dashboard", "write UX copy", "error messages", "graphic design", "ui kit", "brandkit", "banner creator", "visual storytelling", "storyboard", "3d scene", "interactive 3d", "brand immersion", "adaptive favicon", "brand assets audit", "design canvas", "canvas relay", "live component preview", "prompt craft", "prompt library", "curate AI design output", "logo geometry", "logo preview sheet", "logo book", "slide plan", "deck preflight", "motion storyboard", "story timing", "image generation rules", "video generation rules", "media brief"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
@@ -354,6 +354,18 @@ offline gate; they add no routed mode and no support reference.
 |:---|:---|:---|
 | `bun scripts/story-timing.ts check <plan.json> [--json] [--strict] [--out <file>]` | Check shared clock, first-3s hook coverage, 15–25s cap (with reason escape), overlay word limit, motion coverage, frame jumps, text readability, loudness/true-peak targets, silent-cut and fresh-review flags | Markdown/JSON timing receipt; exit 1 on `FAIL` (and on `NOT RUN` with `--strict`) |
 
+### Image and video generation rules (`media-generation.md`, `media-brief.ts`)
+
+Generated or edited image/video is a junior draft with rights and provenance
+obligations; human inspection and clearance never transfer to the tool.
+
+- **Brief and rules (`templates/media-generation.md`):** one claim, real copy, format/aspect/safe zones, must-show/avoid, brand tokens, licence, and disclosure; relevance gate before spending credits; prompt anatomy with explicit negatives; no living-artist styles, third-party brands/characters/logos, or unlicensed likeness/voice; overlay real text/captions in the editor; image checks (dimensions, 1x/2x, safe zones, contrast, artefacts, alt text) and video checks (shared-clock shots, ≤25s default unless reason, continuity/flicker/gibberish, licensed audio, captions, ear check explicit); provenance asset log (tool/model/prompt ref/seed/date/licence/output); consent, attribution, and synthetic-media disclosure; six-field findings.
+- **Offline validator (`scripts/media-brief.ts check`):** checks required brief/format/copy/licence/disclosure fields, prompt formula and negatives, imitation wording, reference rights, asset-log completeness, reported check statuses (including video audio/captions and duration cap), and always reports pixel/frame/audio/rights verification as `NOT RUN`; exits 1 on `FAIL` (`--strict` also on `NOT RUN`).
+
+| Command | Action | Output / Target |
+|:---|:---|:---|
+| `bun scripts/media-brief.ts check <brief.json> [--json] [--strict] [--out <file>]` | Validate media brief, prompt guardrails, reference rights, asset log, video cap, and reported checks | Markdown/JSON receipt; exit 1 on `FAIL` (and on `NOT RUN` with `--strict`) |
+
 ---
 
 ## Operational Safety
@@ -455,6 +467,11 @@ Design-specific safety:
 - Making a motion piece without one story/signature move, exceeding 25s without
   a stated reason, skipping the silent cut or fresh reviews, judging music only
   by ear, or claiming unmeasured frame continuity/coverage.
+- Generating images/video without a relevance gate, brief, prompt negatives,
+  asset log, reference rights, consent, or disclosure; requesting living-artist
+  styles, third-party brands/characters, or unlicensed likeness/voice; baking
+  text/captions into frames; or claiming visual/audio/rights clearance from an
+  offline validator.
 
 ---
 
@@ -523,5 +540,10 @@ Design-specific safety:
       fresh reviews, code-written music with measured levels/timing, motion
       coverage ≥40%, frame-jump/readability checks, delivery package, and explicit
       not-verified-by-ear `NOT RUN` boundaries.
+- [ ] Generated/edited image or video has a brief validated by `media-brief.ts`,
+      relevance verdict, prompt negatives, completed asset log, licensed
+      references, likeness/consent records, disclosure line, human frame/asset
+      review, explicit audio-by-ear status, and honest `NOT RUN` tool boundary
+      (never a rights-clearance claim).
 - [ ] Every verification claim cites a receipt or is explicitly `NOT RUN`/`N/A`
       with a reason; no self-certification; previews/simulations labelled as such.

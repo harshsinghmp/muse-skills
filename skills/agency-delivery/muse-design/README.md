@@ -156,6 +156,18 @@ bun skills/agency-delivery/muse-design/scripts/story-timing.ts check .agents/sto
 
 `story-timing.ts` checks the contiguous shared clock (drift ≤0.05s), first-3s hook coverage, duration cap with stated reasons, overlay word limit, motion coverage, frame-jump and unreadable-text lists, loudness target/true peak, silent-cut review, fresh reviews, and always records audio-by-ear as `NOT RUN`.
 
+## Image and video generation rules
+
+Generated or edited imagery and video follow `templates/media-generation.md`: a brief with one claim, real copy, format/aspect/safe zones, brand tokens, licence, and disclosure; a relevance gate before generation; prompt anatomy with explicit negatives; no living-artist styles, third-party brands/characters/logos, or unlicensed likeness/voice; real text/captions overlaid in the editor; provenance asset log (tool/model/prompt reference/seed/date/licence/output); consent, attribution, and synthetic-media disclosure; image and video review checks with human frame/asset inspection and explicit `NOT RUN` boundaries. The offline validator checks the written brief, prompt fields, reference rights, asset log, video duration cap, and reported check statuses; it never generates media, inspects pixels, listens to audio, or clears rights:
+
+```bash
+# Validate a media brief, prompt, asset log, and reported checks
+bun skills/agency-delivery/muse-design/scripts/media-brief.ts check .agents/media/hero-brief.json --out media-receipt.md
+
+# Machine-readable result; --strict also fails on NOT RUN
+bun skills/agency-delivery/muse-design/scripts/media-brief.ts check .agents/media/hero-brief.json --json --strict
+```
+
 ## How it works
 
 1. **Intake** — the department gate in SKILL.md Quick Reference.

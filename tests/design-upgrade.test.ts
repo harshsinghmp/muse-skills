@@ -37,6 +37,11 @@ import {
   renderPreviewSheet,
 } from "../skills/agency-delivery/muse-design/scripts/logo-geometry";
 import {
+  checkMediaBrief,
+  MEDIA_CHECK_KEYS,
+  renderMediaBriefMarkdown,
+} from "../skills/agency-delivery/muse-design/scripts/media-brief";
+import {
   buildPrompt,
   PROMPT_FORMULA,
   PROMPT_GUARDRAILS,
@@ -1521,7 +1526,7 @@ describe("muse-design upgrade — persistent design contract and offline validat
       expect(content).toContain("scripts/design-contract.ts");
       expect(content).toContain("escapeHatch");
     }
-    expect(skill).toContain("version: 2.8.0");
+    expect(skill).toContain("version: 2.9.0");
     expect(modeRows(skill)).toHaveLength(18);
     expect(getSkills()).toHaveLength(46);
     expect(getSkills().find((entry) => entry.name === "muse-design")?.description).toContain(
@@ -1911,7 +1916,7 @@ describe("muse-design upgrade — read-only source extraction into the design co
     }
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
     const readme = fs.readFileSync(path.join(DESIGN_DIR, "README.md"), "utf8");
-    expect(skill).toContain("version: 2.8.0");
+    expect(skill).toContain("version: 2.9.0");
     expect(skill).toContain("scripts/source-extract.ts");
     expect(skill).toContain("fixed-canvas");
     expect(readme).toContain("scripts/source-extract.ts");
@@ -2236,7 +2241,7 @@ describe("muse-design upgrade — prompt craft and generated-output curation", (
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.8.0");
+    expect(skill).toContain("version: 2.9.0");
     for (const required of [
       "### Prompt craft and generated-output curation (`prompt-craft.ts`)",
       "templates/prompt-library.md",
@@ -2566,7 +2571,7 @@ describe("muse-design upgrade — logo geometry checks and preview sheets", () =
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.8.0");
+    expect(skill).toContain("version: 2.9.0");
     for (const required of [
       "### Logo geometry checks and preview sheets (`logo-geometry.ts`)",
       "templates/logo-book.md",
@@ -3135,7 +3140,7 @@ describe("muse-design upgrade — slide plans, motion timing, and presentation f
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.8.0");
+    expect(skill).toContain("version: 2.9.0");
     for (const required of [
       "### Slide plans and motion timing (`slides`, `story`)",
       "templates/deck-plan.md",
@@ -3169,5 +3174,485 @@ describe("muse-design upgrade — slide plans, motion timing, and presentation f
 
     expect(auditDesignCoverage().ok).toBe(true);
     expect(supportReferencesFor("muse-design")).toHaveLength(6);
+  });
+});
+
+const MEDIA_BRIEF_SCRIPT_PATH = path.join(DESIGN_DIR, "scripts/media-brief.ts");
+const MEDIA_GENERATION_TEMPLATE_PATH = path.join(DESIGN_TEMPLATES, "media-generation.md");
+
+interface MediaBriefFixture {
+  title: string;
+  kind: "image" | "video";
+  brief: {
+    use: string;
+    audience: string;
+    claim: string;
+    realCopy: string;
+    format: {
+      aspect: string;
+      width: number;
+      height: number;
+      durationSeconds?: number;
+      fps?: number;
+      placement: string;
+      safeZones?: string;
+    };
+    mustShow?: string;
+    mustAvoid?: string;
+    brandTokens?: string;
+    licence: string;
+    disclosure: string;
+    durationReason?: string;
+    shortFormReason?: string;
+  };
+  prompt: {
+    context: string;
+    task: string;
+    format: string;
+    tone: string;
+    constraints: string;
+    negative: string;
+  };
+  references?: Array<{ name: string; use: string; rights: string }>;
+  assetLog?: Array<{
+    asset: string;
+    tool: string;
+    model: string;
+    promptRef: string;
+    seed: string | number;
+    date: string;
+    licence: string;
+    output: string;
+  }>;
+  checks?: Record<string, string>;
+}
+
+function makeMediaBrief(
+  overrides: Partial<MediaBriefFixture> & { checks?: Record<string, string> } = {},
+): MediaBriefFixture {
+  return {
+    title: "Queue hero image",
+    kind: "image",
+    brief: {
+      use: "Homepage hero art beside the real headline",
+      audience: "Support operations leads on desktop and mobile",
+      claim: "Every queued ticket lands in one calm shared view",
+      realCopy: "Every queued ticket, one shared view.",
+      format: {
+        aspect: "16:9",
+        width: 1600,
+        height: 900,
+        placement: "Homepage hero, right column",
+        safeZones: "Keep left 40% clear for headline overlay",
+      },
+      mustShow: "Calm queue cards and one highlighted resolved ticket",
+      mustAvoid: "Generic blobs, gradients, isometric filler, invented logos",
+      brandTokens: "Project tokens: neutral surface, one accent, licensed display type",
+      licence: "Project-owned generated output; tool terms reviewed for commercial use",
+      disclosure: "Captioned as illustrative product art in launch notes",
+    },
+    prompt: {
+      context: "Queue management product for support operations leads",
+      task: "Editorial product illustration of tickets resolving in one calm shared view",
+      format: "16:9 still, left 40% negative space",
+      tone: "Calm, precise, human, not futuristic hype",
+      constraints:
+        "No third-party brands, logos, characters, likeness, or artist styles; use approved palette; overlay copy in the editor",
+      negative:
+        "No text, no watermarks, no extra limbs, no glowing orbs, no isometric cubes, no invented interface chrome",
+    },
+    references: [
+      { name: "Owned product screenshot pack", use: "Layout and tone reference", rights: "Owned by project" },
+    ],
+    assetLog: [
+      {
+        asset: "queue-hero-01",
+        tool: "Approved image tool",
+        model: "model-version-1",
+        promptRef: "prompts/queue-hero-v3.txt",
+        seed: 4821,
+        date: "2026-12-26",
+        licence: "Project-owned output; terms reviewed",
+        output: "assets/queue-hero-01.png",
+      },
+    ],
+    checks: {
+      relevance: "PASS",
+      textOverlay: "PASS",
+      contrast: "PASS",
+      safeZones: "PASS",
+      resolution: "PASS",
+      artefacts: "PASS",
+      provenance: "PASS",
+      likenessConsent: "N/A",
+      disclosure: "PASS",
+      humanReview: "PASS",
+    },
+    ...overrides,
+  };
+}
+
+function makeVideoBrief(overrides: Partial<MediaBriefFixture> = {}): MediaBriefFixture {
+  const base = makeMediaBrief(overrides);
+  return {
+    ...base,
+    title: "Queue launch cut",
+    kind: "video",
+    brief: {
+      ...base.brief,
+      format: {
+        ...base.brief.format,
+        durationSeconds: 20,
+        fps: 30,
+        safeZones: "Keep captions clear of platform bottom overlay",
+      },
+    },
+    prompt: {
+      ...base.prompt,
+      task: "20s product motion sequence: queue folds into one card and resolves in place",
+    },
+    checks: {
+      ...base.checks,
+      audioRights: "PASS",
+      captions: "PASS",
+    },
+  };
+}
+
+function mediaStatus(brief: MediaBriefFixture, id: string): string | undefined {
+  return checkMediaBrief(brief, "brief.json").checks.find((check) => check.id === id)?.status;
+}
+
+describe("muse-design upgrade — image and video generation rules and media brief gate", () => {
+  test("passes a complete image brief and reports the tool boundary as NOT RUN", () => {
+    const result = checkMediaBrief(makeMediaBrief(), "brief.json");
+    expect(result.verdict).toBe("PASS");
+    expect(result.kind).toBe("image");
+    expect(result.title).toBe("Queue hero image");
+    expect(mediaStatus(makeMediaBrief(), "tool-boundary")).toBe("NOT RUN");
+    expect(result.toolBoundary).toContain("No media was generated");
+    expect(result.warnings).toEqual([]);
+    expect(mediaStatus(makeMediaBrief(), "video-cap")).toBe("N/A");
+    expect(result.checks.find((check) => check.id === "check:relevance")?.status).toBe("PASS");
+    expect(result.checks.find((check) => check.id === "references")?.evidence).toContain("1 reference(s)");
+
+    const markdown = renderMediaBriefMarkdown(result);
+    expect(markdown).toContain("# Media brief check — Queue hero image");
+    expect(markdown).toContain("| Check | Status | Evidence |");
+    expect(markdown).toContain("Tool boundary (NOT RUN)");
+    expect(markdown).toContain("| Reported check: relevance | PASS |");
+  });
+
+  test("requires brief fields, valid kind, and concrete format/dimensions", () => {
+    expect(mediaStatus(makeMediaBrief({ kind: "gif" as unknown as "image" }), "kind")).toBe("FAIL");
+    const missing = makeMediaBrief();
+    delete (missing.brief as Partial<MediaBriefFixture["brief"]>).licence;
+    delete (missing.brief as Partial<MediaBriefFixture["brief"]>).disclosure;
+    const missingResult = checkMediaBrief(missing, "missing.json");
+    expect(missingResult.verdict).toBe("FAIL");
+    expect(mediaStatus(missing, "brief-fields")).toBe("FAIL");
+    expect(missingResult.checks.find((check) => check.id === "brief-fields")?.evidence).toContain(
+      "licence, disclosure",
+    );
+
+    const badFormat = makeMediaBrief();
+    badFormat.brief.format.width = 0;
+    delete badFormat.brief.format.placement;
+    const badFormatResult = checkMediaBrief(badFormat, "format.json");
+    expect(mediaStatus(badFormat, "format")).toBe("FAIL");
+    expect(badFormatResult.checks.find((check) => check.id === "format")?.evidence).toContain("width");
+    expect(badFormatResult.checks.find((check) => check.id === "format")?.evidence).toContain("placement");
+  });
+
+  test("enforces prompt anatomy, negative constraints, and imitation guardrails", () => {
+    const missingPrompt = makeMediaBrief();
+    delete (missingPrompt.prompt as Partial<MediaBriefFixture["prompt"]>).negative;
+    expect(mediaStatus(missingPrompt, "prompt-formula")).toBe("FAIL");
+    expect(mediaStatus(missingPrompt, "check:relevance")).toBe("PASS");
+
+    const imitation = makeMediaBrief();
+    imitation.prompt.task = "Hero art in the style of a famous living painter";
+    const imitationResult = checkMediaBrief(imitation, "imitation.json");
+    expect(imitationResult.verdict).toBe("FAIL");
+    expect(mediaStatus(imitation, "prompt-guardrails")).toBe("FAIL");
+    expect(imitationResult.checks.find((check) => check.id === "prompt-guardrails")?.evidence).toContain(
+      "imitation wording",
+    );
+
+    const noCue = makeMediaBrief();
+    noCue.prompt.constraints = "Use the approved palette and keep it calm";
+    const noCueResult = checkMediaBrief(noCue, "cue.json");
+    expect(mediaStatus(noCue, "prompt-guardrails")).toBe("FAIL");
+    expect(noCueResult.checks.find((check) => check.id === "prompt-guardrails")?.evidence).toContain(
+      "prohibition/ownership constraints",
+    );
+  });
+
+  test("validates reference rights and asset log provenance", () => {
+    const noRefs = checkMediaBrief(makeMediaBrief({ references: [] }), "norefs.json");
+    expect(mediaStatus(makeMediaBrief({ references: [] }), "references")).toBe("N/A");
+    expect(noRefs.verdict).toBe("PASS");
+
+    for (const rights of ["none", "unknown", "unlicensed", "N/A", "TBD", ""]) {
+      const unlicensed = makeMediaBrief({ references: [{ name: "Reference board", use: "Mood", rights }] });
+      expect({ rights, status: mediaStatus(unlicensed, "references") }).toEqual({ rights, status: "FAIL" });
+    }
+
+    const emptyLog = makeMediaBrief({ assetLog: [] });
+    expect(mediaStatus(emptyLog, "asset-log")).toBe("FAIL");
+    expect(checkMediaBrief(emptyLog, "log.json").verdict).toBe("FAIL");
+
+    const incomplete = makeMediaBrief();
+    const incompleteEntry = incomplete.assetLog?.[0];
+    if (incompleteEntry) {
+      delete (incompleteEntry as Partial<typeof incompleteEntry>).seed;
+      delete (incompleteEntry as Partial<typeof incompleteEntry>).model;
+    }
+    const incompleteResult = checkMediaBrief(incomplete, "incomplete.json");
+    expect(mediaStatus(incomplete, "asset-log")).toBe("FAIL");
+    expect(incompleteResult.checks.find((check) => check.id === "asset-log")?.evidence).toContain("model, seed");
+
+    const badDate = makeMediaBrief();
+    if (badDate.assetLog?.[0]) badDate.assetLog[0].date = "yesterday";
+    expect(mediaStatus(badDate, "asset-log")).toBe("FAIL");
+    const stringSeed = makeMediaBrief();
+    if (stringSeed.assetLog?.[0]) stringSeed.assetLog[0].seed = "N/A — non-deterministic service";
+    expect(mediaStatus(stringSeed, "asset-log")).toBe("PASS");
+  });
+
+  test("gates reported check statuses, text-overlay N/A, and video checks/cap", () => {
+    const missingCheck = makeMediaBrief();
+    delete missingCheck.checks?.artefacts;
+    expect(mediaStatus(missingCheck, "check:artefacts")).toBe("FAIL");
+    expect(checkMediaBrief(missingCheck, "missing-check.json").verdict).toBe("FAIL");
+
+    for (const key of ["relevance", "provenance", "humanReview"]) {
+      const pending = makeMediaBrief();
+      if (pending.checks) pending.checks[key] = "NOT RUN";
+      expect({ key, status: mediaStatus(pending, `check:${key}`) }).toEqual({ key, status: "FAIL" });
+    }
+
+    const failedCheck = makeMediaBrief();
+    if (failedCheck.checks) failedCheck.checks.artefacts = "FAIL";
+    const failedResult = checkMediaBrief(failedCheck, "failed.json");
+    expect(failedResult.verdict).toBe("FAIL");
+    expect(failedResult.warnings.join(" ")).toContain("FAILED");
+
+    const notRunCheck = makeMediaBrief();
+    if (notRunCheck.checks) notRunCheck.checks.contrast = "NOT RUN";
+    const notRunResult = checkMediaBrief(notRunCheck, "notrun.json");
+    expect(notRunResult.verdict).toBe("PASS");
+    expect(notRunResult.warnings.join(" ")).toContain("NOT RUN");
+
+    const overlayNA = makeMediaBrief();
+    if (overlayNA.checks) overlayNA.checks.textOverlay = "N/A";
+    expect(mediaStatus(overlayNA, "check:textOverlay")).toBe("FAIL");
+    const noCopy = makeMediaBrief();
+    noCopy.brief.realCopy = "N/A — no on-image copy";
+    if (noCopy.checks) {
+      noCopy.checks.textOverlay = "N/A";
+      noCopy.checks.contrast = "N/A";
+    }
+    expect(mediaStatus(noCopy, "check:textOverlay")).toBe("N/A");
+    expect(mediaStatus(noCopy, "check:contrast")).toBe("N/A");
+
+    const video = makeVideoBrief();
+    const videoResult = checkMediaBrief(video, "video.json");
+    expect(videoResult.verdict).toBe("PASS");
+    expect(videoResult.kind).toBe("video");
+    expect(mediaStatus(video, "check:audioRights")).toBe("PASS");
+    expect(mediaStatus(video, "check:captions")).toBe("PASS");
+    expect(mediaStatus(video, "video-cap")).toBe("PASS");
+
+    const missingVideoChecks = checkMediaBrief(
+      { ...makeVideoBrief(), checks: { ...makeMediaBrief().checks } },
+      "video-missing.json",
+    );
+    expect(mediaStatus({ ...makeVideoBrief(), checks: { ...makeMediaBrief().checks } }, "check:audioRights")).toBe(
+      "FAIL",
+    );
+    expect(mediaStatus({ ...makeVideoBrief(), checks: { ...makeMediaBrief().checks } }, "check:captions")).toBe("FAIL");
+    expect(missingVideoChecks.verdict).toBe("FAIL");
+
+    const longVideo = makeVideoBrief();
+    if (longVideo.brief.format) longVideo.brief.format.durationSeconds = 24;
+    expect(mediaStatus(longVideo, "video-cap")).toBe("PASS");
+    const overVideo = makeVideoBrief();
+    if (overVideo.brief.format) overVideo.brief.format.durationSeconds = 30;
+    expect(mediaStatus(overVideo, "video-cap")).toBe("FAIL");
+    if (overVideo.brief) overVideo.brief.durationReason = "Client asked for a 30s cut with extra proof beat.";
+    expect(mediaStatus(overVideo, "video-cap")).toBe("PASS");
+
+    const missingDuration = makeVideoBrief();
+    if (missingDuration.brief.format) delete missingDuration.brief.format.durationSeconds;
+    expect(mediaStatus(missingDuration, "format")).toBe("FAIL");
+    expect(mediaStatus(missingDuration, "video-cap")).toBe("N/A");
+  });
+
+  test("media-brief CLI validates offline, supports --json/--strict/--out, and exits cleanly on errors", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "muse-media-brief-"));
+    try {
+      const run = (args: string[]) => spawnSync("bun", [MEDIA_BRIEF_SCRIPT_PATH, ...args], { encoding: "utf8" });
+      const validPath = path.join(dir, "valid.json");
+      const failPath = path.join(dir, "fail.json");
+      const receiptPath = path.join(dir, "receipt.md");
+      fs.writeFileSync(validPath, JSON.stringify(makeMediaBrief()), "utf8");
+      fs.writeFileSync(failPath, JSON.stringify(makeMediaBrief({ assetLog: [] })), "utf8");
+
+      const help = run(["--help"]);
+      expect(help.status).toBe(0);
+      expect(help.stdout).toContain("media-brief.ts check");
+
+      const markdown = run(["check", validPath, "--out", receiptPath]);
+      expect(markdown.status).toBe(0);
+      expect(fs.readFileSync(receiptPath, "utf8")).toContain("# Media brief check — Queue hero image");
+
+      const json = run(["check", validPath, "--json"]);
+      expect(json.status).toBe(0);
+      const parsed = JSON.parse(json.stdout) as {
+        verdict: string;
+        checks: Array<{ id: string; status: string }>;
+        checksCount?: number;
+      };
+      expect(parsed.verdict).toBe("PASS");
+      expect(parsed.checks.find((check) => check.id === "tool-boundary")?.status).toBe("NOT RUN");
+
+      const strict = run(["check", validPath, "--strict"]);
+      expect(strict.status).toBe(1);
+      expect(strict.stdout).toContain("Verdict: PASS");
+
+      const failed = run(["check", failPath]);
+      expect(failed.status).toBe(1);
+      expect(failed.stdout).toContain("Verdict: FAIL");
+
+      const badJsonPath = path.join(dir, "bad.json");
+      fs.writeFileSync(badJsonPath, "{not json", "utf8");
+      const bad = run(["check", badJsonPath]);
+      expect(bad.status).toBe(1);
+      expect(bad.stderr).toContain("Invalid JSON");
+
+      const arrayPath = path.join(dir, "array.json");
+      fs.writeFileSync(arrayPath, "[]", "utf8");
+      const array = run(["check", arrayPath]);
+      expect(array.status).toBe(1);
+      expect(array.stderr).toContain("must be a JSON object");
+
+      expect(run(["check", path.join(dir, "missing.json")]).status).toBe(1);
+      expect(run(["check"]).status).toBe(1);
+      expect(run(["unknown", validPath]).status).toBe(1);
+
+      const source = fs.readFileSync(MEDIA_BRIEF_SCRIPT_PATH, "utf8");
+      const imports = [...source.matchAll(/^import .* from "([^"]+)";$/gm)].map((match) => match[1]).sort();
+      expect(imports).toEqual(["node:fs", "node:path", "node:util"]);
+      for (const forbidden of [
+        "node:http",
+        "node:https",
+        "node:child_process",
+        "fetch(",
+        "Bun.spawn",
+        "spawnSync",
+        "execSync",
+        "execFile",
+        "XMLHttpRequest",
+        "WebSocket",
+      ]) {
+        expect(source).not.toContain(forbidden);
+      }
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("media rules are wired through template, refs, skill, and README without changing surface counts", () => {
+    const template = fs.readFileSync(MEDIA_GENERATION_TEMPLATE_PATH, "utf8");
+    for (const required of [
+      "## 1. Brief before generation",
+      "## 2. Relevance and concept gate",
+      "## 3. Image generation rules",
+      "## 4. Video generation rules",
+      "## 5. Provenance, rights, and disclosure",
+      "## 6. Review, curation, and checks",
+      "## 7. Honesty checklist",
+      "living artist's style",
+      "third-party brand",
+      "likeness",
+      "consent",
+      "disclosure",
+      "assetLog",
+      "Text and logos",
+      "15–25s",
+      "NOT RUN",
+      "PASS / FAIL / NOT RUN / N/A",
+      "six fields",
+    ]) {
+      expect({ required, present: template.includes(required) }).toEqual({ required, present: true });
+    }
+
+    const graphics = fs.readFileSync(path.join(DESIGN_REFS, "graphics.md"), "utf8");
+    for (const required of [
+      "templates/media-generation.md",
+      "scripts/media-brief.ts check",
+      "living-artist styles",
+      "asset log",
+      "disclosure",
+      "human review",
+      "NOT RUN",
+    ]) {
+      expect({ required, present: graphics.toLowerCase().includes(required.toLowerCase()) }).toEqual({
+        required,
+        present: true,
+      });
+    }
+
+    const story = fs.readFileSync(path.join(DESIGN_REFS, "story.md"), "utf8");
+    expect(story.split("\n").length).toBeLessThanOrEqual(151);
+    for (const required of [
+      "templates/media-generation.md",
+      "scripts/media-brief.ts check",
+      "no living-artist styles",
+      "asset log",
+      "disclosure",
+      "human frame/ear review",
+      "media brief/asset log",
+    ]) {
+      expect({ required, present: story.toLowerCase().includes(required.toLowerCase()) }).toEqual({
+        required,
+        present: true,
+      });
+    }
+
+    const skill = fs.readFileSync(SKILL_PATH, "utf8");
+    expect(skill).toContain("version: 2.9.0");
+    for (const required of [
+      "### Image and video generation rules (`media-generation.md`, `media-brief.ts`)",
+      "templates/media-generation.md",
+      "scripts/media-brief.ts check",
+      "living-artist",
+      "asset log",
+      "NOT RUN",
+      "media-brief.ts",
+    ]) {
+      expect({ required, present: skill.includes(required) }).toEqual({ required, present: true });
+    }
+    expect(modeRows(skill)).toHaveLength(18);
+    expect(getSkills()).toHaveLength(46);
+    const description = getSkills().find((entry) => entry.name === "muse-design")?.description ?? "";
+    expect(description.length).toBeLessThanOrEqual(1024);
+
+    const readme = fs.readFileSync(path.join(DESIGN_DIR, "README.md"), "utf8");
+    for (const required of [
+      "## Image and video generation rules",
+      "templates/media-generation.md",
+      "scripts/media-brief.ts",
+      "never generates media, inspects pixels, listens to audio, or clears rights",
+      "asset log",
+      "disclosure",
+    ]) {
+      expect({ required, present: readme.includes(required) }).toEqual({ required, present: true });
+    }
+
+    expect(auditDesignCoverage().ok).toBe(true);
+    expect(supportReferencesFor("muse-design")).toHaveLength(6);
+    expect(MEDIA_CHECK_KEYS).toHaveLength(10);
   });
 });
