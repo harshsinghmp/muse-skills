@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-26T14:26:40.773Z",
-  "head": "dd8c465d075ed70713e00cb7f3090a485199ec67",
+  "updatedAt": "2026-12-26T14:35:26.794Z",
+  "head": "1830190d6f41b9a3c7a465607d394b2f2e4a51c0",
   "watermark": {
-    "point": 404,
-    "commit": "dd8c465d075ed70713e00cb7f3090a485199ec67",
-    "date": "2026-12-26T14:26:40.774Z",
+    "point": 407,
+    "commit": "1830190d6f41b9a3c7a465607d394b2f2e4a51c0",
+    "date": "2026-12-26T14:35:26.795Z",
     "releaseTag": "v10.4.2"
   },
   "agentWatermark": {
@@ -18886,6 +18886,126 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-26T14:26:35.530Z"
+    },
+    {
+      "id": "DP-0405",
+      "point": 405,
+      "commit": "617a6e398c98f2b5fb1c6f60d3846cc72a1691dc",
+      "shortCommit": "617a6e3",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #688 from harshsinghmp/docs/post-design-scroll-motion-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T14:35:21.533Z"
+    },
+    {
+      "id": "DP-0406",
+      "point": 406,
+      "commit": "557c064eca84f010217fe5d6525570344068338b",
+      "shortCommit": "557c064",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "content",
+      "summary": "carry media generation rules into video, UGC, and thumbnail prompts",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "llms.txt",
+        "skills.json",
+        "skills/agency-delivery/muse-content/README.md",
+        "skills/agency-delivery/muse-content/SKILL.md",
+        "skills/agency-delivery/muse-content/references/thumbnails.md",
+        "skills/agency-delivery/muse-content/references/ugc.md",
+        "skills/agency-delivery/muse-content/references/video.md",
+        "skills/agency-delivery/muse-content/scripts/ugc-generator.ts",
+        "skills/agency-delivery/muse-design/templates/prompt-library.md",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/content-media-rules.test.ts",
+        "tests/simulation-workflows.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"carry media\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"media generation\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"carry media\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T14:35:21.534Z"
+    },
+    {
+      "id": "DP-0407",
+      "point": 407,
+      "commit": "1830190d6f41b9a3c7a465607d394b2f2e4a51c0",
+      "shortCommit": "1830190",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #689 from harshsinghmp/feat/muse-content-media-rules",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T14:35:21.534Z"
     }
   ]
 }
