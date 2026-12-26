@@ -124,16 +124,25 @@ export interface MediaViolation {
   recommendation: string;
 }
 
+export interface MediaAdvisory {
+  file: string;
+  type: "responsive-srcset" | "lazy-priority" | "viewport-unit" | "fixed-height";
+  detail: string;
+  recommendation: string;
+}
+
 export interface MediaAuditReport {
   totalAssetsScanned: number;
   totalCodeFilesScanned: number;
   violations: MediaViolation[];
+  advisories: MediaAdvisory[];
 }
 
 export function auditMediaWeights(targetPath = process.cwd()): MediaAuditReport {
   let totalAssets = 0;
   let totalCodeFiles = 0;
   const violations: MediaViolation[] = [];
+  const advisories: MediaAdvisory[] = [];
 
   function walk(current: string) {
     if (!fs.existsSync(current)) return;
@@ -191,7 +200,45 @@ export function auditMediaWeights(targetPath = process.cwd()): MediaAuditReport 
                 "Specify width and height attributes or CSS aspect-ratio container to prevent CLS layout shift.",
             });
           }
+          if (!/\bsrcset\s*=/i.test(attrs) || !/\bsizes\s*=/i.test(attrs)) {
+            advisories.push({
+              file: path.relative(process.cwd(), current),
+              type: "responsive-srcset",
+              detail: `<img> tag lacks responsive srcset/sizes (2027 advisory)`,
+              recommendation:
+                "Add srcset and sizes where multiple renditions help; verify at 320/390/1440 widths and keep explicit dimensions or aspect-ratio.",
+            });
+          }
+          if (!/\bloading\s*=\s*['"]lazy['"]/i.test(attrs) && !/\bfetchpriority\s*=\s*['"]high['"]/i.test(attrs)) {
+            advisories.push({
+              file: path.relative(process.cwd(), current),
+              type: "lazy-priority",
+              detail: `<img> tag has neither loading="lazy" nor fetchpriority="high" (2027 advisory)`,
+              recommendation:
+                "Lazy-load below-fold media and prioritize the above-fold/LCP image; never lazy-load the LCP hero.",
+            });
+          }
           match = imgRegex.exec(content);
+        }
+
+        // 3. Advisory modern-CSS viewport and fixed-height hints (never hard failures)
+        if (/\b100vh\b/.test(content)) {
+          advisories.push({
+            file: path.relative(process.cwd(), current),
+            type: "viewport-unit",
+            detail: "Uses 100vh (assumes static mobile viewport height)",
+            recommendation:
+              "Use dvh for dynamic app shells, svh for stable small viewport, and env(safe-area-inset-*) where chrome/notches intrude; avoid viewport units as sole text sizing.",
+          });
+        }
+        if (/\b(?:h-screen|height\s*:\s*100vh)\b/.test(content)) {
+          advisories.push({
+            file: path.relative(process.cwd(), current),
+            type: "fixed-height",
+            detail: "Fixed full-viewport height can clip content when browser chrome expands",
+            recommendation:
+              "Use min-block-size with dvh/svh or intrinsic aspect-ratio/min-height for content-bearing sections.",
+          });
         }
       }
     }
@@ -203,6 +250,7 @@ export function auditMediaWeights(targetPath = process.cwd()): MediaAuditReport 
     totalAssetsScanned: totalAssets,
     totalCodeFilesScanned: totalCodeFiles,
     violations,
+    advisories,
   };
 }
 
@@ -297,13 +345,16 @@ if (import.meta.main) {
     } else {
       console.log(`\n⚡ Media Weight & CLS Budget Audit: ${target}`);
       console.log(`  Scanned Assets: ${report.totalAssetsScanned} | Code Files: ${report.totalCodeFilesScanned}`);
-      console.log(`  Violations: ${report.violations.length}`);
+      console.log(`  Violations: ${report.violations.length} | 2027 Advisories: ${report.advisories.length}`);
       if (report.violations.length === 0) {
         console.log(`  ✅ All media assets meet 250kB weight budget and CLS layout rules.`);
       } else {
         for (const v of report.violations) {
           console.log(`    - ⚠️  [${v.type}] ${v.file}: ${v.detail} (Fix: ${v.recommendation})`);
         }
+      }
+      for (const a of report.advisories) {
+        console.log(`    - ℹ️  [${a.type}] ${a.file}: ${a.detail} (Hint: ${a.recommendation})`);
       }
     }
   } else if (args.includes("--audit-a11y")) {

@@ -4,7 +4,7 @@
 > **Direct Triggers**: "design canvas", "canvas relay", "live component preview", "component preview pipe", "oklch visualizer", "mermaid export", "visual sandbox", "token-gated canvas", "stream visual artifact"  
 > **Core Directives**: CNV-001 through CNV-004  
 
-The `canvas` mode bridges generative AI coding and visual design fidelity. It streams live UI components, interactive OKLCH design token palettes, and Mermaid architectural diagrams into a CSP-isolated visual canvas sandbox, providing instant client previews without manual deployment cycles. It enforces modern web design standards: **390px** mobile and **1280px** desktop baselines, dynamic viewport units (`dvh`/`dvw`), container queries, and fluid typography with zero static pixel fonts.
+The `canvas` mode bridges generative AI coding and visual design fidelity. It streams live UI components, interactive OKLCH design token palettes, and Mermaid architectural diagrams into a CSP-isolated visual canvas sandbox, providing instant client previews without manual deployment cycles. It enforces the 2027 web standard: **1440×900 desktop reference**, **390 mobile**, **320 reflow**, **1280 compact-laptop**, optional **1024 tablet**, mobile-first fluid/intrinsic CSS, container queries, `clamp()` type/spacing, responsive media, WCAG 2.2 AA, and honest preview-vs-real-device QA.
 
 ---
 
@@ -15,12 +15,12 @@ flowchart TD
     Asset["Design Component / OKLCH Tokens / Mermaid MMD"] --> Relay["canvas-relay CLI Engine"]
     
     Relay --> Pipe["CNV-001: Live Component Preview Pipe"]
-    Pipe --> Viewports["Responsive Viewports: 390px mobile / 1024px optional tablet / 1280px desktop baseline"]
-    Pipe --> Fluid["Modern Fluid CSS: Zero-Px Fonts, dvh/dvw, Container Queries, Logical Properties"]
+    Pipe --> Viewports["Responsive Viewports: 1440x900 desktop ref / 390 mobile / optional 1024 tablet / 1280 compact test"]
+    Pipe --> Fluid["Modern Fluid CSS: clamp() tokens, dvh/svh/dvw, Container Queries, Safe Areas, Logical Properties"]
     Pipe --> Runtime["UnoCSS / Tailwind JIT Runtime Injection"]
     
     Relay --> Palette["CNV-002: Dynamic OKLCH Palette Visualizer"]
-    Palette --> Contrast["WCAG AA / AAA Mathematical Contrast Gate"]
+    Palette --> Contrast["WCAG 2.2 AA / AAA Mathematical Contrast Gate"]
     Palette --> Tokens["CSS Custom Properties Emission (:root)"]
     
     Relay --> Exporter["CNV-003: Interactive Mermaid Graph Exporter"]
@@ -36,31 +36,28 @@ flowchart TD
 
 ### CNV-001: Live Component Preview Pipe & Modern Fluid Architecture
 
-Eliminate blind code generation and fragile fixed-pixel styling. `canvas-relay` instantly renders generated UI components into a modern responsive preview harness:
+Eliminate blind code generation and fragile fixed-pixel styling. `canvas-relay` renders generated UI components into a modern responsive preview harness:
 
-1. **Multi-Viewport Real-Time Simulation (Shared Baselines)**:
-   - Generates isolated viewports for **Mobile** (`390px`), optional **Tablet** (`1024px`), and **Desktop** (`1280px` baseline aligned with the rest of the skill).
-   - Simulates component behavior across mobile, tablet, desktop, and wider screens when the brief calls for them.
-2. **Modern Fluid CSS Guidelines (>80% Browser Support, Baseline 2023/2024)**:
-   - **Zero-Pixel Typography Mandate**: Never use hardcoded static `px` font sizes (`font-size: 16px`, etc.). All typography scales dynamically using `clamp()` calculations with `rem` and dynamic viewport units (`dvw` or `cqw`):
+1. **Multi-Viewport Preview Simulation (2027 Baselines)**:
+   - Generates isolated preview frames for **Mobile** (`390px`), optional **Tablet** (`1024px`), **Desktop** (`1440px` reference), and **fluid** (`100%` responsive).
+   - Preview simulation is a convenience, not real-device QA. Required QA views are 1440/390/320/768/1280/1920; run the full test matrix 320/360/390/430/480/640/768/900/1024/1280/1440/1920/2560/3440 where layout, content, media, or interactions change. Test widths are not forced breakpoints; breakpoints are content-driven.
+   - `1280` is the compact-laptop test, not the desktop reference; desktop is a starting reference, not a max content width.
+2. **Modern Fluid CSS Guidelines (2027 Standard)**:
+   - **Fluid Typography**: never hardcode static `px` font sizes. Scale with `clamp()` using `rem`/`em` plus appropriate `dvw`/`cqw`, never viewport units alone:
      - Fluid Base Text: `clamp(1rem, 0.95rem + 0.25dvw, 1.125rem)` (16px to 18px smoothly)
      - Fluid Heading 1: `clamp(2rem, 1.3rem + 3dvw, 3.25rem)` (32px to 52px)
      - Fluid Heading 2: `clamp(1.5rem, 1.1rem + 1.8dvw, 2.25rem)` (24px to 36px)
      - Fluid Heading 3: `clamp(1.25rem, 1rem + 1dvw, 1.75rem)` (20px to 28px)
      - Fluid Small / Caption: `clamp(0.75rem, 0.7rem + 0.2dvw, 0.875rem)` (12px to 14px)
-     - Proportional unitless line heights: `1.15` for display headings, `1.5` to `1.65` for readable body copy.
-   - **Dynamic Viewport Units (`dvh` & `dvw`)**: Replaces legacy `100vh` with `100dvh` (Dynamic Viewport Height) across preview viewports. Solves mobile address bar jumps on iOS Safari and Android Chrome with >92% global browser support.
-   - **Container Queries & Units (`cqi` / `cqw`)**: Employs `container-type: inline-size` for true modular component-driven responsiveness, allowing components to adapt to their surrounding slot rather than the global window frame.
-   - **Logical Properties**: Mandates logical box model properties for universal adaptability:
-     - `inline-size` and `max-inline-size` (instead of `width` / `max-width`)
-     - `min-block-size` and `block-size` (instead of `min-height` / `height`)
-     - `padding-inline` and `padding-block` (instead of `padding-left/right`, `padding-top/bottom`)
-     - `margin-inline: auto` (instead of `margin: 0 auto`)
-   - **Pixel Dimension Prohibition**: Prohibits static `px` values for paddings, margins, gaps, widths, or radii. Allowed exceptions: hairline 1px borders (`border: 1px solid ...`) and sub-pixel box-shadow offsets.
+   - **Fluid spacing/dimensions**: use `clamp()` tokens for spacing, padding, gaps, radii, and component measures; avoid one-off values and layouts that depend on fixed lines/characters.
+   - **Dynamic Viewport Units & Safe Areas**: prefer `100dvh` for dynamic full-height shells, `svh` for stable small viewport, `lvh` only when semantically correct, and `dvw` only where viewport-relative width is genuinely appropriate. Account for browser chrome/notches with `env(safe-area-inset-*)`; never assume `100vh` is the currently visible mobile viewport.
+   - **Container Queries & Intrinsic Layout**: use `container-type: inline-size` and `@container` for component-level adaptation; prefer CSS Grid/Flexbox with `minmax()`, `min()`, `max()`, `fit-content()`, `auto-fit`/`auto-fill` over absolute positioning; use `@media` for viewport-level changes.
+   - **Logical Properties & Media**: prefer `inline-size`/`max-inline-size` (mobile preview frame `max-inline-size: 390px`), `min-block-size`, logical padding/margin; responsive images use `srcset`/`sizes` where appropriate, `aspect-ratio`, `object-fit`/`object-position`, explicit dimensions, lazy below-fold and prioritized above-fold/LCP.
+   - **Fixed Pixel Exceptions**: fixed px is allowed with a documented reason only for hairlines (1px borders), icon strokes/optical alignment, small controlled shadows/decorative details, minimum technical control/embedded dimensions, or exact external integration/asset specs. Do not mechanically replace every `px`; do not prohibit documented exceptions. Flag unnecessary fixed widths/heights, fixed typography that should be fluid, unjustified breakpoints, viewport-unit misuse, shrunk-desktop mobile, overflow/clipping, unstable viewport height, and missing container queries.
 3. **PostMessage Hot-Swap Bridge**:
    - Implements a bi-directional event listener (`type: 'CANVAS_UPDATE'`) allowing real-time hot-reloading of inner HTML without destroying iframe state or reloading network bundles.
 4. **Runtime Utility Injection**:
-   - Dynamically injects UnoCSS runtime for instant Tailwind v4 class evaluation without requiring local build compilation.
+   - Dynamically injects UnoCSS runtime for instant utility class evaluation without requiring local build compilation.
 
 ---
 
@@ -70,9 +67,9 @@ Perceptually uniform color is standard in modern design systems:
 
 1. **Mathematical Contrast Verification**:
    - Evaluates lightness ($L$) and relative luminance contrast against light ($L \approx 0.98$) and dark ($L \approx 0.12$) canvas surfaces.
-   - Enforces WCAG compliance: **AA** ($\ge 4.5:1$) and **AAA** ($\ge 7.0:1$) for all text and interactive accent tokens.
+   - Enforces **WCAG 2.2 AA** contrast: **AA** ($\ge 4.5:1$) and **AAA** ($\ge 7.0:1$) for all text and interactive accent tokens; report measured pairs and never rely on colour alone.
 2. **Instant Design Token Export**:
-   - Generates production-ready CSS custom properties block (`:root { --color-primary: oklch(...); }`) compatible with Tailwind/UnoCSS configurations.
+   - Generates production-ready CSS custom properties block (`:root { --color-primary: oklch(...); }`) compatible with utility/token systems.
    - Supports modern CSS `color-mix(in oklch, ...)` tokens for surface alpha and dynamic contrast fences.
 
 ---
@@ -103,14 +100,14 @@ Rendering dynamic HTML poses security and data leakage risks:
 ## 🛠️ CLI Usage & Practical Workflows
 
 ```bash
-# 1. Generate live responsive preview for a component (desktop defaults to 1280px baseline)
+# 1. Generate live responsive preview for a component (desktop defaults to 1440px reference)
 bun skills/agency-delivery/muse-design/scripts/canvas-relay.ts \
   --preview-component \
   --input hero-section.html \
   --viewport desktop \
   --output preview.html
 
-# 2. Audit an OKLCH color palette for WCAG contrast compliance
+# 2. Audit an OKLCH color palette for WCAG 2.2 contrast compliance
 bun skills/agency-delivery/muse-design/scripts/canvas-relay.ts \
   --audit-palette \
   --input palette.json
@@ -132,18 +129,22 @@ bun skills/agency-delivery/muse-design/scripts/canvas-relay.ts \
 ## 📊 Quality Verification Checklist
 
 Before presenting any visual canvas artifact to a client:
-- [ ] Responsive viewport preview verified at 390px mobile and 1280px desktop baseline, plus optional 1024px tablet when relevant (CNV-001).
-- [ ] Typography adheres to zero-pixel mandate, using fluid `clamp()` calculations with `rem` and dynamic viewport units (CNV-001).
-- [ ] Dynamic viewport units (`100dvh` / `dvw`) and logical properties applied; no static pixel layouts (CNV-001).
-- [ ] OKLCH color palette meets minimum WCAG AA contrast on both light and dark backgrounds (CNV-002).
-- [ ] Mermaid diagrams pass syntax validation with quoted labels and valid headers (CNV-003).
+- [ ] Responsive preview checked at 1440×900 desktop reference, 390 mobile, 320 reflow, 1280 compact-laptop, plus optional 1024 tablet and required 1440/390/320/768/1280/1920 QA views; full matrix where relevant (CNV-001).
+- [ ] Typography uses fluid `clamp()` with `rem`/`em` and appropriate viewport/container units; no static px type and no viewport-only text sizing (CNV-001).
+- [ ] Dynamic viewport units (`100dvh`/`svh`/`dvw`), safe-area insets, logical properties, Grid/Flexbox/intrinsic sizing, and container queries applied; fixed px only with documented exception (CNV-001).
+- [ ] Responsive media uses `srcset`/`sizes` where appropriate, `aspect-ratio`, `object-fit/position`, explicit dimensions, lazy below-fold/priority above-fold; no distortion or overflow (CNV-001).
+- [ ] OKLCH color palette meets minimum WCAG 2.2 AA contrast on both light and dark backgrounds; target ≥24×24 CSS px where exceptions do not apply (~44–48px preferred), 200% zoom and reduced motion respected (CNV-002).
+- [ ] Mermaid diagrams pass syntax validation with quoted labels and valid headers; standalone viewer uses fluid CSS/`100dvh` (CNV-003).
 - [ ] CSP meta header verified and zero credential tokens exposed in DOM (CNV-004).
+- [ ] Checks use `PASS / FAIL / NOT RUN / N/A` with evidence labels; preview simulation is not reported as real-device testing and unrun browser/CWV checks stay `NOT RUN`.
 
 ## Support refs
 
 Load only the linked sections:
 
+- `web-standards-2027.md` §1 Applicability/N/A, §2 Viewports, §3 Layout, §4 Fluid sizing, §5 Viewport/safe areas, §6 Media, §7 Fixed-value flags, §8 Accessibility, §9 Performance, §10 QA/evidence
+- `design-critic-2027.md` §5 Findings, §6 Labels, §7 Responsive checks
 - `visual-foundations.md` §2 Colour, §4 Spacing, §5 Layout, §6 Elevation/effects/motion
 - `interface-patterns.md` §1 States, §6 Mobile, §9 Measurements
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
-- `templates/state-matrix.md` for preview component states and widths
+- `templates/state-matrix.md` for preview component states and widths; `templates/responsive-qa-checklist.md` for real-browser QA

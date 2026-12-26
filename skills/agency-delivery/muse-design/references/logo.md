@@ -1,5 +1,9 @@
 # logo — Logo design: brief → concept territories → refinement → variants and usage rules.
 
+## Applicability
+
+Logo/identity assets are non-web artifacts: mark the page-viewport matrix and web Core Web Vitals `N/A` with the reason, and apply relevant WCAG 2.2 AA contrast and legibility at small sizes, alt-text/aria guidance, and export-safe-area checks. When the mark is delivered as a responsive web asset (favicon/manifest/header logo), apply the relevant 2027 web rules (explicit dimensions or `aspect-ratio`, responsive sources, contrast, reduced-motion-safe variants) and record checks as `PASS / FAIL / NOT RUN / N/A` with evidence labels.
+
 ## Intake
 
 - Brand personality (3–5 adjectives) and positioning
@@ -36,6 +40,8 @@ Load only the linked sections:
 - `visual-foundations.md` §2 Colour, §3 Typography, §5 Layout, §9 Styleguide checklist
 - `interface-patterns.md` §7 Icons/affordances, §9 Measurements
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
+- `web-standards-2027.md` §1 Applicability/N/A, §8 Accessibility, §10 QA/evidence
+- `design-critic-2027.md` §5 Findings, §6 Labels
 
 ## Sources
 

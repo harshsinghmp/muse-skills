@@ -1,5 +1,9 @@
 # socials — Social design system: profile kit, post templates per format, grid rhythm.
 
+## Applicability
+
+Fixed-dimension social assets are non-web artifacts: mark page-viewport matrix and web Core Web Vitals `N/A` with a reason (export ratio/dimensions), and apply only relevant WCAG 2.2 AA contrast/legibility, alt-text, safe-zone, and motion-safety checks. If an asset is delivered as a responsive web embed/page, apply the 2027 web standard and required views; record `PASS / FAIL / NOT RUN / N/A` with evidence labels and never pass simulated previews as real-device QA.
+
 ## Intake
 
 - Platforms and the formats used on each (feed, story, cover, video thumb)
@@ -43,6 +47,8 @@ Load only the linked sections:
 - `visual-foundations.md` §2 Colour, §3 Typography, §5 Layout, §7 Copy-first, §8 Imagery
 - `interface-patterns.md` §6 Mobile, §9 Measurements
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
+- `web-standards-2027.md` §1 Applicability/N/A, §8 Accessibility, §10 QA/evidence
+- `design-critic-2027.md` §5 Findings, §6 Labels
 
 ## Sources
 

@@ -10,7 +10,14 @@
  */
 export const SUPPORT_REFERENCES: Record<string, string[]> = {
   "muse-clean-system-cache": ["candidate-catalog.md"],
-  "muse-design": ["visual-foundations.md", "interface-patterns.md", "evidence-protocol.md", "decision-adoption.md"],
+  "muse-design": [
+    "visual-foundations.md",
+    "interface-patterns.md",
+    "evidence-protocol.md",
+    "decision-adoption.md",
+    "web-standards-2027.md",
+    "design-critic-2027.md",
+  ],
   "muse-obliterate": ["pacman-orphans.md"],
 };
 

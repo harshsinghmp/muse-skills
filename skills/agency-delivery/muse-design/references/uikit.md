@@ -1,5 +1,26 @@
 # uikit — Component libraries, headless primitives, Starwind UI / Tailwind kits, and design taste stitching.
 
+## Critical rules
+
+- Apply the 2027 web standard to every component kit: mobile-first, **1440×900
+  desktop reference**, **390 mobile**, **320 reflow**, **1280 compact test**,
+  optional **1024 tablet**, required QA views **1440/390/320/768/1280/1920**
+  plus full matrix where relevant. Test widths are not forced breakpoints.
+- Build with CSS Grid/Flexbox/intrinsic sizing (`minmax()`, `min()`, `max()`,
+  `fit-content()`, `auto-fit`/`auto-fill`), `@container`/`container-type` for
+  component adaptation, fluid `clamp()` type/spacing tokens (`rem`/`em`),
+  responsive `srcset`/`sizes`, `aspect-ratio`, and dynamic viewport units/safe
+  areas. Avoid fixed px except documented exceptions; mobile is intentional.
+- Default to WCAG 2.2 AA: semantic roles/names, keyboard path, `:focus-visible`,
+  labels/errors, 4.5:1 body / 3:1 large and control contrast, reduced motion,
+  200% zoom, 320 reflow. Targets ≥24×24 CSS px where exceptions do not apply
+  (~44–48px preferred; keep 44×44px touch ergonomics). Performance p75 targets:
+  LCP ≤2.5s, INP ≤200ms, CLS ≤0.1; reserve media dimensions and limit JS/DOM.
+- Non-web/print component kits mark the page matrix `N/A` with a reason and keep
+  only applicable contrast/legibility checks. Never claim compliance without
+  evidence; use `PASS / FAIL / NOT RUN / N/A` with evidence labels
+  `Verified / Not tested / Inferred / Blocked`.
+
 ## Intake
 
 - Brand tokens (`brand.md`, DTCG `design-tokens.json`, or style anchors)
@@ -54,9 +75,9 @@ A production-grade, accessible UI component kit architecture:
      - `loading` → accessible spinner indicator with `aria-busy="true"` and label preserved for screen readers.
      - `invalid` → destructive border, `aria-invalid="true"`, and linked `aria-describedby` error text.
 
-6. **Responsive & Ergonomic Mobile Adaptations**:
-   - Minimum 44×44px touch target on mobile viewports for all buttons and interactive controls.
-   - Modals transform into bottom-sheets on mobile (`max-w-md` dialog on desktop → sliding drawer on `< 640px`).
+6. **Responsive & Ergonomic Adaptations**:
+   - Pointer targets meet at least 24×24 CSS px where WCAG 2.2 exceptions do not apply; prefer 44×44px or larger on touch and keep dense desktop controls usable.
+   - Use container queries/intrinsic layout for component adaptation; modals become bottom-sheets on narrow containers/viewports with safe-area padding and focus return, not a fixed device breakpoint habit. Media reserves dimensions with `aspect-ratio` and uses `srcset`/`sizes` where appropriate.
 
 ## Quality gate
 
@@ -65,7 +86,10 @@ A production-grade, accessible UI component kit architecture:
 - [ ] Focus rings use `:focus-visible` exclusively — no focus outlines on mouse click, clear indicators on keyboard focus.
 - [ ] Components are headless and composable, allowing slot/child injection without DOM hacking.
 - [ ] Dark mode is supported cleanly through token inversion without manual hardcoded class overrides.
-- [ ] Touch targets meet or exceed 44×44px on mobile screens.
+- [ ] Pointer targets meet at least 24×24 CSS px where exceptions do not apply; touch ergonomics prefer 44×44px or larger.
+- [ ] Responsive/fluid: container queries or intrinsic layout where components adapt, `clamp()` type/spacing tokens, no fixed px without documented exception, mobile intentional; checked at 1440/390/320/768/1280/1920 (full matrix where relevant).
+- [ ] Accessibility/performance: 200% zoom, 320 reflow, reduced motion, accessible names/labels/errors, dialog/navigation focus return; p75 LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 or explicit `NOT RUN`.
+- [ ] Checks use `PASS / FAIL / NOT RUN / N/A` and evidence labels; non-web kits mark matrix/CWV `N/A` with reason; no simulated preview reported as real-device evidence.
 - [ ] Zero unneeded runtime dependencies; prefer native DOM APIs, clean SVG icons, and standard CSS/Tailwind utilities.
 
 ## Routing
@@ -82,4 +106,6 @@ Load only the linked sections:
 - `interface-patterns.md` §1 States, §2 Controls/forms, §4 Cards/lists/tables, §5 Feedback, §7 Icons/affordances, §9 Measurements
 - `visual-foundations.md` §2 Colour, §3 Typography, §4 Spacing, §5 Layout, §6 Elevation/effects/motion, §9 Styleguide checklist
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts, §3 Read-only boundaries, §5 Handoff gates
-- `templates/state-matrix.md` and `templates/component-doc.md` for component coverage and documentation
+- `web-standards-2027.md` §1 Applicability/N/A, §2 Viewports, §3 Layout, §4 Fluid sizing, §5 Viewport/safe areas, §6 Media, §7 Fixed-value flags, §8 Accessibility, §9 Performance/CWV, §10 QA/evidence
+- `design-critic-2027.md` §2 Scorecard, §5 Findings, §6 Labels, §7 Responsive checks
+- `templates/state-matrix.md`, `templates/component-doc.md`, `templates/responsive-qa-checklist.md`, and `templates/design-critique.md` for component coverage, QA, and review receipts

@@ -34,9 +34,8 @@ Use this when selecting type, setting a scale, or checking legibility.
 - At most two families usually: UI/body plus display/support (one family with
   deliberate weights/tracking is valid). Avoid default-only weights, untuned
   tight display tracking, and gradient-clipped second headline lines.
-- Body 16px base (desktop 18–24px), line-height ~1.5 (<=1.75), headings ~1.15
-  (<=1.25), stepped modular scale. Responsive: paragraphs ~-10% tablet / ~-25%
-  mobile; headings may shrink up to 50%; avoid orphans and clipped glyphs.
+- Body 1rem base (fluid to 1.125–1.25rem desktop), line-height ~1.5 (<=1.75), headings ~1.15
+  (<=1.25), modular scale; use `clamp()` fluid steps, avoid orphans/clipped glyphs.
 - Weight vs size: small text may need heavier weight; large display text may
   need lighter. No thin weights at small sizes. Measure 60–75ch; balance
   headings; never place text over busy imagery without a contrast backing.
@@ -47,15 +46,14 @@ Use this when selecting type, setting a scale, or checking legibility.
 
 ## 4. Spacing, grid, alignment, proximity, whitespace
 Use this when setting layout rhythm or diagnosing cramped/loose UI.
-- Base scale 4px or 8px — 2/4/8/12/16/24/32/40/48/64/96/128; no magic numbers
-  such as 11px, 13px, 17px, or 23px.
+- Base scale 4px or 8px — 2/4/8/12/16/24/32/40/48/64/96/128, fluid tokens via `clamp()`;
+  no magic numbers such as 11px, 13px, 17px, or 23px.
 - Proximity: intra-group spacing clearly smaller than inter-group (>= 2x).
   Prefer space first, then surface shift, then dividers only where space fails.
 - Align edges and shared baselines; top-align cards with different heights;
   left-align text except short centered blocks. 12-column desktop grid with a
   container max-width and consistent side padding.
-- Collapse by content breakpoints, not device-name presets. Avoid content pinned
-  to viewport edges and empty voids that add no hierarchy.
+- Collapse by content-driven breakpoints, not device presets; use Grid/Flexbox/intrinsic sizing and container queries. Avoid edge-pinned content or empty voids.
 - F-pattern scanning for dense information; Z-pattern for sparse marketing;
   size/weight can override default scan order.
 
@@ -103,8 +101,7 @@ Use this when selecting, commissioning, or reviewing imagery.
   filler cannot.
 - Reject generic blobs, lava-lamp gradients, random 3D shapes, faux isometric
   complexity, and stock emotional clichés that fit any product.
-- Specify real subject, crop, lighting direction, and composition before
-  generating/licensing; define alt text and aspect-ratio crops up front.
+- Specify real subject, crop, lighting, and composition before generating/licensing; define alt text, `srcset`/`sizes`, and `aspect-ratio` up front.
 - Imagery preserves contrast for overlay text and matches token palette
   temperature.
 
@@ -115,6 +112,4 @@ Use this when packaging a system, writing a styleguide, or using a template.
 - Layout templates are starting hypotheses, not mandatory formulas. Use one only
   when it matches actual content, audience, and goal; adapt or discard when
   copy-first evidence points elsewhere. Record what was kept/changed/why.
-- Never force a technical layout onto a non-technical vertical or a dense
-  operational screen into a marketing hero. Verify contrast pairs, step sizes,
-  minimum logo sizes, licensing notes, and state coverage before handoff.
+- Never force a technical layout onto a non-technical vertical or dense screen into a marketing hero. Verify contrast, fluid steps, logo sizes, licensing, and states; apply 2027 web rules only to web surfaces (N/A with reason otherwise).

@@ -3494,14 +3494,14 @@ window.alert('Blocking modal');`,
       expect(preview.renderedHtml).toContain("100dvh");
       expect(preview.renderedHtml).toContain("container-type: inline-size");
 
-      // Verify 1280px Shared Desktop Baseline
+      // Verify 1440px 2027 Desktop Reference
       const desktopPreview = generateComponentPreview({
         componentCode: "<h1>Header</h1>",
         viewport: "desktop",
       });
       expect(desktopPreview.viewport).toBe("desktop");
-      expect(desktopPreview.viewportWidthPx).toBe(1280);
-      expect(desktopPreview.renderedHtml).toContain("max-inline-size: 1280px");
+      expect(desktopPreview.viewportWidthPx).toBe(1440);
+      expect(desktopPreview.renderedHtml).toContain("max-inline-size: 1440px");
 
       const fluidPreview = generateComponentPreview({
         componentCode: "<main>Fluid</main>",

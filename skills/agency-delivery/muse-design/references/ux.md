@@ -53,7 +53,7 @@ Problem statement; evidence summary; assumptions and `We believe...` hypotheses;
 
 ### 2. Layout Systems & Responsive Breakpoint Strategy
 - **4px / 8px grid**: intra-component spacing <= half of inter-section spacing.
-- **Breakpoints**: mobile `<640px` single column + bottom-thumb nav; tablet `640–1024px` adaptive 2-column; desktop `1024–1440px` 12-column persistent nav; ultra-wide `>1440px` capped 60–75ch measure.
+- **Responsive strategy**: mobile-first; 1440×900 desktop ref, 390 mobile, 320 reflow, 1280 compact, optional 1024 tablet; required QA 1440/390/320/768/1280/1920 + full matrix; content-driven @media/@container, fluid clamp() tokens, Grid/Flexbox/intrinsic sizing, dynamic viewport/safe areas; test widths are not forced breakpoints.
 - **Mandatory Theme Ergonomics**: specify Light, Dark, and System (Auto) via semantic custom properties; dark mode uses lighter surface elevation, not blur shadows.
 - **Developer handoff**: define component boundaries, data-flow contracts, loading/error/empty/offline states; coordinate with `webdev:frontend` / `webdev:fullstack`.
 
@@ -75,7 +75,7 @@ Score each screen/interaction 1–5 with specific remediation:
 ### 2. Usability Testing & Research Protocols
 - Qualitative: moderated think-aloud tasks and retrospective interviews.
 - Quantitative: Task Completion Rate, Time on Task, Single Ease Question (SEQ), and **System Usability Scale (SUS >= 80 target)**.
-- Inclusive design: WCAG 2.2 AA, full keyboard operation with visible `:focus-visible`, no keyboard traps, >=44×44px targets, semantic landmarks/headings, accessible names, reduced-motion.
+- Inclusive design: WCAG 2.2 AA, full keyboard operation with visible `:focus-visible`, no keyboard traps, >=24×24 CSS px targets where exceptions do not apply (~44–48px preferred), semantic landmarks/headings, accessible names, reduced-motion, 200% zoom and 320 reflow.
 
 ## Pillar 3: Cognitive Persona Walkthroughs & Conversion Auditing
 
@@ -131,8 +131,8 @@ Within 5 seconds a tired first-time visitor must answer: What is this? Is it rel
 - [ ] AI/variable surfaces specify streaming/partial/refusal/retry/handoff states and measurement plan.
 - [ ] Onboarding choice matches complexity; no mandatory blocking tour; skip/resume present.
 - [ ] Heuristics, LIFT, Fogg, and 5-second checks scored with remediation.
-- [ ] Accessibility and responsive behavior specified at 390/1280 plus 320 reflow.
-- [ ] Receipts use `PASS / FAIL / NOT RUN / N/A`; unrun tests are `NOT RUN`.
+- [ ] Accessibility and responsive behavior specified at 1440/390/320/768/1280/1920 (full matrix where relevant), mobile-first and 200% zoom/320 reflow; web rules apply to web/interface surfaces, non-web checks marked `N/A` with reason.
+- [ ] Receipts use `PASS / FAIL / NOT RUN / N/A` plus `Verified / Not tested / Inferred / Blocked`; unrun tests are `NOT RUN`, never simulated previews as real devices.
 
 ## Routing
 
@@ -147,4 +147,4 @@ Load only the linked sections:
 
 - `interface-patterns.md` §1 States, §2 Controls/forms, §3 Navigation, §4 Cards/lists, §5 Feedback, §6 Mobile
 - `visual-foundations.md` §4 Spacing/grid, §5 Layout/hierarchy, §7 Copy-first
-- `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts, §6 Report; `decision-adoption.md` §1 Decision and stakeholder map, §2 Incentive and business-model fit, §4 Objection and evidence pack
+- `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts, §6 Report; `decision-adoption.md` §1 Decision and stakeholder map, §2 Incentive and business-model fit, §4 Objection and evidence pack; `web-standards-2027.md` §1 Applicability/N/A, §2 Viewports, §3 Layout, §4 Fluid sizing, §8 Accessibility, §10 QA/evidence; `design-critic-2027.md` §2 Scorecard, §5 Findings, §7 Responsive checks

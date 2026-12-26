@@ -79,6 +79,27 @@
       "fast": { "$value": "150ms", "$type": "duration" },
       "normal": { "$value": "200ms", "$type": "duration" },
       "slow": { "$value": "300ms", "$type": "duration" }
+    },
+    "fluid": {
+      "type": {
+        "body": { "$value": "clamp(1rem, 0.95rem + 0.25dvw, 1.125rem)", "$type": "dimension" },
+        "h3": { "$value": "clamp(1.25rem, 1rem + 1dvw, 1.75rem)", "$type": "dimension" },
+        "h2": { "$value": "clamp(1.5rem, 1.1rem + 1.8dvw, 2.25rem)", "$type": "dimension" },
+        "h1": { "$value": "clamp(2rem, 1.3rem + 3dvw, 3.25rem)", "$type": "dimension" },
+        "caption": { "$value": "clamp(0.75rem, 0.7rem + 0.2dvw, 0.875rem)", "$type": "dimension" }
+      },
+      "space": {
+        "xs": { "$value": "clamp(0.25rem, 0.2rem + 0.2dvw, 0.5rem)", "$type": "dimension" },
+        "sm": { "$value": "clamp(0.5rem, 0.4rem + 0.4dvw, 0.875rem)", "$type": "dimension" },
+        "md": { "$value": "clamp(1rem, 0.8rem + 0.8dvw, 1.5rem)", "$type": "dimension" },
+        "lg": { "$value": "clamp(1.5rem, 1.2rem + 1.5dvw, 2.5rem)", "$type": "dimension" },
+        "xl": { "$value": "clamp(2rem, 1.5rem + 2.5dvw, 4rem)", "$type": "dimension" }
+      },
+      "layout": {
+        "measure": { "$value": "65ch", "$type": "dimension" },
+        "container": { "$value": "min(100% - 2rem, 90rem)", "$type": "dimension" },
+        "radius": { "$value": "clamp(0.5rem, 0.35rem + 0.4dvw, 0.875rem)", "$type": "dimension" }
+      }
     }
   },
   "semantic": {
@@ -99,7 +120,16 @@
     },
     "spacing": {
       "component": { "$value": "{primitive.spacing.4}", "$type": "dimension" },
-      "section": { "$value": "{primitive.spacing.12}", "$type": "dimension" }
+      "section": { "$value": "{primitive.spacing.12}", "$type": "dimension" },
+      "fluid-component": { "$value": "{primitive.fluid.space.md}", "$type": "dimension" },
+      "fluid-section": { "$value": "{primitive.fluid.space.xl}", "$type": "dimension" },
+      "measure": { "$value": "{primitive.fluid.layout.measure}", "$type": "dimension" }
+    },
+    "typography": {
+      "body": { "$value": "{primitive.fluid.type.body}", "$type": "dimension" },
+      "h1": { "$value": "{primitive.fluid.type.h1}", "$type": "dimension" },
+      "h2": { "$value": "{primitive.fluid.type.h2}", "$type": "dimension" },
+      "h3": { "$value": "{primitive.fluid.type.h3}", "$type": "dimension" }
     }
   },
   "component": {
@@ -110,7 +140,9 @@
       "padding-x": { "$value": "{primitive.spacing.4}", "$type": "dimension" },
       "padding-y": { "$value": "{primitive.spacing.2}", "$type": "dimension" },
       "radius": { "$value": "{primitive.radius.md}", "$type": "dimension" },
-      "font-size": { "$value": "{primitive.fontSize.sm}", "$type": "dimension" }
+      "font-size": { "$value": "{primitive.fontSize.sm}", "$type": "dimension" },
+      "min-target": { "$value": "1.5rem", "$type": "dimension" },
+      "touch-target": { "$value": "2.75rem", "$type": "dimension" }
     },
     "input": {
       "bg": { "$value": "{semantic.color.background}", "$type": "color" },
@@ -139,5 +171,10 @@
         "border": { "$value": "{primitive.color.gray.800}", "$type": "color" }
       }
     }
+  },
+  "meta": {
+    "baseline": "2027: 1440x900 CSS px DPR 1 desktop reference; mandatory 390 mobile and 320 reflow; required QA views 1440/390/320/768/1280/1920; test widths are not mandatory breakpoints",
+    "accessibility": "WCAG 2.2 AA default: 4.5:1 body, 3:1 large/control, targets >=24x24 CSS px (~44-48 preferred), 200% zoom, 320 reflow, reduced motion",
+    "performance": "p75 LCP <=2.5s, INP <=200ms, CLS <=0.1"
   }
 }

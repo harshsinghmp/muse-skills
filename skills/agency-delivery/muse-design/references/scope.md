@@ -200,7 +200,7 @@ These are not "shadows" but they ARE how the brand creates depth. Document them.
 - Once you have at least two color tokens (e.g., `text-primary` and `surface`, `primary` and
   `surface`), run a contrast check on the key pairs.
 - Use `python ../scripts/scope/check_contrast.py --pair "#111827,#FFFFFF" --pair "#3B82F6,#FFFFFF"`
-  to get WCAG 2.1 ratios as a markdown table.
+  to get WCAG 2.2 ratios as a markdown table.
 - Thresholds to flag:
   - **AA normal text**: ≥ 4.5:1
   - **AA large text** (18pt+ or 14pt+ bold): ≥ 3:1
@@ -319,16 +319,12 @@ sidebar layout, centered single-column, split-hero, full-bleed image + offset te
 
 ### 4.3 Responsive behavior
 
-Produce three pieces (each as its own subsection in the output):
+Produce these pieces (each as its own subsection in the output):
 
-- **Breakpoints table**: Mobile / Tablet / Desktop / Wide with width ranges and key
-  layout changes per tier. If you only have desktop material, populate the table with
-  "❓ low confidence — only desktop captured" and recommend the user re-run with
-  multi-viewport browser captures (desktop, tablet, mobile).
-- **Touch targets**: WCAG asks for ≥ 44×44px on interactive elements. Measure the
-  observable primary CTAs and inputs. Flag anything below.
-- **Collapsing strategy**: per pattern (nav, grid, hero, sidebar), how it adapts. "3-up
-  grid drops to 2-up at tablet, 1-up at mobile" is the level of specificity wanted.
+- **Breakpoints table**: observed content-driven transition points and layout changes per tier — not rigid device presets. Capture/test the 2027 baseline: **1440×900 CSS px DPR 1** desktop reference, **390** mandatory mobile, **320** mandatory reflow, **1280** compact-laptop test, optional **1024** tablet; required QA views **1440/390/320/768/1280/1920** plus full matrix **320/360/390/430/480/640/768/900/1024/1280/1440/1920/2560/3440** where layout, content, media, or interactions change. If you only have desktop material, populate the table with "❓ low confidence — only desktop captured" and recommend the user re-run with multi-viewport browser captures.
+- **Touch targets**: WCAG 2.2 AA asks for at least **24×24 CSS px** where exceptions do not apply; prefer **~44–48px** touch targets. Measure observable primary CTAs, inputs, and icon controls; flag undersized or crowded targets.
+- **Collapsing strategy**: per pattern (nav, grid, hero, sidebar), how it adapts. "3-up grid drops to 2-up when space permits, 1-up at narrow widths" is the level of specificity wanted; mobile layout must be intentional, not a shrunken desktop.
+- **Modern CSS evidence**: note Grid/Flexbox/intrinsic sizing (`minmax()`, `min()`, `max()`, `fit-content()`, `auto-fit`/`auto-fill`), `@container`/`container-type`, fluid `clamp()` (`rem`/`em`) type/spacing, dynamic viewport units (`dvh`/`svh`/`lvh`/`dvw`) and `env(safe-area-inset-*)`, responsive images (`srcset`/`sizes`, `aspect-ratio`, `object-fit`/`object-position`, explicit dimensions), and fixed-px values needing a documented exception (1px borders, icon strokes, controlled shadows, technical/integration minimums). Flag unnecessary fixed widths/heights, viewport-unit abuse, unjustified breakpoints, overflow/clipping, unstable viewport height, and missing container queries.
 
 If the CSS contains `clamp()` / fluid values, that's evidence of a fluid (rather than
 discrete-breakpoint) approach — note it.
@@ -671,10 +667,11 @@ or element-screenshot tools) instead of any bundled script:
 4. If the tool exposes rendered DOM/HTML, save or read it alongside the screenshot.
 
 **Multi-viewport** (for responsive analysis — Layer 4 of the framework needs this):
-capture the same URL at desktop, tablet, and mobile viewport sizes (capture defaults:
-1280×800 desktop, 1024×768 tablet, 390×844 mobile). Name the captures `capture-desktop.png`, `capture-tablet.png`,
-`capture-mobile.png`. Pair this with the rendered HTML to give the analysis layer responsive
-evidence.
+capture the same URL across the 2027 views (capture defaults: **1440×900** desktop
+reference, **390×844** mobile, **320×568** reflow; also **768×1024**, **1280×800**
+compact-laptop, and **1920×1080** where tooling allows). Name captures `capture-desktop.png`,
+`capture-mobile.png`, `capture-320.png` (plus `capture-tablet.png`, `capture-compact.png`,
+`capture-wide.png` when captured). Pair this with rendered HTML as responsive evidence.
 
 **Scroll capture** (for lazy-loaded content): scroll through ~25%/50%/75% of the page before
 the screenshot to trigger intersection-observer content.
@@ -1080,7 +1077,7 @@ Uncompressed, oversized media assets and unconstrained image tags destroy Core W
 
 ---
 
-## ♿ Accessible Semantic Keyboard & Focus Invariants (WCAG 2.1 AA)
+## ♿ Accessible Semantic Keyboard & Focus Invariants (WCAG 2.2 AA)
 
 AI-generated interfaces frequently introduce accessibility traps that fail automated screen readers and keyboard navigation:
 
@@ -1094,7 +1091,7 @@ AI-generated interfaces frequently introduce accessibility traps that fail autom
 ### 2. 2px Focus Ring Guarantee
 - **Never Suppress Outline Nakedly**: Utility classes like `outline-none` or `focus:outline-none` are strictly prohibited unless accompanied by a replacement high-contrast focus indicator:
   - Standard focus ring: `focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary`
-- **WCAG 2.1 AA Contrast**:
+- **WCAG 2.2 AA Contrast**:
   - Normal text (<18pt / <24px regular): Minimum 4.5:1 contrast against surface background.
   - Large text (>=18pt or >=14pt bold): Minimum 3:1 contrast against surface background.
   - Active UI controls & focus indicators: Minimum 3:1 contrast against adjacent background.
@@ -1582,10 +1579,12 @@ copying.
 
 | Name | Width | Key changes |
 |---|---|---|
-| Mobile | < 600px | Nav collapses to hamburger; 3-up grids drop to 1-up; hero stacks |
-| Tablet | 600–959px | 3-up grids drop to 2-up; nav still horizontal |
-| Desktop | 960–1279px | Full 3-up grids; sticky sidebar |
-| Wide | ≥ 1280px | Content caps at 1280px; gutters absorb the rest |
+| Narrow / mobile | < 640px | Nav collapses; multi-column grids stack; hero stacks; touch layout intentional |
+| Mid | 640–1023px | Grids adapt to 2-up where space permits; nav adapts |
+| Wide / desktop | ≥ 1024px | Full grid; sticky sidebar; content measure capped for readability, not whole-app width |
+| Ultra-wide | ≥ 1920px | Gutters absorb extra space; measure stays readable |
+
+*Observed breakpoints are evidence from the source, not prescribed device presets; check whether changes are container-driven (`@container`) or viewport-driven (`@media`).*
 
 *If only one viewport was captured, write: "Only desktop material captured — breakpoints
 inferred from fluid CSS / clamp() functions where present, otherwise marked ❓ low." Pair
@@ -1593,9 +1592,9 @@ with the multi-viewport browser capture in Open Questions.*
 
 #### Touch targets
 
-- Primary CTAs: ≥ 44 × 44px
-- Form inputs: ~48px height
-- *Note any patterns that fall below 44px and need adjustment.*
+- Pointer targets: ≥ 24×24 CSS px where WCAG 2.2 exceptions do not apply; prefer ~44–48px touch targets
+- Form inputs: ~48px height where practical (≥16px text avoids mobile auto-zoom)
+- *Flag any interactive target below 24×24 CSS px without a WCAG exception, and flag crowded touch targets even when technically passing.*
 
 #### Collapsing strategy
 
@@ -1749,7 +1748,7 @@ captured above apply." Don't fill with generic UX advice.*
 
 - [ ] `design-tokens.json` — structured tokens in W3C DTCG format (`$value`/`$type`),
       ready for design-system token tooling
-- [ ] `design-a11y.md` — WCAG 2.1 contrast report for the extracted color pairs
+- [ ] `design-a11y.md` — WCAG 2.2 AA contrast report for the extracted color pairs
       (emit when at least two colors with clear text/surface relationships were captured)
 - [ ] `design-screenshot.png` — capture used (if generated by browser or MCP tooling);
       `-desktop` / `-tablet` / `-mobile` suffixes when multi-viewport
@@ -2187,9 +2186,10 @@ when reporting token gaps before any migration.
   `file:line`, selector, or component.
 - **Normalise before comparing:** lengths to px (record rounding tolerance) and colours
   to OKLCH with a stated delta tolerance; resolve aliases per mode before comparing.
-- **Baseline:** capture existing UI at **390px and 1280px** before any later mutation;
-  this mapping pass remains write-blocked. If capture tooling is unavailable, report it
-  as `NOT RUN` with the reason.
+- **Baseline:** capture existing UI at **1440×900 CSS px DPR 1** desktop reference,
+  **390** mobile, **320** reflow, and **1280** compact-laptop (plus 768/1920 and full
+  matrix where relevant) before any later mutation; this mapping pass remains
+  write-blocked. If capture tooling is unavailable, report it as `NOT RUN` with reason.
 
 ### Classification
 
@@ -2225,13 +2225,16 @@ when reporting token gaps before any migration.
 
 - **Read-only by default:** extraction, review, audit, and token mapping do not write to
   source files, baselines, tokens, shared data, or external systems.
-- **Baseline widths:** **390px and 1280px**; include scope-relevant states, routes, and
-  any required 320px reflow / 1920px max-width checks.
+- **Baseline views:** **1440×900 desktop reference, 390 mobile, 320 reflow, 768, 1280
+  compact-laptop, 1920**; include scope-relevant states/routes and full matrix
+  320/360/390/430/480/640/768/900/1024/1280/1440/1920/2560/3440 where layout,
+  content, media, or interactions change.
 - **Write-blocked proof:** note the command or check showing the working tree/source was
   unchanged after read-only work.
-- **Receipts:** use `PASS / FAIL / NOT RUN / N/A`; a check that did not run is `NOT RUN`,
-  never treated as passed. `PASS` needs a command/exit code, measured value, observation,
-  or named manual verification.
+- **Receipts:** use `PASS / FAIL / NOT RUN / N/A` with evidence labels `Verified / Not
+tested / Inferred / Blocked`; a check that did not run is `NOT RUN`, never treated as
+passed. `PASS` needs a command/exit code, measured value, observation, or named manual
+verification; simulated previews are never reported as real-device testing.
 - **URL safety gate:** accept only `http`/`https`; reject userinfo and IP literals;
   resolve the host and reject private, loopback, link-local, and metadata addresses;
   disable redirects or re-validate every hop; cap response size/time; never execute
@@ -2257,3 +2260,6 @@ Non-routed support references. Load only the linked sections:
   §6 Mobile, §8 Charts
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts, §3 Read-only
   boundaries, §4 Negative tests, §5 Diffs/handoff, §6 Receipt table
+- `web-standards-2027.md` §1 Applicability/N/A, §2 Viewports, §3 Layout, §4 Fluid sizing, §6 Media, §7 Fixed-value flags, §8 Accessibility, §9 Performance/CWV, §10 QA/evidence
+- `design-critic-2027.md` §5 Findings, §6 Labels, §7 Responsive checks
+- `templates/responsive-qa-checklist.md` for browser evidence, required views, and N/A reasons

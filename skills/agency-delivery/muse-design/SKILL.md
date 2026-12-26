@@ -4,7 +4,7 @@ aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "
 description: "Full website design department: evidence-guided visual and product design from a brief, idea, or reference — UI design, UX flows, in-product UX writing, dense dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, dynamic visual canvas previews, and interactive 3D web scenes — routed through eighteen modes. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, create a wireframe or mockup, design a logo or brand identity, build social media templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, stream live component canvas previews, integrate interactive 3D assets, or extract a design system from a screenshot, URL, or design file. Not for refactoring existing UI (refactor-ui) or animation (animate)."
 argument-hint: "[ui|ux|wireframe|logo|branding|socials|graphics|prototype|uikit|story|canvas|3d|audit|brand-immersion|slides|scope|ux-writing|dashboard]"
 user-invocable: true
-version: 2.1.0
+version: 2.2.0
 author: Harsh Singh
 license: Apache-2.0
 platforms: [macos, linux, windows]
@@ -53,9 +53,9 @@ only the matched reference:
 | **prototype** | "prototype this flow", "clickable mock", "test the riskiest screen first" | Riskiest-visual-unknown-first clickable mock → fast test → locked/iterate/kill verdict | [references/prototype.md](references/prototype.md) |
 | **uikit** | "uikit", "ui kit", "component library", "starwind-ui", "stitch-design-taste", "design system components", "primitives" | Component libraries, headless primitives, reusable component kits, tokens-to-components | [references/uikit.md](references/uikit.md) |
 | **story** | "visual storytelling", "visual narrative", "storyboard", "data storytelling", "infographic narrative", "emotional journey" | Visual narrative design: story arcs (setup → conflict → resolution), video storyboards, infographics/data storytelling, emotional journeys, cross-platform visual adaptations | [references/story.md](references/story.md) |
-| **canvas** | "design canvas", "canvas relay", "live component preview", "component preview pipe", "oklch visualizer", "mermaid export", "visual sandbox" | Dynamic visual artifact streaming, live component preview pipe (390px mobile / 1280px desktop baselines (optional 1024px tablet)), OKLCH palette contrast visualizer, and interactive Mermaid graph exporter | [references/canvas.md](references/canvas.md) |
-| **3d** | "3d scene", "interactive 3d", "webgl", "3d asset optimization" | Interactive 3D web scenes, real-time embeds, render setups, and glTF optimization | [references/3d.md](references/3d.md) |
-| **audit** | "design audit", "design QA", "audit this screen", "contrast check", "design handoff review", "check accessibility" | Score the view at 390/1280 against hierarchy, contrast, states, tokens, copy, and responsive integrity; severity-routed fixes | [references/audit.md](references/audit.md) |
+| **canvas** | "design canvas", "canvas relay", "live component preview", "component preview pipe", "oklch visualizer", "mermaid export", "visual sandbox" | Dynamic visual artifact streaming, live component preview pipe (1440×900 desktop reference / 390 mobile / optional 1024 tablet; 1280 compact test), OKLCH palette contrast visualizer, and interactive Mermaid graph exporter | [references/canvas.md](references/canvas.md) |
+| **3d** | "3d scene", "interactive 3d", "webgl", "3d asset optimization" | Interactive 3D web scenes, real-time embeds, render setups, and glTF optimization with web-performance fallbacks | [references/3d.md](references/3d.md) |
+| **audit** | "design audit", "design QA", "audit this screen", "contrast check", "design handoff review", "check accessibility" | Strict 2027 critic: weighted scorecard (visual 25, responsive 20, accessibility 20, performance 15, interaction 10, QA 10), evidence labels, auto-reject, severity-routed fixes across required views | [references/audit.md](references/audit.md) |
 | **brand-immersion** | "brand-immersion", "brand immersion", "adaptive favicon", "brand assets audit", "selection color", "focus ring" | Brand immersion and adaptive asset standard with evidence-backed audit | [references/brand-immersion.md](references/brand-immersion.md) |
 | **slides** | "slides", "pitch deck", "presentation" | Presentation decks, slide layouts, and narrative pitch structures | [references/slides.md](references/slides.md) |
 | **scope** | "extract the design system", "deconstruct this layout", "recreate this design", "screenshot to tokens", "document this design", "copy this navbar" | Reverse-engineer the design system read-only: analysis, capture, tokens, layout tree, design.md, element copy, audit | [references/scope.md](references/scope.md) |
@@ -79,15 +79,19 @@ applies in any mode, load `references/decision-adoption.md` §1 and use
 |:---|:---|:---|:---|
 | [visual-foundations.md](references/visual-foundations.md) | colour, type, spacing, layout, hierarchy, elevation, copy-first framing, imagery relevance, styleguide checks | `ui`, `wireframe`, `ux-writing`, `dashboard`, `audit`, `brand-immersion`, `scope` | cite numbered section(s), e.g. §2 Colour |
 | [interface-patterns.md](references/interface-patterns.md) | component states, forms/buttons, navigation, tables/lists, feedback, mobile, icons, charts, measurement defaults | `ui`, `ux`, `ux-writing`, `dashboard`, `wireframe`, `prototype`, `audit` | cite numbered section(s), e.g. §1 States |
-| [evidence-protocol.md](references/evidence-protocol.md) | checks, receipts, baselines 390/1280, read-only vs write boundaries, negative tests, handoff diffs | `audit`, `scope`, `ui`, `dashboard`, `brand-immersion`, `prototype` | cite numbered section(s), e.g. §2 Baseline |
+| [evidence-protocol.md](references/evidence-protocol.md) | checks, receipts, baseline capture, read-only vs write boundaries, negative tests, handoff diffs | `audit`, `scope`, `ui`, `dashboard`, `brand-immersion`, `prototype` | cite numbered section(s), e.g. §2 Baseline |
 | [decision-adoption.md](references/decision-adoption.md) | decision request and decider/approver map, incentives, reframe gate, objection evidence pack, pre-wire, adoption follow-through, situation playbook, ethics | `ui`, `ux`, `branding`, `prototype`, `slides`; any mode when a Deliverable ladder decision check applies | cite numbered section(s), e.g. §1 Decision and stakeholder map |
+| [web-standards-2027.md](references/web-standards-2027.md) | 2027 viewport baseline and test matrix, modern CSS (Grid/Flexbox, container queries, `clamp()`, fluid tokens, viewport units, safe areas), responsive media, fixed-value exceptions, WCAG 2.2 AA, Core Web Vitals p75, applicability/N/A and QA evidence | all routed modes, scoped by §1 and §10 | cite numbered section(s), e.g. §2 Viewports, §8 Accessibility, §10 QA |
+| [design-critic-2027.md](references/design-critic-2027.md) | strict weighted rubric, bands, auto-rejection, severities, six-field findings, evidence labels, responsive critic checks, remediation re-review | `audit`, `ui`, `wireframe`, `dashboard`, `uikit`, `prototype`, `canvas`, `scope`; any review/QA pass | cite numbered section(s), e.g. §2 Scorecard, §5 Findings |
 
 Templates: `templates/state-matrix.md`, `templates/component-doc.md`,
-`templates/handoff-packet.md`, and `templates/decision-brief.md` are output
-scaffolds used by the modes that link them (and `templates/decision-brief.md`
-also applies to any Deliverable ladder decision check). `templates/saas.md` and
-`templates/developer.md` are adaptable layout starter skeletons — starting
-hypotheses, not mandatory formulas.
+`templates/handoff-packet.md`, `templates/decision-brief.md`,
+`templates/responsive-qa-checklist.md`, `templates/design-critique.md`, and
+`templates/change-report.md` are output scaffolds used by the modes that link
+them (and `templates/decision-brief.md` also applies to any Deliverable ladder
+decision check). `templates/saas.md` and `templates/developer.md` are
+adaptable layout starter skeletons — starting hypotheses, not mandatory
+formulas.
 
 ## When to Use
 
@@ -150,12 +154,12 @@ question — only when the wrong answer would completely change the output.
 |:---|:---|:---|
 | Objective / success signal | Declare a plausible primary goal | Only if wrong goal changes the whole output |
 | Decision + adoption context | Requester names the decider only when stated; otherwise record decider/approver UNKNOWN and adoption signal | Ask only if the wrong decider blocks the whole output |
-| Audience + context/device | Mobile-first, general audience | Never ask if brief implies one |
+| Audience + context/device | Mobile-first, general audience; 1440×900 CSS px desktop reference at DPR 1 | Never ask if brief implies one |
 | Brand/token source | Fresh temporary direction | Never invent over an existing brand; ask only if brand docs are referenced but missing |
 | Approved reference/direction | Explore 2–3 ownable directions | Ask only if client approval is a stated gate |
 | Content/copy | Draft placeholder real copy (never lorem in final) | Ask only if copy is legally/medically constrained |
 | Constraints (stack, format, length, deadline) | Mode defaults | Ask only if format blocks delivery |
-| Evidence need (audit/QA) | Run available static checks; mark dynamic checks `NOT RUN` | Never claim unrun checks |
+| Evidence need (audit/QA) | Run available checks; mark unexecuted dynamic/browser checks `NOT RUN`; use evidence labels `Verified / Not tested / Inferred / Blocked` | Never claim unrun checks or represent previews as real devices |
 
 Intake output is a one-line Design Read (page/screen kind + audience + context +
 intended direction) plus explicit defaults/assumptions. No long questionnaires.
@@ -169,10 +173,13 @@ intended direction) plus explicit defaults/assumptions. No long questionnaires.
 4. **Decision & adoption brief**: decision requested, decider/approver,
    stakeholder incentives, top objections, pre-wire ally, success signal beyond
    the artifact; N/A for solo work with no approval gate.
-5. **Build specs** — tokens/values, states, copy, responsive behaviour,
-   accessibility, asset notes.
-6. **Checks and receipts** — table with `PASS / FAIL / NOT RUN / N/A` and
-   evidence (command output, dimensions, contrast ratio, manual verification).
+5. **Build specs** — tokens/values, states, copy, responsive behaviour
+   (mobile-first, content-driven breakpoints, fluid/intrinsic CSS), WCAG 2.2 AA
+   accessibility, performance budget, asset notes. Apply the 2027 web standard
+   only to web/interface surfaces; mark non-web checks `N/A` with a reason.
+6. **Checks and receipts** — table with `PASS / FAIL / NOT RUN / N/A`, evidence
+   labels (`Verified / Not tested / Inferred / Blocked`), and actual evidence
+   (command output, dimensions, contrast ratio, browser/device observation).
 7. **Risks, gaps, open gates** — unresolved items and next mode/gate; never
    claim ready without evidence.
 
@@ -193,14 +200,26 @@ visual polish in every UI/wireframe stage.
 ### Defaults (client tokens override whenever they exist)
 
 - Spacing: 4px/8px base scale — 2/4/8/12/16/24/32/48/64.
-- Type: ≤2 families (one display + one text), modular scale, body 16px base
-  (desktop 18–24px), heading line-height ~1.15, body ~1.5.
+- Type: ≤2 families (one display + one text), fluid modular scale (`clamp()`
+  with `rem`/`em`), body 1rem base fluid to 1.125–1.25rem desktop, heading
+  line-height ~1.15, body ~1.5.
 - Colour roles: primary (brand), action (CTA), neutral (text/surface), semantic
   (success/warn/danger); 60/30/10 weight.
-- Contrast: 4.5:1 body text, 3:1 large text and focus/control boundaries —
-  verified before delivery, never colour-only meaning.
-- Layout: one primary action per view, 44×44px mobile targets, radius/elevation
-  consistency, shadows ≈≤0.15 opacity, motion ≤2s micro-interactions.
+- Contrast: WCAG 2.2 AA — 4.5:1 body text, 3:1 large text and focus/control
+  boundaries — verified before delivery, never colour-only meaning.
+- Layout: mobile-first; 1440×900 CSS px DPR 1 desktop reference, mandatory 390
+  mobile, 320 mandatory reflow, 1280 compact-laptop test, optional 1024 tablet;
+  test widths 320/360/390/430/480/640/768/900/1024/1280/1440/1920/2560/3440 are
+  not mandatory breakpoints. Required QA views: 1440/390/320/768/1280/1920.
+  Use Grid/Flexbox/intrinsic layout, content-driven `@media`/`@container`,
+  fluid `clamp()` type/spacing tokens (`rem`/`em`), responsive `srcset`/`sizes`,
+  `aspect-ratio`, dynamic viewport units/safe areas. Fixed px only for
+  documented exceptions; mobile layout must be intentional, not shrunk desktop.
+- Accessibility/performance: semantic HTML, keyboard path, `:focus-visible`,
+  labels/errors, reduced motion, 200% zoom, 320 reflow; targets ≥24×24 CSS px
+  where exceptions do not apply (~44–48px preferred). Performance p75 targets:
+  LCP ≤2.5s, INP ≤200ms, CLS ≤0.1; optimize images/fonts/JS/DOM and reserve
+  media space. Never claim compliance without evidence.
 - Output shape: decisions as tokens (OKLCH/hex, DTCG naming) + component specs
   and checks, not just pictures.
 
@@ -270,13 +289,19 @@ Design-specific safety:
 - Generic blob/light-leak/isometric imagery that does not strengthen the claim.
 - Happy-path-only components — specify all applicable states; async or data
   components include loading, empty, and error states.
-- Hover-only affordances on touch; missing keyboard path; color-only state cues.
+- Shrinking desktop into mobile, fixed px layouts/type without documented
+  exceptions, unjustified breakpoints, viewport-unit abuse, or missing
+  `srcset`/`sizes`/dimensions on responsive media.
+- Claiming responsive/accessibility results from a screenshot or generated
+  preview alone; self-graded critic scores; fabricated findings or unrun tests
+  marked `PASS`; forcing a page matrix onto logos, social exports, decks, or
+  other non-web artifacts instead of marking `N/A` with a reason.
+- Hover-only affordances on touch; missing keyboard path; color-only state cues;
+  missing labels/errors, keyboard traps, or focus loss in dialogs/navigation.
 - Default OS artifacts: generic blue `::selection`, default scrollbars, unpadded
   focus rectangles, or static dark favicons.
 - Page-to-page aesthetic drift — one token set per project, extended, never forked.
 - Crowding dashboards with marketing hero patterns or decorative icon grids.
-- Claiming responsive/accessibility results from a screenshot alone or
-  presenting `NOT RUN` as passed; self-graded audits without a verifier.
 - Delivering pictures without token/spec receipts or starting migration from a
   vague "fix our design system" ask.
 
@@ -291,12 +316,26 @@ Design-specific safety:
       approved reference); material assumptions marked `ASSUMED`.
 - [ ] Copy-first framing done: real headline, labels, primary action before
       visual polish; no lorem in final.
-- [ ] Text/background pairs pass AA: 4.5:1 body, 3:1 large text, measured.
-- [ ] Spacing and type come from a stated scale; ≤2 type families.
-- [ ] Component states and 390/1280 responsive behavior specified and checked.
+- [ ] Text/background pairs pass WCAG 2.2 AA: 4.5:1 body, 3:1 large text,
+      measured; targets ≥24×24 CSS px where exceptions do not apply (~44–48px
+      preferred); 200% zoom and 320 reflow verified.
+- [ ] Spacing and type come from a stated fluid/intrinsic scale; ≤2 families;
+      no fixed px without documented exception.
+- [ ] Component states and responsive behavior specified and checked at
+      1440/390/320/768/1280/1920 plus the full matrix where applicable;
+      mobile-first architecture and intentional mobile layout confirmed.
+- [ ] Performance p75 targets (LCP ≤2.5s, INP ≤200ms, CLS ≤0.1) addressed with
+      actual field/lab evidence or explicitly `NOT RUN`; media formats/sizes,
+      dimensions, fonts, JS/DOM discipline and layout stability documented.
+- [ ] Strict critic rubric applied where review/QA is requested:
+      weights 25/20/20/15/10/10, bands 90–100 / 80–89 / <80, auto-rejection
+      for Critical accessibility/responsive/functional failure, six-field
+      findings, and evidence labels.
+- [ ] Non-web deliverables record `N/A` with reason for page matrix checks;
+      web rules applied only where web/interface-rendered.
 - [ ] Brand immersion styling verified: `::selection` contrast, custom
       scrollbars match palette, `:focus-visible` offset ring without clipping.
 - [ ] Adaptive dark/light SVG favicon and `site.webmanifest` present in `public/`.
 - [ ] Existing-brand work used client tokens verbatim — nothing invented over them.
 - [ ] Every verification claim cites a receipt or is explicitly `NOT RUN`/`N/A`
-      with a reason; no self-certification.
+      with a reason; no self-certification; previews/simulations labelled as such.

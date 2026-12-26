@@ -7,6 +7,7 @@ Playbook for decision-ready pitch decks, client proposals, product demos, case s
 ## 1. When to Use
 - Building investor pitch decks (Seed, Series A), sales presentations, keynote slide decks, product demos, quarterly business reviews (QBRs), and conference presentations.
 - Enriching `design:story` with executive presentation design patterns.
+- **Applicability:** decks are fixed-ratio presentation artifacts, so the page-viewport matrix and web Core Web Vitals are `N/A` with a reason (record the deck aspect/export size). Apply WCAG 2.2 AA contrast, legible type, alt text/reading order, and reduced-motion rules; if slides are delivered as a web-rendered/interactive deck, apply the relevant 2027 responsive/accessibility rules and required views.
 
 ---
 
@@ -85,7 +86,8 @@ Use these as defaults when they make the argument clearer; replace them when aud
 Treat these as defaults; override when audience evidence or decision context calls for it.
 1. **One Idea Per Slide**: If a slide needs more than one major takeaway, split it into two slides.
 2. **Scannable in 3 Seconds**: The title should state the conclusion, not the topic (e.g. *"Revenue grew 4.2x QoQ across EMEA"* instead of *"Regional Revenue Overview"*).
-3. **Typography Contrast**: Default heuristic minimums of 24pt for body text and 44pt for headings; override with evidence, but never use unreadable faint gray text on projectors.
+3. **Typography Contrast**: Default heuristic minimums of 24pt for body text and 44pt for headings; override with evidence, but never use unreadable faint gray text on projectors. Measure text/background pairs to WCAG 2.2 AA (4.5:1 body, 3:1 large) and never rely on colour alone.
+4. **Accessible Delivery**: use real slide titles/reading order, alt text for charts/images, captions where media is embedded, and a reduced-motion/static alternative for animated builds. Record `PASS / FAIL / NOT RUN / N/A` with evidence labels; non-web matrix/CWV checks stay `N/A` with reason.
 
 ## Support refs
 
@@ -95,4 +97,6 @@ Load only the linked sections:
 - `interface-patterns.md` §8 Charts, §9 Measurements
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
 - `decision-adoption.md` §1 Decision and stakeholder map, §3 Reframe gate, §4 Objection and evidence pack, §5 Pre-wire and meeting plan, §6 Adoption and follow-through
+- `web-standards-2027.md` §1 Applicability/N/A, §4 Fluid sizing/type, §8 Accessibility, §10 QA/evidence
+- `design-critic-2027.md` §5 Findings, §6 Labels
 - `templates/decision-brief.md` before high-stakes direction or pitch gates

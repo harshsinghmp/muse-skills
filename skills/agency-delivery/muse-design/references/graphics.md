@@ -1,5 +1,9 @@
 # graphics — Graphic assets: web banners, OG/share images, hero art, print-adjacent collateral.
 
+## Applicability
+
+Fixed-dimension graphics/export assets are non-web artifacts: mark page-viewport matrix and web Core Web Vitals `N/A` with the export dimensions/ratio, and apply only relevant WCAG 2.2 AA contrast/legibility, alt-text, safe-zone, and file-weight checks. If a graphic is a responsive web component/embed (hero art, OG preview page), apply the 2027 web standard (required views 1440/390/320/768/1280/1920, responsive `srcset`/`sizes`, `aspect-ratio`, explicit dimensions) and record evidence honestly. Use `PASS / FAIL / NOT RUN / N/A` plus evidence labels.
+
 ## Intake
 
 - Exact purpose and placement (where it will be seen)
@@ -46,6 +50,8 @@ Load only the linked sections:
 - `visual-foundations.md` §2 Colour, §3 Typography, §5 Layout, §7 Copy-first, §8 Imagery
 - `interface-patterns.md` §8 Charts, §9 Measurements
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
+- `web-standards-2027.md` §1 Applicability/N/A, §6 Media, §8 Accessibility, §9 Performance/CWV, §10 QA/evidence
+- `design-critic-2027.md` §5 Findings, §6 Labels
 
 ## Sources
 

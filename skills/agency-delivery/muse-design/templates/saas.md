@@ -120,7 +120,7 @@ Frameworks guide the emotional velocity, sequencing, and content hierarchy acros
   - Right: Secondary action (`Sign In` / `Docs`) + Primary CTA Button (`Start Free Trial` or `Book Demo`).
 - **Interaction & Ergonomics**:
   - Sticky with backdrop blur (`backdrop-blur-md bg-background/80 border-b border-border/50`).
-  - Mobile: Clean sheet drawer with minimum 44×44px touch targets.
+  - Mobile: Clean sheet drawer with safe-area padding, focus return, and touch targets ≥24×24 CSS px where exceptions do not apply (prefer 44–48px); sticky header respects `dvh`/`svh` dynamic viewport behavior.
 
 ### 2. Hero Section (Problem-Solving Hook)
 - **Goal**: Capture attention inside 3 seconds; state the problem and immediate promise with zero marketing jargon.
@@ -216,7 +216,9 @@ Before emitting any SaaS landing page design or implementation:
 - [ ] **Section Integrity**: All 9 canonical sections are present in sequence.
 - [ ] **Problem-Solving Copy**: Headlines avoid AI clichés (`Elevate`, `Unleash`, `Next-Gen`) and speak to concrete pain and measurable outcomes.
 - [ ] **Copywriting Framework Selected**: Clear mapping to one of the 9 frameworks (AIDA, PASTOR, 4 P's, PRUNE, SLAP, So What, PAPA, Star-Story-Solution, SPIN).
-- [ ] **Responsive Viewport Conformance**: Tested at 390px mobile and 1280px desktop baselines (plus wider screens where relevant); zero horizontal overflow.
-- [ ] **Touch Ergonomics**: All buttons, form controls, and interactive tabs meet the 44×44px touch target minimum on mobile.
-- [ ] **Accessibility (WCAG 2.2 AA)**: Contrast ratio ≥ 4.5:1 on all text; marquee respects `prefers-reduced-motion`.
+- [ ] **Responsive Viewport Conformance**: Mobile-first architecture; checked at 1440×900 desktop reference, 390 mobile, 320 reflow, 768, 1280 compact-laptop, 1920 (full matrix where relevant); intentional mobile layout, zero horizontal overflow/clipping. Use CSS Grid/Flexbox/intrinsic layout, content-driven `@media`/`@container`, fluid `clamp()` type/spacing tokens (`rem`/`em`), responsive `srcset`/`sizes` and `aspect-ratio`; test widths are not forced breakpoints.
+- [ ] **Touch Ergonomics & Zoom**: Pointer targets ≥24×24 CSS px where WCAG 2.2 exceptions do not apply; prefer 44×44px or larger touch targets; 200% zoom and 320 CSS-px reflow keep content/controls usable.
+- [ ] **Accessibility (WCAG 2.2 AA)**: measured contrast ≥4.5:1 body / ≥3:1 large and UI controls; keyboard path + visible `:focus-visible`; labels/errors; accessible nav/dialogs; marquee respects `prefers-reduced-motion`.
+- [ ] **Performance (p75 targets)**: LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 with field/lab evidence or explicit `NOT RUN`; hero/LCP media prioritized, below-fold lazy-loaded, fonts optimized, JS/DOM lean, media dimensions/aspect ratio reserved.
+- [ ] **Evidence**: checks use `PASS / FAIL / NOT RUN / N/A` plus `Verified / Not tested / Inferred / Blocked`; never claim browser/device pass from a simulated preview; non-web checks mark `N/A` with reason.
 - [ ] **Zero Stock Slop**: Authentic UI mockups, real SVG icons, and verified customer testimonials.
