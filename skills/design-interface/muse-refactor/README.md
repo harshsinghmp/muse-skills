@@ -20,7 +20,7 @@ npx skills add harshsinghmp/muse-skills --skill muse-refactor
 
 | Say | Mode | What you get |
 |:---|:---|:---|
-| *"Refactor this UI / make it look professional"* | **ui** | 10 Refactoring UI atomic heuristics, spacing ladders, container queries, and WCAG 2.2 contrast parity. |
+| *"Refactor this UI / clean up this UI / make it look professional"* | **ui** | 10 Refactoring UI atomic heuristics, spacing ladders, container queries, WCAG 2.2 contrast parity, and the audit-backed visual-only UI cleanup workflow (`templates/ui-cleanup.md`). |
 | *"Refactor this function / reduce complexity"* | **code** | Cyclomatic complexity reduction, SOLID principles, dead code elimination, and TypeScript strict typing. |
 | *"Refactor codebase structure / decouple modules"* | **architecture** | Structural decoupling, modular boundary enforcement, and breaking circular dependencies. |
 | *"Optimize performance / fix memory leak"* | **perf** | Runtime bottlenecks, memory leak prevention, bundle size trimming, and virtualization. |
@@ -35,6 +35,17 @@ npx skills add harshsinghmp/muse-skills --skill muse-refactor
 Zero-dependency Bun verification scripts:
 - **Anti-Pattern Scanner**: `bun skills/design-interface/muse-refactor/scripts/audit-ui.ts <file_or_dir>`
 - **WCAG Contrast Checker**: `bun skills/design-interface/muse-refactor/scripts/check-contrast.ts "#3b82f6" "#ffffff" [--large|--ui] [--aaa]`
+- **UI Cleanup Plan Validator**: `bun skills/design-interface/muse-refactor/scripts/cleanup-plan.ts check <plan.json> [--json] [--strict] [--out <file>]`
+
+---
+
+## UI Cleanup Workflow
+
+For visual-only cleanup of an existing interface, follow `templates/ui-cleanup.md`:
+
+- Validate `.agents/brand/design-contract.json` with `muse-design/scripts/design-contract.ts validate`, read the kept audit report at `.agents/audits/<artifact>-audit.md`, and protect every `Keep` item with evidence.
+- Capture baseline and after receipts at 1440, 390, and 320 (plus 768, 1280, 1920 for claimed-responsive pages), rerun `muse-design/scripts/tell-scan.ts check`, and diff the contract before/after cleanup.
+- Validate the written plan with `scripts/cleanup-plan.ts check <plan.json> [--strict]`; it checks evidence, views, contract/diff status, audit mapping, `Keep` protection, visual-only scope, and explicit `NOT RUN` boundaries, and never captures pixels or edits UI.
 
 ---
 
