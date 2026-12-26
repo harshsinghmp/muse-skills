@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-26T14:35:26.794Z",
-  "head": "1830190d6f41b9a3c7a465607d394b2f2e4a51c0",
+  "updatedAt": "2026-12-26T14:48:13.356Z",
+  "head": "bcb629040c3280abc21a64b5cc5ce7ba0d6d16bc",
   "watermark": {
-    "point": 407,
-    "commit": "1830190d6f41b9a3c7a465607d394b2f2e4a51c0",
-    "date": "2026-12-26T14:35:26.795Z",
+    "point": 410,
+    "commit": "bcb629040c3280abc21a64b5cc5ce7ba0d6d16bc",
+    "date": "2026-12-26T14:48:13.357Z",
     "releaseTag": "v10.4.2"
   },
   "agentWatermark": {
@@ -19006,6 +19006,126 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-26T14:35:21.534Z"
+    },
+    {
+      "id": "DP-0408",
+      "point": 408,
+      "commit": "7b5715023bf9ca53e65e1415b5283e66884ba5ba",
+      "shortCommit": "7b57150",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #690 from harshsinghmp/docs/post-content-media-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T14:47:53.013Z"
+    },
+    {
+      "id": "DP-0409",
+      "point": 409,
+      "commit": "617bdb9baf340772a96fcbb559fada1740e6fd21",
+      "shortCommit": "617bdb9",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "muse-design",
+      "summary": "add audit evidence, tell-scan, and kept reports",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "docs/muse-design-coverage-signoff.md",
+        "llms.txt",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/audit.md",
+        "skills/agency-delivery/muse-design/references/visual-foundations.md",
+        "skills/agency-delivery/muse-design/scripts/tell-scan.ts",
+        "skills/agency-delivery/muse-design/templates/audit-report.md",
+        "skills/agency-delivery/muse-design/templates/design-critique.md",
+        "skills/agency-delivery/muse-design/templates/responsive-qa-checklist.md",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"audit evidence\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"audit evidence\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"audit evidence\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T14:47:53.014Z"
+    },
+    {
+      "id": "DP-0410",
+      "point": 410,
+      "commit": "bcb629040c3280abc21a64b5cc5ce7ba0d6d16bc",
+      "shortCommit": "bcb6290",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #691 from harshsinghmp/feat/muse-design-audit-report",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T14:47:53.014Z"
     }
   ]
 }
