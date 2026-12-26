@@ -4,6 +4,7 @@
 
 - Release candidate URL + what changed since last gate
 - `functional` results if they exist
+- Design acceptance evidence: kept audit report at `.agents/audits/<artifact>-audit.md`, contract usage receipt, responsive views, rendered-motion receipt, tell-scan receipt, CWV p75 readings, and scroll checkpoints
 - Launch date and rollback owner
 
 ## Deliverable
@@ -18,10 +19,13 @@ Gate report: checklist with pass/block per item, severity-ordered findings, and 
 3. State the verdict in one line plus the narrowest unblock condition; file the report in `.agents/artifacts/qa-gate-<ts>.md`.
 4. For a launch expected to see concurrency/scalability load, run a load gate first: script realistic VU scenarios (not a single script hammer), assert threshold pass/fail against agreed budgets (latency percentiles, error rate, throughput), and record the result in the gate — functional-only QA does not prove it scales.
 5. Solo: rollback owner is you — confirm you can actually execute the rollback alone before a Ship verdict.
+6. **Acceptance bundle**: write the bundle from `templates/acceptance-bundle.md` (design-audit, contract-usage, responsive-views at 1440/390/320 plus 768/1280/1920, scroll-checkpoints, rendered-motion, tell-scan, cwv, six-field findings) and validate it offline with `bun skills/agency-delivery/muse-qa-launch/scripts/acceptance-bundle.ts check bundle.json [--json] [--strict] [--out <file>]`. The verdict is `Ship` only when every acceptance check is `PASS` or justified `N/A`; any `FAIL` or `NOT RUN` yields `Block` with the narrowest unblock condition. The validator never launches a browser or fixes code and always reports the tool boundary `NOT RUN`.
+7. **Scroll checkpoints**: at 1440, 390, and 320, capture `top`, `middle`, and `bottom` with receipts; confirm `focusVisible`, `noShift`, and `readable`; pass `keyboard-scroll`, `scroll-restoration`, `reduced-motion`, `content-without-motion`, and `no-scroll-jacking`. Missing checkpoint evidence or a failed scroll check is a Block.
 
 ## Quality gate
 
 - [ ] Verdict stated (Ship or Block), never hedged.
+- [ ] Acceptance bundle validated by `scripts/acceptance-bundle.ts check`; nine scroll checkpoints (top/middle/bottom at 1440/390/320) and five scroll behavior checks PASS with receipts; CWV p75 within budgets; six-field findings with no open HIGH.
 - [ ] Every Block names its narrowest unblock condition.
 - [ ] Rollback owner confirmed before Ship.
 - [ ] Release hygiene: linter clean on errors AND warnings, release tag matches the declared version, release artifacts attached.
