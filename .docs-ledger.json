@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-25T08:35:39.986Z",
-  "head": "ea18c419610a68223772cc759a419ed0c9764298",
+  "updatedAt": "2026-12-26T09:57:11.476Z",
+  "head": "b43b1e3959da2a99911479e3bf9a172202462f08",
   "watermark": {
-    "point": 372,
-    "commit": "ea18c419610a68223772cc759a419ed0c9764298",
-    "date": "2026-12-25T08:35:39.987Z",
+    "point": 380,
+    "commit": "b43b1e3959da2a99911479e3bf9a172202462f08",
+    "date": "2026-12-26T09:57:11.477Z",
     "releaseTag": "v10.4.2"
   },
   "agentWatermark": {
@@ -1814,8 +1814,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/invariants.md"],
-          "evidence": "phrase \"merge sync\" found in .agents/context/invariants.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"merge sync\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -2158,8 +2158,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"entry point\" found in .agents/context/current.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"entry point\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -4019,8 +4019,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/decisions.md"],
-          "evidence": "phrase \"secret scan\" found in .agents/context/decisions.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"secret scan\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -4054,8 +4054,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/invariants.md"],
-          "evidence": "phrase \"sync gate\" found in .agents/context/invariants.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"sync gate\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -13170,8 +13170,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"post merge\" found in .agents/context/current.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"post merge\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -17545,6 +17545,377 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-25T08:35:27.291Z"
+    },
+    {
+      "id": "DP-0373",
+      "point": 373,
+      "commit": "9c98ead869e395293eea9ca7d0a05922f07ca6bd",
+      "shortCommit": "9c98ead",
+      "date": "2026-12-25",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #666 from harshsinghmp/docs/v10.4.2-post-release-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T09:56:03.992Z"
+    },
+    {
+      "id": "DP-0374",
+      "point": 374,
+      "commit": "6ccf389fbfb233b30b3e815b973167a23e532a8b",
+      "shortCommit": "6ccf389",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "design",
+      "summary": "add decision and adoption layer to muse-design",
+      "breaking": false,
+      "files": [
+        "scripts/support-references.ts",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/canvas.md",
+        "skills/agency-delivery/muse-design/references/decision-adoption.md",
+        "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+        "skills/agency-delivery/muse-design/references/prototype.md",
+        "skills/agency-delivery/muse-design/references/scope.md",
+        "skills/agency-delivery/muse-design/references/slides.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/ux.md",
+        "skills/agency-delivery/muse-design/scripts/canvas-relay.ts",
+        "skills/agency-delivery/muse-design/templates/decision-brief.md",
+        "skills/agency-delivery/muse-design/templates/saas.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/core-engine/muse-updateagents/scripts/doctor.ts",
+        "tests/design-upgrade.test.ts",
+        "tests/simulation-workflows.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"decision adoption\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"decision adoption\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"decision adoption\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T09:56:03.993Z"
+    },
+    {
+      "id": "DP-0375",
+      "point": 375,
+      "commit": "dbb1df7f8079d5ff07fac92f224a107e31230677",
+      "shortCommit": "dbb1df7",
+      "date": "2026-12-26",
+      "type": "fix",
+      "scope": "design",
+      "summary": "apply review fixes to decision and adoption layer",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/decision-adoption.md",
+        "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+        "skills/agency-delivery/muse-design/references/prototype.md",
+        "skills/agency-delivery/muse-design/references/scope.md",
+        "skills/agency-delivery/muse-design/references/slides.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/templates/decision-brief.md",
+        "tests/design-upgrade.test.ts",
+        "tests/portable-doctor.test.ts",
+        "tests/simulation-workflows.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"decision adoption\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"decision adoption\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"decision adoption\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T09:56:03.993Z"
+    },
+    {
+      "id": "DP-0376",
+      "point": 376,
+      "commit": "1e9ebdc3cc15a56f5623009f11877de0e50b244d",
+      "shortCommit": "1e9ebdc",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #668 from harshsinghmp/feat/muse-design-decision-adoption",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T09:56:03.993Z"
+    },
+    {
+      "id": "DP-0377",
+      "point": 377,
+      "commit": "fc8dcdb66a7b4d2394d042e779b3c43cbca4b94c",
+      "shortCommit": "fc8dcdb",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "design",
+      "summary": "modernize muse-design with 2027 web standards",
+      "breaking": false,
+      "files": [
+        "scripts/support-references.ts",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/3d.md",
+        "skills/agency-delivery/muse-design/references/audit.md",
+        "skills/agency-delivery/muse-design/references/brand-immersion.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/canvas.md",
+        "skills/agency-delivery/muse-design/references/dashboard.md",
+        "skills/agency-delivery/muse-design/references/design-critic-2027.md",
+        "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+        "skills/agency-delivery/muse-design/references/graphics.md",
+        "skills/agency-delivery/muse-design/references/interface-patterns.md",
+        "skills/agency-delivery/muse-design/references/logo.md",
+        "skills/agency-delivery/muse-design/references/prototype.md",
+        "skills/agency-delivery/muse-design/references/scope.md",
+        "skills/agency-delivery/muse-design/references/slides.md",
+        "skills/agency-delivery/muse-design/references/socials.md",
+        "skills/agency-delivery/muse-design/references/story.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/uikit.md",
+        "skills/agency-delivery/muse-design/references/ux-writing.md",
+        "skills/agency-delivery/muse-design/references/ux.md",
+        "skills/agency-delivery/muse-design/references/visual-foundations.md",
+        "skills/agency-delivery/muse-design/references/web-standards-2027.md",
+        "skills/agency-delivery/muse-design/references/wireframe.md",
+        "skills/agency-delivery/muse-design/scripts/canvas-relay.ts",
+        "skills/agency-delivery/muse-design/scripts/scope/check_contrast.py",
+        "skills/agency-delivery/muse-design/scripts/scope/token_fence.ts",
+        "skills/agency-delivery/muse-design/templates/change-report.md",
+        "skills/agency-delivery/muse-design/templates/design-critique.md",
+        "skills/agency-delivery/muse-design/templates/design-tokens-starter.json",
+        "skills/agency-delivery/muse-design/templates/handoff-packet.md",
+        "skills/agency-delivery/muse-design/templates/responsive-qa-checklist.md",
+        "skills/agency-delivery/muse-design/templates/saas.md",
+        "skills/agency-delivery/muse-design/templates/state-matrix.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/core-engine/muse-updateagents/scripts/doctor.ts",
+        "tests/design-upgrade.test.ts",
+        "tests/simulation-workflows.test.ts",
+        "tests/skills.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"muse design\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"muse design\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"muse design\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T09:56:03.993Z"
+    },
+    {
+      "id": "DP-0378",
+      "point": 378,
+      "commit": "8914528cc50be7c72b6d1f8db9f9761640d9f4af",
+      "shortCommit": "8914528",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #669 from harshsinghmp/feat/muse-design-2027-web-modernization",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T09:56:03.993Z"
+    },
+    {
+      "id": "DP-0379",
+      "point": 379,
+      "commit": "c2df9b9ffd6cbc166b17151b285693cbecf437b7",
+      "shortCommit": "c2df9b9",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "design",
+      "summary": "add design authority precedence and revision rules",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "skills.json",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/audit.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/decision-adoption.md",
+        "skills/agency-delivery/muse-design/references/scope.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/ux.md",
+        "skills/agency-delivery/muse-design/references/visual-foundations.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"design authority\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"authority precedence\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"design authority\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T09:56:03.993Z"
+    },
+    {
+      "id": "DP-0380",
+      "point": 380,
+      "commit": "b43b1e3959da2a99911479e3bf9a172202462f08",
+      "shortCommit": "b43b1e3",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #670 from harshsinghmp/feat/muse-design-authority-precedence",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T09:56:03.993Z"
     }
   ]
 }
