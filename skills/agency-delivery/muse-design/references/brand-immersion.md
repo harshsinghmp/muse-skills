@@ -7,8 +7,7 @@
 > micro-interaction.
 
 ## Critical rules
-- Consume the existing brand tokens/source first; never invent colors over them.
-  If no token source exists, run `scope` first or mark values `ASSUMED`.
+- Consume the existing brand tokens/source first; never invent colors over them. If no token source exists, run read-only `scope` source extraction (`scripts/source-extract.ts`: intended theme/token definitions vs shipped overrides, near-duplicate colour folding, `UNKNOWN` hover/focus/breakpoint/state gaps, validated `design-contract.json`; fail loudly on unreadable source; skip repo-wide UI initialisation for fixed-canvas graphics or decks unless brand matching is explicitly needed) or mark values `ASSUMED`.
 - The scaffold commands are opt-in and must respect existing CSS variables before
   falling back to defaults; never overwrite client tokens or files without
   explicit approval.
@@ -23,7 +22,7 @@
 Token-bound brand immersion code or audit report covering `::selection`, custom scrollbars, `:focus-visible` ring, adaptive light/dark SVG favicon and web manifest, plus measured contrast pairs, audit JSON receipts, and `PASS / FAIL / NOT RUN / N/A` check table.
 
 ## Procedure
-1. Consume existing tokens; if none exist run `scope` first or mark values `ASSUMED`.
+1. Consume existing tokens; if none exist run read-only `scope` source extraction into a validated `design-contract.json` or mark values `ASSUMED`.
 2. Implement the four micro-interaction/asset surfaces in sections 1–4, preserving client tokens and keyboard access.
 3. Run `brand-assets.ts` audit/scaffold in dry-run then approved write; record contrast and evidence.
 4. Complete the mode checks below and route any broader UI/brand work.
@@ -148,3 +147,4 @@ Load only the linked sections:
 - `visual-foundations.md` §2 Colour, §3 Typography, §6 Elevation/effects
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts, §3
   Read-only boundaries; `web-standards-2027.md` §1 Applicability/N/A, §2 Viewports, §4 Fluid sizing, §7 Fixed-value flags, §8 Accessibility, §9 Performance, §10 QA/evidence; `design-critic-2027.md` §1 Independence, §5 Findings, §6 Labels
+- `scripts/source-extract.ts` for read-only source extraction into the canonical design contract; `scripts/design-contract.ts` for `validate`, `diff`, and `export`
