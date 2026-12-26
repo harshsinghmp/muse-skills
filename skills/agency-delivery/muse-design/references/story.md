@@ -8,7 +8,7 @@ Translates brand strategy, complex data, and messaging into visual narratives wi
 - Script beats on one shared clock. Short motion-graphics default **15–25s**; longer needs a stated `durationReason`, shorter needs a `shortFormReason`; on-screen text stays ≤6 words and readable at viewing size.
 - Storyboard before production: stills and a silent cut come before polish; a stranger must understand the story with sound off and one idea per beat.
 - Music written in code follows the cut's key/tempo and is mastered to a stated loudness target with measured levels, true peak, and timing/note checks; never claim music "sounds good" by ear alone — state what was not verified by ear.
-- Use only licensed fonts, imagery, music, and tools; never name third-party reference brands on screen or in outputs; no reused scenes from unrelated work.
+- Use only licensed fonts, imagery, music, and tools; never name third-party reference brands on screen or in outputs; no reused scenes from unrelated work. Generated image/video follows `templates/media-generation.md` and `scripts/media-brief.ts check`: no living-artist styles, third-party characters/logos, or unlicensed likeness/voice; record provenance/asset log, consent, disclosure, and human frame/ear review; tools never clear rights.
 - WCAG 2.2 AA contrast (4.5:1 body, 3:1 large text on actual moving backgrounds, scrims/backplates where needed), meaningful alt text, colour-blind-safe encoding, reduced-motion alternative; mark page matrix/CWV `N/A` with reason for non-web outputs.
 - Record `PASS / FAIL / NOT RUN / N/A` with evidence labels `Verified / Not tested / Inferred / Blocked`; never pass a storyboard/mock as browser or audio QA.
 
@@ -72,7 +72,7 @@ Use `templates/motion-storyboard.md` as the plan/review horizon and
 5. **Fresh reviews:** new eyes (not the builder) review **story**, **motion**, **look**, and **code**; fix and re-record.
 6. **Music in code:** write/generate music as code to the cut's key and tempo, save source beside exports, align notes/cues to the clock, master to a stated target loudness (`targetLoudnessLufs`) with true peak ≤-1 dBTP; SFX sit under voiceover/reading moments. Report measured `loudnessLufs`, `truePeakDb`, timing, and note checks; state that musicality and mix were **not verified by ear** (`NOT RUN`).
 7. **Measure the rendered cut:** motion in ≥40% of frames, frame jumps measured (list must be empty), unreadable text times measured (list must be empty), shared-clock drift, readability at target viewing size. Record all in `measurements` and run `story-timing.ts check`.
-8. **Deliver:** 2x video export, platform cut(s), thumbnail, script/voiceover copy, beat stills, contact sheet, music/SFX source and exports, beats JSON, timing receipt, checks table; label unrun checks `NOT RUN`.
+8. **Deliver:** 2x video export, platform cut(s), thumbnail, script/voiceover copy, beat stills, contact sheet, music/SFX source and exports, beats JSON, timing receipt, media brief/asset log when generated media is used (`templates/media-generation.md`, `scripts/media-brief.ts check`), checks table; label unrun checks `NOT RUN`.
 
 ## 4. Information Design & Data Storytelling
 
@@ -103,7 +103,7 @@ Structure complex data with progressive disclosure; never dump it on a canvas.
 - [ ] Stills and silent cut produced; fresh story/motion/look/code reviews recorded.
 - [ ] Music written in code to cut/key/tempo; loudness/true-peak/timing/note checks measured; not-by-ear limits stated plainly.
 - [ ] Rendered-cut measurements: motion coverage ≥40% frames, frame-jump list empty, unreadable-text list empty; `story-timing.ts check` receipt attached.
-- [ ] Delivery package complete: 2x video, cut(s), thumbnail, script, stills, contact sheet, music/SFX, beats JSON, checks.
+- [ ] Delivery package complete: 2x video, cut(s), thumbnail, script, stills, contact sheet, music/SFX, beats JSON, checks; generated media has a validated media brief, asset log, rights/consent, disclosure, and human frame/ear review.
 - [ ] Non-web outputs mark page matrix/CWV `N/A` with reason; unrun checks `NOT RUN`; no unlicensed names/assets or reused scenes.
 
 ## Routing
@@ -121,5 +121,5 @@ Load only the linked sections:
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts, §3 Checks & receipts
 - `web-standards-2027.md` §1 Applicability/N/A, §2 Viewports, §3 Layout, §4 Fluid sizing, §5 Viewport/safe areas, §6 Media, §8 Accessibility, §9 Performance/CWV, §10 QA/evidence
 - `design-critic-2027.md` §5 Findings, §6 Labels, §7 Responsive checks
-- `templates/motion-storyboard.md` for the roast, shared-clock beat sheet, music-in-code notes, measurements, and delivery package; `templates/deck-plan.md` when the story becomes a deck; `templates/prompt-library.md` + `scripts/prompt-craft.ts` for AI-assisted narrative/copy prompts; `scripts/story-timing.ts` for the offline timing/motion/audio-level gate
+- `templates/motion-storyboard.md` for the roast, shared-clock beat sheet, music-in-code notes, measurements, and delivery package; `templates/deck-plan.md` when the story becomes a deck; `templates/media-generation.md` + `scripts/media-brief.ts` for generated image/video rules and receipts; `templates/prompt-library.md` + `scripts/prompt-craft.ts` for AI-assisted narrative/copy prompts; `scripts/story-timing.ts` for the offline timing/motion/audio-level gate
 - `templates/responsive-qa-checklist.md` when a web-rendered narrative page is QA'd

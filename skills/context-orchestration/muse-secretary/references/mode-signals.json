@@ -2148,10 +2148,10 @@
         "Fixed-dimension graphics/export assets are non-web artifacts: mark page-viewport matrix…",
         "If a graphic is a responsive web component/embed (hero art, OG preview page), apply the…",
         "Use PASS / FAIL / NOT RUN / N/A plus evidence labels.",
+        "For AI-generated or edited images/video, load templates/media-generation.md and validate…",
+        "Generation never proves likeness, ownership, or visual quality, and never clears rights.",
         "Intake",
-        "Exact purpose and placement (where it will be seen)",
-        "Dimensions, format, bleed/export spec",
-        "Brand tokens and any copy to place"
+        "Exact purpose and placement (where it will be seen)"
       ],
       "text": "Fixed-dimension graphics/export assets are non-web artifacts: mark page-viewport matrix and web Core Web Vitals `N/A` with the export dimensions/ratio, and apply only relevant WCAG 2.2 AA contrast/legibility, alt-text, safe-zone, and file-weight checks. If a graphic is a responsive web component/embed (hero art, OG preview page), apply the 2027 web standard (required views 1440/390/320/768/1280/1920, responsive `srcs"
     },

@@ -2,7 +2,7 @@
 
 ## Critical rules
 
-Fixed-dimension graphics/export assets are non-web artifacts: mark page-viewport matrix and web Core Web Vitals `N/A` with the export dimensions/ratio, and apply only relevant WCAG 2.2 AA contrast/legibility, alt-text, safe-zone, and file-weight checks. If a graphic is a responsive web component/embed (hero art, OG preview page), apply the 2027 web standard (required views 1440/390/320/768/1280/1920, responsive `srcset`/`sizes`, `aspect-ratio`, explicit dimensions) and record evidence honestly. Use `PASS / FAIL / NOT RUN / N/A` plus evidence labels.
+Fixed-dimension graphics/export assets are non-web artifacts: mark page-viewport matrix and web Core Web Vitals `N/A` with the export dimensions/ratio, and apply only relevant WCAG 2.2 AA contrast/legibility, alt-text, safe-zone, and file-weight checks. If a graphic is a responsive web component/embed (hero art, OG preview page), apply the 2027 web standard (required views 1440/390/320/768/1280/1920, responsive `srcset`/`sizes`, `aspect-ratio`, explicit dimensions) and record evidence honestly. Use `PASS / FAIL / NOT RUN / N/A` plus evidence labels. For AI-generated or edited images/video, load `templates/media-generation.md` and validate the brief with `scripts/media-brief.ts check`: relevance gate, prompt anatomy, provenance/asset log, rights/consent, disclosure, artefacts/continuity, and explicit `NOT RUN` inspection boundaries. Generation never proves likeness, ownership, or visual quality, and never clears rights.
 
 ## Intake
 
@@ -18,7 +18,7 @@ Production-ready asset or generation spec: correct dimensions and format, token-
 ## Procedure
 
 1. State the purpose in one line — a banner without a job is wallpaper.
-2. For original/generative art: write the movement/philosophy statement first, then express it — seeded/parametric variation over template defaults.
+2. For original/generative art: write the movement/philosophy statement and relevance verdict first, then express it — seeded/parametric variation over template defaults. Follow `templates/media-generation.md` for image/video briefs, prompt anatomy, provenance, and review checks; no living-artist styles, third-party brands/characters, or unlicensed likeness/voice. If no image strengthens the claim, use typography and colour only.
 3. Confirm exact specs: dimensions, format, safe zones, file size limits, bleed for print.
 4. Compose: hierarchy of one message (graphics carry ONE idea, not three).
 5. Apply brand tokens; contrast-check any text over imagery.
@@ -39,7 +39,7 @@ Production-ready asset or generation spec: correct dimensions and format, token-
 - [ ] Brand tokens applied — no off-palette colors.
 - [ ] Alt text provided for every web asset.
 - [ ] One message per asset — no clutter.
-- [ ] Generative-asset prompts use the brief skeleton GOAL/FORMAT/LAYOUT/TYPE/COLOR/IMAGERY/COPY/CONSTRAINTS/NEGATIVE; render copy exactly, change 1–2 things per iteration.
+- [ ] Generative-asset prompts use the brief skeleton GOAL/FORMAT/LAYOUT/TYPE/COLOR/IMAGERY/COPY/CONSTRAINTS/NEGATIVE; render copy exactly, change 1–2 things per iteration; brief validated by `scripts/media-brief.ts check` with asset log, references rights, disclosure, and human review recorded; image/video checks honest (`NOT RUN` where uninspected).
 - [ ] Stock/human imagery honest: real licensed photos for people (never initials or illustrations as endorsers), provenance kept; avatars 1:1 faces-centered, heroes 16:9 with 30–50% negative space for text.
 - [ ] Resolution ladder delivered (avatars 256/512/1024, headshots up to 1600×2000); prefer higher-res variants, avoid paywalled-plus assets unless requested.
 
