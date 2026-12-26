@@ -71,7 +71,7 @@ export const LAYOUT_PROPERTIES = [
 ];
 
 export const MAX_MICRO_INTERACTION_MS = 2000;
-export const MAX_PRESS_FEEDBACK_MS = 100;
+export const MAX_PRESS_FEEDBACK_MS = 160;
 export const MAX_LOADING_DELAY_MS = 300;
 export const AUTO_MOTION_LIMIT_MS = 5000;
 export const MAX_FLASHES_PER_SECOND = 3;
@@ -193,8 +193,8 @@ function validateMotionEntry(entry: MotionEntry, index: number): string[] {
     }
   }
   if (entry.kind === "press-feedback") {
-    if (!isFiniteNumber(entry.feedbackMs) || entry.feedbackMs >= MAX_PRESS_FEEDBACK_MS) {
-      issues.push(`${label} press-feedback requires feedbackMs < ${MAX_PRESS_FEEDBACK_MS}`);
+    if (!isFiniteNumber(entry.feedbackMs) || entry.feedbackMs < 0 || entry.feedbackMs > MAX_PRESS_FEEDBACK_MS) {
+      issues.push(`${label} press-feedback requires feedbackMs <= ${MAX_PRESS_FEEDBACK_MS}`);
     }
   }
   if (entry.kind === "loading-feedback") {

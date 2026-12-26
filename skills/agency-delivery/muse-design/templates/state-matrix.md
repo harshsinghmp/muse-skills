@@ -29,7 +29,7 @@ applicable cell; mark `N/A` with a reason rather than leaving ambiguous blanks.
 
 - Precedence when multiple states apply: disabled > loading > active > focus >
   hover > default.
-- Loading feedback appears after ~300ms; press feedback is immediate;
+- Loading feedback appears after ~300ms; press feedback is immediate (≤160ms);
   micro-interactions stay <= 2s.
 - Hover-only behavior is prohibited on touch; focus-visible is preserved for
   keyboard; reduced-motion alternative is defined; pointer targets are

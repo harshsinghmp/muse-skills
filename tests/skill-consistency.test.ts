@@ -184,3 +184,156 @@ describe("muse-animate documentation accuracy (Stage 5)", () => {
     expect(skill).toContain("**Anime.js v4.x**");
   });
 });
+
+describe("muse-animate duration and reduced-motion consistency (Stage 5)", () => {
+  const animateRoot = "skills/design-interface/muse-animate";
+  const designRoot = "skills/agency-delivery/muse-design";
+
+  test("reduced-motion fallback uses targeted overrides and keeps busy/progress feedback", () => {
+    const accessibility = read(`${animateRoot}/references/accessibility.md`);
+    const skill = read(`${animateRoot}/SKILL.md`);
+    for (const [name, content] of Object.entries({ accessibility, skill })) {
+      expect({ name, wildcard: content.includes("0.01ms") }).toEqual({ name, wildcard: false });
+      expect({ name, fadeKeyframes: content.includes("@keyframes fade") }).toEqual({ name, fadeKeyframes: true });
+      expect({ name, oldFadeExample: content.includes("animation: fade 0.2s ease") }).toEqual({
+        name,
+        oldFadeExample: false,
+      });
+    }
+    expect(accessibility).not.toMatch(/\*\s*,\s*\*::before\s*,\s*\*::after/);
+    for (const hook of [".reveal", ".parallax", ".marquee", ".spinner", ".progress-bar"]) {
+      expect({ hook, present: accessibility.includes(hook) }).toEqual({ hook, present: true });
+    }
+    expect(accessibility).toContain("animation-play-state: paused");
+    expect(accessibility).toMatch(/busy.*progress|progress.*busy/i);
+  });
+
+  test("pure-fade guidance exempts reduced-motion opacity fallbacks", () => {
+    const principles = read(`${animateRoot}/references/principles.md`);
+    const checklist = read(`${animateRoot}/references/review-checklist.md`);
+    const accessibility = read(`${animateRoot}/references/accessibility.md`);
+    expect(principles).not.toContain("never pure fade on a position change. Stagger");
+    expect(principles).toMatch(/prefers-reduced-motion[^\n]*opacity-only/i);
+    expect(checklist).not.toMatch(/`scale\(0\)` or pure-fade with no initial transform;/);
+    expect(checklist).toMatch(/pure-fade[^|\n]*(non-reduced-motion|reduced-motion)/i);
+    expect(checklist).toMatch(/reduced-motion opacity[^|\n]*exempt/i);
+    expect(accessibility).toMatch(/opacity-only[^\n]*exempt/i);
+  });
+
+  test("one canonical duration scale drives both skills", () => {
+    const principles = read(`${animateRoot}/references/principles.md`);
+    const skill = read(`${animateRoot}/SKILL.md`);
+    const checklist = read(`${animateRoot}/references/review-checklist.md`);
+    const audit = read(`${animateRoot}/references/audit.md`);
+    const accessibility = read(`${animateRoot}/references/accessibility.md`);
+    for (const row of [
+      "| Micro / state | ≤200ms |",
+      "| Press feedback | ≤160ms |",
+      "| Popover / modal | 200–400ms |",
+      "| Large / route | ≤500ms",
+    ]) {
+      expect({ row, present: principles.includes(row) }).toEqual({ row, present: true });
+    }
+    for (const [name, content] of Object.entries({ skill, checklist, audit, accessibility })) {
+      expect({ name, pointsToScale: content.includes("principles.md") && content.includes("§3") }).toEqual({
+        name,
+        pointsToScale: true,
+      });
+    }
+    for (const stale of [
+      "UI stays under 300ms",
+      "100–160ms",
+      "125–200ms",
+      "150–250ms",
+      "200–500ms",
+      "UI duration over 300ms",
+      "UI durations are < 300ms",
+    ]) {
+      expect({ where: "SKILL.md", stale, present: skill.includes(stale) }).toEqual({
+        where: "SKILL.md",
+        stale,
+        present: false,
+      });
+    }
+    for (const stale of ["UI < 300ms", "Sub-300ms", "100–160ms", "125–200ms", "150–250ms", "200–500ms", ">300ms UI"]) {
+      expect({ where: "review-checklist.md", stale, present: checklist.includes(stale) }).toEqual({
+        where: "review-checklist.md",
+        stale,
+        present: false,
+      });
+    }
+    for (const stale of [
+      "80-200ms",
+      "400-700ms",
+      "500-1000ms",
+      "over 300ms feel sluggish",
+      "under 300ms feel abrupt",
+    ]) {
+      expect({ where: "principles.md", stale, present: principles.includes(stale) }).toEqual({
+        where: "principles.md",
+        stale,
+        present: false,
+      });
+    }
+    for (const stale of ["sub-300ms", "tighten to ≤300ms"]) {
+      expect({ where: "audit.md", stale, present: audit.includes(stale) }).toEqual({
+        where: "audit.md",
+        stale,
+        present: false,
+      });
+    }
+    for (const stale of ["≤ 400ms", "80–300ms"]) {
+      expect({ where: "accessibility.md", stale, present: accessibility.includes(stale) }).toEqual({
+        where: "accessibility.md",
+        stale,
+        present: false,
+      });
+    }
+
+    const scrollMotion = read(`${designRoot}/templates/scroll-motion.md`);
+    const interfacePatterns = read(`${designRoot}/references/interface-patterns.md`);
+    const designSkill = read(`${designRoot}/SKILL.md`);
+    const designReadme = read(`${designRoot}/README.md`);
+    const foundations = read(`${designRoot}/references/visual-foundations.md`);
+    const stateMatrix = read(`${designRoot}/templates/state-matrix.md`);
+    for (const [name, content] of Object.entries({
+      scrollMotion,
+      interfacePatterns,
+      designSkill,
+      designReadme,
+      foundations,
+      stateMatrix,
+    })) {
+      expect({ name, pressCap: content.includes("≤160ms") }).toEqual({ name, pressCap: true });
+      expect({ name, oldPressCap: /(< ?100ms|under\s+100ms)/i.test(content) }).toEqual({
+        name,
+        oldPressCap: false,
+      });
+    }
+    expect(scrollMotion).not.toContain("`feedbackMs` <100");
+    expect(scrollMotion).toContain("`feedbackMs` ≤160");
+    for (const [name, content] of Object.entries({
+      readme: read(`${animateRoot}/README.md`),
+      openai: read(`${animateRoot}/agents/openai.yaml`),
+    })) {
+      expect({ name, staleSub300: content.includes("sub-300ms") }).toEqual({ name, staleSub300: false });
+    }
+  });
+
+  test("easing table and examples agree on canonical tokens", () => {
+    const principles = read(`${animateRoot}/references/principles.md`);
+    const skill = read(`${animateRoot}/SKILL.md`);
+    const entrance = principles.split("\n").find((line) => line.includes(".entering {"));
+    const exit = principles.split("\n").find((line) => line.includes(".exiting {"));
+    expect(entrance).toContain("var(--ease-out)");
+    expect(entrance).not.toContain("cubic-bezier");
+    expect(exit).toContain("ease-in");
+    expect(exit).not.toContain("cubic-bezier");
+    expect(principles).toMatch(/cubic-bezier\(0\.4, 0, 0\.2, 1\)/);
+    expect(principles).toMatch(/(never|don't|do not)[^\n]*type[^\n]*cubic-bezier\(0\.4, 0, 0\.2, 1\)/i);
+    expect(skill).toContain("cubic-bezier(0.4, 0, 0.2, 1)");
+    // The warning appears once; the curve is not baked into a shipped example.
+    expect(principles).not.toContain("animation: entrance 250ms cubic-bezier");
+    expect(principles).not.toContain("animation: exit 200ms cubic-bezier");
+  });
+});

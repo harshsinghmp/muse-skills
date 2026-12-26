@@ -59,9 +59,10 @@ If the motion has no purpose or hides content behind a trigger, remove it.
 
 ## 3. Motion rules
 
-- Every animation has a narrative or feedback role. Press feedback is under
-  100ms where measurable; micro-interactions and page transitions are ≤2s;
-  loading feedback appears by ~300ms when the wait is longer than ~300ms.
+- Every animation has a narrative or feedback role. Press feedback is ≤160ms
+  where measurable (aligned with `muse-animate`'s canonical duration scale);
+  micro-interactions and page transitions are ≤2s; loading feedback appears by
+  ~300ms when the wait is longer than ~300ms.
 - Animate transform/opacity on the compositor; avoid layout-triggering
   properties (width, height, top, left, margin, padding, font-size). Document
   any layout exception and its measured cost.
@@ -95,7 +96,7 @@ screenshot, DevTools measurement, or note), and a reason for every `N/A` or
 | `reduced-motion` | Emulate `prefers-reduced-motion: reduce`: reveal/parallax/scroll-linked/auto motion removed or instant |
 | `flashing` | No more than 3 flashes per second in any recorded motion (record `flashingPerSecond`) |
 | `pause-stop` | Any auto-moving content over 5s or looping has a working pause/stop/hide (or `N/A` none) |
-| `duration-budget` | Press feedback <100ms measured; micro/transitions ≤2s; loading feedback by ~300ms |
+| `duration-budget` | Press feedback ≤160ms measured; micro/transitions ≤2s; loading feedback by ~300ms |
 | `layout-stability` | Scroll motion causes no layout shift: CLS ≤0.1, INP ≤200ms; no jank/long-task stalls recorded |
 | `sticky-bounds` | Sticky/pinned sections are bounded, anchors/focus clear the header, links/controls not covered |
 | `scroll-snap-controls` | Snap/carousels do not trap; prev/next/pause, keyboard, and touch reach every item (or `N/A` none) |
@@ -154,7 +155,7 @@ motion fields fail.
 Motion kinds: `scroll-reveal`, `scroll-driven`, `parallax`, `sticky-pin`,
 `scroll-snap`, `carousel`, `page-transition`, `micro-interaction`,
 `press-feedback`, `loading-feedback`, `ambient-loop`. `press-feedback` requires
-`feedbackMs` <100; `loading-feedback` requires `appearsAfterMs` ≤300; any
+`feedbackMs` ≤160; `loading-feedback` requires `appearsAfterMs` ≤300; any
 `autoPlays` looping or >5000ms motion except `loading-feedback` requires
 `pauseControl: true`; layout properties need `layoutExceptionReason`.
 

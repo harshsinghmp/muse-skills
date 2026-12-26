@@ -140,17 +140,11 @@ Loadable by topic; also routable as `/animate-<file>` commands (not separate rou
 --ease-drawer:  cubic-bezier(0.32, 0.72, 0, 1);  /* iOS-like drawer curve */
 ```
 
-Need another curve? Take it from [easing.dev](https://easing.dev/) / [easings.co](https://easings.co/) — don't invent `cubic-bezier(0.4, 0, 0.2, 1)` from memory.
+Need another curve? Take it from [easing.dev](https://easing.dev/) / [easings.co](https://easings.co/) — don't invent `cubic-bezier(0.4, 0, 0.2, 1)` from memory. The [principles.md](references/principles.md) examples use these tokens.
 
-### Duration — UI stays under 300ms
+### Duration — canonical scale lives in [principles.md](references/principles.md)
 
-| Element | Duration |
-|:---|:---|
-| Button press feedback | 100–160ms |
-| Tooltips, small popovers | 125–200ms |
-| Dropdowns, selects | 150–250ms |
-| Modals, drawers | 200–500ms |
-| Marketing / explanatory | can be longer |
+Use the single duration scale in [principles.md](references/principles.md) §3: micro/state ≤200ms, press feedback ≤160ms, popover/modal 200–400ms, large/route ≤500ms with justification. Longer marketing/explanatory motion needs a stated reason.
 
 Reach for a **spring** for drag-with-momentum, "alive" elements, interruptible gestures, decorative mouse-tracking:
 
@@ -242,8 +236,10 @@ Apply the easing + duration tables above. **No approximated values** — every c
 ### Step 7: Reduced motion + pointer gating ships with it
 
 ```css
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
-  .el { animation: fade 0.2s ease; }           /* keep opacity/color, drop transform motion */
+  .el { animation: fade 200ms ease; }          /* keep opacity/color, drop transform motion */
 }
 @media (hover: hover) and (pointer: fine) {
   .el:hover { transform: scale(1.05); }        /* touch fires false hovers on tap */
@@ -255,7 +251,7 @@ const reduce = useReducedMotion();
 const closedX = reduce ? 0 : '-100%';
 ```
 
-Reduced motion = **fewer and gentler** animations, not zero. See [accessibility.md](references/accessibility.md).
+Reduced motion = **fewer and gentler** animations, not zero. Override targeted motion hooks, not `*` — a universal duration override kills spinners, progress, and state feedback. See [accessibility.md](references/accessibility.md).
 
 ### Step 8: Write the code, then state the reasoning
 
@@ -270,7 +266,7 @@ Emit the code. Then in ≤3 lines: the **gate result** (frequency tier + named p
 - **`transform: scale(0)`** entrance — nothing appears from nothing; use `scale(0.95)` + `opacity: 0`.
 - **`ease-in` on a UI element** — starts slow, feels unresponsive.
 - **Built-in `ease-out` on a deliberate animation** — too weak; use `cubic-bezier(0.23, 1, 0.32, 1)`.
-- **UI duration over 300ms** without a reason.
+- **Duration outside the canonical scale** ([principles.md](references/principles.md) §3) without a reason.
 - **Keyframes on toasts/toggles** — restart from zero; use transitions.
 - **Assuming Motion transform shorthands bypass the compositor** — `x`/`y`/`scale` shorthands and full `transform` strings are both compositor-driven; test acceleration on target devices.
 - **Ungated `:hover` motion** — wrap in `@media (hover: hover) and (pointer: fine)`.
@@ -285,7 +281,7 @@ Emit the code. Then in ≤3 lines: the **gate result** (frequency tier + named p
 
 - Run the gate: can you name the frequency tier and the purpose in one word each? If the answer was "no animation," stop there — that *is* the deliverable.
 - Confirm only `transform`/`opacity` (or sanctioned `clip-path`/`height`) are animated.
-- Confirm the easing and duration come from the tables (not invented), and UI durations are < 300ms (or justified).
+- Confirm the easing and duration come from the tables and the canonical duration scale in [principles.md](references/principles.md) §3 (not invented), and anything outside the scale is justified.
 - Confirm `prefers-reduced-motion` and (for hover) pointer gating are present.
 - Confirm exit symmetry and interruption behavior (transitions or springs for rapidly-triggered elements).
 - For a **review/audit** task, confirm [references/review-checklist.md](references/review-checklist.md) was applied and every finding cites a specific rule/value.

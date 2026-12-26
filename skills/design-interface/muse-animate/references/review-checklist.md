@@ -13,11 +13,11 @@ Reviewing a motion PR, auditing existing animations, or gating whether a candida
 | 1 | Purpose | Answers *why* it animates (spatial consistency, state, feedback, explanation, preventing jarring change). "Looks cool" on a frequent element = block. |
 | 2 | Frequency | 100+/day (keyboard, palette) → no animation. Tens/day → remove/reduce. Occasional → standard. Rare → delight allowed. |
 | 3 | Easing | Enter = `ease-out`; exit = `ease-in` (accelerates away); on-screen move = `ease-in-out`; hover = `ease`; constant = `linear`. `ease-in` on an *entrance* = block (delays the moment the user watches). Built-in easings too weak — use custom curves. |
-| 4 | Duration | UI < 300ms. Press 100–160ms, tooltip/popover 125–200ms, dropdown 150–250ms, modal/drawer 200–500ms. |
+| 4 | Duration | Canonical scale in [principles.md](principles.md) §3: micro/state ≤200ms, press ≤160ms, popover/modal 200–400ms, large/route ≤500ms with justification. Flag anything outside it without a reason. |
 | 5 | Physicality | Never `scale(0)` → `scale(0.9–0.97)` + `opacity: 0`. Popovers scale from trigger (`transform-origin: var(--transform-origin)`), not center (modals exempt). |
 | 6 | Interruptibility | Rapid/gesture motion uses transitions or springs (retarget from current state), not keyframes (restart from zero). |
 | 7 | Performance | `transform` + `opacity` only. No `width`/`height`/`margin`/`padding`/`top`/`left`, no `transition: all`, no layout-property animation; Motion `x`/`y`/`scale` shorthands and `transform` strings are both compositor-driven and hardware-accelerated (browser/device dependent), no CSS-var-on-parent driving child transforms. |
-| 8 | Reduced motion | `prefers-reduced-motion` honored (gentler not zero — keep opacity/color, drop movement). Hover gated by `@media (hover: hover) and (pointer: fine)`. |
+| 8 | Reduced motion | `prefers-reduced-motion` honored (gentler not zero — keep opacity/color, drop movement; opacity-only fallbacks ≤200ms are correct and exempt from the pure-fade flag). Hover gated by `@media (hover: hover) and (pointer: fine)`. |
 | 9 | Asymmetry | Deliberate phase (press/hold/confirm) slow; system response snaps. Symmetric press-and-release = flag. |
 | 10 | Stagger | Group entrances stagger 30–80ms. Decorative only — never block interaction. |
 | 11 | Cohesion | Motion matches component + product personality. Playful can bounce; dashboard stays crisp. |
@@ -25,14 +25,14 @@ Reviewing a motion PR, auditing existing animations, or gating whether a candida
 
 ## Aggressive escalation triggers
 
-Flag hard on sight: `transition: all`; `scale(0)` or pure-fade with no initial transform; `ease-in` on an entrance; animation on keyboard/palette/100+/day action; >300ms UI with no reason; `transform-origin: center` on trigger-anchored popover; keyframes on toasts/toggles; animated layout properties; CSS-var→child-transform recalc storm; missing reduced-motion on movement; ungated `:hover`; symmetric press-release; everything-at-once entrance.
+Flag hard on sight: `transition: all`; `scale(0)` or a pure-fade entrance with no initial transform in default (non-reduced-motion) motion (reduced-motion opacity-only fallbacks are exempt); `ease-in` on an entrance; animation on keyboard/palette/100+/day action; duration outside the canonical scale ([principles.md](principles.md) §3) with no reason; `transform-origin: center` on trigger-anchored popover; keyframes on toasts/toggles; animated layout properties; CSS-var→child-transform recalc storm; missing reduced-motion on movement; ungated `:hover`; symmetric press-release; everything-at-once entrance.
 
 ## Qualitative standards
 
 | Standard | Rule |
 |---|---|
 | Meaningful | Motion earns its place: feedback, spatial story, state, or preventing jarring change. Frequency-gated; never on keyboard actions. |
-| Fast | Sub-300ms UI. 180ms dropdown feels faster than 400ms. Instant tooltips after the first. |
+| Fast | Follows the canonical duration scale ([principles.md](principles.md) §3) — micro/state ≤200ms, popover/modal 200–400ms, large/route ≤500ms. 180ms dropdown feels faster than 400ms. Instant tooltips after the first. |
 | Subtle | Small transforms (`scale(0.95–0.98)` press, `translateY(8px)` stagger), bounce 0.1–0.3, blur < 20px. |
 | Consistent | Shared easing/duration tokens; one vocabulary. No five near-identical hand-typed curves. |
 | Spring-feel | `{ type: "spring", visualDuration: 0.4, bounce: 0.2 }` for gestures/drag momentum/alive elements. Interruptible, carries velocity. |

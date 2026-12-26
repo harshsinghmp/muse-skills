@@ -1881,9 +1881,9 @@
         "When to load",
         "Any animation — reduced-motion fallback ships with it, never as a follow-up.",
         "1. prefers-reduced-motion across stacks",
+        "@keyframes fade { from { opacity: 0; } to { opacity: 1; } }",
         "@media (prefers-reduced-motion: reduce) {",
-        ".el { animation: fade 0.2s ease; } / keep opacity/color, drop transform motion /",
-        "const reduce = matchMedia(\"(prefers-reduced-motion: reduce)\").matches;"
+        ".el { animation: fade 200ms ease; } / keep opacity/color, drop transform motion /"
       ],
       "text": "Reduced motion is a medical preference, not a nicety. Vestibular-triggering motion can physically harm users (WCAG 2.1 SC 2.2.2, 2.3.1). Any animation — reduced-motion fallback ships with it, never as a follow-up. **CSS** **WAAPI / JS** **Motion (React)** - **Flashing**: no more than **3 flashes per second** (WCAG 2.3.1). Never animate rapid blink/flash pairs. - **Large movement**: full-screen parallax, background tr"
     },
@@ -1896,10 +1896,10 @@
         "Checklist",
         "[ ] All animations respect prefers-reduced-motion: reduce",
         "[ ] No animation causes layout shift (only transform/opacity animated)",
-        "[ ] Animation durations within canonical tables (sub-300ms for UI)",
+        "[ ] Animation durations within the canonical scale in principles.md §3 (micro/state…",
         "[ ] No scroll-jack or content hiding"
       ],
-      "text": "- **Motion audit**: Verify animations respect reduced-motion, stay within performance budget - **Accessibility audit**: Check for vestibular-disorder triggers - [ ] All animations respect `prefers-reduced-motion: reduce` - [ ] No animation causes layout shift (only `transform`/`opacity` animated) - [ ] Animation durations within canonical tables (sub-300ms for UI) - [ ] No scroll-jack or content hiding - [ ] Tab-focu"
+      "text": "- **Motion audit**: Verify animations respect reduced-motion, stay within performance budget - **Accessibility audit**: Check for vestibular-disorder triggers - [ ] All animations respect `prefers-reduced-motion: reduce` - [ ] No animation causes layout shift (only `transform`/`opacity` animated) - [ ] Animation durations within the canonical scale in `principles.md` §3 (micro/state ≤200ms, press ≤160ms, popover/moda"
     },
     "css-animations": {
       "heading": "CSS Animations, Transitions & Modern Motion",

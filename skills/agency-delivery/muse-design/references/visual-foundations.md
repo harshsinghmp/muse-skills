@@ -71,7 +71,7 @@ Use this when choosing depth, corners, shadows, or motion intent.
   borders/subtler shadows; remove depth that does not signal hierarchy.
 - Effects: one strong effect per screen; gradients/blurs/glows/3D earn their place by clarifying meaning or focus. Offline `scripts/tell-scan.ts check` flags gradient-clipped text, glass/mesh blur, filler/placeholder copy, blanket transitions, `100vh` locks, and repeated pill radii as `Inferred` text tells for a human to confirm or waive; it never proves visual quality.
 - Motion: every animation has a narrative or feedback role; micro-interactions
-  <= 2s, press <100ms, loading feedback by ~300ms; honor reduced-motion. Scroll
+  <= 2s, press ≤160ms, loading feedback by ~300ms; honor reduced-motion. Scroll
   motion rules + checks: `templates/scroll-motion.md`, `scripts/rendered-motion.ts`.
 
 ## 7. Copy-first and typographic framing

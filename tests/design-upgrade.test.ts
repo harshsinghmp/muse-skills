@@ -64,6 +64,7 @@ import {
 import {
   checkRenderedMotion,
   GATE_CHECKS,
+  MAX_PRESS_FEEDBACK_MS,
   RENDERED_MOTION_CHECK_KEYS,
   renderRenderedMotionMarkdown,
 } from "../skills/agency-delivery/muse-design/scripts/rendered-motion";
@@ -4874,7 +4875,14 @@ describe("muse-design upgrade — scroll motion rules and rendered-motion checks
       ],
     });
     expect(motionCheckStatus(press, "motion:press")).toBe("FAIL");
+    expect(motionCheckEvidence(press, "motion:press")).toContain("feedbackMs <= 160");
     if (press.motions[0]) press.motions[0].feedbackMs = 120;
+    expect(motionCheckStatus(press, "motion:press")).toBe("PASS");
+    if (press.motions[0]) press.motions[0].feedbackMs = 160;
+    expect(motionCheckStatus(press, "motion:press")).toBe("PASS");
+    if (press.motions[0]) press.motions[0].feedbackMs = 161;
+    expect(motionCheckStatus(press, "motion:press")).toBe("FAIL");
+    if (press.motions[0]) press.motions[0].feedbackMs = -1;
     expect(motionCheckStatus(press, "motion:press")).toBe("FAIL");
     if (press.motions[0]) press.motions[0].feedbackMs = 60;
     expect(motionCheckStatus(press, "motion:press")).toBe("PASS");
@@ -5135,6 +5143,26 @@ describe("muse-design upgrade — scroll motion rules and rendered-motion checks
       }
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("aligns press-feedback budget to the canonical duration scale across muse-design motion docs", () => {
+    expect(MAX_PRESS_FEEDBACK_MS).toBe(160);
+    const template = fs.readFileSync(SCROLL_MOTION_TEMPLATE_PATH, "utf8");
+    expect(template).toContain("Press feedback ≤160ms");
+    expect(template).toContain("`feedbackMs` ≤160");
+    expect(template).not.toContain("<100ms");
+    expect(template).not.toMatch(/under\s+100ms/i);
+    for (const [name, file] of [
+      ["SKILL.md", SKILL_PATH],
+      ["README.md", path.join(DESIGN_DIR, "README.md")],
+      ["visual-foundations.md", path.join(DESIGN_REFS, "visual-foundations.md")],
+      ["interface-patterns.md", path.join(DESIGN_REFS, "interface-patterns.md")],
+      ["state-matrix.md", path.join(DESIGN_TEMPLATES, "state-matrix.md")],
+    ] as const) {
+      const content = fs.readFileSync(file, "utf8");
+      expect({ name, canonical: content.includes("≤160ms") }).toEqual({ name, canonical: true });
+      expect({ name, stalePressCap: /< ?100ms/i.test(content) }).toEqual({ name, stalePressCap: false });
     }
   });
 

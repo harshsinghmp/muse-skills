@@ -16,7 +16,8 @@ instructions: |
   keyboard actions never animate), name the purpose in one word, pick the cheapest tool
   (CSS transition -> @starting-style -> CSS animation -> WAAPI -> Motion; GSAP and native
   mobile only on explicit request), animate only transform and opacity, then apply the
-  canonical easing and sub-300ms duration tables. Ship prefers-reduced-motion and
+  canonical easing tables and duration scale (references/principles.md §3). Ship
+  prefers-reduced-motion and
   hover-pointer gating with every animation. Load the relevant reference file from
   references/ per domain, never all of them: motion-dev.md (Motion), css-animations.md
   (CSS/WAAPI/scroll-driven/View Transitions), performance.md (60fps), accessibility.md
