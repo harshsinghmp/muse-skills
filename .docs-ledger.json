@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-26T16:03:17.119Z",
-  "head": "03fa21dc002f7b0db6a62e4536823cb8a545b405",
+  "updatedAt": "2026-12-26T16:33:52.691Z",
+  "head": "762862d6cf4b25c1c3afe9d48361956838b65a54",
   "watermark": {
-    "point": 433,
-    "commit": "03fa21dc002f7b0db6a62e4536823cb8a545b405",
-    "date": "2026-12-26T16:03:17.120Z",
+    "point": 436,
+    "commit": "762862d6cf4b25c1c3afe9d48361956838b65a54",
+    "date": "2026-12-26T16:33:52.691Z",
     "releaseTag": "v10.4.2"
   },
   "agentWatermark": {
@@ -19977,6 +19977,124 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-26T16:03:03.978Z"
+    },
+    {
+      "id": "DP-0434",
+      "point": 434,
+      "commit": "51b2023c411d9648b7e725f1c538861869238f83",
+      "shortCommit": "51b2023",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #707 from harshsinghmp/docs/post-design-source-containment-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T16:33:44.481Z"
+    },
+    {
+      "id": "DP-0435",
+      "point": 435,
+      "commit": "192eba6f117eba8faf02cadf352f23f7192d7a41",
+      "shortCommit": "192eba6",
+      "date": "2026-12-26",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "compile contract-grounded design requests",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/prototype.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/ux-writing.md",
+        "skills/agency-delivery/muse-design/references/ux.md",
+        "skills/agency-delivery/muse-design/references/wireframe.md",
+        "skills/agency-delivery/muse-design/scripts/prompt-craft.ts",
+        "skills/agency-delivery/muse-design/templates/prompt-library.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"contract grounded\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"contract grounded\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"contract grounded\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T16:33:44.482Z"
+    },
+    {
+      "id": "DP-0436",
+      "point": 436,
+      "commit": "762862d6cf4b25c1c3afe9d48361956838b65a54",
+      "shortCommit": "762862d",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #708 from harshsinghmp/fix/muse-design-pr6-request-compiler",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T16:33:44.482Z"
     }
   ]
 }
