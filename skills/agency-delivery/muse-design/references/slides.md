@@ -1,6 +1,6 @@
 # 📊 design:slides — Presentation Decks, Slide Layouts & Narrative Pitch Structures
 
-Playbook for high-impact pitch decks, client proposals, product demos, case studies, and QBRs with proven emotional arcs and modern visual slide layout patterns.
+Playbook for decision-ready pitch decks, client proposals, product demos, case studies, and QBRs, with deck arcs and visual layouts presented as starting heuristics that evidence can override.
 
 ---
 
@@ -10,11 +10,25 @@ Playbook for high-impact pitch decks, client proposals, product demos, case stud
 
 ---
 
-## 2. Proven Deck Structures & Emotion Arcs
+## 2. Decision-First Deck Mechanics
+1. **Decision requested**: state the one decision in a sentence, with the decider, owner, and deadline on the opening slide or in the cover note.
+2. **The ask**: make one ask — a named approval, a funding decision, or a specific next step — with options/tradeoffs and the cost of inaction.
+3. **Pre-wiring**: brief allies and record dissent before the formal meeting; assign a presenter, an objection owner, and a decision log (decision, owner, date, next check).
+4. **Objection slide**: put the top three objections in the decider's words beside the proof receipt and who answers each.
+5. **Evidence**: attach a receipt (measured result, test, baseline, or named evidence) to every factual claim; mark an unrun check `NOT RUN` and an unverified claim `ASSUMED`; never invent statistics or quotes.
+6. **Value fit**: name design-for-sale versus design-for-use tension; user evidence and accessibility stay non-negotiable.
 
-| Deck Type | Target Length | Objective | Emotion Arc |
+When no approval or funding decision exists (keynote, solo, or alignment-only deck), mark items 1-4 `N/A` with a reason and keep 5-6.
+
+---
+
+## 3. Deck Structures & Emotion Arcs (Heuristic Defaults)
+
+Treat target lengths and arcs as starting hypotheses, not proven rules; audience, decision context, and evidence override them.
+
+| Deck Type | Target Length | Objective | Emotion Arc (starting heuristic) |
 |:---|:---|:---|:---|
-| **YC Seed Pitch** | 10–12 slides | Early capital raise | Curiosity ➔ Frustration ➔ Hope ➔ Confidence ➔ Trust ➔ Urgency |
+| **Seed Pitch** | 10–12 slides | Early capital raise | Curiosity ➔ Frustration ➔ Hope ➔ Confidence ➔ Trust ➔ Urgency |
 | **B2B Sales Pitch** | 7–10 slides | Close qualified lead | Connection ➔ Pain ➔ Fear of Inaction ➔ Relief ➔ Proof ➔ Next Steps |
 | **Product Demo** | 5–8 slides | Feature walkthrough & ROI | Intrigue ➔ Clarity ➔ Tactile Delight ➔ Business Value ➔ Action |
 | **Agency Client Proposal**| 8–12 slides | Win agency retainer | Empathy ➔ Diagnosis ➔ Strategic Vision ➔ Roadmap ➔ ROI |
@@ -23,7 +37,7 @@ Playbook for high-impact pitch decks, client proposals, product demos, case stud
 
 ---
 
-## 3. The 10-Slide YC Seed Pitch Blueprint
+## 4. The 10-Slide Seed Pitch Blueprint (Starting Heuristic)
 
 1. **Title / Hook**: One-sentence company categorization + punchy mission.
 2. **The Problem**: Concrete, visceral pain experienced by a specific persona today (cost of status quo).
@@ -36,9 +50,13 @@ Playbook for high-impact pitch decks, client proposals, product demos, case stud
 9. **Team**: Founders' unfair domain insights, previous exits, or technical pedigree.
 10. **The Ask / Use of Funds**: Exact round size, runway duration (18–24 mo), and concrete milestones to Series A.
 
+Layer §2 onto every arc above: name the decision requested, put the top three objections and who answers them on one slide, and keep a decision log.
+
 ---
 
-## 4. Visual Layout Patterns
+## 5. Visual Layout Patterns (Default Heuristics)
+
+Use these as defaults when they make the argument clearer; replace them when audience evidence or brand direction calls for another layout.
 
 ### A. The 3-Column Benefit Grid
 ```
@@ -63,10 +81,11 @@ Playbook for high-impact pitch decks, client proposals, product demos, case stud
 
 ---
 
-## 5. Agency Slide Delivery Guardrails
+## 6. Slide Delivery Default Heuristics
+Treat these as defaults; override when audience evidence or decision context calls for it.
 1. **One Idea Per Slide**: If a slide needs more than one major takeaway, split it into two slides.
 2. **Scannable in 3 Seconds**: The title should state the conclusion, not the topic (e.g. *"Revenue grew 4.2x QoQ across EMEA"* instead of *"Regional Revenue Overview"*).
-3. **Typography Contrast**: Minimum 24pt for body text; minimum 44pt for headings. Never use unreadable faint gray text on projectors.
+3. **Typography Contrast**: Default heuristic minimums of 24pt for body text and 44pt for headings; override with evidence, but never use unreadable faint gray text on projectors.
 
 ## Support refs
 
@@ -75,3 +94,5 @@ Load only the linked sections:
 - `visual-foundations.md` §3 Typography, §5 Layout, §7 Copy-first
 - `interface-patterns.md` §8 Charts, §9 Measurements
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
+- `decision-adoption.md` §1 Decision and stakeholder map, §3 Reframe gate, §4 Objection and evidence pack, §5 Pre-wire and meeting plan, §6 Adoption and follow-through
+- `templates/decision-brief.md` before high-stakes direction or pitch gates

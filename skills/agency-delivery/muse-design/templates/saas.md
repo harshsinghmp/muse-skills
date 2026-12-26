@@ -216,7 +216,7 @@ Before emitting any SaaS landing page design or implementation:
 - [ ] **Section Integrity**: All 9 canonical sections are present in sequence.
 - [ ] **Problem-Solving Copy**: Headlines avoid AI clichés (`Elevate`, `Unleash`, `Next-Gen`) and speak to concrete pain and measurable outcomes.
 - [ ] **Copywriting Framework Selected**: Clear mapping to one of the 9 frameworks (AIDA, PASTOR, 4 P's, PRUNE, SLAP, So What, PAPA, Star-Story-Solution, SPIN).
-- [ ] **Responsive Viewport Conformance**: Tested from 375px mobile to 1920px desktop; zero horizontal overflow.
+- [ ] **Responsive Viewport Conformance**: Tested at 390px mobile and 1280px desktop baselines (plus wider screens where relevant); zero horizontal overflow.
 - [ ] **Touch Ergonomics**: All buttons, form controls, and interactive tabs meet the 44×44px touch target minimum on mobile.
 - [ ] **Accessibility (WCAG 2.2 AA)**: Contrast ratio ≥ 4.5:1 on all text; marquee respects `prefers-reduced-motion`.
 - [ ] **Zero Stock Slop**: Authentic UI mockups, real SVG icons, and verified customer testimonials.

@@ -53,7 +53,7 @@ only the matched reference:
 | **prototype** | "prototype this flow", "clickable mock", "test the riskiest screen first" | Riskiest-visual-unknown-first clickable mock → fast test → locked/iterate/kill verdict | [references/prototype.md](references/prototype.md) |
 | **uikit** | "uikit", "ui kit", "component library", "starwind-ui", "stitch-design-taste", "design system components", "primitives" | Component libraries, headless primitives, reusable component kits, tokens-to-components | [references/uikit.md](references/uikit.md) |
 | **story** | "visual storytelling", "visual narrative", "storyboard", "data storytelling", "infographic narrative", "emotional journey" | Visual narrative design: story arcs (setup → conflict → resolution), video storyboards, infographics/data storytelling, emotional journeys, cross-platform visual adaptations | [references/story.md](references/story.md) |
-| **canvas** | "design canvas", "canvas relay", "live component preview", "component preview pipe", "oklch visualizer", "mermaid export", "visual sandbox" | Dynamic visual artifact streaming, live component preview pipe (375px/768px/1440px), OKLCH palette contrast visualizer, and interactive Mermaid graph exporter | [references/canvas.md](references/canvas.md) |
+| **canvas** | "design canvas", "canvas relay", "live component preview", "component preview pipe", "oklch visualizer", "mermaid export", "visual sandbox" | Dynamic visual artifact streaming, live component preview pipe (390px mobile / 1280px desktop baselines (optional 1024px tablet)), OKLCH palette contrast visualizer, and interactive Mermaid graph exporter | [references/canvas.md](references/canvas.md) |
 | **3d** | "3d scene", "interactive 3d", "webgl", "3d asset optimization" | Interactive 3D web scenes, real-time embeds, render setups, and glTF optimization | [references/3d.md](references/3d.md) |
 | **audit** | "design audit", "design QA", "audit this screen", "contrast check", "design handoff review", "check accessibility" | Score the view at 390/1280 against hierarchy, contrast, states, tokens, copy, and responsive integrity; severity-routed fixes | [references/audit.md](references/audit.md) |
 | **brand-immersion** | "brand-immersion", "brand immersion", "adaptive favicon", "brand assets audit", "selection color", "focus ring" | Brand immersion and adaptive asset standard with evidence-backed audit | [references/brand-immersion.md](references/brand-immersion.md) |
@@ -71,17 +71,23 @@ tokens on every run.
 
 These files are **not modes** and are never loaded by default. A mode links to
 specific sections; load only the linked section(s), not the whole file.
+**Decision-check exception:** whenever a Deliverable ladder decision check
+applies in any mode, load `references/decision-adoption.md` §1 and use
+`templates/decision-brief.md`, even if that mode does not list them.
 
 | File | Load when | Consumed by modes | Linking rule |
 |:---|:---|:---|:---|
 | [visual-foundations.md](references/visual-foundations.md) | colour, type, spacing, layout, hierarchy, elevation, copy-first framing, imagery relevance, styleguide checks | `ui`, `wireframe`, `ux-writing`, `dashboard`, `audit`, `brand-immersion`, `scope` | cite numbered section(s), e.g. §2 Colour |
 | [interface-patterns.md](references/interface-patterns.md) | component states, forms/buttons, navigation, tables/lists, feedback, mobile, icons, charts, measurement defaults | `ui`, `ux`, `ux-writing`, `dashboard`, `wireframe`, `prototype`, `audit` | cite numbered section(s), e.g. §1 States |
 | [evidence-protocol.md](references/evidence-protocol.md) | checks, receipts, baselines 390/1280, read-only vs write boundaries, negative tests, handoff diffs | `audit`, `scope`, `ui`, `dashboard`, `brand-immersion`, `prototype` | cite numbered section(s), e.g. §2 Baseline |
+| [decision-adoption.md](references/decision-adoption.md) | decision request and decider/approver map, incentives, reframe gate, objection evidence pack, pre-wire, adoption follow-through, situation playbook, ethics | `ui`, `ux`, `branding`, `prototype`, `slides`; any mode when a Deliverable ladder decision check applies | cite numbered section(s), e.g. §1 Decision and stakeholder map |
 
-Templates: `templates/state-matrix.md`, `templates/component-doc.md`, and
-`templates/handoff-packet.md` are output scaffolds used by the modes that link
-them. `templates/saas.md` and `templates/developer.md` are adaptable layout
-starter skeletons — starting hypotheses, not mandatory formulas.
+Templates: `templates/state-matrix.md`, `templates/component-doc.md`,
+`templates/handoff-packet.md`, and `templates/decision-brief.md` are output
+scaffolds used by the modes that link them (and `templates/decision-brief.md`
+also applies to any Deliverable ladder decision check). `templates/saas.md` and
+`templates/developer.md` are adaptable layout starter skeletons — starting
+hypotheses, not mandatory formulas.
 
 ## When to Use
 
@@ -143,6 +149,7 @@ question — only when the wrong answer would completely change the output.
 | Input | Default if missing | One-question trigger |
 |:---|:---|:---|
 | Objective / success signal | Declare a plausible primary goal | Only if wrong goal changes the whole output |
+| Decision + adoption context | Requester names the decider only when stated; otherwise record decider/approver UNKNOWN and adoption signal | Ask only if the wrong decider blocks the whole output |
 | Audience + context/device | Mobile-first, general audience | Never ask if brief implies one |
 | Brand/token source | Fresh temporary direction | Never invent over an existing brand; ask only if brand docs are referenced but missing |
 | Approved reference/direction | Explore 2–3 ownable directions | Ask only if client approval is a stated gate |
@@ -159,23 +166,29 @@ intended direction) plus explicit defaults/assumptions. No long questionnaires.
    propose one and design to it).
 2. **Assumptions** — material only, marked `ASSUMED`; at most one open question.
 3. **Deliverable** — the mode's artifact (layout spec, tokens, flow, copy deck, etc.).
-4. **Build specs** — tokens/values, states, copy, responsive behaviour,
+4. **Decision & adoption brief**: decision requested, decider/approver,
+   stakeholder incentives, top objections, pre-wire ally, success signal beyond
+   the artifact; N/A for solo work with no approval gate.
+5. **Build specs** — tokens/values, states, copy, responsive behaviour,
    accessibility, asset notes.
-5. **Checks and receipts** — table with `PASS / FAIL / NOT RUN / N/A` and
+6. **Checks and receipts** — table with `PASS / FAIL / NOT RUN / N/A` and
    evidence (command output, dimensions, contrast ratio, manual verification).
-6. **Risks, gaps, open gates** — unresolved items and next mode/gate; never
+7. **Risks, gaps, open gates** — unresolved items and next mode/gate; never
    claim ready without evidence.
 
 ### Deliverable ladder
 
-| Stage | Mode | Approved before next? |
+| Stage | Mode | Decision check before next? |
 |:---|:---|:---|
 | Structure | `wireframe`, `ux` | Yes (unless single-pass small ask) |
 | Direction | `ui` style tile, `branding` tokens | Yes |
 | Final art | `ui` hi-fi, `logo`, `socials`, `graphics` | Yes |
 
-Skipping an approval gate is how rework happens. Copy-first framing comes
-before visual polish in every UI/wireframe stage.
+Name the decider or mark `ASSUMED`/`UNKNOWN`; pre-wire allies and dissent before
+the formal review. Any ladder decision check may load `decision-adoption.md` §1
+and `templates/decision-brief.md` even when the current mode does not list them.
+Skipping a decision check is how rework happens. Copy-first framing comes before
+visual polish in every UI/wireframe stage.
 
 ### Defaults (client tokens override whenever they exist)
 
@@ -229,7 +242,10 @@ Design-specific safety:
    invented direction every time. Emit the Design Read + assumptions.
 2. **Resolve exactly one mode.** Match against the Modes table; ambiguous →
    ask one question, then proceed. Load only that mode's reference and the
-   linked support sections it names (never load unlinked support refs).
+   linked support sections it names. Exception: when a Deliverable ladder
+   decision check applies, load `references/decision-adoption.md` §1 and
+   `templates/decision-brief.md` even if the mode does not list them. Never
+   load other unlinked support refs.
 3. **Execute the mode playbook.** Follow its Critical rules → Intake →
    Deliverable → Procedure → Mode-specific checks in order.
 4. **Gate and deliver.** Produce the cross-mode output contract with
@@ -241,14 +257,19 @@ Design-specific safety:
 ## Pitfalls
 
 - Designing hi-fi before structure/copy is agreed — rework machine.
+- Designing for a nameless rational approver — no named decider, incentive map,
+  or fallback when approval is diffuse.
+- Treating "should" as a case — translate every should into the decider's goal
+  and tradeoff.
+- Output worship — adding artifacts when a smaller, funded ask is needed.
 - Inventing brand colors, fonts, or voice over an existing brand — extract first.
 - Filler lorem in final output, vague kickers, or generic gradient-highlight
   second headline lines.
 - More than two type families, default-only font weights, or untuned tight
   tracking on display type.
 - Generic blob/light-leak/isometric imagery that does not strengthen the claim.
-- Happy-path-only components — every component needs hover, focus-visible,
-  disabled, loading, empty, and error states.
+- Happy-path-only components — specify all applicable states; async or data
+  components include loading, empty, and error states.
 - Hover-only affordances on touch; missing keyboard path; color-only state cues.
 - Default OS artifacts: generic blue `::selection`, default scrollbars, unpadded
   focus rectangles, or static dark favicons.
@@ -264,6 +285,8 @@ Design-specific safety:
 ## Verification
 
 - [ ] Exactly one mode resolved and its reference playbook followed end to end.
+- [ ] Decision and adoption brief exists or is `N/A` with a reason; the single
+      decision requested and adoption signal are recorded.
 - [ ] Every visual decision traces to an intake input (goal, audience, brand, or
       approved reference); material assumptions marked `ASSUMED`.
 - [ ] Copy-first framing done: real headline, labels, primary action before

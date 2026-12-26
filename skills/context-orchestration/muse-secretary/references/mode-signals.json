@@ -2121,7 +2121,7 @@
         "> Core Directives: CNV-001 through CNV-004",
         "The canvas mode bridges generative AI coding and visual design fidelity.",
         "It streams live UI components, interactive OKLCH design token palettes, and Mermaid…",
-        "It enforces modern web design standards: a 1440px high-resolution widescreen desktop…",
+        "It enforces modern web design standards: 390px mobile and 1280px desktop baselines,…",
         "The 4 Core Invariants (CNV-001 – CNV-004)",
         "Asset[\"Design Component / OKLCH Tokens / Mermaid MMD\"] --> Relay[\"canvas-relay CLI…"
       ],
@@ -2176,12 +2176,12 @@
         "Answers one visual question (\"does this flow read?\") before hi-fi investment.",
         "Mock never becomes production markup.",
         "Intake",
-        "The single riskiest visual unknown, stated as one question (e.g.",
+        "The single riskiest visual unknown, stated as one user question (e.g.",
         "\"can first-time buyers find checkout in this layout?\")",
-        "Approved structure (wireframe) and direction inputs (tokens, brand doc, or style tile) —…",
-        "Real copy for the tested path; fake data flagged as fake"
+        "Separate decider question: what must the decider approve or fund next, and what proof do…",
+        "Approved structure (wireframe) and direction inputs (tokens, brand doc, or style tile) —…"
       ],
-      "text": "Disposable by design. Answers one visual question (\"does this flow read?\") before hi-fi investment. Mock never becomes production markup. - The single riskiest visual unknown, stated as one question (e.g. \"can first-time buyers find checkout in this layout?\") - Approved structure (`wireframe`) and direction inputs (tokens, brand doc, or style tile) — prototype tests, never invents - Real copy for the tested path; fak"
+      "text": "Disposable by design. Answers one visual question (\"does this flow read?\") before hi-fi investment. Mock never becomes production markup. - The single riskiest visual unknown, stated as one user question (e.g. \"can first-time buyers find checkout in this layout?\") - Separate decider question: what must the decider approve or fund next, and what proof do they need? - Approved structure (`wireframe`) and direction inpu"
     },
     "scope": {
       "heading": "scope — Design System Extraction, Token Mapping & Documentation",
@@ -2200,16 +2200,16 @@
     "slides": {
       "heading": "design:slides — Presentation Decks, Slide Layouts & Narrative Pitch Structures",
       "anchors": [
-        "Playbook for high-impact pitch decks, client proposals, product demos, case studies, and…",
+        "Playbook for decision-ready pitch decks, client proposals, product demos, case studies,…",
         "1. When to Use",
         "Building investor pitch decks (Seed, Series A), sales presentations, keynote slide decks,…",
         "Enriching design:story with executive presentation design patterns.",
-        "2. Proven Deck Structures & Emotion Arcs",
-        "| Deck Type | Target Length | Objective | Emotion Arc |",
-        "|:---|:---|:---|:---|",
-        "| YC Seed Pitch | 10–12 slides | Early capital raise | Curiosity ➔ Frustration ➔ Hope ➔…"
+        "2. Decision-First Deck Mechanics",
+        "Decision requested: state the one decision in a sentence, with the decider, owner, and…",
+        "The ask: make one ask — a named approval, a funding decision, or a specific next step —…",
+        "Pre-wiring: brief allies and record dissent before the formal meeting; assign a presenter,…"
       ],
-      "text": "Playbook for high-impact pitch decks, client proposals, product demos, case studies, and QBRs with proven emotional arcs and modern visual slide layout patterns. --- - Building investor pitch decks (Seed, Series A), sales presentations, keynote slide decks, product demos, quarterly business reviews (QBRs), and conference presentations. - Enriching `design:story` with executive presentation design patterns. --- | Deck"
+      "text": "Playbook for decision-ready pitch decks, client proposals, product demos, case studies, and QBRs, with deck arcs and visual layouts presented as starting heuristics that evidence can override. --- - Building investor pitch decks (Seed, Series A), sales presentations, keynote slide decks, product demos, quarterly business reviews (QBRs), and conference presentations. - Enriching `design:story` with executive presentat"
     },
     "socials": {
       "heading": "socials — Social design system: profile kit, post templates per format, grid rhythm.",

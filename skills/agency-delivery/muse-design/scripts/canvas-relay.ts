@@ -103,9 +103,9 @@ export function generateComponentPreview(input: PreviewInput): PreviewBundle {
   const scriptNonce = randomBytes(16).toString("base64");
 
   const viewportWidths: Record<ViewportMode, number> = {
-    mobile: 375,
-    tablet: 768,
-    desktop: 1440,
+    mobile: 390,
+    tablet: 1024,
+    desktop: 1280,
     fluid: 0,
   };
 

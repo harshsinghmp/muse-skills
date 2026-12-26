@@ -10,8 +10,9 @@
   anything; preserve what exists and state any introduction.
 - One clear primary action per screen; destructive actions are separate. One
   strong effect maximum; every effect must clarify hierarchy or meaning.
-- All component states are named (default, hover, focus-visible, active,
-  disabled, loading, empty, success, error) and all text pairs pass AA contrast.
+- All applicable component states are named (default, hover, focus-visible,
+  active, disabled, loading, empty, success, error); async or data components
+  include loading, empty, and error. All text pairs pass AA contrast.
 - Layout is specified at **390px and 1280px** (plus 320px minimum reflow); no
   hover-only affordances, no unintended horizontal scroll, 44×44px touch targets.
 - Clients' existing design system or brand-specific deliberate choice overrides
@@ -20,6 +21,8 @@
 ## Intake
 
 - Page inventory and each page's single business goal; primary conversion/action.
+- Decision owner, decider/approvers and actual approval path (mark
+  `ASSUMED`/`UNKNOWN` when unstated); adoption signal.
 - Audience and primary device/context (mobile-first if unknown).
 - Brand tokens or brand doc (mandatory if the client has one); approved
   references/mood; existing stack and component library.
@@ -45,7 +48,9 @@ checks table with receipts (`PASS / FAIL / NOT RUN / N/A`).
 2. **Direction.** When exploring, produce 2–3 ownable style tiles; when
    executing an approved direction, produce one. Each names its typographic
    idea, colour roles, imagery relevance, and one signature move. Avoid default
-   font/weight/tracking/gradient combos.
+   font/weight/tracking/gradient combos. At high-stakes direction gates, add a
+   one-slide rationale pack (recommendation, alternative, tradeoff, proof) and
+   an ally/pre-wire note before the formal review.
 3. **Grid and spacing.** Set the 4px/8px scale before blocks; inter-group gap at
    least 2× intra-group gap. Prefer space, then surface shift, then dividers.
 4. **Type hierarchy.** Display + text family (≤2 families), modular scale,
@@ -88,6 +93,10 @@ checks table with receipts (`PASS / FAIL / NOT RUN / N/A`).
 
 - [ ] Copy-first brief and real copy present; hero relevance and primary action
       clear in 3–5 seconds; no lorem or filler vocabulary in final.
+- [ ] Decision owner, decider/approvers and pre-wire status recorded (or
+      `N/A` with reason when solo or no approval gate); high-stakes direction
+      includes a one-slide rationale pack (recommendation, alternative,
+      tradeoff, proof).
 - [ ] Hierarchy readable at arm's length: one primary action per screen, one
       clear focal point, no unresolved "does it help?" element.
 - [ ] All text pairs AA contrast (4.5:1 body / 3:1 large) measured; no
@@ -123,3 +132,4 @@ Load only the linked sections:
 - `interface-patterns.md` §1 States, §2 Controls/forms, §4 Cards/tables, §6
   Mobile, §8 Charts
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
+- `decision-adoption.md` §1 Decision and stakeholder map, §4 Objection and evidence pack, §5 Pre-wire and meeting plan; `templates/decision-brief.md` for high-stakes direction gates
