@@ -28,7 +28,7 @@ Our LCP is 4.2s on mobile — diagnose and fix.
 
 | Mode | Request it with | Deliverable |
 |:---|:---|:---|
-| **frontend** | build pages, components, frontend features | Frontend: implement components/pages per spec, project patterns first. |
+| **frontend** | build pages, components, frontend features, design-contract builds | Frontend: implement components/pages per spec and design contract, project patterns first. |
 | **backend** | APIs, data models, auth, integrations | Backend: APIs, schemas, auth, and integrations with the project's stack. |
 | **fullstack** | end-to-end features | Fullstack: full features data-to-UI with the verification gate. |
 | **ecommerce** | e-commerce functionality | E-commerce: catalog, cart, checkout, payments — failure states included. |
@@ -95,6 +95,21 @@ bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --verify-package drizzl
 # Scan codebase for unquarantined top-level browser globals (window, localStorage)
 bun skills/agency-delivery/muse-webdev/scripts/webdev.ts --ssr-boundary-scan ./src
 ```
+
+## Design Contract Usage
+
+When a project ships `.agents/brand/design-contract.json`, `frontend` and `implement` validate and export it before styling:
+
+```bash
+bun skills/agency-delivery/muse-design/scripts/design-contract.ts validate .agents/brand/design-contract.json
+bun skills/agency-delivery/muse-design/scripts/design-contract.ts export .agents/brand/design-contract.json --format tailwind --out src/styles/tokens.css
+bun skills/agency-delivery/muse-design/scripts/design-contract.ts diff before-contract.json .agents/brand/design-contract.json
+bun skills/agency-delivery/muse-webdev/scripts/contract-usage.ts check usage.json [--json] [--strict] [--out <file>]
+```
+
+- Components bind to named contract tokens; raw literals require a declared `escapeHatch` with `role` and `reason`, and `Keep` items are preserved with evidence.
+- `contract-usage.ts check` verifies the written usage receipt (metadata, contract validation/export/diff receipts, token bindings, token resolution against a readable contract, view evidence at 1440/390/320, and explicit statuses) and always reports the tool boundary `NOT RUN`.
+- Walkthrough and receipt template: `templates/design-contract-usage.md`.
 
 ## How it works
 

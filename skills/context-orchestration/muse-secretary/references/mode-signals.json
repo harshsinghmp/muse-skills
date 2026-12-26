@@ -2782,14 +2782,14 @@
       "anchors": [
         "Intake",
         "Design spec or wireframes (from design or client)",
+        "Project design contract at .agents/brand/design-contract.json (validate with…",
         "Existing component library/patterns to reuse",
         "Data requirements and state boundaries",
         "Responsive and interactive expectations",
         "Deliverable",
-        "Implemented, tested components/pages following repo conventions, with states…",
-        "Procedure"
+        "Implemented, tested components/pages following repo conventions, with states…"
       ],
-      "text": "- Design spec or wireframes (from `design` or client) - Existing component library/patterns to reuse - Data requirements and state boundaries - Responsive and interactive expectations Implemented, tested components/pages following repo conventions, with states (loading/empty/error), responsive behavior, and the verification gate green. 1. Read the design spec; list components to build vs reuse — prefer a maintained c"
+      "text": "- Design spec or wireframes (from `design` or client) - Project design contract at `.agents/brand/design-contract.json` (validate with `muse-design/scripts/design-contract.ts validate`) - Existing component library/patterns to reuse - Data requirements and state boundaries - Responsive and interactive expectations Implemented, tested components/pages following repo conventions, with states (loading/empty/error), resp"
     },
     "fullstack": {
       "heading": "fullstack — Fullstack: full features data-to-UI with Three-Perspective Security Architecture (fullstack-guardian) and verification gate.",
@@ -2843,7 +2843,7 @@
         "Spec packet with ready-for-agent label (Problem / Solution / Stories / Seams /…",
         "Existing stack detected (package.json, router, 2–3 representative files) — repo patterns…",
         "Scope boundary from the spec's non-goals; anything outside is a new spec, not scope creep",
-        "Deliverable"
+        "Project design contract at .agents/brand/design-contract.json for UI slices…"
       ],
       "text": "Consumes a `spec` packet. No spec → run `spec` first (or `prototype` if the unknown is technical, not textual). Code ships only through the review chain. - Spec packet with ready-for-agent label (Problem / Solution / Stories / Seams / Assumptions) - Existing stack detected (package.json, router, 2–3 representative files) — repo patterns win - Scope boundary from the spec's non-goals; anything outside is a new spec, n"
     },

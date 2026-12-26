@@ -5117,7 +5117,7 @@ NextApp relies on RedisCache
 
     test("Sol: webdev realtime-bus mode implements distributed pub-sub backplane, monotonic sequence IDs, 45s heartbeat pruning, and sub-50ms fanout", () => {
       const webdevSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev/SKILL.md"), "utf8");
-      expect(webdevSkill).toContain("version: 2.0.0");
+      expect(webdevSkill).toContain("version: 2.1.0");
       expect(webdevSkill).toContain("| **realtime-bus** |");
 
       const busRef = fs.readFileSync(
