@@ -1730,6 +1730,26 @@ describe("muse-design upgrade — read-only source extraction into the design co
       expect(externalError).toBeInstanceOf(SourceExtractionError);
       expect((externalError as Error).message).toContain("Cannot read external stylesheet");
 
+      const snapshotDir = path.join(dir, "snapshot");
+      fs.mkdirSync(snapshotDir);
+      const outsideCss = path.join(dir, "outside.css");
+      fs.writeFileSync(outsideCss, minimalThemeCss(), "utf8");
+      const nonCss = path.join(snapshotDir, "not-css.txt");
+      fs.writeFileSync(nonCss, minimalThemeCss(), "utf8");
+      for (const [name, href, expectedMessage] of [
+        ["traversal", "../outside.css", "path escapes the snapshot directory"],
+        ["absolute", path.resolve(outsideCss), "use a relative .css path inside the snapshot directory"],
+        ["non-css", "not-css.txt", "linked stylesheets must be local .css files"],
+      ] as const) {
+        const escapedHtml = path.join(snapshotDir, `${name}.html`);
+        fs.writeFileSync(
+          escapedHtml,
+          `<!doctype html><html><head><link rel="stylesheet" href="${href}"></head></html>`,
+          "utf8",
+        );
+        expect(() => extractSources([escapedHtml])).toThrow(expectedMessage);
+      }
+
       expect(() => extractSources([path.join(dir, "missing.css")])).toThrow(/Cannot read source/);
       const emptyPath = path.join(dir, "empty.css");
       fs.writeFileSync(emptyPath, "   \n", "utf8");
