@@ -95,11 +95,17 @@ export interface MermaidExportResult {
   summary: string;
 }
 
+export interface SandboxViolation {
+  ruleId: string;
+  description: string;
+  target: string;
+}
+
 export interface SandboxSecurityReport {
   isSecure: boolean;
   cspEnforced: boolean;
   hasCredentialLeaks: boolean;
-  violations: Array<{ ruleId: string; description: string; target: string }>;
+  violations: SandboxViolation[];
   summary: string;
 }
 
@@ -725,11 +731,14 @@ const STATIC_UTILITIES: Record<string, string> = {
 };
 
 const SAFE_CSS_VALUE_RE = /^[a-zA-Z0-9#%().,\-+_/\s*]+$/;
+const UNSAFE_BRACKET_FUNCTION_RE = /(?:url|image-set|expression)\s*\(/i;
 
 function safeBracketValue(raw: string): string | null {
   if (!raw.startsWith("[") || !raw.endsWith("]")) return null;
   const value = raw.slice(1, -1).trim();
   if (!value || !SAFE_CSS_VALUE_RE.test(value)) return null;
+  if (value.includes("/*") || value.includes("*/")) return null;
+  if (UNSAFE_BRACKET_FUNCTION_RE.test(value)) return null;
   return value;
 }
 
@@ -1170,6 +1179,244 @@ export function compileLocalUtilityCss(componentCode: string): string {
   ].join("\n");
 }
 
+interface CanvasHtmlTag {
+  name: string;
+  attrs: Map<string, string>;
+  start: number;
+  end: number;
+}
+
+const HTML_NAMED_ENTITIES: Record<string, string> = {
+  amp: "&",
+  quot: '"',
+  apos: "'",
+  lt: "<",
+  gt: ">",
+  colon: ":",
+  tab: "\t",
+  newline: "\n",
+  sol: "/",
+  bsol: "\\",
+};
+
+function decodeHtmlCodePoint(code: number, fallback: string): string {
+  return Number.isFinite(code) && code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : fallback;
+}
+
+function decodeHtmlEntities(value: string): string {
+  return value
+    .replace(/&#x([0-9a-f]+);?/gi, (match, hex: string) => decodeHtmlCodePoint(Number.parseInt(hex, 16), match))
+    .replace(/&#(\d+);?/g, (match, decimal: string) => decodeHtmlCodePoint(Number.parseInt(decimal, 10), match))
+    .replace(/&(amp|quot|apos|lt|gt|colon|tab|newline|sol|bsol);/gi, (match, name: string) => {
+      return HTML_NAMED_ENTITIES[name.toLowerCase()] ?? match;
+    });
+}
+
+function parseHtmlTags(html: string): CanvasHtmlTag[] {
+  const tags: CanvasHtmlTag[] = [];
+  let index = 0;
+
+  while (index < html.length) {
+    const lt = html.indexOf("<", index);
+    if (lt === -1) break;
+
+    if (html.startsWith("<!--", lt)) {
+      const commentEnd = html.indexOf("-->", lt + 4);
+      index = commentEnd === -1 ? html.length : commentEnd + 3;
+      continue;
+    }
+    if (html.startsWith("<![CDATA[", lt)) {
+      const cdataEnd = html.indexOf("]]>", lt + 9);
+      index = cdataEnd === -1 ? html.length : cdataEnd + 3;
+      continue;
+    }
+    if (!/[a-zA-Z]/.test(html[lt + 1] ?? "")) {
+      index = lt + 1;
+      continue;
+    }
+
+    const start = lt;
+    let cursor = lt + 1;
+    while (cursor < html.length && /[a-zA-Z0-9:-]/.test(html[cursor] ?? "")) cursor += 1;
+    const name = html.slice(lt + 1, cursor).toLowerCase();
+    const attrs = new Map<string, string>();
+    let selfClosing = false;
+
+    while (cursor < html.length) {
+      while (cursor < html.length && /\s/.test(html[cursor] ?? "")) cursor += 1;
+      if (cursor >= html.length) break;
+
+      const char = html[cursor];
+      if (char === ">") {
+        cursor += 1;
+        break;
+      }
+      if (char === "/") {
+        if (html[cursor + 1] === ">") {
+          selfClosing = true;
+          cursor += 2;
+          break;
+        }
+        cursor += 1;
+        continue;
+      }
+
+      const attrStart = cursor;
+      while (cursor < html.length && !/[\s=/>]/.test(html[cursor] ?? "")) cursor += 1;
+      const attrName = html.slice(attrStart, cursor).toLowerCase();
+      while (cursor < html.length && /\s/.test(html[cursor] ?? "")) cursor += 1;
+
+      let attrValue = "";
+      if (html[cursor] === "=") {
+        cursor += 1;
+        while (cursor < html.length && /\s/.test(html[cursor] ?? "")) cursor += 1;
+        const quote = html[cursor];
+        if (quote === '"' || quote === "'") {
+          cursor += 1;
+          const valueStart = cursor;
+          while (cursor < html.length && html[cursor] !== quote) cursor += 1;
+          attrValue = html.slice(valueStart, cursor);
+          if (cursor < html.length) cursor += 1;
+        } else {
+          const valueStart = cursor;
+          while (cursor < html.length && !/[\s>]/.test(html[cursor] ?? "")) cursor += 1;
+          attrValue = html.slice(valueStart, cursor);
+        }
+      }
+
+      if (attrName && !attrs.has(attrName)) {
+        attrs.set(attrName, decodeHtmlEntities(attrValue));
+      }
+    }
+
+    tags.push({ name, attrs, start, end: cursor });
+
+    if (!selfClosing && (name === "script" || name === "style" || name === "textarea" || name === "title")) {
+      const closePattern = new RegExp(`</${name}\\s*>`, "ig");
+      closePattern.lastIndex = cursor;
+      const closeMatch = closePattern.exec(html);
+      cursor = closeMatch ? closeMatch.index + closeMatch[0].length : html.length;
+    }
+    index = cursor;
+  }
+
+  return tags;
+}
+
+function stripPreviewNavigationTags(html: string): string {
+  const forbidden = parseHtmlTags(html).filter((tag) => tag.name === "meta" || tag.name === "base");
+  if (forbidden.length === 0) return html;
+
+  let result = "";
+  let cursor = 0;
+  for (const tag of forbidden) {
+    if (tag.start < cursor) continue;
+    result += html.slice(cursor, tag.start);
+    cursor = tag.end;
+  }
+  return result + html.slice(cursor);
+}
+
+const CSP_NONCE_OR_HASH_RE = /^'(?:nonce-[a-z0-9+/_-]+=*|sha(?:256|384|512)-[a-z0-9+/_-]+=*)'$/i;
+const JAVASCRIPT_URL_ATTRS = new Set([
+  "href",
+  "src",
+  "action",
+  "formaction",
+  "xlink:href",
+  "poster",
+  "cite",
+  "data",
+  "background",
+  "longdesc",
+  "usemap",
+  "manifest",
+  "codebase",
+  "ping",
+  "srcset",
+]);
+
+function parseCspDirectives(policy: string): Map<string, string[]> {
+  const directives = new Map<string, string[]>();
+  for (const rawDirective of policy.split(";")) {
+    const trimmed = rawDirective.trim();
+    if (!trimmed) continue;
+    const parts = trimmed.split(/\s+/);
+    const name = parts.shift()?.toLowerCase() ?? "";
+    if (name && !directives.has(name)) directives.set(name, parts);
+  }
+  return directives;
+}
+
+function auditStrictCsp(policy: string, violations: SandboxViolation[]): boolean {
+  const before = violations.length;
+  const directives = parseCspDirectives(policy);
+
+  const requireNone = (directive: string) => {
+    const sources = directives.get(directive);
+    if (sources?.length !== 1 || sources[0]?.toLowerCase() !== "'none'") {
+      violations.push({
+        ruleId: "CNV-004",
+        description: `CSP ${directive} must be exactly 'none'.`,
+        target: `meta:CSP:${directive}`,
+      });
+    }
+  };
+
+  requireNone("default-src");
+  requireNone("object-src");
+  requireNone("frame-src");
+  requireNone("base-uri");
+  requireNone("form-action");
+
+  const scriptSources = directives.get("script-src");
+  if (!scriptSources || scriptSources.length === 0) {
+    violations.push({
+      ruleId: "CNV-004",
+      description: "CSP script-src is missing; allow only nonce or hash sources.",
+      target: "meta:CSP:script-src",
+    });
+  } else if (!(scriptSources.length === 1 && scriptSources[0]?.toLowerCase() === "'none'")) {
+    for (const source of scriptSources) {
+      if (CSP_NONCE_OR_HASH_RE.test(source)) continue;
+      const lower = source.toLowerCase();
+      if (lower === "'unsafe-inline'") {
+        violations.push({
+          ruleId: "CNV-004",
+          description: "CSP allows 'unsafe-inline' scripts; use a nonce or hash instead.",
+          target: "meta:CSP:script-src",
+        });
+      } else if (lower === "'unsafe-eval'") {
+        violations.push({
+          ruleId: "CNV-004",
+          description: "CSP allows 'unsafe-eval' in script-src; remove it.",
+          target: "meta:CSP:script-src",
+        });
+      } else {
+        violations.push({
+          ruleId: "CNV-004",
+          description: `CSP script-src must allow only nonces or hashes; disallowed source "${source}".`,
+          target: "meta:CSP:script-src",
+        });
+      }
+    }
+  }
+
+  return violations.length === before;
+}
+
+function isJavascriptUrl(value: string): boolean {
+  let normalized = "";
+  for (const char of value) {
+    const code = char.codePointAt(0) ?? 0;
+    if (code > 0x20 && code !== 0x7f) normalized += char;
+  }
+  return normalized
+    .toLowerCase()
+    .split(",")
+    .some((part) => part.startsWith("javascript:"));
+}
+
 // =========================================================================
 // CNV-001: Live Component Preview Pipe
 // =========================================================================
@@ -1179,7 +1426,8 @@ export function generateComponentPreview(input: PreviewInput): PreviewBundle {
   const viewport = input.viewport || "desktop";
   const theme = input.theme || "light";
   const includeTailwind = input.includeTailwind !== false;
-  const utilityCss = includeTailwind ? compileLocalUtilityCss(input.componentCode) : "";
+  const componentCode = stripPreviewNavigationTags(input.componentCode);
+  const utilityCss = includeTailwind ? compileLocalUtilityCss(componentCode) : "";
   const scriptNonce = randomBytes(16).toString("base64");
 
   const viewportWidths: Record<ViewportMode, number> = {
@@ -1190,7 +1438,7 @@ export function generateComponentPreview(input: PreviewInput): PreviewBundle {
   };
 
   const width = viewportWidths[viewport];
-  const cspPolicy = `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${scriptNonce}'; img-src 'self' data:;`;
+  const cspPolicy = `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${scriptNonce}'; img-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none';`;
 
   const containerStyle =
     width > 0
@@ -1267,7 +1515,7 @@ ${utilityCss}
 </head>
 <body>
   <div class="canvas-container">
-    ${input.componentCode}
+    ${componentCode}
   </div>
   <script nonce="${scriptNonce}">
     function sanitizeCanvasHtml(html) {
@@ -1281,7 +1529,7 @@ ${utilityCss}
       return doc.body.innerHTML;
     }
     window.addEventListener('message', (event) => {
-      if (event.origin !== window.location.origin) return;
+      if (event.source !== window.parent || event.origin !== window.location.origin) return;
       if (event.data && event.data.type === 'CANVAS_UPDATE') {
         const container = document.querySelector('.canvas-container');
         if (container && event.data.html) {
@@ -1387,12 +1635,31 @@ function escapeMermaidSource(source: string): string {
   return source.replace(/&(?!(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);)/g, "&amp;").replace(/</g, "&lt;");
 }
 
+export const MERMAID_RUNTIME_MAX_BYTES = 5 * 1024 * 1024;
+
 function resolveLocalMermaidRuntime(options: MermaidExportOptions): string | null {
   if (options.runtimePath) {
+    if (!/\.(?:js|mjs)$/i.test(options.runtimePath)) {
+      throw new Error(`Local Mermaid runtime must use a .js or .mjs extension: ${options.runtimePath}`);
+    }
     if (!fs.existsSync(options.runtimePath)) {
       throw new Error(`Local Mermaid runtime not found: ${options.runtimePath}`);
     }
+    const stat = fs.statSync(options.runtimePath);
+    if (!stat.isFile()) {
+      throw new Error(`Local Mermaid runtime is not a file: ${options.runtimePath}`);
+    }
+    if (stat.size > MERMAID_RUNTIME_MAX_BYTES) {
+      throw new Error(
+        `Local Mermaid runtime exceeds the ${MERMAID_RUNTIME_MAX_BYTES / (1024 * 1024)} MiB (${MERMAID_RUNTIME_MAX_BYTES} byte) cap: ${options.runtimePath}`,
+      );
+    }
     const runtime = fs.readFileSync(options.runtimePath, "utf8");
+    if (Buffer.byteLength(runtime, "utf8") > MERMAID_RUNTIME_MAX_BYTES) {
+      throw new Error(
+        `Local Mermaid runtime exceeds the ${MERMAID_RUNTIME_MAX_BYTES / (1024 * 1024)} MiB (${MERMAID_RUNTIME_MAX_BYTES} byte) cap: ${options.runtimePath}`,
+      );
+    }
     if (!runtime.trim()) {
       throw new Error(`Local Mermaid runtime is empty: ${options.runtimePath}`);
     }
@@ -1464,7 +1731,7 @@ export function validateAndExportMermaidGraph(
   }
 
   const isValid = errors.length === 0;
-  const cspPolicy = `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${scriptNonce}'; img-src data:;`;
+  const cspPolicy = `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${scriptNonce}'; img-src data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none';`;
   const escapedSource = escapeMermaidSource(mermaidSource);
   const runtimeMarkup = runtimeCode
     ? `
@@ -1566,28 +1833,81 @@ ${escapedSource}
 // =========================================================================
 
 export function auditSandboxSecurity(htmlContent: string): SandboxSecurityReport {
-  const violations: Array<{ ruleId: string; description: string; target: string }> = [];
+  const violations: SandboxViolation[] = [];
+  const tags = parseHtmlTags(htmlContent);
 
-  // 1. Check for CSP meta header
-  const hasCsp = /<meta\s+http-equiv=["']Content-Security-Policy["']/i.test(htmlContent);
+  const cspMetas = tags.filter(
+    (tag) =>
+      tag.name === "meta" && (tag.attrs.get("http-equiv") ?? "").trim().toLowerCase() === "content-security-policy",
+  );
+  const hasCsp = cspMetas.length > 0;
+  let cspStrict = false;
   if (!hasCsp) {
     violations.push({
       ruleId: "CNV-004",
       description: "Visual canvas preview missing Content-Security-Policy meta header.",
       target: "meta:CSP",
     });
+  } else {
+    let allPoliciesStrict = true;
+    for (const meta of cspMetas) {
+      const content = meta.attrs.get("content");
+      if (content === undefined) {
+        violations.push({
+          ruleId: "CNV-004",
+          description: "Content-Security-Policy meta header is missing its content attribute.",
+          target: "meta:CSP:content",
+        });
+        allPoliciesStrict = false;
+        continue;
+      }
+      if (!auditStrictCsp(content, violations)) allPoliciesStrict = false;
+    }
+    cspStrict = allPoliciesStrict;
   }
 
-  // 2. A CSP that permits inline scripts is not a real fence
-  if (/script-src[^;]*'unsafe-inline'/i.test(htmlContent)) {
-    violations.push({
-      ruleId: "CNV-004",
-      description: "CSP allows 'unsafe-inline' scripts; use a nonce or hash instead.",
-      target: "meta:CSP:script-src",
-    });
+  for (const tag of tags) {
+    const httpEquiv = (tag.attrs.get("http-equiv") ?? "").trim().toLowerCase();
+    if (tag.name === "meta" && httpEquiv === "refresh") {
+      violations.push({
+        ruleId: "CNV-004",
+        description: "Meta refresh navigation is not allowed inside a visual sandbox page.",
+        target: "meta:refresh",
+      });
+    }
+    if (tag.name === "base") {
+      violations.push({
+        ruleId: "CNV-004",
+        description: "Base element is not allowed inside a visual sandbox page.",
+        target: "element:base",
+      });
+    }
+    if (tag.name === "script" && tag.attrs.has("src")) {
+      violations.push({
+        ruleId: "CNV-004",
+        description: "External script source is not allowed; use only a nonce or hash-scoped inline script.",
+        target: "script:external",
+      });
+    }
+    for (const [attrName, attrValue] of tag.attrs) {
+      if (attrName.startsWith("on") && attrName.length > 2) {
+        violations.push({
+          ruleId: "CNV-004",
+          description: `Inline event handler "${attrName}" is not allowed.`,
+          target: `element:${tag.name}:${attrName}`,
+        });
+      }
+      if (JAVASCRIPT_URL_ATTRS.has(attrName) && isJavascriptUrl(attrValue)) {
+        violations.push({
+          ruleId: "CNV-004",
+          description: "javascript: URL is not allowed in sandbox markup.",
+          target: `element:${tag.name}:${attrName}`,
+        });
+      }
+    }
   }
 
-  // 3. Check for script injection or dangerous eval
+  // Existing script-eval and credential checks run after CSP and markup checks.
   if (/eval\s*\(/i.test(htmlContent) || /document\.cookie/i.test(htmlContent)) {
     violations.push({
       ruleId: "CNV-004",
@@ -1596,9 +1916,7 @@ export function auditSandboxSecurity(htmlContent: string): SandboxSecurityReport
     });
   }
 
-  // 3. Credential leakage tripwire in DOM
   const credPatterns = [/sk-[a-zA-Z0-9]{24,}/, /gh[pousr]-[a-zA-Z0-9]{36,}/, /-----BEGIN\s+PRIVATE\s+KEY-----/];
-
   let hasCredentialLeaks = false;
   for (const pat of credPatterns) {
     if (pat.test(htmlContent)) {
@@ -1618,7 +1936,7 @@ export function auditSandboxSecurity(htmlContent: string): SandboxSecurityReport
 
   return {
     isSecure,
-    cspEnforced: hasCsp,
+    cspEnforced: hasCsp && cspStrict,
     hasCredentialLeaks,
     violations,
     summary,
@@ -1735,7 +2053,7 @@ export async function main() {
   }
 
   console.log(
-    "Usage: canvas-relay.ts [--preview-component|--audit-palette|--export-mermaid|--audit-sandbox] [--mermaid-runtime <local-runtime.js>] [options]",
+    "Usage: canvas-relay.ts [--preview-component|--audit-palette|--export-mermaid|--audit-sandbox] [--mermaid-runtime <local-runtime.js|.mjs>] [options]",
   );
 }
 
