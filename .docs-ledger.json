@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-26T15:54:13.028Z",
-  "head": "a23e0ef9d37397161d691101c1dc93de4e3e5cf1",
+  "updatedAt": "2026-12-26T16:03:17.119Z",
+  "head": "03fa21dc002f7b0db6a62e4536823cb8a545b405",
   "watermark": {
-    "point": 430,
-    "commit": "a23e0ef9d37397161d691101c1dc93de4e3e5cf1",
-    "date": "2026-12-26T15:54:13.029Z",
+    "point": 433,
+    "commit": "03fa21dc002f7b0db6a62e4536823cb8a545b405",
+    "date": "2026-12-26T16:03:17.120Z",
     "releaseTag": "v10.4.2"
   },
   "agentWatermark": {
@@ -19872,6 +19872,111 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-26T15:53:30.586Z"
+    },
+    {
+      "id": "DP-0431",
+      "point": 431,
+      "commit": "68658ad0819dfb2e1fd0b28eb32e91912a7a7193",
+      "shortCommit": "68658ad",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #705 from harshsinghmp/docs/post-design-prompt-scope-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T16:03:03.977Z"
+    },
+    {
+      "id": "DP-0432",
+      "point": 432,
+      "commit": "b7b322be8f49c1bd7f91ee2018dd8bff0f0fe4c5",
+      "shortCommit": "b7b322b",
+      "date": "2026-12-26",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "contain linked stylesheets to HTML snapshot",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-design/scripts/source-extract.ts", "tests/design-upgrade.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"html snapshot\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"html snapshot\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"html snapshot\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T16:03:03.978Z"
+    },
+    {
+      "id": "DP-0433",
+      "point": 433,
+      "commit": "03fa21dc002f7b0db6a62e4536823cb8a545b405",
+      "shortCommit": "03fa21d",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #706 from harshsinghmp/fix/muse-design-source-stylesheet-containment",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T16:03:03.978Z"
     }
   ]
 }
