@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-26T10:15:13.641Z",
-  "head": "ecc725c66c409365719850a3e00c694b70632602",
+  "updatedAt": "2026-12-26T12:16:50.208Z",
+  "head": "088b896b60f8be93058a0049443fec38aa52f10f",
   "watermark": {
-    "point": 383,
-    "commit": "ecc725c66c409365719850a3e00c694b70632602",
-    "date": "2026-12-26T10:15:13.642Z",
+    "point": 386,
+    "commit": "088b896b60f8be93058a0049443fec38aa52f10f",
+    "date": "2026-12-26T12:16:50.209Z",
     "releaseTag": "v10.4.2"
   },
   "agentWatermark": {
@@ -18035,6 +18035,144 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-26T10:15:06.734Z"
+    },
+    {
+      "id": "DP-0384",
+      "point": 384,
+      "commit": "da1f3759440947742d3b37d215ab3f39a80a0f64",
+      "shortCommit": "da1f375",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #673 from harshsinghmp/docs/post-design-ledger-2.4.0",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T12:15:43.474Z"
+    },
+    {
+      "id": "DP-0385",
+      "point": 385,
+      "commit": "cd47729c66fd0d59a54852982cf25e8845e0e85a",
+      "shortCommit": "cd47729",
+      "date": "2026-12-26",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "close section 10 acceptance gaps",
+      "breaking": false,
+      "files": [
+        "README.md",
+        "docs/muse-design-coverage-signoff.md",
+        "package.json",
+        "routing-coverage.json",
+        "scripts/audit-design-coverage.ts",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/3d.md",
+        "skills/agency-delivery/muse-design/references/audit.md",
+        "skills/agency-delivery/muse-design/references/brand-immersion.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/canvas.md",
+        "skills/agency-delivery/muse-design/references/graphics.md",
+        "skills/agency-delivery/muse-design/references/logo.md",
+        "skills/agency-delivery/muse-design/references/prototype.md",
+        "skills/agency-delivery/muse-design/references/scope.md",
+        "skills/agency-delivery/muse-design/references/slides.md",
+        "skills/agency-delivery/muse-design/references/socials.md",
+        "skills/agency-delivery/muse-design/references/story.md",
+        "skills/agency-delivery/muse-design/references/uikit.md",
+        "skills/agency-delivery/muse-design/references/ux.md",
+        "skills/agency-delivery/muse-design/scripts/canvas-relay.ts",
+        "skills/agency-delivery/muse-design/scripts/scope/extract_css_vars.py",
+        "skills/agency-delivery/muse-design/scripts/scope/verify_design.py",
+        "skills/agency-delivery/muse-design/templates/design-tokens-starter.json",
+        "skills/agency-delivery/muse-design/templates/developer.md",
+        "skills/agency-delivery/muse-design/templates/saas.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/context-orchestration/muse-secretary/references/routing-signals.json",
+        "skills/context-orchestration/muse-secretary/scripts/secretary.ts",
+        "tests/design-upgrade.test.ts",
+        "tests/fixtures/muse-design-coverage-matrix.json",
+        "tests/simulation-workflows.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"acceptance gaps\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"acceptance gaps\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"acceptance gaps\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T12:15:43.475Z"
+    },
+    {
+      "id": "DP-0386",
+      "point": 386,
+      "commit": "088b896b60f8be93058a0049443fec38aa52f10f",
+      "shortCommit": "088b896",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #674 from harshsinghmp/fix/muse-design-acceptance",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T12:15:43.475Z"
     }
   ]
 }
