@@ -30,6 +30,7 @@ Problem statement; evidence summary; assumptions and `We believe...` hypotheses;
 - Research order affects bias: sequence methods intentionally; map actual journeys (they diverge from designed paths); don't test before a prototype can answer the question; use card sorting for IA consensus vs ambiguity.
 - Synthesise per-client empathy maps and importance-ranked insights; evidence-based personas grouped by needs (never assumptions); needs wheel poles vitality, pleasure, joyful interaction, belonging, security, control, recognition, power mapped to 1–2 segments; split broad audiences into emotional/functional/personal needs by shared need.
 - Brainstorming: diverge then converge; capture ideas before evaluating; reduce cognitive bias; prompt formula `[Context] + [Task] + [Format] + [Tone] + [Constraints]`; treat research statistics/market claims as directional, not thresholds; never fabricate numbers or quotes.
+- AI collaboration: generated output is a junior draft for human curation; trust but verify confident errors against real behaviour and brand evidence; disclose generated material where relevant and guard ethics, ownership, bias, and limits.
 
 ## Research method matrix
 | Method | Use when | Caveat / output |
@@ -121,6 +122,7 @@ Load only this sub-workflow when the ask is personal practice, portfolio review,
 4. **Stakeholders and persuasion:** defend design with audience-aware storytelling (slides/decision-adoption); prime audiences before presenting; let user evidence outrank ego and seniority; frame expectations and mental models so they work in your favour.
 5. **Post-launch practice:** stay involved after deployment, observe real use, follow up and iterate; capture learnings in the case study.
 6. **Output:** actionable gaps ranked by impact, rewritten case-study outline or portfolio section, interview-readiness drills, and evidence-labeled checks (`PASS / FAIL / NOT RUN / N/A`; invented claims forbidden).
+7. **Prompt craft and AI collaboration:** use `templates/prompt-library.md` and `scripts/prompt-craft.ts` with the prompt formula; evaluate generated output against the goal, compare the same prompt across tools, and keep failures/comparisons in the library. Practice loop awareness -> tool exploration -> skill building -> real-world integration -> positioning; systems thinking over screens, teach/share, content creation, AI basics/ethics/low-code without deep ML, 30-day weekly prompt -> mini-project -> real problem -> case-study loop, and trend awareness without trend-chasing.
 ## Mode-specific checks
 - [ ] Every persona/segment/finding traces to evidence or is marked `provisional`; stakeholder maps record decision path, incentives, vocabulary; every flow maps entry, success, error, empty, recovery, exit.
 - [ ] Primary path steps are challenged (remove/merge) rather than assumed; flow is shortest viable path.

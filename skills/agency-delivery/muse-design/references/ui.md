@@ -20,6 +20,7 @@
   targets ≥24×24 CSS px where exceptions do not apply (~44–48px preferred).
 - Clients' existing design system or deliberate brand choice overrides a default; record the rationale and evidence. Performance is design: target p75 LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 and specify responsive media, fonts, lazy/priority loading, JS/render cost, stable layout, and DOM discipline.
 - Apply the 2027 web standard to web/interface surfaces; non-web artifacts mark page-matrix checks `N/A` with a reason and keep relevant contrast/legibility.
+- AI-assisted exploration: load `templates/prompt-library.md` (UI direction template), build with prompt formula `[Context] + [Task] + [Format] + [Tone] + [Constraints]` via `scripts/prompt-craft.ts`, and curate generated style tiles against the goal, brand evidence, truth, ownership, and accessibility; unedited generated output is never final.
 
 ## Intake
 
@@ -146,4 +147,4 @@ Load only the linked sections:
 - `interface-patterns.md` §1 States, §2 Controls/forms, §4 Cards/tables, §6 Mobile, §8 Charts
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
 - `decision-adoption.md` §1 Decision and stakeholder map, §4 Objection and evidence pack, §5 Pre-wire and meeting plan, §9 Validated thesis and allowed patterns; `templates/decision-brief.md` for high-stakes direction gates
-- `templates/responsive-qa-checklist.md` and `templates/design-critique.md` for web QA/review receipts; `templates/design-contract.json` + `scripts/design-contract.ts` (`validate`, `diff`, `export`) for the persistent contract
+- `templates/responsive-qa-checklist.md` and `templates/design-critique.md` for web QA/review receipts; `templates/design-contract.json` + `scripts/design-contract.ts` (`validate`, `diff`, `export`) for the persistent contract; `templates/prompt-library.md` + `scripts/prompt-craft.ts` for AI-assisted direction and output curation

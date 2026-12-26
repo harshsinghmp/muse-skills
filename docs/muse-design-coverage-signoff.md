@@ -27,7 +27,7 @@ seventh reference; it is consolidated into shipped files:
 |---|---|
 | `BS` (brand strategy) | `branding.md` — `### Strategy research protocol` plus critical rules and procedure |
 | `UXM` (UX research) | `ux.md` — `## Research protocol essentials`, research method matrix, and pillars |
-| `AI` (AI collaboration) | `ux.md` `## Research protocol essentials` (prompt formula, divergence/convergence) and existing SKILL/AI guidance |
+| `AI` (AI collaboration) | `ux.md` `## Research protocol essentials` (prompt formula, divergence/convergence, AI-curation guardrails), `ux.md` `## Practice and portfolio sub-workflow`, `SKILL.md` `### Prompt craft and generated-output curation`, `templates/prompt-library.md`, and `scripts/prompt-craft.ts` |
 | `PC` (practice/career) | `ux.md` `## Practice and portfolio sub-workflow` |
 
 This is the accepted AC1 deviation and is recorded here instead of adding a
@@ -53,5 +53,6 @@ anchors:
 - [x] Q04 strategy chain (business model, interviews, insights, hypotheses, segments, market scan, positioning) is present in `branding.md`.
 - [x] Q14 portfolio/practice guidance lives in `ux.md` without forcing a UI audit or design-system workflow.
 - [x] Evidence claims use `PASS / FAIL / NOT RUN / N/A` with evidence labels; no claim is recorded without a run.
+- [x] Prompt craft is wired as a cross-mode sub-workflow with a template and offline CLI; the six support refs and eighteen routed modes are unchanged.
 
 Signed: acceptance-fix reviewer, 2026-12-26.
