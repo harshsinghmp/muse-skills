@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-26T09:57:11.476Z",
-  "head": "b43b1e3959da2a99911479e3bf9a172202462f08",
+  "updatedAt": "2026-12-26T10:15:13.641Z",
+  "head": "ecc725c66c409365719850a3e00c694b70632602",
   "watermark": {
-    "point": 380,
-    "commit": "b43b1e3959da2a99911479e3bf9a172202462f08",
-    "date": "2026-12-26T09:57:11.477Z",
+    "point": 383,
+    "commit": "ecc725c66c409365719850a3e00c694b70632602",
+    "date": "2026-12-26T10:15:13.642Z",
     "releaseTag": "v10.4.2"
   },
   "agentWatermark": {
@@ -17916,6 +17916,125 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-26T09:56:03.993Z"
+    },
+    {
+      "id": "DP-0381",
+      "point": 381,
+      "commit": "7ab24081103d588c1a9022a8f9a44b535987ac5c",
+      "shortCommit": "7ab2408",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #671 from harshsinghmp/docs/post-design-ledger-2.3.0",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T10:15:06.734Z"
+    },
+    {
+      "id": "DP-0382",
+      "point": 382,
+      "commit": "4cbde485eb4767b7c7e8b903b7a9572c603556c6",
+      "shortCommit": "4cbde48",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "design",
+      "summary": "add persistent design contract validator",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "llms.txt",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/scope.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/uikit.md",
+        "skills/agency-delivery/muse-design/scripts/design-contract.ts",
+        "skills/agency-delivery/muse-design/templates/design-contract.json",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"persistent design\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"persistent design\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"persistent design\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T10:15:06.734Z"
+    },
+    {
+      "id": "DP-0383",
+      "point": 383,
+      "commit": "ecc725c66c409365719850a3e00c694b70632602",
+      "shortCommit": "ecc725c",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #672 from harshsinghmp/feat/muse-design-design-contract",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T10:15:06.734Z"
     }
   ]
 }
