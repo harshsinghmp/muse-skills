@@ -4425,13 +4425,13 @@
         "Intake",
         "Release candidate URL + what changed since last gate",
         "functional results if they exist",
+        "Design acceptance evidence: kept audit report at .agents/audits/<artifact>-audit.md,…",
         "Launch date and rollback owner",
         "Deliverable",
         "Gate report: checklist with pass/block per item, severity-ordered findings, and a final…",
-        "Procedure",
-        "Run the gate checklist: critical paths pass, no HIGH findings open, keyboard-only path…"
+        "Procedure"
       ],
-      "text": "- Release candidate URL + what changed since last gate - `functional` results if they exist - Launch date and rollback owner Gate report: checklist with pass/block per item, severity-ordered findings, and a final verdict — **Ship** or **Block** (with the single narrowest unblock condition). 1. Run the gate checklist: critical paths pass, no HIGH findings open, keyboard-only path works, 200% zoom reflows without loss,"
+      "text": "- Release candidate URL + what changed since last gate - `functional` results if they exist - Design acceptance evidence: kept audit report at `.agents/audits/<artifact>-audit.md`, contract usage receipt, responsive views, rendered-motion receipt, tell-scan receipt, CWV p75 readings, and scroll checkpoints - Launch date and rollback owner Gate report: checklist with pass/block per item, severity-ordered findings, and"
     },
     "matrix": {
       "heading": "matrix — Browser and device coverage plan: test what the audience uses, nothing else.",
