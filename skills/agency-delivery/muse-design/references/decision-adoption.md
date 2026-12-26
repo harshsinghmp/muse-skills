@@ -110,5 +110,11 @@ Use this before sending any decision brief or approval request.
 - Self-check: named decider and actual path; incentive fit; reframe recorded;
   options and tradeoffs; objections with receipts; pre-wire and fallback;
   adoption owner, signal, and review date; honest statuses; decision log.
-- For solo work with no approval gate, mark the decision brief `N/A` and say
-  why.
+- For solo work with no approval gate, mark the decision brief `N/A` and say why.
+
+## 9. Validated thesis and allowed patterns
+Use this when a direction, explicit request, or audit claim depends on an approved thesis.
+- A thesis is validated only when the decider's approval sentence is recorded verbatim with owner and date; audit quotes that sentence, and an unvalidated thesis allows nothing.
+- Keep an `Allowed patterns` register beside the thesis: each entry names the exact pattern, the authorizing thesis sentence or explicit request, and the approval source. Mood words such as "premium" or "bold" authorize nothing.
+- An explicit request must be named in the thesis and in `Allowed patterns` before it is used; if it is not named, do not use it.
+- Revisions distinguish `replace` from `branch` against the approved version, recording the base version and approval sentence; structural changes present up to three options before editing (see `visual-foundations.md` §10).

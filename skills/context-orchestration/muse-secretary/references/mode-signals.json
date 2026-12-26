@@ -2247,11 +2247,11 @@
         "No lorem in final output.",
         "Existing brand tokens/doc win over skill defaults.",
         "If project code exists, read its tokens, fonts, spacing, motion stance, and framework…",
-        "One clear primary action per screen; destructive actions are separate.",
-        "strong effect maximum; every effect must clarify hierarchy or meaning.",
-        "Name all applicable states (default, hover, focus-visible, active, disabled, loading,…"
+        "Design authority: one primary design system plus at most one secondary; primary wins…",
+        "Precedence: accessibility and safety > project Keep > project tokens and components > Bans…",
+        "Thesis gate: validate the thesis and Allowed patterns (explicit requests named in both;…"
       ],
-      "text": "- Copy-first framing before visuals: draft the real H1, subhead, proof, CTA, and key labels before choosing type/colour/imagery. No lorem in final output. - Existing brand tokens/doc win over skill defaults. If project code exists, read its tokens, fonts, spacing, motion stance, and framework first; preserve what exists and state any introduction. - One clear primary action per screen; destructive actions are separat"
+      "text": "- Copy-first framing before visuals: draft the real H1, subhead, proof, CTA, and key labels before choosing type/colour/imagery. No lorem in final output. - Existing brand tokens/doc win over skill defaults. If project code exists, read its tokens, fonts, spacing, motion stance, and framework first; preserve what exists and state any introduction. - Design authority: one primary design system plus at most one seconda"
     },
     "uikit": {
       "heading": "uikit — Component libraries, headless primitives, Starwind UI / Tailwind kits, and design taste stitching.",
@@ -2271,15 +2271,15 @@
       "heading": "ux — UX architecture, research, cognitive walkthroughs, onboarding, and interaction flows",
       "anchors": [
         "Frame the problem from the user's viewpoint before proposing screens or fixes.",
-        "Every persona, segment, and finding traces to evidence or is marked provisional.",
-        "Every flow maps entry, success, error, empty, recovery, and exit; no happy-path-only work.",
+        "Every persona, segment, and finding traces to evidence or is marked provisional; every…",
         "Choose just-enough research by the riskiest assumption; do not run methods for show.",
         "AI/variable surfaces name streaming, partial, refusal, retry, handoff, and uncertainty…",
         "Do not default to a tour; choose onboarding from task complexity and required knowledge.",
         "Read-only audits do not edit source; mark unrun checks NOT RUN using PASS / FAIL / NOT RUN…",
-        "One mode per invocation: deliver the UX flow/contract here; pair with ui/wireframe only…"
+        "One mode per invocation: deliver the UX flow/contract here; pair with ui/wireframe only…",
+        "Resolve one primary design system plus at most one secondary (primary wins conflicts;…"
       ],
-      "text": "**Critical rules** - Frame the problem from the user's viewpoint before proposing screens or fixes. - Every persona, segment, and finding traces to evidence or is marked `provisional`. - Every flow maps entry, success, error, empty, recovery, and exit; no happy-path-only work. - Choose just-enough research by the riskiest assumption; do not run methods for show. - AI/variable surfaces name streaming, partial, refusal"
+      "text": "**Critical rules** - Frame the problem from the user's viewpoint before proposing screens or fixes. - Every persona, segment, and finding traces to evidence or is marked `provisional`; every flow maps entry, success, error, empty, recovery, and exit; no happy-path-only work. - Choose just-enough research by the riskiest assumption; do not run methods for show. - AI/variable surfaces name streaming, partial, refusal, "
     },
     "ux-writing": {
       "heading": "ux-writing — In-product interface copy: labels, errors, empty states, onboarding, notifications.",
