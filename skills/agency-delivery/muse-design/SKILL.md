@@ -1,10 +1,10 @@
 ---
 name: muse-design
 aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "branding", "wireframe", "logo-design", "brandkit", "banner-creator", "stitch-design-taste", "starwind-ui", "uikit", "visual-storyteller", "storyboarding", "canvas", "canvas-relay", "extract-design", "design-tokens", "layout-tree", "design"]
-description: "Full website design department: evidence-guided visual and product design from a brief, idea, or reference — UI design, UX flows, in-product UX writing, dense dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, dynamic visual canvas previews, and interactive 3D web scenes — routed through eighteen modes, with decision adoption, design authority precedence, validated-thesis gates, and project taste controls. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, create a wireframe or mockup, design a logo or brand identity, build social media templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, stream live component canvas previews, integrate interactive 3D assets, or extract a design system from a screenshot, URL, or design file. Not for refactoring existing UI (refactor-ui) or animation (animate)."
+description: "Full website design department: evidence-guided visual and product design from a brief, idea, or reference — UI design, UX flows, in-product UX writing, dense dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, dynamic visual canvas previews, and interactive 3D web scenes — routed through eighteen modes, with decision adoption, design authority precedence, validated-thesis gates, project taste controls, and persistent design-contract validation. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, create a wireframe or mockup, design a logo or brand identity, build social media templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, stream live component canvas previews, integrate interactive 3D assets, or extract a design system from a screenshot, URL, or design file. Not for refactoring existing UI (refactor-ui) or animation (animate)."
 argument-hint: "[ui|ux|wireframe|logo|branding|socials|graphics|prototype|uikit|story|canvas|3d|audit|brand-immersion|slides|scope|ux-writing|dashboard]"
 user-invocable: true
-version: 2.3.0
+version: 2.4.0
 author: Harsh Singh
 license: Apache-2.0
 platforms: [macos, linux, windows]
@@ -86,12 +86,14 @@ applies in any mode, load `references/decision-adoption.md` §1 and use
 
 Templates: `templates/state-matrix.md`, `templates/component-doc.md`,
 `templates/handoff-packet.md`, `templates/decision-brief.md`,
-`templates/responsive-qa-checklist.md`, `templates/design-critique.md`, and
-`templates/change-report.md` are output scaffolds used by the modes that link
-them (and `templates/decision-brief.md` also applies to any Deliverable ladder
-decision check). `templates/saas.md` and `templates/developer.md` are
-adaptable layout starter skeletons — starting hypotheses, not mandatory
-formulas.
+`templates/responsive-qa-checklist.md`, `templates/design-critique.md`,
+`templates/change-report.md`, and `templates/design-contract.json` are output
+scaffolds used by the modes that link them (and `templates/decision-brief.md`
+also applies to any Deliverable ladder decision check). The design contract is
+the persistent system of record for tokens, rationale, canonical sections,
+contrast pairs, and component bindings. `templates/saas.md` and
+`templates/developer.md` are adaptable layout starter skeletons — starting
+hypotheses, not mandatory formulas.
 
 ## When to Use
 
@@ -250,6 +252,26 @@ without approval. Audit JSON includes `checks`, `evidence`, `contrast`, and
 | `bun brand-assets.ts --scaffold-favicon` | Generate adaptive dark/light favicon & manifest | `public/favicon.svg` & `site.webmanifest` |
 | `bun brand-assets.ts --audit` | Audit project directory for brand immersion standards | Structured aesthetic scorecard (0-100) with evidence |
 
+### Design contract commands (`design-contract.ts`)
+
+The local validator (`scripts/design-contract.ts`) is deterministic and offline
+— no network calls and no external binaries. Copy `templates/design-contract.json` to
+`.agents/brand/design-contract.json` for the project's system of record. The
+contract requires rationale, seven canonical sections in order (`rationale`,
+`tokens`, `typography`, `components`, `accessibility`, `governance`,
+`evidence`), typed tokens (`$type` + `$value`), a `primary` color role,
+typography roles (`fontFamily` + typography/font roles), measured contrast
+pairs, and component bindings that reference named tokens only. Inline raw
+values are rejected; a value outside the standard scale must be a named token
+with `escapeHatch` role and reason.
+
+| Command | Action | Output / Target |
+|:---|:---|:---|
+| `bun scripts/design-contract.ts validate <contract.json>` | Check schema, rationale, typed tokens, primary/typography roles, broken/typo references, contrast thresholds, orphaned tokens, section order, inline values, escape hatches | `PASS`/`FAIL` report with `PASS / FAIL / NOT RUN` contrast measurements (`--json` for machine output) |
+| `bun scripts/design-contract.ts diff <before.json> <after.json>` | Compare approved base vs revision and surface token removal/type/role changes, section removals/reorders, contrast drops, component removals, and new validation errors | Regression report; exit 1 when regressions are found |
+| `bun scripts/design-contract.ts export <contract.json> --format tailwind` | Export validated tokens as a Tailwind `@theme` CSS variable block | CSS theme tokens on stdout or `--out <file>` |
+| `bun scripts/design-contract.ts export <contract.json> --format dtcg` | Export validated tokens in nested DTCG-style `$type`/`$value` JSON with role extensions | DTCG JSON on stdout or `--out <file>` |
+
 ---
 
 ## Operational Safety
@@ -369,6 +391,12 @@ Design-specific safety:
       findings, and evidence labels.
 - [ ] Non-web deliverables record `N/A` with reason for page matrix checks;
       web rules applied only where web/interface-rendered.
+- [ ] Persistent design contract (when a design system, brand, or component kit
+      is delivered) validates offline: rationale + canonical section order, typed
+      tokens, primary and typography roles, measured contrast pairs, no broken
+      references/typos/orphaned tokens, no inline component values outside a
+      named-token escape hatch; `diff` against the approved base shows no
+      regressions and token exports match.
 - [ ] Brand immersion styling verified: `::selection` contrast, custom
       scrollbars match palette, `:focus-visible` offset ring without clipping.
 - [ ] Adaptive dark/light SVG favicon and `site.webmanifest` present in `public/`.

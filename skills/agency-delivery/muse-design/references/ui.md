@@ -38,7 +38,7 @@
 
 ## Deliverable
 
-Per-screen design spec: design read + assumptions; final artifact or style tile; fluid/intrinsic tokens (OKLCH/hex + semantic roles); layout/grid; component inventory with states; responsive rules for required views and full matrix; copy deck; WCAG 2.2 AA notes; performance/media notes; and a checks table with receipts (`PASS / FAIL / NOT RUN / N/A`) and evidence labels (`Verified / Not tested / Inferred / Blocked`).
+Per-screen design spec and persistent design contract from `templates/design-contract.json` (rationale, typed tokens with primary + typography roles, canonical sections, contrast pairs, named-token-only component bindings validated by `scripts/design-contract.ts`): design read + assumptions; final artifact or style tile; fluid/intrinsic tokens (OKLCH/hex + semantic roles); layout/grid; component inventory with states; responsive rules for required views and full matrix; copy deck; WCAG 2.2 AA notes; performance/media notes; and a checks table with receipts (`PASS / FAIL / NOT RUN / N/A`) and evidence labels (`Verified / Not tested / Inferred / Blocked`).
 
 ## Procedure
 
@@ -146,4 +146,4 @@ Load only the linked sections:
 - `interface-patterns.md` §1 States, §2 Controls/forms, §4 Cards/tables, §6 Mobile, §8 Charts
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
 - `decision-adoption.md` §1 Decision and stakeholder map, §4 Objection and evidence pack, §5 Pre-wire and meeting plan, §9 Validated thesis and allowed patterns; `templates/decision-brief.md` for high-stakes direction gates
-- `templates/responsive-qa-checklist.md` and `templates/design-critique.md` for web QA/review receipts
+- `templates/responsive-qa-checklist.md` and `templates/design-critique.md` for web QA/review receipts; `templates/design-contract.json` + `scripts/design-contract.ts` (`validate`, `diff`, `export`) for the persistent contract
