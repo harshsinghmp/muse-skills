@@ -268,7 +268,7 @@ function parseColor(raw: string): Rgb | null {
     const parts = oklch[1].split(/[\s,/]+/).filter(Boolean);
     if (parts.length < 3) return null;
     const l = parts[0].endsWith("%") ? parseFloat(parts[0]) / 100 : parseFloat(parts[0]);
-    const c = parseFloat(parts[1]);
+    const c = parts[1].endsWith("%") ? (parseFloat(parts[1]) / 100) * 0.4 : parseFloat(parts[1]);
     const h = parseFloat(parts[2]);
     const alpha =
       parts[3] === undefined ? 1 : parts[3].endsWith("%") ? parseFloat(parts[3]) / 100 : parseFloat(parts[3]);
@@ -695,6 +695,7 @@ function validateContrastPairs(
     return measurements;
   }
 
+  const seenNames = new Set<string>();
   raw.forEach((item, index) => {
     const path = `contrastPairs[${index}]`;
     if (!isRecord(item)) {
@@ -707,6 +708,16 @@ function validateContrastPairs(
       return;
     }
     const name = isNonEmptyString(item.name) ? item.name.trim() : `contrast pair ${index + 1}`;
+    if (seenNames.has(name)) {
+      issues.push({
+        code: "DUPLICATE_CONTRAST_PAIR_NAME",
+        severity: "error",
+        path: `${path}.name`,
+        message: `Contrast pair name "${name}" is duplicated; each contrast pair must have a unique name after trimming.`,
+      });
+    } else {
+      seenNames.add(name);
+    }
     const rawKind = isNonEmptyString(item.kind) ? item.kind.trim() : "text";
     const normalizedKind = rawKind.toLowerCase();
     const thresholds: Record<string, number> = { text: 4.5, largetext: 3, ui: 3, graphic: 3 };
@@ -1328,10 +1339,20 @@ export function diffDesignContracts(before: unknown, after: unknown): DiffReport
     });
   }
 
-  const beforePairs = new Map(beforeReport.contrast.map((pair) => [pair.name, pair]));
-  const afterPairs = new Map(afterReport.contrast.map((pair) => [pair.name, pair]));
-  for (const [name, pair] of beforePairs) {
-    const next = afterPairs.get(name);
+  const indexContrastPairs = (measurements: ContrastMeasurement[]) => {
+    const occurrences = new Map<string, number>();
+    const indexed = new Map<string, { name: string; pair: ContrastMeasurement }>();
+    for (const pair of measurements) {
+      const occurrence = occurrences.get(pair.name) ?? 0;
+      occurrences.set(pair.name, occurrence + 1);
+      indexed.set(JSON.stringify([pair.name, occurrence]), { name: pair.name, pair });
+    }
+    return indexed;
+  };
+  const beforePairs = indexContrastPairs(beforeReport.contrast);
+  const afterPairs = indexContrastPairs(afterReport.contrast);
+  for (const [key, { name, pair }] of beforePairs) {
+    const next = afterPairs.get(key)?.pair;
     if (!next) {
       regressions.push({
         type: "CONTRAST_PAIR_REMOVED",
@@ -1364,8 +1385,8 @@ export function diffDesignContracts(before: unknown, after: unknown): DiffReport
       });
     }
   }
-  for (const [name, pair] of afterPairs) {
-    if (!beforePairs.has(name)) {
+  for (const [key, { name, pair }] of afterPairs) {
+    if (!beforePairs.has(key)) {
       additions.push({
         type: "CONTRAST_PAIR_ADDED",
         path: `contrastPairs.${name}`,

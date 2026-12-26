@@ -27,6 +27,7 @@ import {
 } from "../skills/agency-delivery/muse-design/scripts/canvas-relay";
 import {
   CANONICAL_SECTIONS,
+  contrastRatio as contractContrastRatio,
   diffDesignContracts,
   exportDesignContract,
   toDtcgContract,
@@ -1284,6 +1285,24 @@ function issueCodes(contract: ContractFixture): string[] {
     .map((issue) => issue.code);
 }
 
+function contractTokenDetails(contract: Record<string, unknown>): Map<string, Record<string, unknown>> {
+  const details = new Map<string, Record<string, unknown>>();
+  const walk = (node: unknown, pathParts: string[]) => {
+    if (!node || typeof node !== "object" || Array.isArray(node)) return;
+    const record = node as Record<string, unknown>;
+    if (Object.hasOwn(record, "$value")) {
+      details.set(pathParts.join("."), record);
+      return;
+    }
+    for (const [key, value] of Object.entries(record)) {
+      if (key.startsWith("$")) continue;
+      walk(value, [...pathParts, key]);
+    }
+  };
+  walk(contract.tokens, []);
+  return details;
+}
+
 describe("muse-design upgrade — persistent design contract and offline validator", () => {
   test("contract template validates with typed roles, contrast pairs, and canonical sections", () => {
     const contract = loadContract();
@@ -1408,6 +1427,67 @@ describe("muse-design upgrade — persistent design contract and offline validat
     const badEscape = loadContract();
     tokenNode(badEscape, ["shadow", "overlay"]).escapeHatch = { role: "overlay-elevation" };
     expect(issueCodes(badEscape)).toContain("INVALID_ESCAPE_HATCH");
+  });
+
+  test("contrast parsing treats oklch percentage chroma as the equivalent unitless chroma", () => {
+    expect(contractContrastRatio("oklch(0.4 20% 250)", "#FFFFFF")).toBe(9.18);
+    expect(contractContrastRatio("oklch(0.4 0.08 250)", "#FFFFFF")).toBe(9.18);
+
+    const aroundThreePercent = contractContrastRatio("oklch(0.64 20% 250)", "#FFFFFF");
+    const aroundThreeUnitless = contractContrastRatio("oklch(0.64 0.08 250)", "#FFFFFF");
+    expect(aroundThreePercent).toBe(aroundThreeUnitless);
+    expect(aroundThreePercent).not.toBeNull();
+    expect(aroundThreePercent as number).toBeGreaterThanOrEqual(3);
+    expect(aroundThreePercent as number).toBeLessThan(4.5);
+
+    const aroundFourPointFivePercent = contractContrastRatio("oklch(0.55 20% 250)", "#FFFFFF");
+    const aroundFourPointFiveUnitless = contractContrastRatio("oklch(0.55 0.08 250)", "#FFFFFF");
+    expect(aroundFourPointFivePercent).toBe(aroundFourPointFiveUnitless);
+    expect(aroundFourPointFivePercent).not.toBeNull();
+    expect(aroundFourPointFivePercent as number).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test("rejects duplicate trimmed contrast pair names while diff still catches duplicate-named pair changes", () => {
+    const duplicate = loadContract();
+    duplicate.contrastPairs[1].name = `  ${String(duplicate.contrastPairs[0].name)}  `;
+    const duplicateReport = validateDesignContract(duplicate);
+    expect(duplicateReport.ok).toBe(false);
+    expect(duplicateReport.issues).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          code: "DUPLICATE_CONTRAST_PAIR_NAME",
+          severity: "error",
+          path: "contrastPairs[1].name",
+        }),
+      ]),
+    );
+
+    const renamedDuplicate = loadContract();
+    renamedDuplicate.contrastPairs[1].name = renamedDuplicate.contrastPairs[0].name;
+    const changed = loadContract();
+    changed.contrastPairs[1].name = changed.contrastPairs[0].name;
+    changed.contrastPairs[0].foreground = "{color.primary}";
+    const duplicateDiff = diffDesignContracts(renamedDuplicate, changed);
+    expect(duplicateDiff.ok).toBe(false);
+    const duplicateRegressions = duplicateDiff.regressions.filter(
+      (entry) =>
+        entry.type === "CONTRAST_REGRESSION" && entry.path === `contrastPairs.${changed.contrastPairs[0].name}`,
+    );
+    expect(duplicateRegressions).toHaveLength(1);
+    expect(duplicateRegressions[0].after as number).toBeLessThan(duplicateRegressions[0].before as number);
+
+    const uniqueChanged = loadContract();
+    uniqueChanged.contrastPairs[0].foreground = "{color.primary}";
+    const uniqueDiff = diffDesignContracts(loadContract(), uniqueChanged);
+    expect(uniqueDiff.ok).toBe(false);
+    expect(uniqueDiff.regressions).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          type: "CONTRAST_REGRESSION",
+          path: "contrastPairs.body text on surface",
+        }),
+      ]),
+    );
   });
 
   test("diff reports no self-regressions and flags token, contrast, section, and inline-value regressions", () => {
@@ -1963,6 +2043,297 @@ describe("muse-design upgrade — read-only source extraction into the design co
     }
   });
 
+  test("inherits DTCG group-level $type while leaf $type overrides inherited type", () => {
+    const dir = tempDir("muse-design-extract-group-type-");
+    try {
+      const sourcePath = path.join(dir, "grouped.json");
+      fs.writeFileSync(
+        sourcePath,
+        JSON.stringify({
+          color: {
+            $type: "color",
+            primary: { $value: "#2563EB", role: "primary" },
+            surface: { $value: "#FFFFFF" },
+            text: { $value: "#111827" },
+            focus: { $value: "#1D4ED8" },
+            "on-primary": { $value: "#FFFFFF" },
+          },
+          typography: {
+            family: {
+              $type: "fontFamily",
+              display: { $value: ["Sora", "sans-serif"] },
+              body: { $value: ["Inter", "sans-serif"] },
+            },
+            scale: {
+              $type: "fontWeight",
+              body: { $value: 400 },
+              strong: { $value: 600 },
+            },
+          },
+          timing: {
+            $type: "duration",
+            fast: { $value: "150ms" },
+          },
+          override: {
+            $type: "fontWeight",
+            leaf: { $type: "dimension", $value: "4px" },
+          },
+        }),
+        "utf8",
+      );
+      const { report, contract } = extractSources([sourcePath], { date: "2026-12-26" });
+      const token = (tokenPath: string) => report.tokens.find((item) => item.path === tokenPath);
+      expect(token("color.primary")).toMatchObject({ type: "color", role: "primary" });
+      expect(token("color.surface")).toMatchObject({ type: "color", role: "surface" });
+      expect(token("typography.family.display")).toMatchObject({ type: "fontFamily", role: "typography-display" });
+      expect(token("typography.scale.body")).toMatchObject({ type: "fontWeight", role: "fontWeight", value: 400 });
+      expect(token("typography.scale.strong")).toMatchObject({ type: "fontWeight", role: "fontWeight", value: 600 });
+      expect(token("timing.fast")).toMatchObject({ type: "duration", role: "motion-speed", value: "150ms" });
+      expect(token("override.leaf")).toMatchObject({ type: "dimension", role: "dimension", value: "4px" });
+      expect(validateDesignContract(contract).ok).toBe(true);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("round-trips exported DTCG contracts without --primary, preserving roles and escape hatches", () => {
+    const dir = tempDir("muse-design-dtcg-roundtrip-");
+    try {
+      const exportedPath = path.join(dir, "template.dtcg.json");
+      const contractPath = path.join(dir, "roundtrip.contract.json");
+      const reportPath = path.join(dir, "roundtrip.report.json");
+      fs.writeFileSync(exportedPath, toDtcgContract(loadContract()), "utf8");
+      const result = spawnSync(
+        "bun",
+        [
+          SOURCE_EXTRACT_SCRIPT_PATH,
+          "extract",
+          exportedPath,
+          "--contract",
+          contractPath,
+          "--report",
+          reportPath,
+          "--date",
+          "2026-12-26",
+        ],
+        { encoding: "utf8" },
+      );
+      expect(result.status).toBe(0);
+      expect(result.stdout).toContain("Source extraction: PASS");
+      expect(result.stderr).toBe("");
+
+      const report = JSON.parse(fs.readFileSync(reportPath, "utf8")) as {
+        ok: boolean;
+        tokens: Array<{ path: string; role: string; escapeHatch?: unknown }>;
+        contractValidation: { ok: boolean };
+      };
+      const extractedContract = JSON.parse(fs.readFileSync(contractPath, "utf8")) as Record<string, unknown>;
+      expect(report.ok).toBe(true);
+      expect(report.contractValidation.ok).toBe(true);
+      expect(validateDesignContract(extractedContract).ok).toBe(true);
+
+      const originalDetails = contractTokenDetails(loadContract() as unknown as Record<string, unknown>);
+      const roundTrippedDetails = contractTokenDetails(extractedContract);
+      expect([...roundTrippedDetails.keys()].sort()).toEqual([...originalDetails.keys()].sort());
+      const originalRoleMultiset = [...originalDetails.values()].map((entry) => String(entry.role)).sort();
+      expect(report.tokens.map((entry) => entry.role).sort()).toEqual(originalRoleMultiset);
+      for (const [tokenPath, original] of originalDetails) {
+        expect(roundTrippedDetails.get(tokenPath)?.role).toBe(original.role);
+        expect(roundTrippedDetails.get(tokenPath)?.escapeHatch).toEqual(original.escapeHatch);
+      }
+      const formerlyDriftingRoles: Record<string, string> = {
+        "color.surface-raised": "surface-raised",
+        "color.on-danger": "on-danger",
+        "typography.size.display": "fontSize",
+        "typography.size.title": "fontSize",
+        "typography.size.body": "fontSize",
+        "typography.size.caption": "fontSize",
+        "size.target-min": "target-min",
+        "size.target-preferred": "target-preferred",
+        "size.content-max": "content-max",
+        "shadow.sm": "elevation-sm",
+        "shadow.overlay": "elevation-overlay",
+      };
+      for (const [tokenPath, role] of Object.entries(formerlyDriftingRoles)) {
+        expect(roundTrippedDetails.get(tokenPath)?.role).toBe(role);
+      }
+      const overlayEscapeHatch = originalDetails.get("shadow.overlay")?.escapeHatch;
+      expect(overlayEscapeHatch).toEqual({ role: "overlay-elevation", reason: expect.any(String) });
+      expect(roundTrippedDetails.get("shadow.overlay")?.escapeHatch).toEqual(overlayEscapeHatch);
+      expect(report.tokens.find((entry) => entry.path === "shadow.overlay")?.escapeHatch).toEqual(overlayEscapeHatch);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("omits translucent color tokens from the opaque contract and records them in report gaps", () => {
+    const dir = tempDir("muse-design-extract-translucent-");
+    try {
+      const cssPath = path.join(dir, "translucent.css");
+      fs.writeFileSync(
+        cssPath,
+        `:root {
+  --color-primary: #2563EB;
+  --color-surface: #FFFFFF;
+  --color-text: #111827;
+  --color-focus: #1D4ED8;
+  --color-scrim: rgba(15, 23, 42, 0.6);
+  --color-overlay-8: #0F172A99;
+  --color-haze: hsl(210 40% 16% / 0.5);
+  --font-body: "Inter", sans-serif;
+}
+`,
+        "utf8",
+      );
+      const { report, contract } = extractSources([cssPath], { date: "2026-12-26" });
+      expect(report.ok).toBe(true);
+      expect(report.gaps).toHaveLength(3);
+      expect(report.gaps).toEqual(
+        expect.arrayContaining([
+          expect.stringContaining('translucent color token "color.scrim"'),
+          expect.stringContaining('translucent color token "color.overlay-8"'),
+          expect.stringContaining('translucent color token "color.haze"'),
+        ]),
+      );
+      expect(report.gaps.every((gap) => gap.includes("omittedColors"))).toBe(true);
+      expect(report.omittedColors).toHaveLength(3);
+      const omitted = (tokenPath: string) => report.omittedColors.find((entry) => entry.token === tokenPath);
+      expect(omitted("color.scrim")).toMatchObject({
+        name: "--color-scrim",
+        originalValue: "rgba(15, 23, 42, 0.6)",
+        normalized: "#0F172A99",
+      });
+      expect(omitted("color.scrim")?.alpha).toBeCloseTo(0.6, 3);
+      expect(omitted("color.overlay-8")).toMatchObject({
+        name: "--color-overlay-8",
+        originalValue: "#0F172A99",
+        normalized: "#0F172A99",
+      });
+      expect(omitted("color.overlay-8")?.alpha).toBeCloseTo(0.6, 3);
+      expect(omitted("color.haze")).toMatchObject({
+        name: "--color-haze",
+        originalValue: "hsl(210 40% 16% / 0.5)",
+        normalized: "#18293980",
+      });
+      expect(omitted("color.haze")?.alpha).toBeCloseTo(128 / 255, 5);
+      for (const entry of report.omittedColors) {
+        expect(entry.reason).toContain("omitted from contract tokens");
+      }
+
+      expect(report.tokens.map((item) => item.path)).toEqual(
+        expect.arrayContaining(["color.primary", "color.surface", "color.text", "color.focus"]),
+      );
+      expect(report.tokens.some((item) => ["color.scrim", "color.overlay-8", "color.haze"].includes(item.path))).toBe(
+        false,
+      );
+      expect(report.tokens.find((item) => item.path === "color.primary")?.value).toBe("#2563EB");
+      const contractRecord = contract as unknown as Record<string, unknown>;
+      const contractDetails = contractTokenDetails(contractRecord);
+      for (const tokenPath of ["color.scrim", "color.overlay-8", "color.haze"]) {
+        expect(contractDetails.has(tokenPath)).toBe(false);
+      }
+      const contrastPairs = (contractRecord.contrastPairs ?? []) as Array<{ foreground: string; background: string }>;
+      expect(contrastPairs.length).toBeGreaterThan(0);
+      expect(contrastPairs.some((pair) => /scrim|overlay-8|haze/.test(`${pair.foreground} ${pair.background}`))).toBe(
+        false,
+      );
+      const validation = validateDesignContract(contract);
+      expect(validation.ok).toBe(true);
+      expect(validation.contrast.every((pair) => pair.status === "PASS")).toBe(true);
+
+      const cliContractPath = path.join(dir, "cli.contract.json");
+      const cliReportPath = path.join(dir, "cli.report.json");
+      const cli = spawnSync(
+        "bun",
+        [
+          SOURCE_EXTRACT_SCRIPT_PATH,
+          "extract",
+          cssPath,
+          "--contract",
+          cliContractPath,
+          "--report",
+          cliReportPath,
+          "--date",
+          "2026-12-26",
+        ],
+        { encoding: "utf8" },
+      );
+      expect(cli.status).toBe(0);
+      expect(cli.stdout).toContain("Source extraction: PASS");
+      expect(cli.stdout).toContain("Gaps:");
+      const cliReport = JSON.parse(fs.readFileSync(cliReportPath, "utf8")) as {
+        ok: boolean;
+        omittedColors: unknown[];
+      };
+      expect(cliReport.ok).toBe(true);
+      expect(cliReport.omittedColors).toHaveLength(3);
+      expect(validateDesignContract(JSON.parse(fs.readFileSync(cliContractPath, "utf8"))).ok).toBe(true);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("normalizes oklch percentage chroma like unitless chroma in extraction and contrast gates", () => {
+    const dir = tempDir("muse-design-extract-oklch-");
+    try {
+      const cssFor = (primary: string, focus: string) => `:root {
+  --color-primary: ${primary};
+  --color-surface: #FFFFFF;
+  --color-text: #111827;
+  --color-focus: ${focus};
+  --color-on-primary: #FFFFFF;
+  --font-body: "Inter", sans-serif;
+}
+`;
+      const extractVariant = (fileName: string, primary: string, focus: string) => {
+        const sourcePath = path.join(dir, fileName);
+        fs.writeFileSync(sourcePath, cssFor(primary, focus), "utf8");
+        return extractSources([sourcePath], { date: "2026-12-26" });
+      };
+      const percent = extractVariant("percent.css", "oklch(0.55 20% 250)", "oklch(0.68 20% 250)");
+      const unitless = extractVariant("unitless.css", "oklch(0.55 0.08 250)", "oklch(0.68 0.08 250)");
+      const tokenValue = (result: ReturnType<typeof extractSources>, tokenPath: string) =>
+        result.report.tokens.find((item) => item.path === tokenPath)?.value;
+      const contrastFor = (result: ReturnType<typeof extractSources>, pairName: string) =>
+        validateDesignContract(result.contract).contrast.find((pair) => pair.name === pairName);
+      const contrastSummary = (result: ReturnType<typeof extractSources>) =>
+        validateDesignContract(result.contract).contrast.map(({ name, ratio, status, required }) => ({
+          name,
+          ratio,
+          status,
+          required,
+        }));
+
+      expect(tokenValue(percent, "color.primary")).toBe(tokenValue(unitless, "color.primary"));
+      expect(tokenValue(percent, "color.primary")).not.toBe("#FF00FF");
+      expect(tokenValue(percent, "color.focus")).toBe(tokenValue(unitless, "color.focus"));
+      expect(contrastFor(percent, "primary action text on primary")).toMatchObject({ status: "PASS" });
+      expect(contrastFor(percent, "primary action text on primary")?.ratio).toBe(
+        contrastFor(unitless, "primary action text on primary")?.ratio,
+      );
+      expect(contrastFor(percent, "primary action text on primary")?.ratio ?? 0).toBeGreaterThanOrEqual(4.5);
+      const focusFailure = (result: ReturnType<typeof extractSources>) =>
+        result.report.contrastFailures.find((failure) => failure.name === "focus ring on surface");
+      expect(focusFailure(percent)?.ratio).toBe(focusFailure(unitless)?.ratio);
+      expect(focusFailure(percent)?.ratio ?? Number.POSITIVE_INFINITY).toBeLessThan(3);
+      expect(contrastFor(percent, "focus ring on surface")).toBeUndefined();
+      expect(contrastSummary(percent)).toEqual(contrastSummary(unitless));
+      expect(validateDesignContract(percent.contract).ok).toBe(true);
+      expect(validateDesignContract(unitless.contract).ok).toBe(true);
+
+      const deepPercent = extractVariant("deep-percent.css", "oklch(0.4 20% 250)", "oklch(0.68 20% 250)");
+      const deepUnitless = extractVariant("deep-unitless.css", "oklch(0.4 0.08 250)", "oklch(0.68 0.08 250)");
+      expect(tokenValue(deepPercent, "color.primary")).toBe(tokenValue(deepUnitless, "color.primary"));
+      expect(tokenValue(deepPercent, "color.primary")).not.toBe("#FF00FF");
+      expect(contrastFor(deepPercent, "primary action text on primary")?.ratio).toBe(
+        contrastFor(deepUnitless, "primary action text on primary")?.ratio,
+      );
+      expect(contrastFor(deepPercent, "primary action text on primary")?.ratio ?? 0).toBeCloseTo(9.18, 1);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   test("scope, audit, branding, and brand-immersion document source extraction and the fixed-canvas skip", () => {
     const docs = ["scope.md", "audit.md", "branding.md", "brand-immersion.md"].map((file) =>
       fs.readFileSync(path.join(DESIGN_REFS, file), "utf8"),
@@ -1988,7 +2359,12 @@ describe("muse-design upgrade — read-only source extraction into the design co
     expect(skill).toContain("version: 2.11.0");
     expect(skill).toContain("scripts/source-extract.ts");
     expect(skill).toContain("fixed-canvas");
+    expect(skill).toContain("unique contrast pair names");
+    expect(skill).toContain("omits translucent colour tokens");
+    expect(skill).toContain("omittedColors");
     expect(readme).toContain("scripts/source-extract.ts");
+    expect(readme).toContain("Translucent colour tokens");
+    expect(readme).toContain("omittedColors");
     expect(modeRows(skill)).toHaveLength(18);
     expect(getSkills()).toHaveLength(46);
     expect(getSkills().find((entry) => entry.name === "muse-design")?.description).toContain(
