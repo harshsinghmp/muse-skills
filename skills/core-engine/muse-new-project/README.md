@@ -14,7 +14,7 @@
 - **📁 Complete 9-Folder `.agents/` Containment**:
   - `archive/` — Retired plans & completed scratchpads (`[title]-[timestamp].md`)
   - `artifacts/` — Active walkthroughs, specifications & diffs
-  - `brand/` — Design tokens (DTCG OKLCH color palettes, typography, motion, radii) + BEM conventions + A11y checklist
+  - `brand/` — Design tokens (DTCG OKLCH color palettes, typography, motion, radii) + `design-contract.json` starter system of record + BEM conventions + A11y checklist
   - `context/` — 7 durable context files (`index`, `product`, `architecture`, `brand`, `current`, `decisions`, `roadmap`)
   - `goals/` — Session goals & sprint verification checklists
   - `research/` — Deep research briefs & benchmark logs
@@ -196,9 +196,18 @@ All gathered answers dynamically populate:
 - `AGENTS.md` (project identity, mission, and agent personas)
 - `.agents/context/` (`product.md`, `brand.md`, `roadmap.md`, `architecture.md`, `decisions.md`, `current.md`)
 - `.agents/brand/tokens/` (`colors.json` and `base.css` with chosen OKLCH palette)
+- `.agents/brand/design-contract.json` (validated starter design contract seeded from `muse-design/templates/design-contract.json`; name/date personalized, re-runs preserve local edits unless `--force`)
 - `Client-Intake/` (4-pillar client intake and brand foundation, single canonical folder)
 
 ---
+
+## 🎨 Seeded Design Contract
+
+Every project created by the engine receives `.agents/brand/design-contract.json`, seeded from `skills/agency-delivery/muse-design/templates/design-contract.json`:
+
+- The contract keeps the starter schema (`muse-design-contract/1`), seven canonical sections, typed tokens, contrast pairs, and component bindings, with `name` set to `<Project Name> Design Contract` and `updated` set to the scaffold date.
+- Validate before styling with `bun skills/agency-delivery/muse-design/scripts/design-contract.ts validate .agents/brand/design-contract.json`; `muse-webdev` consumes it through `templates/design-contract-usage.md`, and `muse-qa-launch` verifies the usage receipt at the gate.
+- Re-runs keep existing contract edits unless `--force` is passed; `--dry-run` writes nothing. Upstream `muse-updateagents/templates/.agents/brand/` stays untouched — seeding lives in the project engine.
 
 ## ⚡ Continuous Self-Improvement (Skill Extraction)
 
