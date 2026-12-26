@@ -49,6 +49,12 @@ import {
   renderReviewMarkdown,
   reviewOutput,
 } from "../skills/agency-delivery/muse-design/scripts/prompt-craft";
+import {
+  checkRenderedMotion,
+  GATE_CHECKS,
+  RENDERED_MOTION_CHECK_KEYS,
+  renderRenderedMotionMarkdown,
+} from "../skills/agency-delivery/muse-design/scripts/rendered-motion";
 import { extractSources, SourceExtractionError } from "../skills/agency-delivery/muse-design/scripts/source-extract";
 import {
   checkStoryPlan,
@@ -1526,7 +1532,7 @@ describe("muse-design upgrade — persistent design contract and offline validat
       expect(content).toContain("scripts/design-contract.ts");
       expect(content).toContain("escapeHatch");
     }
-    expect(skill).toContain("version: 2.9.0");
+    expect(skill).toContain("version: 2.10.0");
     expect(modeRows(skill)).toHaveLength(18);
     expect(getSkills()).toHaveLength(46);
     expect(getSkills().find((entry) => entry.name === "muse-design")?.description).toContain(
@@ -1916,7 +1922,7 @@ describe("muse-design upgrade — read-only source extraction into the design co
     }
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
     const readme = fs.readFileSync(path.join(DESIGN_DIR, "README.md"), "utf8");
-    expect(skill).toContain("version: 2.9.0");
+    expect(skill).toContain("version: 2.10.0");
     expect(skill).toContain("scripts/source-extract.ts");
     expect(skill).toContain("fixed-canvas");
     expect(readme).toContain("scripts/source-extract.ts");
@@ -2241,7 +2247,7 @@ describe("muse-design upgrade — prompt craft and generated-output curation", (
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.9.0");
+    expect(skill).toContain("version: 2.10.0");
     for (const required of [
       "### Prompt craft and generated-output curation (`prompt-craft.ts`)",
       "templates/prompt-library.md",
@@ -2571,7 +2577,7 @@ describe("muse-design upgrade — logo geometry checks and preview sheets", () =
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.9.0");
+    expect(skill).toContain("version: 2.10.0");
     for (const required of [
       "### Logo geometry checks and preview sheets (`logo-geometry.ts`)",
       "templates/logo-book.md",
@@ -3140,7 +3146,7 @@ describe("muse-design upgrade — slide plans, motion timing, and presentation f
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.9.0");
+    expect(skill).toContain("version: 2.10.0");
     for (const required of [
       "### Slide plans and motion timing (`slides`, `story`)",
       "templates/deck-plan.md",
@@ -3622,7 +3628,7 @@ describe("muse-design upgrade — image and video generation rules and media bri
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.9.0");
+    expect(skill).toContain("version: 2.10.0");
     for (const required of [
       "### Image and video generation rules (`media-generation.md`, `media-brief.ts`)",
       "templates/media-generation.md",
@@ -3654,5 +3660,596 @@ describe("muse-design upgrade — image and video generation rules and media bri
     expect(auditDesignCoverage().ok).toBe(true);
     expect(supportReferencesFor("muse-design")).toHaveLength(6);
     expect(MEDIA_CHECK_KEYS).toHaveLength(10);
+  });
+});
+
+const RENDERED_MOTION_SCRIPT_PATH = path.join(DESIGN_DIR, "scripts/rendered-motion.ts");
+const SCROLL_MOTION_TEMPLATE_PATH = path.join(DESIGN_TEMPLATES, "scroll-motion.md");
+
+interface MotionEntryFixture {
+  id: string;
+  kind: string;
+  trigger: string;
+  purpose: string;
+  durationMs: number;
+  properties: string[];
+  reducedMotionFallback: string;
+  contentVisibleWithoutMotion: boolean;
+  autoPlays?: boolean;
+  loops?: boolean;
+  pauseControl?: boolean;
+  feedbackMs?: number;
+  appearsAfterMs?: number;
+  layoutExceptionReason?: string;
+}
+
+interface MotionReportFixture {
+  title: string;
+  artifact: string;
+  viewports: string[];
+  browser: string;
+  device: string;
+  testDate: string;
+  verifier: string;
+  motions: MotionEntryFixture[];
+  metrics: {
+    cls: number;
+    inpMs: number;
+    droppedFrames: number;
+    flashingPerSecond: number;
+    scrollHijack: boolean;
+    horizontalOverflow: boolean;
+  };
+  checks: Record<string, string>;
+  receipts: Record<string, string>;
+  naReasons: Record<string, string>;
+  notRunReasons: Record<string, string>;
+}
+
+function makeMotionReport(
+  overrides: Partial<MotionReportFixture> & { checks?: Record<string, string> } = {},
+): MotionReportFixture {
+  const checks: Record<string, string> = {};
+  const receipts: Record<string, string> = {};
+  for (const key of RENDERED_MOTION_CHECK_KEYS) {
+    checks[key] = "PASS";
+    receipts[key] = `receipts/${key}.webm or DevTools measurement`;
+  }
+  return {
+    title: "Homepage scroll motion",
+    artifact: "http://localhost:3000/",
+    viewports: ["1440", "390", "320"],
+    browser: "Chromium on Linux",
+    device: "Desktop + emulated mobile",
+    testDate: "2026-12-26",
+    verifier: "Design reviewer",
+    motions: [
+      {
+        id: "hero-reveal",
+        kind: "scroll-reveal",
+        trigger: "IntersectionObserver at 20% visible",
+        purpose: "Introduce proof card after the headline",
+        durationMs: 320,
+        properties: ["transform", "opacity"],
+        reducedMotionFallback: "Instant visible, no transform",
+        contentVisibleWithoutMotion: true,
+        autoPlays: false,
+        pauseControl: false,
+      },
+    ],
+    metrics: {
+      cls: 0.01,
+      inpMs: 120,
+      droppedFrames: 0,
+      flashingPerSecond: 0,
+      scrollHijack: false,
+      horizontalOverflow: false,
+    },
+    checks,
+    receipts,
+    naReasons: {},
+    notRunReasons: {},
+    ...overrides,
+  };
+}
+
+function motionCheckStatus(report: MotionReportFixture, id: string): string | undefined {
+  return checkRenderedMotion(report, "report.json").checks.find((check) => check.id === id)?.status;
+}
+
+function motionCheckEvidence(report: MotionReportFixture, id: string): string {
+  return checkRenderedMotion(report, "report.json").checks.find((check) => check.id === id)?.evidence ?? "";
+}
+
+describe("muse-design upgrade — scroll motion rules and rendered-motion checks", () => {
+  test("passes a complete rendered-motion report and reports the tool boundary as NOT RUN", () => {
+    const report = makeMotionReport();
+    const result = checkRenderedMotion(report, "report.json");
+    expect(result.verdict).toBe("PASS");
+    expect(result.title).toBe("Homepage scroll motion");
+    expect(result.artifact).toBe("http://localhost:3000/");
+    expect(result.warnings).toEqual([]);
+    expect(motionCheckStatus(report, "tool-boundary")).toBe("NOT RUN");
+    expect(result.toolBoundary).toContain("No browser was launched");
+    expect(motionCheckStatus(report, "motion:hero-reveal")).toBe("PASS");
+    expect(motionCheckStatus(report, "check:reduced-motion")).toBe("PASS");
+    expect(motionCheckStatus(report, "check:content-without-motion")).toBe("PASS");
+
+    const markdown = renderRenderedMotionMarkdown(result);
+    expect(markdown).toContain("# Rendered motion check — Homepage scroll motion");
+    expect(markdown).toContain("- Artifact: http://localhost:3000/");
+    expect(markdown).toContain("| Check | Status | Evidence |");
+    expect(markdown).toContain("Tool boundary (NOT RUN)");
+    expect(markdown).toContain("| Rendered check: reduced-motion | PASS |");
+  });
+
+  test("validates report metadata, required views, and test date", () => {
+    const missing = makeMotionReport();
+    delete (missing as Partial<MotionReportFixture>).browser;
+    delete (missing as Partial<MotionReportFixture>).verifier;
+    expect(motionCheckStatus(missing, "meta")).toBe("FAIL");
+    expect(motionCheckEvidence(missing, "meta")).toContain("browser, verifier");
+    expect(checkRenderedMotion(missing, "missing.json").verdict).toBe("FAIL");
+
+    const badDate = makeMotionReport({ testDate: "yesterday" });
+    expect(motionCheckStatus(badDate, "meta")).toBe("FAIL");
+    expect(motionCheckEvidence(badDate, "meta")).toContain("testDate is not parseable");
+
+    const noViews = makeMotionReport({ viewports: [] });
+    expect(motionCheckStatus(noViews, "meta")).toBe("FAIL");
+    expect(motionCheckEvidence(noViews, "meta")).toContain("viewports");
+
+    const emptyView = makeMotionReport({ viewports: ["1440", " "] });
+    expect(motionCheckStatus(emptyView, "meta")).toBe("FAIL");
+    expect(motionCheckEvidence(emptyView, "meta")).toContain("empty entry");
+  });
+
+  test("validates motion entries: kinds, fallbacks, content visibility, duration budgets, and duplicates", () => {
+    const unknownKind = makeMotionReport();
+    if (unknownKind.motions[0]) unknownKind.motions[0].kind = "spinny";
+    expect(motionCheckStatus(unknownKind, "motion:hero-reveal")).toBe("FAIL");
+    expect(motionCheckEvidence(unknownKind, "motion:hero-reveal")).toContain("unknown kind");
+
+    const missingFields = makeMotionReport();
+    const entry = missingFields.motions[0];
+    if (entry) {
+      delete (entry as Partial<MotionEntryFixture>).purpose;
+      delete (entry as Partial<MotionEntryFixture>).reducedMotionFallback;
+      entry.contentVisibleWithoutMotion = false;
+      entry.durationMs = -10;
+      entry.properties = [];
+    }
+    expect(motionCheckStatus(missingFields, "motion:hero-reveal")).toBe("FAIL");
+    const evidence = motionCheckEvidence(missingFields, "motion:hero-reveal");
+    expect(evidence).toContain("missing purpose");
+    expect(evidence).toContain("missing reducedMotionFallback");
+    expect(evidence).toContain("contentVisibleWithoutMotion true");
+    expect(evidence).toContain("durationMs");
+    expect(evidence).toContain("properties");
+
+    const slowMicro = makeMotionReport({
+      motions: [
+        {
+          id: "tab",
+          kind: "micro-interaction",
+          trigger: "click",
+          purpose: "State confirmation",
+          durationMs: 2400,
+          properties: ["transform", "opacity"],
+          reducedMotionFallback: "Instant state swap",
+          contentVisibleWithoutMotion: true,
+        },
+      ],
+    });
+    expect(motionCheckStatus(slowMicro, "motion:tab")).toBe("FAIL");
+    expect(motionCheckEvidence(slowMicro, "motion:tab")).toContain("exceeds 2000ms budget");
+
+    const slowReveal = makeMotionReport();
+    if (slowReveal.motions[0]) slowReveal.motions[0].durationMs = 2100;
+    expect(motionCheckStatus(slowReveal, "motion:hero-reveal")).toBe("FAIL");
+
+    const scrollDriven = makeMotionReport({
+      motions: [
+        {
+          id: "progress",
+          kind: "scroll-driven",
+          trigger: "scroll progress on the proof section",
+          purpose: "Orientation",
+          durationMs: 0,
+          properties: ["transform", "opacity"],
+          reducedMotionFallback: "Static progress label",
+          contentVisibleWithoutMotion: true,
+        },
+      ],
+    });
+    expect(motionCheckStatus(scrollDriven, "motion:progress")).toBe("PASS");
+
+    const duplicates = makeMotionReport();
+    duplicates.motions.push({ ...duplicates.motions[0], purpose: "Duplicate id check" } as MotionEntryFixture);
+    expect(motionCheckStatus(duplicates, "motion-duplicate:hero-reveal")).toBe("FAIL");
+    expect(motionCheckEvidence(duplicates, "motion-duplicate:hero-reveal")).toContain("duplicate motion id");
+    expect(checkRenderedMotion(duplicates, "dup.json").verdict).toBe("FAIL");
+  });
+
+  test("flags layout-property animation, press/loading timing, and autoplay pause rules", () => {
+    const layout = makeMotionReport();
+    if (layout.motions[0]) layout.motions[0].properties = ["width", "opacity"];
+    expect(motionCheckStatus(layout, "motion:hero-reveal")).toBe("FAIL");
+    expect(motionCheckEvidence(layout, "motion:hero-reveal")).toContain("layout properties (width)");
+    if (layout.motions[0]) layout.motions[0].layoutExceptionReason = "Meter width reflects verified progress";
+    expect(motionCheckStatus(layout, "motion:hero-reveal")).toBe("PASS");
+
+    const press = makeMotionReport({
+      motions: [
+        {
+          id: "press",
+          kind: "press-feedback",
+          trigger: "pointerdown",
+          purpose: "Press confirmation",
+          durationMs: 80,
+          properties: ["transform"],
+          reducedMotionFallback: "Instant colour change",
+          contentVisibleWithoutMotion: true,
+        },
+      ],
+    });
+    expect(motionCheckStatus(press, "motion:press")).toBe("FAIL");
+    if (press.motions[0]) press.motions[0].feedbackMs = 120;
+    expect(motionCheckStatus(press, "motion:press")).toBe("FAIL");
+    if (press.motions[0]) press.motions[0].feedbackMs = 60;
+    expect(motionCheckStatus(press, "motion:press")).toBe("PASS");
+
+    const loading = makeMotionReport({
+      motions: [
+        {
+          id: "spinner",
+          kind: "loading-feedback",
+          trigger: "submit fetch pending",
+          purpose: "Waiting feedback",
+          durationMs: 3000,
+          properties: ["transform"],
+          reducedMotionFallback: "Static text status",
+          contentVisibleWithoutMotion: true,
+          autoPlays: true,
+          pauseControl: false,
+        },
+      ],
+    });
+    expect(motionCheckStatus(loading, "motion:spinner")).toBe("FAIL");
+    if (loading.motions[0]) loading.motions[0].appearsAfterMs = 250;
+    expect(motionCheckStatus(loading, "motion:spinner")).toBe("PASS");
+    if (loading.motions[0]) loading.motions[0].appearsAfterMs = 400;
+    expect(motionCheckStatus(loading, "motion:spinner")).toBe("FAIL");
+
+    const autoLoop = makeMotionReport({
+      motions: [
+        {
+          id: "ambient",
+          kind: "ambient-loop",
+          trigger: "load",
+          purpose: "Background ambient motion",
+          durationMs: 6000,
+          properties: ["transform"],
+          reducedMotionFallback: "Static still",
+          contentVisibleWithoutMotion: true,
+          autoPlays: true,
+          loops: true,
+          pauseControl: false,
+        },
+      ],
+      checks: { ...makeMotionReport().checks, "pause-stop": "FAIL" },
+    });
+    expect(motionCheckStatus(autoLoop, "motion:ambient")).toBe("FAIL");
+    expect(motionCheckEvidence(autoLoop, "motion:ambient")).toContain("pauseControl: true");
+    if (autoLoop.motions[0]) autoLoop.motions[0].pauseControl = true;
+    expect(motionCheckStatus(autoLoop, "motion:ambient")).toBe("PASS");
+    if (autoLoop.motions[0]) {
+      autoLoop.motions[0].loops = false;
+      autoLoop.motions[0].pauseControl = false;
+    }
+    expect(motionCheckStatus(autoLoop, "motion:ambient")).toBe("FAIL");
+    if (autoLoop.motions[0]) autoLoop.motions[0].durationMs = 3000;
+    expect(motionCheckStatus(autoLoop, "motion:ambient")).toBe("PASS");
+  });
+
+  test("enforces measured metrics: CLS, INP, flashes, scroll hijack, and overflow", () => {
+    const cls = makeMotionReport();
+    cls.metrics.cls = 0.25;
+    expect(motionCheckStatus(cls, "metrics")).toBe("FAIL");
+    expect(motionCheckEvidence(cls, "metrics")).toContain("cls 0.25 exceeds 0.1");
+    expect(checkRenderedMotion(cls, "cls.json").verdict).toBe("FAIL");
+
+    const inp = makeMotionReport();
+    inp.metrics.inpMs = 260;
+    expect(motionCheckStatus(inp, "metrics")).toBe("FAIL");
+    expect(motionCheckEvidence(inp, "metrics")).toContain("inpMs 260 exceeds 200");
+
+    const flashes = makeMotionReport();
+    flashes.metrics.flashingPerSecond = 4;
+    expect(motionCheckStatus(flashes, "metrics")).toBe("FAIL");
+    expect(motionCheckEvidence(flashes, "metrics")).toContain("flashingPerSecond 4 exceeds 3");
+
+    const hijack = makeMotionReport();
+    hijack.metrics.scrollHijack = true;
+    expect(motionCheckStatus(hijack, "metrics")).toBe("FAIL");
+    expect(motionCheckEvidence(hijack, "metrics")).toContain("scrollHijack is true");
+
+    const overflow = makeMotionReport();
+    overflow.metrics.horizontalOverflow = true;
+    expect(motionCheckStatus(overflow, "metrics")).toBe("FAIL");
+    expect(motionCheckEvidence(overflow, "metrics")).toContain("horizontalOverflow is true");
+
+    const missing = makeMotionReport();
+    delete (missing.metrics as Partial<MotionReportFixture["metrics"]>).droppedFrames;
+    delete (missing.metrics as Partial<MotionReportFixture["metrics"]>).cls;
+    expect(motionCheckStatus(missing, "metrics")).toBe("FAIL");
+    expect(motionCheckEvidence(missing, "metrics")).toContain("cls");
+    expect(motionCheckEvidence(missing, "metrics")).toContain("droppedFrames");
+
+    const dropped = makeMotionReport();
+    dropped.metrics.droppedFrames = 3;
+    const droppedResult = checkRenderedMotion(dropped, "dropped.json");
+    expect(droppedResult.verdict).toBe("PASS");
+    expect(droppedResult.warnings.join(" ")).toContain("3 dropped frame(s)");
+  });
+
+  test("gates check statuses, receipts, N/A reasons, NOT RUN reasons, and auto-motion pause", () => {
+    const missing = makeMotionReport();
+    delete missing.checks["layout-stability"];
+    expect(motionCheckStatus(missing, "check:layout-stability")).toBe("FAIL");
+    expect(checkRenderedMotion(missing, "missing-check.json").verdict).toBe("FAIL");
+
+    const noReceipt = makeMotionReport();
+    delete noReceipt.receipts["reduced-motion"];
+    expect(motionCheckStatus(noReceipt, "check:reduced-motion")).toBe("FAIL");
+    expect(motionCheckEvidence(noReceipt, "check:reduced-motion")).toContain("requires a non-empty receipt");
+
+    const noNaReason = makeMotionReport();
+    noNaReason.checks["sticky-bounds"] = "N/A";
+    noNaReason.receipts["sticky-bounds"] = "";
+    expect(motionCheckStatus(noNaReason, "check:sticky-bounds")).toBe("FAIL");
+    expect(motionCheckEvidence(noNaReason, "check:sticky-bounds")).toContain("naReasons");
+    noNaReason.naReasons["sticky-bounds"] = "No sticky or pinned sections";
+    expect(motionCheckStatus(noNaReason, "check:sticky-bounds")).toBe("N/A");
+
+    const noNotRunReason = makeMotionReport();
+    noNotRunReason.checks["scroll-restoration"] = "NOT RUN";
+    expect(motionCheckStatus(noNotRunReason, "check:scroll-restoration")).toBe("FAIL");
+    expect(motionCheckEvidence(noNotRunReason, "check:scroll-restoration")).toContain("notRunReasons");
+    noNotRunReason.notRunReasons["scroll-restoration"] = "Single-page app history not reachable in test build";
+    const notRunResult = checkRenderedMotion(noNotRunReason, "notrun.json");
+    expect(motionCheckStatus(noNotRunReason, "check:scroll-restoration")).toBe("NOT RUN");
+    expect(notRunResult.verdict).toBe("PASS");
+    expect(notRunResult.warnings.join(" ")).toContain("NOT RUN");
+
+    const failedCheck = makeMotionReport();
+    failedCheck.checks.flashing = "FAIL";
+    const failedResult = checkRenderedMotion(failedCheck, "failed.json");
+    expect(failedResult.verdict).toBe("FAIL");
+    expect(failedResult.warnings.join(" ")).toContain("FAILED");
+
+    for (const gate of GATE_CHECKS) {
+      const pending = makeMotionReport();
+      pending.checks[gate] = "NOT RUN";
+      pending.notRunReasons[gate] = "Not tested";
+      expect({ gate, status: motionCheckStatus(pending, `check:${gate}`) }).toEqual({ gate, status: "FAIL" });
+    }
+
+    const singleScreen = makeMotionReport();
+    singleScreen.checks["keyboard-scroll"] = "N/A";
+    singleScreen.naReasons["keyboard-scroll"] = "Single-screen prototype without page scroll";
+    expect(motionCheckStatus(singleScreen, "check:keyboard-scroll")).toBe("N/A");
+
+    const staticPage = makeMotionReport({ motions: [] });
+    staticPage.checks["reduced-motion"] = "N/A";
+    staticPage.naReasons["reduced-motion"] = "No motion or animation present";
+    staticPage.checks["pause-stop"] = "N/A";
+    staticPage.naReasons["pause-stop"] = "No auto-playing motion";
+    expect(motionCheckStatus(staticPage, "check:reduced-motion")).toBe("N/A");
+    expect(checkRenderedMotion(staticPage, "static.json").verdict).toBe("PASS");
+
+    const gateFail = makeMotionReport();
+    gateFail.checks["content-without-motion"] = "N/A";
+    gateFail.naReasons["content-without-motion"] = "Claimed static";
+    expect(motionCheckStatus(gateFail, "check:content-without-motion")).toBe("FAIL");
+
+    const autoMotionNeedsPause = makeMotionReport({
+      motions: [
+        {
+          id: "ambient",
+          kind: "ambient-loop",
+          trigger: "load",
+          purpose: "Ambient background motion",
+          durationMs: 6000,
+          properties: ["transform"],
+          reducedMotionFallback: "Static still",
+          contentVisibleWithoutMotion: true,
+          autoPlays: true,
+          loops: true,
+          pauseControl: true,
+        },
+      ],
+    });
+    autoMotionNeedsPause.checks["pause-stop"] = "NOT RUN";
+    autoMotionNeedsPause.notRunReasons["pause-stop"] = "Pause not tested";
+    expect(motionCheckStatus(autoMotionNeedsPause, "check:pause-stop")).toBe("FAIL");
+    autoMotionNeedsPause.checks["pause-stop"] = "PASS";
+    expect(motionCheckStatus(autoMotionNeedsPause, "check:pause-stop")).toBe("PASS");
+  });
+
+  test("rendered-motion CLI validates offline, supports --json/--strict/--out, and exits cleanly on errors", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "muse-rendered-motion-"));
+    try {
+      const run = (args: string[]) => spawnSync("bun", [RENDERED_MOTION_SCRIPT_PATH, ...args], { encoding: "utf8" });
+      const validPath = path.join(dir, "valid.json");
+      const failPath = path.join(dir, "fail.json");
+      const receiptPath = path.join(dir, "receipt.md");
+      fs.writeFileSync(validPath, JSON.stringify(makeMotionReport()), "utf8");
+      fs.writeFileSync(
+        failPath,
+        JSON.stringify(
+          makeMotionReport({ motions: [{ ...(makeMotionReport().motions[0] as MotionEntryFixture), kind: "spinny" }] }),
+        ),
+        "utf8",
+      );
+
+      const help = run(["--help"]);
+      expect(help.status).toBe(0);
+      expect(help.stdout).toContain("rendered-motion.ts check");
+
+      const markdown = run(["check", validPath, "--out", receiptPath]);
+      expect(markdown.status).toBe(0);
+      expect(fs.readFileSync(receiptPath, "utf8")).toContain("# Rendered motion check — Homepage scroll motion");
+
+      const json = run(["check", validPath, "--json"]);
+      expect(json.status).toBe(0);
+      const parsed = JSON.parse(json.stdout) as {
+        verdict: string;
+        checks: Array<{ id: string; status: string }>;
+      };
+      expect(parsed.verdict).toBe("PASS");
+      expect(parsed.checks.find((check) => check.id === "tool-boundary")?.status).toBe("NOT RUN");
+
+      const strict = run(["check", validPath, "--strict"]);
+      expect(strict.status).toBe(1);
+      expect(strict.stdout).toContain("Verdict: PASS");
+
+      const failed = run(["check", failPath]);
+      expect(failed.status).toBe(1);
+      expect(failed.stdout).toContain("Verdict: FAIL");
+
+      const badJsonPath = path.join(dir, "bad.json");
+      fs.writeFileSync(badJsonPath, "{not json", "utf8");
+      const bad = run(["check", badJsonPath]);
+      expect(bad.status).toBe(1);
+      expect(bad.stderr).toContain("Invalid JSON");
+
+      const arrayPath = path.join(dir, "array.json");
+      fs.writeFileSync(arrayPath, "[]", "utf8");
+      const array = run(["check", arrayPath]);
+      expect(array.status).toBe(1);
+      expect(array.stderr).toContain("must be a JSON object");
+
+      expect(run(["check", path.join(dir, "missing.json")]).status).toBe(1);
+      expect(run(["check"]).status).toBe(1);
+      expect(run(["unknown", validPath]).status).toBe(1);
+
+      const source = fs.readFileSync(RENDERED_MOTION_SCRIPT_PATH, "utf8");
+      const imports = [...source.matchAll(/^import .* from "([^"]+)";$/gm)].map((match) => match[1]).sort();
+      expect(imports).toEqual(["node:fs", "node:path", "node:util"]);
+      for (const forbidden of [
+        "node:http",
+        "node:https",
+        "node:child_process",
+        "fetch(",
+        "Bun.spawn",
+        "spawnSync",
+        "execSync",
+        "execFile",
+        "XMLHttpRequest",
+        "WebSocket",
+        "playwright",
+        "puppeteer",
+      ]) {
+        expect(source).not.toContain(forbidden);
+      }
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("scroll motion rules are wired through template, refs, checklist, skill, and README without changing surface counts", () => {
+    const template = fs.readFileSync(SCROLL_MOTION_TEMPLATE_PATH, "utf8");
+    for (const required of [
+      "## 1. Motion intent before code",
+      "## 2. Scroll rules",
+      "## 3. Motion rules",
+      "## 4. Rendered-motion checks",
+      "## 5. Report shape",
+      "## 6. Findings and verdict",
+      "## 7. Honesty checklist",
+      "scroll-jacking",
+      "motion-gated",
+      "reduced-motion",
+      "prefers-reduced-motion: reduce",
+      "sticky",
+      "pause/stop",
+      "flashing",
+      "WCAG 2.2 SC 2.3.1",
+      "WCAG 2.2 SC 2.2.2",
+      "WCAG 2.2 SC 1.4.13",
+      "CLS ≤0.1",
+      "INP ≤200ms",
+      "six fields",
+      "NOT RUN",
+      "PASS / FAIL / NOT RUN / N/A",
+    ]) {
+      expect({ required, present: template.includes(required) }).toEqual({ required, present: true });
+    }
+
+    const ui = fs.readFileSync(path.join(DESIGN_REFS, "ui.md"), "utf8");
+    expect(lineCount(path.join(DESIGN_REFS, "ui.md"))).toBeLessThanOrEqual(150);
+    for (const required of ["templates/scroll-motion.md", "scripts/rendered-motion.ts", "scroll-jacking"]) {
+      expect({ required, present: ui.includes(required) }).toEqual({ required, present: true });
+    }
+
+    const audit = fs.readFileSync(path.join(DESIGN_REFS, "audit.md"), "utf8");
+    expect(lineCount(path.join(DESIGN_REFS, "audit.md"))).toBeLessThanOrEqual(150);
+    for (const required of ["templates/scroll-motion.md", "scripts/rendered-motion.ts", "scroll-jacking"]) {
+      expect({ required, present: audit.includes(required) }).toEqual({ required, present: true });
+    }
+
+    const foundations = fs.readFileSync(path.join(DESIGN_REFS, "visual-foundations.md"), "utf8");
+    expect(lineCount(path.join(DESIGN_REFS, "visual-foundations.md"))).toBeLessThanOrEqual(120);
+    for (const required of ["templates/scroll-motion.md", "scripts/rendered-motion.ts"]) {
+      expect({ required, present: foundations.includes(required) }).toEqual({ required, present: true });
+    }
+
+    const checklist = fs.readFileSync(path.join(DESIGN_TEMPLATES, "responsive-qa-checklist.md"), "utf8");
+    for (const required of [
+      "scroll-motion.md",
+      "rendered-motion.ts",
+      "scroll-jacking",
+      "Rendered scroll/motion checks",
+    ]) {
+      expect({ required, present: checklist.includes(required) }).toEqual({ required, present: true });
+    }
+
+    const skill = fs.readFileSync(SKILL_PATH, "utf8");
+    expect(skill).toContain("version: 2.10.0");
+    for (const required of [
+      "### Scroll motion rules and rendered-motion checks (`scroll-motion.md`, `rendered-motion.ts`)",
+      "templates/scroll-motion.md",
+      "scripts/rendered-motion.ts check",
+      "rendered-motion report",
+      "scroll-jacking",
+      "NOT RUN",
+      "rendered-motion.ts",
+    ]) {
+      expect({ required, present: skill.includes(required) }).toEqual({ required, present: true });
+    }
+    expect(modeRows(skill)).toHaveLength(18);
+    expect(getSkills()).toHaveLength(46);
+    const description = getSkills().find((entry) => entry.name === "muse-design")?.description ?? "";
+    expect(description.length).toBeLessThanOrEqual(1024);
+
+    const readme = fs.readFileSync(path.join(DESIGN_DIR, "README.md"), "utf8");
+    for (const required of [
+      "## Scroll motion rules and rendered-motion checks",
+      "templates/scroll-motion.md",
+      "scripts/rendered-motion.ts",
+      "never launches a browser, captures frames, emulates reduced motion, or tests a device",
+      "scroll-jacking",
+      "reduced-motion",
+    ]) {
+      expect({ required, present: readme.includes(required) }).toEqual({ required, present: true });
+    }
+
+    const changelog = fs.readFileSync(path.join(REPO_ROOT, "CHANGELOG.md"), "utf8");
+    expect(changelog).toContain("Scroll motion rules and rendered-motion checks for `muse-design`");
+
+    expect(auditDesignCoverage().ok).toBe(true);
+    expect(supportReferencesFor("muse-design")).toHaveLength(6);
+    expect(RENDERED_MOTION_CHECK_KEYS).toHaveLength(12);
   });
 });

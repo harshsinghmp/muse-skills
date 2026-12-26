@@ -71,9 +71,9 @@ Use this when choosing depth, corners, shadows, or motion intent.
   borders/subtler shadows; remove depth that does not signal hierarchy.
 - Effects: one strong effect per screen; gradients/blurs/glows/3D earn their
   place by clarifying meaning or focus.
-- Motion: every animation has a narrative or feedback role. Micro-interactions
-  <= 2s, press feedback near-instant, loading feedback visible after ~300ms;
-  honor reduced-motion.
+- Motion: every animation has a narrative or feedback role; micro-interactions
+  <= 2s, press <100ms, loading feedback by ~300ms; honor reduced-motion. Scroll
+  motion rules + checks: `templates/scroll-motion.md`, `scripts/rendered-motion.ts`.
 
 ## 7. Copy-first and typographic framing
 Use this when a mode needs message-first framing before visuals.

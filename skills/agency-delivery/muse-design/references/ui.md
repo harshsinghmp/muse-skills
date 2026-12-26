@@ -88,11 +88,11 @@ Per-screen design spec and persistent design contract from `templates/design-con
    text, and specific errors.
 8. **Responsive and accessibility.** Define intentional mobile layout and
    collapse order across required views/full matrix; use `@media` for viewport
-   changes and `@container` for components; verify 200% zoom, 320 CSS-px reflow,
-   reduced motion, alt text, semantic landmarks/heading order, focus order,
-   no hover-only touch behavior, and safe areas. Media uses `srcset`/`sizes`,
-   `aspect-ratio`, `object-fit/position`, explicit dimensions, lazy below-fold
-   and prioritized above-fold/LCP. Record fixed-px exceptions with reasons.
+   changes and `@container` for components; verify 200% zoom, 320 reflow, reduced
+   motion, alt text, landmarks/heading order, focus order, no hover-only touch,
+   safe areas, and scroll-motion rules (`templates/scroll-motion.md`, checks via
+   `scripts/rendered-motion.ts`: no scroll-jacking/motion-gated content/unbounded
+   pins). Media uses `srcset`/`sizes`, `aspect-ratio`, `object-fit/position`, lazy LCP.
 9. **Spec package and gate.** Emit spec + tokens + copy deck + checks table;
    hand off to engineering, or `refactor-ui`/`muse-webdev` for code changes. For
    web review use the strict critic and `templates/responsive-qa-checklist.md`;
@@ -147,4 +147,4 @@ Load only the linked sections:
 - `interface-patterns.md` §1 States, §2 Controls/forms, §4 Cards/tables, §6 Mobile, §8 Charts
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
 - `decision-adoption.md` §1 Decision and stakeholder map, §4 Objection and evidence pack, §5 Pre-wire and meeting plan, §9 Validated thesis and allowed patterns; `templates/decision-brief.md` for high-stakes direction gates
-- `templates/responsive-qa-checklist.md` and `templates/design-critique.md` for web QA/review receipts; `templates/design-contract.json` + `scripts/design-contract.ts` (`validate`, `diff`, `export`) for the persistent contract; `templates/prompt-library.md` + `scripts/prompt-craft.ts` for AI-assisted direction and output curation
+- `templates/responsive-qa-checklist.md`, `templates/design-critique.md`, and `templates/scroll-motion.md` + `scripts/rendered-motion.ts` for web QA/review and rendered-motion receipts; `templates/design-contract.json` + `scripts/design-contract.ts` (`validate`, `diff`, `export`) for the persistent contract; `templates/prompt-library.md` + `scripts/prompt-craft.ts` for AI-assisted direction and output curation
