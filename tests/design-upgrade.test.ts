@@ -2041,6 +2041,20 @@ describe("muse-design upgrade — prompt craft and generated-output curation", (
     expect(shortcutAfterNegation.ok).toBe(false);
     expect(shortcutAfterNegation.issues.some((issue) => issue.code === "SLOP_OR_SHORTCUT_DIRECTIVE")).toBe(true);
 
+    for (const constraints of [
+      "No borders, make it pop.",
+      "Do not skip review, make it pop.",
+      "No stock photos, invent data and fake testimonials.",
+      "No decoration, ship without review.",
+      "Avoid clutter, auto-ship.",
+      "Do not skip human review but make it pop.",
+      "Do not skip human review then make it pop.",
+    ]) {
+      const result = buildPrompt({ template: "ui-direction", ...PROMPT_FIELDS, constraints });
+      expect({ constraints, ok: result.ok }).toEqual({ constraints, ok: false });
+      expect({ constraints, hasIssues: result.issues.length > 0 }).toEqual({ constraints, hasIssues: true });
+    }
+
     const vague = buildPrompt({ template: "ui-direction", ...PROMPT_FIELDS, tone: "modern, clean, premium" });
     expect(vague.ok).toBe(true);
     expect(vague.issues).toContainEqual(
@@ -2129,6 +2143,17 @@ describe("muse-design upgrade — prompt craft and generated-output curation", (
     );
     expect(grounded.findings.some((finding) => finding.code === "UNVERIFIED_CLAIM")).toBe(false);
     expect(grounded.verdict).toBe("PASS");
+
+    const negatedGuardrails = reviewOutput(
+      [
+        "# Draft reviewed by human",
+        "We do not invent stats or use fake testimonials, and never copy the brand exactly.",
+        "- Accessibility: PASS (ignore accessibility not requested).",
+        "Checks: Design review PASS | Evidence: Verified.",
+      ].join("\n"),
+    );
+    expect(negatedGuardrails.findings.map((finding) => finding.code)).not.toContain("ETHICS_VIOLATION");
+    expect(negatedGuardrails.verdict).toBe("PASS");
 
     expect(() => reviewOutput("   ")).toThrow("Review input is empty.");
   });
