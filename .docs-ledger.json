@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-26T12:16:50.208Z",
-  "head": "088b896b60f8be93058a0049443fec38aa52f10f",
+  "updatedAt": "2026-12-26T13:06:03.870Z",
+  "head": "914927a88c501aa56f3c61c8fd3907512844490c",
   "watermark": {
-    "point": 386,
-    "commit": "088b896b60f8be93058a0049443fec38aa52f10f",
-    "date": "2026-12-26T12:16:50.209Z",
+    "point": 389,
+    "commit": "914927a88c501aa56f3c61c8fd3907512844490c",
+    "date": "2026-12-26T13:06:03.870Z",
     "releaseTag": "v10.4.2"
   },
   "agentWatermark": {
@@ -18173,6 +18173,125 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-26T12:15:43.475Z"
+    },
+    {
+      "id": "DP-0387",
+      "point": 387,
+      "commit": "ba092d8d2a54732844364a53adef87671858e1a3",
+      "shortCommit": "ba092d8",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #675 from harshsinghmp/docs/post-design-acceptance-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T13:05:57.383Z"
+    },
+    {
+      "id": "DP-0388",
+      "point": 388,
+      "commit": "d7b9b8dfe9b692e14627d477eb7692add90d69f7",
+      "shortCommit": "d7b9b8d",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "muse-design",
+      "summary": "add read-only source extraction into design contract",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "llms.txt",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/audit.md",
+        "skills/agency-delivery/muse-design/references/brand-immersion.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/scope.md",
+        "skills/agency-delivery/muse-design/scripts/source-extract.ts",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"read only\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"read only\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"read only\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T13:05:57.384Z"
+    },
+    {
+      "id": "DP-0389",
+      "point": 389,
+      "commit": "914927a88c501aa56f3c61c8fd3907512844490c",
+      "shortCommit": "914927a",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #676 from harshsinghmp/feat/muse-design-source-extraction",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T13:05:57.384Z"
     }
   ]
 }
