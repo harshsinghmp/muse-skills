@@ -38,7 +38,7 @@
 
 ## Intake
 
-- Approved logo (or run `logo` mode first)
+- Approved logo (or run `logo` mode first and carry its `.agents/brand/logo-book.md`, `brand.json`, preview sheet, and distance receipts into the handoff; never call a logo legally cleared)
 - Strategy inputs: business model, existing customer/segment evidence, interviews, insights, hypotheses, segments, market scan, positioning; personality and positioning
 - If strategy inputs are missing, run or offer the strategy chain before styling (never deliver a moodboard only)
 - Existing assets to respect (site, deck, packaging)
@@ -100,4 +100,4 @@ Load only the linked sections:
 - `decision-adoption.md` §1 Decision and stakeholder map, §2 Incentive and business-model fit, §4 Objection and evidence pack, §9 Validated thesis and allowed patterns
 - `web-standards-2027.md` §1 Applicability/N/A, §2 Viewports, §3 Layout, §4 Fluid sizing, §5 Viewport/safe areas, §6 Media, §7 Fixed-value flags, §8 Accessibility, §9 Performance/CWV, §10 QA/evidence
 - `design-critic-2027.md` §5 Findings, §6 Labels, §7 Responsive checks
-- `templates/decision-brief.md` for high-stakes identity direction gates; `templates/handoff-packet.md` for the brand-to-engineering handoff and readiness gate; `templates/responsive-qa-checklist.md` for web QA receipts; `templates/design-contract.json` and `scripts/design-contract.ts` for the persistent contract, validation, diff, and export; `scripts/source-extract.ts` for read-only source extraction into that contract; `templates/prompt-library.md` + `scripts/prompt-craft.ts` for AI-assisted brand/voice prompts and curation receipts
+- `templates/decision-brief.md` for high-stakes identity direction gates; `templates/handoff-packet.md` for the brand-to-engineering handoff and readiness gate; `templates/responsive-qa-checklist.md` for web QA receipts; `templates/design-contract.json` and `scripts/design-contract.ts` for the persistent contract, validation, diff, and export; `scripts/source-extract.ts` for read-only source extraction into that contract; `templates/prompt-library.md` + `scripts/prompt-craft.ts` for AI-assisted brand/voice prompts and curation receipts; `templates/logo-book.md` + `scripts/logo-geometry.ts` for logo briefs, measured references, six directions, preview sheets, and not-legally-cleared receipts

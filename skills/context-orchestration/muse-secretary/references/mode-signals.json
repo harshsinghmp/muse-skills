@@ -2156,18 +2156,18 @@
       "text": "Fixed-dimension graphics/export assets are non-web artifacts: mark page-viewport matrix and web Core Web Vitals `N/A` with the export dimensions/ratio, and apply only relevant WCAG 2.2 AA contrast/legibility, alt-text, safe-zone, and file-weight checks. If a graphic is a responsive web component/embed (hero art, OG preview page), apply the 2027 web standard (required views 1440/390/320/768/1280/1920, responsive `srcs"
     },
     "logo": {
-      "heading": "logo — Logo design: brief → concept territories → refinement → variants and usage rules.",
+      "heading": "logo — Logo design: brief → measured references → six directions → refinement → variants, usage rules, and logo book.",
       "anchors": [
         "Critical rules",
         "Logo/identity assets are non-web artifacts: mark the page-viewport matrix and web Core Web…",
         "When the mark is delivered as a responsive web asset (favicon/manifest/header logo), apply…",
-        "Intake",
-        "Brand personality (3–5 adjectives) and positioning",
-        "Competitors' marks (to be distinct from)",
-        "Applications (favicon 16px, app icon, print, merch)",
-        "Color constraints; lifespan (avoid trends if the brand must last)"
+        "Honesty boundary: never call a logo legally cleared or trademark safe.",
+        "A geometry distance check only says the shape is not a near copy of the supplied…",
+        "Disclose any modified, traced, or reference-derived direction and its origin; never copy…",
+        "Design authority: one primary design system plus at most one secondary; the primary wins…",
+        "Precedence: accessibility and safety > project Keep > project tokens and components > Bans…"
       ],
-      "text": "Logo/identity assets are non-web artifacts: mark the page-viewport matrix and web Core Web Vitals `N/A` with the reason, and apply relevant WCAG 2.2 AA contrast and legibility at small sizes, alt-text/aria guidance, and export-safe-area checks. When the mark is delivered as a responsive web asset (favicon/manifest/header logo), apply the relevant 2027 web rules (explicit dimensions or `aspect-ratio`, responsive sourc"
+      "text": "- Logo/identity assets are non-web artifacts: mark the page-viewport matrix and web Core Web Vitals `N/A` with the reason, and apply relevant WCAG 2.2 AA contrast and legibility at small sizes, alt-text/aria guidance, and export-safe-area checks. When the mark is delivered as a responsive web asset (favicon/manifest/header logo), apply the relevant 2027 web rules (explicit dimensions or `aspect-ratio`, responsive sou"
     },
     "prototype": {
       "heading": "prototype — Riskiest-visual-unknown-first clickable mock: fast test, locked/iterate/kill verdict.",
