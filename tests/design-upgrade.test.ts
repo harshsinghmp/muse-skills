@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -19,6 +20,14 @@ import {
   generateWebManifest,
   scaffoldBrandAssets,
 } from "../skills/agency-delivery/muse-design/scripts/brand-assets";
+import {
+  CANONICAL_SECTIONS,
+  diffDesignContracts,
+  exportDesignContract,
+  toDtcgContract,
+  toTailwindContract,
+  validateDesignContract,
+} from "../skills/agency-delivery/muse-design/scripts/design-contract";
 import { triagePrompt } from "../skills/context-orchestration/muse-secretary/scripts/secretary";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -76,6 +85,8 @@ const UPGRADE_FILES = [
   "skills/agency-delivery/muse-design/README.md",
   "skills/agency-delivery/muse-design/agents/openai.yaml",
   "skills/agency-delivery/muse-design/scripts/brand-assets.ts",
+  "skills/agency-delivery/muse-design/scripts/design-contract.ts",
+  "skills/agency-delivery/muse-design/templates/design-contract.json",
   "skills/agency-delivery/muse-design/references/decision-adoption.md",
   "skills/agency-delivery/muse-design/references/visual-foundations.md",
   "skills/agency-delivery/muse-design/references/branding.md",
@@ -674,8 +685,16 @@ describe("muse-design upgrade — attribution and secret hygiene", () => {
 
     // These strings are required by existing tests or protocol, not attribution:
     // routing aliases pinned by simulation tests, a test-pinned heuristic name,
-    // the SVG XML namespace, and the required frontmatter author field.
-    const allowed = ["http://www.w3.org/2000/svg", "Nielsen-Norman", "stitch-design-taste", "starwind-ui"];
+    // the SVG XML namespace, the required frontmatter author field, and the
+    // required export format name used by the design-contract CLI.
+    const allowed = [
+      "http://www.w3.org/2000/svg",
+      "Nielsen-Norman",
+      "stitch-design-taste",
+      "starwind-ui",
+      "Tailwind",
+      "tailwind",
+    ];
     const forbidden =
       /https?:\/\/|www\.|mailto:|\b[a-z0-9-]+\.(?:com|io|org|net|dev|ai|co|app)\b|\b(?:figma|framer|penpot|tailwind|starwind|stitch|spline|three\.js|threejs|r3f|react three fiber|blender|dribbble|behance|jakub|czakon|wathan|schoger|nielsen|norman|lovable|vercel|notion|gumroad|tesla|airbnb|spotify|shadcn|material ui|chakra|ant design|shoelace|style dictionary)\b|ORCA_RICH_MD|<antArtifact/gi;
 
@@ -1087,5 +1106,315 @@ describe("muse-design upgrade — deterministic routing collisions", () => {
       const result = triagePrompt(fixture.prompt);
       expect({ id: fixture.id, fastPath: result.fastPath }).toEqual({ id: fixture.id, fastPath: false });
     }
+  });
+});
+
+const CONTRACT_TEMPLATE_PATH = path.join(DESIGN_TEMPLATES, "design-contract.json");
+const CONTRACT_SCRIPT_PATH = path.join(DESIGN_DIR, "scripts/design-contract.ts");
+
+interface ContractFixture {
+  schema: string;
+  name: string;
+  version: string;
+  updated: string;
+  rationale: string;
+  sections: Array<{ id: string; title: string; body: string }>;
+  tokens: Record<string, unknown>;
+  contrastPairs: Array<Record<string, unknown>>;
+  components: Record<string, Record<string, unknown>>;
+}
+
+function loadContract(): ContractFixture {
+  return JSON.parse(fs.readFileSync(CONTRACT_TEMPLATE_PATH, "utf8")) as ContractFixture;
+}
+
+function tokenNode(contract: ContractFixture, parts: string[]): Record<string, unknown> {
+  let cursor: unknown = contract.tokens;
+  for (const part of parts) cursor = (cursor as Record<string, unknown>)[part];
+  return cursor as Record<string, unknown>;
+}
+
+function issueCodes(contract: ContractFixture): string[] {
+  return validateDesignContract(contract)
+    .issues.filter((issue) => issue.severity === "error")
+    .map((issue) => issue.code);
+}
+
+describe("muse-design upgrade — persistent design contract and offline validator", () => {
+  test("contract template validates with typed roles, contrast pairs, and canonical sections", () => {
+    const contract = loadContract();
+    const report = validateDesignContract(contract);
+    expect(report.ok).toBe(true);
+    expect(report.schema).toBe("muse-design-contract/1");
+    expect(report.tokens).toBe(41);
+    expect(report.sections).toEqual([...CANONICAL_SECTIONS]);
+    expect(report.primaryRole).toBe("color.primary");
+    expect(report.typographyRoles).toEqual(
+      expect.arrayContaining(["typography.family.display", "typography.family.body", "typography.size.body"]),
+    );
+    expect(report.contrast).toHaveLength(6);
+    expect(report.contrast.every((pair) => pair.status === "PASS")).toBe(true);
+    expect(report.issues).toEqual([]);
+    expect(tokenNode(contract, ["shadow", "overlay"]).escapeHatch).toEqual({
+      role: "overlay-elevation",
+      reason: expect.any(String),
+    });
+  });
+
+  test("validator rejects broken references, typos, section-order defects, and orphaned tokens", () => {
+    const broken = loadContract();
+    broken.sections[0].body += " Broken {color.missing}.";
+    const brokenReport = validateDesignContract(broken);
+    expect(brokenReport.ok).toBe(false);
+    expect(issueCodes(broken)).toContain("BROKEN_TOKEN_REFERENCE");
+    expect(
+      brokenReport.issues.some(
+        (issue) => issue.code === "BROKEN_TOKEN_REFERENCE" && issue.path === "sections.rationale.body",
+      ),
+    ).toBe(true);
+
+    const typoRef = loadContract();
+    typoRef.sections[0].body += " Typo {color.primry}.";
+    const typoRefReport = validateDesignContract(typoRef);
+    expect(typoRefReport.ok).toBe(false);
+    expect(
+      typoRefReport.issues.some(
+        (issue) =>
+          issue.code === "BROKEN_TOKEN_REFERENCE" &&
+          issue.suggestion === "color.primary" &&
+          issue.message.includes("typo"),
+      ),
+    ).toBe(true);
+
+    const typoSection = loadContract();
+    typoSection.sections[0].id = "ratinale";
+    const typoSectionReport = validateDesignContract(typoSection);
+    expect(typoSectionReport.ok).toBe(false);
+    expect(typoSectionReport.issues.some((issue) => issue.code === "TYPO" && issue.suggestion === "rationale")).toBe(
+      true,
+    );
+
+    const unordered = loadContract();
+    [unordered.sections[0], unordered.sections[1]] = [unordered.sections[1], unordered.sections[0]];
+    const unorderedReport = validateDesignContract(unordered);
+    expect(unorderedReport.ok).toBe(false);
+    expect(unorderedReport.issues.map((issue) => issue.code)).toContain("SECTION_ORDER");
+
+    const orphan = loadContract();
+    const colorGroup = tokenNode(orphan, ["color"]) as Record<string, Record<string, unknown>>;
+    colorGroup.unused = { $type: "color", $value: "#123456", role: "unused" };
+    const orphanReport = validateDesignContract(orphan);
+    expect(orphanReport.ok).toBe(false);
+    expect(orphanReport.issues).toEqual(
+      expect.arrayContaining([expect.objectContaining({ code: "ORPHANED_TOKEN", path: "tokens.color.unused" })]),
+    );
+  });
+
+  test("validator requires primary + typography roles, measures contrast, and bans inline values", () => {
+    const noPrimary = loadContract();
+    delete tokenNode(noPrimary, ["color", "primary"]).role;
+    expect(issueCodes(noPrimary)).toContain("MISSING_PRIMARY_ROLE");
+
+    const duplicatePrimary = loadContract();
+    tokenNode(duplicatePrimary, ["color", "focus"]).role = "primary";
+    expect(issueCodes(duplicatePrimary)).toContain("DUPLICATE_PRIMARY_ROLE");
+
+    const noTypography = loadContract();
+    delete noTypography.tokens.typography;
+    expect(issueCodes(noTypography)).toContain("MISSING_TYPOGRAPHY_ROLE");
+
+    const lowContrast = loadContract();
+    tokenNode(lowContrast, ["color", "primary"]).$value = "#93C5FD";
+    const lowContrastReport = validateDesignContract(lowContrast);
+    expect(lowContrastReport.ok).toBe(false);
+    const failedPair = lowContrastReport.contrast.find((pair) => pair.name === "button text on primary");
+    expect(failedPair?.status).toBe("FAIL");
+    expect(failedPair?.ratio).toBeLessThan(4.5);
+    expect(issueCodes(lowContrast)).toContain("CONTRAST_FAILURE");
+
+    const badKind = loadContract();
+    badKind.contrastPairs[0].kind = "txet";
+    expect(issueCodes(badKind)).toContain("TYPO");
+
+    const proseTypo = loadContract();
+    proseTypo.sections[4].body += " Acessibility remains required.";
+    expect(issueCodes(proseTypo)).toContain("PROSE_TYPO");
+
+    const inline = loadContract();
+    inline.components.button.background = "#1D4ED8";
+    const inlineReport = validateDesignContract(inline);
+    expect(inlineReport.ok).toBe(false);
+    expect(inlineReport.issues).toEqual(
+      expect.arrayContaining([expect.objectContaining({ code: "INLINE_VALUE", path: "components.button.background" })]),
+    );
+    expect(inlineReport.issues.some((issue) => issue.message.includes("escapeHatch"))).toBe(true);
+
+    const badEscape = loadContract();
+    tokenNode(badEscape, ["shadow", "overlay"]).escapeHatch = { role: "overlay-elevation" };
+    expect(issueCodes(badEscape)).toContain("INVALID_ESCAPE_HATCH");
+  });
+
+  test("diff reports no self-regressions and flags token, contrast, section, and inline-value regressions", () => {
+    const base = loadContract();
+    const selfDiff = diffDesignContracts(base, loadContract());
+    expect(selfDiff.ok).toBe(true);
+    expect(selfDiff.regressions).toEqual([]);
+    expect(selfDiff.changes).toEqual([]);
+    expect(selfDiff.additions).toEqual([]);
+
+    const removedToken = loadContract();
+    const colorGroup = tokenNode(removedToken, ["color"]) as Record<string, Record<string, unknown>>;
+    delete colorGroup["primary-hover"];
+    const removedDiff = diffDesignContracts(base, removedToken);
+    expect(removedDiff.ok).toBe(false);
+    expect(removedDiff.regressions).toEqual(
+      expect.arrayContaining([expect.objectContaining({ type: "TOKEN_REMOVED", path: "tokens.color.primary-hover" })]),
+    );
+
+    const contrastDrop = loadContract();
+    tokenNode(contrastDrop, ["color", "primary"]).$value = "#93C5FD";
+    const contrastDiff = diffDesignContracts(base, contrastDrop);
+    expect(contrastDiff.ok).toBe(false);
+    expect(contrastDiff.regressions).toEqual(
+      expect.arrayContaining([expect.objectContaining({ type: "CONTRAST_REGRESSION" })]),
+    );
+
+    const reordered = loadContract();
+    [reordered.sections[0], reordered.sections[1]] = [reordered.sections[1], reordered.sections[0]];
+    const reorderedDiff = diffDesignContracts(base, reordered);
+    expect(reorderedDiff.ok).toBe(false);
+    expect(reorderedDiff.regressions).toEqual(
+      expect.arrayContaining([expect.objectContaining({ type: "SECTION_ORDER_CHANGED" })]),
+    );
+
+    const inline = loadContract();
+    inline.components.button.background = "#1D4ED8";
+    const inlineDiff = diffDesignContracts(base, inline);
+    expect(inlineDiff.ok).toBe(false);
+    expect(inlineDiff.regressions).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ type: "INLINE_VALUE_REGRESSION", path: "components.button.background" }),
+      ]),
+    );
+  });
+
+  test("export emits deterministic Tailwind theme tokens and DTCG-style JSON", () => {
+    const contract = loadContract();
+    const tailwind = exportDesignContract(contract, "tailwind");
+    expect(tailwind).toContain("@theme {");
+    expect(tailwind).toContain("--color-primary: #1D4ED8;");
+    expect(tailwind).toContain('--font-display: "Source Serif 4", Georgia, serif;');
+    expect(tailwind).toContain("--text-display: clamp(");
+    expect(tailwind).toContain("--spacing-md: 1rem;");
+    expect(tailwind).toContain("--radius-md: 0.5rem;");
+    expect(tailwind).toContain("--shadow-overlay:");
+    expect(tailwind).toContain("--duration-fast: 150ms;");
+    expect(tailwind).toContain("--ease-standard: cubic-bezier(0.2, 0, 0, 1);");
+
+    const dtcgRaw = toDtcgContract(contract);
+    const dtcg = JSON.parse(dtcgRaw) as {
+      $extensions: Record<string, unknown>;
+      color: { primary: { $type: string; $value: string; $extensions: Record<string, unknown> } };
+      motion: Record<string, { $type: string; $value: unknown }>;
+    };
+    expect(dtcg.$extensions["muse-design-contract"]).toMatchObject({
+      schema: "muse-design-contract/1",
+      name: "Starter Design Contract",
+    });
+    expect(dtcg.color.primary.$type).toBe("color");
+    expect(dtcg.color.primary.$value).toBe("#1D4ED8");
+    expect(dtcg.motion["duration-fast"].$type).toBe("duration");
+    expect(dtcg.motion["easing-standard"].$value).toEqual([0.2, 0, 0, 1]);
+  });
+
+  test("CLI validate, diff, and export are deterministic, exit correctly, and stay offline", () => {
+    const dir = tempDir("muse-design-contract-cli-");
+    try {
+      const run = (args: string[]) =>
+        spawnSync(process.execPath, [CONTRACT_SCRIPT_PATH, ...args], { encoding: "utf8" });
+      const validated = run(["validate", CONTRACT_TEMPLATE_PATH]);
+      expect(validated.status).toBe(0);
+      expect(validated.stdout).toContain("Design contract: PASS");
+      expect(validated.stdout).toContain("Tokens: 41 | Sections: 7/7 | Contrast pairs: 6 | Errors: 0");
+
+      const invalidContract = loadContract();
+      invalidContract.sections[0].body += " Broken {color.missing}.";
+      const invalidPath = path.join(dir, "invalid.json");
+      fs.writeFileSync(invalidPath, JSON.stringify(invalidContract, null, 2), "utf8");
+      const invalid = run(["validate", invalidPath, "--json"]);
+      expect(invalid.status).toBe(1);
+      const invalidReport = JSON.parse(invalid.stdout) as {
+        ok: boolean;
+        issues: Array<{ code: string }>;
+      };
+      expect(invalidReport.ok).toBe(false);
+      expect(invalidReport.issues.map((issue) => issue.code)).toContain("BROKEN_TOKEN_REFERENCE");
+
+      const cleanDiff = run(["diff", CONTRACT_TEMPLATE_PATH, CONTRACT_TEMPLATE_PATH, "--json"]);
+      expect(cleanDiff.status).toBe(0);
+      expect((JSON.parse(cleanDiff.stdout) as { ok: boolean }).ok).toBe(true);
+      const regressedDiff = run(["diff", CONTRACT_TEMPLATE_PATH, invalidPath, "--json"]);
+      expect(regressedDiff.status).toBe(1);
+      expect((JSON.parse(regressedDiff.stdout) as { regressions: unknown[] }).regressions.length).toBeGreaterThan(0);
+
+      const dtcg = run(["export", CONTRACT_TEMPLATE_PATH, "--format", "dtcg"]);
+      expect(dtcg.status).toBe(0);
+      expect((JSON.parse(dtcg.stdout) as { color: { primary: { $value: string } } }).color.primary.$value).toBe(
+        "#1D4ED8",
+      );
+      const outPath = path.join(dir, "theme.css");
+      const tailwind = run(["export", CONTRACT_TEMPLATE_PATH, "--format", "tailwind", "--out", outPath]);
+      expect(tailwind.status).toBe(0);
+      expect(fs.readFileSync(outPath, "utf8")).toContain("@theme {");
+      expect(fs.readFileSync(outPath, "utf8")).toContain("--color-primary: #1D4ED8;");
+
+      const source = fs.readFileSync(CONTRACT_SCRIPT_PATH, "utf8");
+      const imports = [...source.matchAll(/^import .* from "([^"]+)";$/gm)].map((match) => match[1]).sort();
+      expect(imports).toEqual(["node:fs", "node:path", "node:util"]);
+      for (const forbidden of [
+        "node:http",
+        "node:https",
+        "node:child_process",
+        "fetch(",
+        "Bun.spawn",
+        "spawnSync",
+        "execSync",
+        "execFile",
+        "XMLHttpRequest",
+        "WebSocket",
+      ]) {
+        expect(source).not.toContain(forbidden);
+      }
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("branding, scope, ui, and uikit register the persistent contract without adding a mode", () => {
+    for (const file of ["branding.md", "scope.md", "ui.md", "uikit.md"]) {
+      const content = fs.readFileSync(path.join(DESIGN_REFS, file), "utf8");
+      expect({ file, template: content.includes("templates/design-contract.json") }).toEqual({
+        file,
+        template: true,
+      });
+      expect({ file, script: content.includes("scripts/design-contract.ts") }).toEqual({
+        file,
+        script: true,
+      });
+    }
+    const skill = fs.readFileSync(SKILL_PATH, "utf8");
+    const readme = fs.readFileSync(path.join(DESIGN_DIR, "README.md"), "utf8");
+    for (const content of [skill, readme]) {
+      expect(content).toContain("templates/design-contract.json");
+      expect(content).toContain("scripts/design-contract.ts");
+      expect(content).toContain("escapeHatch");
+    }
+    expect(skill).toContain("version: 2.4.0");
+    expect(modeRows(skill)).toHaveLength(18);
+    expect(getSkills()).toHaveLength(46);
+    expect(getSkills().find((entry) => entry.name === "muse-design")?.description).toContain(
+      "persistent design-contract validation",
+    );
+    expect(toTailwindContract(loadContract())).not.toContain("WARNING");
   });
 });

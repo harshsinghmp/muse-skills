@@ -61,6 +61,24 @@ bun skills/agency-delivery/muse-design/scripts/brand-assets.ts --project-dir ./m
 bun skills/agency-delivery/muse-design/scripts/brand-assets.ts --project-dir ./my-app --audit
 ```
 
+## Persistent Design Contract
+
+`branding`, `scope`, `ui`, and `uikit` can persist the design system as `.agents/brand/design-contract.json` using `templates/design-contract.json`. The contract stores rationale, typed tokens, required primary and typography roles, canonical ordered sections, measured contrast pairs, and component bindings that reference named tokens only. Inline raw values are rejected; a value outside the standard scale must be a named token with an `escapeHatch` role and reason.
+
+The bundled local validator is deterministic and offline (no network or external binaries):
+
+```bash
+# Validate typed tokens, roles, contrast, references, orphans, section order, typos, and inline values
+bun skills/agency-delivery/muse-design/scripts/design-contract.ts validate .agents/brand/design-contract.json
+
+# Flag regressions against an approved base revision
+bun skills/agency-delivery/muse-design/scripts/design-contract.ts diff .agents/brand/design-contract.base.json .agents/brand/design-contract.json
+
+# Export tokens for implementation
+bun skills/agency-delivery/muse-design/scripts/design-contract.ts export .agents/brand/design-contract.json --format tailwind
+bun skills/agency-delivery/muse-design/scripts/design-contract.ts export .agents/brand/design-contract.json --format dtcg
+```
+
 ## How it works
 
 1. **Intake** — the department gate in SKILL.md Quick Reference.

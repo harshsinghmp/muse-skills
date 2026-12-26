@@ -20,6 +20,12 @@
   only applicable contrast/legibility checks. Never claim compliance without
   evidence; use `PASS / FAIL / NOT RUN / N/A` with evidence labels
   `Verified / Not tested / Inferred / Blocked`.
+- Persist one design contract (`templates/design-contract.json`) with rationale,
+  typed tokens, primary + typography roles, canonical ordered sections, contrast
+  pairs, and component bindings that reference named tokens only. Inline raw
+  values are forbidden; a value outside the scale must be a named token carrying
+  `escapeHatch` role and reason. Validate, diff, and export with the local
+  offline `scripts/design-contract.ts` before kit delivery or revision.
 
 ## Intake
 
@@ -49,6 +55,12 @@ A production-grade, accessible UI component kit architecture:
    - Map semantic roles directly to CSS custom properties / Tailwind utility tokens:
      - `--primary`, `--primary-foreground`, `--muted`, `--muted-foreground`, `--accent`, `--destructive`, `--border`, `--ring`, `--radius`.
    - Support dark mode out of the box via OKLCH semantic tokens.
+   - Persist the source system as `.agents/brand/design-contract.json` from
+     `templates/design-contract.json`; run `design-contract.ts validate` (checks
+     typed tokens, primary/typography roles, broken references, contrast,
+     orphans, section order, typos, inline values), `diff` before revisions for
+     regressions, and `export --format tailwind` or `export --format dtcg` to
+     hand tokens to implementation. Record receipts with `PASS / FAIL / NOT RUN / N/A`.
 
 3. **Construct Headless & Composable Primitives (Starwind UI pattern)**:
    - Implement core component primitives following headless conventions (similar to Starwind UI, Radix Primitives, Shadcn):
@@ -91,6 +103,7 @@ A production-grade, accessible UI component kit architecture:
 - [ ] Accessibility/performance: 200% zoom, 320 reflow, reduced motion, accessible names/labels/errors, dialog/navigation focus return; p75 LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 or explicit `NOT RUN`.
 - [ ] Checks use `PASS / FAIL / NOT RUN / N/A` and evidence labels; non-web kits mark matrix/CWV `N/A` with reason; no simulated preview reported as real-device evidence.
 - [ ] Zero unneeded runtime dependencies; prefer native DOM APIs, clean SVG icons, and standard CSS/Tailwind utilities.
+- [ ] Persistent design contract passes `design-contract.ts validate` with primary + typography roles, measured contrast pairs, canonical sections, zero orphaned tokens/broken references/typos, and no inline component values; every escape hatch is a named token with role and reason; `diff` against the approved base has no regressions; Tailwind or DTCG export matches the validated tokens.
 
 ## Routing
 
@@ -109,3 +122,4 @@ Load only the linked sections:
 - `web-standards-2027.md` §1 Applicability/N/A, §2 Viewports, §3 Layout, §4 Fluid sizing, §5 Viewport/safe areas, §6 Media, §7 Fixed-value flags, §8 Accessibility, §9 Performance/CWV, §10 QA/evidence
 - `design-critic-2027.md` §2 Scorecard, §5 Findings, §6 Labels, §7 Responsive checks
 - `templates/state-matrix.md`, `templates/component-doc.md`, `templates/responsive-qa-checklist.md`, and `templates/design-critique.md` for component coverage, QA, and review receipts
+- `templates/design-contract.json` + `scripts/design-contract.ts` (`validate`, `diff`, `export`) for the persistent design contract and token handoff
