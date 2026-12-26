@@ -206,18 +206,27 @@ describe("muse-animate duration and reduced-motion consistency (Stage 5)", () =>
     }
     expect(accessibility).toContain("animation-play-state: paused");
     expect(accessibility).toMatch(/busy.*progress|progress.*busy/i);
+    expect(accessibility).toContain("non-essential auto-playing");
+    expect(accessibility).toMatch(/aria-busy[^.]*does not replace a visible cue/is);
+    expect(accessibility).not.toContain("visible text or `aria-busy` too");
+    const micro = read(`${animateRoot}/examples/micro-interaction.md`);
+    expect(micro).not.toContain("0.01ms");
+    expect(micro).toContain("transition: opacity 200ms");
+    expect(micro).toContain("transform: none");
   });
 
   test("pure-fade guidance exempts reduced-motion opacity fallbacks", () => {
     const principles = read(`${animateRoot}/references/principles.md`);
     const checklist = read(`${animateRoot}/references/review-checklist.md`);
     const accessibility = read(`${animateRoot}/references/accessibility.md`);
+    const skill = read(`${animateRoot}/SKILL.md`);
     expect(principles).not.toContain("never pure fade on a position change. Stagger");
     expect(principles).toMatch(/prefers-reduced-motion[^\n]*opacity-only/i);
     expect(checklist).not.toMatch(/`scale\(0\)` or pure-fade with no initial transform;/);
     expect(checklist).toMatch(/pure-fade[^|\n]*(non-reduced-motion|reduced-motion)/i);
     expect(checklist).toMatch(/reduced-motion opacity[^|\n]*exempt/i);
     expect(accessibility).toMatch(/opacity-only[^\n]*exempt/i);
+    expect(skill).toMatch(/opacity-only[^\n]*exempt/i);
   });
 
   test("one canonical duration scale drives both skills", () => {
@@ -309,9 +318,18 @@ describe("muse-animate duration and reduced-motion consistency (Stage 5)", () =>
         name,
         oldPressCap: false,
       });
+      expect({ name, canonicalTiers: content.includes("≤200ms") && content.includes("≤500ms") }).toEqual({
+        name,
+        canonicalTiers: true,
+      });
+      expect({ name, oldSafetyCeiling: /≤\s*2s|<= ?2s|micro\/transitions/.test(content) }).toEqual({
+        name,
+        oldSafetyCeiling: false,
+      });
     }
     expect(scrollMotion).not.toContain("`feedbackMs` <100");
     expect(scrollMotion).toContain("`feedbackMs` ≤160");
+    expect(scrollMotion).toContain("`durationExceptionReason`");
     for (const [name, content] of Object.entries({
       readme: read(`${animateRoot}/README.md`),
       openai: read(`${animateRoot}/agents/openai.yaml`),
@@ -332,7 +350,15 @@ describe("muse-animate duration and reduced-motion consistency (Stage 5)", () =>
     expect(principles).toMatch(/cubic-bezier\(0\.4, 0, 0\.2, 1\)/);
     expect(principles).toMatch(/(never|don't|do not)[^\n]*type[^\n]*cubic-bezier\(0\.4, 0, 0\.2, 1\)/i);
     expect(skill).toContain("cubic-bezier(0.4, 0, 0.2, 1)");
-    // The warning appears once; the curve is not baked into a shipped example.
+    // Table rows use the exact CSS keyword values, not Material approximations.
+    expect(principles).toContain("`cubic-bezier(0, 0, 0.58, 1)`");
+    expect(principles).toContain("`cubic-bezier(0.42, 0, 1, 1)`");
+    expect(principles).toContain("`cubic-bezier(0.42, 0, 0.58, 1)`");
+    expect(principles).toContain("exact CSS built-in keyword values");
+    expect(principles).not.toMatch(/\| Ease-in-out \| `cubic-bezier\(0\.4, 0, 0\.2, 1\)`/);
+    // The warned-about curve appears once, only inside the warning.
+    expect(principles.match(/0\.4, 0, 0\.2, 1/g) ?? []).toHaveLength(1);
+    // The warning is not baked into a shipped example.
     expect(principles).not.toContain("animation: entrance 250ms cubic-bezier");
     expect(principles).not.toContain("animation: exit 200ms cubic-bezier");
   });

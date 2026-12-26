@@ -132,7 +132,7 @@ Loadable by topic; also routable as `/animate-<file>` commands (not separate rou
 | Constant motion (marquee, progress) | `linear` |
 | Default | `ease-out` |
 
-**Never `ease-in` on an entrance** — it starts slow, delaying the exact moment the user watches. `ease-in` on an *exit* is correct: it accelerates the element away (the time-reverse of an ease-out entrance). Built-in easings are too weak; use strong tokens:
+**Never `ease-in` on an entrance** — it starts slow, delaying the exact moment the user watches. `ease-in` on an *exit* is correct: it accelerates the element away (the time-reverse of an ease-out entrance). Built-in easings are too weak for deliberate UI motion; use strong tokens (CSS `ease-in` stays a valid minimal exit fallback):
 
 ```css
 --ease-out:     cubic-bezier(0.23, 1, 0.32, 1);  /* strong ease-out for UI */
@@ -251,7 +251,7 @@ const reduce = useReducedMotion();
 const closedX = reduce ? 0 : '-100%';
 ```
 
-Reduced motion = **fewer and gentler** animations, not zero. Override targeted motion hooks, not `*` — a universal duration override kills spinners, progress, and state feedback. See [accessibility.md](references/accessibility.md).
+Reduced motion = **fewer and gentler** animations, not zero. An opacity-only fade (≤200ms, no transform) is the intended reduced-motion fallback and is exempt from the default-motion "never pure fade" rule. Override targeted motion hooks, not `*` — a universal duration override kills spinners, progress, and state feedback. See [accessibility.md](references/accessibility.md).
 
 ### Step 8: Write the code, then state the reasoning
 

@@ -37,7 +37,7 @@ const closedX = reduce ? 0 : "-100%";
 
 - **Flashing**: no more than **3 flashes per second** (WCAG 2.3.1). Never animate rapid blink/flash pairs.
 - **Large movement**: full-screen parallax, background translation, or zoom that fills the viewport is a top trigger — keep it small or offer a static alternative.
-- **Auto-playing motion**: anything moving >5s must be pausable/stoppable/hideable (WCAG 2.2.2 Pause, Stop, Hide).
+- **Auto-playing motion**: anything moving, blinking, or scrolling automatically for >5s in parallel with other content must be pausable/stoppable/hideable unless essential (WCAG 2.2.2 Pause, Stop, Hide); auto-updating content needs the same or frequency control.
 - **Rotating/spinning** elements: avoid sustained rotation; if required, keep slow (< ~2s/rev) and respect reduced motion.
 
 ## 3. Duration & scale limits
@@ -52,7 +52,7 @@ Reduced motion = **fewer and gentler** animations, not zero:
 - Keep opacity + color fades (they aid comprehension and are generally safe). An opacity-only entrance fade (≤200ms, no transform) is the intended reduced-motion fallback and is exempt from the default-motion "never pure fade" rule.
 - Drop transform/position/rotation/parallax/scrolling motion.
 - Replace scroll-reveal with instant-visible (no `translateY` delay).
-- Disable auto-playing loops, marquees, and infinite animations.
+- Disable non-essential auto-playing loops, marquees, and infinite animations.
 - Keep functional busy and progress cues (spinner, progress bar, busy text) visible — slow or simplify them rather than removing the status signal.
 
 Override **targeted motion hooks**, never `*`. A universal `animation-duration` /
@@ -78,7 +78,9 @@ along with the movement it meant to remove:
 Selectors above are illustrative — use the project's real motion classes or a
 `data-motion` hook. The test is behavioural: transform, parallax, and autoplay
 stop; opacity/color feedback stays at ≤200ms; busy and progress indicators stay
-perceivable (visible text or `aria-busy` too).
+perceivable: show visible status text alongside the cue and mark the updating
+container with `aria-busy` (`aria-busy` signals AT that content is updating; it
+does not replace a visible cue).
 
 ## 5. `prefers-contrast` / `forced-colors`
 

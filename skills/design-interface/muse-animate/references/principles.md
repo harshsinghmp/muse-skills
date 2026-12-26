@@ -25,18 +25,18 @@ Whenever animating, reviewing motion, naming an effect you can feel but not name
 
 ## 2. Easing
 
-| Name | cubic-bezier | Use when | Avoid |
+| Name | CSS keyword value | Use when | Avoid |
 |---|---|---|---|
-| Ease-out | `cubic-bezier(0, 0, 0.2, 1)` | Entrances, hover, anything responding to the user | Entering with ease-in |
-| Ease-in | `cubic-bezier(0.4, 0, 1, 1)` | Exits, dismissals, removals | Entrances (feels sluggish) |
-| Ease-in-out | `cubic-bezier(0.4, 0, 0.2, 1)` | Elements already on screen moving A-to-B | Micro feedback |
+| Ease-out | `cubic-bezier(0, 0, 0.58, 1)` | Entrances, hover, anything responding to the user | Entering with ease-in |
+| Ease-in | `cubic-bezier(0.42, 0, 1, 1)` | Exits, dismissals, removals | Entrances (feels sluggish) |
+| Ease-in-out | `cubic-bezier(0.42, 0, 0.58, 1)` | Elements already on screen moving A-to-B | Micro feedback |
 | Linear | `cubic-bezier(0, 0, 1, 1)` | Spinners, marquees, constant loops | UI state changes |
-| Spring / back | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Overshoot settles (pop, toggle, badge) | Large elements; reduced-motion users |
+| Spring / back | approximation `cubic-bezier(0.34, 1.56, 0.64, 1)` (not a CSS keyword) | Overshoot settles (pop, toggle, badge) | Large elements; reduced-motion users |
 | Asymmetric | custom | Feels alive; accelerate/decelerate differently | Symmetric curve when life is wanted |
 
 Rules: entrances are ease-out (fast start, gentle landing); exits are ease-in (gentle start, accelerating departure). Exits run 20-30% shorter than entrances. Springs are physics (stiffness/damping/mass), not fixed duration — for bouncy micro-detail only.
 
-> **Canonical strong tokens** (preferred over the built-in curves above for deliberate UI — built-ins are too weak): `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`, `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`. See `SKILL.md` and `review-checklist.md` — these three are the source of truth; the table rows above are conceptual CSS-keyword baselines for exotic/scenic motion, not a licence to hand-type a curve from memory (never type `cubic-bezier(0.4, 0, 0.2, 1)` from memory). The §5 examples use the token `var(--ease-out)` and CSS `ease-in` for exits.
+> **Canonical strong tokens** (preferred over the built-in keywords above for deliberate UI — built-ins are too weak): `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`, `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`. See `SKILL.md` and `review-checklist.md` — these three are the source of truth. The table rows above are the exact CSS built-in keyword values (plus one approximate overshoot curve) for comparison, not a licence to hand-type a canonical curve from memory; never type `cubic-bezier(0.4, 0, 0.2, 1)` from memory. For exits, the §5 example uses CSS `ease-in` as the minimal keyword fallback — prefer a project exit token where one exists; entrances use the token `var(--ease-out)`.
 
 > **Additional tokens** (specialized, add only as used): `--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1)` — extreme-fast start, confident arrival (hero, dialog, toast); `--ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1)` — strong deceleration for weighty entrances; `--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1)` — single slight overshoot (same as Spring/back row above, tokenized for reuse); MD3 `--ease-emphasized-decel: cubic-bezier(0.05, 0.7, 0.1, 1)` (emphasized enter) and `--ease-emphasized-accel: cubic-bezier(0.3, 0, 0.8, 0.15)` (emphasized exit) for high-emphasis component transitions.
 
@@ -110,7 +110,7 @@ Damping ratio classifies the motion: `ζ = damping / (2 · √(stiffness · mass
 }
 ```
 
-**Exits** — CSS `ease-in`, gentle start + accelerating departure. Run 20-30% faster than the entrance (tooltip 100ms, modal 200ms, page 250ms). Content exits before container (text fades 50ms before the card collapses). Exit toward where the element "belongs" — deleted items fall, dismissed modals shrink to origin.
+**Exits** — CSS `ease-in` (minimal keyword fallback; use a project exit token when defined), gentle start + accelerating departure. Run 20-30% faster than the entrance (tooltip 100ms, modal 200ms, page 250ms). Content exits before container (text fades 50ms before the card collapses). Exit toward where the element "belongs" — deleted items fall, dismissed modals shrink to origin.
 
 ```css
 .exiting { animation: exit 200ms ease-in forwards; }

@@ -7,7 +7,7 @@ its own `## Support refs` line; never load the whole file by default.
 Use this when specifying components, wireframes, audits, or prototypes.
 - Every interactive component names applicable states: default, hover, focus-visible, active/pressed,
   disabled, loading, empty, error, success; precedence: disabled > loading > active > focus > hover > default.
-- Loading feedback after ~300ms; micro-interactions <= 2s; press feedback ≤160ms (muse-animate canonical duration scale).
+- Loading feedback after ~300ms; micro-interactions ≤200ms; press feedback ≤160ms; page transitions ≤500ms with justification (muse-animate canonical duration scale).
   Never rely on hover alone for mobile; keep focus-visible for keyboard and gate hover to hover-capable pointers.
 - Async/real-time surfaces show pending, partial, stale, retry, and failure states; never freeze UI behind a blocking modal for background work.
   Every error offers recovery: what happened, what to do next, preserve input.
@@ -114,4 +114,4 @@ Use this as a quick reference when specifying values.
 | Tooltip / table row | ~208px max width; row ~48px, 14px text |
 | Avatar / shadow | 24 / 40 / 56px; shadow opacity <= ~0.15 |
 | Focus ring | 2px solid, 2px offset, inherits radius |
-| Motion | press feedback ≤160ms; micro-interactions <= 2s |
+| Motion | press feedback ≤160ms; micro-interactions ≤200ms; page transitions ≤500ms |

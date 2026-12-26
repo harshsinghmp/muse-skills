@@ -12,7 +12,7 @@ Reviewing a motion PR, auditing existing animations, or gating whether a candida
 |---|---|---|
 | 1 | Purpose | Answers *why* it animates (spatial consistency, state, feedback, explanation, preventing jarring change). "Looks cool" on a frequent element = block. |
 | 2 | Frequency | 100+/day (keyboard, palette) → no animation. Tens/day → remove/reduce. Occasional → standard. Rare → delight allowed. |
-| 3 | Easing | Enter = `ease-out`; exit = `ease-in` (accelerates away); on-screen move = `ease-in-out`; hover = `ease`; constant = `linear`. `ease-in` on an *entrance* = block (delays the moment the user watches). Built-in easings too weak — use custom curves. |
+| 3 | Easing | Enter = `ease-out`; exit = `ease-in` (accelerates away); on-screen move = `ease-in-out`; hover = `ease`; constant = `linear`. `ease-in` on an *entrance* = block (delays the moment the user watches). Built-in easings too weak for deliberate UI motion — use custom curves (CSS `ease-in` is the minimal exit fallback). |
 | 4 | Duration | Canonical scale in [principles.md](principles.md) §3: micro/state ≤200ms, press ≤160ms, popover/modal 200–400ms, large/route ≤500ms with justification. Flag anything outside it without a reason. |
 | 5 | Physicality | Never `scale(0)` → `scale(0.9–0.97)` + `opacity: 0`. Popovers scale from trigger (`transform-origin: var(--transform-origin)`), not center (modals exempt). |
 | 6 | Interruptibility | Rapid/gesture motion uses transitions or springs (retarget from current state), not keyframes (restart from zero). |

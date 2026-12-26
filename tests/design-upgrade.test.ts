@@ -64,6 +64,8 @@ import {
 import {
   checkRenderedMotion,
   GATE_CHECKS,
+  MAX_CONTENT_TRANSITION_MS,
+  MAX_MICRO_INTERACTION_MS,
   MAX_PRESS_FEEDBACK_MS,
   RENDERED_MOTION_CHECK_KEYS,
   renderRenderedMotionMarkdown,
@@ -4648,6 +4650,7 @@ interface MotionEntryFixture {
   feedbackMs?: number;
   appearsAfterMs?: number;
   layoutExceptionReason?: string;
+  durationExceptionReason?: string;
 }
 
 interface MotionReportFixture {
@@ -4823,11 +4826,48 @@ describe("muse-design upgrade — scroll motion rules and rendered-motion checks
       ],
     });
     expect(motionCheckStatus(slowMicro, "motion:tab")).toBe("FAIL");
-    expect(motionCheckEvidence(slowMicro, "motion:tab")).toContain("exceeds 2000ms budget");
+    expect(motionCheckEvidence(slowMicro, "motion:tab")).toContain("exceeds 200ms budget");
+    if (slowMicro.motions[0]) slowMicro.motions[0].durationMs = 200;
+    expect(motionCheckStatus(slowMicro, "motion:tab")).toBe("PASS");
+    if (slowMicro.motions[0]) slowMicro.motions[0].durationMs = 201;
+    expect(motionCheckStatus(slowMicro, "motion:tab")).toBe("FAIL");
 
     const slowReveal = makeMotionReport();
     if (slowReveal.motions[0]) slowReveal.motions[0].durationMs = 2100;
     expect(motionCheckStatus(slowReveal, "motion:hero-reveal")).toBe("FAIL");
+    expect(motionCheckEvidence(slowReveal, "motion:hero-reveal")).toContain(
+      "exceeds 500ms budget without durationExceptionReason",
+    );
+    if (slowReveal.motions[0]) {
+      slowReveal.motions[0].durationMs = 500;
+      delete slowReveal.motions[0].durationExceptionReason;
+    }
+    expect(motionCheckStatus(slowReveal, "motion:hero-reveal")).toBe("PASS");
+    if (slowReveal.motions[0]) {
+      slowReveal.motions[0].durationMs = 501;
+      slowReveal.motions[0].durationExceptionReason = "Client-requested slow hero reveal in the approved animatic";
+    }
+    expect(motionCheckStatus(slowReveal, "motion:hero-reveal")).toBe("PASS");
+
+    const slowTransition = makeMotionReport({
+      motions: [
+        {
+          id: "route",
+          kind: "page-transition",
+          trigger: "route change",
+          purpose: "Orientation across a context switch",
+          durationMs: 501,
+          properties: ["transform", "opacity"],
+          reducedMotionFallback: "Instant cut",
+          contentVisibleWithoutMotion: true,
+        },
+      ],
+    });
+    expect(motionCheckStatus(slowTransition, "motion:route")).toBe("FAIL");
+    if (slowTransition.motions[0]) {
+      slowTransition.motions[0].durationExceptionReason = "Same-page editorial chapter change with a stated reason";
+    }
+    expect(motionCheckStatus(slowTransition, "motion:route")).toBe("PASS");
 
     const scrollDriven = makeMotionReport({
       motions: [
@@ -5146,13 +5186,19 @@ describe("muse-design upgrade — scroll motion rules and rendered-motion checks
     }
   });
 
-  test("aligns press-feedback budget to the canonical duration scale across muse-design motion docs", () => {
+  test("aligns duration budgets to the canonical scale across muse-design motion docs and validator", () => {
     expect(MAX_PRESS_FEEDBACK_MS).toBe(160);
+    expect(MAX_MICRO_INTERACTION_MS).toBe(200);
+    expect(MAX_CONTENT_TRANSITION_MS).toBe(500);
     const template = fs.readFileSync(SCROLL_MOTION_TEMPLATE_PATH, "utf8");
     expect(template).toContain("Press feedback ≤160ms");
     expect(template).toContain("`feedbackMs` ≤160");
+    expect(template).toContain("micro-interaction` ≤200ms");
+    expect(template).toContain("durationExceptionReason");
+    expect(template).toContain("principles.md");
     expect(template).not.toContain("<100ms");
     expect(template).not.toMatch(/under\s+100ms/i);
+    expect(template).not.toMatch(/≤\s*2s|<= ?2s|micro\/transitions/);
     for (const [name, file] of [
       ["SKILL.md", SKILL_PATH],
       ["README.md", path.join(DESIGN_DIR, "README.md")],
@@ -5161,8 +5207,12 @@ describe("muse-design upgrade — scroll motion rules and rendered-motion checks
       ["state-matrix.md", path.join(DESIGN_TEMPLATES, "state-matrix.md")],
     ] as const) {
       const content = fs.readFileSync(file, "utf8");
-      expect({ name, canonical: content.includes("≤160ms") }).toEqual({ name, canonical: true });
+      expect({ name, canonicalPress: content.includes("≤160ms") }).toEqual({ name, canonicalPress: true });
       expect({ name, stalePressCap: /< ?100ms/i.test(content) }).toEqual({ name, stalePressCap: false });
+      expect({ name, stale2s: /≤\s*2s|<= ?2s|micro\/transitions/.test(content) }).toEqual({
+        name,
+        stale2s: false,
+      });
     }
   });
 
