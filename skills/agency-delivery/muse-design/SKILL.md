@@ -4,7 +4,7 @@ aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "
 description: "Full website design department: evidence-guided visual and product design from a brief, idea, or reference — UI design, UX flows, in-product UX writing, dense dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, dynamic visual canvas previews, and interactive 3D web scenes — routed through eighteen modes, with decision adoption, design authority precedence, validated-thesis gates, project taste controls, and persistent design-contract validation. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, create a wireframe or mockup, design a logo or brand identity, build social media templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, stream live component canvas previews, integrate interactive 3D assets, or extract a design system from a screenshot, URL, or design file. Not for refactoring existing UI (refactor-ui) or animation (animate)."
 argument-hint: "[ui|ux|wireframe|logo|branding|socials|graphics|prototype|uikit|story|canvas|3d|audit|brand-immersion|slides|scope|ux-writing|dashboard]"
 user-invocable: true
-version: 2.4.0
+version: 2.4.1
 author: Harsh Singh
 license: Apache-2.0
 platforms: [macos, linux, windows]

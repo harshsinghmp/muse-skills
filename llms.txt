@@ -12,6 +12,7 @@ All skills conform to RFC specifications with YAML frontmatter, standardized sec
 - **Landing Gate** — a commit is not a delivery; work is LANDED only when reachable from the integration branch on the remote. Gate: `bun run check:landed` (verdicts `LANDED`/`LOCAL`, `REVIEWABLE`/`NOT REVIEWABLE`); standard: `.agents/standards/landing-gate.md`.
 - **Test-Failure Audit** — same test failing on 2+ consecutive runs ⇒ stop editing, self-audit own outputs, triage root cause, then fix; verdicts `SELF-AUDIT COMPLETE` / `SELF-AUDIT PENDING`.
 - **Session Report Protocol** — user-facing work ends with a technical report, then a plain-language Layman Report appendix; suppressed in agent-to-agent flows.
+- **Design acceptance gate** — `muse-design` closes the section 10 acceptance gaps through the P0/P1 coverage audit (`bun run check:design:coverage`, `scripts/audit-design-coverage.ts`, `tests/fixtures/muse-design-coverage-matrix.json`, `docs/muse-design-coverage-signoff.md`).
 
 ## Skills Catalog
 
