@@ -1,10 +1,10 @@
 ---
 name: muse-content
 aliases: ["content-studio", "copywriting", "blogging", "email-marketing", "video-scripting", "podcast", "editorial", "vsl", "vsl-scripting", "ugc", "ugc-scripts", "creator-brief", "content"]
-description: "Full content studio: SEO-aware blog posts, conversion and brand copy, email campaigns, video scripts, podcast episodes, customer case studies, prose humanization, high-converting video sales letters, and direct-response UGC video scripts — routed through fourteen modes. Use when asked to write a blog post or article, draft website or landing copy, build an email sequence, script a video, produce a podcast, document a customer story, script a VSL, draft UGC scripts and creator briefs, or remove AI-sounding prose from a draft. Not for organic social posts (smm) or ad copy (paidads)."
+description: "Full content studio: SEO-aware blog posts, conversion and brand copy, email campaigns, video scripts, podcast episodes, customer case studies, prose humanization, high-converting video sales letters, thumbnail prompts, and direct-response UGC video scripts — routed through fourteen modes, with generated-media guardrails, provenance, rights, and disclosure for video, UGC, and thumbnails. Use when asked to write a blog post or article, draft website or landing copy, build an email sequence, script a video, produce a podcast, document a customer story, script a VSL, draft UGC scripts and creator briefs, craft thumbnail prompts, or remove AI-sounding prose from a draft. Not for organic social posts (smm) or ad copy (paidads)."
 argument-hint: "[blog|copy|email|video|podcast|case-study|humanize|thumbnails|launch|vsl|ugc|audit|frontmatter-guard|voice-archetypes]"
 user-invocable: true
-version: 2.0.0
+version: 2.1.0
 author: Harsh Singh
 license: Apache-2.0
 platforms: [macos, linux, windows]
@@ -114,6 +114,19 @@ Rule: no piece ships without a named reader, one action, and at least one verifi
 - Layout the copy lives in → `design` (ui mode).
 - Post-AI-slop editorial pass → `humanize` (or content's humanize mode).
 
+### Media generation rules for video, UGC, and thumbnails
+
+`video`, `ugc`, and `thumbnails` carry the generated-media rules from
+`muse-design` (`skills/agency-delivery/muse-design/templates/media-generation.md`)
+and validate written briefs with
+`bun skills/agency-delivery/muse-design/scripts/media-brief.ts check`:
+
+- **Brief + relevance first**: use/placement, audience, one claim, real copy, format/aspect/safe zones, must-show/avoid, brand tokens, licence/terms, disclosure; drop assets that do not strengthen the claim or beat; no fake customer/testimonial, endorsement, or misleading outcome.
+- **Prompt guardrails**: observable traits plus explicit negatives; no living-artist styles or imitation wording, no third-party brands/logos/characters/trade dress, no unlicensed likeness or voice. For emotional payoff/testimonial content use a real subject with consent.
+- **Real text and UI**: overlay copy, captions, and product UI in the editor; verify spelling, contrast, legibility at target size, and safe zones; captions/text alternatives cover meaningful speech and sound.
+- **Provenance, rights, disclosure**: asset log (asset, tool/model, prompt reference, seed/version, date, licence/terms, output path); reference rights and creator releases/consent on file; attribution metadata only where required; synthetic-media disclosure recorded; flag rights, never claim legal clearance.
+- **Human review boundary**: named curator inspects frames/assets, measures audio levels, and states audio-by-ear status (`NOT RUN` if unheard); record `PASS / FAIL / NOT RUN / N/A` with receipts and six-field findings; the offline validator never generates media, inspects pixels, listens to audio, or clears rights.
+
 ### AEO Schema & Quotability Tooling
 
 - **Generate Structured Schema**: `bun skills/agency-delivery/muse-content/scripts/aeo-schema.ts --generate-schema <faq|article|organization> [--title "..." --author "..."]`
@@ -141,7 +154,7 @@ a mutation failure with `|| true` or `2>/dev/null`.
 
 1. **Intake.** identify the single reader, the one action the piece must drive, and the source facts available — before writing; content without a reader and a source is filler.
 2. **Resolve the mode.** Match the request against the mode table; exactly one mode. Ambiguous → ask one question, then proceed.
-3. **Execute the mode playbook.** Load `references/<mode>.md` and follow its Intake → Deliverable → Procedure → Quality gate in order.
+3. **Execute the mode playbook.** Load `references/<mode>.md` and follow its Intake → Deliverable → Procedure → Quality gate in order. For `video`, `ugc`, and `thumbnails`, load the media generation rules (`skills/agency-delivery/muse-design/templates/media-generation.md`) whenever generated/edited media is involved and validate briefs with `media-brief.ts`.
 4. **Gate and deliver.** Pass this file's Verification checklist plus the mode's quality gate, then deliver the artifact where the client expects it.
 
 ---
@@ -155,6 +168,7 @@ a mutation failure with `|| true` or `2>/dev/null`.
 - Shipping AI-drafted prose with tell-tale formulaic patterns.
 - One CTA too many — decide the single action per piece.
 - Ignoring the format (a 2,000-word blog as an email, a skimmable page as a wall of text).
+- Generating thumbnails, video, or UGC assets without a relevance gate, brief, explicit prompt negatives, provenance asset log, reference rights, likeness/voice consent, or synthetic-media disclosure; requesting living-artist styles, third-party brands/characters/logos, or unlicensed likeness/voice; faking testimonials/results; baking text/captions into generated frames; or claiming visual/audio/rights clearance from an offline validator.
 
 ---
 
@@ -168,3 +182,4 @@ a mutation failure with `|| true` or `2>/dev/null`.
 - [ ] One primary CTA per piece.
 - [ ] Structure and length match the format.
 - [ ] Internal links / references included where relevant (SEO modes).
+- [ ] Video, UGC, and thumbnail work using generated/edited media records a validated media brief, relevance verdict, prompt negatives (no living-artist styles, third-party brands/characters, or unlicensed likeness/voice), editor-overlaid real text/captions, asset log/provenance, reference rights, consent/releases, attribution where required, disclosure line, measured audio levels, explicit audio-by-ear status, and honest `NOT RUN` boundaries; no fake customer/testimonial or legal-clearance claim.

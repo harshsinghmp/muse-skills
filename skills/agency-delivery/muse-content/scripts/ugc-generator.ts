@@ -51,6 +51,7 @@ export interface UgcAuditResult {
   avgCutDurationSeconds: number;
   hasHookMatrix: boolean;
   hasSafeZoneVisuals: boolean;
+  hasMediaGuardrails: boolean;
   detectedBeats: string[];
   buzzwordsFound: string[];
   issues: string[];
@@ -215,6 +216,18 @@ Test these 4 distinct opening hooks to find the winning thumb-stop rate:
 - **Music**: Trending low-fi upbeat background beat at -18dB (voiceover must stay crystal clear).
 - **Sound Effects**: Subtle whoosh on cut transitions, snap sound on text pops.
 - **Pacing**: Punchy, conversational, authentic friend-to-friend energy.
+
+---
+
+## UGC-005: Media Generation, Rights & Disclosure
+
+- **Rules**: when AI tools generate or edit any asset (avatar, B-roll, voice, product insert, thumbnail), follow \`muse-design\` media rules (\`skills/agency-delivery/muse-design/templates/media-generation.md\`) and validate the written brief with \`bun skills/agency-delivery/muse-design/scripts/media-brief.ts check\`.
+- **Prompt guardrails**: describe observable traits plus explicit negative constraints; no living-artist styles or imitation wording, no third-party brands/logos/characters/trade dress, no unlicensed likeness or voice; no fake customer/testimonial, fake endorsement, or misleading result. Use a real creator with consent for testimonial/payoff footage.
+- **Text, captions, and UI**: overlay real type, captions, and product UI in the editor where possible; verify spelling, contrast, and 9:16 safe zones; captions/text alternatives cover meaningful speech and sound.
+- **Provenance asset log**: \`| Asset | Tool / model | Prompt reference | Seed / version | Date | Licence / terms | Output |\` — record every generated or edited asset.
+- **Rights and consent**: supplied references need owned/licensed/commissioned/public-domain rights; creators sign releases covering organic and paid use plus duration; keep consent records; attribution metadata only where the licence requires it.
+- **Disclosure**: record the synthetic-media disclosure line wherever it ships; never claim legal clearance from this workflow.
+- **Human review**: named curator inspects each asset/frame at target size and placement; record \`PASS / FAIL / NOT RUN / N/A\` with evidence labels; audio-by-ear status explicit (\`NOT RUN\` if unheard); the offline validator never generates media, inspects pixels, listens to audio, or clears rights.
 `;
 }
 
@@ -257,6 +270,19 @@ export function auditUgcScript(scriptContent: string, targetDurationSeconds = 30
   const hasSafeZoneVisuals = /safe zone|OST Safe Zone|vertical/i.test(scriptContent);
   if (!hasSafeZoneVisuals) {
     issues.push("UGC-003 Warning: Visual cues lack explicit 9:16 vertical safe zone framing.");
+  }
+
+  // Check media generation guardrails and rights metadata (UGC-005)
+  const hasMediaGuardrails =
+    /UGC-005/i.test(scriptContent) &&
+    /provenance/i.test(scriptContent) &&
+    /consent/i.test(scriptContent) &&
+    /disclosure/i.test(scriptContent) &&
+    /negative/i.test(scriptContent);
+  if (!hasMediaGuardrails) {
+    issues.push(
+      "UGC-005 Violation: Missing media generation guardrails (UGC-005, provenance asset log, consent/releases, disclosure, negative prompt constraints).",
+    );
   }
 
   // Detect Banned Corporate Buzzwords
@@ -329,6 +355,7 @@ export function auditUgcScript(scriptContent: string, targetDurationSeconds = 30
   if (!hasHookMatrix) score -= 25;
   if (detectedBeats.length < 5) score -= (5 - detectedBeats.length) * 8;
   if (!hasSafeZoneVisuals) score -= 10;
+  if (!hasMediaGuardrails) score -= 10;
   score -= buzzwordsFound.length * 10;
   if (estimatedWpm > 175 || estimatedWpm < 115) score -= 15;
   if (avgCutDurationSeconds > 4.5) score -= 10;
@@ -344,6 +371,7 @@ export function auditUgcScript(scriptContent: string, targetDurationSeconds = 30
     avgCutDurationSeconds,
     hasHookMatrix,
     hasSafeZoneVisuals,
+    hasMediaGuardrails,
     detectedBeats,
     buzzwordsFound,
     issues,
@@ -438,6 +466,17 @@ export function exportCreatorBrief(options: UgcBriefOptions): string {
 - **Do NOT use corporate buzzwords**: Never say "revolutionary", "all-in-one", or "game-changer".
 - **Do NOT cover your mouth**: Keep facial expressions visible and animated.
 - **Do NOT add copyrighted music**: Deliver with no background music or royalty-free trending track.
+- **Do NOT fake proof**: Never present generated people, invented testimonials, or synthetic results as real customers; do not request living-artist styles, third-party brands/characters/logos, or unlicensed likeness/voice.
+
+---
+
+## 🧾 Media Generation, Rights & Disclosure
+
+- **Generated or edited assets**: follow the media brief and guardrails in \`skills/agency-delivery/muse-design/templates/media-generation.md\`; validate with \`bun skills/agency-delivery/muse-design/scripts/media-brief.ts check\`; overlay real text/captions in the editor.
+- **Provenance asset log**: record asset, tool/model, prompt reference, seed or non-deterministic note, date, licence/terms, and output path for every generated/edited asset.
+- **Consent and releases**: sign a release covering organic and paid use plus duration; keep consent records for real people's likeness/voice; use licensed or code-written music/SFX.
+- **Disclosure**: record the synthetic-media disclosure line where the asset ships; this workflow flags rights and never claims legal clearance.
+- **Human review**: named curator inspects each asset/frame; record \`PASS / FAIL / NOT RUN / N/A\` with receipts and explicit audio-by-ear status (\`NOT RUN\` if unheard).
 
 ---
 
