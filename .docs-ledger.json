@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-26T15:32:07.291Z",
-  "head": "ffcf8e9c49fd32065e727fce084cf53dd398f42e",
+  "updatedAt": "2026-12-26T15:41:36.173Z",
+  "head": "cf8fb702302e957b7cca562a1c586ddded7f0e2e",
   "watermark": {
-    "point": 424,
-    "commit": "ffcf8e9c49fd32065e727fce084cf53dd398f42e",
-    "date": "2026-12-26T15:32:07.292Z",
+    "point": 427,
+    "commit": "cf8fb702302e957b7cca562a1c586ddded7f0e2e",
+    "date": "2026-12-26T15:41:36.174Z",
     "releaseTag": "v10.4.2"
   },
   "agentWatermark": {
@@ -19654,6 +19654,119 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-26T15:31:58.355Z"
+    },
+    {
+      "id": "DP-0425",
+      "point": 425,
+      "commit": "4dd4e34994f9a29fd8ff510c4a416d99d3e53894",
+      "shortCommit": "4dd4e34",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #701 from harshsinghmp/docs/post-qa-launch-preservation-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T15:41:27.193Z"
+    },
+    {
+      "id": "DP-0426",
+      "point": 426,
+      "commit": "4fbb3eabedaffa9bc8b57b568e55a9e37a5918b1",
+      "shortCommit": "4fbb3ea",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "new-project",
+      "summary": "seed design contract in scaffolded projects",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "llms.txt",
+        "skills.json",
+        "skills/core-engine/muse-new-project/README.md",
+        "skills/core-engine/muse-new-project/SKILL.md",
+        "skills/core-engine/muse-new-project/scripts/new-project.ts",
+        "tests/new-project-design-contract.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"design contract\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"design contract\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"design contract\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T15:41:27.194Z"
+    },
+    {
+      "id": "DP-0427",
+      "point": 427,
+      "commit": "cf8fb702302e957b7cca562a1c586ddded7f0e2e",
+      "shortCommit": "cf8fb70",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #702 from harshsinghmp/feat/muse-new-project-design-contract-seed",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T15:41:27.194Z"
     }
   ]
 }
