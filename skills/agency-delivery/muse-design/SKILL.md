@@ -1,10 +1,10 @@
 ---
 name: muse-design
 aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "branding", "wireframe", "logo-design", "brandkit", "banner-creator", "uikit", "visual-storyteller", "storyboarding", "canvas", "canvas-relay", "extract-design", "design-tokens", "layout-tree", "design"]
-description: "Full website design department: evidence-guided visual and product design from a brief, idea, or reference — UI design, UX flows, in-product UX writing, dense dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, dynamic visual canvas previews, and interactive 3D web scenes — routed through eighteen modes, with decision adoption, design authority precedence, validated-thesis gates, project taste controls, and persistent design-contract validation. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, create a wireframe or mockup, design a logo or brand identity, build social media templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, stream live component canvas previews, integrate interactive 3D assets, or extract a design system from a screenshot, URL, or design file. Not for refactoring existing UI (refactor-ui) or animation (animate)."
+description: "Full website design department: evidence-guided visual and product design from a brief, idea, or reference — UI design, UX flows, in-product UX writing, dense dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, dynamic visual canvas previews, and 3D web scenes — routed through eighteen modes, with decision adoption, design authority precedence, validated-thesis gates, project taste controls, persistent design-contract validation, and read-only source extraction. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, create a wireframe or mockup, design a logo or brand identity, build social media templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, stream live component canvas previews, integrate interactive 3D assets, or extract a design system from a screenshot, URL, or design file. Not for refactoring existing UI (refactor-ui) or animation (animate)."
 argument-hint: "[ui|ux|wireframe|logo|branding|socials|graphics|prototype|uikit|story|canvas|3d|audit|brand-immersion|slides|scope|ux-writing|dashboard]"
 user-invocable: true
-version: 2.4.1
+version: 2.5.0
 author: Harsh Singh
 license: Apache-2.0
 platforms: [macos, linux, windows]
@@ -271,6 +271,15 @@ with `escapeHatch` role and reason.
 | `bun scripts/design-contract.ts diff <before.json> <after.json>` | Compare approved base vs revision and surface token removal/type/role changes, section removals/reorders, contrast drops, component removals, and new validation errors | Regression report; exit 1 when regressions are found |
 | `bun scripts/design-contract.ts export <contract.json> --format tailwind` | Export validated tokens as a Tailwind `@theme` CSS variable block | CSS theme tokens on stdout or `--out <file>` |
 | `bun scripts/design-contract.ts export <contract.json> --format dtcg` | Export validated tokens in nested DTCG-style `$type`/`$value` JSON with role extensions | DTCG JSON on stdout or `--out <file>` |
+
+### Source extraction commands (`source-extract.ts`)
+
+Read-only extraction (`scripts/source-extract.ts`) turns local CSS, HTML snapshots (inline styles and local stylesheets only), DTCG token JSON, or saved `scripts/scope/extract_css_vars.py` output (after the URL safety gate; save the page HTML and stylesheets locally for strict selector-based intended-theme vs shipped-override separation) into a validated canonical design contract. It separates intended theme/token definitions from shipped overrides, folds near-duplicate colours with a stated OKLab delta, marks unobserved hover, focus, breakpoint, and state values `UNKNOWN`, and fails loudly on missing, unreadable, empty, unparseable, or uncaptured external sources. Skip repo-wide UI initialisation for fixed-canvas graphics or decks unless brand matching is explicitly needed. Writes only the named `--contract`/`--report` artifacts; source files stay untouched.
+
+| Command | Action | Output / Target |
+|:---|:---|:---|
+| `bun scripts/source-extract.ts extract <source...> --contract <file> --report <file>` | Extract intended tokens, overrides, near-duplicate colour groups, and state/breakpoint evidence from source; validate the canonical contract offline | Validated `design-contract.json` (`muse-design-contract/1`) and JSON extraction report |
+| `bun scripts/source-extract.ts extract <source...> --primary <token> --color-delta 0.02 --json` | Resolve an ambiguous primary role or tune near-duplicate colour tolerance; print a machine-readable summary | Summary JSON; exit 1 on unreadable source or invalid/gapped extraction |
 
 ---
 

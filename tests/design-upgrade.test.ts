@@ -29,6 +29,7 @@ import {
   toTailwindContract,
   validateDesignContract,
 } from "../skills/agency-delivery/muse-design/scripts/design-contract";
+import { extractSources, SourceExtractionError } from "../skills/agency-delivery/muse-design/scripts/source-extract";
 import { triagePrompt } from "../skills/context-orchestration/muse-secretary/scripts/secretary";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -1499,12 +1500,404 @@ describe("muse-design upgrade — persistent design contract and offline validat
       expect(content).toContain("scripts/design-contract.ts");
       expect(content).toContain("escapeHatch");
     }
-    expect(skill).toContain("version: 2.4.1");
+    expect(skill).toContain("version: 2.5.0");
     expect(modeRows(skill)).toHaveLength(18);
     expect(getSkills()).toHaveLength(46);
     expect(getSkills().find((entry) => entry.name === "muse-design")?.description).toContain(
       "persistent design-contract validation",
     );
     expect(toTailwindContract(loadContract())).not.toContain("WARNING");
+  });
+});
+
+const SOURCE_EXTRACT_SCRIPT_PATH = path.join(DESIGN_DIR, "scripts/source-extract.ts");
+
+function minimalThemeCss(): string {
+  return `:root {
+  --color-primary: #2563EB;
+  --color-surface: #FFFFFF;
+  --color-text: #111827;
+  --color-muted: #4B5563;
+  --color-focus: #1D4ED8;
+  --color-on-primary: #FFFFFF;
+  --font-display: "Sora", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+`;
+}
+
+describe("muse-design upgrade — read-only source extraction into the design contract", () => {
+  test("separates intended theme definitions from shipped overrides, folds near-duplicate colours, and marks unobserved states UNKNOWN", () => {
+    const dir = tempDir("muse-design-extract-css-");
+    try {
+      const cssPath = path.join(dir, "site.css");
+      const css = `:root {
+  --color-primary: #2563EB;
+  --color-primary-alt: #2564EC;
+  --color-surface: #FFFFFF;
+  --color-text: #111827;
+  --color-muted: #999999;
+  --color-focus: #1D4ED8;
+  --color-on-primary: #FFFFFF;
+  --font-display: "Sora", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --space-4: 1rem;
+  --radius-md: 8px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --button-bg: var(--color-primary);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --color-surface: #0B1020; --color-text: #F9FAFB; }
+}
+.card {
+  --color-primary: #7C3AED;
+  color: #333333;
+  background: var(--color-surface);
+  padding: 12px;
+}
+.card:hover { background: #F3F4F6; }
+.card:focus-visible { outline: 2px solid var(--color-focus); }
+@media (max-width: 767px) { .card { padding: 8px; } }
+`;
+      fs.writeFileSync(cssPath, css, "utf8");
+      const before = fs.readFileSync(cssPath, "utf8");
+
+      const { report, contract } = extractSources([cssPath], {
+        name: "Fixture",
+        date: "2026-12-26",
+      });
+      const token = (tokenPath: string) => report.tokens.find((item) => item.path === tokenPath);
+
+      expect(report.ok).toBe(true);
+      expect(report.gaps).toEqual([]);
+      expect(report.themes.default.count).toBeGreaterThanOrEqual(10);
+      expect(report.themes.dark.definitions.map((item) => item.name)).toEqual(
+        expect.arrayContaining(["--color-surface", "--color-text"]),
+      );
+      expect(token("color.primary")).toMatchObject({ type: "color", value: "#2563EB", role: "primary" });
+      expect(token("color.primary-alt")).toMatchObject({
+        type: "color",
+        value: "{color.primary}",
+        aliasOf: "color.primary",
+        foldedInto: "color.primary",
+      });
+      expect(token("color.surface")).toMatchObject({ value: "#FFFFFF", role: "surface" });
+      expect(token("color.on-primary")).toMatchObject({
+        value: "{color.surface}",
+        foldedInto: "color.surface",
+        role: "on-primary",
+      });
+      expect(token("color.button-bg")).toMatchObject({
+        type: "color",
+        value: "{color.primary}",
+        aliasOf: "color.primary",
+      });
+      expect(token("typography.family.display")).toMatchObject({ type: "fontFamily", role: "typography-display" });
+      expect(token("typography.family.body")).toMatchObject({ type: "fontFamily", role: "typography-body" });
+      expect(token("space.4")).toMatchObject({ type: "dimension", role: "space" });
+      expect(token("shadow.card")).toMatchObject({ type: "shadow", role: "elevation" });
+
+      expect(report.duplicateColors.map((group) => group.canonical.token)).toEqual(["color.primary", "color.surface"]);
+      expect(report.duplicateColors[0].folded.map((item) => item.token)).toEqual(["color.primary-alt"]);
+      expect(report.duplicateColors[1].folded.map((item) => item.token)).toEqual(["color.on-primary"]);
+
+      expect(report.overrides).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            kind: "custom-property-override",
+            property: "--color-primary",
+            selector: ".card",
+          }),
+          expect.objectContaining({ kind: "literal-color", property: "color", value: "#333333", selector: ".card" }),
+          expect.objectContaining({
+            kind: "literal-color",
+            property: "background",
+            value: "#F3F4F6",
+            selector: ".card:hover",
+          }),
+        ]),
+      );
+      expect(report.tokens.some((item) => /hover|focus-visible/i.test(item.path))).toBe(false);
+
+      expect(report.states.hover.status).toBe("OBSERVED");
+      expect(report.states.focus.status).toBe("OBSERVED");
+      for (const key of ["active", "disabled", "loading", "empty", "error"]) {
+        expect(report.states[key].status).toBe("UNKNOWN");
+        expect(report.states[key].evidence).toEqual([]);
+      }
+      expect(report.observedBreakpoints).toEqual(["@media (max-width: 767px)"]);
+
+      expect(report.contrastFailures.map((failure) => failure.name)).toEqual(["muted text on surface"]);
+      expect(report.contrastFailures[0].ratio).toBeLessThan(4.5);
+      const validation = validateDesignContract(contract);
+      expect(validation.ok).toBe(true);
+      expect(validation.contrast.some((pair) => pair.name === "muted text on surface")).toBe(false);
+      const sections = contract.sections as Array<{ id: string; body: string }>;
+      const accessibility = sections.find((section) => section.id === "accessibility");
+      expect(accessibility?.body).toContain("FAIL");
+      expect(accessibility?.body).toContain("muted text on surface");
+
+      expect(fs.readFileSync(cssPath, "utf8")).toBe(before);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("parses HTML snapshots with local stylesheets, records inline overrides, and fails loudly on unreadable or uncaptured sources", () => {
+    const dir = tempDir("muse-design-extract-html-");
+    try {
+      fs.writeFileSync(path.join(dir, "styles.css"), minimalThemeCss(), "utf8");
+      const htmlPath = path.join(dir, "index.html");
+      fs.writeFileSync(
+        htmlPath,
+        `<!doctype html><html><head><link rel="stylesheet" href="styles.css"><style>.hero { color: #ff0000; }</style></head><body><div style="background-color: #00ff00">Hi</div></body></html>`,
+        "utf8",
+      );
+
+      const { report, contract } = extractSources([htmlPath], { date: "2026-12-26" });
+      expect(report.ok).toBe(true);
+      expect(report.sources).toEqual(expect.arrayContaining([path.resolve(htmlPath), path.resolve(dir, "styles.css")]));
+      expect(report.overrides).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ kind: "literal-color", property: "color", selector: ".hero" }),
+          expect.objectContaining({
+            kind: "inline-style",
+            property: "background-color",
+            value: "#00ff00",
+            selector: "div[style]",
+          }),
+        ]),
+      );
+      expect(report.tokens.find((item) => item.path === "color.primary")?.value).toBe("#2563EB");
+      for (const key of ["hover", "focus", "active", "disabled", "loading", "empty", "error", "breakpoint"]) {
+        expect(report.states[key].status).toBe("UNKNOWN");
+      }
+      expect(validateDesignContract(contract).ok).toBe(true);
+
+      const externalPath = path.join(dir, "external.html");
+      fs.writeFileSync(
+        externalPath,
+        `<!doctype html><html><head><link rel="stylesheet" href="https://cdn.example.invalid/app.css"></head></html>`,
+        "utf8",
+      );
+      let externalError: unknown;
+      try {
+        extractSources([externalPath]);
+      } catch (caught) {
+        externalError = caught;
+      }
+      expect(externalError).toBeInstanceOf(SourceExtractionError);
+      expect((externalError as Error).message).toContain("Cannot read external stylesheet");
+
+      expect(() => extractSources([path.join(dir, "missing.css")])).toThrow(/Cannot read source/);
+      const emptyPath = path.join(dir, "empty.css");
+      fs.writeFileSync(emptyPath, "   \n", "utf8");
+      expect(() => extractSources([emptyPath])).toThrow(/file is empty/);
+      const unsupportedPath = path.join(dir, "notes.txt");
+      fs.writeFileSync(unsupportedPath, ":root { --color-primary: #2563EB; }", "utf8");
+      expect(() => extractSources([unsupportedPath])).toThrow(/Unsupported source/);
+      const badJsonPath = path.join(dir, "bad.json");
+      fs.writeFileSync(badJsonPath, "{", "utf8");
+      expect(() => extractSources([badJsonPath])).toThrow(/Cannot parse JSON source/);
+
+      const noPrimaryCss = path.join(dir, "no-primary.css");
+      fs.writeFileSync(
+        noPrimaryCss,
+        `:root { --color-brand: #2563EB; --color-surface: #FFFFFF; --color-text: #111827; --color-focus: #1D4ED8; --font-body: "Inter", sans-serif; }`,
+        "utf8",
+      );
+      expect(() => extractSources([noPrimaryCss])).toThrow(/No color token with a primary role/);
+      const explicit = extractSources([noPrimaryCss], { primary: "color.brand", date: "2026-12-26" });
+      expect(explicit.report.tokens.find((item) => item.path === "color.brand")?.role).toBe("primary");
+      expect(validateDesignContract(explicit.contract).ok).toBe(true);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("extracts DTCG and captured CSS-variable JSON, resolves aliases, and records alternatives as shipped overrides", () => {
+    const dir = tempDir("muse-design-extract-json-");
+    try {
+      const dtcgPath = path.join(dir, "tokens.json");
+      fs.writeFileSync(
+        dtcgPath,
+        JSON.stringify({
+          color: {
+            primary: { $type: "color", $value: "#2563EB", role: "primary" },
+            surface: { $type: "color", $value: "#FFFFFF" },
+            text: { $type: "color", $value: "#111827" },
+            "on-primary": { $type: "color", $value: "{color.surface}" },
+          },
+          typography: {
+            family: {
+              display: { $type: "fontFamily", $value: ["Sora", "sans-serif"] },
+              body: { $type: "fontFamily", $value: ["Inter", "sans-serif"] },
+            },
+          },
+        }),
+        "utf8",
+      );
+      const dtcg = extractSources([dtcgPath], { date: "2026-12-26" });
+      expect(dtcg.report.ok).toBe(true);
+      expect(dtcg.report.tokens.find((item) => item.path === "color.on-primary")).toMatchObject({
+        type: "color",
+        value: "{color.surface}",
+        aliasOf: "color.surface",
+        role: "on-primary",
+      });
+      expect(dtcg.report.states.breakpoint.status).toBe("UNKNOWN");
+      expect(validateDesignContract(dtcg.contract).ok).toBe(true);
+
+      const capturedPath = path.join(dir, "captured.json");
+      fs.writeFileSync(
+        capturedPath,
+        JSON.stringify({
+          tokens: {
+            color: {
+              "color-primary": { value: "#2563EB", alternatives: ["#1D4ED8"] },
+              "color-surface": { value: "#FFFFFF" },
+              "color-text": { value: "#111827" },
+            },
+            typography: {
+              "font-display": { value: "Sora, sans-serif" },
+              "font-body": { value: "Inter, sans-serif" },
+            },
+            spacing: { "space-4": { value: "1rem" } },
+          },
+          _meta: { source_url: "https://example.invalid/page" },
+        }),
+        "utf8",
+      );
+      const captured = extractSources([capturedPath], { date: "2026-12-26" });
+      expect(captured.report.ok).toBe(true);
+      expect(captured.report.tokens.map((item) => item.path)).toEqual(
+        expect.arrayContaining(["color.primary", "typography.family.body", "space.4"]),
+      );
+      expect(captured.report.overrides).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({
+            kind: "stylesheet-alternative",
+            property: "--color-primary",
+            value: "#1D4ED8",
+          }),
+        ]),
+      );
+      expect(validateDesignContract(captured.contract).ok).toBe(true);
+
+      const noTokensPath = path.join(dir, "no-tokens.json");
+      fs.writeFileSync(noTokensPath, JSON.stringify({ hello: "world" }), "utf8");
+      expect(() => extractSources([noTokensPath])).toThrow(/no tokens found/);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("CLI writes only named artifacts, validates offline, and exits nonzero on failures", () => {
+    const dir = tempDir("muse-design-extract-cli-");
+    try {
+      const cssPath = path.join(dir, "site.css");
+      fs.writeFileSync(cssPath, minimalThemeCss(), "utf8");
+      const contractPath = path.join(dir, "contract.json");
+      const reportPath = path.join(dir, "report.json");
+      const before = fs.readdirSync(dir).sort();
+
+      const run = (args: string[]) => spawnSync("bun", [SOURCE_EXTRACT_SCRIPT_PATH, ...args], { encoding: "utf8" });
+
+      const result = run([
+        "extract",
+        cssPath,
+        "--contract",
+        contractPath,
+        "--report",
+        reportPath,
+        "--name",
+        "CLI Fixture",
+        "--date",
+        "2026-12-26",
+        "--json",
+      ]);
+      expect(result.status).toBe(0);
+      const summary = JSON.parse(result.stdout) as {
+        ok: boolean;
+        tokenCount: number;
+        contractValidation: { ok: boolean };
+      };
+      expect(summary.ok).toBe(true);
+      expect(summary.tokenCount).toBeGreaterThanOrEqual(8);
+      expect(summary.contractValidation.ok).toBe(true);
+      expect(fs.readdirSync(dir).sort()).toEqual([...before, "contract.json", "report.json"].sort());
+      expect(fs.readFileSync(cssPath, "utf8")).toBe(minimalThemeCss());
+      const report = JSON.parse(fs.readFileSync(reportPath, "utf8")) as {
+        ok: boolean;
+        contractValidation: { ok: boolean };
+        states: Record<string, { status: string }>;
+      };
+      expect(report.ok).toBe(true);
+      expect(report.contractValidation.ok).toBe(true);
+      expect(Object.values(report.states).every((state) => state.status === "UNKNOWN")).toBe(true);
+
+      const validation = spawnSync("bun", [CONTRACT_SCRIPT_PATH, "validate", contractPath], {
+        encoding: "utf8",
+      });
+      expect(validation.status).toBe(0);
+      expect(validation.stdout).toContain("Design contract: PASS");
+
+      const missing = run(["extract", path.join(dir, "missing.css"), "--date", "2026-12-26"]);
+      expect(missing.status).toBe(1);
+      expect(missing.stderr).toContain("Cannot read source");
+
+      const source = fs.readFileSync(SOURCE_EXTRACT_SCRIPT_PATH, "utf8");
+      const imports = [...source.matchAll(/from "([^"]+)";/g)].map((match) => match[1]).sort();
+      expect(imports).toEqual(["./design-contract", "node:fs", "node:path", "node:util"]);
+      for (const forbidden of [
+        "node:http",
+        "node:https",
+        "node:child_process",
+        "fetch(",
+        "Bun.spawn",
+        "spawnSync",
+        "execSync",
+        "execFile",
+        "XMLHttpRequest",
+        "WebSocket",
+      ]) {
+        expect(source).not.toContain(forbidden);
+      }
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("scope, audit, branding, and brand-immersion document source extraction and the fixed-canvas skip", () => {
+    const docs = ["scope.md", "audit.md", "branding.md", "brand-immersion.md"].map((file) =>
+      fs.readFileSync(path.join(DESIGN_REFS, file), "utf8"),
+    );
+    for (const content of docs) {
+      expect(content).toContain("source-extract.ts");
+      expect(content).toContain("UNKNOWN");
+      expect(content).toContain("fixed-canvas");
+    }
+    const scope = docs[0];
+    for (const required of [
+      "### Source extraction into the canonical contract",
+      "shipped overrides",
+      "near-duplicate colours",
+      "design-contract.ts",
+      "fail loudly",
+      "extract_css_vars.py",
+    ]) {
+      expect(scope).toContain(required);
+    }
+    const skill = fs.readFileSync(SKILL_PATH, "utf8");
+    const readme = fs.readFileSync(path.join(DESIGN_DIR, "README.md"), "utf8");
+    expect(skill).toContain("version: 2.5.0");
+    expect(skill).toContain("scripts/source-extract.ts");
+    expect(skill).toContain("fixed-canvas");
+    expect(readme).toContain("scripts/source-extract.ts");
+    expect(modeRows(skill)).toHaveLength(18);
+    expect(getSkills()).toHaveLength(46);
+    expect(getSkills().find((entry) => entry.name === "muse-design")?.description).toContain(
+      "read-only source extraction",
+    );
   });
 });

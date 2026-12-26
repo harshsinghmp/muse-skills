@@ -79,6 +79,23 @@ bun skills/agency-delivery/muse-design/scripts/design-contract.ts export .agents
 bun skills/agency-delivery/muse-design/scripts/design-contract.ts export .agents/brand/design-contract.json --format dtcg
 ```
 
+## Read-only source extraction
+
+`scope`, `audit`, `branding`, and `brand-immersion` share `scripts/source-extract.ts` for extracting a theme from local CSS, HTML snapshots (inline styles and local stylesheets only), DTCG token JSON, or saved `scripts/scope/extract_css_vars.py` output captured from a live page through the URL safety gate. For strict selector-based intended-theme vs shipped-override separation on a live page, save the HTML and stylesheets locally and pass those files; flat extractor output treats first-seen values as intended and alternatives as overrides:
+
+```bash
+# Extract intended tokens, shipped overrides, near-duplicate colours, and UNKNOWN states; write the validated contract and report
+bun skills/agency-delivery/muse-design/scripts/source-extract.ts extract ./src/styles ./index.html \
+  --contract .agents/brand/design-contract.json \
+  --report .agents/brand/source-extraction-report.json \
+  --name "Product design system" --date 2026-12-26
+
+# Resolve an ambiguous primary token or adjust the OKLab near-duplicate colour tolerance
+bun skills/agency-delivery/muse-design/scripts/source-extract.ts extract ./styles.css --primary color.brand --color-delta 0.02 --json
+```
+
+The extractor is offline and read-only: source files are never modified, and only the named `--contract` and `--report` artifacts are written. Intended theme/token definitions (`:root`, `:host`, theme selectors, token JSON) stay separate from shipped overrides (non-theme custom properties, inline styles, literal colours in non-theme rules, alternate stylesheet values, cascade redefinitions). Near-duplicate colours fold to one canonical token by role and OKLab distance; unobserved hover, focus, active, disabled, loading, empty, error, and breakpoint values stay `UNKNOWN`. Missing, unreadable, empty, unparseable, or uncaptured external sources fail loudly with the named path, and the generated contract validates with `design-contract.ts validate`. Skip repo-wide UI initialisation for fixed-canvas graphics or decks unless brand matching is explicitly needed.
+
 ## How it works
 
 1. **Intake** — the department gate in SKILL.md Quick Reference.

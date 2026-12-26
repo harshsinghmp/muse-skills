@@ -2095,7 +2095,7 @@
         "> micro-interaction.",
         "Critical rules",
         "Consume the existing brand tokens/source first; never invent colors over them.",
-        "If no token source exists, run scope first or mark values ASSUMED."
+        "If no token source exists, run read-only scope source extraction…"
       ],
       "text": "> **The Agency Polish Invariant**: a website or application looks amateur when it > retains default browser artifacts (generic blue selection boxes, default OS > scrollbars, jarring rectangle focus outlines, or missing/static dark-tab > favicons). A premium digital product extends brand identity into every > micro-interaction. - Consume the existing brand tokens/source first; never invent colors over them. If no toke"
     },

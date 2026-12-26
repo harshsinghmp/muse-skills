@@ -14,7 +14,6 @@
 
 - Named screen/flow/prototype/build; otherwise changed screens, otherwise top 5 routes. Record what is out of scope and whether the artifact is web/interface or non-web (`N/A` checks need a reason).
 - Required views: **1440, 390, 320, 768, 1280, 1920 CSS px**. 1440×900 DPR 1 is the desktop reference; 390 mobile and 320 reflow are mandatory; 1280 compact laptop and optional 1024 tablet are tests. Run full matrix 320/360/390/430/480/640/768/900/1024/1280/1440/1920/2560/3440 where layout/content/media/interactions materially change. These are test views, not required breakpoints.
-- Read-only mode: writes blocked; do not edit source, tokens, or baseline.
 - Read declared design authority first: one primary design system plus at most one
   secondary (primary wins conflicts; use minimum tiers; named-token escape hatch
   needs its role and reason), project taste files (`Bans` / `Keep` / `Off`),
@@ -77,6 +76,7 @@ value, browser/device, screenshot path, or named observation):
   primary is silent, minimum tiers respected, named-token escape hatch documented
   with role and reason; taste precedence accessibility and safety > project `Keep` >
   project tokens and components > `Bans` > generic house style.
+- Source extraction evidence: for theme/token layers run `scope` read-only extraction (`scripts/source-extract.ts`) to separate intended theme/token definitions from shipped overrides, fold near-duplicate colours, and mark unobserved hover/focus/breakpoint/state values `UNKNOWN`/`NOT RUN`; skip repo-wide UI initialisation for fixed-canvas graphics or decks unless brand matching is explicitly needed.
 - Thesis/allowed patterns: explicit-request patterns must be named in the validated
   thesis and `Allowed patterns`; quote the approval sentence in the audit. An
   unvalidated thesis allows nothing; mood words authorize nothing.
