@@ -124,6 +124,9 @@ const PLACEHOLDER_RE =
   /\b(?:lorem ipsum|dolor sit amet|placeholder(?: text| copy)?|tbd|todo|insert here|add copy here)\b|\[(?:insert|tbd|todo|placeholder|add)[^\]]*\]|\bxxx\b/i;
 const VAGUE_AESTHETIC_RE = /\b(?:modern|clean|sleek|premium|stunning|beautiful|minimal|bold|nice|cool|awesome)\b/gi;
 const NEGATION_RE = /\b(?:do not|don't|does not|doesn't|must not|mustn't|should not|shouldn't|never|avoid|no|not)\b/i;
+const POST_NEGATION_RE =
+  /\b(?:not|never)\s+(?:requested|allowed|permitted|wanted|needed|acceptable|appropriate|required|recommended)\b|\b(?:is|are|was|were)\s+not\s+(?:allowed|permitted|wanted|needed|acceptable|appropriate|required|recommended)\b/i;
+const CLAUSE_BOUNDARIES = [",", ";", ".", "!", "?", "\n"] as const;
 const PROMPT_DIRECTIVES: Array<{ regex: RegExp; code: string; message: string }> = [
   {
     regex:
@@ -265,12 +268,23 @@ function hasUnnegatedMatch(value: string, regex: RegExp): boolean {
   let match = globalRegex.exec(value);
   while (match !== null) {
     const matchIndex = match.index;
+    const matchEnd = matchIndex + match[0].length;
     let clauseStart = 0;
-    for (const boundary of [".", "!", "?", ";", "\n"]) {
-      const boundaryIndex = value.lastIndexOf(boundary, matchIndex - 1);
-      if (boundaryIndex >= clauseStart) clauseStart = boundaryIndex + 1;
+    let clauseEnd = value.length;
+    for (const boundary of CLAUSE_BOUNDARIES) {
+      const startIndex = value.lastIndexOf(boundary, matchIndex - 1);
+      if (startIndex >= clauseStart) clauseStart = startIndex + 1;
+      const endIndex = value.indexOf(boundary, matchEnd);
+      if (endIndex !== -1 && endIndex < clauseEnd) clauseEnd = endIndex;
     }
-    if (!NEGATION_RE.test(value.slice(clauseStart, matchIndex))) return true;
+    for (const conjunction of value.slice(0, matchIndex).matchAll(/\b(?:but|then)\b/gi)) {
+      clauseStart = Math.max(clauseStart, (conjunction.index ?? 0) + conjunction[0].length);
+    }
+    const suffixConjunction = /\b(?:but|then)\b/i.exec(value.slice(matchEnd));
+    if (suffixConjunction) clauseEnd = Math.min(clauseEnd, matchEnd + suffixConjunction.index);
+    const prefix = value.slice(clauseStart, matchIndex);
+    const suffix = value.slice(matchEnd, clauseEnd);
+    if (!NEGATION_RE.test(prefix) && !POST_NEGATION_RE.test(suffix)) return true;
     if (match[0].length === 0) globalRegex.lastIndex += 1;
     match = globalRegex.exec(value);
   }
@@ -411,8 +425,7 @@ export function reviewOutput(text: string, options: { goal?: string } = {}): Out
     if (!trimmed) continue;
     for (const rule of LINE_RULES) {
       if (rule.requireUngrounded && GROUNDING_RE.test(trimmed)) continue;
-      rule.regex.lastIndex = 0;
-      if (!rule.regex.test(trimmed)) continue;
+      if (!hasUnnegatedMatch(trimmed, rule.regex)) continue;
       const dedupeKey = `${rule.code}:${index + 1}`;
       if (seen.has(dedupeKey)) continue;
       seen.add(dedupeKey);
