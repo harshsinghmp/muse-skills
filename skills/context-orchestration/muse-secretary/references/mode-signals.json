@@ -1978,12 +1978,12 @@
         "Each loaded only when the use case genuinely needs it.",
         "When to load",
         "A need for a lightweight imperative timeline, designer-authored vector/illustration,…",
-        "1. Anime.js v4 — lightweight imperative",
+        "1. Anime.js v4.x — lightweight imperative",
         "Choose over Motion when: no React (or want framework-agnostic), or SVG-heavy…",
-        "import anime from \"animejs\";",
-        "translateX: 100, // individual transform props — NEVER a transform string"
+        "import { animate, createTimeline, stagger, svg, spring, steps, utils } from \"animejs\";",
+        "x: 100, // individual transform props — not a transform string"
       ],
-      "text": "Recommended-when-appropriate tools beyond Motion/CSS. Each loaded only when the use case genuinely needs it. A need for a lightweight imperative timeline, designer-authored vector/illustration, interactive state-machine animation, hand-drawn SVG, or real 3D. Choose over Motion when: no React (or want framework-agnostic), or SVG-heavy timeline/stagger with a tiny footprint. - Targets CSS selectors / DOM nodes / JS obj"
+      "text": "Recommended-when-appropriate tools beyond Motion/CSS. Each loaded only when the use case genuinely needs it. A need for a lightweight imperative timeline, designer-authored vector/illustration, interactive state-machine animation, hand-drawn SVG, or real 3D. Choose over Motion when: no React (or want framework-agnostic), or SVG-heavy timeline/stagger with a tiny footprint. - Named exports only — `animejs` has no defa"
     },
     "performance": {
       "heading": "Performance — 60fps Motion",
