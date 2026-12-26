@@ -7,6 +7,7 @@ Disposable by design. Answers one visual question ("does this flow read?") befor
 - Test exactly one riskiest visual unknown; the mock stays disposable, time-boxed, and never production markup.
 - Real copy on the tested path; fake data is flagged; simulation is never real-device evidence (`PASS / FAIL / NOT RUN / N/A`).
 - Build only on approved structure/direction; do not invent tokens or visual system inside a prototype.
+- AI-assisted flow/prototype work uses `templates/prompt-library.md` (flow/prototype template) and `scripts/prompt-craft.ts`; draft the editable flow first, keep every node under human review, trace node sources across tools, and never accept unedited output or skip flow review.
 
 ## Intake
 
@@ -41,6 +42,7 @@ Clickable mock of the tested path only (real copy, fake data; motion only if the
 - [ ] Verdict issued: locked (tokens/patterns logged) / iterate (named changes + new time-box) / kill (learnings captured, mock deleted).
 - [ ] No `prototype-` artifacts in production paths; production built from the locked direction, not the mock.
 - [ ] Web prototype checks/claims use `PASS / FAIL / NOT RUN / N/A` plus evidence labels; real browser evidence or explicit `NOT RUN`; 2027 layout/accessibility/performance rules applied where applicable, non-web `N/A` with reason.
+- [ ] AI-assisted flow/mock outputs record prompt formula, template, named human reviewer, source-trace notes, and curation verdict (`PASS / REVISE / REJECT`); generated drafts are never treated as tested evidence.
 
 ## Routing
 
@@ -58,4 +60,4 @@ Load only the linked sections:
 - `visual-foundations.md` §5 Layout, §6 Elevation/effects/motion, §7 Copy-first
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts, §3 Read-only boundaries
 - `decision-adoption.md` §1 Decision and stakeholder map, §4 Objection and evidence pack, §6 Adoption and follow-through
-- `templates/state-matrix.md` for tested states and widths; `templates/decision-brief.md` when the test unlocks a funded decision; `templates/handoff-packet.md` for learnings and next-mode handoff; `templates/responsive-qa-checklist.md` for browser evidence
+- `templates/state-matrix.md` for tested states and widths; `templates/decision-brief.md` when the test unlocks a funded decision; `templates/handoff-packet.md` for learnings and next-mode handoff; `templates/responsive-qa-checklist.md` for browser evidence; `templates/prompt-library.md` + `scripts/prompt-craft.ts` for AI-assisted flow/mock prompts and curation receipts

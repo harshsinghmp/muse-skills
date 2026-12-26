@@ -1,6 +1,6 @@
 # 🎨 design
 
-The design department head: one skill, eighteen modes — ui, ux, wireframe, logo, branding, socials, graphics, prototype, uikit, story, canvas, 3d, audit, brand-immersion, slides, scope, ux-writing, dashboard. Creates original design from a brief or idea and outputs buildable tokens and specs.
+The design department head: one skill, eighteen modes — ui, ux, wireframe, logo, branding, socials, graphics, prototype, uikit, story, canvas, 3d, audit, brand-immersion, slides, scope, ux-writing, dashboard. Creates original design from a brief or idea and outputs buildable tokens and specs, with prompt craft and generated-output curation available to every mode.
 
 ## Install
 
@@ -96,11 +96,33 @@ bun skills/agency-delivery/muse-design/scripts/source-extract.ts extract ./style
 
 The extractor is offline and read-only: source files are never modified, and only the named `--contract` and `--report` artifacts are written. Intended theme/token definitions (`:root`, `:host`, theme selectors, token JSON) stay separate from shipped overrides (non-theme custom properties, inline styles, literal colours in non-theme rules, alternate stylesheet values, cascade redefinitions). Near-duplicate colours fold to one canonical token by role and OKLab distance; unobserved hover, focus, active, disabled, loading, empty, error, and breakpoint values stay `UNKNOWN`. Missing, unreadable, empty, unparseable, or uncaptured external sources fail loudly with the named path, and the generated contract validates with `design-contract.ts validate`. Skip repo-wide UI initialisation for fixed-canvas graphics or decks unless brand matching is explicitly needed.
 
+## Prompt craft and generated-output curation
+
+`templates/prompt-library.md` and `scripts/prompt-craft.ts` add an AI-collaboration sub-workflow to every mode without adding a routed mode or a support reference. Prompts use the formula `[Context] + [Task] + [Format] + [Tone] + [Constraints]` across four templates (UI direction, flow/prototype, brand voice, moodboard/relevance critique). Generated output stays a junior draft: the human curator remains editor-in-chief, evaluates against the goal, and keeps ethics, ownership, disclosure, bias, and accessibility constraints active.
+
+The offline helper builds prompts with formula validation and runs a deterministic heuristic curation scan for placeholders, generic slop, ungrounded claims, missing review/evidence markers, ethics violations, and biased language, returning six-field findings and a `PASS` / `REVISE` / `REJECT` verdict:
+
+```bash
+# Build a prompt from the prompt library template
+bun skills/agency-delivery/muse-design/scripts/prompt-craft.ts build --template ui-direction \
+  --context "SaaS scheduling tool; real headline, proof, CTA" \
+  --task "2 ownable style tiles with one signature move each" \
+  --format "tiles, tokens, checks table" \
+  --tone "plain, specific, calm" \
+  --constraints "copy-first; WCAG 2.2 AA; mark unrun checks NOT RUN" \
+  --out prompt.md
+
+# Heuristic curation review before human approval (exit 1 unless PASS)
+bun skills/agency-delivery/muse-design/scripts/prompt-craft.ts review draft.md --goal "goal and audience" --out review.md
+```
+
+The review scan cannot verify visual design, accessibility behaviour, factual truth, or authorship; human curation and real tests remain mandatory.
+
 ## How it works
 
 1. **Intake** — the department gate in SKILL.md Quick Reference.
 2. **Mode resolution** — eighteen mode per run; only its reference loads (token-efficient).
-3. **Execute** — the mode playbook in `references/`.
+3. **Execute** — the mode playbook in `references/`; AI-assisted work loads `templates/prompt-library.md` and runs the curation loop.
 4. **Gate** — verification checklist before delivery.
 
 ## License

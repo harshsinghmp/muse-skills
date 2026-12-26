@@ -18,7 +18,11 @@
   1440×900 desktop reference, mandatory 390 mobile and 320 reflow, required QA
   views 1440/390/320/768/1280/1920, content-driven breakpoints/container
   queries, intrinsic Grid/Flexbox layout, and intentional mobile structure
-  (not a shrunken desktop). Default to WCAG 2.2 AA semantic structure, contrast,
+  (not a shrunken desktop).
+- AI-assisted structure/copy uses `templates/prompt-library.md` (flow/prototype
+  template) and `scripts/prompt-craft.ts`; review generated flows and copy with
+  the human curator before moving into layout, and never accept unedited output
+  or placeholder copy. Default to WCAG 2.2 AA semantic structure, contrast,
   keyboard/focus, and target/zoom rules. For non-web artifacts (logo, deck
   slide, social export), mark the page matrix `N/A` with reason and apply only
   relevant rules.
@@ -93,6 +97,8 @@
 - [ ] TBD content flagged (never lorem); approval gate recorded.
 - [ ] Results recorded with `PASS / FAIL / NOT RUN / N/A` and evidence labels;
       no `PASS` without a receipt; non-web `N/A` includes reason.
+- [ ] AI-assisted flow/copy reviewed by a named human curator; prompt formula,
+      template, and `PASS / REVISE / REJECT` curation verdict recorded when used.
 
 ## Routing
 
@@ -112,3 +118,4 @@ Load only the linked sections:
 - `visual-foundations.md` §4 Spacing, §5 Layout, §7 Copy-first, §8 Imagery
 - `interface-patterns.md` §1 States, §3 Navigation, §4 Cards/tables, §6 Mobile
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
+- `templates/prompt-library.md` + `scripts/prompt-craft.ts` for AI-assisted flow/copy prompts and curation receipts

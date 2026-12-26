@@ -10,9 +10,8 @@
 
 ## Intake
 
-- Scope: named screen/flow/prototype/build; otherwise changed screens, otherwise top 5 routes.
-
-- Named screen/flow/prototype/build; otherwise changed screens, otherwise top 5 routes. Record what is out of scope and whether the artifact is web/interface or non-web (`N/A` checks need a reason).
+- Scope: named screen/flow/prototype/build; otherwise changed screens, otherwise top 5 routes. Record what is out of scope and whether the artifact is web/interface or non-web (`N/A` checks need a reason).
+- For AI-assisted artifacts load `templates/prompt-library.md` and use `scripts/prompt-craft.ts review` (heuristic only) to flag placeholders, generic slop, ungrounded claims, missing review/evidence markers, ethics violations, and biased language; never treat a heuristic PASS as proof of truth, accessibility, or authorship.
 - Required views: **1440, 390, 320, 768, 1280, 1920 CSS px**. 1440×900 DPR 1 is the desktop reference; 390 mobile and 320 reflow are mandatory; 1280 compact laptop and optional 1024 tablet are tests. Run full matrix 320/360/390/430/480/640/768/900/1024/1280/1440/1920/2560/3440 where layout/content/media/interactions materially change. These are test views, not required breakpoints.
 - Read declared design authority first: one primary design system plus at most one
   secondary (primary wins conflicts; use minimum tiers; named-token escape hatch
@@ -147,4 +146,4 @@ Load only the linked sections:
 - `visual-foundations.md` §2 Colour, §3 Typography, §4 Spacing, §5 Layout, §6 Elevation/effects, §8 Imagery, §9 Styleguide checklist, §10 Design-system authority, taste precedence, and revisions
 - `interface-patterns.md` §1 States, §2 Controls/forms, §3 Navigation, §4 Tables/lists, §5 Feedback, §6 Mobile, §8 Charts
 - `decision-adoption.md` §9 Validated thesis and allowed patterns (approval sentence quote, `Allowed patterns`, unvalidated thesis allows nothing)
-- `templates/design-critique.md` for the scoring/finding sheet; `templates/responsive-qa-checklist.md` for required views and receipts
+- `templates/design-critique.md` for the scoring/finding sheet; `templates/responsive-qa-checklist.md` for required views and receipts; `templates/prompt-library.md` + `scripts/prompt-craft.ts` for AI-output curation checks and six-field findings

@@ -30,6 +30,11 @@
   unobserved hover/focus/breakpoint/state values `UNKNOWN`, and write/validate the
   canonical `design-contract.json`; skip repo-wide UI initialisation for fixed-canvas
   graphics or decks unless brand matching is explicitly needed.
+- AI-assisted brand/voice exploration uses `templates/prompt-library.md` (brand
+  voice template) and `scripts/prompt-craft.ts`: label generated material as a
+  junior draft, review against strategy/brand evidence, never invent quotes or
+  research facts, copy identity/assets, or use generic luxury cliches, and keep
+  a named human editor-in-chief responsible for final voice and direction.
 
 ## Intake
 
@@ -78,6 +83,7 @@
 - [ ] Approval sign-off: correct format/resolution/naming, file size within platform limits; imagery licensed with provenance kept; no trademark/copy violations or unsupported claims.
 - [ ] Design authority, taste precedence, validated thesis + `Allowed patterns` (approval sentence quoted), and revision base recorded; unreadable declared sources failed loudly; structural changes show up to three options before editing.
 - [ ] Persistent design contract stores rationale, all canonical sections in order, primary + typography roles, measured contrast pairs, and zero broken token references, orphaned tokens, inline component values, or unresolved typo findings; `diff` reports no regressions for the approved base.
+- [ ] AI-assisted brand/voice work records prompt formula, template/version, named human curator, disclosure/ownership/bias limits, and curation verdict (`PASS / REVISE / REJECT`); generated output is never presented as research evidence.
 
 ## Routing
 
@@ -94,4 +100,4 @@ Load only the linked sections:
 - `decision-adoption.md` §1 Decision and stakeholder map, §2 Incentive and business-model fit, §4 Objection and evidence pack, §9 Validated thesis and allowed patterns
 - `web-standards-2027.md` §1 Applicability/N/A, §2 Viewports, §3 Layout, §4 Fluid sizing, §5 Viewport/safe areas, §6 Media, §7 Fixed-value flags, §8 Accessibility, §9 Performance/CWV, §10 QA/evidence
 - `design-critic-2027.md` §5 Findings, §6 Labels, §7 Responsive checks
-- `templates/decision-brief.md` for high-stakes identity direction gates; `templates/handoff-packet.md` for the brand-to-engineering handoff and readiness gate; `templates/responsive-qa-checklist.md` for web QA receipts; `templates/design-contract.json` and `scripts/design-contract.ts` for the persistent contract, validation, diff, and export; `scripts/source-extract.ts` for read-only source extraction into that contract
+- `templates/decision-brief.md` for high-stakes identity direction gates; `templates/handoff-packet.md` for the brand-to-engineering handoff and readiness gate; `templates/responsive-qa-checklist.md` for web QA receipts; `templates/design-contract.json` and `scripts/design-contract.ts` for the persistent contract, validation, diff, and export; `scripts/source-extract.ts` for read-only source extraction into that contract; `templates/prompt-library.md` + `scripts/prompt-craft.ts` for AI-assisted brand/voice prompts and curation receipts
