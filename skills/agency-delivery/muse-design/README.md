@@ -27,7 +27,7 @@ Create a logo and brand identity for our new fintech client.
 | **ui** | design a page, screen, or dashboard | Design interfaces: layouts, hierarchy, tokens, and component states. |
 | **ux** | map flows, journeys, or site structure | UX structure: flows, information architecture, journey maps, friction audits. |
 | **wireframe** | wireframe pages or flows | Low-fidelity structure: grayscale blocks, content priorities, layout intent. |
-| **logo** | design a logo or mark | Logo design: brief → concept territories → refinement → variants and usage rules. |
+| **logo** | design a logo or mark | Logo design: brief → measured references → six directions → refinement → variants, usage rules, preview sheet, and logo book. |
 | **branding** | build a brand identity system | Brand identity system: from logo+brief to tokens, assets rules, and voice guidelines. |
 | **socials** | build a social template kit | Social design system: profile kit, post templates per format, grid rhythm. |
 | **graphics** | produce a graphic asset (banner, OG image, flyer) | Graphic assets: web banners, OG/share images, hero art, print-adjacent collateral. |
@@ -117,6 +117,25 @@ bun skills/agency-delivery/muse-design/scripts/prompt-craft.ts review draft.md -
 ```
 
 The review scan cannot verify visual design, accessibility behaviour, factual truth, or authorship; human curation and real tests remain mandatory.
+
+## Logo geometry checks and preview sheets
+
+`logo` mode uses `templates/logo-book.md` and `scripts/logo-geometry.ts` to record the brief, measured reference traits, six distinct directions (modified/traced-with-disclosure, geometric/constructed, and wordmark with character), selection rationale, usage rules, package manifest, placement mockups, and a trademark search worksheet. The offline helper measures flattened SVG geometry, compares silhouettes against supplied references, and renders a static preview sheet:
+
+```bash
+# Measure geometry, transparent counters, 16px proxies, and light/dark contrast proxy
+bun skills/agency-delivery/muse-design/scripts/logo-geometry.ts measure mark.svg
+
+# Compare the candidate against supplied references (never a legal-clearance check)
+bun skills/agency-delivery/muse-design/scripts/logo-geometry.ts compare mark.svg \
+  --references ref-a.svg,ref-b.svg --review-at 0.7 --too-close-at 0.85
+
+# Render a static preview sheet with 16-256px sizes, light/dark and mono proxies
+bun skills/agency-delivery/muse-design/scripts/logo-geometry.ts sheet mark.svg \
+  --out .agents/brand/logo-preview.html --name "Product mark" --references ref-a.svg
+```
+
+Geometry output is a deterministic approximation from supported SVG shapes and a fixed grid, not a renderer or optical proof. Rendered 16px/mono legibility, optical balance, and trademark clearance remain `NOT RUN` until a person or legal professional performs them. Never call a logo legally cleared; distance only says the shape is not a near copy of the supplied references. Disclose any traced origin and never name third-party reference brands in outputs.
 
 ## How it works
 

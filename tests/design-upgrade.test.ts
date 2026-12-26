@@ -30,6 +30,13 @@ import {
   validateDesignContract,
 } from "../skills/agency-delivery/muse-design/scripts/design-contract";
 import {
+  compareLogos,
+  contrastBetween,
+  LOGO_GRID,
+  measureLogo,
+  renderPreviewSheet,
+} from "../skills/agency-delivery/muse-design/scripts/logo-geometry";
+import {
   buildPrompt,
   PROMPT_FORMULA,
   PROMPT_GUARDRAILS,
@@ -1508,7 +1515,7 @@ describe("muse-design upgrade — persistent design contract and offline validat
       expect(content).toContain("scripts/design-contract.ts");
       expect(content).toContain("escapeHatch");
     }
-    expect(skill).toContain("version: 2.6.0");
+    expect(skill).toContain("version: 2.7.0");
     expect(modeRows(skill)).toHaveLength(18);
     expect(getSkills()).toHaveLength(46);
     expect(getSkills().find((entry) => entry.name === "muse-design")?.description).toContain(
@@ -1898,7 +1905,7 @@ describe("muse-design upgrade — read-only source extraction into the design co
     }
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
     const readme = fs.readFileSync(path.join(DESIGN_DIR, "README.md"), "utf8");
-    expect(skill).toContain("version: 2.6.0");
+    expect(skill).toContain("version: 2.7.0");
     expect(skill).toContain("scripts/source-extract.ts");
     expect(skill).toContain("fixed-canvas");
     expect(readme).toContain("scripts/source-extract.ts");
@@ -2223,7 +2230,7 @@ describe("muse-design upgrade — prompt craft and generated-output curation", (
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.6.0");
+    expect(skill).toContain("version: 2.7.0");
     for (const required of [
       "### Prompt craft and generated-output curation (`prompt-craft.ts`)",
       "templates/prompt-library.md",
@@ -2258,5 +2265,336 @@ describe("muse-design upgrade — prompt craft and generated-output curation", (
       expect({ mode, template: content.includes("templates/prompt-library.md") }).toEqual({ mode, template: true });
       expect({ mode, script: content.includes("scripts/prompt-craft.ts") }).toEqual({ mode, script: true });
     }
+  });
+});
+
+const LOGO_SCRIPT_PATH = path.join(DESIGN_DIR, "scripts/logo-geometry.ts");
+const LOGO_TEMPLATE_PATH = path.join(DESIGN_TEMPLATES, "logo-book.md");
+
+const RING_EVENODD_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#111111" fill-rule="evenodd" d="M50 12 A38 38 0 1 1 49.9 12 Z M50 32 A18 18 0 1 0 50.1 32 Z"/></svg>';
+const RING_NONZERO_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#111111" d="M50 12 A38 38 0 1 1 49.9 12 Z M50 32 A18 18 0 1 1 50.1 32 Z"/></svg>';
+const RING_COPY_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#222222" fill-rule="evenodd" d="M50 13 A37 37 0 1 1 49.9 13 Z M50 32 A18 18 0 1 0 50.1 32 Z"/></svg>';
+const WORDMARK_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40"><rect x="4" y="6" width="10" height="28" fill="#1b4d3e"/><polygon points="22,34 22,6 38,34" fill="#1b4d3e"/><path d="M48 34 L48 6 L64 6 L64 34" fill="none" stroke="#1b4d3e" stroke-width="7"/></svg>';
+
+describe("muse-design upgrade — logo geometry checks and preview sheets", () => {
+  test("measures geometry, counters, fill rules, and 16px proxies deterministically", () => {
+    expect(LOGO_GRID).toBe(96);
+    expect(contrastBetween("#111111", "#ffffff")).toBeGreaterThan(15);
+
+    const ring = measureLogo(RING_EVENODD_SVG, "ring.svg");
+    expect(ring.shapeCount).toBe(1);
+    expect(ring.subpathCount).toBe(2);
+    expect(ring.counterCount).toBe(1);
+    expect(ring.balance.score).toBeGreaterThan(0.99);
+    expect(ring.symmetry.horizontal).toBeGreaterThan(0.95);
+    expect(ring.symmetry.vertical).toBeGreaterThan(0.95);
+    expect(ring.margins.min).toBeGreaterThan(0.1);
+    expect(ring.checks.find((check) => check.id === "ink")?.status).toBe("PASS");
+    expect(ring.checks.find((check) => check.id === "contrast-proxy")?.status).toBe("PASS");
+    expect(ring.checks.find((check) => check.id === "reference-distance")?.status).toBe("NOT RUN");
+    expect(ring.checks.find((check) => check.id === "rendered-16px-legibility")?.status).toBe("NOT RUN");
+    expect(ring.checks.find((check) => check.id === "trademark-clearance")?.status).toBe("NOT RUN");
+    expect(ring.notRun.join(" ").toLowerCase()).toContain("trademark");
+
+    // Same-winding inner contour fills under nonzero, so the measured density differs.
+    const nonzero = measureLogo(RING_NONZERO_SVG, "ring-nonzero.svg");
+    expect(nonzero.counterCount).toBe(0);
+    expect(nonzero.density).toBeGreaterThan(ring.density);
+
+    const rerun = measureLogo(RING_EVENODD_SVG, "ring.svg");
+    expect(rerun).toEqual(ring);
+
+    const thin = measureLogo(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10 50 L90 50" fill="none" stroke="#111111" stroke-width="2"/></svg>',
+      "thin.svg",
+    );
+    expect(thin.checks.find((check) => check.id === "stroke-width-at-16px")?.status).toBe("FAIL");
+
+    const lowContrast = measureLogo(RING_EVENODD_SVG, "ring.svg", { lightBg: "#111111", darkBg: "#111111" });
+    expect(lowContrast.checks.find((check) => check.id === "contrast-proxy")?.status).toBe("FAIL");
+
+    const empty = measureLogo('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"></svg>', "empty.svg");
+    expect(empty.checks.find((check) => check.id === "ink")?.status).toBe("FAIL");
+    expect(empty.warnings.join(" ")).toContain("No supported vector shapes");
+
+    expect(() => measureLogo("not an svg", "bad.txt")).toThrow("not an SVG document");
+  });
+
+  test("inherits group transforms and paint and warns about unmeasured text or raster content", () => {
+    const grouped =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g transform="translate(10 10) scale(0.8)" fill="#1b4d3e"><rect x="10" y="10" width="80" height="80"/><g fill="#ffffff"><circle cx="50" cy="50" r="20"/></g></g></svg>';
+    const metrics = measureLogo(grouped, "grouped.svg");
+    expect(metrics.shapeCount).toBe(2);
+    expect(metrics.margins.min).toBeCloseTo(0.18, 2);
+    expect(metrics.fills).toEqual(["#1b4d3e", "#ffffff"]);
+    expect(metrics.warnings).toEqual([]);
+
+    const text = measureLogo(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 40"><rect width="10" height="10"/><text x="20" y="20">A</text><image href="a.png" width="10" height="10"/></svg>',
+      "text.svg",
+    );
+    expect(text.warnings.join(" ")).toContain("Text elements");
+    expect(text.warnings.join(" ")).toContain("raster image");
+  });
+
+  test("compares aspect-preserving silhouettes with calibratable thresholds and refuses clearance claims", () => {
+    const references = [
+      { file: "ring-copy.svg", source: RING_COPY_SVG },
+      { file: "wordmark.svg", source: WORDMARK_SVG },
+    ];
+    const close = compareLogos(RING_EVENODD_SVG, references, "ring.svg");
+    expect(close.legalClearance).toBe(false);
+    expect(close.verdict).toBe("TOO_CLOSE");
+    expect(close.nearest?.file).toBe("ring-copy.svg");
+    expect(close.nearest?.similarity).toBeGreaterThan(0.85);
+    expect(close.disclaimer).toContain("does not search trademarks or grant legal clearance");
+    expect(close.thresholds).toEqual({ reviewAt: 0.7, tooCloseAt: 0.85 });
+
+    const calibrated = compareLogos(RING_EVENODD_SVG, references, "ring.svg", { reviewAt: 0.95, tooCloseAt: 0.99 });
+    expect(calibrated.verdict).toBe("REVIEW");
+    expect(() => compareLogos(RING_EVENODD_SVG, references, "ring.svg", { reviewAt: 0.9, tooCloseAt: 0.8 })).toThrow(
+      "Invalid thresholds",
+    );
+
+    const distinct = compareLogos(WORDMARK_SVG, [{ file: "ring.svg", source: RING_EVENODD_SVG }], "wordmark.svg");
+    expect(distinct.verdict).toBe("DISTINCT");
+    expect(distinct.nearest?.similarity).toBeLessThan(0.7);
+
+    // A wide and a tall bar are both rectangles but preserve different aspects, so they stay distinct.
+    const wide =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="10" y="40" width="80" height="20" fill="#111111"/></svg>';
+    const tall =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="40" y="10" width="20" height="80" fill="#111111"/></svg>';
+    const aspect = compareLogos(wide, [{ file: "tall.svg", source: tall }], "wide.svg");
+    expect(aspect.nearest?.aspectDelta).toBeGreaterThan(1);
+    expect(aspect.verdict).toBe("DISTINCT");
+
+    const none = compareLogos(WORDMARK_SVG, [], "wordmark.svg");
+    expect(none.verdict).toBe("NO_REFERENCES");
+    expect(none.nearest).toBeNull();
+  });
+
+  test("renders a self-contained preview sheet and strips active content", () => {
+    const metrics = measureLogo(RING_EVENODD_SVG, "ring.svg");
+    const comparison = compareLogos(RING_EVENODD_SVG, [{ file: "copy.svg", source: RING_COPY_SVG }], "ring.svg");
+    const dirty =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" onload="alert(1)"><script>alert(1)</script><style>body{display:none}</style><foreignObject><div>x</div></foreignObject><path fill="#111111" fill-rule="evenodd" d="M50 12 A38 38 0 1 1 49.9 12 Z M50 32 A18 18 0 1 0 50.1 32 Z"/><a href="javascript:alert(1)"><rect width="1" height="1"/></a></svg>';
+    const html = renderPreviewSheet("Ring <Mark>", dirty, metrics, comparison);
+    expect(html).toContain("<!doctype html>");
+    expect(html).toContain("Ring &lt;Mark&gt;");
+    for (const required of [
+      "16px",
+      "32px",
+      "64px",
+      "128px",
+      "256px",
+      "Light background",
+      "Dark background",
+      "not legal clearance",
+      "NOT RUN",
+      "TOO_CLOSE",
+      "Nearest verdict:",
+      "1.5",
+    ]) {
+      expect({ required, present: html.includes(required) }).toEqual({ required, present: true });
+    }
+    expect(html).not.toContain("<script");
+    expect(html).not.toContain("onload");
+    expect(html).not.toContain("foreignObject");
+    expect(html).not.toContain("javascript:");
+    expect(html).not.toContain("body{display:none}");
+    expect(html).toContain("18.88:1");
+    expect(renderPreviewSheet("No refs", RING_EVENODD_SVG, metrics)).toContain("NOT RUN: pass one or more references");
+  });
+
+  test("logo-geometry CLI is deterministic, offline, and exits correctly on measure, compare, and sheet", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "muse-logo-"));
+    try {
+      const run = (args: string[]) => spawnSync("bun", [LOGO_SCRIPT_PATH, ...args], { encoding: "utf8" });
+      const candidate = path.join(dir, "ring.svg");
+      const copy = path.join(dir, "copy.svg");
+      const wordmark = path.join(dir, "wordmark.svg");
+      const sheetPath = path.join(dir, "preview.html");
+      fs.writeFileSync(candidate, RING_EVENODD_SVG, "utf8");
+      fs.writeFileSync(copy, RING_COPY_SVG, "utf8");
+      fs.writeFileSync(wordmark, WORDMARK_SVG, "utf8");
+
+      const measured = run(["measure", candidate, "--json"]);
+      expect(measured.status).toBe(0);
+      const metrics = JSON.parse(measured.stdout) as {
+        counterCount: number;
+        checks: Array<{ id: string; status: string }>;
+      };
+      expect(metrics.counterCount).toBe(1);
+      expect(metrics.checks.find((check) => check.id === "trademark-clearance")?.status).toBe("NOT RUN");
+
+      const markdown = run(["measure", candidate]);
+      expect(markdown.status).toBe(0);
+      expect(markdown.stdout).toContain("| Nearest-reference distance | NOT RUN |");
+      expect(markdown.stdout).not.toContain("undefined");
+
+      const failing = run(["measure", wordmark]);
+      expect(failing.status).toBe(1);
+      expect(failing.stdout).toContain("| Minimum ink span at 16px (geometry proxy) | FAIL |");
+
+      const copied = run(["compare", candidate, "--references", `${copy},${wordmark}`, "--json"]);
+      expect(copied.status).toBe(1);
+      const comparison = JSON.parse(copied.stdout) as { verdict: string; legalClearance: boolean };
+      expect(comparison.verdict).toBe("TOO_CLOSE");
+      expect(comparison.legalClearance).toBe(false);
+
+      const reviewed = run([
+        "compare",
+        candidate,
+        "--references",
+        copy,
+        "--review-at",
+        "0.95",
+        "--too-close-at",
+        "0.99",
+      ]);
+      expect(reviewed.status).toBe(0);
+      expect(reviewed.stdout).toContain("REVIEW (review at similarity ≥ 0.95, too close at ≥ 0.99)");
+
+      const sheet = run([
+        "sheet",
+        candidate,
+        "--out",
+        sheetPath,
+        "--name",
+        "Ring",
+        "--references",
+        `${copy},${wordmark}`,
+        "--review-at",
+        "0.7",
+        "--too-close-at",
+        "0.85",
+      ]);
+      expect(sheet.status).toBe(0);
+      expect(sheet.stdout).toContain("Wrote logo preview sheet");
+      expect(fs.readFileSync(sheetPath, "utf8")).toContain("Nearest verdict:");
+
+      expect(run(["measure"]).status).toBe(1);
+      expect(run(["measure", path.join(dir, "missing.svg")]).status).toBe(1);
+      expect(run(["compare", candidate]).status).toBe(1);
+      expect(run(["compare", candidate, "--references", copy, "--review-at", "2"]).status).toBe(1);
+      expect(run(["unknown", candidate]).status).toBe(1);
+
+      const source = fs.readFileSync(LOGO_SCRIPT_PATH, "utf8");
+      const imports = [...source.matchAll(/^import .* from "([^"]+)";$/gm)].map((match) => match[1]).sort();
+      expect(imports).toEqual(["node:fs", "node:path", "node:util"]);
+      for (const forbidden of [
+        "node:http",
+        "node:https",
+        "node:child_process",
+        "fetch(",
+        "Bun.spawn",
+        "spawnSync",
+        "execSync",
+        "execFile",
+        "XMLHttpRequest",
+        "WebSocket",
+      ]) {
+        expect(source).not.toContain(forbidden);
+      }
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("logo workflow is wired through the logo book, mode ref, skill, README, and branding without changing surface counts", () => {
+    const template = fs.readFileSync(LOGO_TEMPLATE_PATH, "utf8");
+    for (const required of [
+      "## 1. Intake",
+      "## 2. Reference trait analysis",
+      "## 3. Six distinct directions",
+      "Modified / traced (origin disclosed)",
+      "Geometric / constructed",
+      "Wordmark with character",
+      "## 4. Selection and usage rules",
+      "## 5. Package manifest",
+      "## 6. Geometry checks and receipts",
+      "## 7. Trademark search sheet",
+      "## 8. Honesty checklist",
+      "scripts/logo-geometry.ts",
+      "brand.json",
+      "Placement mockups",
+      "NOT RUN",
+      "legally cleared",
+    ]) {
+      expect({ required, present: template.includes(required) }).toEqual({ required, present: true });
+    }
+
+    const logoRef = fs.readFileSync(path.join(DESIGN_REFS, "logo.md"), "utf8");
+    expect(logoRef.split("\n").length).toBeLessThanOrEqual(151);
+    for (const required of [
+      "## Critical rules",
+      "## Intake",
+      "## Deliverable",
+      "## Procedure",
+      "## Mode-specific checks",
+      "## Routing",
+      "## Support refs",
+      "Six distinct directions",
+      "traced",
+      "logo-geometry.ts measure",
+      "logo-geometry.ts compare",
+      "logo-geometry.ts sheet",
+      "templates/logo-book.md",
+      "brand.json",
+      "trademark search sheet",
+      "never call a logo legally cleared",
+      "16px",
+      "one-colour/mono",
+      "clear space",
+      "minimum sizes",
+      "misuse list",
+      "font licences",
+      "placement mockups",
+    ]) {
+      expect({ required, present: logoRef.includes(required) }).toEqual({ required, present: true });
+    }
+
+    const skill = fs.readFileSync(SKILL_PATH, "utf8");
+    expect(skill).toContain("version: 2.7.0");
+    for (const required of [
+      "### Logo geometry checks and preview sheets (`logo-geometry.ts`)",
+      "templates/logo-book.md",
+      "scripts/logo-geometry.ts",
+      "--review-at",
+      "--too-close-at",
+      "never call a logo legally cleared",
+      "six distinct directions",
+    ]) {
+      expect({ required, present: skill.includes(required) }).toEqual({ required, present: true });
+    }
+    expect(modeRows(skill)).toHaveLength(18);
+    expect(getSkills()).toHaveLength(46);
+    const description = getSkills().find((entry) => entry.name === "muse-design")?.description ?? "";
+    expect(description.length).toBeLessThanOrEqual(1024);
+
+    const readme = fs.readFileSync(path.join(DESIGN_DIR, "README.md"), "utf8");
+    for (const required of [
+      "## Logo geometry checks and preview sheets",
+      "scripts/logo-geometry.ts",
+      "templates/logo-book.md",
+      "Never call a logo legally cleared",
+    ]) {
+      expect({ required, present: readme.includes(required) }).toEqual({ required, present: true });
+    }
+
+    const branding = fs.readFileSync(path.join(DESIGN_REFS, "branding.md"), "utf8");
+    expect(branding).toContain("templates/logo-book.md");
+    expect(branding).toContain("scripts/logo-geometry.ts");
+    expect(branding).toContain("never call a logo legally cleared");
+    expect(branding.split("\n").length).toBeLessThanOrEqual(151);
+
+    expect(auditDesignCoverage().ok).toBe(true);
+    expect(auditDesignCoverage().total).toBe(375);
+    expect(supportReferencesFor("muse-design")).toHaveLength(6);
   });
 });
