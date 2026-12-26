@@ -2952,11 +2952,11 @@ describe("muse-design upgrade — logo geometry checks and preview sheets", () =
     expect(none.nearest).toBeNull();
   });
 
-  test("renders a self-contained preview sheet and strips active content", () => {
+  test("renders a self-contained preview sheet and sandboxes active content", () => {
     const metrics = measureLogo(RING_EVENODD_SVG, "ring.svg");
     const comparison = compareLogos(RING_EVENODD_SVG, [{ file: "copy.svg", source: RING_COPY_SVG }], "ring.svg");
     const dirty =
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" onload="alert(1)"><script>alert(1)</script><style>body{display:none}</style><foreignObject><div>x</div></foreignObject><path fill="#111111" fill-rule="evenodd" d="M50 12 A38 38 0 1 1 49.9 12 Z M50 32 A18 18 0 1 0 50.1 32 Z"/><a href="javascript:alert(1)"><rect width="1" height="1"/></a></svg>';
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" onload="alert(1)"><script>alert(1)</script ><style>body{display:none}</style ><foreignObject><div>x</div></foreignObject ><path fill="#111111" fill-rule="evenodd" d="M50 12 A38 38 0 1 1 49.9 12 Z M50 32 A18 18 0 1 0 50.1 32 Z"/><image href="https://attacker.invalid/pixel" width="1" height="1"/><a href="javascript:alert(1)"><rect width="1" height="1" onclick="alert(2)"/></a></svg>';
     const html = renderPreviewSheet("Ring <Mark>", dirty, metrics, comparison);
     expect(html).toContain("<!doctype html>");
     expect(html).toContain("Ring &lt;Mark&gt;");
@@ -2976,13 +2976,33 @@ describe("muse-design upgrade — logo geometry checks and preview sheets", () =
     ]) {
       expect({ required, present: html.includes(required) }).toEqual({ required, present: true });
     }
-    expect(html).not.toContain("<script");
-    expect(html).not.toContain("onload");
-    expect(html).not.toContain("foreignObject");
+    expect(html).toContain("Content-Security-Policy");
+    expect(html).toContain("default-src 'none'; style-src 'unsafe-inline'; img-src data:");
+    expect(html).not.toMatch(/<script\b/i);
+    expect(html).not.toMatch(/\son[a-z]+\s*=/i);
+    expect(html).not.toMatch(/<foreignObject\b/i);
     expect(html).not.toContain("javascript:");
     expect(html).not.toContain("body{display:none}");
+    expect(html).not.toMatch(/<svg\b/i);
+    expect(html).toContain(".mark img");
+    const previews = [...html.matchAll(/<img\b[^>]*\ssrc="data:image\/svg\+xml;base64,([^"]+)"/gi)];
+    expect(previews).toHaveLength(9);
+    for (const [, encoded] of previews) {
+      const decoded = Buffer.from(encoded, "base64").toString("utf8");
+      expect(decoded).toContain("<path");
+      expect(decoded).not.toMatch(/<script\b/i);
+      expect(decoded).not.toMatch(/<style\b/i);
+      expect(decoded).not.toMatch(/<foreignObject\b/i);
+      expect(decoded).not.toMatch(/\son[a-z]+\s*=/i);
+      expect(decoded).not.toContain("javascript:");
+      expect(decoded).not.toContain("https://attacker.invalid");
+    }
     expect(html).toContain("18.88:1");
-    expect(renderPreviewSheet("No refs", RING_EVENODD_SVG, metrics)).toContain("NOT RUN: pass one or more references");
+    const clean = renderPreviewSheet("Ring", RING_EVENODD_SVG, metrics);
+    expect(clean).toContain("NOT RUN: pass one or more references");
+    const cleanPreviews = [...clean.matchAll(/<img\b[^>]*\ssrc="data:image\/svg\+xml;base64,([^"]+)"/gi)];
+    expect(cleanPreviews).toHaveLength(9);
+    expect(Buffer.from(cleanPreviews[0][1], "base64").toString("utf8")).toContain('fill-rule="evenodd"');
   });
 
   test("logo-geometry CLI is deterministic, offline, and exits correctly on measure, compare, and sheet", () => {
