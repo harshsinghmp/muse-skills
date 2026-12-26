@@ -355,6 +355,8 @@ Measured 2026-12-03. The **tuned** set is where the router's vocabulary exists; 
 
 A skill change is a cascade: a mode file feeds `skills.json`, the dispatch directory, mode signals, three routing artifacts, five discovery surfaces and the README. Run the ordered cascade rather than remembering it — `scripts/change-skill.ts` (`bun run change:skill --type new-mode|new-skill|edit-mode|edit-skill|rename-mode`) regenerates in dependency order and stops at the first failure. The reasoning, the manual remainder, and which shipped skill does each step are in [`docs/SKILL-CHANGE-PLAYBOOK.md`](docs/SKILL-CHANGE-PLAYBOOK.md).
 
+Design changes additionally run the P0/P1 coverage audit through `scripts/audit-design-coverage.ts` (`bun run check:design:coverage`), which checks the `tests/fixtures/muse-design-coverage-matrix.json` mapping recorded in [`docs/muse-design-coverage-signoff.md`](docs/muse-design-coverage-signoff.md).
+
 ### Keeping the labels honest
 
 Routing accuracy cannot exceed label accuracy. `bun run arbitrate:labels` (`scripts/arbitrate-labels.ts`, `--routes <file>`) compares a blind agent's routes against the fixtures and lists every disagreement, split into **department** and **mode** disagreements. Two independent readings settle each one: agreement becomes the label, disagreement marks it `contested`, and a contested label may not judge a router change.
