@@ -180,6 +180,18 @@ bun skills/agency-delivery/muse-design/scripts/rendered-motion.ts check .agents/
 bun skills/agency-delivery/muse-design/scripts/rendered-motion.ts check .agents/motion/home-report.json --json --strict
 ```
 
+## Audit evidence, tell-scan, and kept reports
+
+`audit` keeps append-only evidence reports with `templates/audit-report.md` at `.agents/audits/<artifact>-audit.md`: first-line ship verdict, baseline/probe receipts, weighted scorecard (25/20/20/15/10/10), automatic-rejection gate, six-field findings with severity (blocking/should-fix/note), status and evidence labels, protected `Keep` items with evidence, dismissed items with approval sentence, and explicit `NOT RUN`/`Blocked` boundaries — never overwrite or delete an earlier report. The offline `scripts/tell-scan.ts` heuristically flags observable text tells (`SLOP-01..07`: gradient-clipped text, placeholder/draft copy, filler vocabulary, glass/mesh blur, blanket transitions, `100vh` locks, repeated pill radii) and emits `Inferred` six-field findings for a named human to confirm or waive; it never renders a page, measures contrast, inspects screenshots, or replaces human review or rendered checks.
+
+```bash
+# Scan a source file or directory for observable tells
+bun skills/agency-delivery/muse-design/scripts/tell-scan.ts check path/to/src --out tell-receipt.md
+
+# Machine-readable result; --strict also fails on REVIEW or NOT RUN
+bun skills/agency-delivery/muse-design/scripts/tell-scan.ts check path/to/src --json --strict
+```
+
 ## How it works
 
 1. **Intake** — the department gate in SKILL.md Quick Reference.

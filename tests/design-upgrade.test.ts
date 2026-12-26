@@ -62,6 +62,13 @@ import {
   MOTION_MIN_SECONDS,
   renderStoryTimingMarkdown,
 } from "../skills/agency-delivery/muse-design/scripts/story-timing";
+import {
+  checkTellScan,
+  renderTellScanMarkdown,
+  scanTellText,
+  TELL_RULE_IDS,
+  TELL_RULES,
+} from "../skills/agency-delivery/muse-design/scripts/tell-scan";
 import { triagePrompt } from "../skills/context-orchestration/muse-secretary/scripts/secretary";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -69,6 +76,8 @@ const DESIGN_DIR = path.join(REPO_ROOT, "skills/agency-delivery/muse-design");
 const DESIGN_REFS = path.join(DESIGN_DIR, "references");
 const DESIGN_TEMPLATES = path.join(DESIGN_DIR, "templates");
 const SKILL_PATH = path.join(DESIGN_DIR, "SKILL.md");
+const TELL_SCAN_SCRIPT_PATH = path.join(DESIGN_DIR, "scripts/tell-scan.ts");
+const AUDIT_REPORT_TEMPLATE_PATH = path.join(DESIGN_TEMPLATES, "audit-report.md");
 
 const ROUTED_MODES = [
   "3d",
@@ -1532,7 +1541,7 @@ describe("muse-design upgrade — persistent design contract and offline validat
       expect(content).toContain("scripts/design-contract.ts");
       expect(content).toContain("escapeHatch");
     }
-    expect(skill).toContain("version: 2.10.0");
+    expect(skill).toContain("version: 2.11.0");
     expect(modeRows(skill)).toHaveLength(18);
     expect(getSkills()).toHaveLength(46);
     expect(getSkills().find((entry) => entry.name === "muse-design")?.description).toContain(
@@ -1922,7 +1931,7 @@ describe("muse-design upgrade — read-only source extraction into the design co
     }
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
     const readme = fs.readFileSync(path.join(DESIGN_DIR, "README.md"), "utf8");
-    expect(skill).toContain("version: 2.10.0");
+    expect(skill).toContain("version: 2.11.0");
     expect(skill).toContain("scripts/source-extract.ts");
     expect(skill).toContain("fixed-canvas");
     expect(readme).toContain("scripts/source-extract.ts");
@@ -2247,7 +2256,7 @@ describe("muse-design upgrade — prompt craft and generated-output curation", (
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.10.0");
+    expect(skill).toContain("version: 2.11.0");
     for (const required of [
       "### Prompt craft and generated-output curation (`prompt-craft.ts`)",
       "templates/prompt-library.md",
@@ -2577,7 +2586,7 @@ describe("muse-design upgrade — logo geometry checks and preview sheets", () =
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.10.0");
+    expect(skill).toContain("version: 2.11.0");
     for (const required of [
       "### Logo geometry checks and preview sheets (`logo-geometry.ts`)",
       "templates/logo-book.md",
@@ -3146,7 +3155,7 @@ describe("muse-design upgrade — slide plans, motion timing, and presentation f
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.10.0");
+    expect(skill).toContain("version: 2.11.0");
     for (const required of [
       "### Slide plans and motion timing (`slides`, `story`)",
       "templates/deck-plan.md",
@@ -3628,7 +3637,7 @@ describe("muse-design upgrade — image and video generation rules and media bri
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.10.0");
+    expect(skill).toContain("version: 2.11.0");
     for (const required of [
       "### Image and video generation rules (`media-generation.md`, `media-brief.ts`)",
       "templates/media-generation.md",
@@ -4216,7 +4225,7 @@ describe("muse-design upgrade — scroll motion rules and rendered-motion checks
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.10.0");
+    expect(skill).toContain("version: 2.11.0");
     for (const required of [
       "### Scroll motion rules and rendered-motion checks (`scroll-motion.md`, `rendered-motion.ts`)",
       "templates/scroll-motion.md",
@@ -4251,5 +4260,267 @@ describe("muse-design upgrade — scroll motion rules and rendered-motion checks
     expect(auditDesignCoverage().ok).toBe(true);
     expect(supportReferencesFor("muse-design")).toHaveLength(6);
     expect(RENDERED_MOTION_CHECK_KEYS).toHaveLength(12);
+  });
+});
+
+describe("muse-design upgrade — audit evidence, tell-scan, and kept reports", () => {
+  test("tell-scan detects all seven text tells with six-field Inferred findings and honest boundaries", () => {
+    expect(TELL_RULE_IDS).toEqual(["SLOP-01", "SLOP-02", "SLOP-03", "SLOP-04", "SLOP-05", "SLOP-06", "SLOP-07"]);
+    expect(TELL_RULES).toHaveLength(7);
+
+    const samples: Array<{ source: string; expected: string }> = [
+      { source: ".hero { background-clip: text; }", expected: "SLOP-01" },
+      { source: "Lorem ipsum dolor sit amet", expected: "SLOP-02" },
+      { source: '.tagline { content: "seamless"; }', expected: "SLOP-03" },
+      { source: ".card { backdrop-filter: blur(12px); }", expected: "SLOP-04" },
+      { source: ".btn { transition: all 0.2s ease; }", expected: "SLOP-05" },
+      { source: ".hero { min-height: 100vh; }", expected: "SLOP-06" },
+      {
+        source: [
+          ".a { border-radius: 999px; }",
+          ".b { border-radius: 999px; }",
+          ".c { border-radius: 999px; }",
+          ".d { border-radius: 999px; }",
+          ".e { border-radius: 999px; }",
+        ].join("\n"),
+        expected: "SLOP-07",
+      },
+    ];
+    for (const sample of samples) {
+      const findings = scanTellText("sample.css", sample.source);
+      const finding = findings.find((entry) => entry.code === sample.expected);
+      expect({ expected: sample.expected, found: Boolean(finding) }).toEqual({
+        expected: sample.expected,
+        found: true,
+      });
+      if (!finding) continue;
+      expect(finding.status).toBe("FAIL");
+      expect(finding.evidenceLabel).toBe("Inferred");
+      expect(finding.location).toBe(`sample.css:${finding.line}`);
+      for (const field of [
+        finding.observedIssue,
+        finding.evidence,
+        finding.userImpact,
+        finding.recommendedCorrection,
+        finding.verificationMethod,
+      ]) {
+        expect(field.trim().length).toBeGreaterThan(0);
+      }
+    }
+
+    expect(scanTellText("clean.css", ".card { color: #111; padding: 16px; }")).toEqual([]);
+    expect(
+      scanTellText("clean.css", ".hero { min-height: 100dvh; height: 100vh; }").some((f) => f.code === "SLOP-06"),
+    ).toBe(false);
+    const fourPills =
+      ".a{border-radius:999px}\n.b{border-radius:999px}\n.c{border-radius:999px}\n.d{border-radius:999px}";
+    expect(scanTellText("pills.css", fourPills).some((f) => f.code === "SLOP-07")).toBe(false);
+
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "muse-tell-scan-"));
+    try {
+      fs.writeFileSync(path.join(dir, "page.css"), ".hero { background-clip: text; }", "utf8");
+      fs.mkdirSync(path.join(dir, "node_modules"));
+      fs.writeFileSync(path.join(dir, "node_modules", "slop.css"), "Lorem ipsum dolor sit amet", "utf8");
+
+      const review = checkTellScan(dir);
+      expect(review.filesScanned).toEqual(["page.css"]);
+      expect(review.rulesChecked).toBe(7);
+      expect(review.verdict).toBe("REVIEW");
+      expect(review.findings).toHaveLength(1);
+      expect(review.findings[0]?.evidenceLabel).toBe("Inferred");
+      expect(review.checks.find((check) => check.id === "rule:SLOP-01")?.status).toBe("FAIL");
+      expect(review.checks.find((check) => check.id === "rendered-evidence")?.status).toBe("NOT RUN");
+      expect(review.checks.find((check) => check.id === "human-review")?.status).toBe("NOT RUN");
+      expect(review.checks.find((check) => check.id === "tool-boundary")?.status).toBe("NOT RUN");
+      expect(review.warnings.join(" ")).toContain("Medium tell finding");
+      const markdown = renderTellScanMarkdown(review);
+      expect(markdown).toContain("# Tell scan");
+      expect(markdown).toContain("Findings (six fields; evidence label: Inferred)");
+      expect(markdown).toContain("Tool boundary (NOT RUN)");
+
+      fs.writeFileSync(path.join(dir, "page.css"), "We will add this soon — [insert copy]", "utf8");
+      const fail = checkTellScan(path.join(dir, "page.css"));
+      expect(fail.verdict).toBe("FAIL");
+      expect(fail.findings[0]?.severity).toBe("High");
+
+      fs.writeFileSync(path.join(dir, "page.css"), ".card { color: #111; }", "utf8");
+      const pass = checkTellScan(path.join(dir, "page.css"));
+      expect(pass.verdict).toBe("PASS");
+      expect(pass.warnings.join(" ")).toContain("does not prove visual quality");
+
+      fs.mkdirSync(path.join(dir, "empty"));
+      expect(() => checkTellScan(path.join(dir, "empty"))).toThrow("No supported files");
+      fs.writeFileSync(path.join(dir, "image.png"), "binary", "utf8");
+      expect(() => checkTellScan(path.join(dir, "image.png"))).toThrow("Unsupported file extension");
+      expect(() => checkTellScan(path.join(dir, "missing.css"))).toThrow("Cannot read tell-scan input");
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("tell-scan CLI validates offline, supports --json/--strict/--out, and exits cleanly on errors", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "muse-tell-cli-"));
+    try {
+      const run = (args: string[]) => spawnSync("bun", [TELL_SCAN_SCRIPT_PATH, ...args], { encoding: "utf8" });
+      const reviewPath = path.join(dir, "review.css");
+      const failPath = path.join(dir, "fail.css");
+      const passPath = path.join(dir, "pass.css");
+      const receiptPath = path.join(dir, "receipt.md");
+      fs.writeFileSync(reviewPath, ".hero { background-clip: text; }", "utf8");
+      fs.writeFileSync(failPath, "Lorem ipsum dolor sit amet", "utf8");
+      fs.writeFileSync(passPath, ".card { color: #111; }", "utf8");
+
+      const help = run(["--help"]);
+      expect(help.status).toBe(0);
+      expect(help.stdout).toContain("tell-scan.ts check");
+
+      const markdown = run(["check", reviewPath, "--out", receiptPath]);
+      expect(markdown.status).toBe(0);
+      expect(fs.readFileSync(receiptPath, "utf8")).toContain("# Tell scan —");
+
+      const json = run(["check", reviewPath, "--json"]);
+      expect(json.status).toBe(0);
+      const parsed = JSON.parse(json.stdout) as {
+        verdict: string;
+        filesScanned: string[];
+        checks: Array<{ id: string; status: string }>;
+      };
+      expect(parsed.verdict).toBe("REVIEW");
+      expect(parsed.filesScanned).toHaveLength(1);
+      expect(parsed.checks.find((check) => check.id === "tool-boundary")?.status).toBe("NOT RUN");
+
+      const strict = run(["check", reviewPath, "--strict"]);
+      expect(strict.status).toBe(1);
+      expect(strict.stdout).toContain("Verdict: REVIEW");
+
+      const strictPass = run(["check", passPath, "--strict"]);
+      expect(strictPass.status).toBe(1);
+      expect(strictPass.stdout).toContain("Verdict: PASS");
+
+      const failed = run(["check", failPath]);
+      expect(failed.status).toBe(1);
+      expect(failed.stdout).toContain("Verdict: FAIL");
+
+      expect(run(["check", path.join(dir, "missing.css")]).status).toBe(1);
+      expect(run(["check"]).status).toBe(1);
+      expect(run(["unknown", passPath]).status).toBe(1);
+
+      const source = fs.readFileSync(TELL_SCAN_SCRIPT_PATH, "utf8");
+      const imports = [...source.matchAll(/^import .* from "([^"]+)";$/gm)].map((match) => match[1]).sort();
+      expect(imports).toEqual(["node:fs", "node:path", "node:util"]);
+      for (const forbidden of [
+        "node:http",
+        "node:https",
+        "node:child_process",
+        "fetch(",
+        "Bun.spawn",
+        "spawnSync",
+        "execSync",
+        "execFile",
+        "XMLHttpRequest",
+        "WebSocket",
+        "playwright",
+        "puppeteer",
+      ]) {
+        expect(source).not.toContain(forbidden);
+      }
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("audit report template, tell-scan, and kept-report rules are wired without changing surface counts", () => {
+    const template = fs.readFileSync(AUDIT_REPORT_TEMPLATE_PATH, "utf8");
+    expect(headings(AUDIT_REPORT_TEMPLATE_PATH)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    for (const required of [
+      ".agents/audits/<artifact>-audit.md",
+      "never overwrite or delete",
+      "previous report",
+      "Ready to ship: yes/no",
+      "tell-scan",
+      "scripts/tell-scan.ts check",
+      "six required fields each",
+      "Critical / High / Medium / Low",
+      "PASS / FAIL / NOT RUN / N/A",
+      "Verified / Not tested / Inferred / Blocked",
+      "90–100 Approved",
+      "Keep",
+      "NOT RUN",
+      "never `.memory/**`",
+    ]) {
+      expect({ required, present: template.includes(required) }).toEqual({ required, present: true });
+    }
+
+    const audit = fs.readFileSync(path.join(DESIGN_REFS, "audit.md"), "utf8");
+    expect(lineCount(path.join(DESIGN_REFS, "audit.md"))).toBeLessThanOrEqual(150);
+    for (const required of [
+      "templates/audit-report.md",
+      "scripts/tell-scan.ts",
+      ".agents/audits/",
+      "never overwrite or delete",
+      "SLOP-01..07",
+      "Critical/High = blocking",
+      "should-fix",
+      "Inferred",
+      "Keep",
+    ]) {
+      expect({ required, present: audit.includes(required) }).toEqual({ required, present: true });
+    }
+
+    const foundations = fs.readFileSync(path.join(DESIGN_REFS, "visual-foundations.md"), "utf8");
+    expect(lineCount(path.join(DESIGN_REFS, "visual-foundations.md"))).toBeLessThanOrEqual(120);
+    expect(foundations).toContain("scripts/tell-scan.ts");
+
+    const checklist = fs.readFileSync(path.join(DESIGN_TEMPLATES, "responsive-qa-checklist.md"), "utf8");
+    for (const required of ["audit-report.md", "tell-scan.ts", ".agents/audits/", "Kept report", "Inferred"]) {
+      expect({ required, present: checklist.includes(required) }).toEqual({ required, present: true });
+    }
+
+    const critique = fs.readFileSync(path.join(DESIGN_TEMPLATES, "design-critique.md"), "utf8");
+    for (const required of ["templates/audit-report.md", ".agents/audits/"]) {
+      expect({ required, present: critique.includes(required) }).toEqual({ required, present: true });
+    }
+
+    const skill = fs.readFileSync(SKILL_PATH, "utf8");
+    expect(skill).toContain("version: 2.11.0");
+    for (const required of [
+      "### Audit evidence, tell-scan, and kept reports (`audit-report.md`, `tell-scan.ts`)",
+      "templates/audit-report.md",
+      "scripts/tell-scan.ts check",
+      ".agents/audits/",
+      "append-only",
+      "never overwrite/delete",
+      "SLOP-01..07",
+      "Keep",
+      "NOT RUN",
+    ]) {
+      expect({ required, present: skill.includes(required) }).toEqual({ required, present: true });
+    }
+    expect(modeRows(skill)).toHaveLength(18);
+    expect(getSkills()).toHaveLength(46);
+    const description = getSkills().find((entry) => entry.name === "muse-design")?.description ?? "";
+    expect(description.length).toBeLessThanOrEqual(1024);
+    expect(description).toContain("tell-scan");
+    expect(description).toContain("kept audit reports");
+
+    const readme = fs.readFileSync(path.join(DESIGN_DIR, "README.md"), "utf8");
+    for (const required of [
+      "## Audit evidence, tell-scan, and kept reports",
+      "templates/audit-report.md",
+      "scripts/tell-scan.ts",
+      ".agents/audits/<artifact>-audit.md",
+      "append-only",
+      "never renders a page, measures contrast, inspects screenshots, or replaces human review or rendered checks",
+      "SLOP-01..07",
+      "Keep",
+    ]) {
+      expect({ required, present: readme.includes(required) }).toEqual({ required, present: true });
+    }
+
+    const changelog = fs.readFileSync(path.join(REPO_ROOT, "CHANGELOG.md"), "utf8");
+    expect(changelog).toContain("Audit evidence, tell-scan, and kept reports for `muse-design`");
+
+    expect(auditDesignCoverage().ok).toBe(true);
+    expect(supportReferencesFor("muse-design")).toHaveLength(6);
   });
 });

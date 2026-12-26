@@ -1,10 +1,10 @@
 ---
 name: muse-design
 aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "branding", "wireframe", "logo-design", "brandkit", "banner-creator", "uikit", "visual-storyteller", "storyboarding", "canvas", "canvas-relay", "extract-design", "design-tokens", "layout-tree", "design"]
-description: "Full website design department: evidence-guided visual and product design from a brief, idea, or reference — UI design, UX flows, in-product UX writing, dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, canvas previews, and 3D web scenes — routed through eighteen modes, with decision adoption, design authority precedence, validated-thesis gates, project taste controls, persistent design-contract validation, read-only source extraction, prompt craft, and generated-output curation. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, wireframe or mock up, design a logo or identity, build social templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, preview components, integrate 3D assets, craft prompts or curate AI output, or extract a design system from a screenshot, URL, or design file. Not for refactoring existing UI (refactor-ui) or animation (animate)."
+description: "Full website design department: evidence-guided design from a brief or reference — UI design, UX flows, in-product UX writing, dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, canvas previews, and 3D web scenes — eighteen modes with decision adoption, design authority, taste controls, validated theses, persistent design-contract validation, read-only source extraction, prompt craft, generated-output curation, tell-scan, and kept audit reports. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, wireframe or mock up, design a logo or identity, build social templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, preview components, integrate 3D assets, run a design audit or tell scan, craft prompts or curate AI output, or extract a design system from a screenshot, URL, or design file. Not for refactoring existing UI (refactor-ui) or animation (animate)."
 argument-hint: "[ui|ux|wireframe|logo|branding|socials|graphics|prototype|uikit|story|canvas|3d|audit|brand-immersion|slides|scope|ux-writing|dashboard]"
 user-invocable: true
-version: 2.10.0
+version: 2.11.0
 author: Harsh Singh
 license: Apache-2.0
 platforms: [macos, linux, windows]
@@ -15,14 +15,14 @@ metadata:
   aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "branding", "wireframe", "logo-design", "brandkit", "banner-creator", "uikit", "visual-storyteller", "storyboarding", "3d-design", "canvas", "canvas-relay", "extract-design", "design-tokens", "layout-tree", "design"]
   suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
   hermes:
-    tags: ["design", "ui", "ux", "wireframe", "logo", "branding", "brand-identity", "social-media-design", "graphics", "visual-design", "design-tokens", "typography", "color", "layout", "brandkit", "banner-creator", "uikit", "visual-storytelling", "storyboard", "narrative-arc", "data-storytelling", "3d", "interactive-3d", "webgl", "brand-immersion", "favicon", "canvas", "canvas-relay", "ux-writing", "dashboard", "prompt-craft", "prompt-library", "ai-curation", "logo-geometry", "logo-book", "deck-plan", "motion-storyboard", "story-timing", "media-generation", "media-brief", "scroll-motion", "rendered-motion"]
+    tags: ["design", "ui", "ux", "wireframe", "logo", "branding", "brand-identity", "social-media-design", "graphics", "visual-design", "design-tokens", "typography", "color", "layout", "brandkit", "banner-creator", "uikit", "visual-storytelling", "storyboard", "narrative-arc", "data-storytelling", "3d", "interactive-3d", "webgl", "brand-immersion", "favicon", "canvas", "canvas-relay", "ux-writing", "dashboard", "prompt-craft", "prompt-library", "ai-curation", "logo-geometry", "logo-book", "deck-plan", "motion-storyboard", "story-timing", "media-generation", "media-brief", "scroll-motion", "rendered-motion", "audit-report", "tell-scan", "kept-reports"]
     related_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
     suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"]
   openclaw:
     category: agency-delivery
     suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
-    primary_triggers: ["design a website", "design a landing page", "create a wireframe", "design a logo", "build a brand identity", "social media templates", "design our dashboard", "write UX copy", "error messages", "graphic design", "ui kit", "brandkit", "banner creator", "visual storytelling", "storyboard", "3d scene", "interactive 3d", "brand immersion", "adaptive favicon", "brand assets audit", "design canvas", "canvas relay", "live component preview", "prompt craft", "prompt library", "curate AI design output", "logo geometry", "logo preview sheet", "logo book", "slide plan", "deck preflight", "motion storyboard", "story timing", "image generation rules", "video generation rules", "media brief", "scroll motion", "rendered motion checks"]
+    primary_triggers: ["design a website", "design a landing page", "create a wireframe", "design a logo", "build a brand identity", "social media templates", "design our dashboard", "write UX copy", "error messages", "graphic design", "ui kit", "brandkit", "banner creator", "visual storytelling", "storyboard", "3d scene", "interactive 3d", "brand immersion", "adaptive favicon", "brand assets audit", "design canvas", "canvas relay", "live component preview", "prompt craft", "prompt library", "curate AI design output", "logo geometry", "logo preview sheet", "logo book", "slide plan", "deck preflight", "motion storyboard", "story timing", "image generation rules", "video generation rules", "media brief", "scroll motion", "rendered motion checks", "design audit report", "tell scan", "kept audit reports"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
@@ -55,7 +55,7 @@ only the matched reference:
 | **story** | "visual storytelling", "visual narrative", "storyboard", "data storytelling", "infographic narrative", "emotional journey" | Visual narrative design: story arcs (setup → conflict → resolution), video storyboards, infographics/data storytelling, emotional journeys, cross-platform visual adaptations | [references/story.md](references/story.md) |
 | **canvas** | "design canvas", "canvas relay", "live component preview", "component preview pipe", "oklch visualizer", "mermaid export", "visual sandbox" | Dynamic visual artifact streaming, live component preview pipe (1440×900 desktop reference / 390 mobile / optional 1024 tablet; 1280 compact test), OKLCH palette contrast visualizer, and interactive Mermaid graph exporter | [references/canvas.md](references/canvas.md) |
 | **3d** | "3d scene", "interactive 3d", "webgl", "3d asset optimization" | Interactive 3D web scenes, real-time embeds, render setups, and glTF optimization with web-performance fallbacks | [references/3d.md](references/3d.md) |
-| **audit** | "design audit", "design QA", "audit this screen", "contrast check", "design handoff review", "check accessibility" | Strict 2027 critic: weighted scorecard (visual 25, responsive 20, accessibility 20, performance 15, interaction 10, QA 10), evidence labels, auto-reject, severity-routed fixes across required views | [references/audit.md](references/audit.md) |
+| **audit** | "design audit", "design QA", "audit this screen", "contrast check", "design handoff review", "check accessibility" | Strict 2027 critic: weighted scorecard (visual 25, responsive 20, accessibility 20, performance 15, interaction 10, QA 10), evidence labels, tell-scan, kept append-only audit reports, auto-reject, severity-routed fixes across required views | [references/audit.md](references/audit.md) |
 | **brand-immersion** | "brand-immersion", "brand immersion", "adaptive favicon", "brand assets audit", "selection color", "focus ring" | Brand immersion and adaptive asset standard with evidence-backed audit | [references/brand-immersion.md](references/brand-immersion.md) |
 | **slides** | "slides", "pitch deck", "presentation" | Presentation decks, slide layouts, and narrative pitch structures | [references/slides.md](references/slides.md) |
 | **scope** | "extract the design system", "deconstruct this layout", "recreate this design", "screenshot to tokens", "document this design", "copy this navbar" | Reverse-engineer the design system read-only: analysis, capture, tokens, layout tree, design.md, element copy, audit | [references/scope.md](references/scope.md) |
@@ -87,13 +87,14 @@ applies in any mode, load `references/decision-adoption.md` §1 and use
 Templates: `templates/state-matrix.md`, `templates/component-doc.md`,
 `templates/handoff-packet.md`, `templates/decision-brief.md`,
 `templates/responsive-qa-checklist.md`, `templates/design-critique.md`,
-`templates/change-report.md`, `templates/prompt-library.md`,
-`templates/scroll-motion.md`, and `templates/design-contract.json` are output
-scaffolds used by the modes that link them (and `templates/decision-brief.md`
-also applies to any Deliverable ladder decision check;
-`templates/prompt-library.md` applies to any AI-assisted design, copy, or
-research work; `templates/scroll-motion.md` applies to any web motion/scroll
-design or review). The design contract is the persistent system of record for
+`templates/audit-report.md`, `templates/change-report.md`,
+`templates/prompt-library.md`, `templates/scroll-motion.md`, and
+`templates/design-contract.json` are output scaffolds used by the modes that
+link them (and `templates/audit-report.md` applies to any kept `audit` report or
+strict QA review; `templates/decision-brief.md` applies to any Deliverable
+ladder decision check; `templates/prompt-library.md` applies to any AI-assisted
+design, copy, or research work; `templates/scroll-motion.md` applies to any web
+motion/scroll design or review). The design contract is the persistent system of record for
 tokens, rationale, canonical sections, contrast pairs, and component bindings.
 `templates/saas.md` and `templates/developer.md` are adaptable layout starter
 skeletons — starting hypotheses, not mandatory formulas.
@@ -397,6 +398,36 @@ and no support reference.
 |:---|:---|:---|
 | `bun scripts/rendered-motion.ts check <report.json> [--json] [--strict] [--out <file>]` | Validate motion entries, metrics, rendered scroll/motion checks, receipts, and reasons | Markdown/JSON receipt; exit 1 on `FAIL` (and on `NOT RUN` with `--strict`) |
 
+### Audit evidence, tell-scan, and kept reports (`audit-report.md`, `tell-scan.ts`)
+
+`audit` keeps an append-only evidence report and separates heuristic text tells
+from verified rendered evidence; adds no routed mode and no support reference.
+
+- **Kept report (`templates/audit-report.md`):** store every audit at
+  `.agents/audits/<artifact>-audit.md`; append a dated section and link the
+  previous report — never overwrite/delete history or touch `.memory/**`. The
+  report keeps scope/independence, first-line `Ready to ship: yes/no` verdict,
+  baseline/probe receipts, tell-scan receipt, weighted scorecard (25/20/20/15/
+  10/10), automatic-rejection gate, six-field findings with severity (Critical/
+  High blocking, Medium should-fix, Low note) and status/label, dismissed items
+  with approval sentence, protected `Keep` items with evidence, unrun/blocked
+  checks, and remediation/re-test routing. Audit remains read-only on source,
+  tokens, and baselines; writing the kept report is the only write.
+- **Offline tell-scan (`scripts/tell-scan.ts check`):** scans a source file or
+  directory for observable text tells — gradient-clipped text (`SLOP-01`),
+  placeholder/draft copy (`SLOP-02`), filler/hype vocabulary (`SLOP-03`),
+  generic glass/mesh decoration (`SLOP-04`), blanket `transition: all`
+  (`SLOP-05`), `100vh` locks without `dvh`/`svh`/`lvh` (`SLOP-06`), and repeated
+  pill radii at 5+ occurrences (`SLOP-07`). Findings emit six fields, exit 1 on
+  High-severity `FAIL`, and carry only the `Inferred` label. A named human must
+  confirm or waive deliberate patterns with the quoted approval sentence; a
+  `PASS`/`REVIEW` never proves visual quality, contrast, accessibility, or truth,
+  and rendered/human checks always stay `NOT RUN` in tool output.
+
+| Command | Action | Output / Target |
+|:---|:---|:---|
+| `bun scripts/tell-scan.ts check <file-or-dir> [--json] [--strict] [--out <file>]` | Heuristic scan for `SLOP-01..07` text tells; emits checks, six-field `Inferred` findings, confirmation/waiver note, and explicit `NOT RUN` rendered/human/tool boundaries | Markdown/JSON report; exit 1 on High-severity `FAIL` (and on `REVIEW`/`NOT RUN` with `--strict`) |
+
 ---
 
 ## Operational Safety
@@ -440,7 +471,11 @@ Design-specific safety:
    and failure handling); for `story` motion work, plan with
    `templates/motion-storyboard.md` and validate beats via `scripts/story-timing.ts`.
    For web/UI scroll or motion work, follow `templates/scroll-motion.md` and
-   validate rendered-motion reports with `scripts/rendered-motion.ts`.
+   validate rendered-motion reports with `scripts/rendered-motion.ts`. For
+   `audit`, use `templates/audit-report.md` and keep append-only history at
+   `.agents/audits/<artifact>-audit.md`; run `scripts/tell-scan.ts check` for
+   text tells, convert matches into `Inferred` six-field findings for human
+   confirmation or waiver, and never substitute the scan for rendered evidence.
 4. **Gate and deliver.** Produce the cross-mode output contract with
    Checks and receipts (`PASS / FAIL / NOT RUN / N/A`), then route open gaps to
    the next mode/skill. No "ready to ship" without evidence.
@@ -509,6 +544,10 @@ Design-specific safety:
   unbounded sticky/pin traps, missing reduced-motion fallbacks, flashing over
   3/second, unstopped autoplay, or claiming rendered motion/a11y/CWV passes from
   source inspection or a simulated preview instead of real browser receipts.
+- Overwriting or deleting an earlier audit report, dropping the previous-report
+  link, presenting a tell-scan `PASS`/`REVIEW` as visual/accessibility/truth
+  proof, skipping human confirmation/waiver for deliberate tells, or omitting
+  `Keep`-item protection evidence from the kept audit report.
 
 ---
 
@@ -587,5 +626,10 @@ Design-specific safety:
       flash/pause/stop and duration budgets, required-view rendered checks with
       receipts validated by `rendered-motion.ts`, and honest `NOT RUN` browser/
       frame/device tool boundaries.
+- [ ] Audit reports are kept append-only at `.agents/audits/<artifact>-audit.md`
+      with previous-report link, six-field findings (blocking/should-fix/note),
+      protected `Keep` items and evidence, tell-scan receipt with human
+      confirmation/waiver and `Inferred` label, and explicit `NOT RUN` rendered/
+      human/tool boundaries; no earlier report is overwritten or deleted.
 - [ ] Every verification claim cites a receipt or is explicitly `NOT RUN`/`N/A`
       with a reason; no self-certification; previews/simulations labelled as such.
