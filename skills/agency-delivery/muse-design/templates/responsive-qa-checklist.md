@@ -67,6 +67,8 @@ receipt; `N/A` needs a reason. Never mark unexecuted browser checks `PASS`.
 | Keyboard/focus/zoom/reflow | | | | |
 | Core Web Vitals p75 | | | | |
 | Rendered scroll/motion checks (`scroll-motion.md`) | | | | |
+| Tell-scan text heuristics (`tell-scan.ts`; label `Inferred`, never rendered proof) | | | | |
+| Kept report (`audit-report.md` at `.agents/audits/<artifact>-audit.md`; append-only) | | | | |
 | Functional paths | | | | |
 
 - Unrun/blocked checks and reasons:

@@ -13,6 +13,7 @@ Mark non-applicable categories `N/A` with a reason. Never invent evidence.
 - Full matrix widths checked:
 - Evidence label legend: `Verified / Not tested / Inferred / Blocked`
 - Check status legend: `PASS / FAIL / NOT RUN / N/A`
+- Kept audit report path (append-only `.agents/audits/<artifact>-audit.md`, previous report link): use `templates/audit-report.md` for full audit history and tell-scan receipts.
 
 ## 2. Weighted scorecard
 
