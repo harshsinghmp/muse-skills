@@ -7,7 +7,7 @@ Disposable by design. Answers one visual question ("does this flow read?") befor
 - Test exactly one riskiest visual unknown; the mock stays disposable, time-boxed, and never production markup.
 - Real copy on the tested path; fake data is flagged; simulation is never real-device evidence (`PASS / FAIL / NOT RUN / N/A`).
 - Build only on approved structure/direction; do not invent tokens or visual system inside a prototype.
-- AI-assisted flow/prototype work uses `templates/prompt-library.md` (flow/prototype template) and `scripts/prompt-craft.ts`; draft the editable flow first, keep every node under human review, trace node sources across tools, and never accept unedited output or skip flow review.
+- AI-assisted flow/prototype work uses `templates/prompt-library.md` (§3.2 flow/prototype, §8 design-request compiler) and `scripts/prompt-craft.ts compile`/`edit`: one-line purpose, REQUIRED DESIGN SYSTEM from the validated contract, numbered structure; targeted edits state location, style, behaviour, and `Only this change, preserve everything else.`; apply real-state and brand-system rules (real conditions/values stay, honest placeholders over invented data, anchor idea at variable intensity, utility restraint, reserved platform palette, per-sub-brand dominant hue and silhouette, wordmark fixed). Draft the editable flow first, keep every node under human review, trace node sources across tools, and never accept unedited output or skip flow review.
 
 ## Intake
 
@@ -42,7 +42,7 @@ Clickable mock of the tested path only (real copy, fake data; motion only if the
 - [ ] Verdict issued: locked (tokens/patterns logged) / iterate (named changes + new time-box) / kill (learnings captured, mock deleted).
 - [ ] No `prototype-` artifacts in production paths; production built from the locked direction, not the mock.
 - [ ] Web prototype checks/claims use `PASS / FAIL / NOT RUN / N/A` plus evidence labels; real browser evidence or explicit `NOT RUN`; 2027 layout/accessibility/performance rules applied where applicable, non-web `N/A` with reason.
-- [ ] AI-assisted flow/mock outputs record prompt formula, template, named human reviewer, source-trace notes, and curation verdict (`PASS / REVISE / REJECT`); generated drafts are never treated as tested evidence.
+- [ ] AI-assisted flow/mock outputs record prompt formula, template/compile-or-edit receipt, REQUIRED DESIGN SYSTEM block, real-state/brand-system checks, named human reviewer, source-trace notes, and curation verdict (`PASS / REVISE / REJECT`); generated drafts are never treated as tested evidence.
 
 ## Routing
 

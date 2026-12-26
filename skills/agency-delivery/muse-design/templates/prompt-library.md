@@ -3,7 +3,8 @@
 Use for AI-assisted design, copy, or research work. Generated output is a junior
 draft: the human curator remains editor-in-chief and keeps responsibility. Fill
 every field; state assumptions and mark unverified claims `ASSUMED` / `UNKNOWN`.
-Pair with `scripts/prompt-craft.ts` for an offline build and heuristic review.
+Pair with `scripts/prompt-craft.ts` for an offline build, design-request
+compile/edit gate, and heuristic review.
 
 ## 1. Prompt formula
 
@@ -156,3 +157,94 @@ The review scan is a heuristic text check for placeholders, generic slop,
 ungrounded claims, missing review/evidence markers, ethics violations, and biased
 language. It cannot verify visual design, accessibility behaviour, factual truth,
 or authorship; human curation and real tests remain mandatory.
+
+## 8. Design request compiler, targeted edits, real-state, and brand-system guidance
+
+Target modes: `ui`, `ux`, `wireframe`, `prototype`, `branding`, `ux-writing`.
+Load this section whenever one of those modes uses AI-assisted design, structure,
+or copy work; it supplements the formula in §1 and adds no routed mode or support
+reference.
+
+### 8.1 Compile a design request
+
+A design request compiles as three mandatory parts:
+
+1. **One-line purpose:** a single normalized sentence naming the job, audience,
+   and decision or action the work must support.
+2. **REQUIRED DESIGN SYSTEM:** a block populated only from the validated
+   persistent contract (`.agents/brand/design-contract.json`): contract source and
+   version, rationale, governance, primary role, typography roles, typed tokens,
+   contrast pairs with measured status, and component bindings. Missing, invalid,
+   or unreadable contracts fail loudly; never hand-write a parallel token block.
+3. **Numbered structure:** an ordered list of sections, screens, or beats, each
+   with one job, so the output cannot collapse into a generic layout wall.
+
+State one deliberate direction and one concrete focal moment. The compiler also
+attaches the real-state rule, brand-system guidance, review gate, and guardrails,
+and rejects placeholders, lazy slop directives, unsafe instructions, and rule
+violations with non-zero exit and explicit issue codes.
+
+```bash
+bun skills/agency-delivery/muse-design/scripts/prompt-craft.ts compile \
+  --mode ui \
+  --purpose "Explain the shared queue to operations leads so they start a trial" \
+  --contract .agents/brand/design-contract.json \
+  --structure "Hero with the real headline and queue preview" \
+  --structure "Shared-queue proof and primary CTA" \
+  --direction "Calm editorial scheduling workspace anchored on queue clarity" \
+  --focal-moment "The live shared queue preview beside the primary CTA" \
+  --constraints "WCAG 2.2 AA; label unrun checks NOT RUN" \
+  --out design-request.md
+```
+
+### 8.2 Targeted edits
+
+A targeted edit must state all four parts: location, style, behaviour, and the
+preservation clause **"Only this change, preserve everything else."** The compiler
+keeps the contract block, approved direction, real-state rule, and brand-system
+guidance; it fails loudly when location, style, or behaviour is missing or when
+the edit would break a rule below.
+
+```bash
+bun skills/agency-delivery/muse-design/scripts/prompt-craft.ts edit \
+  --mode ux-writing \
+  --contract .agents/brand/design-contract.json \
+  --location "Checkout error summary" \
+  --style "Plain cause-plus-fix copy in the existing body face" \
+  --behavior "On failure move focus to the summary; success confirmation persists" \
+  --out targeted-edit.md
+```
+
+### 8.3 Real-state rule
+
+Elements driven by real conditions or values stay; fixed decorative markup goes.
+Use honest placeholders over invented data, badges, numbers, or claims. Require
+one deliberate direction and focal moment; removing generic patterns without
+adding direction is a failure. Conditional, loading, empty, error, disabled,
+hover, focus, selected, or status-driven elements are real state, never
+removable decoration. Keep what is real and honest; mark missing values as
+needed data or honest placeholders instead of fabricating content.
+
+### 8.4 Brand-system guidance
+
+- One anchor idea applied with variable intensity across the brand system.
+- Utility surfaces use the brand idea only when it is useful, never everywhere
+  by default.
+- Reserve the palette for the platform; do not spend brand colour on every
+  surface.
+- Give each sub-brand one dominant hue and silhouette while keeping the shared
+  system recognisable.
+- Keep the wordmark fixed. Never redraw, re-typeset, crop, recolour, or add
+  effects to it.
+
+### 8.5 Gate checks and failure codes
+
+`prompt-craft.ts compile` and `edit` fail on missing purpose, missing or invalid
+design contract, missing design-system block, missing numbered structure or edit
+scope, missing preservation clause, missing direction or focal moment,
+directionless slop removal (`DIRECTIONLESS_SLOP_REMOVAL`), real conditional
+states misclassified as decoration (`CONDITIONAL_STATE_AS_DECORATION`), platform
+palette violations (`BRAND_PALETTE_VIOLATION`), and wordmark mutation
+(`WORDMARK_MUTATION`). Negated guardrails in the same clause stay valid. Run the
+compiled prompt through human curation and real tests; the gate is not proof of
+visual quality, accessibility behaviour, or truth.

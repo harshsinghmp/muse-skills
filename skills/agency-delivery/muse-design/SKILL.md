@@ -293,6 +293,17 @@ For AI-assisted design, copy, or research in any mode, load
 reference. Prompt formula: `[Context] + [Task] + [Format] + [Tone] + [Constraints]`.
 Generated output is a junior draft: the human curator remains editor-in-chief
 and keeps responsibility; never present unedited output as final.
+Design requests for `ui`, `ux`, `wireframe`, `prototype`, `branding`, and
+`ux-writing` compile through `scripts/prompt-craft.ts compile` as a one-line
+purpose, a REQUIRED DESIGN SYSTEM block populated from the validated persistent
+contract, and a numbered structure with one deliberate direction and focal
+moment. Targeted edits use `scripts/prompt-craft.ts edit` and state location,
+style, behaviour, and `Only this change, preserve everything else.` Both attach
+the real-state rule (real conditions/values stay; fixed decoration goes; honest
+placeholders over invented data; removal without direction fails) and
+brand-system guidance (one anchor idea at variable intensity; utility restraint;
+reserve the palette for the platform; one dominant hue and silhouette per
+sub-brand; keep the wordmark fixed). See `templates/prompt-library.md` §8.
 
 - **Workflow map:** brief → concepts → wireframes → visuals → final UI →
   attention/validation. Tool categories: ideation, wireframing/prototyping,
@@ -319,6 +330,8 @@ and keeps responsibility; never present unedited output as final.
 | Command | Action | Output / Target |
 |:---|:---|:---|
 | `bun scripts/prompt-craft.ts build --template <ui-direction\|flow-prototype\|brand-voice\|moodboard-critique> --context ... --task ... --format ... --tone ... --constraints ...` | Validate the five formula fields and guardrails; compile a ready prompt for one of four templates | Prompt file (`--out <file>`) or stdout; summary JSON (`--json`); exit 1 on missing, placeholder, slop, or unsafe input |
+| `bun scripts/prompt-craft.ts compile --mode <ui\|ux\|wireframe\|prototype\|branding\|ux-writing> --purpose ... --contract <file> --structure ... --direction ... --focal-moment ...` | Validate the persistent design contract and compile a one-line purpose, REQUIRED DESIGN SYSTEM block (rationale, roles, tokens, contrast, bindings, governance), numbered structure, deliberate direction/focal moment, real-state rule, and brand-system guidance | Design request file (`--out <file>`) or stdout; summary JSON (`--json`); exit 1 on missing/invalid contract, missing fields, placeholders, slop, unsafe directives, directionless cleanup, or rule violations |
+| `bun scripts/prompt-craft.ts edit --mode <...> --contract <file> --location ... --style ... --behavior ...` | Compile a targeted edit with location, style, behaviour, `Only this change, preserve everything else.`, the contract block, and the same rule checks | Targeted edit prompt (`--out`/stdout, `--json`); exit 1 on missing edit fields or rule violations |
 | `bun scripts/prompt-craft.ts review <output.md> --goal ...` | Heuristic scan for placeholders, generic slop, ungrounded claims, missing review/evidence markers, ethics violations, and biased language; emits six-field findings and `PASS` / `REVISE` / `REJECT` | Review report (`--out`/stdout, `--json`); exit 1 unless `PASS`; cannot verify truth or visual/accessibility quality — human curation and real tests remain mandatory |
 
 ### Logo geometry checks and preview sheets (`logo-geometry.ts`)
@@ -600,8 +613,12 @@ Design-specific safety:
 - [ ] Existing-brand work used client tokens verbatim — nothing invented over them.
 - [ ] AI-assisted work records prompt formula fields, template, curation verdict
       (`PASS` / `REVISE` / `REJECT`), draft/reviewer status, and evidence labels;
-      `scripts/prompt-craft.ts review` is a heuristic aid, never proof of truth,
-      accessibility, or authorship.
+      compiled design requests include one-line purpose, REQUIRED DESIGN SYSTEM
+      from the validated contract, numbered structure, deliberate direction and
+      focal moment; targeted edits state location, style, behaviour, and `Only
+      this change, preserve everything else.`; real-state and brand-system rules
+      hold; `scripts/prompt-craft.ts review` is a heuristic aid, never proof of
+      truth, accessibility, or authorship.
 - [ ] Logo work records measured reference traits, six distinct directions
       (including required spread and traced-origin disclosure), nearest-reference
       distance with thresholds, 16px/mono/contrast/optical checks with `NOT RUN`

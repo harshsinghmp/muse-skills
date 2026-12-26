@@ -42,11 +42,18 @@ import {
   renderMediaBriefMarkdown,
 } from "../skills/agency-delivery/muse-design/scripts/media-brief";
 import {
+  BRAND_SYSTEM_RULES,
   buildPrompt,
+  compileDesignRequest,
+  compileTargetedEdit,
+  DESIGN_REQUEST_MODES,
+  PRESERVATION_CLAUSE,
   PROMPT_FORMULA,
   PROMPT_GUARDRAILS,
   PROMPT_TEMPLATES,
+  REAL_STATE_RULE,
   renderReviewMarkdown,
+  reviewDesignPrompt,
   reviewOutput,
 } from "../skills/agency-delivery/muse-design/scripts/prompt-craft";
 import {
@@ -1974,6 +1981,26 @@ const PROMPT_FIELDS = {
   constraints: "Copy-first; WCAG 2.2 AA; mark unrun checks NOT RUN",
 };
 
+function loadDesignContractFixture(): Record<string, unknown> {
+  return JSON.parse(fs.readFileSync(path.join(DESIGN_TEMPLATES, "design-contract.json"), "utf8")) as Record<
+    string,
+    unknown
+  >;
+}
+
+const DESIGN_REQUEST_INPUT = {
+  mode: "ui",
+  purpose: "Explain the shared queue to operations leads so they start a trial.",
+  structure: [
+    "Hero with the real headline and live queue preview",
+    "Shared-queue proof and primary CTA",
+    "FAQ with real answers",
+  ],
+  direction: "Calm editorial scheduling workspace anchored on queue clarity.",
+  focalMoment: "The live shared queue preview beside the primary CTA.",
+  constraints: "WCAG 2.2 AA; mark unrun checks NOT RUN.",
+};
+
 describe("muse-design upgrade — prompt craft and generated-output curation", () => {
   test("builds prompts from the formula and all four templates with guardrails", () => {
     expect(PROMPT_FORMULA).toBe("[Context] + [Task] + [Format] + [Tone] + [Constraints]");
@@ -2280,7 +2307,7 @@ describe("muse-design upgrade — prompt craft and generated-output curation", (
 
       const source = fs.readFileSync(PROMPT_SCRIPT_PATH, "utf8");
       const imports = [...source.matchAll(/^import .* from "([^"]+)";$/gm)].map((match) => match[1]).sort();
-      expect(imports).toEqual(["node:fs", "node:path", "node:util"]);
+      expect(imports).toEqual(["./design-contract", "node:fs", "node:path", "node:util"]);
       for (const forbidden of [
         "node:http",
         "node:https",
@@ -2300,6 +2327,382 @@ describe("muse-design upgrade — prompt craft and generated-output curation", (
     }
   });
 
+  test("compiles contract-grounded design requests with purpose, design system block, numbered structure, and rules", () => {
+    const contract = loadDesignContractFixture();
+    expect(DESIGN_REQUEST_MODES).toEqual(["ui", "ux", "wireframe", "prototype", "branding", "ux-writing"]);
+    expect(PRESERVATION_CLAUSE).toBe("Only this change, preserve everything else.");
+    expect(REAL_STATE_RULE).toContain("real conditions or values stay");
+    expect(BRAND_SYSTEM_RULES.length).toBeGreaterThanOrEqual(5);
+
+    for (const mode of DESIGN_REQUEST_MODES) {
+      const result = compileDesignRequest({ ...DESIGN_REQUEST_INPUT, mode, contract });
+      expect({ mode, ok: result.ok }).toEqual({ mode, ok: true });
+      expect(result.issues).toEqual([]);
+      expect(result.summary).toEqual({ errors: 0, warnings: 0 });
+      expect(result.targetedEdit).toBeNull();
+      expect(result.designSystem?.tokens.length).toBeGreaterThan(20);
+      expect(result.prompt).toContain(`# Design request — ${mode}`);
+      expect(result.prompt).toContain(`Purpose: ${DESIGN_REQUEST_INPUT.purpose}`);
+      expect(result.prompt.match(/^Purpose:/gm)).toHaveLength(1);
+      expect(result.prompt).toContain("## REQUIRED DESIGN SYSTEM");
+      expect(result.prompt).toContain("Source contract: Starter Design Contract v1.0.0 (muse-design-contract/1)");
+      expect(result.prompt).toContain(`Rationale: ${String(contract.rationale)}`);
+      expect(result.prompt).toContain("Primary role: {color.primary}");
+      expect(result.prompt).toContain("Typography roles: {typography.family.display}");
+      expect(result.prompt).toContain("Governance: One primary design system wins conflicts");
+      expect(result.prompt).toContain("### Tokens");
+      expect(result.prompt).toContain("- color.primary: #1D4ED8 [role: primary] — Single product and action accent");
+      expect(result.prompt).toContain("### Contrast pairs");
+      expect(result.prompt).toContain("body text on surface: {color.text} on {color.surface}");
+      expect(result.prompt).toContain("### Component bindings");
+      expect(result.prompt).toContain("- button: background={color.primary}");
+      expect(result.prompt).toContain("## Approach");
+      expect(result.prompt).toContain(`- Direction: ${DESIGN_REQUEST_INPUT.direction}`);
+      expect(result.prompt).toContain(`- Focal moment: ${DESIGN_REQUEST_INPUT.focalMoment}`);
+      expect(result.prompt).toContain("## Numbered structure");
+      expect(result.prompt).toContain("1. Hero with the real headline and live queue preview");
+      expect(result.prompt).toContain("3. FAQ with real answers");
+      expect(result.prompt).toContain(REAL_STATE_RULE);
+      for (const rule of BRAND_SYSTEM_RULES) expect(result.prompt).toContain(rule);
+      const gate = reviewDesignPrompt(result.prompt);
+      expect(gate.ok).toBe(true);
+      expect(gate.issues).toEqual([]);
+    }
+
+    const normalizedPurpose = compileDesignRequest({
+      ...DESIGN_REQUEST_INPUT,
+      contract,
+      purpose: "  Explain the shared queue\n to operations leads.  ",
+    });
+    expect(normalizedPurpose.ok).toBe(true);
+    expect(normalizedPurpose.purpose).toBe("Explain the shared queue to operations leads.");
+    expect(normalizedPurpose.prompt).toContain("Purpose: Explain the shared queue to operations leads.");
+    expect(compileDesignRequest({ ...DESIGN_REQUEST_INPUT, contract })).toEqual(
+      compileDesignRequest({ ...DESIGN_REQUEST_INPUT, contract }),
+    );
+  });
+
+  test("rejects invalid design requests, rule violations, and keeps negated guardrails passing", () => {
+    const contract = loadDesignContractFixture();
+    const codes = (result: ReturnType<typeof compileDesignRequest>) => result.issues.map((issue) => issue.code);
+
+    const invalidMode = compileDesignRequest({ ...DESIGN_REQUEST_INPUT, contract, mode: "logo" });
+    expect(invalidMode.ok).toBe(false);
+    expect(invalidMode.prompt).toBe("");
+    expect(codes(invalidMode)).toContain("INVALID_DESIGN_REQUEST_MODE");
+
+    expect(codes(compileDesignRequest({ ...DESIGN_REQUEST_INPUT, contract, purpose: "   " }))).toContain(
+      "MISSING_PURPOSE",
+    );
+    expect(codes(compileDesignRequest({ ...DESIGN_REQUEST_INPUT, contract, structure: [] }))).toContain(
+      "MISSING_STRUCTURE",
+    );
+    expect(codes(compileDesignRequest({ ...DESIGN_REQUEST_INPUT, contract, direction: "" }))).toContain(
+      "MISSING_DIRECTION",
+    );
+    expect(codes(compileDesignRequest({ ...DESIGN_REQUEST_INPUT, contract, focalMoment: "N/A" }))).toContain(
+      "MISSING_FOCAL_MOMENT",
+    );
+
+    const missingContract = compileDesignRequest({ ...DESIGN_REQUEST_INPUT, contract: undefined });
+    expect(missingContract.ok).toBe(false);
+    expect(missingContract.prompt).toBe("");
+    expect(codes(missingContract)).toContain("MISSING_DESIGN_SYSTEM");
+
+    const brokenContract = structuredClone(contract);
+    delete brokenContract.rationale;
+    const invalidContract = compileDesignRequest({ ...DESIGN_REQUEST_INPUT, contract: brokenContract });
+    expect(invalidContract.ok).toBe(false);
+    expect(invalidContract.prompt).toBe("");
+    expect(codes(invalidContract)).toContain("INVALID_DESIGN_CONTRACT");
+    expect(invalidContract.issues.some((issue) => issue.message.includes("MISSING_RATIONALE"))).toBe(true);
+
+    expect(
+      codes(compileDesignRequest({ ...DESIGN_REQUEST_INPUT, contract, purpose: "TODO: explain the queue" })),
+    ).toContain("PLACEHOLDER_FIELD");
+
+    const directionless = compileDesignRequest({
+      ...DESIGN_REQUEST_INPUT,
+      contract,
+      direction: "Remove generic patterns.",
+    });
+    expect(directionless.ok).toBe(false);
+    expect(codes(directionless)).toContain("DIRECTIONLESS_SLOP_REMOVAL");
+    const positiveAfterRemoval = compileDesignRequest({
+      ...DESIGN_REQUEST_INPUT,
+      contract,
+      direction: "Remove generic patterns; anchor the page on one editorial queue headline.",
+    });
+    expect(positiveAfterRemoval.ok).toBe(true);
+
+    expect(
+      codes(
+        compileDesignRequest({
+          ...DESIGN_REQUEST_INPUT,
+          contract,
+          constraints: "Remove the error state badge as decoration.",
+        }),
+      ),
+    ).toContain("CONDITIONAL_STATE_AS_DECORATION");
+    expect(
+      codes(
+        compileDesignRequest({
+          ...DESIGN_REQUEST_INPUT,
+          contract,
+          constraints: "Use the full brand palette on every utility surface.",
+        }),
+      ),
+    ).toContain("BRAND_PALETTE_VIOLATION");
+    expect(
+      codes(
+        compileDesignRequest({
+          ...DESIGN_REQUEST_INPUT,
+          contract,
+          constraints: "Redraw the wordmark in a new typeface.",
+        }),
+      ),
+    ).toContain("WORDMARK_MUTATION");
+
+    const negatedGuardrails = compileDesignRequest({
+      ...DESIGN_REQUEST_INPUT,
+      contract,
+      constraints:
+        "Do not spend brand colour on every surface; do not remove error states as decoration; never redraw the wordmark; do not remove generic patterns without a direction.",
+    });
+    expect(negatedGuardrails.ok).toBe(true);
+    expect(negatedGuardrails.issues).toEqual([]);
+  });
+
+  test("compiles targeted edits with location, style, behaviour, preservation clause, and contract grounding", () => {
+    const contract = loadDesignContractFixture();
+    const input = {
+      mode: "ux-writing",
+      contract,
+      location: "Checkout page error summary",
+      style: "Plain cause-plus-fix copy in the existing body face",
+      behavior: "On validation failure move focus to the summary; success confirmation persists",
+      constraints: "Keep the same labels and terminology.",
+    };
+    const result = compileTargetedEdit(input);
+    expect(result.ok).toBe(true);
+    expect(result.issues).toEqual([]);
+    expect(result.summary).toEqual({ errors: 0, warnings: 0 });
+    expect(result.targetedEdit).toEqual({ location: input.location, style: input.style, behavior: input.behavior });
+    expect(result.prompt).toContain("# Targeted design edit — ux-writing");
+    expect(result.prompt).toContain("Purpose: Make one targeted edit at Checkout page error summary.");
+    expect(result.prompt).toContain("## REQUIRED DESIGN SYSTEM");
+    expect(result.prompt).toContain("## Edit scope");
+    expect(result.prompt).toContain("1. Location: Checkout page error summary");
+    expect(result.prompt).toContain("2. Style: Plain cause-plus-fix copy in the existing body face");
+    expect(result.prompt).toContain(
+      "3. Behaviour: On validation failure move focus to the summary; success confirmation persists",
+    );
+    expect(result.prompt).toContain(PRESERVATION_CLAUSE);
+    expect(result.prompt).toContain("- Direction: Preserve the approved contract direction");
+    expect(result.prompt).toContain("- Focal moment: The edit at Checkout page error summary is the only focal change");
+    expect(result.prompt).toContain(REAL_STATE_RULE);
+    for (const rule of BRAND_SYSTEM_RULES) expect(result.prompt).toContain(rule);
+    const gate = reviewDesignPrompt(result.prompt);
+    expect(gate.targetedEdit).toBe(true);
+    expect(gate.ok).toBe(true);
+    expect(gate.issues).toEqual([]);
+    expect(compileTargetedEdit(input)).toEqual(result);
+
+    const codes = (compiled: ReturnType<typeof compileTargetedEdit>) => compiled.issues.map((issue) => issue.code);
+    expect(codes(compileTargetedEdit({ ...input, location: "   " }))).toContain("MISSING_EDIT_LOCATION");
+    expect(codes(compileTargetedEdit({ ...input, style: "   " }))).toContain("MISSING_EDIT_STYLE");
+    expect(codes(compileTargetedEdit({ ...input, behavior: "   " }))).toContain("MISSING_EDIT_BEHAVIOR");
+    expect(codes(compileTargetedEdit({ ...input, behavior: "Remove the loading state as decoration." }))).toContain(
+      "CONDITIONAL_STATE_AS_DECORATION",
+    );
+    expect(codes(compileTargetedEdit({ ...input, style: "Redraw the wordmark in a new typeface." }))).toContain(
+      "WORDMARK_MUTATION",
+    );
+    expect(codes(compileTargetedEdit({ ...input, style: "Use the full brand palette on every screen." }))).toContain(
+      "BRAND_PALETTE_VIOLATION",
+    );
+    expect(codes(compileTargetedEdit({ ...input, mode: "logo" }))).toContain("INVALID_DESIGN_REQUEST_MODE");
+    expect(codes(compileTargetedEdit({ ...input, contract: undefined }))).toContain("MISSING_DESIGN_SYSTEM");
+    const brokenContract = structuredClone(contract);
+    delete brokenContract.rationale;
+    expect(codes(compileTargetedEdit({ ...input, contract: brokenContract }))).toContain("INVALID_DESIGN_CONTRACT");
+  });
+
+  test("design prompt gate rejects missing blocks, preservation, directionless cleanup, state misclassification, and brand violations", () => {
+    const contract = loadDesignContractFixture();
+    const fullPrompt = compileDesignRequest({ ...DESIGN_REQUEST_INPUT, contract }).prompt;
+    const editPrompt = compileTargetedEdit({
+      mode: "ux-writing",
+      contract,
+      location: "Checkout error summary",
+      style: "Plain cause-plus-fix copy",
+      behavior: "Focus moves to the summary on failure",
+    }).prompt;
+    expect(reviewDesignPrompt(fullPrompt).ok).toBe(true);
+    expect(reviewDesignPrompt(fullPrompt).issues).toEqual([]);
+    expect(reviewDesignPrompt(editPrompt).targetedEdit).toBe(true);
+    expect(reviewDesignPrompt(editPrompt).ok).toBe(true);
+    expect(reviewDesignPrompt(editPrompt).issues).toEqual([]);
+
+    const codesAfter = (prompt: string) => reviewDesignPrompt(prompt).issues.map((issue) => issue.code);
+    expect(codesAfter(fullPrompt.replace(/## REQUIRED DESIGN SYSTEM[\s\S]*?(?=## Approach)/, ""))).toContain(
+      "MISSING_DESIGN_SYSTEM",
+    );
+    expect(codesAfter(fullPrompt.replace(/^Purpose:.*$/m, ""))).toContain("MISSING_PURPOSE");
+    expect(codesAfter(fullPrompt.replace(/## Numbered structure[\s\S]*?(?=## Real-state)/, ""))).toContain(
+      "MISSING_NUMBERED_STRUCTURE",
+    );
+    expect(codesAfter(fullPrompt.replace(REAL_STATE_RULE, "Keep the good parts."))).toContain(
+      "MISSING_REAL_STATE_RULE",
+    );
+    expect(codesAfter(fullPrompt.replace(BRAND_SYSTEM_RULES[0], ""))).toContain("MISSING_BRAND_SYSTEM_GUIDANCE");
+    expect(codesAfter(fullPrompt.replace(/- Direction:.*$/m, "- Direction: Remove generic patterns."))).toContain(
+      "DIRECTIONLESS_SLOP_REMOVAL",
+    );
+    expect(codesAfter(fullPrompt.replace(/^- Focal moment:.*$/m, "- Focal moment: N/A"))).toContain(
+      "MISSING_FOCAL_MOMENT",
+    );
+    expect(codesAfter(`${fullPrompt}\nRemove the error state badge as decoration.`)).toContain(
+      "CONDITIONAL_STATE_AS_DECORATION",
+    );
+    expect(codesAfter(`${fullPrompt}\nUse the full brand palette on every utility surface.`)).toContain(
+      "BRAND_PALETTE_VIOLATION",
+    );
+    expect(codesAfter(`${fullPrompt}\nRedraw the wordmark in a new typeface.`)).toContain("WORDMARK_MUTATION");
+    expect(codesAfter(editPrompt.replace(PRESERVATION_CLAUSE, ""))).toContain("MISSING_PRESERVATION_CLAUSE");
+    expect(codesAfter(editPrompt.replace(/1\. Location:.*$/m, "1. Nothing here"))).toContain(
+      "MISSING_TARGETED_EDIT_FIELD",
+    );
+    expect(
+      reviewDesignPrompt(
+        `${fullPrompt}\nDo not remove the error state badge as decoration; never redraw the wordmark; do not spend brand colour on every surface.`,
+      ).ok,
+    ).toBe(true);
+    expect(() => reviewDesignPrompt("   ")).toThrow("Design prompt is empty.");
+  });
+
+  test("prompt-craft CLI compiles design requests and targeted edits offline", () => {
+    const dir = tempDir("muse-design-compile-");
+    try {
+      const run = (args: string[]) => spawnSync("bun", [PROMPT_SCRIPT_PATH, ...args], { encoding: "utf8" });
+      const contractPath = path.join(DESIGN_TEMPLATES, "design-contract.json");
+      const requestPath = path.join(dir, "request.md");
+      const editPath = path.join(dir, "edit.md");
+      const badContractPath = path.join(dir, "bad-contract.json");
+      fs.writeFileSync(badContractPath, JSON.stringify({ schema: "muse-design-contract/1" }), "utf8");
+
+      const baseCompile = [
+        "compile",
+        "--mode",
+        "ui",
+        "--purpose",
+        DESIGN_REQUEST_INPUT.purpose,
+        "--contract",
+        contractPath,
+        "--structure",
+        DESIGN_REQUEST_INPUT.structure[0],
+        "--structure",
+        DESIGN_REQUEST_INPUT.structure[1],
+        "--direction",
+        DESIGN_REQUEST_INPUT.direction,
+        "--focal-moment",
+        DESIGN_REQUEST_INPUT.focalMoment,
+      ];
+      const compiled = run([...baseCompile, "--out", requestPath, "--json"]);
+      expect(compiled.status).toBe(0);
+      const compiledJson = JSON.parse(compiled.stdout) as { ok: boolean; outPath: string };
+      expect(compiledJson.ok).toBe(true);
+      expect(compiledJson.outPath).toBe(requestPath);
+      const requestText = fs.readFileSync(requestPath, "utf8");
+      expect(requestText).toContain("## REQUIRED DESIGN SYSTEM");
+      expect(requestText).toContain("1. Hero with the real headline and live queue preview");
+      expect(requestText).toContain("2. Shared-queue proof and primary CTA");
+      expect(requestText).toContain(REAL_STATE_RULE);
+
+      const withContract = (contract: string) => baseCompile.map((part) => (part === contractPath ? contract : part));
+      const invalidContract = run(withContract(badContractPath));
+      expect(invalidContract.status).toBe(1);
+      expect(invalidContract.stderr).toContain("[INVALID_DESIGN_CONTRACT]");
+      const missingContract = run([
+        "compile",
+        "--mode",
+        "ui",
+        "--purpose",
+        DESIGN_REQUEST_INPUT.purpose,
+        "--structure",
+        "Hero",
+        "--direction",
+        DESIGN_REQUEST_INPUT.direction,
+        "--focal-moment",
+        DESIGN_REQUEST_INPUT.focalMoment,
+      ]);
+      expect(missingContract.status).toBe(1);
+      expect(missingContract.stderr).toContain("[MISSING_DESIGN_SYSTEM]");
+      const unreadable = run(withContract(path.join(dir, "missing.json")));
+      expect(unreadable.status).toBe(1);
+      expect(unreadable.stderr).toContain("Cannot read design contract");
+      const violated = run([...baseCompile, "--constraints", "Redraw the wordmark in a new typeface."]);
+      expect(violated.status).toBe(1);
+      expect(violated.stderr).toContain("WORDMARK_MUTATION");
+
+      const editArgs = [
+        "edit",
+        "--mode",
+        "ux-writing",
+        "--contract",
+        contractPath,
+        "--location",
+        "Checkout error summary",
+        "--style",
+        "Plain cause-plus-fix copy",
+        "--behavior",
+        "Focus moves to the summary on failure",
+      ];
+      const edit = run([...editArgs, "--out", editPath, "--json"]);
+      expect(edit.status).toBe(0);
+      const editJson = JSON.parse(edit.stdout) as { ok: boolean; outPath: string };
+      expect(editJson.ok).toBe(true);
+      expect(editJson.outPath).toBe(editPath);
+      const editText = fs.readFileSync(editPath, "utf8");
+      expect(editText).toContain("# Targeted design edit — ux-writing");
+      expect(editText).toContain(PRESERVATION_CLAUSE);
+      expect(editText).toContain("1. Location: Checkout error summary");
+      expect(editText).toContain("2. Style: Plain cause-plus-fix copy");
+      expect(editText).toContain("3. Behaviour: Focus moves to the summary on failure");
+
+      const missingStyle = run([
+        "edit",
+        "--mode",
+        "ux-writing",
+        "--contract",
+        contractPath,
+        "--location",
+        "Checkout error summary",
+        "--behavior",
+        "Focus moves to the summary on failure",
+      ]);
+      expect(missingStyle.status).toBe(1);
+      expect(missingStyle.stderr).toContain("[MISSING_EDIT_STYLE]");
+      const badEdit = run([
+        "edit",
+        "--mode",
+        "ux-writing",
+        "--contract",
+        contractPath,
+        "--location",
+        "Checkout error summary",
+        "--style",
+        "Plain copy",
+        "--behavior",
+        "Remove the loading state as decoration.",
+      ]);
+      expect(badEdit.status).toBe(1);
+      expect(badEdit.stderr).toContain("CONDITIONAL_STATE_AS_DECORATION");
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   test("prompt craft is wired through the skill, README, template, and linking modes without changing surface counts", () => {
     const template = fs.readFileSync(PROMPT_TEMPLATE_PATH, "utf8");
     for (const required of [
@@ -2312,10 +2715,24 @@ describe("muse-design upgrade — prompt craft and generated-output curation", (
       "prompt -> output -> evaluate -> refine prompt -> better output",
       "## 5. Slop and failure catalogue",
       "## 6. Library log",
+      "## 8. Design request compiler, targeted edits, real-state, and brand-system guidance",
+      "### 8.1 Compile a design request",
+      "### 8.2 Targeted edits",
+      "### 8.3 Real-state rule",
+      "### 8.4 Brand-system guidance",
+      "### 8.5 Gate checks and failure codes",
+      PRESERVATION_CLAUSE,
       "six-field findings",
       "scripts/prompt-craft.ts",
     ]) {
       expect({ required, present: template.includes(required) }).toEqual({ required, present: true });
+    }
+    const normalizedTemplate = template.replace(/\s+/g, " ");
+    for (const required of [REAL_STATE_RULE, ...BRAND_SYSTEM_RULES]) {
+      expect({ required, present: normalizedTemplate.includes(required.replace(/\s+/g, " ")) }).toEqual({
+        required,
+        present: true,
+      });
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
@@ -2353,6 +2770,30 @@ describe("muse-design upgrade — prompt craft and generated-output curation", (
       const content = fs.readFileSync(path.join(DESIGN_REFS, `${mode}.md`), "utf8");
       expect({ mode, template: content.includes("templates/prompt-library.md") }).toEqual({ mode, template: true });
       expect({ mode, script: content.includes("scripts/prompt-craft.ts") }).toEqual({ mode, script: true });
+    }
+    for (const mode of DESIGN_REQUEST_MODES) {
+      const content = fs.readFileSync(path.join(DESIGN_REFS, `${mode}.md`), "utf8");
+      for (const required of [
+        "templates/prompt-library.md",
+        "scripts/prompt-craft.ts",
+        "§8",
+        "compile",
+        "edit",
+        "Only this change, preserve everything else.",
+        "one-line purpose",
+        "real-state",
+        "honest placeholders",
+        "anchor idea",
+        "variable intensity",
+        "dominant hue",
+        "wordmark fixed",
+      ]) {
+        expect({ mode, required, present: content.toLowerCase().includes(required.toLowerCase()) }).toEqual({
+          mode,
+          required,
+          present: true,
+        });
+      }
     }
   });
 });
