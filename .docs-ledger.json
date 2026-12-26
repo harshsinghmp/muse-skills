@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-26T13:06:03.870Z",
-  "head": "914927a88c501aa56f3c61c8fd3907512844490c",
+  "updatedAt": "2026-12-26T13:30:05.793Z",
+  "head": "f31a2028e4b131360cc571f91914d369868e50a1",
   "watermark": {
-    "point": 389,
-    "commit": "914927a88c501aa56f3c61c8fd3907512844490c",
-    "date": "2026-12-26T13:06:03.870Z",
+    "point": 392,
+    "commit": "f31a2028e4b131360cc571f91914d369868e50a1",
+    "date": "2026-12-26T13:30:05.794Z",
     "releaseTag": "v10.4.2"
   },
   "agentWatermark": {
@@ -18292,6 +18292,129 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-26T13:05:57.384Z"
+    },
+    {
+      "id": "DP-0390",
+      "point": 390,
+      "commit": "0b742ef924cca9fce20d01adf4def923780fa02c",
+      "shortCommit": "0b742ef",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #677 from harshsinghmp/docs/post-design-source-extraction-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T13:29:58.756Z"
+    },
+    {
+      "id": "DP-0391",
+      "point": 391,
+      "commit": "2734952356c6f003bba9234091139c162e546605",
+      "shortCommit": "2734952",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "muse-design",
+      "summary": "add prompt craft and output curation",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "docs/muse-design-coverage-signoff.md",
+        "llms.txt",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/audit.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/prototype.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/ux.md",
+        "skills/agency-delivery/muse-design/references/wireframe.md",
+        "skills/agency-delivery/muse-design/scripts/prompt-craft.ts",
+        "skills/agency-delivery/muse-design/templates/prompt-library.md",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"prompt craft\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"prompt craft\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"prompt craft\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T13:29:58.756Z"
+    },
+    {
+      "id": "DP-0392",
+      "point": 392,
+      "commit": "f31a2028e4b131360cc571f91914d369868e50a1",
+      "shortCommit": "f31a202",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #678 from harshsinghmp/feat/muse-design-prompt-craft",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T13:29:58.756Z"
     }
   ]
 }
