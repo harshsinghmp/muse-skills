@@ -47,9 +47,10 @@ value, browser/device, screenshot path, or named observation):
   navigation/dialogs.
 - Forms: persistent labels, helper text, specific inline errors, autocomplete
   hints, error summary association, preserved input.
-- Accessibility: semantic landmarks/headings, accessible names, alt text,
-  reduced motion, 200% zoom, 320 CSS-px reflow, targets ≥24×24 CSS px where
-  exceptions do not apply (prefer ~44–48px touch).
+- Accessibility: landmarks/headings, names, alt text, reduced motion, 200% zoom,
+  320 reflow, targets ≥24×24 CSS px (~44–48px touch preferred); rendered
+  scroll/motion checks per `templates/scroll-motion.md` + `scripts/rendered-motion.ts`
+  (no scroll-jacking, motion-gated content, or missing reduced-motion fallback).
 - Responsive architecture: mobile-first CSS, Grid/Flexbox/intrinsic layout,
   content-driven `@media`/`@container`, `minmax()`/`min()`/`max()`/`fit-content()`/
   `auto-fit`/`auto-fill`, fluid spacing tokens, `rem`/`em`, viewport units
@@ -146,4 +147,4 @@ Load only the linked sections:
 - `visual-foundations.md` §2 Colour, §3 Typography, §4 Spacing, §5 Layout, §6 Elevation/effects, §8 Imagery, §9 Styleguide checklist, §10 Design-system authority, taste precedence, and revisions
 - `interface-patterns.md` §1 States, §2 Controls/forms, §3 Navigation, §4 Tables/lists, §5 Feedback, §6 Mobile, §8 Charts
 - `decision-adoption.md` §9 Validated thesis and allowed patterns (approval sentence quote, `Allowed patterns`, unvalidated thesis allows nothing)
-- `templates/design-critique.md` for the scoring/finding sheet; `templates/responsive-qa-checklist.md` for required views and receipts; `templates/prompt-library.md` + `scripts/prompt-craft.ts` for AI-output curation checks and six-field findings
+- `templates/design-critique.md` for the scoring/finding sheet; `templates/responsive-qa-checklist.md` for required views and receipts; `templates/scroll-motion.md` + `scripts/rendered-motion.ts` for rendered scroll/motion rules and receipts; `templates/prompt-library.md` + `scripts/prompt-craft.ts` for AI-output curation checks and six-field findings

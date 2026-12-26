@@ -4,7 +4,7 @@ aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "
 description: "Full website design department: evidence-guided visual and product design from a brief, idea, or reference — UI design, UX flows, in-product UX writing, dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, canvas previews, and 3D web scenes — routed through eighteen modes, with decision adoption, design authority precedence, validated-thesis gates, project taste controls, persistent design-contract validation, read-only source extraction, prompt craft, and generated-output curation. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, wireframe or mock up, design a logo or identity, build social templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, preview components, integrate 3D assets, craft prompts or curate AI output, or extract a design system from a screenshot, URL, or design file. Not for refactoring existing UI (refactor-ui) or animation (animate)."
 argument-hint: "[ui|ux|wireframe|logo|branding|socials|graphics|prototype|uikit|story|canvas|3d|audit|brand-immersion|slides|scope|ux-writing|dashboard]"
 user-invocable: true
-version: 2.9.0
+version: 2.10.0
 author: Harsh Singh
 license: Apache-2.0
 platforms: [macos, linux, windows]
@@ -15,14 +15,14 @@ metadata:
   aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "branding", "wireframe", "logo-design", "brandkit", "banner-creator", "uikit", "visual-storyteller", "storyboarding", "3d-design", "canvas", "canvas-relay", "extract-design", "design-tokens", "layout-tree", "design"]
   suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
   hermes:
-    tags: ["design", "ui", "ux", "wireframe", "logo", "branding", "brand-identity", "social-media-design", "graphics", "visual-design", "design-tokens", "typography", "color", "layout", "brandkit", "banner-creator", "uikit", "visual-storytelling", "storyboard", "narrative-arc", "data-storytelling", "3d", "interactive-3d", "webgl", "brand-immersion", "favicon", "canvas", "canvas-relay", "ux-writing", "dashboard", "prompt-craft", "prompt-library", "ai-curation", "logo-geometry", "logo-book", "deck-plan", "motion-storyboard", "story-timing", "media-generation", "media-brief"]
+    tags: ["design", "ui", "ux", "wireframe", "logo", "branding", "brand-identity", "social-media-design", "graphics", "visual-design", "design-tokens", "typography", "color", "layout", "brandkit", "banner-creator", "uikit", "visual-storytelling", "storyboard", "narrative-arc", "data-storytelling", "3d", "interactive-3d", "webgl", "brand-immersion", "favicon", "canvas", "canvas-relay", "ux-writing", "dashboard", "prompt-craft", "prompt-library", "ai-curation", "logo-geometry", "logo-book", "deck-plan", "motion-storyboard", "story-timing", "media-generation", "media-brief", "scroll-motion", "rendered-motion"]
     related_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
     suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"]
   openclaw:
     category: agency-delivery
     suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
-    primary_triggers: ["design a website", "design a landing page", "create a wireframe", "design a logo", "build a brand identity", "social media templates", "design our dashboard", "write UX copy", "error messages", "graphic design", "ui kit", "brandkit", "banner creator", "visual storytelling", "storyboard", "3d scene", "interactive 3d", "brand immersion", "adaptive favicon", "brand assets audit", "design canvas", "canvas relay", "live component preview", "prompt craft", "prompt library", "curate AI design output", "logo geometry", "logo preview sheet", "logo book", "slide plan", "deck preflight", "motion storyboard", "story timing", "image generation rules", "video generation rules", "media brief"]
+    primary_triggers: ["design a website", "design a landing page", "create a wireframe", "design a logo", "build a brand identity", "social media templates", "design our dashboard", "write UX copy", "error messages", "graphic design", "ui kit", "brandkit", "banner creator", "visual storytelling", "storyboard", "3d scene", "interactive 3d", "brand immersion", "adaptive favicon", "brand assets audit", "design canvas", "canvas relay", "live component preview", "prompt craft", "prompt library", "curate AI design output", "logo geometry", "logo preview sheet", "logo book", "slide plan", "deck preflight", "motion storyboard", "story timing", "image generation rules", "video generation rules", "media brief", "scroll motion", "rendered motion checks"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
@@ -77,7 +77,7 @@ applies in any mode, load `references/decision-adoption.md` §1 and use
 
 | File | Load when | Consumed by modes | Linking rule |
 |:---|:---|:---|:---|
-| [visual-foundations.md](references/visual-foundations.md) | colour, type, spacing, layout, hierarchy, elevation, copy-first framing, imagery relevance, styleguide checks, design-system authority and precedence, taste controls (`Bans`/`Keep`/`Off`), revision `replace`/`branch`, structural options | `ui`, `wireframe`, `ux-writing`, `dashboard`, `audit`, `brand-immersion`, `scope`, `ux`, `branding` | cite numbered section(s), e.g. §2 Colour, §10 Authority |
+| [visual-foundations.md](references/visual-foundations.md) | colour, type, spacing, layout, hierarchy, elevation, motion and scroll basics, copy-first framing, imagery relevance, styleguide checks, design-system authority and precedence, taste controls (`Bans`/`Keep`/`Off`), revision `replace`/`branch`, structural options | `ui`, `wireframe`, `ux-writing`, `dashboard`, `audit`, `brand-immersion`, `scope`, `ux`, `branding` | cite numbered section(s), e.g. §2 Colour, §10 Authority |
 | [interface-patterns.md](references/interface-patterns.md) | component states, forms/buttons, navigation, tables/lists, feedback, mobile, icons, charts, measurement defaults | `ui`, `ux`, `ux-writing`, `dashboard`, `wireframe`, `prototype`, `audit` | cite numbered section(s), e.g. §1 States |
 | [evidence-protocol.md](references/evidence-protocol.md) | checks, receipts, baseline capture, read-only vs write boundaries, negative tests, handoff diffs | `audit`, `scope`, `ui`, `dashboard`, `brand-immersion`, `prototype` | cite numbered section(s), e.g. §2 Baseline |
 | [decision-adoption.md](references/decision-adoption.md) | decision request and decider/approver map, incentives, reframe gate, objection evidence pack, pre-wire, adoption follow-through, situation playbook, ethics, validated thesis and `Allowed patterns`, approval sentence | `ui`, `ux`, `branding`, `prototype`, `slides`, `scope`, `audit`; any mode when a Deliverable ladder decision check applies | cite numbered section(s), e.g. §1 Decision and stakeholder map, §9 Validated thesis |
@@ -87,15 +87,16 @@ applies in any mode, load `references/decision-adoption.md` §1 and use
 Templates: `templates/state-matrix.md`, `templates/component-doc.md`,
 `templates/handoff-packet.md`, `templates/decision-brief.md`,
 `templates/responsive-qa-checklist.md`, `templates/design-critique.md`,
-`templates/change-report.md`, `templates/prompt-library.md`, and
-`templates/design-contract.json` are output scaffolds used by the modes that
-link them (and `templates/decision-brief.md` also applies to any Deliverable
-ladder decision check; `templates/prompt-library.md` applies to any AI-assisted
-design, copy, or research work). The design contract is the persistent system
-of record for tokens, rationale, canonical sections, contrast pairs, and
-component bindings. `templates/saas.md` and `templates/developer.md` are
-adaptable layout starter skeletons — starting hypotheses, not mandatory
-formulas.
+`templates/change-report.md`, `templates/prompt-library.md`,
+`templates/scroll-motion.md`, and `templates/design-contract.json` are output
+scaffolds used by the modes that link them (and `templates/decision-brief.md`
+also applies to any Deliverable ladder decision check;
+`templates/prompt-library.md` applies to any AI-assisted design, copy, or
+research work; `templates/scroll-motion.md` applies to any web motion/scroll
+design or review). The design contract is the persistent system of record for
+tokens, rationale, canonical sections, contrast pairs, and component bindings.
+`templates/saas.md` and `templates/developer.md` are adaptable layout starter
+skeletons — starting hypotheses, not mandatory formulas.
 
 ## When to Use
 
@@ -366,6 +367,36 @@ obligations; human inspection and clearance never transfer to the tool.
 |:---|:---|:---|
 | `bun scripts/media-brief.ts check <brief.json> [--json] [--strict] [--out <file>]` | Validate media brief, prompt guardrails, reference rights, asset log, video cap, and reported checks | Markdown/JSON receipt; exit 1 on `FAIL` (and on `NOT RUN` with `--strict`) |
 
+### Scroll motion rules and rendered-motion checks (`scroll-motion.md`, `rendered-motion.ts`)
+
+`muse-design` defines scroll/UI motion intent and checks; `muse-animate` or
+`muse-webdev` implements it; `audit` reviews it read-only. Adds no routed mode
+and no support reference.
+
+- **Rules and receipt (`templates/scroll-motion.md`):** motion intent table
+  (trigger, purpose, duration/easing, properties, reduced-motion fallback,
+  content without motion); native scrolling with no scroll-jacking, motion-gated
+  content, or unbounded sticky/pin traps; scroll-driven animation as progressive
+  enhancement (static fallback, transform/opacity only, no layout properties
+  without documented exception); restrained decorative parallax; scroll-snap and
+  carousel controls without traps or unstopped autoplay; motion budgets (press
+  feedback <100ms, micro/transitions ≤2s, loading feedback by ~300ms, flashing
+  ≤3/sec, pause/stop for auto-loop >5s, hover/focus content dismissible and
+  persistent); required views and real browser/device evidence; rendered-motion report
+  shape; six-field critical findings; explicit tool boundary.
+- **Offline validator (`scripts/rendered-motion.ts check`):** validates report
+  metadata/views, motion entries (kind, purpose, trigger, fallback, duration
+  budgets, layout-property exceptions, press/loading timing, autoplay pause),
+  measured metrics (CLS ≤0.1, INP ≤200ms, dropped frames, flashes/sec, no scroll
+  hijack or horizontal overflow), twelve rendered checks with required receipts
+  and N/A/NOT RUN reasons, gate checks, and always reports browser/frame/
+  reduced-motion/device verification as `NOT RUN`; exits 1 on `FAIL`
+  (`--strict` also on `NOT RUN`).
+
+| Command | Action | Output / Target |
+|:---|:---|:---|
+| `bun scripts/rendered-motion.ts check <report.json> [--json] [--strict] [--out <file>]` | Validate motion entries, metrics, rendered scroll/motion checks, receipts, and reasons | Markdown/JSON receipt; exit 1 on `FAIL` (and on `NOT RUN` with `--strict`) |
+
 ---
 
 ## Operational Safety
@@ -408,6 +439,8 @@ Design-specific safety:
    `slides`, plan with `templates/deck-plan.md` (storyboard, data rules, preflight
    and failure handling); for `story` motion work, plan with
    `templates/motion-storyboard.md` and validate beats via `scripts/story-timing.ts`.
+   For web/UI scroll or motion work, follow `templates/scroll-motion.md` and
+   validate rendered-motion reports with `scripts/rendered-motion.ts`.
 4. **Gate and deliver.** Produce the cross-mode output contract with
    Checks and receipts (`PASS / FAIL / NOT RUN / N/A`), then route open gaps to
    the next mode/skill. No "ready to ship" without evidence.
@@ -472,6 +505,10 @@ Design-specific safety:
   styles, third-party brands/characters, or unlicensed likeness/voice; baking
   text/captions into frames; or claiming visual/audio/rights clearance from an
   offline validator.
+- Shipping scroll-jacking, motion-gated content (invisible until reveal),
+  unbounded sticky/pin traps, missing reduced-motion fallbacks, flashing over
+  3/second, unstopped autoplay, or claiming rendered motion/a11y/CWV passes from
+  source inspection or a simulated preview instead of real browser receipts.
 
 ---
 
@@ -545,5 +582,10 @@ Design-specific safety:
       references, likeness/consent records, disclosure line, human frame/asset
       review, explicit audio-by-ear status, and honest `NOT RUN` tool boundary
       (never a rights-clearance claim).
+- [ ] Web scroll/motion work has motion intent entries, no scroll-jacking or
+      motion-gated content, bounded sticky/pins, reduced-motion fallback,
+      flash/pause/stop and duration budgets, required-view rendered checks with
+      receipts validated by `rendered-motion.ts`, and honest `NOT RUN` browser/
+      frame/device tool boundaries.
 - [ ] Every verification claim cites a receipt or is explicitly `NOT RUN`/`N/A`
       with a reason; no self-certification; previews/simulations labelled as such.

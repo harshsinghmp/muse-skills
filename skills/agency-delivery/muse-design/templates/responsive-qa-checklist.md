@@ -44,6 +44,7 @@ receipt; `N/A` needs a reason. Never mark unexecuted browser checks `PASS`.
 - [ ] 200% browser/text zoom and 320 CSS-px reflow keep content/controls usable.
 - [ ] Targets ≥24×24 CSS px where exceptions do not apply; ~44–48px preferred for touch.
 - [ ] `prefers-reduced-motion` respected; states (default, hover, focus, active, disabled, loading, empty, error, success) covered.
+- [ ] Scroll/motion follows `templates/scroll-motion.md`: no scroll-jacking or motion-gated content, bounded sticky/pins, keyboard/anchor/back/forward scrolling, flashing ≤3/sec, pause/stop for auto-loop >5s, hover/focus content dismissible; rendered-motion report validated by `scripts/rendered-motion.ts`.
 
 ## 5. Performance checks (p75 targets)
 
@@ -65,6 +66,7 @@ receipt; `N/A` needs a reason. Never mark unexecuted browser checks `PASS`.
 | Full matrix (where applicable) | | | | |
 | Keyboard/focus/zoom/reflow | | | | |
 | Core Web Vitals p75 | | | | |
+| Rendered scroll/motion checks (`scroll-motion.md`) | | | | |
 | Functional paths | | | | |
 
 - Unrun/blocked checks and reasons:

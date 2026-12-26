@@ -739,7 +739,7 @@
       "name": "muse-design",
       "description": "Full website design department: evidence-guided visual and product design from a brief, idea, or reference \u2014 UI design, UX flows, in-product UX writing, dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, canvas previews, and 3D web scenes \u2014 routed through eighteen modes, with decision adoption, design authority precedence, validated-thesis gates, project taste controls, persistent design-contract validation, read-only source extraction, prompt craft, and generated-output curation. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, wireframe or mock up, design a logo or identity, build social templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, preview components, integrate 3D assets, craft prompts or curate AI output, or extract a design system from a screenshot, URL, or design file. Not for refactoring existing UI (refactor-ui) or animation (animate).",
       "path": "skills/agency-delivery/muse-design/SKILL.md",
-      "version": "2.9.0",
+      "version": "2.10.0",
       "category": "agency-delivery",
       "tools": [
         "bash",
