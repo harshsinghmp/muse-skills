@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-26T15:41:36.173Z",
-  "head": "cf8fb702302e957b7cca562a1c586ddded7f0e2e",
+  "updatedAt": "2026-12-26T15:54:13.028Z",
+  "head": "a23e0ef9d37397161d691101c1dc93de4e3e5cf1",
   "watermark": {
-    "point": 427,
-    "commit": "cf8fb702302e957b7cca562a1c586ddded7f0e2e",
-    "date": "2026-12-26T15:41:36.174Z",
+    "point": 430,
+    "commit": "a23e0ef9d37397161d691101c1dc93de4e3e5cf1",
+    "date": "2026-12-26T15:54:13.029Z",
     "releaseTag": "v10.4.2"
   },
   "agentWatermark": {
@@ -19767,6 +19767,111 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-26T15:41:27.194Z"
+    },
+    {
+      "id": "DP-0428",
+      "point": 428,
+      "commit": "69c5593f6249c03b9cbd23094cc5f25a65175a09",
+      "shortCommit": "69c5593",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #703 from harshsinghmp/docs/post-new-project-design-contract-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T15:53:30.585Z"
+    },
+    {
+      "id": "DP-0429",
+      "point": 429,
+      "commit": "a3124d48a616a439310782bbbc922b21c4754eea",
+      "shortCommit": "a3124d4",
+      "date": "2026-12-26",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "bound prompt-craft negation scope",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-design/scripts/prompt-craft.ts", "tests/design-upgrade.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"prompt craft\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"prompt craft\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"prompt craft\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T15:53:30.586Z"
+    },
+    {
+      "id": "DP-0430",
+      "point": 430,
+      "commit": "a23e0ef9d37397161d691101c1dc93de4e3e5cf1",
+      "shortCommit": "a23e0ef",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #704 from harshsinghmp/fix/muse-design-prompt-negation-scope",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T15:53:30.586Z"
     }
   ]
 }
