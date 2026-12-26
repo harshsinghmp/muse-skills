@@ -112,11 +112,11 @@ function missingViews(views: readonly string[], required: readonly string[]): st
   return required.filter((view) => !present.has(view));
 }
 
-function statusReason(receipt: UsageReceipt, status: CheckStatus): string | undefined {
+function statusReason(receipt: UsageReceipt, key: string, status: CheckStatus): string | undefined {
   if (status === "N/A" || status === "NOT RUN") {
     const bucket = status === "N/A" ? receipt.naReasons : receipt.notRunReasons;
-    const reasons = Object.values(bucket ?? {}).filter(hasText);
-    return reasons.length > 0 ? reasons.join("; ") : undefined;
+    const reason = bucket?.[key];
+    return hasText(reason) ? reason.trim() : undefined;
   }
   return undefined;
 }
@@ -401,7 +401,7 @@ export function checkUsageReceipt(receipt: UsageReceipt, file: string): UsageRes
       continue;
     }
     const effective = status as CheckStatus;
-    const reason = statusReason(receipt, effective);
+    const reason = statusReason(receipt, key, effective);
     if ((effective === "NOT RUN" || effective === "N/A") && !reason) {
       add(`reported:${key}`, `Reported check: ${key}`, "FAIL", `${effective} requires a reason`);
       continue;

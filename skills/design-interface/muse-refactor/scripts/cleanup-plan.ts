@@ -112,14 +112,14 @@ function missingViews(evidence: CleanupEvidence | undefined, views: readonly str
   return views.filter((view) => !present.has(view));
 }
 
-function statusReason(plan: CleanupPlan, status: CheckStatus): string | undefined {
+function statusReason(plan: CleanupPlan, key: string, status: CheckStatus): string | undefined {
   if (status === "N/A") {
-    const reasons = Object.values(plan.naReasons ?? {}).filter(hasText);
-    return reasons.length > 0 ? reasons.join("; ") : undefined;
+    const reason = plan.naReasons?.[key];
+    return hasText(reason) ? reason.trim() : undefined;
   }
   if (status === "NOT RUN") {
-    const reasons = Object.values(plan.notRunReasons ?? {}).filter(hasText);
-    return reasons.length > 0 ? reasons.join("; ") : undefined;
+    const reason = plan.notRunReasons?.[key];
+    return hasText(reason) ? reason.trim() : undefined;
   }
   return undefined;
 }
@@ -338,7 +338,7 @@ export function checkCleanupPlan(plan: CleanupPlan, file: string): CleanupResult
       continue;
     }
     const effective = status as CheckStatus;
-    const reason = statusReason(plan, effective);
+    const reason = statusReason(plan, key, effective);
     if ((effective === "NOT RUN" || effective === "N/A") && !reason) {
       add(`reported:${key}`, `Reported check: ${key}`, "FAIL", `${effective} requires a reason`);
       continue;

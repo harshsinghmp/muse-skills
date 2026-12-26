@@ -61,7 +61,7 @@ Eliminate blind code generation and fragile fixed-pixel styling. `canvas-relay` 
 3. **PostMessage Hot-Swap Bridge**:
    - Implements a bi-directional event listener (`type: 'CANVAS_UPDATE'`) allowing real-time hot-reloading of inner HTML without destroying iframe state or reloading network bundles.
 4. **Self-Contained Utility Handling**:
-   - Evaluates utility classes against local styles only; never loads third-party runtime scripts or external styles from the network.
+   - Semantic CSS comes first; with `includeTailwind` enabled (default), recognized utility classes compile into an in-document local Tailwind-v4-preset-compatible CSS subset (CSP-safe, no runtime/CDN); `includeTailwind: false` omits it. For production use semantic CSS, then UnoCSS with the Tailwind v4 preset, not pure Tailwind.
 
 ### CNV-002: Dynamic OKLCH Palette Visualizer
 
@@ -81,7 +81,7 @@ Architectural diagrams communicate complex workflows to clients and teams:
 1. **Syntax Hazard Prevention**:
    - Audits against common syntax pitfalls: unquoted parentheses inside node brackets (e.g. `id["Label (Extra)"]`), illegal unescaped HTML characters (`<`, `>`), and missing graph headers.
 2. **Standalone Interactive Viewer**:
-   - Bundles the Mermaid source into a standalone HTML viewer with modern fluid CSS styling, dynamic viewport scaling (`100dvh`), and cross-browser zoom support; rendering uses a locally supplied diagram runtime and the export never fetches external scripts.
+   - Exports a standalone CSP-fenced HTML viewer with fluid CSS and `100dvh` scaling: source-only by default, or rendered when the caller supplies a local Mermaid runtime (`localRuntime`/`runtimePath` or `--mermaid-runtime`); it never fetches external scripts or loads a CDN.
 
 ### CNV-004: Token-Gated Visual Sandbox Isolation
 

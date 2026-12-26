@@ -21,6 +21,7 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   type Stats,
   statSync,
   writeFileSync,
@@ -804,6 +805,19 @@ function parseHtmlSource(htmlFile: string, sink: CssSink, parsedCss: Set<string>
     }
     if (!existsSync(linked)) {
       throw new SourceExtractionError(`Cannot read linked stylesheet "${linked}" referenced by "${htmlFile}"`);
+    }
+    const realSnapshotDir = realpathSync(snapshotDir);
+    const realLinked = realpathSync(linked);
+    const realRelativePath = relative(realSnapshotDir, realLinked);
+    if (
+      !realRelativePath ||
+      realRelativePath === ".." ||
+      realRelativePath.startsWith(`..${sep}`) ||
+      isAbsolute(realRelativePath)
+    ) {
+      throw new SourceExtractionError(
+        `Cannot read linked stylesheet "${href}" referenced by "${htmlFile}": path escapes the snapshot directory`,
+      );
     }
     if (parsedCss.has(linked)) continue;
     parsedCss.add(linked);

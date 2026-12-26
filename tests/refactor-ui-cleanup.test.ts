@@ -284,6 +284,24 @@ describe("muse-refactor UI cleanup workflow — validator", () => {
     expect(findCheck(passed, "reported:assistive-tech")?.status).toBe("N/A");
     expect(passed.verdict).toBe("PASS");
 
+    const unrelatedNaReason = basePlan();
+    unrelatedNaReason.checks = { "assistive-tech": "N/A" };
+    unrelatedNaReason.naReasons = { "keep-protection": "No project taste controls or Keep items declared" };
+    const unrelatedNaResult = checkCleanupPlan(unrelatedNaReason, "plan.json");
+    expect(findCheck(unrelatedNaResult, "reported:assistive-tech")?.status).toBe("FAIL");
+    expect(findCheck(unrelatedNaResult, "reported:assistive-tech")?.evidence).toContain("N/A requires a reason");
+    expect(unrelatedNaResult.verdict).toBe("FAIL");
+
+    const unrelatedNotRunReason = basePlan();
+    unrelatedNotRunReason.checks = { "assistive-tech": "NOT RUN" };
+    unrelatedNotRunReason.notRunReasons = { "tell-scan": "Static scan unavailable on this generated page" };
+    const unrelatedNotRunResult = checkCleanupPlan(unrelatedNotRunReason, "plan.json");
+    expect(findCheck(unrelatedNotRunResult, "reported:assistive-tech")?.status).toBe("FAIL");
+    expect(findCheck(unrelatedNotRunResult, "reported:assistive-tech")?.evidence).toContain(
+      "NOT RUN requires a reason",
+    );
+    expect(unrelatedNotRunResult.verdict).toBe("FAIL");
+
     const invalid = basePlan();
     invalid.checks = { weird: "MAYBE" as never };
     expect(checkCleanupPlan(invalid, "plan.json").verdict).toBe("FAIL");
