@@ -25,7 +25,7 @@ import {
   statSync,
   writeFileSync,
 } from "node:fs";
-import { dirname, extname, resolve } from "node:path";
+import { dirname, extname, isAbsolute, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import {
   CANONICAL_SECTIONS,
@@ -777,7 +777,31 @@ function parseHtmlSource(htmlFile: string, sink: CssSink, parsedCss: Set<string>
         `Cannot read external stylesheet "${href}" referenced by "${htmlFile}": capture it locally and pass it as a source`,
       );
     }
-    const linked = resolve(dirname(htmlFile), href.split(/[?#]/)[0]);
+    const hrefPath = href.split(/[?#]/)[0];
+    if (
+      !hrefPath ||
+      /^[a-z][a-z0-9+.-]*:/i.test(hrefPath) ||
+      isAbsolute(hrefPath) ||
+      hrefPath.startsWith("/") ||
+      hrefPath.startsWith("\\")
+    ) {
+      throw new SourceExtractionError(
+        `Cannot read linked stylesheet "${href}" referenced by "${htmlFile}": use a relative .css path inside the snapshot directory`,
+      );
+    }
+    if (extname(hrefPath).toLowerCase() !== ".css") {
+      throw new SourceExtractionError(
+        `Cannot read linked stylesheet "${href}" referenced by "${htmlFile}": linked stylesheets must be local .css files`,
+      );
+    }
+    const snapshotDir = dirname(htmlFile);
+    const linked = resolve(snapshotDir, hrefPath);
+    const relativePath = relative(snapshotDir, linked);
+    if (!relativePath || relativePath === ".." || relativePath.startsWith(`..${sep}`) || isAbsolute(relativePath)) {
+      throw new SourceExtractionError(
+        `Cannot read linked stylesheet "${href}" referenced by "${htmlFile}": path escapes the snapshot directory`,
+      );
+    }
     if (!existsSync(linked)) {
       throw new SourceExtractionError(`Cannot read linked stylesheet "${linked}" referenced by "${htmlFile}"`);
     }
