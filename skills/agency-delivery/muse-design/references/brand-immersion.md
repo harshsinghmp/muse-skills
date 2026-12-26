@@ -13,8 +13,8 @@
 - The scaffold commands are opt-in and must respect existing CSS variables before
   falling back to defaults; never overwrite client tokens or files without
   explicit approval.
-- Every color pair and contrast claim is measured; unverified checks are
-  reported as `NOT RUN` with a reason.
+- Every color pair and contrast claim is measured to WCAG 2.2 AA; unverified
+  checks are reported as `NOT RUN` with a reason.
 - Keyboard accessibility is preserved: no `outline: none` without a visible
   focus alternative, and no focus ring clipping on rounded components.
 
@@ -138,8 +138,8 @@ a layout probe is available. Report measured vs `NOT RUN` distinctly.
 - [ ] Adaptive dark/light SVG favicon present in `public/favicon.svg`.
 - [ ] `site.webmanifest` configured with brand `theme_color` and `background_color`.
 - [ ] Existing client tokens preserved; no invented values.
-- [ ] Audit JSON includes evidence and `NOT RUN` reasons; no silent pass.
-- [ ] Layout checked at 390px and 1280px; unrun browser probes marked `NOT RUN`.
+- [ ] Audit JSON includes evidence and `NOT RUN` reasons; no silent pass; brand-assets score is brand-immersion only, never the strict website critic.
+- [ ] Layout checked at 1440/390/320/768/1280/1920 (full matrix where relevant); 200% zoom/320 reflow, 24×24 target minimum (~44–48 preferred), and unrun browser probes marked `NOT RUN`; non-web checks `N/A` with reason.
 
 ## Support refs
 
@@ -147,4 +147,4 @@ Load only the linked sections:
 
 - `visual-foundations.md` §2 Colour, §3 Typography, §6 Elevation/effects
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts, §3
-  Read-only boundaries
+  Read-only boundaries; `web-standards-2027.md` §1 Applicability/N/A, §2 Viewports, §4 Fluid sizing, §7 Fixed-value flags, §8 Accessibility, §9 Performance, §10 QA/evidence; `design-critic-2027.md` §1 Independence, §5 Findings, §6 Labels

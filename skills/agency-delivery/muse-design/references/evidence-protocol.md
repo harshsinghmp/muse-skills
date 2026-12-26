@@ -16,9 +16,11 @@ Use this section whenever a deliverable reports checks or verification.
 - Do not use "verified", "tested", "accessible", or "responsive" without a
   receipt. If a claim cannot be measured, say what remains unverified.
 - Distinguish observed facts from assumptions (`ASSUMED`) and speculative
-  recommendations. Never present an assumption as a measurement.
+  recommendations. Never present an assumption as a measurement. Use the
+  evidence labels `Verified / Not tested / Inferred / Blocked` alongside the
+  four check statuses; never report simulated preview HTML as real-device QA.
 - No self-certification: the producer of a change is not the sole verifier when
-  an independent reviewer or automated check is available.
+  an independent reviewer, strict critic, or automated check is available.
 - Approval and adoption claims need receipts too: named approval, budget line,
   or usage signal tied to the goal. Without them, report `NOT RUN`.
 
@@ -26,8 +28,12 @@ Use this section whenever a deliverable reports checks or verification.
 
 Use this section before changing or auditing UI, layouts, or assets.
 
-- Capture the baseline before the first edit: widths **390px** and **1280px**,
-  plus any states or routes in scope. Record the commands or paths used.
+- Capture the baseline before the first edit: **1440×900 CSS px at DPR 1**
+  desktop reference, **390** mandatory mobile, **320** mandatory reflow,
+  **1280** compact-laptop test, plus any states/routes in scope. Required QA
+  views: **1440/390/320/768/1280/1920**; run the full matrix
+  320/360/390/430/480/640/768/900/1024/1280/1440/1920/2560/3440 where layout,
+  content, media, or interactions change. Record commands/paths used.
 - Record write-blocked conditions before read-only work: no file edits, no
   token writes, no shared-data writes, no migration.
 - Name each receipt: check, method/command, result, and exact value where
@@ -92,7 +98,8 @@ Use this section as the default output shape for the checks table.
 |---|---|---|---|
 | Contrast pairs | measured token pairs | PASS / FAIL | 5.1:1 body, 3.4:1 large |
 | Keyboard path | manual tab pass | NOT RUN | no browser session |
-| 390/1280 layout | screenshots | PASS | baseline captured before edit |
+| 1440/390/320/768/1280/1920 layout | browser screenshots | PASS | baseline captured before edit |
+| Full matrix (320–3440) | browser sweep | NOT RUN | list forbidden if no browser |
 ```
 
 - Keep receipts concise. Prefer one row per check with an exact number or

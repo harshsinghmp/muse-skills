@@ -792,7 +792,7 @@ describe("Invocation UX & conventions", () => {
     // Verify Asset Weight, CLS, and a11y documentation
     expect(content).toContain("Asset Weight Budget & Cumulative Layout Shift (CLS) Immunization");
     expect(content).toContain("The Zero-CLS Layout Contract");
-    expect(content).toContain("Accessible Semantic Keyboard & Focus Invariants (WCAG 2.1 AA)");
+    expect(content).toContain("Accessible Semantic Keyboard & Focus Invariants (WCAG 2.2 AA)");
     expect(content).toContain("The Zero-Clickable-`<div>` Ban");
 
     // Test --audit-media and --audit-a11y CLI capabilities

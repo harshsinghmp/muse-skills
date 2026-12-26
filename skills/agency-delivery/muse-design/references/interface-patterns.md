@@ -5,8 +5,8 @@ its own `## Support refs` line; never load the whole file by default.
 
 ## 1. States and feedback contract
 Use this when specifying components, wireframes, audits, or prototypes.
-- Every interactive component names all applicable states: default, hover, focus-visible,
-  active/pressed, disabled, loading, empty, error, success; precedence: disabled > loading > active > focus > hover > default.
+- Every interactive component names applicable states: default, hover, focus-visible, active/pressed,
+  disabled, loading, empty, error, success; precedence: disabled > loading > active > focus > hover > default.
 - Loading feedback after ~300ms; micro-interactions <= 2s; press feedback immediate (< 100ms).
   Never rely on hover alone for mobile; keep focus-visible for keyboard and gate hover to hover-capable pointers.
 - Async/real-time surfaces show pending, partial, stale, retry, and failure states; never freeze UI behind a blocking modal for background work.
@@ -21,8 +21,7 @@ Use this when designing controls and input flows.
   related input together; mark optional fields rather than most required.
 - Use chips for multi/single choice where tiny checkboxes/radios hurt targets;
   selected state is unmistakable (checkmark multi, outline single).
-- Touch targets >= 44x44px mobile / >= 40px dense desktop; inputs use >= 16px
-  text to avoid mobile auto-zoom.
+- Pointer targets >= 24×24 CSS px where WCAG 2.2 exceptions do not apply; prefer ~44–48px touch targets and >= 16px inputs to avoid mobile auto-zoom.
 
 ## 3. Navigation, IA, and wayfinding
 Use this when defining menus, sidebars, breadcrumbs, or search.
@@ -64,14 +63,12 @@ Use this when designing status communication or overlays.
 
 ## 6. Mobile, touch, overlays, and scrolling
 Use this when adapting a flow to small screens and touch input.
-- Mobile modals become full-width bottom sheets with a visible, adequately sized
-  dismiss affordance and safe-area padding.
+- Mobile modals become full-width bottom sheets with a visible, adequately sized dismiss affordance, safe-area padding (`env(safe-area-inset-*)`), and focus return.
 - Swipe affordances show the next item or edge bleed (~one finger width); dots
   alone are too weak as the only cue.
 - Avoid nested/double scroll regions; keep one primary scroll container; keep
   sticky bars safe for notch/status/gesture areas.
-- Targets stay >= 44x44px on touch, avoid crowding near screen edges, and reflow
-  portrait -> landscape without clipping.
+- Targets stay >= 24×24 CSS px minimum (prefer ~44–48px touch), avoid crowding near edges, and reflow at 320 CSS px / portrait-landscape without clipping.
 - Use slide-over drawers or compact sheets for contextual detail instead of
   losing parent position. Respect reduced motion.
 
@@ -109,7 +106,7 @@ Use this as a quick reference when specifying values.
 | Spacing base | 4px or 8px scale (2/4/8/12/16/24/32/48/64) |
 | Body size | 16px base; 18–24px desktop; line-height ~1.5 |
 | Heading line-height | ~1.15 (<= 1.25) |
-| Touch target | >= 44x44px mobile; >= 40px dense desktop |
+| Pointer target | >= 24×24 CSS px minimum where exceptions do not apply; prefer ~44–48px touch |
 | Input text / height | >= 16px; 32 / 40 / 48px by density |
 | Field gaps | label -> field 8px; field -> helper 4px |
 | Button padding | ~1em vertical / 2em horizontal, font >= 14px |

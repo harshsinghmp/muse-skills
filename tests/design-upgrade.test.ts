@@ -51,9 +51,11 @@ const ROUTED_MODES = [
 
 const SUPPORT_FILES = [
   "decision-adoption.md",
+  "design-critic-2027.md",
   "evidence-protocol.md",
   "interface-patterns.md",
   "visual-foundations.md",
+  "web-standards-2027.md",
 ];
 
 const UPGRADED_MODE_REFS = [
@@ -221,6 +223,9 @@ describe("muse-design upgrade — routed surface and progressive disclosure", ()
     expect(headings(path.join(DESIGN_TEMPLATES, "state-matrix.md"))).toEqual([1, 2, 3, 4, 5]);
     expect(headings(path.join(DESIGN_TEMPLATES, "component-doc.md"))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
     expect(headings(path.join(DESIGN_TEMPLATES, "decision-brief.md"))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(headings(path.join(DESIGN_TEMPLATES, "responsive-qa-checklist.md"))).toEqual([1, 2, 3, 4, 5, 6, 7]);
+    expect(headings(path.join(DESIGN_TEMPLATES, "design-critique.md"))).toEqual([1, 2, 3, 4, 5]);
+    expect(headings(path.join(DESIGN_TEMPLATES, "change-report.md"))).toEqual([1, 2, 3, 4]);
 
     const consumers = ["SKILL.md", ...UPGRADED_MODE_REFS.map((file) => `references/${file}`)]
       .map((file) => fs.readFileSync(path.join(DESIGN_DIR, file), "utf8"))
@@ -238,6 +243,8 @@ describe("muse-design upgrade — support-ref anchors and evidence vocabulary", 
       "interface-patterns.md": 9,
       "evidence-protocol.md": 6,
       "decision-adoption.md": 8,
+      "web-standards-2027.md": 10,
+      "design-critic-2027.md": 8,
     };
     for (const [file, count] of Object.entries(expected)) {
       const content = fs.readFileSync(path.join(DESIGN_REFS, file), "utf8");
@@ -332,6 +339,188 @@ describe("muse-design upgrade — support-ref anchors and evidence vocabulary", 
       expect(content).toContain("PASS / FAIL / NOT RUN / N/A");
       expect(content).toContain("390");
       expect(content).toContain("1280");
+    }
+  });
+
+  test("2027 web standard encodes the mandatory viewport matrix and modern CSS contracts", () => {
+    const standard = fs.readFileSync(path.join(DESIGN_REFS, "web-standards-2027.md"), "utf8");
+    const normalized = standard.replace(/\s+/g, " ").replace(/\*\*/g, "").replace(/`/g, "");
+    for (const required of [
+      "Non-routed support reference",
+      "mobile-first",
+      "320, 360, 390, 430, 480, 640, 768, 900, 1024, 1280, 1440, 1920, 2560, 3440 CSS px",
+      "Required QA views are 1440, 390, 320, 768, 1280, 1920",
+      "test viewports, not mandatory breakpoints",
+      "640, 768, 1024, 1280, 1536",
+      "CSS Grid, Flexbox, and intrinsic layout",
+      "minmax()",
+      "fit-content()",
+      "auto-fit",
+      "auto-fill",
+      "@container",
+      "container-type",
+      "clamp()",
+      "rem/em",
+      "dvh",
+      "svh",
+      "lvh",
+      "dvw",
+      "cqw",
+      "dvh for full-height app shells",
+      "svh when stable small-viewport sizing",
+      "env(safe-area-inset-*)",
+      "srcset",
+      "sizes",
+      "aspect-ratio",
+      "object-fit",
+      "object-position",
+      "Fixed pixel values are permitted only with a documented technical/design reason",
+      "WCAG 2.2 AA",
+      "200% browser/text zoom",
+      "320 CSS-px reflow",
+      "prefers-reduced-motion",
+      "24×24 CSS px",
+      "~44–48px",
+      "LCP ≤ 2.5s",
+      "INP ≤ 200ms",
+      "CLS ≤ 0.1",
+      "p75",
+      "Never present screenshot simulation or generated preview HTML as real-device testing",
+      "N/A",
+      "Verified",
+      "Not tested",
+      "Inferred",
+      "Blocked",
+    ]) {
+      expect(normalized).toContain(required);
+    }
+  });
+
+  test("strict critic rubric encodes weights, bands, automatic rejection, six-field findings, and labels", () => {
+    const critic = fs.readFileSync(path.join(DESIGN_REFS, "design-critic-2027.md"), "utf8");
+    const normalized = critic.replace(/\s+/g, " ").replace(/\*\*/g, "").replace(/`/g, "");
+    for (const required of [
+      "Non-routed support reference",
+      "Visual 25",
+      "Responsive 20",
+      "Accessibility 20",
+      "Performance 15",
+      "Interaction 10",
+      "QA 10",
+      "90–100 Approved",
+      "80–89 Conditional approval + remediation required",
+      "Below 80 Rejected",
+      "Automatic rejection for any Critical accessibility, responsive, or functional failure",
+      "Critical",
+      "High",
+      "Medium",
+      "Low",
+      "Mode/component/viewport",
+      "Observed issue",
+      "Supporting evidence",
+      "User impact",
+      "Recommended correction",
+      "Verification method",
+      "Verified",
+      "Not tested",
+      "Inferred",
+      "Blocked",
+      "brand-assets.ts",
+      "must never substitute for this rubric",
+      "N/A",
+    ]) {
+      expect(normalized).toContain(required);
+    }
+  });
+
+  test("new 2027 templates carry the QA, critique, and change-report contracts", () => {
+    const qa = fs.readFileSync(path.join(DESIGN_TEMPLATES, "responsive-qa-checklist.md"), "utf8");
+    const qaNorm = qa.replace(/\s+/g, " ").replace(/\*\*/g, "").replace(/`/g, "");
+    for (const required of [
+      "1440, 390, 320, 768, 1280, 1920 CSS px",
+      "320, 360, 390, 430, 480, 640, 768, 900, 1024, 1280, 1440, 1920, 2560, 3440 CSS px",
+      "PASS / FAIL / NOT RUN / N/A",
+      "Verified / Not tested / Inferred / Blocked",
+      "WCAG 2.2 AA",
+      "200% browser/text zoom and 320 CSS-px reflow",
+      "24×24 CSS px",
+      "LCP ≤2.5s, INP ≤200ms, CLS ≤0.1",
+      "@container",
+      "clamp()",
+      "dvh",
+      "env(safe-area-inset-*)",
+      "srcset",
+      "simulation/preview HTML is labelled as such and never counted as real-device testing",
+    ]) {
+      expect(qaNorm).toContain(required);
+    }
+    const critique = fs.readFileSync(path.join(DESIGN_TEMPLATES, "design-critique.md"), "utf8");
+    const critiqueNorm = critique.replace(/\s+/g, " ").replace(/\*\*/g, "").replace(/`/g, "");
+    for (const required of [
+      "Required views checked: 1440 / 390 / 320 / 768 / 1280 / 1920 CSS px",
+      "Verified / Not tested / Inferred / Blocked",
+      "PASS / FAIL / NOT RUN / N/A",
+      "Visual | 25",
+      "Responsive | 20",
+      "Accessibility | 20",
+      "Performance | 15",
+      "Interaction | 10",
+      "QA | 10",
+      "Automatic rejection gate",
+      "Mode/component/viewport",
+      "Observed issue",
+      "Supporting evidence",
+      "User impact",
+      "Recommended correction",
+      "Verification method",
+      "90–100 Approved",
+      "80–89 Conditional approval + remediation required",
+      "<80 Rejected",
+    ]) {
+      expect(critiqueNorm).toContain(required);
+    }
+    const change = fs.readFileSync(path.join(DESIGN_TEMPLATES, "change-report.md"), "utf8");
+    for (const required of [
+      "Before/after summary",
+      "Validation and regression report",
+      "Rollback instructions",
+      "PASS / FAIL / NOT RUN / N/A",
+    ]) {
+      expect(change).toContain(required);
+    }
+    const skill = fs.readFileSync(SKILL_PATH, "utf8");
+    for (const template of ["responsive-qa-checklist.md", "design-critique.md", "change-report.md"]) {
+      expect(skill).toContain(template);
+    }
+  });
+
+  test("every routed mode applies WCAG 2.2 AA and 2027 support or records N/A with reason", () => {
+    for (const mode of ROUTED_MODES) {
+      const content = fs.readFileSync(path.join(DESIGN_REFS, `${mode}.md`), "utf8");
+      const normalized = content.replace(/\s+/g, " ");
+      expect({ mode, wcag22: normalized.includes("WCAG 2.2") }).toEqual({ mode, wcag22: true });
+      expect({ mode, standard: normalized.includes("web-standards-2027.md") }).toEqual({
+        mode,
+        standard: true,
+      });
+      expect({ mode, critic: normalized.includes("design-critic-2027.md") }).toEqual({ mode, critic: true });
+      expect({ mode, statuses: normalized.includes("PASS / FAIL / NOT RUN / N/A") }).toEqual({
+        mode,
+        statuses: true,
+      });
+      const hasViewportBaseline = ["1440", "390", "320"].every((width) => normalized.includes(width));
+      if (!hasViewportBaseline) {
+        // Non-web modes must explicitly mark the page matrix N/A with a reason
+        // rather than forcing the page-viewport matrix onto fixed artifacts.
+        expect({ mode, nonWebNA: normalized.includes("N/A") && normalized.includes("reason") }).toEqual({
+          mode,
+          nonWebNA: true,
+        });
+      }
+    }
+    for (const mode of ["logo", "slides", "socials"]) {
+      const content = fs.readFileSync(path.join(DESIGN_REFS, `${mode}.md`), "utf8");
+      expect(content.toLowerCase()).toContain("non-web");
     }
   });
 

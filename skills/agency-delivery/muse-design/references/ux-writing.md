@@ -16,6 +16,9 @@
   action keeps one name through the whole flow.
 - Label buttons with specific verbs; destructive actions are distinct. Never
   use placeholder text as a label. Never promise behavior the product lacks.
+- Interface copy meets WCAG 2.2 AA: labels/errors programmatically associated,
+  no colour-only or icon-only meaning, plain-language next steps, and copy that
+  survives 200% zoom, 320 reflow, localization expansion, and screen readers.
 - Mark localization risks (length, pluralization, gender, date/currency/name
   order); do not silently assume one grammar.
 
@@ -68,9 +71,11 @@ A copy deck mapped to interface location, with:
 - [ ] Localization risks (plurals, length, placeholders, order) are marked.
 - [ ] No marketing claims, invented capabilities, or unverified promises.
 - [ ] Every check has a receipt or is explicitly `NOT RUN`; status vocabulary
-      is `PASS / FAIL / NOT RUN / N/A`.
-- [ ] Strings checked at 390px and 1280px where UI width constrains wrap or
-      truncation.
+      is `PASS / FAIL / NOT RUN / N/A` with evidence labels
+      `Verified / Not tested / Inferred / Blocked`.
+- [ ] Strings checked at 1440/390/320/768/1280/1920 where UI width constrains
+      wrap or truncation; copy-only deliverables mark layout/performance QA
+      `N/A` with reason; web-rendered strings follow the 2027 web standard.
 
 ## Routing
 
@@ -91,3 +96,5 @@ Load only the linked sections:
 - `interface-patterns.md` §1 (states and feedback), §2 (actions/forms), §5
   (feedback/errors/alerts)
 - `evidence-protocol.md` §1 (status vocabulary and honest claims)
+- `web-standards-2027.md` §1 Applicability/N/A, §4 Fluid sizing/type, §8 Accessibility, §10 QA/evidence
+- `design-critic-2027.md` §5 Findings, §6 Labels

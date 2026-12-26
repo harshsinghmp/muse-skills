@@ -36,11 +36,17 @@ only what applies; mark missing items `NOT RUN` or `N/A` with a reason.
 
 | Width | Path | State(s) captured | Captured before change? |
 |---|---|---|---|
-| 390px | | | yes / no |
-| 1280px | | | yes / no |
-| other (if relevant) | | | |
+| 1440×900 reference (DPR 1) | | | yes / no |
+| 390 mobile | | | yes / no |
+| 320 reflow | | | yes / no |
+| 768 | | | yes / no |
+| 1280 compact-laptop | | | yes / no |
+| 1920 | | | yes / no |
+| other / full matrix (320–3440 where relevant) | | | |
 
-Record the commands/tools used and any states that could not be captured.
+Record the commands/tools, browser/device, test date, and any states that could
+not be captured (`NOT RUN` / `Not tested` / `Blocked` with reason). Attach the
+2027 QA checklist/receipts and mark non-web matrix checks `N/A` with reason.
 
 ## 5. System readiness gate
 
@@ -49,11 +55,15 @@ Record the commands/tools used and any states that could not be captured.
 | Token coverage adequate (actionable) | | |
 | Required primitives/components exist | | |
 | Component docs + source trace | | |
-| State coverage / accessibility checks | | |
+| State coverage / accessibility checks (WCAG 2.2 AA, 200% zoom, 320 reflow) | | |
+| Responsive QA at required views + full matrix where relevant | | |
+| Core Web Vitals p75 targets (LCP ≤2.5s, INP ≤200ms, CLS ≤0.1) evidenced or NOT RUN | | |
 | Drift check fails on planted violation | | |
 | Pilot flow implemented and diffed | | |
 
-No migration fan-out while a blocking gate is open.
+No migration fan-out while a blocking gate is open. Use `PASS / FAIL / NOT RUN /
+N/A` plus evidence labels `Verified / Not tested / Inferred / Blocked`; preview
+simulation is not real-device QA.
 
 ## 6. Blocking gaps and open questions
 

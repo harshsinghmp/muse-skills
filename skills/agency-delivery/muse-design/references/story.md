@@ -98,6 +98,8 @@ Complex data must never be dumped onto a canvas. Structure it using **Progressiv
 - **Color-Blind Safe Visualizations**: Never rely on red/green alone to convey success/error in charts; always pair with distinct symbols (e.g. checkmarks, crosses, dotted vs solid stroke).
 - **Cultural Neutrality & Localization**: Avoid culture-bound gestures, localized idioms, or region-specific currency iconography in global assets.
 - **Screen Reader Parity**: Every narrative visual must output descriptive, meaningful alt text describing both the visual content and the core takeaway.
+- **Applicability & 2027 Web Narrative**: web-rendered scrollytelling/interactive story pages apply the 2027 standard — mobile-first, 1440×900 desktop reference, mandatory 390 mobile and 320 reflow, required QA views 1440/390/320/768/1280/1920, intrinsic Grid/Flexbox/container-query layout, fluid `clamp()` tokens (`rem`/`em`), responsive media (`srcset`/`sizes`, `aspect-ratio`, explicit dimensions), `prefers-reduced-motion` alternatives for every scroll/reveal/motion sequence, WCAG 2.2 AA contrast + keyboard/focus, 200% zoom/320 reflow, targets ≥24×24 CSS px (~44–48px preferred), and p75 LCP ≤2.5s / INP ≤200ms / CLS ≤0.1. Video, deck, carousel, and static infographic outputs mark the page-viewport matrix and CWV `N/A` with reason and keep contrast/alt-text/motion-safety checks.
+- **Evidence**: record `PASS / FAIL / NOT RUN / N/A` with evidence labels `Verified / Not tested / Inferred / Blocked`; never pass a storyboard/mockup as browser QA.
 
 ## Support refs
 
@@ -106,3 +108,6 @@ Load only the linked sections:
 - `visual-foundations.md` §5 Layout, §7 Copy-first, §8 Imagery
 - `interface-patterns.md` §8 Charts, §9 Measurements
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
+- `web-standards-2027.md` §1 Applicability/N/A, §2 Viewports, §3 Layout, §4 Fluid sizing, §5 Viewport/safe areas, §6 Media, §8 Accessibility, §9 Performance/CWV, §10 QA/evidence
+- `design-critic-2027.md` §5 Findings, §6 Labels, §7 Responsive checks
+- `templates/responsive-qa-checklist.md` when a web-rendered narrative page is QA'd

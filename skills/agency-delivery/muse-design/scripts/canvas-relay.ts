@@ -10,6 +10,7 @@
  *
  * Usage:
  *   bun canvas-relay.ts --preview-component --input <component.html> [--viewport mobile|tablet|desktop] [--json]
+ *   Viewports: mobile 390, tablet 1024, desktop 1440 (2027 reference), fluid 0 (100%)
  *   bun canvas-relay.ts --audit-palette --input <palette.json> [--json]
  *   bun canvas-relay.ts --export-mermaid --input <graph.mmd> [--output <file.html>] [--json]
  *   bun canvas-relay.ts --audit-sandbox --input <page.html> [--json]
@@ -105,7 +106,7 @@ export function generateComponentPreview(input: PreviewInput): PreviewBundle {
   const viewportWidths: Record<ViewportMode, number> = {
     mobile: 390,
     tablet: 1024,
-    desktop: 1280,
+    desktop: 1440,
     fluid: 0,
   };
 
@@ -165,9 +166,10 @@ export function generateComponentPreview(input: PreviewInput): PreviewBundle {
       ${containerStyle}
       background-color: ${theme === "dark" ? "oklch(0.18 0.02 260)" : "oklch(1 0 0)"};
       container-type: inline-size;
-      overflow: hidden;
+      overflow: visible;
+      overflow-wrap: anywhere;
       padding-inline: clamp(1rem, 2.5cqi, 2.5rem);
-      padding-block: clamp(1rem, 2.5cqi, 2.5rem);
+      padding-block: clamp(1rem, 2.5cqi, 2.5rem) env(safe-area-inset-bottom, 0px);
     }
 
     /* Modern fluid typography hierarchy */

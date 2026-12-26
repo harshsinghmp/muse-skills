@@ -57,6 +57,8 @@ const NON_ROUTED_REFERENCES: Record<string, Set<string>> = {
     "interface-patterns.md",
     "evidence-protocol.md",
     "decision-adoption.md",
+    "web-standards-2027.md",
+    "design-critic-2027.md",
   ]),
   "muse-obliterate": new Set(["pacman-orphans.md"]),
 };

@@ -1,5 +1,20 @@
 # branding — Brand identity system: from logo+brief to tokens, assets rules, and voice guidelines.
 
+## Critical rules
+
+- Apply the 2027 web defaults in the brand-to-web handoff: **1440×900 CSS px DPR 1
+  desktop reference**, mandatory **390 mobile** and **320 reflow**, **1280
+  compact-laptop test**, optional **1024 tablet**, required QA views
+  **1440/390/320/768/1280/1920** plus full matrix where relevant. Emit fluid
+  type/spacing tokens (`clamp()` with `rem`/`em`), intrinsic Grid/Flexbox/
+  container-query notes, responsive media (`srcset`/`sizes`, `aspect-ratio`),
+  dynamic viewport/safe-area notes, and fixed-px exceptions with reasons.
+- Default to WCAG 2.2 AA, reduced-motion-safe brand motion, 200% zoom/320
+  reflow, and pointer targets ≥24×24 CSS px where exceptions do not apply
+  (~44–48px preferred). Non-web identity artifacts mark page matrix/CWV `N/A`
+  with reason; never claim evidence without receipts (`PASS / FAIL / NOT RUN / N/A`,
+  labels `Verified / Not tested / Inferred / Blocked`).
+
 ## Intake
 
 - Approved logo (or run `logo` mode first)
@@ -18,7 +33,7 @@
 3. Map the decider, approvers, and actual approval path (mark unstated roles or paths `ASSUMED`/`UNKNOWN`), and keep a backup evidence slide ready: objection, proof receipt, tradeoff, ask.
 4. Derive the color system from the mark: primary roles, neutrals ramp, semantic set; OKLCH with hex equivalents. Default heuristics (override when brand evidence supports it): one accent, saturation < 80%, a single gray family, off-black instead of pure `#000000`.
 5. Choose the type pairing (display + text) and scale (1.25 ratio default heuristic, override with evidence); state fallbacks.
-6. Define spacing, radius, and elevation scales to match the brand feel (sharp = technical, rounded = friendly).
+6. Define spacing, radius, elevation, and fluid type scales to match the brand feel (sharp = technical, rounded = friendly); include `clamp()`/`rem` fluid tokens and fixed-px exceptions with reasons for the web handoff.
 7. Set imagery direction: photography style, illustration rules, iconography weight.
 8. Write voice principles in 3–5 rules with good/bad example pairs. Ban AI-copy clichés (Elevate, Seamless, Unleash, Next-Gen, Delve), lorem placeholders, and fake-round data — plain specific copy with realistic detail.
 9. Emit `.agents/brand/visual-identity.md`, `voice.md`, and tokens in `.agents/brand/tokens/`; contrast-check every default text/background pair.
@@ -47,7 +62,9 @@ Load only the linked sections:
 - `interface-patterns.md` §2 Controls/forms, §9 Measurements
 - `evidence-protocol.md` §1 Status vocabulary, §5 Before/after diffs
 - `decision-adoption.md` §1 Decision and stakeholder map, §2 Incentive and business-model fit, §4 Objection and evidence pack
-- `templates/decision-brief.md` for high-stakes identity direction gates; `templates/handoff-packet.md` for the brand-to-engineering handoff and readiness gate
+- `web-standards-2027.md` §1 Applicability/N/A, §2 Viewports, §3 Layout, §4 Fluid sizing, §5 Viewport/safe areas, §6 Media, §7 Fixed-value flags, §8 Accessibility, §9 Performance/CWV, §10 QA/evidence
+- `design-critic-2027.md` §5 Findings, §6 Labels, §7 Responsive checks
+- `templates/decision-brief.md` for high-stakes identity direction gates; `templates/handoff-packet.md` for the brand-to-engineering handoff and readiness gate; `templates/responsive-qa-checklist.md` for web QA receipts
 
 ## Sources
 

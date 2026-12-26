@@ -7,12 +7,12 @@ applicable cell; mark `N/A` with a reason rather than leaving ambiguous blanks.
 
 - Component / screen:
 - Owner / source files:
-- Viewports: 390px and 1280px (add others only when relevant):
+- Viewports: 1440×900 desktop reference, 390 mobile, 320 reflow, 768, 1280 compact-laptop, 1920 (full matrix 320/360/390/430/480/640/768/900/1024/1280/1440/1920/2560/3440 where relevant):
 - Input modes: pointer, touch, keyboard, assistive tech:
 
 ## 2. Matrix
 
-| Surface | Default | Hover | Focus-visible | Active / pressed | Disabled | Loading | Empty | Success | Error | 390px behavior | 1280px behavior |
+| Surface | Default | Hover | Focus-visible | Active / pressed | Disabled | Loading | Empty | Success | Error | 390 mobile behavior | 1440 reference behavior |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Primary action | | | | | | | | | | | |
 | Secondary action | | | | | | | | | | | |
@@ -32,7 +32,11 @@ applicable cell; mark `N/A` with a reason rather than leaving ambiguous blanks.
 - Loading feedback appears after ~300ms; press feedback is immediate;
   micro-interactions stay <= 2s.
 - Hover-only behavior is prohibited on touch; focus-visible is preserved for
-  keyboard; reduced-motion alternative is defined.
+  keyboard; reduced-motion alternative is defined; pointer targets are
+  ≥24×24 CSS px where WCAG 2.2 exceptions do not apply (~44–48px preferred).
+- Layout is mobile-first: intentional mobile composition, content-driven
+  breakpoints/container queries, fluid `clamp()` type/spacing, no fixed line-count
+  assumptions, no horizontal overflow/clipping; fixed px only with a reason.
 - Every error state includes cause + next action and preserves user input.
 - Every empty state names what is missing and the first action to resolve it.
 
@@ -42,13 +46,18 @@ applicable cell; mark `N/A` with a reason rather than leaving ambiguous blanks.
 |---|---|---|---|
 | Contrast | measured token pairs | | |
 | Keyboard path | tab/enter/escape pass | | |
-| 390px layout | screenshot / probe | | |
-| 1280px layout | screenshot / probe | | |
-| Touch targets | measured hit areas | | |
-| Reduced motion | media-query check | | |
+| 1440×900 reference | browser screenshot / probe | | |
+| 390 mobile | browser screenshot / probe | | |
+| 320 reflow | browser screenshot / probe | | |
+| 768 / 1280 / 1920 | browser screenshot / probe | | |
+| Full matrix (320–3440) | browser sweep where relevant | | |
+| 200% zoom / text resize | browser zoom probe | | |
+| Pointer targets | measured hit areas (≥24×24 px; ~44–48 preferred) | | |
+| Reduced motion | media-query / emulation check | | |
+| Core Web Vitals p75 | field/lab source with date (LCP ≤2.5s, INP ≤200ms, CLS ≤0.1) | | |
 
 ## 5. Open gaps
 
-- Unverified cells:
+- Unverified cells (with `NOT RUN` / `Not tested` / `Blocked` reason):
 - Blocking gaps / risks:
 - Next owner / mode:
