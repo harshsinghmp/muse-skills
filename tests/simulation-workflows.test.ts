@@ -1361,12 +1361,12 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
         path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "references", "story.md"),
         "utf8",
       );
-      expect(storyRef).toContain("Visual Storytelling Philosophy & The 4 Pillars");
-      expect(storyRef).toContain("The 3-Act Visual Arc");
-      expect(storyRef).toContain("The Emotional Journey Map");
-      expect(storyRef).toContain("Video Storyboarding & Motion Design Direction");
-      expect(storyRef).toContain("Information Design & Data Storytelling");
-      expect(storyRef).toContain("Cross-Platform Visual Narrative Adaptation");
+      expect(storyRef).toContain("## 1. Visual storytelling pillars and frameworks");
+      expect(storyRef).toContain("**3-act arc:**");
+      expect(storyRef).toContain("**Emotional journey map (starting heuristic):**");
+      expect(storyRef).toContain("## 3. Video Storyboarding & Motion Design Direction");
+      expect(storyRef).toContain("## 4. Information Design & Data Storytelling");
+      expect(storyRef).toContain("## 2. Cross-platform visual narrative adaptation");
     });
 
     test("devops: cloudflare covers try.cloudflare.com quick tunnels and homelab zero trust", () => {

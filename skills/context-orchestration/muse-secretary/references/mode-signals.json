@@ -2198,18 +2198,18 @@
       "text": "Point at a visual source — screenshot, live URL, design-tool link, mockup, or code — and extract its structured design system: a `design.md` brief with a responsive CSS Grid/Flexbox component layout tree, a W3C DTCG `design-tokens.json`, and an optional WCAG report. Element copy reproduces one component as a rebuild spec or a token-grounded image prompt. Token mapping maps existing code values to project tokens and r"
     },
     "slides": {
-      "heading": "design:slides — Presentation Decks, Slide Layouts & Narrative Pitch Structures",
+      "heading": "slides — Presentation decks, slide layouts, and narrative pitch structures.",
       "anchors": [
         "Playbook for decision-ready pitch decks, client proposals, product demos, case studies,…",
+        "Arcs, lengths, and layouts are starting heuristics that audience evidence can override.",
         "Critical rules",
         "Start from the decision requested, decider, deadline, and one ask; arcs/layouts/lengths…",
+        "Learn the deck plan from templates/deck-plan.md: one audience takeaway (problem →…",
         "Every factual claim needs a receipt; never invent metrics, quotes, or proof; mark…",
-        "One idea per slide, scannable in 3 seconds; WCAG 2.2 AA contrast measured, alt…",
-        "Fixed-ratio decks mark page-viewport matrix/CWV N/A with reason; web-rendered decks follow…",
-        "Evidence labels and PASS / FAIL / NOT RUN / N/A are mandatory; no unverified claim of…",
-        "Intake"
+        "One idea per slide, scannable in 3 seconds, real copy over slop; large type with measured…",
+        "Data slides: one takeaway per chart, direct labels, simplified axes, limited colour,…"
       ],
-      "text": "Playbook for decision-ready pitch decks, client proposals, product demos, case studies, and QBRs, with deck arcs and visual layouts presented as starting heuristics that evidence can override. - Start from the decision requested, decider, deadline, and one ask; arcs/layouts/lengths are heuristic defaults overridden by audience and evidence. - Every factual claim needs a receipt; never invent metrics, quotes, or proof"
+      "text": "Playbook for decision-ready pitch decks, client proposals, product demos, case studies, and QBRs. Arcs, lengths, and layouts are starting heuristics that audience evidence can override. - Start from the decision requested, decider, deadline, and one ask; arcs/layouts/lengths are heuristic defaults overridden by audience and evidence. - Learn the deck plan from `templates/deck-plan.md`: one audience takeaway (`problem"
     },
     "socials": {
       "heading": "socials — Social design system: profile kit, post templates per format, grid rhythm.",
@@ -2226,18 +2226,18 @@
       "text": "Fixed-dimension social assets are non-web artifacts: mark page-viewport matrix and web Core Web Vitals `N/A` with a reason (export ratio/dimensions), and apply only relevant WCAG 2.2 AA contrast/legibility, alt-text, safe-zone, and motion-safety checks. If an asset is delivered as a responsive web embed/page, apply the 2027 web standard and required views; record `PASS / FAIL / NOT RUN / N/A` with evidence labels and"
     },
     "story": {
-      "heading": "design:story — Visual Storytelling & Narrative Architecture Reference",
+      "heading": "story — Visual storytelling: narrative architecture, storyboards, data stories, and motion storyboards.",
       "anchors": [
-        "> Executive Scope: Visual communication, narrative architecture, storyboarding, data…",
-        "Translates brand strategy, complex data, and messaging into compelling visual narratives.",
+        "Translates brand strategy, complex data, and messaging into visual narratives with…",
         "Critical rules",
-        "One-sentence story, first-3s hook, and one signature move govern every narrative piece;…",
-        "Script in beats on a shared clock; default ≤25s for short launch video (state reason if…",
-        "Use only licensed fonts/imagery/tools; never name third-party reference brands in outputs.",
-        "WCAG 2.2 AA contrast, meaningful alt text, color-blind-safe encoding, reduced-motion…",
-        "Record PASS / FAIL / NOT RUN / N/A with evidence labels; never pass a storyboard/mock as…"
+        "One-sentence story, first-3s hook, and one signature product move govern every narrative…",
+        "Script beats on one shared clock.",
+        "Short motion-graphics default 15–25s; longer needs a stated durationReason, shorter needs…",
+        "Storyboard before production: stills and a silent cut come before polish; a stranger must…",
+        "Music written in code follows the cut's key/tempo and is mastered to a stated loudness…",
+        "Use only licensed fonts, imagery, music, and tools; never name third-party reference…"
       ],
-      "text": "> **Executive Scope**: Visual communication, narrative architecture, storyboarding, data storytelling, and emotional journey mapping across digital and physical touchpoints. Translates brand strategy, complex data, and messaging into compelling visual narratives. --- - One-sentence story, first-3s hook, and one signature move govern every narrative piece; cut anything that does not serve them. - Script in beats on a "
+      "text": "Translates brand strategy, complex data, and messaging into visual narratives with emotional journey arcs across digital and physical touchpoints. - One-sentence story, first-3s hook, and one signature product move govern every narrative piece; cut anything that does not serve them. - Script beats on one shared clock. Short motion-graphics default **15–25s**; longer needs a stated `durationReason`, shorter needs a `s"
     },
     "ui": {
       "heading": "ui — Design interfaces: layout, hierarchy, tokens, states, and copy-first specs.",

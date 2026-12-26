@@ -45,6 +45,12 @@ import {
   reviewOutput,
 } from "../skills/agency-delivery/muse-design/scripts/prompt-craft";
 import { extractSources, SourceExtractionError } from "../skills/agency-delivery/muse-design/scripts/source-extract";
+import {
+  checkStoryPlan,
+  MOTION_MAX_SECONDS,
+  MOTION_MIN_SECONDS,
+  renderStoryTimingMarkdown,
+} from "../skills/agency-delivery/muse-design/scripts/story-timing";
 import { triagePrompt } from "../skills/context-orchestration/muse-secretary/scripts/secretary";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
@@ -1515,7 +1521,7 @@ describe("muse-design upgrade — persistent design contract and offline validat
       expect(content).toContain("scripts/design-contract.ts");
       expect(content).toContain("escapeHatch");
     }
-    expect(skill).toContain("version: 2.7.0");
+    expect(skill).toContain("version: 2.8.0");
     expect(modeRows(skill)).toHaveLength(18);
     expect(getSkills()).toHaveLength(46);
     expect(getSkills().find((entry) => entry.name === "muse-design")?.description).toContain(
@@ -1905,7 +1911,7 @@ describe("muse-design upgrade — read-only source extraction into the design co
     }
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
     const readme = fs.readFileSync(path.join(DESIGN_DIR, "README.md"), "utf8");
-    expect(skill).toContain("version: 2.7.0");
+    expect(skill).toContain("version: 2.8.0");
     expect(skill).toContain("scripts/source-extract.ts");
     expect(skill).toContain("fixed-canvas");
     expect(readme).toContain("scripts/source-extract.ts");
@@ -2230,7 +2236,7 @@ describe("muse-design upgrade — prompt craft and generated-output curation", (
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.7.0");
+    expect(skill).toContain("version: 2.8.0");
     for (const required of [
       "### Prompt craft and generated-output curation (`prompt-craft.ts`)",
       "templates/prompt-library.md",
@@ -2560,7 +2566,7 @@ describe("muse-design upgrade — logo geometry checks and preview sheets", () =
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.7.0");
+    expect(skill).toContain("version: 2.8.0");
     for (const required of [
       "### Logo geometry checks and preview sheets (`logo-geometry.ts`)",
       "templates/logo-book.md",
@@ -2595,6 +2601,573 @@ describe("muse-design upgrade — logo geometry checks and preview sheets", () =
 
     expect(auditDesignCoverage().ok).toBe(true);
     expect(auditDesignCoverage().total).toBe(375);
+    expect(supportReferencesFor("muse-design")).toHaveLength(6);
+  });
+});
+
+const STORY_TIMING_SCRIPT_PATH = path.join(DESIGN_DIR, "scripts/story-timing.ts");
+const DECK_PLAN_TEMPLATE_PATH = path.join(DESIGN_TEMPLATES, "deck-plan.md");
+const MOTION_STORYBOARD_TEMPLATE_PATH = path.join(DESIGN_TEMPLATES, "motion-storyboard.md");
+
+interface MotionPlanFixture {
+  title: string;
+  oneSentenceStory: string;
+  signatureMove: string;
+  hooks: string[];
+  durationTarget?: number;
+  durationReason?: string;
+  shortFormReason?: string;
+  beats: Array<{
+    id: string;
+    start: number;
+    end: number;
+    visual: string;
+    onScreenText?: string;
+    voiceover: string;
+    motion: string;
+    audioCue: string;
+    proof: string;
+  }>;
+  measurements?: {
+    loudnessLufs: number;
+    truePeakDb: number;
+    targetLoudnessLufs: number;
+    totalFrames: number;
+    motionFrames: number;
+    frameJumpTimes: number[];
+    unreadableTextTimes: number[];
+    silentCutReviewed: boolean;
+    freshReviews: { story: boolean; motion: boolean; look: boolean; code: boolean };
+  };
+}
+
+function makeMotionPlan(overrides: Partial<MotionPlanFixture> = {}): MotionPlanFixture {
+  return {
+    title: "Launch cut",
+    oneSentenceStory: "Support teams see every queued ticket in one calm shared view.",
+    signatureMove: "The queue folds into one card that resolves in place.",
+    hooks: ["Watch the queue collapse", "One queue, no tab hunting", "Three tabs become one calm view"],
+    durationTarget: 20,
+    beats: [
+      {
+        id: "hook",
+        start: 0,
+        end: 3,
+        visual: "Queue cards scatter across three tabs",
+        onScreenText: "Three tabs. One queue.",
+        voiceover: "Support teams lose the thread across tabs.",
+        motion: "Cards slide out, camera follows the fold",
+        audioCue: "First beat lands at 1.2s",
+        proof: "Supplied queue screenshot",
+      },
+      {
+        id: "mechanism",
+        start: 3,
+        end: 8,
+        visual: "Cards merge into one shared queue",
+        onScreenText: "One shared queue",
+        voiceover: "Every ticket lands in one shared view.",
+        motion: "Signature fold, ease-out cubic",
+        audioCue: "Bass note resolves",
+        proof: "Product recording",
+      },
+      {
+        id: "benefit",
+        start: 8,
+        end: 14,
+        visual: "Ticket resolves in place",
+        onScreenText: "Resolve in place",
+        voiceover: "Reply, route, and close without leaving the view.",
+        motion: "Card lifts and settles",
+        audioCue: "Percussion drops out",
+        proof: "Workflow fixture",
+      },
+      {
+        id: "ask",
+        start: 14,
+        end: 20,
+        visual: "End card with mark and URL-free call to action",
+        onScreenText: "Try the shared queue",
+        voiceover: "Try the shared queue with your next shift.",
+        motion: "Hold on end card",
+        audioCue: "Final chord fades to silence",
+        proof: "Approved brand lockup",
+      },
+    ],
+    measurements: {
+      loudnessLufs: -14.2,
+      truePeakDb: -1.2,
+      targetLoudnessLufs: -14,
+      totalFrames: 600,
+      motionFrames: 330,
+      frameJumpTimes: [],
+      unreadableTextTimes: [],
+      silentCutReviewed: true,
+      freshReviews: { story: true, motion: true, look: true, code: true },
+    },
+    ...overrides,
+  };
+}
+
+function statusOf(plan: ReturnType<typeof checkStoryPlan>, id: string): string | undefined {
+  return plan.checks.find((check) => check.id === id)?.status;
+}
+
+function subStatus(plan: ReturnType<typeof checkStoryPlan>, id: string): string | undefined {
+  return statusOf(plan, id);
+}
+
+describe("muse-design upgrade — slide plans, motion timing, and presentation failure handling", () => {
+  test("passes a complete shared-clock motion plan and reports audio-by-ear as NOT RUN", () => {
+    expect(MOTION_MIN_SECONDS).toBe(15);
+    expect(MOTION_MAX_SECONDS).toBe(25);
+    const result = checkStoryPlan(makeMotionPlan(), "plan.json");
+    expect(result.verdict).toBe("PASS");
+    expect(result.durationSeconds).toBe(20);
+    expect(result.title).toBe("Launch cut");
+    for (const id of [
+      "story-spine",
+      "shared-clock",
+      "first-3s-hook",
+      "duration-cap",
+      "on-screen-text",
+      "motion-coverage",
+      "frame-continuity",
+      "text-readability",
+      "music-levels",
+      "silent-cut",
+      "fresh-reviews",
+    ]) {
+      expect({ id, status: statusOf(result, id) }).toEqual({ id, status: "PASS" });
+    }
+    expect(statusOf(result, "audio-by-ear")).toBe("NOT RUN");
+    expect(result.notVerifiedByEar).toContain("NOT verified by ear");
+    expect(result.warnings).toEqual([]);
+    expect(result.checks.find((check) => check.id === "shared-clock")?.evidence).toContain("0.05s");
+    expect(result.checks.find((check) => check.id === "motion-coverage")?.evidence).toContain("55%");
+
+    const markdown = renderStoryTimingMarkdown(result);
+    expect(markdown).toContain("# Motion timing check — Launch cut");
+    expect(markdown).toContain("| Check | Status | Evidence |");
+    expect(markdown).toContain("Not verified by ear (NOT RUN)");
+    expect(markdown).toContain("| Music/SFX verified by ear | NOT RUN |");
+  });
+
+  test("enforces the 15–25s timing cap with reason escapes and target matching", () => {
+    const longBeats = makeMotionPlan().beats.map((beat) => ({ ...beat, end: beat.end + 5, start: beat.start + 5 }));
+    // Shift would create a gap at zero; build a clean 25s plan instead.
+    longBeats[0] = { ...longBeats[0], start: 0, end: 5 };
+    longBeats[1] = { ...longBeats[1], start: 5, end: 10 };
+    longBeats[2] = { ...longBeats[2], start: 10, end: 17 };
+    longBeats[3] = { ...longBeats[3], start: 17, end: 26 };
+
+    const over = checkStoryPlan(
+      makeMotionPlan({ durationTarget: 26, beats: longBeats, measurements: undefined }),
+      "over.json",
+    );
+    expect(over.verdict).toBe("FAIL");
+    expect(statusOf(over, "duration-cap")).toBe("FAIL");
+    expect(over.checks.find((check) => check.id === "duration-cap")?.evidence).toContain("exceeds the 25s default");
+    expect(statusOf(over, "music-levels")).toBe("NOT RUN");
+
+    const reasoned = checkStoryPlan(
+      makeMotionPlan({ durationTarget: 26, beats: longBeats, durationReason: "Client asked for a 5s end-card hold." }),
+      "reasoned.json",
+    );
+    expect(reasoned.verdict).toBe("PASS");
+    expect(statusOf(reasoned, "duration-cap")).toBe("PASS");
+    expect(reasoned.checks.find((check) => check.id === "duration-cap")?.evidence).toContain("Client asked");
+
+    const shortBeats = makeMotionPlan()
+      .beats.slice(0, 2)
+      .map((beat, index) => (index === 0 ? { ...beat, start: 0, end: 4 } : { ...beat, start: 4, end: 12 }));
+    const shortNoReason = checkStoryPlan(makeMotionPlan({ durationTarget: 12, beats: shortBeats }), "short.json");
+    expect(statusOf(shortNoReason, "duration-cap")).toBe("FAIL");
+    expect(statusOf(shortNoReason, "first-3s-hook")).toBe("PASS");
+    const shortReasoned = checkStoryPlan(
+      makeMotionPlan({
+        durationTarget: 12,
+        beats: shortBeats,
+        shortFormReason: "Six-second vertical bumper extended to 12s.",
+      }),
+      "short-reasoned.json",
+    );
+    expect(shortReasoned.verdict).toBe("PASS");
+    expect(statusOf(shortReasoned, "duration-cap")).toBe("PASS");
+
+    const mismatch = checkStoryPlan(makeMotionPlan({ durationTarget: 18 }), "mismatch.json");
+    expect(mismatch.verdict).toBe("FAIL");
+    expect(mismatch.checks.find((check) => check.id === "duration-cap")?.evidence).toContain(
+      "does not match durationTarget",
+    );
+  });
+
+  test("rejects broken shared clocks, missing hooks, long overlays, and missing storyboard notes", () => {
+    const gapPlan = makeMotionPlan();
+    gapPlan.beats[1] = { ...gapPlan.beats[1], start: 3.4, end: 8 };
+    const gap = checkStoryPlan(gapPlan, "gap.json");
+    expect(gap.verdict).toBe("FAIL");
+    expect(statusOf(gap, "shared-clock")).toBe("FAIL");
+    expect(gap.checks.find((check) => check.id === "shared-clock")?.evidence).toContain("gap");
+    expect(gap.durationSeconds).toBeNull();
+    expect(statusOf(gap, "duration-cap")).toBe("FAIL");
+
+    const lateStart = makeMotionPlan();
+    lateStart.beats[0] = { ...lateStart.beats[0], start: 0.5, end: 3.5 };
+    lateStart.beats[1] = { ...lateStart.beats[1], start: 3.5, end: 8 };
+    const late = checkStoryPlan(lateStart, "late.json");
+    expect(statusOf(late, "shared-clock")).toBe("FAIL");
+    expect(late.checks.find((check) => check.id === "shared-clock")?.evidence).toContain("first beat must start at 0");
+
+    const noHooks = checkStoryPlan(makeMotionPlan({ hooks: ["Only one hook", "Two hooks"] }), "hooks.json");
+    expect(statusOf(noHooks, "story-spine")).toBe("FAIL");
+    expect(statusOf(checkStoryPlan(makeMotionPlan({ signatureMove: " " }), "move.json"), "story-spine")).toBe("FAIL");
+
+    const noHooksAtAll = checkStoryPlan(makeMotionPlan({ hooks: undefined }), "no-hooks.json");
+    expect(statusOf(noHooksAtAll, "story-spine")).toBe("FAIL");
+
+    const wordy = makeMotionPlan();
+    wordy.beats[0] = {
+      ...wordy.beats[0],
+      onScreenText: "This overlay has far too many words to read in three seconds",
+    };
+    const wordyResult = checkStoryPlan(wordy, "wordy.json");
+    expect(wordyResult.verdict).toBe("FAIL");
+    expect(statusOf(wordyResult, "on-screen-text")).toBe("FAIL");
+    expect(wordyResult.checks.find((check) => check.id === "on-screen-text")?.evidence).toContain("hook (12)");
+
+    const visualOnly = makeMotionPlan();
+    visualOnly.beats = visualOnly.beats.map((beat) => ({ ...beat, onScreenText: "" }));
+    const visualResult = checkStoryPlan(visualOnly, "visual-only.json");
+    expect(statusOf(visualResult, "on-screen-text")).toBe("N/A");
+
+    const incomplete = makeMotionPlan();
+    incomplete.beats[1] = { ...incomplete.beats[1], visual: "", motion: "", voiceover: "", audioCue: "" };
+    const incompleteResult = checkStoryPlan(incomplete, "incomplete.json");
+    expect(incompleteResult.verdict).toBe("PASS");
+    expect(incompleteResult.warnings.join(" ")).toContain(
+      "1 beat(s) are missing visual, motion, or audio/voiceover notes",
+    );
+
+    const invalidBeats = checkStoryPlan(makeMotionPlan({ beats: [] }), "empty.json");
+    expect(invalidBeats.verdict).toBe("FAIL");
+    expect(statusOf(invalidBeats, "shared-clock")).toBe("FAIL");
+    expect(statusOf(invalidBeats, "first-3s-hook")).toBe("FAIL");
+  });
+
+  test("measures motion coverage, frame jumps, readability, loudness, and review flags without overclaiming", () => {
+    const lowMotion = makeMotionPlan();
+    if (lowMotion.measurements) lowMotion.measurements.motionFrames = 239;
+    const lowResult = checkStoryPlan(lowMotion, "low-motion.json");
+    expect(lowResult.verdict).toBe("FAIL");
+    expect(statusOf(lowResult, "motion-coverage")).toBe("FAIL");
+    expect(lowResult.checks.find((check) => check.id === "motion-coverage")?.evidence).toContain("39.83%");
+
+    const edge = makeMotionPlan();
+    if (edge.measurements) edge.measurements.motionFrames = 240;
+    expect(statusOf(checkStoryPlan(edge, "edge.json"), "motion-coverage")).toBe("PASS");
+
+    const badFrames = makeMotionPlan();
+    if (badFrames.measurements) badFrames.measurements.motionFrames = 700;
+    expect(statusOf(checkStoryPlan(badFrames, "bad-frames.json"), "motion-coverage")).toBe("FAIL");
+
+    const jumps = makeMotionPlan();
+    if (jumps.measurements) jumps.measurements.frameJumpTimes = [4.2, 12.5];
+    const jumpResult = checkStoryPlan(jumps, "jumps.json");
+    expect(subStatus(jumpResult, "frame-continuity")).toBe("FAIL");
+    expect(jumpResult.checks.find((check) => check.id === "frame-continuity")?.evidence).toContain("4.2s, 12.5s");
+
+    const unreadable = makeMotionPlan();
+    if (unreadable.measurements) unreadable.measurements.unreadableTextTimes = [7.25];
+    expect(statusOf(checkStoryPlan(unreadable, "unreadable.json"), "text-readability")).toBe("FAIL");
+
+    const loud = makeMotionPlan();
+    if (loud.measurements) loud.measurements.loudnessLufs = -11.5;
+    const loudResult = checkStoryPlan(loud, "loud.json");
+    expect(statusOf(loudResult, "music-levels")).toBe("FAIL");
+    expect(loudResult.checks.find((check) => check.id === "music-levels")?.evidence).toContain("delta 2.5 LU");
+
+    const peaky = makeMotionPlan();
+    if (peaky.measurements) peaky.measurements.truePeakDb = -0.2;
+    expect(statusOf(checkStoryPlan(peaky, "peak.json"), "music-levels")).toBe("FAIL");
+
+    const pending = makeMotionPlan();
+    delete pending.measurements;
+    const pendingResult = checkStoryPlan(pending, "pending.json");
+    expect(pendingResult.verdict).toBe("PASS");
+    for (const id of [
+      "motion-coverage",
+      "frame-continuity",
+      "text-readability",
+      "music-levels",
+      "silent-cut",
+      "fresh-reviews",
+    ]) {
+      expect({ id, status: statusOf(pendingResult, id) }).toEqual({ id, status: "NOT RUN" });
+    }
+
+    const unreviewed = makeMotionPlan();
+    if (unreviewed.measurements) {
+      unreviewed.measurements.silentCutReviewed = false;
+      unreviewed.measurements.freshReviews = { story: true, motion: false, look: true, code: false };
+    }
+    const unreviewedResult = checkStoryPlan(unreviewed, "unreviewed.json");
+    expect(statusOf(unreviewedResult, "silent-cut")).toBe("NOT RUN");
+    expect(statusOf(unreviewedResult, "fresh-reviews")).toBe("NOT RUN");
+    expect(unreviewedResult.checks.find((check) => check.id === "fresh-reviews")?.evidence).toContain("motion, code");
+  });
+
+  test("story-timing CLI validates plans offline, supports --json/--strict/--out, and exits cleanly on errors", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "muse-story-timing-"));
+    try {
+      const run = (args: string[]) => spawnSync("bun", [STORY_TIMING_SCRIPT_PATH, ...args], { encoding: "utf8" });
+      const validPath = path.join(dir, "valid.json");
+      const pendingPath = path.join(dir, "pending.json");
+      const failPath = path.join(dir, "fail.json");
+      const receiptPath = path.join(dir, "receipt.md");
+      const pending = makeMotionPlan();
+      delete pending.measurements;
+      fs.writeFileSync(validPath, JSON.stringify(makeMotionPlan()), "utf8");
+      fs.writeFileSync(pendingPath, JSON.stringify(pending), "utf8");
+      const failing = makeMotionPlan({ durationTarget: 26 });
+      fs.writeFileSync(failPath, JSON.stringify(failing), "utf8");
+
+      const help = run(["--help"]);
+      expect(help.status).toBe(0);
+      expect(help.stdout).toContain("story-timing.ts check");
+
+      const markdown = run(["check", validPath, "--out", receiptPath]);
+      expect(markdown.status).toBe(0);
+      expect(fs.readFileSync(receiptPath, "utf8")).toContain("# Motion timing check — Launch cut");
+
+      const json = run(["check", validPath, "--json"]);
+      expect(json.status).toBe(0);
+      const parsed = JSON.parse(json.stdout) as { verdict: string; checks: Array<{ id: string; status: string }> };
+      expect(parsed.verdict).toBe("PASS");
+      expect(parsed.checks.find((check) => check.id === "audio-by-ear")?.status).toBe("NOT RUN");
+
+      const relaxed = run(["check", pendingPath]);
+      expect(relaxed.status).toBe(0);
+      expect(relaxed.stdout).toContain("Verdict: PASS");
+      expect(relaxed.stdout).toContain("NOT RUN");
+
+      const strict = run(["check", pendingPath, "--strict"]);
+      expect(strict.status).toBe(1);
+
+      const failed = run(["check", failPath]);
+      expect(failed.status).toBe(1);
+      expect(failed.stdout).toContain("Verdict: FAIL");
+
+      const badJsonPath = path.join(dir, "bad.json");
+      fs.writeFileSync(badJsonPath, "{not json", "utf8");
+      expect(run(["check", badJsonPath]).status).toBe(1);
+      expect(run(["check", badJsonPath]).stderr).toContain("Invalid JSON");
+
+      const arrayPath = path.join(dir, "array.json");
+      fs.writeFileSync(arrayPath, "[]", "utf8");
+      expect(run(["check", arrayPath]).status).toBe(1);
+      expect(run(["check", arrayPath]).stderr).toContain("must be a JSON object");
+
+      expect(run(["check", path.join(dir, "missing.json")]).status).toBe(1);
+      expect(run(["check"]).status).toBe(1);
+      expect(run(["unknown", validPath]).status).toBe(1);
+
+      const source = fs.readFileSync(STORY_TIMING_SCRIPT_PATH, "utf8");
+      const imports = [...source.matchAll(/^import .* from "([^"]+)";$/gm)].map((match) => match[1]).sort();
+      expect(imports).toEqual(["node:fs", "node:path", "node:util"]);
+      for (const forbidden of [
+        "node:http",
+        "node:https",
+        "node:child_process",
+        "fetch(",
+        "Bun.spawn",
+        "spawnSync",
+        "execSync",
+        "execFile",
+        "XMLHttpRequest",
+        "WebSocket",
+      ]) {
+        expect(source).not.toContain(forbidden);
+      }
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("slide and motion workflows are wired through templates, refs, skill, and README without changing surface counts", () => {
+    const deckPlan = fs.readFileSync(DECK_PLAN_TEMPLATE_PATH, "utf8");
+    for (const required of [
+      "## 1. Intake",
+      "## 2. Narrative spine (storyboard before polish)",
+      "problem → mechanism → benefit →",
+      "## 3. Slide rules",
+      "## 4. Data slides",
+      "## 5. Accessibility and export notes",
+      "## 6. Checks and receipts",
+      "## 7. Deck preflight and presentation failure handling",
+      "Fonts:",
+      "Media:",
+      "Offline backup:",
+      "Failure plan:",
+      "test substitution",
+      "venue internet",
+      "projector/resolution",
+      "interactive build breaks",
+      "switch to the static backup",
+      "NOT RUN",
+      "PASS / FAIL / NOT RUN / N/A",
+    ]) {
+      expect({ required, present: deckPlan.includes(required) }).toEqual({ required, present: true });
+    }
+
+    const motion = fs.readFileSync(MOTION_STORYBOARD_TEMPLATE_PATH, "utf8");
+    for (const required of [
+      "## 1. Roast the idea before production",
+      "one-sentence story",
+      "first-3s hook",
+      "signature move",
+      "Three hooks",
+      "durationReason",
+      "15–25s",
+      "## 2. Resolve theme and contrast",
+      "## 3. Shared-clock beat sheet",
+      "scripts/story-timing.ts check",
+      "## 4. Stills, silent cut, and fresh reviews",
+      "fresh reviews by people who did not build the cut",
+      "## 5. Music and sound written in code",
+      "targetLoudnessLufs",
+      "truePeakDb",
+      "not verified by ear",
+      "## 6. Measurements and checks",
+      "motionFrames / totalFrames",
+      "40%",
+      "frameJumpTimes",
+      "unreadableTextTimes",
+      "## 7. Delivery package",
+      "2x video export",
+      "thumbnail",
+      "contact sheet",
+      "## 8. Honesty checklist",
+    ]) {
+      expect({ required, present: motion.toLowerCase().includes(required.toLowerCase()) }).toEqual({
+        required,
+        present: true,
+      });
+    }
+
+    const slidesRef = fs.readFileSync(path.join(DESIGN_REFS, "slides.md"), "utf8");
+    expect(slidesRef.split("\n").length).toBeLessThanOrEqual(151);
+    for (const required of [
+      "## Critical rules",
+      "## Intake",
+      "## Deliverable",
+      "## Procedure",
+      "## Mode-specific checks",
+      "## Routing",
+      "## Support refs",
+      "templates/deck-plan.md",
+      "storyboard",
+      "problem → mechanism → benefit → proof",
+      "one idea per slide",
+      "Scannable in 3 seconds",
+      "## 5. Data slides",
+      "Direct labels",
+      "honest scale",
+      "Source notes",
+      "## 7. Presentation preflight and failure handling",
+      "Font substitution",
+      "Offline backup",
+      "static PDF/image backup",
+      "second device",
+      "Never present an unverified build",
+      "WCAG 2.2 AA",
+      "alt text",
+      "N/A",
+    ]) {
+      expect({ required, present: slidesRef.toLowerCase().includes(required.toLowerCase()) }).toEqual({
+        required,
+        present: true,
+      });
+    }
+
+    const storyRef = fs.readFileSync(path.join(DESIGN_REFS, "story.md"), "utf8");
+    expect(storyRef.split("\n").length).toBeLessThanOrEqual(151);
+    for (const required of [
+      "## Critical rules",
+      "## Intake",
+      "## Deliverable",
+      "## Procedure",
+      "## 3. Video Storyboarding & Motion Design Direction",
+      "## 4. Information Design & Data Storytelling",
+      "## Mode-specific checks",
+      "## Routing",
+      "## Support refs",
+      "15–25s",
+      "durationReason",
+      "shortFormReason",
+      "one signature product move",
+      "first-3s hook",
+      "three hook options",
+      "on-screen text",
+      "≤6 words",
+      "shared clock",
+      "0.05s",
+      "stills and silent cut",
+      "fresh reviews",
+      "code-written music",
+      "true peak",
+      "not verified by ear",
+      "motion in ≥40% of frames",
+      "frame jumps",
+      "unreadable text",
+      "2x video export",
+      "contact sheet",
+      "thumbnail",
+      "scripts/story-timing.ts check",
+      "templates/motion-storyboard.md",
+      "templates/deck-plan.md",
+      "Lead with the insight, not the axis",
+    ]) {
+      expect({ required, present: storyRef.toLowerCase().includes(required.toLowerCase()) }).toEqual({
+        required,
+        present: true,
+      });
+    }
+
+    const skill = fs.readFileSync(SKILL_PATH, "utf8");
+    expect(skill).toContain("version: 2.8.0");
+    for (const required of [
+      "### Slide plans and motion timing (`slides`, `story`)",
+      "templates/deck-plan.md",
+      "templates/motion-storyboard.md",
+      "scripts/story-timing.ts check",
+      "15–25s default",
+      "presentation preflight/failure plan",
+      "not verified by ear",
+      "--review-at",
+      "scripts/logo-geometry.ts",
+    ]) {
+      expect({ required, present: skill.includes(required) }).toEqual({ required, present: true });
+    }
+    expect(modeRows(skill)).toHaveLength(18);
+    expect(getSkills()).toHaveLength(46);
+    const description = getSkills().find((entry) => entry.name === "muse-design")?.description ?? "";
+    expect(description.length).toBeLessThanOrEqual(1024);
+
+    const readme = fs.readFileSync(path.join(DESIGN_DIR, "README.md"), "utf8");
+    for (const required of [
+      "## Slide plans and motion timing",
+      "templates/deck-plan.md",
+      "templates/motion-storyboard.md",
+      "scripts/story-timing.ts",
+      "presentation preflight and failure handling",
+      "15–25s default cap",
+      "not verified by ear",
+    ]) {
+      expect({ required, present: readme.includes(required) }).toEqual({ required, present: true });
+    }
+
+    expect(auditDesignCoverage().ok).toBe(true);
     expect(supportReferencesFor("muse-design")).toHaveLength(6);
   });
 });

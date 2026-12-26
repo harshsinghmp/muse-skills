@@ -55,5 +55,6 @@ anchors:
 - [x] Evidence claims use `PASS / FAIL / NOT RUN / N/A` with evidence labels; no claim is recorded without a run.
 - [x] Prompt craft is wired as a cross-mode sub-workflow with a template and offline CLI; the six support refs and eighteen routed modes are unchanged.
 - [x] Logo geometry is wired as a `logo` workflow (measured references, six directions, distance/preview checks, logo book and trademark worksheet, not-legally-cleared boundary) with a template and offline CLI; the six support refs and eighteen routed modes are unchanged.
+- [x] Slide plans and motion timing are wired as `slides`/`story` planning templates plus an offline timing/motion/audio-level gate (15–25s cap, presentation preflight/failure handling, not-by-ear boundary); the six support refs and eighteen routed modes are unchanged.
 
 Signed: acceptance-fix reviewer, 2026-12-26.
