@@ -10,6 +10,16 @@
   invent a new voice over an existing brand; ask once if no voice source exists.
 - Copy-first: write the real message and next action before layout. No lorem,
   no filler vocabulary, no vague apology.
+- AI-assisted in-product copy uses `templates/prompt-library.md` §8 with
+  `scripts/prompt-craft.ts compile`/`edit`: one-line purpose, REQUIRED DESIGN
+  SYSTEM block from the validated contract, numbered copy structure; targeted
+  edits state location, style, behaviour, and
+  `Only this change, preserve everything else.` Apply the real-state rule
+  (elements driven by real conditions or values stay; honest placeholders over
+  invented data, badges, numbers, or claims; one deliberate direction and focal
+  moment) and brand-system guidance (one anchor idea at variable intensity,
+  utility restraint, reserve the palette for the platform, one dominant hue and
+  silhouette per sub-brand, keep the wordmark fixed).
 - Error copy names what happened, why if known, and exactly what to do next.
   Empty states invite the first useful action. Success confirms the outcome.
 - Keep terminology consistent across labels, buttons, toasts, and docs. One
@@ -70,6 +80,9 @@ A copy deck mapped to interface location, with:
 - [ ] Accessible names, error associations, and helper text are specified.
 - [ ] Localization risks (plurals, length, placeholders, order) are marked.
 - [ ] No marketing claims, invented capabilities, or unverified promises.
+- [ ] AI-assisted copy records compile/edit receipt, REQUIRED DESIGN SYSTEM block,
+      real-state decisions, brand-system constraints, and named human curation
+      (`PASS / REVISE / REJECT`).
 - [ ] Every check has a receipt or is explicitly `NOT RUN`; status vocabulary
       is `PASS / FAIL / NOT RUN / N/A` with evidence labels
       `Verified / Not tested / Inferred / Blocked`.
@@ -96,5 +109,8 @@ Load only the linked sections:
 - `interface-patterns.md` §1 (states and feedback), §2 (actions/forms), §5
   (feedback/errors/alerts)
 - `evidence-protocol.md` §1 (status vocabulary and honest claims)
+- `templates/prompt-library.md` (design-request compiler section) and
+  `scripts/prompt-craft.ts compile`/`edit` for AI-assisted copy requests and
+  targeted edits
 - `web-standards-2027.md` §1 Applicability/N/A, §4 Fluid sizing/type, §8 Accessibility, §10 QA/evidence
 - `design-critic-2027.md` §5 Findings, §6 Labels

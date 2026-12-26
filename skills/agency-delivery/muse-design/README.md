@@ -100,7 +100,7 @@ The extractor is offline and read-only: source files are never modified, and onl
 
 `templates/prompt-library.md` and `scripts/prompt-craft.ts` add an AI-collaboration sub-workflow to every mode without adding a routed mode or a support reference. Prompts use the formula `[Context] + [Task] + [Format] + [Tone] + [Constraints]` across four templates (UI direction, flow/prototype, brand voice, moodboard/relevance critique). Generated output stays a junior draft: the human curator remains editor-in-chief, evaluates against the goal, and keeps ethics, ownership, disclosure, bias, and accessibility constraints active.
 
-The offline helper builds prompts with formula validation and runs a deterministic heuristic curation scan for placeholders, generic slop, ungrounded claims, missing review/evidence markers, ethics violations, and biased language, returning six-field findings and a `PASS` / `REVISE` / `REJECT` verdict:
+The offline helper builds prompts with formula validation, compiles contract-grounded design requests and targeted edits for `ui`, `ux`, `wireframe`, `prototype`, `branding`, and `ux-writing`, and runs a deterministic heuristic curation scan for placeholders, generic slop, ungrounded claims, missing review/evidence markers, ethics violations, and biased language, returning six-field findings and a `PASS` / `REVISE` / `REJECT` verdict. Compiled requests carry a one-line purpose, a REQUIRED DESIGN SYSTEM block from the validated design contract (rationale, roles, tokens, contrast pairs, component bindings, governance), and a numbered structure; targeted edits state location, style, behaviour, and `Only this change, preserve everything else.` Both enforce the real-state rule (real conditions/values stay; fixed decoration goes; honest placeholders over invented data; one deliberate direction and focal moment) and brand-system guidance (anchor idea at variable intensity, utility restraint, reserved platform palette, one dominant hue and silhouette per sub-brand, fixed wordmark).
 
 ```bash
 # Build a prompt from the prompt library template
@@ -112,11 +112,28 @@ bun skills/agency-delivery/muse-design/scripts/prompt-craft.ts build --template 
   --constraints "copy-first; WCAG 2.2 AA; mark unrun checks NOT RUN" \
   --out prompt.md
 
+# Compile a contract-grounded design request
+bun skills/agency-delivery/muse-design/scripts/prompt-craft.ts compile --mode ui \
+  --purpose "Explain the shared queue to operations leads" \
+  --contract .agents/brand/design-contract.json \
+  --structure "Hero with the real headline" --structure "Shared-queue proof and CTA" \
+  --direction "Calm editorial scheduling workspace anchored on queue clarity" \
+  --focal-moment "The shared queue preview beside the primary CTA" \
+  --out design-request.md
+
+# Compile a targeted edit with location, style, behaviour, and preservation clause
+bun skills/agency-delivery/muse-design/scripts/prompt-craft.ts edit --mode ux-writing \
+  --contract .agents/brand/design-contract.json \
+  --location "Checkout error summary" \
+  --style "Plain cause-plus-fix copy" \
+  --behavior "Focus moves to the summary on failure" \
+  --out targeted-edit.md
+
 # Heuristic curation review before human approval (exit 1 unless PASS)
 bun skills/agency-delivery/muse-design/scripts/prompt-craft.ts review draft.md --goal "goal and audience" --out review.md
 ```
 
-The review scan cannot verify visual design, accessibility behaviour, factual truth, or authorship; human curation and real tests remain mandatory.
+The review scan cannot verify visual design, accessibility behaviour, factual truth, or authorship; human curation and real tests remain mandatory. See `templates/prompt-library.md` §8 for the compiler, targeted-edit, real-state, and brand-system rules.
 
 ## Logo geometry checks and preview sheets
 

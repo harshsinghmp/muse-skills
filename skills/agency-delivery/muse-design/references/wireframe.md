@@ -19,13 +19,21 @@
   views 1440/390/320/768/1280/1920, content-driven breakpoints/container
   queries, intrinsic Grid/Flexbox layout, and intentional mobile structure
   (not a shrunken desktop).
-- AI-assisted structure/copy uses `templates/prompt-library.md` (flow/prototype
-  template) and `scripts/prompt-craft.ts`; review generated flows and copy with
-  the human curator before moving into layout, and never accept unedited output
-  or placeholder copy. Default to WCAG 2.2 AA semantic structure, contrast,
-  keyboard/focus, and target/zoom rules. For non-web artifacts (logo, deck
-  slide, social export), mark the page matrix `N/A` with reason and apply only
-  relevant rules.
+- AI-assisted structure/copy uses `templates/prompt-library.md` (§3.2
+  flow/prototype, §8 design-request compiler) and `scripts/prompt-craft.ts
+  compile`/`edit`: one-line purpose, REQUIRED DESIGN SYSTEM block from the
+  validated contract, numbered structure; targeted edits state location, style,
+  behaviour, and `Only this change, preserve everything else.`; apply the
+  real-state rule (real conditions/values stay, honest placeholders over
+  invented data, one deliberate direction and focal moment) and brand-system
+  guidance (anchor idea at variable intensity, utility restraint, reserved
+  platform palette, per-sub-brand dominant hue and silhouette, wordmark fixed).
+  Review
+  generated flows and copy with the human curator before layout; never accept
+  unedited output or placeholder copy. Default to WCAG 2.2 AA semantic
+  structure, contrast, keyboard/focus, and target/zoom rules. For non-web
+  artifacts (logo, deck slide, social export), mark the page matrix `N/A` with
+  reason and apply only relevant rules.
 
 ## Intake
 

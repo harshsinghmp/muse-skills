@@ -20,7 +20,7 @@
   targets ≥24×24 CSS px where exceptions do not apply (~44–48px preferred).
 - Clients' existing design system or deliberate brand choice overrides a default; record the rationale and evidence. Performance is design: target p75 LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 and specify responsive media, fonts, lazy/priority loading, JS/render cost, stable layout, and DOM discipline.
 - Apply the 2027 web standard to web/interface surfaces; non-web artifacts mark page-matrix checks `N/A` with a reason and keep relevant contrast/legibility.
-- AI-assisted exploration: load `templates/prompt-library.md` (UI direction template), build with prompt formula `[Context] + [Task] + [Format] + [Tone] + [Constraints]` via `scripts/prompt-craft.ts`, and curate generated style tiles against the goal, brand evidence, truth, ownership, and accessibility; unedited generated output is never final.
+- AI-assisted exploration: load `templates/prompt-library.md` (§3 UI direction, §8 design-request compiler) with prompt formula `[Context] + [Task] + [Format] + [Tone] + [Constraints]`; compile requests via `scripts/prompt-craft.ts compile` (one-line purpose, REQUIRED DESIGN SYSTEM block from the validated contract, numbered structure) and targeted changes via `scripts/prompt-craft.ts edit` (location, style, behaviour, `Only this change, preserve everything else.`); enforce the real-state rule and brand-system guidance (real conditions or values stay; honest placeholders over invented data; anchor idea at variable intensity, utility restraint, reserved platform palette, per-sub-brand dominant hue and silhouette, wordmark fixed), then curate style tiles against goal, brand evidence, truth, ownership, and accessibility; unedited generated output is never final.
 
 ## Intake
 

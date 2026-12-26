@@ -30,11 +30,20 @@
   unobserved hover/focus/breakpoint/state values `UNKNOWN`, and write/validate the
   canonical `design-contract.json`; skip repo-wide UI initialisation for fixed-canvas
   graphics or decks unless brand matching is explicitly needed.
-- AI-assisted brand/voice exploration uses `templates/prompt-library.md` (brand
-  voice template) and `scripts/prompt-craft.ts`: label generated material as a
-  junior draft, review against strategy/brand evidence, never invent quotes or
-  research facts, copy identity/assets, or use generic luxury cliches, and keep
-  a named human editor-in-chief responsible for final voice and direction.
+- AI-assisted brand/voice exploration uses `templates/prompt-library.md` (§3.3
+  brand voice, §8 design-request compiler) and `scripts/prompt-craft.ts
+  compile`/`edit`: compile a one-line purpose, REQUIRED DESIGN SYSTEM block from
+  the validated contract, and numbered structure; targeted edits state location,
+  style, behaviour, and `Only this change, preserve everything else.` Apply the
+  real-state rule (real conditions/values stay; honest placeholders over
+  invented data, badges, numbers, or claims; one deliberate direction and focal
+  moment; removing generic patterns without direction fails) and brand-system
+  guidance (one anchor idea at variable intensity, utility surfaces use it only
+  when useful, reserve the palette for the platform, one dominant hue and
+  silhouette per sub-brand, keep the wordmark fixed). Label generated material
+  as a junior draft, review against strategy/brand evidence, never invent quotes
+  or research facts, copy identity/assets, or use generic luxury cliches, and
+  keep a named human editor-in-chief responsible for final voice and direction.
 
 ## Intake
 
@@ -83,7 +92,7 @@
 - [ ] Approval sign-off: correct format/resolution/naming, file size within platform limits; imagery licensed with provenance kept; no trademark/copy violations or unsupported claims.
 - [ ] Design authority, taste precedence, validated thesis + `Allowed patterns` (approval sentence quoted), and revision base recorded; unreadable declared sources failed loudly; structural changes show up to three options before editing.
 - [ ] Persistent design contract stores rationale, all canonical sections in order, primary + typography roles, measured contrast pairs, and zero broken token references, orphaned tokens, inline component values, or unresolved typo findings; `diff` reports no regressions for the approved base.
-- [ ] AI-assisted brand/voice work records prompt formula, template/version, named human curator, disclosure/ownership/bias limits, and curation verdict (`PASS / REVISE / REJECT`); generated output is never presented as research evidence.
+- [ ] AI-assisted brand/voice work records prompt formula, template/version or compile/edit receipt, REQUIRED DESIGN SYSTEM block, real-state and brand-system checks (anchor idea, variable intensity, reserved platform palette, per-sub-brand hue/silhouette, fixed wordmark), named human curator, disclosure/ownership/bias limits, and curation verdict (`PASS / REVISE / REJECT`); generated output is never presented as research evidence.
 
 ## Routing
 
