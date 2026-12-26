@@ -3002,7 +3002,20 @@ describe("muse-design upgrade — logo geometry checks and preview sheets", () =
     expect(clean).toContain("NOT RUN: pass one or more references");
     const cleanPreviews = [...clean.matchAll(/<img\b[^>]*\ssrc="data:image\/svg\+xml;base64,([^"]+)"/gi)];
     expect(cleanPreviews).toHaveLength(9);
-    expect(Buffer.from(cleanPreviews[0][1], "base64").toString("utf8")).toContain('fill-rule="evenodd"');
+    const cleanDecoded = Buffer.from(cleanPreviews[0][1], "base64").toString("utf8");
+    expect(cleanDecoded).toContain('fill-rule="evenodd"');
+    expect(cleanDecoded.match(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g)).toHaveLength(1);
+    const noNamespace =
+      '<svg viewBox="0 0 100 100"><path fill="#111111" fill-rule="evenodd" d="M50 12 A38 38 0 1 1 49.9 12 Z M50 32 A18 18 0 1 0 50.1 32 Z"/></svg>';
+    const normalized = renderPreviewSheet("No namespace", noNamespace, measureLogo(noNamespace, "no-namespace.svg"));
+    const normalizedPreviews = [...normalized.matchAll(/<img\b[^>]*\ssrc="data:image\/svg\+xml;base64,([^"]+)"/gi)];
+    expect(normalizedPreviews).toHaveLength(9);
+    for (const [, encoded] of normalizedPreviews) {
+      const decoded = Buffer.from(encoded, "base64").toString("utf8");
+      expect(decoded).toContain('<svg xmlns="http://www.w3.org/2000/svg"');
+      expect(decoded.match(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g)).toHaveLength(1);
+      expect(decoded).toContain('viewBox="0 0 100 100"');
+    }
   });
 
   test("logo-geometry CLI is deterministic, offline, and exits correctly on measure, compare, and sheet", () => {

@@ -1251,13 +1251,23 @@ function sanitizeSvg(source: string): string {
     .replace(/\s(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|[^\s>]+)/gi, "");
 }
 
+function ensureSvgNamespace(source: string): string {
+  const root = source.match(/<svg\b([^>]*)>/i);
+  if (!root) return source;
+  if (/\sxmlns\s*=\s*(?:"[^"]*"|'[^']*')/i.test(root[1] ?? "")) return source;
+  return source.replace(
+    /<svg\b([^>]*)>/i,
+    (_match, attrs: string) => `<svg xmlns="http://www.w3.org/2000/svg"${attrs}>`,
+  );
+}
+
 export function renderPreviewSheet(
   name: string,
   source: string,
   metrics: LogoMetrics,
   comparison?: LogoComparison,
 ): string {
-  const safeSvg = sanitizeSvg(source);
+  const safeSvg = ensureSvgNamespace(sanitizeSvg(source));
   const previewSrc = `data:image/svg+xml;base64,${Buffer.from(safeSvg, "utf8").toString("base64")}`;
   const previewImage = (alt: string) => `<img src="${previewSrc}" alt="${escapeHtml(alt)}">`;
   const sizes = [16, 32, 64, 128, 256];
