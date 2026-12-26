@@ -18,40 +18,44 @@ Whenever animating, reviewing motion, naming an effect you can feel but not name
 | Slow In & Slow Out | Accelerate/decelerate; spacing not mechanical | ease-out to enter, ease-in to exit | `linear` for UI motion |
 | Arc | Natural motion follows curves | Combine X + Y with different easings; arc dismissals | Straight-line motion without justification |
 | Secondary Action | Supporting motion that enriches primary | Shadow grows on hover, icon rotates while button scales | Let it compete with the main action |
-| Timing | Duration = weight, mood, meaning | Contrast fast/slow sections; micro 100-200ms, page 300-500ms | Uniform durations everywhere |
+| Timing | Duration = weight, mood, meaning | Contrast fast/slow sections; follow the §3 scale (micro/state ≤200ms, large/route ≤500ms) | Uniform durations everywhere |
 | Exaggeration | Push past reality so it reads | Hover scale 1.05-1.1 not 1.01; error shake 3-5px | Exaggerate so much it becomes jarring |
 | Solid Drawing | 3D form, consistent volume, pivot | Consistent `transform-origin`; `perspective` for depth | Conflicting transforms; drifting pivots |
 | Appeal | Compelling and intentional | 60fps smoothness; personality via custom easing | Decorative motion with no purpose |
 
 ## 2. Easing
 
-| Name | cubic-bezier | Use when | Avoid |
+| Name | CSS keyword value | Use when | Avoid |
 |---|---|---|---|
-| Ease-out | `cubic-bezier(0, 0, 0.2, 1)` | Entrances, hover, anything responding to the user | Entering with ease-in |
-| Ease-in | `cubic-bezier(0.4, 0, 1, 1)` | Exits, dismissals, removals | Entrances (feels sluggish) |
-| Ease-in-out | `cubic-bezier(0.4, 0, 0.2, 1)` | Elements already on screen moving A-to-B | Micro feedback |
+| Ease-out | `cubic-bezier(0, 0, 0.58, 1)` | Entrances, hover, anything responding to the user | Entering with ease-in |
+| Ease-in | `cubic-bezier(0.42, 0, 1, 1)` | Exits, dismissals, removals | Entrances (feels sluggish) |
+| Ease-in-out | `cubic-bezier(0.42, 0, 0.58, 1)` | Elements already on screen moving A-to-B | Micro feedback |
 | Linear | `cubic-bezier(0, 0, 1, 1)` | Spinners, marquees, constant loops | UI state changes |
-| Spring / back | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Overshoot settles (pop, toggle, badge) | Large elements; reduced-motion users |
+| Spring / back | approximation `cubic-bezier(0.34, 1.56, 0.64, 1)` (not a CSS keyword) | Overshoot settles (pop, toggle, badge) | Large elements; reduced-motion users |
 | Asymmetric | custom | Feels alive; accelerate/decelerate differently | Symmetric curve when life is wanted |
 
 Rules: entrances are ease-out (fast start, gentle landing); exits are ease-in (gentle start, accelerating departure). Exits run 20-30% shorter than entrances. Springs are physics (stiffness/damping/mass), not fixed duration — for bouncy micro-detail only.
 
-> **Canonical strong tokens** (preferred over the built-in curves above for deliberate UI — built-ins are too weak): `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`, `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`. See `SKILL.md` and `review-checklist.md` — these three are the source of truth; the built-in rows above are the conceptual baseline for exotic/scenic motion.
+> **Canonical strong tokens** (preferred over the built-in keywords above for deliberate UI — built-ins are too weak): `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1)`, `--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)`. See `SKILL.md` and `review-checklist.md` — these three are the source of truth. The table rows above are the exact CSS built-in keyword values (plus one approximate overshoot curve) for comparison, not a licence to hand-type a canonical curve from memory; never type `cubic-bezier(0.4, 0, 0.2, 1)` from memory. For exits, the §5 example uses CSS `ease-in` as the minimal keyword fallback — prefer a project exit token where one exists; entrances use the token `var(--ease-out)`.
 
 > **Additional tokens** (specialized, add only as used): `--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1)` — extreme-fast start, confident arrival (hero, dialog, toast); `--ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1)` — strong deceleration for weighty entrances; `--ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1)` — single slight overshoot (same as Spring/back row above, tokenized for reuse); MD3 `--ease-emphasized-decel: cubic-bezier(0.05, 0.7, 0.1, 1)` (emphasized enter) and `--ease-emphasized-accel: cubic-bezier(0.3, 0, 0.8, 0.15)` (emphasized exit) for high-emphasis component transitions.
 
 ## 3. Duration scale
 
+Single source of truth for timing: `SKILL.md`, `review-checklist.md`, `audit.md`,
+`accessibility.md`, and the `muse-design` motion docs point here instead of
+restating thresholds.
+
 | Tier | Range | Use for | Why |
 |---|---|---|---|
-| Micro | 80-200ms | Hover, press, focus ring, tooltip, checkbox, immediate feedback | Above ~200ms a small element feels sluggish; below 80ms it's imperceptible |
-| Small | 200-400ms | Modals, cards, toasts, list items, dropdowns | Enough to read the change without stalling interaction |
-| Large | 400-700ms | Hero reveals, complex sequences, dramatic transitions | Room to perceive weight, direction, and meaning |
-| Page / route | 500-1000ms | Page transitions, route changes, full-screen reveals | Orientation across a context switch needs longer to process |
+| Micro / state | ≤200ms | Hover, focus ring, checkbox, toggle, tooltip, state feedback | Above ~200ms a small element feels sluggish; below 80ms it's imperceptible |
+| Press feedback | ≤160ms | Button/control press confirmation | Must register before attention leaves the control |
+| Popover / modal | 200–400ms | Popovers, dropdowns, modals, drawers, toasts, cards, list items | Enough to read the change without stalling interaction |
+| Large / route | ≤500ms; justify anything longer | Page transitions, route changes, full-screen reveals, hero sequences | Orientation across a context switch; longer runs need a stated reason (marketing/explanatory) |
 
 **Duration ladder tokens** (single source for timing vars): instant `50ms`, fast `100ms`, normal `200ms`, slow `350ms`, glacial `500ms`. Default to `normal` (200ms); `fast` for repeat/hover feedback, `slow`+`glacial` for one-time focal entrances, `instant` only for state flips that must feel immediate (checkbox, active step).
 
-Frequency rule: the more often a user sees an animation, the shorter and subtler it should be. Respect `prefers-reduced-motion` (collapse to a short opacity fade or none).
+Frequency rule: the more often a user sees an animation, the shorter and subtler it should be. Respect `prefers-reduced-motion` (collapse to an opacity fade ≤200ms or none).
 
 ## 3a. Spring presets
 
@@ -96,20 +100,20 @@ Damping ratio classifies the motion: `ζ = damping / (2 · √(stiffness · mass
 
 ## 5. Entrance vs exit
 
-**Entrances** — ease-out (`cubic-bezier(0, 0, 0.2, 1)`), fast start + gentle landing. Enter from user's attention (list items from top, modal from center, sidebar from its edge). Combine fade + scale/slide — never pure fade on a position change. Stagger children: `delay = index * 50ms`, cap the sequence at 500ms, never exceed 5 staggered items without user action.
+**Entrances** — ease-out (`var(--ease-out)` from §2), fast start + gentle landing. Enter from user's attention (list items from top, modal from center, sidebar from its edge). In default (non-reduced-motion) motion, combine fade + scale/slide — never pure fade on a position change; under `prefers-reduced-motion: reduce`, an opacity-only fade (≤200ms, no transform) is the intended fallback. Stagger children: `delay = index * 50ms`, cap the sequence at 500ms, never exceed 5 staggered items without user action.
 
 ```css
-.entering { animation: entrance 250ms cubic-bezier(0, 0, 0.2, 1) forwards; }
+.entering { animation: entrance 250ms var(--ease-out) forwards; }
 @keyframes entrance {
   from { opacity: 0; transform: translateY(10px) scale(0.98); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 ```
 
-**Exits** — ease-in (`cubic-bezier(0.4, 0, 1, 1)`), gentle start + accelerating departure. Run 20-30% faster than the entrance (tooltip 100ms, modal 200ms, page 250ms). Content exits before container (text fades 50ms before the card collapses). Exit toward where the element "belongs" — deleted items fall, dismissed modals shrink to origin.
+**Exits** — CSS `ease-in` (minimal keyword fallback; use a project exit token when defined), gentle start + accelerating departure. Run 20-30% faster than the entrance (tooltip 100ms, modal 200ms, page 250ms). Content exits before container (text fades 50ms before the card collapses). Exit toward where the element "belongs" — deleted items fall, dismissed modals shrink to origin.
 
 ```css
-.exiting { animation: exit 200ms cubic-bezier(0.4, 0, 1, 1) forwards; }
+.exiting { animation: exit 200ms ease-in forwards; }
 @keyframes exit {
   from { opacity: 1; transform: translateY(0) scale(1); }
   to   { opacity: 0; transform: translateY(-10px) scale(0.98); }
@@ -133,7 +137,7 @@ Before animating anything, state the thesis: *why this motion exists, what it co
 | Reveal (uncover new hierarchy) | Mask/clip | `clip-path`, mask, slide curtains |
 | Energy (delight, momentum) | Color/gradient/shader | hue shift, gradient sweep, box-shadow bloom |
 
-**Visitor mode** — budget motion by the visitor's intent. Persuade/Experience (marketing, onboarding): one focal sequence is allowed — a single 500–800ms entrance band that carries the whole thesis, everything else subordinate. Operate/Read (dashboards, docs, forms): fast routines only; motion is a 100–200ms instrument, and load-choreography (staggering skeleton → content reveals) never blocks a usable screen.
+**Visitor mode** — budget motion by the visitor's intent. Persuade/Experience (marketing, onboarding): one focal sequence is allowed — a single 400–500ms entrance band that carries the whole thesis, everything else subordinate. Operate/Read (dashboards, docs, forms): fast routines only; motion is a 100–200ms instrument, and load-choreography (staggering skeleton → content reveals) never blocks a usable screen.
 
 **No bounce/elastic by reflex** — back/elastic curves only when overshoot means something (a badge that "pops into place", a spring confirming release). Defaulting to bounce is a signal you skipped the thesis step.
 
@@ -146,10 +150,10 @@ Some interactions are the user's *control surface*, not theater — animating th
 - Ease-in on an entrance feels broken; ease-out on an exit feels hesitant.
 - Never `linear` for UI state changes — it reads mechanical/broken.
 - Same easing preset on every channel kills life — vary X vs Y easing for arcs.
-- Micro-interactions over 300ms feel sluggish; page transitions under 300ms feel abrupt.
+- Micro/state motion over 200ms feels sluggish; large/route motion under 200ms feels abrupt.
 - Frequent interactions must be shortest — a hero reveal gets 400ms, a hover gets 100ms.
 - Follow-through requires stagger — everything stopping at once is the #1 "AI slop" tell.
 - Missing `prefers-reduced-motion` breaks accessibility and can physically harm users.
-- Pure opacity fades on moving elements look like errors; pair with directional motion.
+- Pure opacity fades on moving elements look like errors in default motion — pair with directional motion; under `prefers-reduced-motion: reduce`, an opacity-only fallback is correct and exempt.
 - `will-change` is a hint, not a property to leave on — remove it after the animation.
 - GSAP and native mobile motion are heavier tools: load them only on explicit request (see other refs).

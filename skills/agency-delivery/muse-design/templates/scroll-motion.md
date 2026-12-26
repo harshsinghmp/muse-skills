@@ -59,9 +59,11 @@ If the motion has no purpose or hides content behind a trigger, remove it.
 
 ## 3. Motion rules
 
-- Every animation has a narrative or feedback role. Press feedback is under
-  100ms where measurable; micro-interactions and page transitions are ≤2s;
-  loading feedback appears by ~300ms when the wait is longer than ~300ms.
+- Every animation has a narrative or feedback role. Follow the `muse-animate`
+  canonical duration scale (`muse-animate/references/principles.md` §3):
+  micro/state ≤200ms, press feedback ≤160ms where measurable, popover/modal
+  200–400ms, large/route ≤500ms (justify anything longer). Loading feedback
+  appears by ~300ms when the wait is longer than ~300ms.
 - Animate transform/opacity on the compositor; avoid layout-triggering
   properties (width, height, top, left, margin, padding, font-size). Document
   any layout exception and its measured cost.
@@ -72,7 +74,9 @@ If the motion has no purpose or hides content behind a trigger, remove it.
   risks seizures, and no essential meaning carried only by motion.
 - Anything moving, blinking, or scrolling automatically in parallel with other
   content for more than 5 seconds, or looping continuously, needs pause, stop,
-  or hide (WCAG 2.2 SC 2.2.2); loading indicators are the only exemption.
+  or hide (WCAG 2.2 SC 2.2.2); the exception is motion essential to an activity
+  (for example a loading indicator shown while interaction is unavailable, with
+  visible status text).
 - Hover/focus-triggered content is dismissible, hoverable, and persistent
   (WCAG 2.2 SC 1.4.13); click/tap reveals need the same path.
 - View/page transitions never block navigation, preserve focus and scroll
@@ -95,7 +99,7 @@ screenshot, DevTools measurement, or note), and a reason for every `N/A` or
 | `reduced-motion` | Emulate `prefers-reduced-motion: reduce`: reveal/parallax/scroll-linked/auto motion removed or instant |
 | `flashing` | No more than 3 flashes per second in any recorded motion (record `flashingPerSecond`) |
 | `pause-stop` | Any auto-moving content over 5s or looping has a working pause/stop/hide (or `N/A` none) |
-| `duration-budget` | Press feedback <100ms measured; micro/transitions ≤2s; loading feedback by ~300ms |
+| `duration-budget` | Press feedback ≤160ms measured; micro-interactions ≤200ms; page transitions/scroll reveals ≤500ms (longer needs `durationExceptionReason`); loading feedback by ~300ms |
 | `layout-stability` | Scroll motion causes no layout shift: CLS ≤0.1, INP ≤200ms; no jank/long-task stalls recorded |
 | `sticky-bounds` | Sticky/pinned sections are bounded, anchors/focus clear the header, links/controls not covered |
 | `scroll-snap-controls` | Snap/carousels do not trap; prev/next/pause, keyboard, and touch reach every item (or `N/A` none) |
@@ -153,8 +157,10 @@ motion fields fail.
 
 Motion kinds: `scroll-reveal`, `scroll-driven`, `parallax`, `sticky-pin`,
 `scroll-snap`, `carousel`, `page-transition`, `micro-interaction`,
-`press-feedback`, `loading-feedback`, `ambient-loop`. `press-feedback` requires
-`feedbackMs` <100; `loading-feedback` requires `appearsAfterMs` ≤300; any
+`press-feedback`, `loading-feedback`, `ambient-loop`. `micro-interaction` ≤200ms;
+`press-feedback` requires `feedbackMs` ≤160; `page-transition` and
+`scroll-reveal` are ≤500ms unless `durationExceptionReason` records a justified
+larger sequence; `loading-feedback` requires `appearsAfterMs` ≤300; any
 `autoPlays` looping or >5000ms motion except `loading-feedback` requires
 `pauseControl: true`; layout properties need `layoutExceptionReason`.
 

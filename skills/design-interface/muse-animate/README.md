@@ -14,7 +14,7 @@ A **router + build sequence** for animation. It decides *whether* to animate, *w
 1. **The correct answer is sometimes zero animation.** Keyboard shortcuts and 100×/day actions should not animate.
 2. **Animate only `transform` and `opacity`** (plus sanctioned `clip-path`, and `height` for accordions) — they skip layout/paint and run on the GPU.
 
-Grounded in the Emil Kowalski design-engineering bar (animations.dev): strong custom easing tokens, sub-300ms UI durations, springs for gestures, symmetric exits, reduced-motion shipped by default.
+Grounded in the Emil Kowalski design-engineering bar (animations.dev): strong custom easing tokens, the canonical duration scale (`references/principles.md` §3), springs for gestures, symmetric exits, reduced-motion shipped by default.
 
 ---
 
@@ -62,7 +62,7 @@ npx skills add harshsinghmp/muse-skills --skill muse-animate
 2. **What's the purpose?** One word: feedback · spatial consistency · state indication · preventing jarring change · explanation · delight.
 3. **Pick the tool** — cheapest that fits.
 4. **Pick properties** — `transform` + `opacity` only.
-5. **Easing + duration** — from the canonical tables (strong curves, sub-300ms).
+5. **Easing + duration** — from the canonical tables and duration scale in `references/principles.md` (strong curves, no invented numbers).
 6. **Interruption + exit** — transitions for rapid triggers, springs for gestures, symmetric exit.
 7. **Reduced motion + pointer gating** — ships with it, every time.
 
