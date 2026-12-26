@@ -33,12 +33,12 @@ Create a logo and brand identity for our new fintech client.
 | **graphics** | produce a graphic asset (banner, OG image, flyer) | Graphic assets: web banners, OG/share images, hero art, print-adjacent collateral. |
 | **prototype** | prototype flows, test risky screens | Clickable mocks, fast user tests, locked/iterate/kill verdicts. |
 | **uikit** | build component library or UI kit | Reusable component patterns, headless primitives, and token bindings. |
-| **story** | visual storytelling, storyboarding, data narrative | Visual narratives: story arcs, video storyboards, data infographics, cross-platform visual adaptations. |
+| **story** | visual storytelling, storyboarding, data narrative | Visual narratives: story arcs, data storytelling, 15–25s motion storyboards with silent-cut/music/measurement gates, cross-platform adaptations. |
 | **canvas** | live component preview / canvas relay / oklch visualizer | Canvas: Dynamic visual artifact streaming, live component preview pipe (2027 baseline: 1440×900 desktop reference / 390 mobile / 320 reflow / 1280 compact / optional 1024 tablet), and OKLCH contrast visualizer. Preview HTML is not real-device QA. |
 | **`audit`** | design audit / design QA / contrast check | Score hierarchy, contrast, states, tokens, responsive integrity. |
 | **3d** | 3d scene, webgl, interactive 3d | Interactive 3D web scenes: embeds, render setups, and glTF optimization. |
 | **brand-immersion** | brand immersion | Brand Immersion & Adaptive Asset Standard |
-| **slides** | presentation decks | Presentation Decks, Slide Layouts & Narrative Pitch Structures |
+| **slides** | presentation decks | Presentation decks: storyboarded narrative spine, slide/data rules, accessibility, and presentation preflight/failure plan. |
 | **scope** | extract the design system | Design System Extraction & Documentation |
 | **ux-writing** | "ux-writing" | In-product interface copy: labels, errors, empty states, onboarding, notifications. |
 | **dashboard** | "dashboard" | Data-dense product UI: roles, KPIs, tables, filters, charts, operational states. |
@@ -136,6 +136,25 @@ bun skills/agency-delivery/muse-design/scripts/logo-geometry.ts sheet mark.svg \
 ```
 
 Geometry output is a deterministic approximation from supported SVG shapes and a fixed grid, not a renderer or optical proof. Rendered 16px/mono legibility, optical balance, and trademark clearance remain `NOT RUN` until a person or legal professional performs them. Never call a logo legally cleared; distance only says the shape is not a near copy of the supplied references. Disclose any traced origin and never name third-party reference brands in outputs.
+
+## Slide plans and motion timing
+
+`slides` and `story` use planning templates and an offline timing gate without adding modes or support references:
+
+- `templates/deck-plan.md` — intake, narrative spine (`problem → mechanism → benefit → proof → low-friction ask`), slide-by-slide storyboard jobs, slide and data-slide rules, accessibility/export notes, checks, and **presentation preflight and failure handling** (embedded/fallback fonts, local media, venue aspect/projector test, static animation end state, tested offline PDF/image backup plus speaker notes on a second device, and switch-to-backup responses for font/media/interactive failure).
+- `templates/motion-storyboard.md` — roast (one-sentence story, first-3s hook, one signature product move, cuts, three hooks), theme/contrast, shared-clock beat sheet with the **15–25s default cap** (longer only with `durationReason`, shorter only with `shortFormReason`), stills + silent cut, fresh story/motion/look/code reviews, code-written music mastered to target loudness/true peak, rendered-cut measurements (motion coverage ≥40%, frame jumps, readability), and delivery package.
+
+The offline gate validates the beats JSON and reported measurements; it never renders video or listens to audio, so musicality and mix balance are **not verified by ear** and listening quality remains `NOT RUN` until a person reviews it:
+
+```bash
+# Validate a beat sheet and measurement receipt (exit 1 on FAIL; --strict also fails on NOT RUN)
+bun skills/agency-delivery/muse-design/scripts/story-timing.ts check .agents/story/launch-beats.json --out timing-receipt.md
+
+# Machine-readable result for pipelines
+bun skills/agency-delivery/muse-design/scripts/story-timing.ts check .agents/story/launch-beats.json --json
+```
+
+`story-timing.ts` checks the contiguous shared clock (drift ≤0.05s), first-3s hook coverage, duration cap with stated reasons, overlay word limit, motion coverage, frame-jump and unreadable-text lists, loudness target/true peak, silent-cut review, fresh reviews, and always records audio-by-ear as `NOT RUN`.
 
 ## How it works
 

@@ -4,7 +4,7 @@ aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "
 description: "Full website design department: evidence-guided visual and product design from a brief, idea, or reference — UI design, UX flows, in-product UX writing, dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, canvas previews, and 3D web scenes — routed through eighteen modes, with decision adoption, design authority precedence, validated-thesis gates, project taste controls, persistent design-contract validation, read-only source extraction, prompt craft, and generated-output curation. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, wireframe or mock up, design a logo or identity, build social templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, preview components, integrate 3D assets, craft prompts or curate AI output, or extract a design system from a screenshot, URL, or design file. Not for refactoring existing UI (refactor-ui) or animation (animate)."
 argument-hint: "[ui|ux|wireframe|logo|branding|socials|graphics|prototype|uikit|story|canvas|3d|audit|brand-immersion|slides|scope|ux-writing|dashboard]"
 user-invocable: true
-version: 2.7.0
+version: 2.8.0
 author: Harsh Singh
 license: Apache-2.0
 platforms: [macos, linux, windows]
@@ -15,14 +15,14 @@ metadata:
   aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "branding", "wireframe", "logo-design", "brandkit", "banner-creator", "uikit", "visual-storyteller", "storyboarding", "3d-design", "canvas", "canvas-relay", "extract-design", "design-tokens", "layout-tree", "design"]
   suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
   hermes:
-    tags: ["design", "ui", "ux", "wireframe", "logo", "branding", "brand-identity", "social-media-design", "graphics", "visual-design", "design-tokens", "typography", "color", "layout", "brandkit", "banner-creator", "uikit", "visual-storytelling", "storyboard", "narrative-arc", "data-storytelling", "3d", "interactive-3d", "webgl", "brand-immersion", "favicon", "canvas", "canvas-relay", "ux-writing", "dashboard", "prompt-craft", "prompt-library", "ai-curation", "logo-geometry", "logo-book"]
+    tags: ["design", "ui", "ux", "wireframe", "logo", "branding", "brand-identity", "social-media-design", "graphics", "visual-design", "design-tokens", "typography", "color", "layout", "brandkit", "banner-creator", "uikit", "visual-storytelling", "storyboard", "narrative-arc", "data-storytelling", "3d", "interactive-3d", "webgl", "brand-immersion", "favicon", "canvas", "canvas-relay", "ux-writing", "dashboard", "prompt-craft", "prompt-library", "ai-curation", "logo-geometry", "logo-book", "deck-plan", "motion-storyboard", "story-timing"]
     related_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
     suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"]
   openclaw:
     category: agency-delivery
     suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
-    primary_triggers: ["design a website", "design a landing page", "create a wireframe", "design a logo", "build a brand identity", "social media templates", "design our dashboard", "write UX copy", "error messages", "graphic design", "ui kit", "brandkit", "banner creator", "visual storytelling", "storyboard", "3d scene", "interactive 3d", "brand immersion", "adaptive favicon", "brand assets audit", "design canvas", "canvas relay", "live component preview", "prompt craft", "prompt library", "curate AI design output", "logo geometry", "logo preview sheet", "logo book"]
+    primary_triggers: ["design a website", "design a landing page", "create a wireframe", "design a logo", "build a brand identity", "social media templates", "design our dashboard", "write UX copy", "error messages", "graphic design", "ui kit", "brandkit", "banner creator", "visual storytelling", "storyboard", "3d scene", "interactive 3d", "brand immersion", "adaptive favicon", "brand assets audit", "design canvas", "canvas relay", "live component preview", "prompt craft", "prompt library", "curate AI design output", "logo geometry", "logo preview sheet", "logo book", "slide plan", "deck preflight", "motion storyboard", "story timing"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
@@ -341,6 +341,19 @@ legal advice: actual 16px/mono optical legibility and trademark clearance stay
 | `bun scripts/logo-geometry.ts compare <candidate.svg> --references <a.svg,b.svg> [--review-at 0.7] [--too-close-at 0.85] [--json] [--out <file>]` | Compare aspect-preserving silhouettes against supplied references; report `DISTINCT` / `REVIEW` / `TOO_CLOSE`; never legal clearance | Markdown or JSON distance report; exit 1 on `TOO_CLOSE` |
 | `bun scripts/logo-geometry.ts sheet <mark.svg> --out <preview.html> [--name <label>] [--references <a.svg>] [--review-at 0.7] [--too-close-at 0.85]` | Render an offline static preview sheet: 16/32/64/128/256px sizes, light/dark colour and mono proxy, metrics, contrasts, checks, and reference distance | Self-contained HTML preview (scripts/foreignObject/styles stripped from embedded SVG) |
 
+### Slide plans and motion timing (`slides`, `story`)
+
+`slides` and `story` share a planning-first workflow with two templates and one
+offline gate; they add no routed mode and no support reference.
+
+- **Deck plan (`templates/deck-plan.md`):** one audience takeaway, one decision/ask (or `N/A` with reason), storyboard sequence before visual polish, one job per slide with a conclusion title, real copy/proof or `ASSUMED`, data-slide rules (direct labels, simplified axes, limited colour, honest scale, source notes), accessibility/export notes, `PASS / FAIL / NOT RUN / N/A` checks, and a **presentation preflight/failure plan** — embedded or licensed fallback fonts, embedded/local media, venue aspect/projection test, static end state for animation, tested offline PDF/image backup plus speaker notes on a second device, and a plain switch-to-backup response for font/media/interactive failure. Never present an unverified build or debug live.
+- **Motion storyboard (`templates/motion-storyboard.md`):** roast the idea into one-sentence story, first-3s hook, one signature product move, cuts, and three hooks; resolve theme and measure text contrast on moving backgrounds; script contiguous beats on one shared clock (drift ≤0.05s, first 3s covered, **15–25s default**, longer only with `durationReason`, shorter only with `shortFormReason`); render stills + silent cut; record fresh story/motion/look/code reviews; write music in code to cut key/tempo and master to target loudness/true peak; measure motion coverage (≥40% frames), frame jumps, unreadable text, and levels; deliver 2x video, cut(s), thumbnail, script, stills, contact sheet, music/SFX, beats JSON, timing receipt, and checks. State what was **not verified by ear** (`NOT RUN`); never claim music sounds good by ear alone.
+- **Timing gate (`scripts/story-timing.ts check`):** validates the beats JSON and reported measurements offline, emits markdown/JSON checks and a receipt, exits 1 on any `FAIL` (`--strict` also fails on any `NOT RUN`); it never renders video or listens to audio.
+
+| Command | Action | Output / Target |
+|:---|:---|:---|
+| `bun scripts/story-timing.ts check <plan.json> [--json] [--strict] [--out <file>]` | Check shared clock, first-3s hook coverage, 15–25s cap (with reason escape), overlay word limit, motion coverage, frame jumps, text readability, loudness/true-peak targets, silent-cut and fresh-review flags | Markdown/JSON timing receipt; exit 1 on `FAIL` (and on `NOT RUN` with `--strict`) |
+
 ---
 
 ## Operational Safety
@@ -379,7 +392,10 @@ Design-specific safety:
    `templates/prompt-library.md`, build prompts with `scripts/prompt-craft.ts`,
    and run the curation loop before accepting output. For `logo` mode, use
    `templates/logo-book.md` and run `scripts/logo-geometry.ts` for measured
-   references, six-direction distance checks, and the static preview sheet.
+   references, six-direction distance checks, and the static preview sheet. For
+   `slides`, plan with `templates/deck-plan.md` (storyboard, data rules, preflight
+   and failure handling); for `story` motion work, plan with
+   `templates/motion-storyboard.md` and validate beats via `scripts/story-timing.ts`.
 4. **Gate and deliver.** Produce the cross-mode output contract with
    Checks and receipts (`PASS / FAIL / NOT RUN / N/A`), then route open gaps to
    the next mode/skill. No "ready to ship" without evidence.
@@ -433,6 +449,12 @@ Design-specific safety:
 - Calling a logo legally cleared or trademark safe, naming third-party reference
   brands, skipping the six-direction spread, copying outlines, or presenting
   geometry output as rendered 16px optical proof.
+- Presenting a deck without a storyboard, data-slide rules, or a tested offline
+  backup; using bullet walls, fabricated proof, missing fonts/media live, or
+  claiming presentation readiness from an unverified build.
+- Making a motion piece without one story/signature move, exceeding 25s without
+  a stated reason, skipping the silent cut or fresh reviews, judging music only
+  by ear, or claiming unmeasured frame continuity/coverage.
 
 ---
 
@@ -493,5 +515,13 @@ Design-specific safety:
       reasons, selected usage rules, font licences, `brand.json`, preview sheet,
       placement mockups, and a trademark search sheet that never claims legal
       clearance.
+- [ ] Slide decks record one takeaway, storyboarded slide jobs, data-slide rules,
+      measured contrast/overflow/accessibility checks, and a preflight/failure
+      plan with offline backup tested; unverified builds are never called ready.
+- [ ] Motion work records roast/story/hook/signature move, shared-clock beats
+      validated by `story-timing.ts`, 15–25s cap with reasons, stills + silent cut,
+      fresh reviews, code-written music with measured levels/timing, motion
+      coverage ≥40%, frame-jump/readability checks, delivery package, and explicit
+      not-verified-by-ear `NOT RUN` boundaries.
 - [ ] Every verification claim cites a receipt or is explicitly `NOT RUN`/`N/A`
       with a reason; no self-certification; previews/simulations labelled as such.
