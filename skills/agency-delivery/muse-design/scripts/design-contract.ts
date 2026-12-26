@@ -708,7 +708,7 @@ function validateContrastPairs(
     }
     const name = isNonEmptyString(item.name) ? item.name.trim() : `contrast pair ${index + 1}`;
     const rawKind = isNonEmptyString(item.kind) ? item.kind.trim() : "text";
-    const normalizedKind = rawKind.toLowerCase() === "largetext" ? "largeText" : rawKind.toLowerCase();
+    const normalizedKind = rawKind.toLowerCase();
     const thresholds: Record<string, number> = { text: 4.5, largetext: 3, ui: 3, graphic: 3 };
     const threshold = thresholds[normalizedKind];
     if (threshold === undefined) {

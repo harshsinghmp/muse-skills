@@ -3492,6 +3492,10 @@ window.alert('Blocking modal');`,
       expect(preview.renderedHtml).toContain("clamp(");
       expect(preview.renderedHtml).toContain("100dvh");
       expect(preview.renderedHtml).toContain("container-type: inline-size");
+      expect(preview.includeTailwind).toBe(true);
+      expect(preview.utilityCss).toContain(".px-4 { padding-inline: 1rem; }");
+      expect(preview.renderedHtml).toContain('data-canvas-utilities="local-tailwind-v4-subset"');
+      expect(preview.renderedHtml).not.toMatch(/cdn\.tailwindcss\.com|<script[^>]+src=|<link[^>]+href=/i);
 
       // Verify 1440px 2027 Desktop Reference
       const desktopPreview = generateComponentPreview({
@@ -3529,7 +3533,16 @@ window.alert('Blocking modal');`,
       const exportRes = validateAndExportMermaidGraph(validMmd);
       expect(exportRes.isValid).toBe(true);
       expect(exportRes.graphType).toBe("flowchart");
-      expect(exportRes.exportedHtml).toContain("mermaid.initialize");
+      expect(exportRes.renderMode).toBe("source-only");
+      expect(exportRes.exportedHtml).toContain('data-render-mode="source-only"');
+      expect(exportRes.exportedHtml).not.toContain("mermaid.initialize");
+      const renderedRes = validateAndExportMermaidGraph(validMmd, {
+        localRuntime: "window.mermaid = { initialize: function () {}, run: function () {} };",
+      });
+      expect(renderedRes.renderMode).toBe("local-runtime");
+      expect(renderedRes.exportedHtml).toContain("mermaid.initialize");
+      expect(renderedRes.exportedHtml).toContain("window.mermaid");
+      expect(renderedRes.exportedHtml).not.toMatch(/<script[^>]+src=|<link[^>]+href=/i);
 
       const invalidMmd = `flowchart TD\n  A[Unquoted (Parentheses)] --> B`;
       const invalidRes = validateAndExportMermaidGraph(invalidMmd);

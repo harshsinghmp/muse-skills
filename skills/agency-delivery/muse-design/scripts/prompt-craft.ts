@@ -854,6 +854,7 @@ export function compileDesignRequest(input: DesignRequestInput): CompiledDesignR
     });
   }
   structure.forEach((item, index) => {
+    checkPromptText(`structure[${index + 1}]`, item, issues);
     checkRuleViolations(`structure[${index + 1}]`, item, issues);
   });
 
@@ -1099,6 +1100,22 @@ export function reviewDesignPrompt(prompt: string, options: { targetedEdit?: boo
         ? "Add a numbered Edit scope with location, style, and behaviour items."
         : "Add a numbered structure section with at least one ordered item.",
     );
+  }
+
+  if (numberedSection) {
+    const itemPattern = /^\s*(\d+)\.\s+(.+)$/gm;
+    for (const match of numberedSection.matchAll(itemPattern)) {
+      const field = `${targetedEdit ? "editScope" : "structure"}[${match[1] ?? ""}]`;
+      const item = (match[2] ?? "").trim();
+      if (hasUnnegatedMatch(item, PLACEHOLDER_RE)) {
+        add("PLACEHOLDER_FIELD", field, `${field} contains placeholder text; provide concrete brief detail.`);
+      }
+      for (const directive of PROMPT_DIRECTIVES) {
+        if (hasUnnegatedMatch(item, directive.regex)) {
+          add(directive.code, field, directive.message);
+        }
+      }
+    }
   }
 
   if (targetedEdit) {

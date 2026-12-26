@@ -77,6 +77,7 @@ export const AUTO_MOTION_LIMIT_MS = 5000;
 export const MAX_FLASHES_PER_SECOND = 3;
 export const MAX_CLS = 0.1;
 export const MAX_INP_MS = 200;
+export const REQUIRED_VIEWS = ["1440", "390", "320"] as const;
 
 export interface MotionEntry {
   id?: string;
@@ -145,6 +146,11 @@ function isFiniteNumber(value: unknown): value is number {
 
 function isStatus(value: unknown): value is MotionStatus {
   return typeof value === "string" && (MOTION_STATUSES as readonly string[]).includes(value);
+}
+
+function normalizeViewportLabel(value: string): string {
+  const match = value.trim().match(/\d{3,4}/);
+  return match ? match[0] : value.trim().toLowerCase();
 }
 
 function pass(id: string, label: string, evidence: string) {
@@ -223,6 +229,12 @@ export function checkRenderedMotion(report: RenderedMotionReport, file = "report
     metaIssues.push("viewports");
   } else if (report.viewports.some((viewport) => !hasText(viewport))) {
     metaIssues.push("viewports contains an empty entry");
+  } else {
+    const present = new Set(report.viewports.map((viewport) => normalizeViewportLabel(viewport)));
+    const missingViews = REQUIRED_VIEWS.filter((viewport) => !present.has(viewport));
+    if (missingViews.length > 0) {
+      metaIssues.push(`missing required viewports (${missingViews.join(", ")})`);
+    }
   }
   checks.push(
     metaIssues.length === 0

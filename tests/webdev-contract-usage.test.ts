@@ -330,6 +330,22 @@ describe("muse-webdev design-contract usage — validator", () => {
     expect(findCheck(goodResult, "reported:accessibility")?.status).toBe("N/A");
     expect(findCheck(goodResult, "reported:cwv")?.status).toBe("NOT RUN");
 
+    const unrelatedNaReason = baseReceipt();
+    unrelatedNaReason.checks = { accessibility: "N/A" };
+    unrelatedNaReason.naReasons = { cwv: "No Core Web Vitals target in this static document" };
+    const unrelatedNaResult = checkUsageReceipt(unrelatedNaReason, "usage.json");
+    expect(findCheck(unrelatedNaResult, "reported:accessibility")?.status).toBe("FAIL");
+    expect(findCheck(unrelatedNaResult, "reported:accessibility")?.evidence).toContain("N/A requires a reason");
+    expect(unrelatedNaResult.verdict).toBe("FAIL");
+
+    const unrelatedNotRunReason = baseReceipt();
+    unrelatedNotRunReason.checks = { cwv: "NOT RUN" };
+    unrelatedNotRunReason.notRunReasons = { accessibility: "Assistive technology audit pending" };
+    const unrelatedNotRunResult = checkUsageReceipt(unrelatedNotRunReason, "usage.json");
+    expect(findCheck(unrelatedNotRunResult, "reported:cwv")?.status).toBe("FAIL");
+    expect(findCheck(unrelatedNotRunResult, "reported:cwv")?.evidence).toContain("NOT RUN requires a reason");
+    expect(unrelatedNotRunResult.verdict).toBe("FAIL");
+
     const failedCheck = baseReceipt();
     failedCheck.checks = { tests: "FAIL" };
     const failedResult = checkUsageReceipt(failedCheck, "usage.json");

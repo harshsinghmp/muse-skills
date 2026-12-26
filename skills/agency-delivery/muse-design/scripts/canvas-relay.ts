@@ -12,7 +12,7 @@
  *   bun canvas-relay.ts --preview-component --input <component.html> [--viewport mobile|tablet|desktop] [--json]
  *   Viewports: mobile 390, tablet 1024, desktop 1440 (2027 reference), fluid 0 (100%)
  *   bun canvas-relay.ts --audit-palette --input <palette.json> [--json]
- *   bun canvas-relay.ts --export-mermaid --input <graph.mmd> [--output <file.html>] [--json]
+ *   bun canvas-relay.ts --export-mermaid --input <graph.mmd> [--output <file.html>] [--mermaid-runtime <local-runtime.js>] [--json]
  *   bun canvas-relay.ts --audit-sandbox --input <page.html> [--json]
  */
 
@@ -40,6 +40,8 @@ export interface PreviewBundle {
   renderedHtml: string;
   cspPolicy: string;
   isSandboxed: boolean;
+  includeTailwind: boolean;
+  utilityCss: string;
   createdAt: string;
 }
 
@@ -75,12 +77,20 @@ export interface OklchPaletteReport {
   summary: string;
 }
 
+export interface MermaidExportOptions {
+  /** Caller-supplied local Mermaid runtime source (inlined with the CSP nonce). */
+  localRuntime?: string;
+  /** Path to a local Mermaid runtime file; read offline and inlined with the CSP nonce. */
+  runtimePath?: string;
+}
+
 export interface MermaidExportResult {
   graphType: string;
   isValid: boolean;
   errors: string[];
   nodeCount: number;
   edgeCount: number;
+  renderMode: "local-runtime" | "source-only";
   exportedHtml: string;
   summary: string;
 }
@@ -94,6 +104,1073 @@ export interface SandboxSecurityReport {
 }
 
 // =========================================================================
+// CNV-001: Self-Contained Local Utility CSS (Semantic CSS First)
+// =========================================================================
+
+const SPACING_SCALE: Record<string, string> = {
+  px: "1px",
+  "0": "0px",
+  "0.5": "0.125rem",
+  "1": "0.25rem",
+  "1.5": "0.375rem",
+  "2": "0.5rem",
+  "2.5": "0.625rem",
+  "3": "0.75rem",
+  "3.5": "0.875rem",
+  "4": "1rem",
+  "5": "1.25rem",
+  "6": "1.5rem",
+  "7": "1.75rem",
+  "8": "2rem",
+  "9": "2.25rem",
+  "10": "2.5rem",
+  "11": "2.75rem",
+  "12": "3rem",
+  "14": "3.5rem",
+  "16": "4rem",
+  "20": "5rem",
+  "24": "6rem",
+  "28": "7rem",
+  "32": "8rem",
+  "36": "9rem",
+  "40": "10rem",
+  "44": "11rem",
+  "48": "12rem",
+  "52": "13rem",
+  "56": "14rem",
+  "60": "15rem",
+  "64": "16rem",
+  "72": "18rem",
+  "80": "20rem",
+  "96": "24rem",
+};
+
+const SPACING_PROPERTIES: Record<string, string> = {
+  p: "padding",
+  px: "padding-inline",
+  py: "padding-block",
+  pt: "padding-top",
+  pr: "padding-right",
+  pb: "padding-bottom",
+  pl: "padding-left",
+  ps: "padding-inline-start",
+  pe: "padding-inline-end",
+  m: "margin",
+  mx: "margin-inline",
+  my: "margin-block",
+  mt: "margin-top",
+  mr: "margin-right",
+  mb: "margin-bottom",
+  ml: "margin-left",
+  ms: "margin-inline-start",
+  me: "margin-inline-end",
+  gap: "gap",
+  "gap-x": "column-gap",
+  "gap-y": "row-gap",
+};
+
+const SHADE_KEYS = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"] as const;
+const COLOR_SCALES: Record<string, readonly string[]> = {
+  slate: [
+    "#f8fafc",
+    "#f1f5f9",
+    "#e2e8f0",
+    "#cbd5e1",
+    "#94a3b8",
+    "#64748b",
+    "#475569",
+    "#334155",
+    "#1e293b",
+    "#0f172a",
+    "#020617",
+  ],
+  gray: [
+    "#f9fafb",
+    "#f3f4f6",
+    "#e5e7eb",
+    "#d1d5db",
+    "#9ca3af",
+    "#6b7280",
+    "#4b5563",
+    "#374151",
+    "#1f2937",
+    "#111827",
+    "#030712",
+  ],
+  zinc: [
+    "#fafafa",
+    "#f4f4f5",
+    "#e4e4e7",
+    "#d4d4d8",
+    "#a1a1aa",
+    "#71717a",
+    "#52525b",
+    "#3f3f46",
+    "#27272a",
+    "#18181b",
+    "#09090b",
+  ],
+  neutral: [
+    "#fafafa",
+    "#f5f5f5",
+    "#e5e5e5",
+    "#d4d4d4",
+    "#a3a3a3",
+    "#737373",
+    "#525252",
+    "#404040",
+    "#262626",
+    "#171717",
+    "#0a0a0a",
+  ],
+  stone: [
+    "#fafaf9",
+    "#f5f5f4",
+    "#e7e5e4",
+    "#d6d3d1",
+    "#a8a29e",
+    "#78716c",
+    "#57534e",
+    "#44403c",
+    "#292524",
+    "#1c1917",
+    "#0c0a09",
+  ],
+  red: [
+    "#fef2f2",
+    "#fee2e2",
+    "#fecaca",
+    "#fca5a5",
+    "#f87171",
+    "#ef4444",
+    "#dc2626",
+    "#b91c1c",
+    "#991b1b",
+    "#7f1d1d",
+    "#450a0a",
+  ],
+  orange: [
+    "#fff7ed",
+    "#ffedd5",
+    "#fed7aa",
+    "#fdba74",
+    "#fb923c",
+    "#f97316",
+    "#ea580c",
+    "#c2410c",
+    "#9a3412",
+    "#7c2d12",
+    "#431407",
+  ],
+  amber: [
+    "#fffbeb",
+    "#fef3c7",
+    "#fde68a",
+    "#fcd34d",
+    "#fbbf24",
+    "#f59e0b",
+    "#d97706",
+    "#b45309",
+    "#92400e",
+    "#78350f",
+    "#451a03",
+  ],
+  yellow: [
+    "#fefce8",
+    "#fef9c3",
+    "#fef08a",
+    "#fde047",
+    "#facc15",
+    "#eab308",
+    "#ca8a04",
+    "#a16207",
+    "#854d0e",
+    "#713f12",
+    "#422006",
+  ],
+  lime: [
+    "#f7fee7",
+    "#ecfccb",
+    "#d9f99d",
+    "#bef264",
+    "#a3e635",
+    "#84cc16",
+    "#65a30d",
+    "#4d7c0f",
+    "#3f6212",
+    "#365314",
+    "#1a2e05",
+  ],
+  green: [
+    "#f0fdf4",
+    "#dcfce7",
+    "#bbf7d0",
+    "#86efac",
+    "#4ade80",
+    "#22c55e",
+    "#16a34a",
+    "#15803d",
+    "#166534",
+    "#14532d",
+    "#052e16",
+  ],
+  emerald: [
+    "#ecfdf5",
+    "#d1fae5",
+    "#a7f3d0",
+    "#6ee7b7",
+    "#34d399",
+    "#10b981",
+    "#059669",
+    "#047857",
+    "#065f46",
+    "#064e3b",
+    "#022c22",
+  ],
+  teal: [
+    "#f0fdfa",
+    "#ccfbf1",
+    "#99f6e4",
+    "#5eead4",
+    "#2dd4bf",
+    "#14b8a6",
+    "#0d9488",
+    "#0f766e",
+    "#115e59",
+    "#134e4a",
+    "#042f2e",
+  ],
+  cyan: [
+    "#ecfeff",
+    "#cffafe",
+    "#a5f3fc",
+    "#67e8f9",
+    "#22d3ee",
+    "#06b6d4",
+    "#0891b2",
+    "#0e7490",
+    "#155e75",
+    "#164e63",
+    "#083344",
+  ],
+  sky: [
+    "#f0f9ff",
+    "#e0f2fe",
+    "#bae6fd",
+    "#7dd3fc",
+    "#38bdf8",
+    "#0ea5e9",
+    "#0284c7",
+    "#0369a1",
+    "#075985",
+    "#0c4a6e",
+    "#082f49",
+  ],
+  blue: [
+    "#eff6ff",
+    "#dbeafe",
+    "#bfdbfe",
+    "#93c5fd",
+    "#60a5fa",
+    "#3b82f6",
+    "#2563eb",
+    "#1d4ed8",
+    "#1e40af",
+    "#1e3a8a",
+    "#172554",
+  ],
+  indigo: [
+    "#eef2ff",
+    "#e0e7ff",
+    "#c7d2fe",
+    "#a5b4fc",
+    "#818cf8",
+    "#6366f1",
+    "#4f46e5",
+    "#4338ca",
+    "#3730a3",
+    "#312e81",
+    "#1e1b4b",
+  ],
+  violet: [
+    "#f5f3ff",
+    "#ede9fe",
+    "#ddd6fe",
+    "#c4b5fd",
+    "#a78bfa",
+    "#8b5cf6",
+    "#7c3aed",
+    "#6d28d9",
+    "#5b21b6",
+    "#4c1d95",
+    "#2e1065",
+  ],
+  purple: [
+    "#faf5ff",
+    "#f3e8ff",
+    "#e9d5ff",
+    "#d8b4fe",
+    "#c084fc",
+    "#a855f7",
+    "#9333ea",
+    "#7e22ce",
+    "#6b21a8",
+    "#581c87",
+    "#3b0764",
+  ],
+  fuchsia: [
+    "#fdf4ff",
+    "#fae8ff",
+    "#f5d0fe",
+    "#f0abfc",
+    "#e879f9",
+    "#d946ef",
+    "#c026d3",
+    "#a21caf",
+    "#86198f",
+    "#701a75",
+    "#4a044e",
+  ],
+  pink: [
+    "#fdf2f8",
+    "#fce7f3",
+    "#fbcfe8",
+    "#f9a8d4",
+    "#f472b6",
+    "#ec4899",
+    "#db2777",
+    "#be185d",
+    "#9d174d",
+    "#831843",
+    "#500724",
+  ],
+  rose: [
+    "#fff1f2",
+    "#ffe4e6",
+    "#fecdd3",
+    "#fda4af",
+    "#fb7185",
+    "#f43f5e",
+    "#e11d48",
+    "#be123c",
+    "#9f1239",
+    "#881337",
+    "#4c0519",
+  ],
+};
+
+const NAMED_COLORS: Record<string, string> = {
+  white: "#ffffff",
+  black: "#000000",
+  transparent: "transparent",
+  current: "currentColor",
+  inherit: "inherit",
+};
+
+const TEXT_SIZES: Record<string, string> = {
+  xs: "font-size: 0.75rem; line-height: 1rem;",
+  sm: "font-size: 0.875rem; line-height: 1.25rem;",
+  base: "font-size: 1rem; line-height: 1.5rem;",
+  lg: "font-size: 1.125rem; line-height: 1.75rem;",
+  xl: "font-size: 1.25rem; line-height: 1.75rem;",
+  "2xl": "font-size: 1.5rem; line-height: 2rem;",
+  "3xl": "font-size: 1.875rem; line-height: 2.25rem;",
+  "4xl": "font-size: 2.25rem; line-height: 2.5rem;",
+  "5xl": "font-size: 3rem; line-height: 1;",
+  "6xl": "font-size: 3.75rem; line-height: 1;",
+  "7xl": "font-size: 4.5rem; line-height: 1;",
+  "8xl": "font-size: 6rem; line-height: 1;",
+  "9xl": "font-size: 8rem; line-height: 1;",
+};
+
+const FONT_WEIGHTS: Record<string, string> = {
+  thin: "100",
+  extralight: "200",
+  light: "300",
+  normal: "400",
+  medium: "500",
+  semibold: "600",
+  bold: "700",
+  extrabold: "800",
+  black: "900",
+};
+
+const FONT_FAMILIES: Record<string, string> = {
+  sans: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+  serif: "Georgia, Cambria, 'Times New Roman', Times, serif",
+  mono: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+};
+
+const RADIUS_SCALE: Record<string, string> = {
+  none: "0px",
+  sm: "0.125rem",
+  DEFAULT: "0.25rem",
+  md: "0.375rem",
+  lg: "0.5rem",
+  xl: "0.75rem",
+  "2xl": "1rem",
+  "3xl": "1.5rem",
+  full: "9999px",
+};
+
+const SHADOW_SCALE: Record<string, string> = {
+  DEFAULT: "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+  sm: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+  md: "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+  lg: "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+  xl: "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+  "2xl": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+  inner: "inset 0 2px 4px 0 rgb(0 0 0 / 0.05)",
+  none: "0 0 #0000",
+};
+
+const MAX_WIDTH_SCALE: Record<string, string> = {
+  xs: "20rem",
+  sm: "24rem",
+  md: "28rem",
+  lg: "32rem",
+  xl: "36rem",
+  "2xl": "42rem",
+  "3xl": "48rem",
+  "4xl": "56rem",
+  "5xl": "64rem",
+  "6xl": "72rem",
+  "7xl": "80rem",
+  none: "none",
+  full: "100%",
+  prose: "65ch",
+};
+
+const BREAKPOINT_CONDITIONS: Record<string, string> = {
+  sm: "(min-width: 40rem)",
+  md: "(min-width: 48rem)",
+  lg: "(min-width: 64rem)",
+  xl: "(min-width: 80rem)",
+  "2xl": "(min-width: 96rem)",
+};
+
+const PSEUDO_VARIANTS: Record<string, string> = {
+  hover: ":hover",
+  focus: ":focus",
+  "focus-visible": ":focus-visible",
+  "focus-within": ":focus-within",
+  active: ":active",
+  disabled: ":disabled",
+  visited: ":visited",
+  checked: ":checked",
+  first: ":first-child",
+  last: ":last-child",
+  odd: ":nth-child(odd)",
+  even: ":nth-child(even)",
+  empty: ":empty",
+};
+
+const STATIC_UTILITIES: Record<string, string> = {
+  block: "display: block;",
+  "inline-block": "display: inline-block;",
+  inline: "display: inline;",
+  flex: "display: flex;",
+  "inline-flex": "display: inline-flex;",
+  grid: "display: grid;",
+  "inline-grid": "display: inline-grid;",
+  contents: "display: contents;",
+  hidden: "display: none;",
+  "flex-row": "flex-direction: row;",
+  "flex-row-reverse": "flex-direction: row-reverse;",
+  "flex-col": "flex-direction: column;",
+  "flex-col-reverse": "flex-direction: column-reverse;",
+  "flex-wrap": "flex-wrap: wrap;",
+  "flex-wrap-reverse": "flex-wrap: wrap-reverse;",
+  "flex-nowrap": "flex-wrap: nowrap;",
+  "flex-1": "flex: 1 1 0%;",
+  "flex-auto": "flex: 1 1 auto;",
+  "flex-initial": "flex: 0 1 auto;",
+  "flex-none": "flex: none;",
+  grow: "flex-grow: 1;",
+  "grow-0": "flex-grow: 0;",
+  shrink: "flex-shrink: 1;",
+  "shrink-0": "flex-shrink: 0;",
+  "items-start": "align-items: flex-start;",
+  "items-end": "align-items: flex-end;",
+  "items-center": "align-items: center;",
+  "items-baseline": "align-items: baseline;",
+  "items-stretch": "align-items: stretch;",
+  "self-auto": "align-self: auto;",
+  "self-start": "align-self: flex-start;",
+  "self-end": "align-self: flex-end;",
+  "self-center": "align-self: center;",
+  "self-stretch": "align-self: stretch;",
+  "justify-start": "justify-content: flex-start;",
+  "justify-end": "justify-content: flex-end;",
+  "justify-center": "justify-content: center;",
+  "justify-between": "justify-content: space-between;",
+  "justify-around": "justify-content: space-around;",
+  "justify-evenly": "justify-content: space-evenly;",
+  "justify-stretch": "justify-content: stretch;",
+  "content-start": "align-content: flex-start;",
+  "content-end": "align-content: flex-end;",
+  "content-center": "align-content: center;",
+  "content-between": "align-content: space-between;",
+  "content-around": "align-content: space-around;",
+  "content-evenly": "align-content: space-evenly;",
+  "content-stretch": "align-content: stretch;",
+  static: "position: static;",
+  fixed: "position: fixed;",
+  absolute: "position: absolute;",
+  relative: "position: relative;",
+  sticky: "position: sticky;",
+  "overflow-auto": "overflow: auto;",
+  "overflow-hidden": "overflow: hidden;",
+  "overflow-clip": "overflow: clip;",
+  "overflow-visible": "overflow: visible;",
+  "overflow-scroll": "overflow: scroll;",
+  "overflow-x-auto": "overflow-x: auto;",
+  "overflow-x-hidden": "overflow-x: hidden;",
+  "overflow-y-auto": "overflow-y: auto;",
+  "overflow-y-hidden": "overflow-y: hidden;",
+  "whitespace-normal": "white-space: normal;",
+  "whitespace-nowrap": "white-space: nowrap;",
+  "whitespace-pre": "white-space: pre;",
+  "whitespace-pre-line": "white-space: pre-line;",
+  "whitespace-pre-wrap": "white-space: pre-wrap;",
+  "text-left": "text-align: left;",
+  "text-center": "text-align: center;",
+  "text-right": "text-align: right;",
+  "text-justify": "text-align: justify;",
+  "text-start": "text-align: start;",
+  "text-end": "text-align: end;",
+  "text-wrap": "text-wrap: wrap;",
+  "text-nowrap": "text-wrap: nowrap;",
+  "text-balance": "text-wrap: balance;",
+  "text-pretty": "text-wrap: pretty;",
+  "text-ellipsis": "text-overflow: ellipsis;",
+  "text-clip": "text-overflow: clip;",
+  "break-words": "overflow-wrap: break-word;",
+  "break-all": "word-break: break-all;",
+  "break-keep": "word-break: keep-all;",
+  "break-normal": "overflow-wrap: normal; word-break: normal;",
+  italic: "font-style: italic;",
+  "not-italic": "font-style: normal;",
+  uppercase: "text-transform: uppercase;",
+  lowercase: "text-transform: lowercase;",
+  capitalize: "text-transform: capitalize;",
+  "normal-case": "text-transform: none;",
+  underline: "text-decoration-line: underline;",
+  overline: "text-decoration-line: overline;",
+  "line-through": "text-decoration-line: line-through;",
+  "no-underline": "text-decoration-line: none;",
+  truncate: "overflow: hidden; text-overflow: ellipsis; white-space: nowrap;",
+  "sr-only":
+    "position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0;",
+  "not-sr-only":
+    "position: static; width: auto; height: auto; padding: 0; margin: 0; overflow: visible; clip: auto; white-space: normal;",
+  "pointer-events-none": "pointer-events: none;",
+  "pointer-events-auto": "pointer-events: auto;",
+  "select-none": "user-select: none;",
+  "select-text": "user-select: text;",
+  "select-all": "user-select: all;",
+  "select-auto": "user-select: auto;",
+  "cursor-pointer": "cursor: pointer;",
+  "cursor-default": "cursor: default;",
+  "cursor-not-allowed": "cursor: not-allowed;",
+  "object-cover": "object-fit: cover;",
+  "object-contain": "object-fit: contain;",
+  "object-fill": "object-fit: fill;",
+  "object-none": "object-fit: none;",
+  "object-scale-down": "object-fit: scale-down;",
+  "object-center": "object-position: center;",
+  "object-top": "object-position: top;",
+  "object-bottom": "object-position: bottom;",
+  "object-left": "object-position: left;",
+  "object-right": "object-position: right;",
+  "aspect-square": "aspect-ratio: 1 / 1;",
+  "aspect-video": "aspect-ratio: 16 / 9;",
+  "aspect-auto": "aspect-ratio: auto;",
+  "list-disc": "list-style-type: disc;",
+  "list-decimal": "list-style-type: decimal;",
+  "list-none": "list-style-type: none;",
+  "list-inside": "list-style-position: inside;",
+  "list-outside": "list-style-position: outside;",
+  transition:
+    "transition-property: color, background-color, border-color, opacity, box-shadow, transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;",
+  "transition-none": "transition-property: none;",
+  "transition-colors":
+    "transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;",
+  "transition-opacity":
+    "transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;",
+  "transition-transform":
+    "transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;",
+  "transition-shadow":
+    "transition-property: box-shadow; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms;",
+  "border-solid": "border-style: solid;",
+  "border-dashed": "border-style: dashed;",
+  "border-dotted": "border-style: dotted;",
+  "border-double": "border-style: double;",
+  "border-hidden": "border-style: hidden;",
+  "border-none": "border-style: none;",
+  "outline-none": "outline: 2px solid transparent; outline-offset: 2px;",
+  "outline-hidden": "outline: 2px solid transparent; outline-offset: 2px;",
+  "bg-clip-text": "background-clip: text;",
+  "bg-clip-border": "background-clip: border-box;",
+  "bg-clip-padding": "background-clip: padding-box;",
+  "bg-clip-content": "background-clip: content-box;",
+  "bg-no-repeat": "background-repeat: no-repeat;",
+  "bg-cover": "background-size: cover;",
+  "bg-contain": "background-size: contain;",
+  "bg-center": "background-position: center;",
+  "mix-blend-multiply": "mix-blend-mode: multiply;",
+  "mix-blend-screen": "mix-blend-mode: screen;",
+  "blur-none": "filter: none;",
+  "shadow-none": "box-shadow: 0 0 #0000;",
+};
+
+const SAFE_CSS_VALUE_RE = /^[a-zA-Z0-9#%().,\-+_/\s*]+$/;
+
+function safeBracketValue(raw: string): string | null {
+  if (!raw.startsWith("[") || !raw.endsWith("]")) return null;
+  const value = raw.slice(1, -1).trim();
+  if (!value || !SAFE_CSS_VALUE_RE.test(value)) return null;
+  return value;
+}
+
+function resolveSpacing(raw: string): string | null {
+  const arbitrary = safeBracketValue(raw);
+  if (arbitrary) return arbitrary;
+  return SPACING_SCALE[raw] ?? null;
+}
+
+function looksLikeColor(value: string): boolean {
+  return /^(?:#|rgb|hsl|oklch|oklab|lab|lch|color-mix|var\()/i.test(value) || /^[a-z]+$/i.test(value);
+}
+
+function resolveColor(raw: string): string | null {
+  if (NAMED_COLORS[raw]) return NAMED_COLORS[raw];
+  const arbitrary = safeBracketValue(raw);
+  if (arbitrary) return looksLikeColor(arbitrary) ? arbitrary : null;
+  const [base, opacity, extra] = raw.split("/");
+  if (extra !== undefined || !base) return null;
+  let color: string | null = null;
+  if (NAMED_COLORS[base]) color = NAMED_COLORS[base];
+  else {
+    const match = /^([a-z]+)-(\d{2,3})$/.exec(base);
+    if (match) {
+      const scale = COLOR_SCALES[match[1]];
+      const index = SHADE_KEYS.indexOf(match[2] as (typeof SHADE_KEYS)[number]);
+      if (scale && index >= 0) color = scale[index];
+    }
+  }
+  if (!color) return null;
+  if (!opacity) return color;
+  const amount = /^\d{1,3}%?$/.test(opacity) ? Number.parseInt(opacity, 10) : Number.NaN;
+  if (!Number.isFinite(amount) || amount < 0 || amount > 100) return null;
+  return `color-mix(in oklch, ${color} ${amount}%, transparent)`;
+}
+
+function resolveDimension(raw: string): string | null {
+  const arbitrary = safeBracketValue(raw);
+  if (arbitrary) return arbitrary;
+  if (raw === "full") return "100%";
+  if (raw === "auto" || raw === "fit" || raw === "min" || raw === "max") return raw;
+  const fraction = /^(\d+)\/(\d+)$/.exec(raw);
+  if (fraction) {
+    const numerator = Number.parseInt(fraction[1], 10);
+    const denominator = Number.parseInt(fraction[2], 10);
+    if (denominator > 0) return `calc(100% * ${numerator} / ${denominator})`;
+  }
+  return SPACING_SCALE[raw] ?? null;
+}
+
+interface UtilityRule {
+  declarations: string;
+  suffix?: string;
+}
+
+function compileUtilityCore(utility: string): UtilityRule | null {
+  const staticDeclarations = STATIC_UTILITIES[utility];
+  if (staticDeclarations) return { declarations: staticDeclarations };
+
+  let negative = false;
+  let name = utility;
+  if (name.startsWith("-") && name.length > 1) {
+    negative = true;
+    name = name.slice(1);
+  }
+
+  const spacingMatch = /^(space-[xy]|gap-x|gap-y|gap|p[xytrblse]?|m[xytrblse]?)-(.+)$/.exec(name);
+  if (spacingMatch) {
+    const [, prefix, raw] = spacingMatch;
+    if (negative && !prefix.startsWith("m") && !prefix.startsWith("space")) return null;
+    const value = resolveSpacing(raw);
+    if (!value) return null;
+    const finalValue = negative && value !== "0" && value !== "0px" ? `calc(${value} * -1)` : value;
+    if (prefix === "space-x" || prefix === "space-y") {
+      return {
+        declarations: `${prefix === "space-x" ? "margin-inline-start" : "margin-block-start"}: ${finalValue};`,
+        suffix: " > :not([hidden]) ~ :not([hidden])",
+      };
+    }
+    const property = SPACING_PROPERTIES[prefix];
+    return property ? { declarations: `${property}: ${finalValue};` } : null;
+  }
+
+  const sizeMatch = /^(size|w|h|min-w|min-h|max-w|max-h)-(.+)$/.exec(name);
+  if (sizeMatch) {
+    if (negative) return null;
+    const [, prefix, raw] = sizeMatch;
+    if (prefix === "max-w" && MAX_WIDTH_SCALE[raw]) {
+      return { declarations: `max-inline-size: ${MAX_WIDTH_SCALE[raw]};` };
+    }
+    if (raw === "screen") {
+      const value = prefix === "h" || prefix === "min-h" ? "100dvh" : "100dvw";
+      if (prefix === "size") return { declarations: `inline-size: 100dvw; block-size: 100dvh;` };
+      if (prefix === "w") return { declarations: `inline-size: ${value};` };
+      if (prefix === "h") return { declarations: `block-size: ${value};` };
+      if (prefix === "min-w") return { declarations: "min-inline-size: 100dvw;" };
+      if (prefix === "min-h") return { declarations: "min-block-size: 100dvh;" };
+      if (prefix === "max-w") return { declarations: "max-inline-size: 100dvw;" };
+      if (prefix === "max-h") return { declarations: "max-block-size: 100dvh;" };
+    }
+    const value = raw === "screen" ? null : resolveDimension(raw);
+    if (!value) return null;
+    if (prefix === "size") return { declarations: `inline-size: ${value}; block-size: ${value};` };
+    const property: Record<string, string> = {
+      w: "inline-size",
+      h: "block-size",
+      "min-w": "min-inline-size",
+      "min-h": "min-block-size",
+      "max-w": "max-inline-size",
+      "max-h": "max-block-size",
+    };
+    return { declarations: `${property[prefix]}: ${value};` };
+  }
+
+  const gridCols = /^grid-cols-(.+)$/.exec(name);
+  if (gridCols) {
+    const raw = gridCols[1];
+    const value = safeBracketValue(raw) ?? (/^\d{1,2}$/.test(raw) ? `repeat(${raw}, minmax(0, 1fr))` : null);
+    return value ? { declarations: `grid-template-columns: ${value};` } : null;
+  }
+  const gridRows = /^grid-rows-(.+)$/.exec(name);
+  if (gridRows) {
+    const raw = gridRows[1];
+    const value = safeBracketValue(raw) ?? (/^\d{1,2}$/.test(raw) ? `repeat(${raw}, minmax(0, 1fr))` : null);
+    return value ? { declarations: `grid-template-rows: ${value};` } : null;
+  }
+  const colSpan = /^col-span-(\d{1,2}|full)$/.exec(name);
+  if (colSpan) return { declarations: `grid-column: span ${colSpan[1]} / span ${colSpan[1]};` };
+  const rowSpan = /^row-span-(\d{1,2}|full)$/.exec(name);
+  if (rowSpan) return { declarations: `grid-row: span ${rowSpan[1]} / span ${rowSpan[1]};` };
+
+  const insetMatch = /^(inset|inset-x|inset-y|top|right|bottom|left)-(.+)$/.exec(name);
+  if (insetMatch) {
+    const [, prefix, raw] = insetMatch;
+    let value = resolveSpacing(raw);
+    if (!value && raw === "full") value = "100%";
+    if (!value && raw === "auto") value = "auto";
+    if (!value) return null;
+    const finalValue = negative && value !== "0" && value !== "0px" && value !== "auto" ? `calc(${value} * -1)` : value;
+    const property: Record<string, string> = {
+      inset: "inset",
+      "inset-x": "inset-inline",
+      "inset-y": "inset-block",
+      top: "top",
+      right: "right",
+      bottom: "bottom",
+      left: "left",
+    };
+    return { declarations: `${property[prefix]}: ${finalValue};` };
+  }
+
+  const zIndex = /^z-(\d{1,3}|auto)$/.exec(name);
+  if (zIndex) return { declarations: `z-index: ${zIndex[1]};` };
+
+  if (name === "border") return { declarations: "border-width: 1px;" };
+  const borderSideWidth = /^border-([trblxy])$/.exec(name);
+  if (borderSideWidth) {
+    const side: Record<string, string> = {
+      t: "border-top-width",
+      r: "border-right-width",
+      b: "border-bottom-width",
+      l: "border-left-width",
+      x: "border-inline-width",
+      y: "border-block-width",
+    };
+    return { declarations: `${side[borderSideWidth[1]]}: 1px;` };
+  }
+  const borderWidth = /^border-(\d{1,2})$/.exec(name);
+  if (borderWidth) return { declarations: `border-width: ${borderWidth[1]}px;` };
+  const borderSideNumeric = /^border-([trblxy])-(\d{1,2})$/.exec(name);
+  if (borderSideNumeric) {
+    const side: Record<string, string> = {
+      t: "border-top-width",
+      r: "border-right-width",
+      b: "border-bottom-width",
+      l: "border-left-width",
+      x: "border-inline-width",
+      y: "border-block-width",
+    };
+    return { declarations: `${side[borderSideNumeric[1]]}: ${borderSideNumeric[2]}px;` };
+  }
+  const borderColor = /^border-(.+)$/.exec(name);
+  if (borderColor) {
+    const raw = borderColor[1];
+    const color = resolveColor(raw);
+    if (color) return { declarations: `border-color: ${color};` };
+    const arbitrary = safeBracketValue(raw);
+    if (arbitrary) return { declarations: `border-width: ${arbitrary};` };
+  }
+
+  if (name === "rounded") return { declarations: "border-radius: 0.25rem;" };
+  const rounded = /^rounded(?:-(t|r|b|l|s|e|tl|tr|br|bl|ss|se|es|ee))?(?:-(.+))?$/.exec(name);
+  if (rounded) {
+    const [, side, raw] = rounded;
+    const value = raw ? (safeBracketValue(raw) ?? RADIUS_SCALE[raw]) : RADIUS_SCALE.DEFAULT;
+    if (!value) return null;
+    const property: Record<string, string> = {
+      t: "border-top-left-radius: VALUE; border-top-right-radius: VALUE;",
+      r: "border-top-right-radius: VALUE; border-bottom-right-radius: VALUE;",
+      b: "border-bottom-right-radius: VALUE; border-bottom-left-radius: VALUE;",
+      l: "border-top-left-radius: VALUE; border-bottom-left-radius: VALUE;",
+      s: "border-start-start-radius: VALUE; border-end-start-radius: VALUE;",
+      e: "border-start-end-radius: VALUE; border-end-end-radius: VALUE;",
+      tl: "border-top-left-radius: VALUE;",
+      tr: "border-top-right-radius: VALUE;",
+      br: "border-bottom-right-radius: VALUE;",
+      bl: "border-bottom-left-radius: VALUE;",
+      ss: "border-start-start-radius: VALUE;",
+      se: "border-start-end-radius: VALUE;",
+      es: "border-end-start-radius: VALUE;",
+      ee: "border-end-end-radius: VALUE;",
+    };
+    if (side) {
+      return { declarations: (property[side] ?? "").replaceAll("VALUE", value) };
+    }
+    return { declarations: `border-radius: ${value};` };
+  }
+
+  if (name === "shadow") return { declarations: `box-shadow: ${SHADOW_SCALE.DEFAULT};` };
+  const shadow = /^shadow-(.+)$/.exec(name);
+  if (shadow) {
+    const raw = shadow[1];
+    const value = safeBracketValue(raw) ?? SHADOW_SCALE[raw];
+    return value ? { declarations: `box-shadow: ${value};` } : null;
+  }
+
+  if (name === "ring")
+    return { declarations: "box-shadow: 0 0 0 3px color-mix(in oklch, currentColor 35%, transparent);" };
+  const ringWidth = /^ring-(\d)$/.exec(name);
+  if (ringWidth) {
+    return {
+      declarations: `box-shadow: 0 0 0 ${ringWidth[1]}px color-mix(in oklch, currentColor 35%, transparent);`,
+    };
+  }
+  const ringColor = /^ring-(.+)$/.exec(name);
+  if (ringColor) {
+    const color = resolveColor(ringColor[1]);
+    if (color) return { declarations: `--tw-ring-color: ${color};` };
+  }
+
+  if (name === "text" || name.startsWith("text-")) {
+    const raw = name === "text" ? "" : name.slice("text-".length);
+    if (TEXT_SIZES[raw]) return { declarations: TEXT_SIZES[raw] };
+    const arbitrary = safeBracketValue(raw);
+    if (arbitrary) {
+      return { declarations: `${looksLikeColor(arbitrary) ? "color" : "font-size"}: ${arbitrary};` };
+    }
+    const color = resolveColor(raw);
+    if (color) return { declarations: `color: ${color};` };
+  }
+
+  if (name.startsWith("bg-")) {
+    const raw = name.slice("bg-".length);
+    const arbitrary = safeBracketValue(raw);
+    if (arbitrary) return looksLikeColor(arbitrary) ? { declarations: `background-color: ${arbitrary};` } : null;
+    const color = resolveColor(raw);
+    if (color) return { declarations: `background-color: ${color};` };
+  }
+
+  if (name.startsWith("font-")) {
+    const raw = name.slice("font-".length);
+    if (FONT_WEIGHTS[raw]) return { declarations: `font-weight: ${FONT_WEIGHTS[raw]};` };
+    if (FONT_FAMILIES[raw]) return { declarations: `font-family: ${FONT_FAMILIES[raw]};` };
+  }
+
+  const leading = /^leading-(.+)$/.exec(name);
+  if (leading) {
+    const map: Record<string, string> = {
+      none: "1",
+      tight: "1.25",
+      snug: "1.375",
+      normal: "1.5",
+      relaxed: "1.625",
+      loose: "2",
+    };
+    const value = safeBracketValue(leading[1]) ?? map[leading[1]];
+    if (value) return { declarations: `line-height: ${value};` };
+  }
+  const tracking = /^tracking-(.+)$/.exec(name);
+  if (tracking) {
+    const map: Record<string, string> = {
+      tighter: "-0.05em",
+      tight: "-0.025em",
+      normal: "0em",
+      wide: "0.025em",
+      wider: "0.05em",
+      widest: "0.1em",
+    };
+    const value = safeBracketValue(tracking[1]) ?? map[tracking[1]];
+    if (value) return { declarations: `letter-spacing: ${value};` };
+  }
+
+  const opacity = /^opacity-(\d{1,3}|\[[^\]]+\])$/.exec(name);
+  if (opacity) {
+    const raw = opacity[1];
+    const arbitrary = safeBracketValue(raw);
+    const value = arbitrary ?? (Number.parseInt(raw, 10) / 100).toString();
+    if (value) return { declarations: `opacity: ${value};` };
+  }
+
+  const duration = /^(?:duration|delay)-(\d{2,4}|\[[^\]]+\])$/.exec(name);
+  if (duration) {
+    const raw = duration[1];
+    const arbitrary = safeBracketValue(raw);
+    const value = arbitrary ?? `${Number.parseInt(raw, 10)}ms`;
+    if (value && value !== "NaNms") return { declarations: `transition-duration: ${value};` };
+  }
+  const ease = /^ease-(linear|in|out|in-out|\[[^\]]+\])$/.exec(name);
+  if (ease) {
+    const map: Record<string, string> = {
+      linear: "linear",
+      in: "cubic-bezier(0.4, 0, 1, 1)",
+      out: "cubic-bezier(0, 0, 0.2, 1)",
+      "in-out": "cubic-bezier(0.4, 0, 0.2, 1)",
+    };
+    const value = safeBracketValue(ease[1]) ?? map[ease[1]];
+    if (value) return { declarations: `transition-timing-function: ${value};` };
+  }
+
+  const translateX = /^translate-x-(.+)$/.exec(name);
+  if (translateX) {
+    const value = resolveSpacing(translateX[1]);
+    if (value) return { declarations: `translate: ${negative ? `calc(${value} * -1)` : value} 0;` };
+  }
+  const translateY = /^translate-y-(.+)$/.exec(name);
+  if (translateY) {
+    const value = resolveSpacing(translateY[1]);
+    if (value) return { declarations: `translate: 0 ${negative ? `calc(${value} * -1)` : value};` };
+  }
+  const scale = /^scale-(\d{1,3}|\[[^\]]+\])$/.exec(name);
+  if (scale) {
+    const raw = scale[1];
+    const arbitrary = safeBracketValue(raw);
+    const value = arbitrary ?? (Number.parseInt(raw, 10) / 100).toString();
+    if (value) return { declarations: `scale: ${value};` };
+  }
+  const rotate = /^rotate-(\d{1,3}|\[[^\]]+\])$/.exec(name);
+  if (rotate) {
+    const raw = rotate[1];
+    const arbitrary = safeBracketValue(raw);
+    const value = arbitrary ?? `${Number.parseInt(raw, 10)}deg`;
+    if (value && value !== "NaNdeg") return { declarations: `rotate: ${negative ? `calc(${value} * -1)` : value};` };
+  }
+
+  const aspect = /^aspect-(.+)$/.exec(name);
+  if (aspect) {
+    const arbitrary = safeBracketValue(aspect[1]);
+    if (arbitrary) return { declarations: `aspect-ratio: ${arbitrary};` };
+  }
+
+  const gridArbitrary = /^(?:grid-cols|grid-rows|col-span|row-span)-(.+)$/.exec(name);
+  if (gridArbitrary) {
+    const arbitrary = safeBracketValue(gridArbitrary[1]);
+    if (!arbitrary) return null;
+    if (name.startsWith("grid-cols-")) return { declarations: `grid-template-columns: ${arbitrary};` };
+    if (name.startsWith("grid-rows-")) return { declarations: `grid-template-rows: ${arbitrary};` };
+    if (name.startsWith("col-span-")) return { declarations: `grid-column: span ${arbitrary} / span ${arbitrary};` };
+    return { declarations: `grid-row: span ${arbitrary} / span ${arbitrary};` };
+  }
+
+  return null;
+}
+
+function splitUtilityVariants(token: string): string[] {
+  const parts: string[] = [];
+  let current = "";
+  let bracketDepth = 0;
+  for (const char of token) {
+    if (char === "[") bracketDepth += 1;
+    else if (char === "]" && bracketDepth > 0) bracketDepth -= 1;
+    if (char === ":" && bracketDepth === 0) {
+      parts.push(current);
+      current = "";
+    } else {
+      current += char;
+    }
+  }
+  parts.push(current);
+  return parts;
+}
+
+function cssEscapeClass(value: string): string {
+  let escaped = value.replace(/([^a-zA-Z0-9_-])/g, "\\$1");
+  if (/^[0-9]/.test(escaped)) escaped = `\\3${escaped[0]} ${escaped.slice(1)}`;
+  return escaped;
+}
+
+function compileUtilityClass(token: string): string | null {
+  if (!token || /[{}$<>"';]/.test(token)) return null;
+  const parts = splitUtilityVariants(token);
+  if (parts.length === 0) return null;
+  const utility = parts.pop() ?? "";
+  const variants = parts;
+  const core = compileUtilityCore(utility);
+  if (!core) return null;
+
+  let ancestor = "";
+  let pseudo = "";
+  const media: string[] = [];
+  for (const variant of variants) {
+    if (BREAKPOINT_CONDITIONS[variant]) media.push(BREAKPOINT_CONDITIONS[variant]);
+    else if (variant === "dark") media.push("(prefers-color-scheme: dark)");
+    else if (PSEUDO_VARIANTS[variant]) pseudo += PSEUDO_VARIANTS[variant];
+    else if (variant === "group-hover") ancestor = ".group:hover ";
+    else if (variant === "group-focus") ancestor = ".group:focus ";
+    else return null;
+  }
+
+  const suffix = core.suffix ?? "";
+  const selector = `${ancestor}.${cssEscapeClass(token)}${suffix}${pseudo}`;
+  let rule = `${selector} { ${core.declarations} }`;
+  for (let index = media.length - 1; index >= 0; index -= 1) {
+    rule = `@media ${media[index]} { ${rule} }`;
+  }
+  return rule;
+}
+
+function extractUtilityClasses(componentCode: string): string[] {
+  const tokens = new Set<string>();
+  const classAttribute = /\bclass(?:Name)?\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+  for (const match of componentCode.matchAll(classAttribute)) {
+    const value = match[1] ?? match[2] ?? "";
+    for (const token of value.split(/\s+/)) {
+      if (token.trim()) tokens.add(token.trim());
+    }
+  }
+  return [...tokens].sort();
+}
+
+export function compileLocalUtilityCss(componentCode: string): string {
+  const rules = extractUtilityClasses(componentCode)
+    .map((token) => compileUtilityClass(token))
+    .filter((rule): rule is string => rule !== null);
+  if (rules.length === 0) return "";
+  return [
+    "/* Local utility CSS (Tailwind v4 preset-compatible subset; semantic CSS first, no network runtime). */",
+    ...rules,
+  ].join("\n");
+}
+
+// =========================================================================
 // CNV-001: Live Component Preview Pipe
 // =========================================================================
 
@@ -101,6 +1178,8 @@ export function generateComponentPreview(input: PreviewInput): PreviewBundle {
   const previewId = `PREV-${randomBytes(4).toString("hex").toUpperCase()}`;
   const viewport = input.viewport || "desktop";
   const theme = input.theme || "light";
+  const includeTailwind = input.includeTailwind !== false;
+  const utilityCss = includeTailwind ? compileLocalUtilityCss(input.componentCode) : "";
   const scriptNonce = randomBytes(16).toString("base64");
 
   const viewportWidths: Record<ViewportMode, number> = {
@@ -177,7 +1256,14 @@ export function generateComponentPreview(input: PreviewInput): PreviewBundle {
     h3 { font-size: var(--font-fluid-h3); line-height: 1.3; margin-block-end: var(--space-fluid-xs); }
     p { font-size: var(--font-fluid-base); margin-block-end: var(--space-fluid-md); }
     small { font-size: var(--font-fluid-sm); }
-  </style>
+  </style>${
+    utilityCss
+      ? `
+  <style data-canvas-utilities="local-tailwind-v4-subset">
+${utilityCss}
+  </style>`
+      : ""
+  }
 </head>
 <body>
   <div class="canvas-container">
@@ -214,6 +1300,8 @@ export function generateComponentPreview(input: PreviewInput): PreviewBundle {
     renderedHtml,
     cspPolicy,
     isSandboxed: true,
+    includeTailwind,
+    utilityCss,
     createdAt: new Date().toISOString(),
   };
 }
@@ -295,9 +1383,35 @@ export function visualizeOklchPalette(config: OklchPaletteConfig): OklchPaletteR
 // CNV-003: Interactive Mermaid Graph Exporter
 // =========================================================================
 
-export function validateAndExportMermaidGraph(mermaidSource: string): MermaidExportResult {
+function escapeMermaidSource(source: string): string {
+  return source.replace(/&(?!(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);)/g, "&amp;").replace(/</g, "&lt;");
+}
+
+function resolveLocalMermaidRuntime(options: MermaidExportOptions): string | null {
+  if (options.runtimePath) {
+    if (!fs.existsSync(options.runtimePath)) {
+      throw new Error(`Local Mermaid runtime not found: ${options.runtimePath}`);
+    }
+    const runtime = fs.readFileSync(options.runtimePath, "utf8");
+    if (!runtime.trim()) {
+      throw new Error(`Local Mermaid runtime is empty: ${options.runtimePath}`);
+    }
+    return runtime;
+  }
+  if (typeof options.localRuntime === "string" && options.localRuntime.trim()) {
+    return options.localRuntime;
+  }
+  return null;
+}
+
+export function validateAndExportMermaidGraph(
+  mermaidSource: string,
+  options: MermaidExportOptions = {},
+): MermaidExportResult {
   const errors: string[] = [];
   const scriptNonce = randomBytes(16).toString("base64");
+  const runtimeCode = resolveLocalMermaidRuntime(options);
+  const renderMode: MermaidExportResult["renderMode"] = runtimeCode ? "local-runtime" : "source-only";
   const trimmed = mermaidSource.trim();
 
   // 1. Identify graph type
@@ -350,14 +1464,38 @@ export function validateAndExportMermaidGraph(mermaidSource: string): MermaidExp
   }
 
   const isValid = errors.length === 0;
+  const cspPolicy = `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${scriptNonce}'; img-src data:;`;
+  const escapedSource = escapeMermaidSource(mermaidSource);
+  const runtimeMarkup = runtimeCode
+    ? `
+  <script nonce="${scriptNonce}">
+${runtimeCode.replace(/<\/script/gi, "<\\/script")}
+  </script>
+  <script nonce="${scriptNonce}">
+    if (typeof mermaid !== "undefined") {
+      mermaid.initialize({ startOnLoad: false, theme: "neutral" });
+      if (typeof mermaid.run === "function") {
+        Promise.resolve(mermaid.run({ querySelector: ".mermaid" })).catch(function (error) {
+          console.error("Mermaid render failed:", error);
+        });
+      } else if (typeof mermaid.init === "function") {
+        mermaid.init(undefined, document.querySelectorAll(".mermaid"));
+      }
+    }
+  </script>`
+    : "";
+  const renderNote =
+    renderMode === "local-runtime"
+      ? "Rendered with a caller-supplied local Mermaid runtime; no external scripts were loaded."
+      : "Source-only export: no Mermaid runtime was supplied. Pass a local runtime via --mermaid-runtime (or localRuntime/runtimePath) to render; external scripts are never fetched.";
 
   const exportedHtml = `<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="${cspPolicy}">
   <title>Mermaid Canvas Export</title>
-  <script nonce="${scriptNonce}">if (typeof mermaid !== "undefined") { mermaid.initialize({ startOnLoad: true, theme: 'neutral' }); }</script>
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -368,8 +1506,10 @@ export function validateAndExportMermaidGraph(mermaidSource: string): MermaidExp
       font-size: clamp(0.95rem, 0.9rem + 0.25dvw, 1.125rem);
       line-height: 1.5;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
+      gap: clamp(0.75rem, 2dvh, 1.5rem);
       min-block-size: 100dvh;
       margin: 0;
       padding-inline: clamp(1rem, 2.5dvw, 2.5rem);
@@ -388,19 +1528,25 @@ export function validateAndExportMermaidGraph(mermaidSource: string): MermaidExp
       inline-size: 100%;
       overflow: auto;
     }
+    .render-mode {
+      font-size: clamp(0.8rem, 0.75rem + 0.2dvw, 0.95rem);
+      max-inline-size: min(94dvw, 90rem);
+      text-align: center;
+    }
   </style>
 </head>
-<body>
+<body data-render-mode="${renderMode}">
+  <p class="render-mode" role="status">${renderNote}</p>
   <div class="mermaid-box">
     <pre class="mermaid">
-${mermaidSource}
+${escapedSource}
     </pre>
-  </div>
+  </div>${runtimeMarkup}
 </body>
 </html>`;
 
   const summary = isValid
-    ? `Mermaid graph valid: ${graphType} with ${nodeCount} node(s) and ${edgeCount} edge(s).`
+    ? `Mermaid graph valid: ${graphType} with ${nodeCount} node(s) and ${edgeCount} edge(s); export mode: ${renderMode}.`
     : `Mermaid graph syntax error: ${errors.length} defect(s) detected.`;
 
   return {
@@ -409,6 +1555,7 @@ ${mermaidSource}
     errors,
     nodeCount,
     edgeCount,
+    renderMode,
     exportedHtml,
     summary,
   };
@@ -493,6 +1640,7 @@ export async function main() {
       input: { type: "string" },
       output: { type: "string" },
       viewport: { type: "string" },
+      "mermaid-runtime": { type: "string" },
       json: { type: "boolean" },
     },
     strict: false,
@@ -546,7 +1694,9 @@ export async function main() {
       process.exit(1);
     }
     const mmd = fs.readFileSync(values.input, "utf8");
-    const result = validateAndExportMermaidGraph(mmd);
+    const result = validateAndExportMermaidGraph(mmd, {
+      ...(values["mermaid-runtime"] ? { runtimePath: String(values["mermaid-runtime"]) } : {}),
+    });
 
     if (values.output && result.isValid) {
       fs.writeFileSync(values.output, result.exportedHtml, "utf8");
@@ -585,7 +1735,7 @@ export async function main() {
   }
 
   console.log(
-    "Usage: canvas-relay.ts [--preview-component|--audit-palette|--export-mermaid|--audit-sandbox] [options]",
+    "Usage: canvas-relay.ts [--preview-component|--audit-palette|--export-mermaid|--audit-sandbox] [--mermaid-runtime <local-runtime.js>] [options]",
   );
 }
 
