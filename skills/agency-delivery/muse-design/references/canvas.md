@@ -61,7 +61,7 @@ Eliminate blind code generation and fragile fixed-pixel styling. `canvas-relay` 
 3. **PostMessage Hot-Swap Bridge**:
    - Implements a bi-directional event listener (`type: 'CANVAS_UPDATE'`) allowing real-time hot-reloading of inner HTML without destroying iframe state or reloading network bundles.
 4. **Self-Contained Utility Handling**:
-   - Semantic CSS comes first; with `includeTailwind` enabled (default), recognized utility classes compile into an in-document local Tailwind-v4-preset-compatible CSS subset (CSP-safe, no runtime/CDN); `includeTailwind: false` omits it. For production use semantic CSS, then UnoCSS with the Tailwind v4 preset, not pure Tailwind.
+   - Semantic CSS comes first; with `includeTailwind` enabled (default), recognized utility classes compile into an in-document local Tailwind-v4-preset-compatible CSS subset (CSP-safe, no runtime/CDN); `includeTailwind: false` omits it. For production, default to semantic CSS, then UnoCSS with the Tailwind v4 preset for utilities, and use pure Tailwind only when explicitly requested.
 
 ### CNV-002: Dynamic OKLCH Palette Visualizer
 
