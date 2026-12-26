@@ -6,33 +6,37 @@
 
 The `canvas` mode bridges generative AI coding and visual design fidelity. It streams live UI components, interactive OKLCH design token palettes, and Mermaid architectural diagrams into a CSP-isolated visual canvas sandbox, providing instant client previews without manual deployment cycles. It enforces the 2027 web standard: **1440×900 desktop reference**, **390 mobile**, **320 reflow**, **1280 compact-laptop**, optional **1024 tablet**, mobile-first fluid/intrinsic CSS, container queries, `clamp()` type/spacing, responsive media, WCAG 2.2 AA, and honest preview-vs-real-device QA.
 
----
+## Critical rules
+- Preview simulation is not real-device QA; required QA views are 1440/390/320/768/1280/1920; 1440×900 DPR 1 is the desktop reference, 390 mobile and 320 reflow mandatory, 1280 compact laptop.
+- Strict CSP `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-…'; img-src 'self' data:;`; no external network fetches/scripts; zero credential tokens in DOM.
+- WCAG 2.2 AA contrast measured on light and dark surfaces; targets ≥24×24 CSS px (~44–48 preferred), 200% zoom, reduced-motion respected.
+- Never present simulated preview as browser QA; checks use `PASS / FAIL / NOT RUN / N/A` with evidence labels `Verified / Not tested / Inferred / Blocked`.
+- One mode per invocation: canvas preview/audit only; production build/refactor and animation stay in their owning modes.
+
+## Intake
+- Artifact type (component preview / OKLCH palette / Mermaid diagram / sandbox audit), input file, viewport and theme, existing brand tokens/CSS, CSP and client-preview constraints; ask at most one blocking question.
+
+## Deliverable
+Preview/export HTML or palette report with viewport widths (390/1024/1440/fluid), measured contrast pairs, syntax/CSP audit receipts, and a `PASS / FAIL / NOT RUN / N/A` check table with evidence labels.
 
 ## The 4 Core Invariants (CNV-001 – CNV-004)
-
 ```mermaid
 flowchart TD
     Asset["Design Component / OKLCH Tokens / Mermaid MMD"] --> Relay["canvas-relay CLI Engine"]
-    
     Relay --> Pipe["CNV-001: Live Component Preview Pipe"]
     Pipe --> Viewports["Responsive Viewports: 1440x900 desktop ref / 390 mobile / optional 1024 tablet / 1280 compact test"]
     Pipe --> Fluid["Modern Fluid CSS: clamp() tokens, dvh/svh/dvw, Container Queries, Safe Areas, Logical Properties"]
-    Pipe --> Runtime["UnoCSS / Tailwind JIT Runtime Injection"]
-    
+    Pipe --> Runtime["Self-Contained Utility Class Handling"]
     Relay --> Palette["CNV-002: Dynamic OKLCH Palette Visualizer"]
     Palette --> Contrast["WCAG 2.2 AA / AAA Mathematical Contrast Gate"]
     Palette --> Tokens["CSS Custom Properties Emission (:root)"]
-    
     Relay --> Exporter["CNV-003: Interactive Mermaid Graph Exporter"]
     Exporter --> SyntaxAudit["Parens & Entity Syntax Sanitization"]
     Exporter --> Standalone["Standalone HTML / SVG Viewer with Pan & Zoom"]
-    
     Relay --> Sandbox["CNV-004: Token-Gated Visual Sandbox Isolation"]
     Sandbox --> CSP["Strict Content Security Policy (default-src 'none')"]
     Sandbox --> Scrubbing["Zero-Credential DOM Tripwire Scrubbing"]
 ```
-
----
 
 ### CNV-001: Live Component Preview Pipe & Modern Fluid Architecture
 
@@ -56,10 +60,8 @@ Eliminate blind code generation and fragile fixed-pixel styling. `canvas-relay` 
    - **Fixed Pixel Exceptions**: fixed px is allowed with a documented reason only for hairlines (1px borders), icon strokes/optical alignment, small controlled shadows/decorative details, minimum technical control/embedded dimensions, or exact external integration/asset specs. Do not mechanically replace every `px`; do not prohibit documented exceptions. Flag unnecessary fixed widths/heights, fixed typography that should be fluid, unjustified breakpoints, viewport-unit misuse, shrunk-desktop mobile, overflow/clipping, unstable viewport height, and missing container queries.
 3. **PostMessage Hot-Swap Bridge**:
    - Implements a bi-directional event listener (`type: 'CANVAS_UPDATE'`) allowing real-time hot-reloading of inner HTML without destroying iframe state or reloading network bundles.
-4. **Runtime Utility Injection**:
-   - Dynamically injects UnoCSS runtime for instant utility class evaluation without requiring local build compilation.
-
----
+4. **Self-Contained Utility Handling**:
+   - Evaluates utility classes against local styles only; never loads third-party runtime scripts or external styles from the network.
 
 ### CNV-002: Dynamic OKLCH Palette Visualizer
 
@@ -72,8 +74,6 @@ Perceptually uniform color is standard in modern design systems:
    - Generates production-ready CSS custom properties block (`:root { --color-primary: oklch(...); }`) compatible with utility/token systems.
    - Supports modern CSS `color-mix(in oklch, ...)` tokens for surface alpha and dynamic contrast fences.
 
----
-
 ### CNV-003: Interactive Mermaid Graph Exporter
 
 Architectural diagrams communicate complex workflows to clients and teams:
@@ -81,23 +81,20 @@ Architectural diagrams communicate complex workflows to clients and teams:
 1. **Syntax Hazard Prevention**:
    - Audits against common syntax pitfalls: unquoted parentheses inside node brackets (e.g. `id["Label (Extra)"]`), illegal unescaped HTML characters (`<`, `>`), and missing graph headers.
 2. **Standalone Interactive Viewer**:
-   - Bundles the Mermaid source into a standalone HTML viewer powered by Mermaid.js CDN with modern fluid CSS styling, dynamic viewport scaling (`100dvh`), and cross-browser zoom support.
-
----
+   - Bundles the Mermaid source into a standalone HTML viewer with modern fluid CSS styling, dynamic viewport scaling (`100dvh`), and cross-browser zoom support; rendering uses a locally supplied diagram runtime and the export never fetches external scripts.
 
 ### CNV-004: Token-Gated Visual Sandbox Isolation
 
 Rendering dynamic HTML poses security and data leakage risks:
 
 1. **Strict Content Security Policy (CSP)**:
-   - Enforces `default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'unsafe-inline' https://cdn.jsdelivr.net; img-src 'self' data: https:;`.
+   - Enforces `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-…'; img-src 'self' data:;`.
    - Prevents unauthorized external network fetches, tracking beacons, and script exfiltration.
 2. **DOM Credential Scrubbing Tripwire**:
    - Audits markup for leaked API keys (`sk-*`, `ghp_*`, private keys). If detected, triggers an immediate security alert and halts preview rendering.
 
----
-
-## 🛠️ CLI Usage & Practical Workflows
+## Procedure
+Use the relay CLI for each artifact type, then run the mode-specific checks below and record receipts.
 
 ```bash
 # 1. Generate live responsive preview for a component (desktop defaults to 1440px reference)
@@ -124,10 +121,7 @@ bun skills/agency-delivery/muse-design/scripts/canvas-relay.ts \
   --input preview.html
 ```
 
----
-
-## 📊 Quality Verification Checklist
-
+## Mode-specific checks
 Before presenting any visual canvas artifact to a client:
 - [ ] Responsive preview checked at 1440×900 desktop reference, 390 mobile, 320 reflow, 1280 compact-laptop, plus optional 1024 tablet and required 1440/390/320/768/1280/1920 QA views; full matrix where relevant (CNV-001).
 - [ ] Typography uses fluid `clamp()` with `rem`/`em` and appropriate viewport/container units; no static px type and no viewport-only text sizing (CNV-001).
@@ -138,8 +132,12 @@ Before presenting any visual canvas artifact to a client:
 - [ ] CSP meta header verified and zero credential tokens exposed in DOM (CNV-004).
 - [ ] Checks use `PASS / FAIL / NOT RUN / N/A` with evidence labels; preview simulation is not reported as real-device testing and unrun browser/CWV checks stay `NOT RUN`.
 
-## Support refs
+## Routing
+- Production component build or app layout -> `uikit` or `ui`; token extraction from a live reference -> `scope`.
+- Motion/choreography -> `animate`; data dashboards/charts -> `dashboard` or `muse-analytics:dashboards`.
+- Anti-triggers: never load external runtime scripts into the sandbox; never edit client source while auditing a canvas artifact; non-web exports mark page matrix/CWV `N/A` with reason.
 
+## Support refs
 Load only the linked sections:
 
 - `web-standards-2027.md` §1 Applicability/N/A, §2 Viewports, §3 Layout, §4 Fluid sizing, §5 Viewport/safe areas, §6 Media, §7 Fixed-value flags, §8 Accessibility, §9 Performance, §10 QA/evidence

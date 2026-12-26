@@ -1,6 +1,6 @@
 # socials — Social design system: profile kit, post templates per format, grid rhythm.
 
-## Applicability
+## Critical rules
 
 Fixed-dimension social assets are non-web artifacts: mark page-viewport matrix and web Core Web Vitals `N/A` with a reason (export ratio/dimensions), and apply only relevant WCAG 2.2 AA contrast/legibility, alt-text, safe-zone, and motion-safety checks. If an asset is delivered as a responsive web embed/page, apply the 2027 web standard and required views; record `PASS / FAIL / NOT RUN / N/A` with evidence labels and never pass simulated previews as real-device QA.
 
@@ -23,13 +23,13 @@ Profile kit (avatar, covers/banners per platform at exact dims), post templates 
 4. Build one template per content pillar × format; keep a shared grid.
 5. Define the grid rhythm: alternating emphasis so the profile reads as a system.
 6. Export spec: format, dims, safe zones for UI overlays, file naming.
-7. For CN-platform pairs, compose covers as sets (paraphrased: guizang-social-card-skill, AGPL — mechanism only): tall-carousel cover + inner pages as one system; wide + square covers drawn and checked together, never solo.
+7. For regional platform pairs, compose covers as sets: tall-carousel cover + inner pages as one system; wide + square covers drawn and checked together, never solo.
 
 ## Capability scoping
 
-- Bucket each asset request before composing (paraphrased: guizang-social-card-skill, AGPL — mechanism only): strong end-to-end / text-only needing user images / outside-scope — push back honestly on the third.
+- Bucket each asset request before composing: strong end-to-end / text-only needing user images / outside-scope — push back honestly on the third.
 
-## Quality gate
+## Mode-specific checks
 
 - [ ] Exact dims per asset — IG post 1080×1080 / story-reel 1080×1920 / carousel 1080×1350;
   FB post 1200×630; X post 1200×675; LinkedIn post 1200×627; Pinterest pin 1000×1500;
@@ -40,6 +40,13 @@ Profile kit (avatar, covers/banners per platform at exact dims), post templates 
 - [ ] Grid preview (9-tile) reads coherent.
 - [ ] Avatar legible at 24px and inside circular crop.
 
+## Routing
+
+- One-off banners, OG images, or hero art without a recurring system -> `graphics`.
+- Brand token/voice definition before templates -> `branding`; responsive web embeds -> `ui`.
+- Approval or scheduling of posts -> `muse-smm`; this mode designs the template system only.
+
+
 ## Support refs
 
 Load only the linked sections:
@@ -49,7 +56,3 @@ Load only the linked sections:
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts
 - `web-standards-2027.md` §1 Applicability/N/A, §8 Accessibility, §10 QA/evidence
 - `design-critic-2027.md` §5 Findings, §6 Labels
-
-## Sources
-
-Reference URLs provided for this mode are listed here. When a cited source conflicts with a default above, the source wins — record the override and why.

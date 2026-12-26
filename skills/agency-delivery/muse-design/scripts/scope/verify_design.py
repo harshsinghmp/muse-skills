@@ -16,9 +16,9 @@ accurate?" If the brand evolved, you'll see the drift. If the brand is stable, y
 see all-match.
 
 Usage:
-    python verify_design.py design-tokens.json https://vercel.com/
-    python verify_design.py design-tokens.json https://vercel.com/ --output ./drift.md
-    python verify_design.py design-tokens.json https://vercel.com/ --json
+    python verify_design.py design-tokens.json <site-url>
+    python verify_design.py design-tokens.json <site-url> --output ./drift.md
+    python verify_design.py design-tokens.json <site-url> --json
 
 Stdlib only. No pip install required.
 """
@@ -77,7 +77,7 @@ def validate_public_url(url):
     """Reject non-http(s), userinfo, and any private/loopback/link-local/metadata answer."""
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https"):
-        raise ValueError("only http:// and https:// are allowed")
+        raise ValueError("only http and https URLs are allowed")
     if parsed.username or parsed.password:
         raise ValueError("userinfo is not allowed")
     host = parsed.hostname

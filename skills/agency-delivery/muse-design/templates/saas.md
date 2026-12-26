@@ -205,7 +205,7 @@ Frameworks guide the emotional velocity, sequencing, and content hierarchy acros
     - **Resources**: Documentation, API Reference, Guides, Community Discord, Blog.
     - **Company**: About, Careers, Brand Assets, Contact.
     - **Legal**: Privacy Policy, Terms of Service, Security, DPA.
-  - Bottom Bar: Copyright notice, social links (X/Twitter, GitHub, LinkedIn), theme mode toggle.
+  - Bottom Bar: Copyright notice, social profile links, theme mode toggle.
 
 ---
 

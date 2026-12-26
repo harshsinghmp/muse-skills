@@ -13,9 +13,9 @@ They should be marked as ✅ high confidence in the design.md output.
 Stdlib only. No pip install required.
 
 Usage:
-    python extract_css_vars.py https://example.com
-    python extract_css_vars.py https://example.com --output ./tokens.json
-    python extract_css_vars.py https://example.com --pretty
+    python extract_css_vars.py <site-url>
+    python extract_css_vars.py <site-url> --output ./tokens.json
+    python extract_css_vars.py <site-url> --pretty
 """
 
 import argparse
@@ -73,7 +73,7 @@ def validate_public_url(url):
     """Reject non-http(s), userinfo, and any private/loopback/link-local/metadata answer."""
     parsed = urlparse(url)
     if parsed.scheme not in ("http", "https"):
-        raise ValueError("only http:// and https:// are allowed")
+        raise ValueError("only http and https URLs are allowed")
     if parsed.username or parsed.password:
         raise ValueError("userinfo is not allowed")
     host = parsed.hostname

@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-24",
+  "generatedAt": "2026-12-26",
   "total": 415,
-  "curated": 200,
+  "curated": 204,
   "nameOnly": [
     "muse-accounts:cashflow",
     "muse-accounts:pricing",
@@ -76,13 +76,9 @@
     "muse-database:query",
     "muse-database:vector-search",
     "muse-dead-letter:circuit-breaker",
-    "muse-design:3d",
     "muse-design:canvas",
     "muse-design:graphics",
     "muse-design:logo",
-    "muse-design:prototype",
-    "muse-design:socials",
-    "muse-design:story",
     "muse-design:wireframe",
     "muse-devops:ci-diagnosis",
     "muse-devops:cloudflare",

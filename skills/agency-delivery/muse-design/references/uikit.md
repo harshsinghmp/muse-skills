@@ -1,4 +1,4 @@
-# uikit — Component libraries, headless primitives, Starwind UI / Tailwind kits, and design taste stitching.
+# uikit — Component libraries, headless primitives, token-bound kits, and design taste direction.
 
 ## Critical rules
 
@@ -32,19 +32,19 @@
 - Brand tokens (`brand.md`, DTCG `design-tokens.json`, or style anchors)
 - Target framework and styling engine (Astro, Tailwind CSS v3/v4, React, Vue, Svelte, or native CSS)
 - Component scope: Atomic primitives (Buttons, Inputs, Badges), Molecules (Cards, Form Groups, Dialogs), or Organisms (Headers, Sidebars, Data Tables)
-- Visual taste & personality direction (Stitch Design Taste: minimal, technical, brutalist, luxury editorial, or friendly SaaS)
+- Visual taste and personality direction (minimal, technical, brutalist, luxury editorial, or friendly SaaS)
 
 ## Deliverable
 
 A production-grade, accessible UI component kit architecture:
-1. Composable component primitives (Starwind UI / Radix / Tailwind patterns).
+1. Composable component primitives following accessible headless conventions.
 2. Token-to-component mapping (color semantic roles, radius, typography, shadow hierarchies).
 3. State machine matrix (default, hover, focus-visible, active, disabled, loading, error).
 4. Clean, copy-paste or package-ready component code with zero unnecessary runtime bloat.
 
 ## Procedure
 
-1. **Establish Design Taste & Point-of-View ("stitch-design-taste")**:
+1. **Establish Design Taste & Point-of-View**:
    - Never settle for generic bootstrap defaults. Infuse distinctive visual personality through deliberate styling details:
      - **Elevation & Light**: Ambient + key shadow layering (`box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.08)`), subtle inset highlights (`inset 0 1px 0 rgba(255,255,255,0.1)`).
      - **Borders & Separation**: 1px borders with alpha channel transparency (`border-border/60`), subtle contrast dividers.
@@ -62,8 +62,8 @@ A production-grade, accessible UI component kit architecture:
      regressions, and `export --format tailwind` or `export --format dtcg` to
      hand tokens to implementation. Record receipts with `PASS / FAIL / NOT RUN / N/A`.
 
-3. **Construct Headless & Composable Primitives (Starwind UI pattern)**:
-   - Implement core component primitives following headless conventions (similar to Starwind UI, Radix Primitives, Shadcn):
+3. **Construct Headless & Composable Primitives**:
+   - Implement core component primitives following accessible headless conventions:
      - **Actions**: Button, IconButton, ButtonGroup, LinkButton.
      - **Inputs**: TextInput, Textarea, Select, Checkbox, RadioGroup, Switch, Slider.
      - **Display**: Badge, Card, Avatar, Tag, Accordion, Separator, Skeleton, Table.
@@ -71,11 +71,11 @@ A production-grade, accessible UI component kit architecture:
      - **Overlays**: Dialog/Modal, Drawer/Sheet, Popover, DropdownMenu, Tooltip, ContextMenu.
      - **Navigation**: Tabs, Breadcrumb, Pagination, NavigationMenu.
 
-4. **Variant Architecture (Class Variance Authority / CVA)**:
-   - Implement type-safe variants using `cva` or utility pattern:
+4. **Typed Variant Architecture**:
+   - Implement type-safe variants using a variant helper or utility pattern:
      - Intent variants: `default`, `secondary`, `outline`, `ghost`, `destructive`, `link`.
      - Size variants: `sm` (compact, dense data), `md` (standard touch/desktop), `lg` (hero/emphasis), `icon` (1:1 square ratio).
-   - Ensure class merging preserves custom overrides safely (e.g. `clsx` + `tailwind-merge` or native utility).
+   - Ensure class merging preserves custom overrides safely (e.g. a class-merging utility or native pattern).
 
 5. **State Machine & Accessibility Hardening**:
    - Every interactive component must handle the full state lifecycle:
@@ -91,7 +91,7 @@ A production-grade, accessible UI component kit architecture:
    - Pointer targets meet at least 24×24 CSS px where WCAG 2.2 exceptions do not apply; prefer 44×44px or larger on touch and keep dense desktop controls usable.
    - Use container queries/intrinsic layout for component adaptation; modals become bottom-sheets on narrow containers/viewports with safe-area padding and focus return, not a fixed device breakpoint habit. Media reserves dimensions with `aspect-ratio` and uses `srcset`/`sizes` where appropriate.
 
-## Quality gate
+## Mode-specific checks
 
 - [ ] All components conform to WCAG 2.2 AA contrast standards (minimum 4.5:1 for normal text, 3:1 for large text and UI controls).
 - [ ] Keyboard navigation is fully functional (Tab, Shift+Tab, Enter, Space, Escape, Arrow keys for menus/tabs).

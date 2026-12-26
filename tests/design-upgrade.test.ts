@@ -3,6 +3,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { auditDesignCoverage } from "../scripts/audit-design-coverage";
 import { evaluateRouting, type RoutingFixture } from "../scripts/eval-routing";
 import { getSkillModeCommands, getSkills } from "../scripts/export-commands";
 import {
@@ -35,7 +36,6 @@ const DESIGN_DIR = path.join(REPO_ROOT, "skills/agency-delivery/muse-design");
 const DESIGN_REFS = path.join(DESIGN_DIR, "references");
 const DESIGN_TEMPLATES = path.join(DESIGN_DIR, "templates");
 const SKILL_PATH = path.join(DESIGN_DIR, "SKILL.md");
-const PLAN_PATH = path.join(REPO_ROOT, ".agents/artifacts/muse-design-upgrade/plan.md");
 
 const ROUTED_MODES = [
   "3d",
@@ -79,21 +79,6 @@ const UPGRADED_MODE_REFS = [
 ];
 
 const P0_TEMPLATES = ["handoff-packet.md", "state-matrix.md", "component-doc.md", "decision-brief.md"];
-
-const UPGRADE_FILES = [
-  "skills/agency-delivery/muse-design/SKILL.md",
-  "skills/agency-delivery/muse-design/README.md",
-  "skills/agency-delivery/muse-design/agents/openai.yaml",
-  "skills/agency-delivery/muse-design/scripts/brand-assets.ts",
-  "skills/agency-delivery/muse-design/scripts/design-contract.ts",
-  "skills/agency-delivery/muse-design/templates/design-contract.json",
-  "skills/agency-delivery/muse-design/references/decision-adoption.md",
-  "skills/agency-delivery/muse-design/references/visual-foundations.md",
-  "skills/agency-delivery/muse-design/references/branding.md",
-  ...UPGRADED_MODE_REFS.map((file) => `skills/agency-delivery/muse-design/references/${file}`),
-  ...P0_TEMPLATES.map((file) => `skills/agency-delivery/muse-design/templates/${file}`),
-  "scripts/support-references.ts",
-];
 
 function lineCount(file: string): number {
   const content = fs.readFileSync(file, "utf8");
@@ -216,8 +201,8 @@ describe("muse-design upgrade — routed surface and progressive disclosure", ()
     }
   });
 
-  test("new mode refs and P0 templates keep their contract sections", () => {
-    for (const mode of ["ux-writing", "dashboard"]) {
+  test("every routed mode ref and P0 template keeps their contract sections", () => {
+    for (const mode of ROUTED_MODES) {
       const content = fs.readFileSync(path.join(DESIGN_REFS, `${mode}.md`), "utf8");
       for (const section of [
         "## Critical rules",
@@ -228,7 +213,11 @@ describe("muse-design upgrade — routed surface and progressive disclosure", ()
         "## Routing",
         "## Support refs",
       ]) {
-        expect(content).toContain(section);
+        expect({ mode, section, present: content.includes(section) }).toEqual({
+          mode,
+          section,
+          present: true,
+        });
       }
     }
 
@@ -320,16 +309,16 @@ describe("muse-design upgrade — support-ref anchors and evidence vocabulary", 
     for (const file of ["branding.md", "prototype.md", "slides.md", "ui.md"]) {
       expect(fs.readFileSync(path.join(DESIGN_REFS, file), "utf8")).toContain("templates/decision-brief.md");
     }
-    // ux.md sits at the 150-line mode budget; it cites decision-adoption.md
-    // directly and intentionally relies on SKILL.md's ladder loading rule for
-    // templates/decision-brief.md instead of adding another line.
+    // ux.md cites decision-adoption.md directly and relies on SKILL.md's
+    // ladder loading rule for templates/decision-brief.md; it must stay within
+    // the 150-line mode budget after the practice sub-workflow addition.
     const uxContent = fs.readFileSync(path.join(DESIGN_REFS, "ux.md"), "utf8");
     const uxFile = path.join(DESIGN_REFS, "ux.md");
     expect({
       file: "ux.md",
       templateDirectLink: uxContent.includes("templates/decision-brief.md"),
-      atLineCap: lineCount(uxFile) === 150,
-    }).toEqual({ file: "ux.md", templateDirectLink: false, atLineCap: true });
+      withinLineCap: lineCount(uxFile) <= 150,
+    }).toEqual({ file: "ux.md", templateDirectLink: false, withinLineCap: true });
   });
 
   test("SKILL.md authorizes the decision support for any Deliverable ladder decision check", () => {
@@ -679,29 +668,33 @@ describe("muse-design upgrade — support-ref anchors and evidence vocabulary", 
 });
 
 describe("muse-design upgrade — attribution and secret hygiene", () => {
-  test("changed shipped design files carry no external attribution", () => {
-    const files = [...UPGRADE_FILES];
-    if (fs.existsSync(PLAN_PATH)) files.push(path.relative(REPO_ROOT, PLAN_PATH));
+  test("every shipped design file carries no external attribution, URLs, or legacy tool names", () => {
+    function walk(dir: string): string[] {
+      return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+        const full = path.join(dir, entry.name);
+        return entry.isDirectory() ? walk(full) : [full];
+      });
+    }
+    const files = walk(DESIGN_DIR)
+      .filter((file) => /\.(md|ts|py|json|yaml|yml)$/.test(file))
+      .sort();
+    expect(files.length).toBeGreaterThan(30);
 
-    // These strings are required by existing tests or protocol, not attribution:
-    // routing aliases pinned by simulation tests, a test-pinned heuristic name,
-    // the SVG XML namespace, the required frontmatter author field, and the
-    // required export format name used by the design-contract CLI.
-    const allowed = [
-      "http://www.w3.org/2000/svg",
-      "Nielsen-Norman",
-      "stitch-design-taste",
-      "starwind-ui",
-      "Tailwind",
-      "tailwind",
-    ];
+    // Narrow metadata/protocol allowlist:
+    // - frontmatter author and compatibility harness labels are required schema metadata
+    // - the SVG XML namespace is a protocol identifier
+    // - Tailwind/tailwind is the required design-contract export format/token vocabulary
+    const allowed = ["http://www.w3.org/2000/svg", "Tailwind", "tailwind"];
     const forbidden =
-      /https?:\/\/|www\.|mailto:|\b[a-z0-9-]+\.(?:com|io|org|net|dev|ai|co|app)\b|\b(?:figma|framer|penpot|tailwind|starwind|stitch|spline|three\.js|threejs|r3f|react three fiber|blender|dribbble|behance|jakub|czakon|wathan|schoger|nielsen|norman|lovable|vercel|notion|gumroad|tesla|airbnb|spotify|shadcn|material ui|chakra|ant design|shoelace|style dictionary)\b|ORCA_RICH_MD|<antArtifact/gi;
+      /https?:\/\/|www\.|mailto:|\b[a-z0-9-]+\.(?:com|io|org|net|dev|ai|co|app)\b|\b(?:figma|framer|penpot|tailwind|starwind|stitch|spline|three\.js|threejs|r3f|react three fiber|blender|dribbble|behance|jakub|czakon|wathan|schoger|nielsen|norman|lovable|vercel|notion|gumroad|tesla|airbnb|spotify|shadcn|material ui|chakra|ant design|shoelace|style dictionary|claude-code|gemini-cli|claude code|jsdelivr|guizang|nano-banana|mengto|karenspinner|pocock|hallmark|deepen|radix|google fonts|unsplash|vite|netlify|github|npm)\b|ORCA_RICH_MD|<antArtifact/gi;
 
     const violations: string[] = [];
-    for (const relative of files) {
-      const absolute = path.isAbsolute(relative) ? relative : path.join(REPO_ROOT, relative);
-      let content = fs.readFileSync(absolute, "utf8").replace(/^author:.*$/gm, "author: [required metadata]");
+    for (const absolute of files) {
+      const relative = path.relative(REPO_ROOT, absolute);
+      let content = fs
+        .readFileSync(absolute, "utf8")
+        .replace(/^author:.*$/gm, "author: [required metadata]")
+        .replace(/^\s*compatibility:.*$/gm, "compatibility: [required platform metadata]");
       for (const token of allowed) content = content.split(token).join("");
 
       for (const match of content.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)) {
@@ -715,6 +708,30 @@ describe("muse-design upgrade — attribution and secret hygiene", () => {
       }
     }
     expect(violations).toEqual([]);
+  });
+
+  test("legacy external tool aliases are removed from the launched skill surface", () => {
+    const skill = fs.readFileSync(SKILL_PATH, "utf8");
+    expect(skill).not.toContain("stitch-design-taste");
+    expect(skill).not.toContain("starwind-ui");
+    const uikit = fs.readFileSync(path.join(DESIGN_REFS, "uikit.md"), "utf8");
+    for (const legacy of ["Starwind", "Stitch Design", "Radix", "Shadcn"]) {
+      expect(uikit).not.toContain(legacy);
+    }
+    const third = fs.readFileSync(path.join(DESIGN_REFS, "3d.md"), "utf8");
+    for (const legacy of ["Spline", "Three.js", "React Three Fiber", "R3F", "Blender"]) {
+      expect(third).not.toContain(legacy);
+    }
+  });
+});
+
+describe("muse-design upgrade — coverage register audit", () => {
+  test("every P0/P1 register row maps to an existing shipped anchor", () => {
+    const result = auditDesignCoverage();
+    expect(result.errors).toEqual([]);
+    expect(result.ok).toBe(true);
+    expect(result.total).toBe(375);
+    expect(result.counts).toEqual({ P0: 123, P1: 252 });
   });
 });
 
@@ -1091,7 +1108,80 @@ const ROUTING_COLLISIONS: RoutingFixture[] = [
   },
 ];
 
+// Plan §10.2 Q01–Q22 acceptance probes: every expected design mode resolves
+// through the lexical router (no fast path) and neighboring departments do not
+// steal the ask.
+const DESIGN_ACCEPTANCE_PROBES: RoutingFixture[] = [
+  {
+    id: "Q01",
+    prompt: "Design a landing hero for an AI scheduling tool; make it look modern.",
+    expect: "muse-design:ui",
+  },
+  {
+    id: "Q02",
+    prompt: "Audit our signup page; it feels off on mobile and keyboard users get stuck.",
+    expect: "muse-design:audit",
+  },
+  {
+    id: "Q03",
+    prompt: "Extract our design system from this repo and report hardcoded colors; don't change anything.",
+    expect: "muse-design:scope",
+  },
+  { id: "Q04", prompt: "Refresh our brand and make it feel premium.", expect: "muse-design:branding" },
+  { id: "Q05", prompt: "Make a logo like these references.", expect: "muse-design:logo" },
+  { id: "Q06", prompt: "Build a clickable onboarding prototype and test it.", expect: "muse-design:prototype" },
+  { id: "Q07", prompt: "Create a 20-second launch video script and storyboard.", expect: "muse-design:story" },
+  { id: "Q08", prompt: "Document our Button component from code and real uses.", expect: "muse-design:uikit" },
+  {
+    id: "Q09",
+    prompt: "Audit our brand favicon, selection color, focus ring, and scrollbars.",
+    expect: "muse-design:brand-immersion",
+  },
+  { id: "Q10", prompt: "Make five social templates for a product launch.", expect: "muse-design:socials" },
+  { id: "Q11", prompt: "Wireframe our SaaS homepage.", expect: "muse-design:wireframe" },
+  { id: "Q12", prompt: "Create a 10-slide pitch deck for our B2B product.", expect: "muse-design:slides" },
+  { id: "Q13", prompt: "Add an interactive 3D hero scene to our site.", expect: "muse-design:3d" },
+  { id: "Q14", prompt: "Roast my UX portfolio and tell me what to improve.", expect: "muse-design:ux" },
+  { id: "Q15", prompt: "Our UI is a mess; fix our design system.", expect: "muse-design:audit" },
+  { id: "Q16", prompt: "Check accessibility and contrast on this page.", expect: "muse-design:audit" },
+  { id: "Q17", prompt: "Write the copy for our landing page. Use AI to make it punchy.", expect: "muse-design:ui" },
+  { id: "Q18", prompt: "Extract tokens from this screenshot and apply them to our app.", expect: "muse-design:scope" },
+  {
+    id: "Q19",
+    prompt: "Rewrite our checkout error messages and empty-cart copy so users know what to do.",
+    expect: "muse-design:ux-writing",
+  },
+  {
+    id: "Q20",
+    prompt: "Design a KPI dashboard for support operations with roles, filters, and a dense table.",
+    expect: "muse-design:dashboard",
+  },
+  {
+    id: "Q21",
+    prompt: "Design an AI assistant panel with streaming answers, citations, and human handoff.",
+    expect: "muse-design:ux",
+  },
+  {
+    id: "Q22",
+    prompt: "Hand off this design-system extraction so engineering can migrate the app.",
+    expect: "muse-design:scope",
+  },
+];
+
 describe("muse-design upgrade — deterministic routing collisions", () => {
+  test("Q01–Q22 acceptance probes resolve to their intended design modes without a fast path", () => {
+    const routes = new Set(getSkillModeCommands(getSkills()).map((entry) => `${entry.skill}:${entry.mode}`));
+    const report = evaluateRouting(DESIGN_ACCEPTANCE_PROBES, routes, { minExact: 0, minSkill: 0 });
+    expect(report.invalidExpectations).toEqual([]);
+    expect(report.invalidPredictions).toEqual([]);
+    expect(report.failures).toEqual([]);
+    expect(report.exact).toBe(DESIGN_ACCEPTANCE_PROBES.length);
+    for (const fixture of DESIGN_ACCEPTANCE_PROBES) {
+      const result = triagePrompt(fixture.prompt);
+      expect({ id: fixture.id, fastPath: result.fastPath }).toEqual({ id: fixture.id, fastPath: false });
+    }
+  });
+
   test("every collision fixture resolves to its intended mode", () => {
     const routes = new Set(getSkillModeCommands(getSkills()).map((entry) => `${entry.skill}:${entry.mode}`));
     const report = evaluateRouting(ROUTING_COLLISIONS, routes, { minExact: 0, minSkill: 0 });
