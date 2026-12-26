@@ -32,6 +32,7 @@ import {
   CANONICAL_SECTIONS,
   CONTRACT_SCHEMA,
   contrastRatio,
+  isRecord,
   TOKEN_TYPES,
   type ValidationReport,
   validateDesignContract,
@@ -138,6 +139,7 @@ interface RawTokenDefinition {
   rawValue: unknown;
   typeHint?: string;
   roleHint?: string;
+  escapeHatch?: unknown;
   categoryHint?: string;
   theme: string;
   location: SourceLocation;
@@ -158,6 +160,20 @@ export interface ExtractedToken {
   aliasOf?: string;
   foldedInto?: string;
   description?: string;
+  escapeHatch?: unknown;
+}
+
+export interface OmittedColor {
+  token: string;
+  name: string;
+  cssName?: string;
+  value: string;
+  normalized: string;
+  originalValue: string;
+  alpha: number;
+  role: string;
+  location: SourceLocation;
+  reason: string;
 }
 
 export interface OverrideRecord {
@@ -207,6 +223,7 @@ export interface SourceExtractionReport {
     { count: number; definitions: Array<{ name: string; value: string; location: SourceLocation }> }
   >;
   tokens: ExtractedToken[];
+  omittedColors: OmittedColor[];
   overrides: OverrideRecord[];
   duplicateColors: DuplicateColorGroup[];
   states: Record<string, StateObservation>;
@@ -361,7 +378,8 @@ function parseColorToRgba(raw: string): Rgba | null {
     if (parts.length < 3) return null;
     const rawL = parts[0];
     const lightness = rawL.endsWith("%") ? Number.parseFloat(rawL.slice(0, -1)) / 100 : Number.parseFloat(rawL);
-    const chroma = Number.parseFloat(parts[1]);
+    const rawC = parts[1];
+    const chroma = rawC.endsWith("%") ? (Number.parseFloat(rawC.slice(0, -1)) / 100) * 0.4 : Number.parseFloat(rawC);
     const hue = Number.parseFloat(parts[2]);
     if (![lightness, chroma, hue].every(Number.isFinite)) return null;
     const { r, g, b } = oklchToRgb(lightness, chroma, hue);
@@ -848,7 +866,7 @@ function collectTokensFromTree(
   definitions: RawTokenDefinition[],
   location: SourceLocation,
   nextOrder: () => number,
-  options: { extractorOutput?: boolean; groupHint?: string } = {},
+  options: { extractorOutput?: boolean; groupHint?: string; typeHint?: string } = {},
 ): void {
   if (Array.isArray(node)) {
     if (pathSegments.length === 0) return;
@@ -878,14 +896,23 @@ function collectTokensFromTree(
     });
     return;
   }
+  const inheritedType = typeof record.$type === "string" ? record.$type : options.typeHint;
   if (Object.hasOwn(record, "$value")) {
     const path = pathSegments.join(".");
+    const extensions =
+      isRecord(record.$extensions) && isRecord(record.$extensions["muse-design-contract"])
+        ? record.$extensions["muse-design-contract"]
+        : {};
+    const roleHint =
+      typeof record.role === "string" ? record.role : typeof extensions.role === "string" ? extensions.role : undefined;
+    const escapeHatch = Object.hasOwn(record, "escapeHatch") ? record.escapeHatch : extensions.escapeHatch;
     definitions.push({
       key: path,
       name: path,
       rawValue: record.$value,
-      typeHint: typeof record.$type === "string" ? record.$type : undefined,
-      roleHint: typeof record.role === "string" ? record.role : undefined,
+      typeHint: inheritedType,
+      roleHint,
+      ...(escapeHatch !== undefined ? { escapeHatch } : {}),
       theme: "default",
       location,
       order: nextOrder(),
@@ -895,16 +922,13 @@ function collectTokensFromTree(
   for (const [key, value] of Object.entries(record)) {
     if (key.startsWith("$") || key === "role" || key === "escapeHatch") continue;
     if (key === "_meta" || key === "alternatives" || key === "source") continue;
-    collectTokensFromTree(
-      value,
-      [...pathSegments, key],
-      definitions,
-      location,
-      nextOrder,
-      options.extractorOutput
+    collectTokensFromTree(value, [...pathSegments, key], definitions, location, nextOrder, {
+      ...options,
+      ...(options.extractorOutput
         ? { extractorOutput: true, groupHint: pathSegments.length === 1 ? pathSegments[0] : options.groupHint }
-        : options,
-    );
+        : {}),
+      ...(inheritedType !== undefined ? { typeHint: inheritedType } : {}),
+    });
   }
 }
 
@@ -976,22 +1000,22 @@ function parseJsonSource(
 
 function inferColorRole(name: string): string {
   const n = name.toLowerCase();
-  if (/on-primary|primary-foreground|primary_fg/.test(n)) return "on-primary";
-  if (/primary[-_]?hover/.test(n)) return "primary-hover";
-  if (/primary[-_]?(?:alt|alternate|variant|soft)/.test(n)) return "primary-alt";
-  if (/(^|[-_])primary([-_]|$)/.test(n) && !/(hover|active|foreground|on|text|bg|background|muted)/.test(n))
+  if (/on-primary|primary[-_.]?(?:foreground|fg)/.test(n)) return "on-primary";
+  if (/primary[-_.]?hover/.test(n)) return "primary-hover";
+  if (/primary[-_.]?(?:alt|alternate|variant|soft)/.test(n)) return "primary-alt";
+  if (/(^|[-_.])primary([-_.]|$)/.test(n) && !/(hover|active|foreground|on|text|bg|background|muted)/.test(n))
     return "primary";
-  if (/text[-_]?muted|muted[-_]?(text|fg|foreground)/.test(n) || /(^|[-_])muted($|[-_])/.test(n)) {
+  if (/text[-_.]?muted|muted[-_.]?(text|fg|foreground)/.test(n) || /(^|[-_.])muted($|[-_.])/.test(n)) {
     return "text-muted";
   }
   if (/surface/.test(n)) return "surface";
-  if (/background|(^|[-_])bg($|[-_])/.test(n)) return "background";
+  if (/background|(^|[-_.])bg($|[-_.])/.test(n)) return "background";
   if (/border/.test(n)) return "border";
   if (/focus|ring/.test(n)) return "focus";
   if (/danger|error|destructive/.test(n)) return "danger";
   if (/success/.test(n)) return "success";
   if (/warning/.test(n)) return "warning";
-  if (/text|foreground|(^|[-_])fg($|[-_])/.test(n)) return "text";
+  if (/text|foreground|(^|[-_.])fg($|[-_.])/.test(n)) return "text";
   return `color-${sanitizeSlug(n)}`;
 }
 
@@ -1385,7 +1409,13 @@ export function extractSources(inputs: string[], options: ExtractionOptions = {}
   }
 
   const gaps: string[] = [];
+  const fatalGaps: string[] = [];
+  const addGap = (message: string, fatal = true) => {
+    gaps.push(message);
+    if (fatal) fatalGaps.push(message);
+  };
   const tokens: ExtractedToken[] = [];
+  const explicitRoleTokens = new Set<ExtractedToken>();
   const existingPaths = new Set<string>();
   const pendingAliases: Array<{
     token: ExtractedToken;
@@ -1402,7 +1432,7 @@ export function extractSources(inputs: string[], options: ExtractionOptions = {}
     const braceRef = extractBraceReference(definition.rawValue);
     if (aliasRef || braceRef || inferred === "") {
       if (!aliasRef && !braceRef && inferred === "") {
-        gaps.push(
+        addGap(
           `${definition.location.file}:${definition.location.line}: token "${definition.name}" has an unrecognized value type; skipped.`,
         );
         continue;
@@ -1418,15 +1448,17 @@ export function extractSources(inputs: string[], options: ExtractionOptions = {}
         name: definition.name,
         cssName: definition.cssName,
         type: provisionalType,
-        role: "",
+        role: definition.roleHint?.trim() ?? "",
         value: undefined,
         normalizedValue: "",
         originalValue:
           typeof definition.rawValue === "string" ? definition.rawValue : JSON.stringify(definition.rawValue),
         theme: contractTheme,
         location: definition.location,
+        ...(definition.escapeHatch !== undefined ? { escapeHatch: definition.escapeHatch } : {}),
       };
       tokens.push(token);
+      if (definition.roleHint?.trim()) explicitRoleTokens.add(token);
       pendingAliases.push({
         token,
         raw: definition.rawValue,
@@ -1438,7 +1470,7 @@ export function extractSources(inputs: string[], options: ExtractionOptions = {}
     }
     const normalized = normalizeTokenValue(inferred, definition.rawValue, definition.name);
     if (!normalized) {
-      gaps.push(
+      addGap(
         `${definition.location.file}:${definition.location.line}: token "${definition.name}" value "${String(definition.rawValue)}" does not match type ${inferred}; skipped.`,
       );
       continue;
@@ -1446,7 +1478,7 @@ export function extractSources(inputs: string[], options: ExtractionOptions = {}
     const basePath = contractPathForToken(definition.name, definition.cssName, inferred, definition.categoryHint);
     const path = uniquePath(basePath, existingPaths);
     existingPaths.add(path);
-    tokens.push({
+    const token: ExtractedToken = {
       path,
       name: definition.name,
       cssName: definition.cssName,
@@ -1458,7 +1490,10 @@ export function extractSources(inputs: string[], options: ExtractionOptions = {}
         typeof definition.rawValue === "string" ? definition.rawValue : JSON.stringify(definition.rawValue),
       theme: contractTheme,
       location: definition.location,
-    });
+      ...(definition.escapeHatch !== undefined ? { escapeHatch: definition.escapeHatch } : {}),
+    };
+    if (definition.roleHint?.trim()) explicitRoleTokens.add(token);
+    tokens.push(token);
   }
 
   const byCssName = new Map<string, ExtractedToken>();
@@ -1487,7 +1522,7 @@ export function extractSources(inputs: string[], options: ExtractionOptions = {}
             token.type = type;
             token.value = normalized.value;
             token.normalizedValue = normalized.normalized;
-            token.role = inferRole(type, token.name);
+            token.role = inferRole(type, token.name, token.role);
             return true;
           }
         }
@@ -1515,7 +1550,7 @@ export function extractSources(inputs: string[], options: ExtractionOptions = {}
   const unresolvedTokens = new Set<ExtractedToken>();
   for (const pending of pendingAliases) {
     if (!resolveAliasToken(pending.token)) {
-      gaps.push(
+      addGap(
         `${pending.location.file}:${pending.location.line}: token "${pending.token.name}" references an unresolved value "${String(pending.raw)}"; not invented.`,
       );
       unresolvedTokens.add(pending.token);
@@ -1551,6 +1586,50 @@ export function extractSources(inputs: string[], options: ExtractionOptions = {}
   }
   byPath.clear();
   for (const token of tokens) byPath.set(token.path, token);
+
+  // Omit translucent colors (alpha < 1) from the opaque-only contract; record them in the report and gaps.
+  const omittedColors: OmittedColor[] = [];
+  const translucent = new Set<ExtractedToken>();
+  for (const token of tokens) {
+    if (token.type !== "color") continue;
+    const resolved = resolveColorValue(token, byPath);
+    if (!resolved) continue;
+    const color = parseColorToRgba(resolved);
+    if (!color || color.a >= 0.9995) continue;
+    translucent.add(token);
+  }
+  if (translucent.size > 0) {
+    for (const token of tokens) {
+      if (!translucent.has(token)) continue;
+      const resolved = resolveColorValue(token, byPath) ?? String(token.value);
+      const color = parseColorToRgba(resolved);
+      const alpha = color?.a ?? 1;
+      const normalized = color ? rgbaToHex(color) : token.normalizedValue;
+      omittedColors.push({
+        token: token.path,
+        name: token.name,
+        ...(token.cssName ? { cssName: token.cssName } : {}),
+        value: String(token.value),
+        normalized,
+        originalValue: token.originalValue,
+        alpha,
+        role: token.role,
+        location: token.location,
+        reason:
+          "Translucent color is recorded here and in gaps; omitted from contract tokens and contrast pairs so validation stays opaque-only.",
+      });
+      addGap(
+        `${token.location.file}:${token.location.line}: translucent color token "${token.path}" (${token.originalValue}; normalized ${normalized}, alpha ${alpha.toFixed(2)}) omitted from contract tokens and contrast pairs; recorded in omittedColors.`,
+        false,
+      );
+    }
+    for (let index = tokens.length - 1; index >= 0; index--) {
+      if (translucent.has(tokens[index])) tokens.splice(index, 1);
+    }
+    for (const omitted of omittedColors) existingPaths.delete(omitted.token);
+    byPath.clear();
+    for (const token of tokens) byPath.set(token.path, token);
+  }
 
   // Roles: primary and typography requirements from the canonical contract.
   const colorTokens = tokens.filter((token) => token.type === "color");
@@ -1598,7 +1677,7 @@ export function extractSources(inputs: string[], options: ExtractionOptions = {}
     );
   }
   for (const token of fontTokens) {
-    token.role = inferFontRole(token.name);
+    if (!explicitRoleTokens.has(token)) token.role = inferFontRole(token.name);
   }
 
   // Near-duplicate colour dedupe (OKLab distance) for literal colour tokens.
@@ -1863,6 +1942,7 @@ export function extractSources(inputs: string[], options: ExtractionOptions = {}
       role: token.role,
     };
     if (token.description) leaf.$description = token.description;
+    if (token.escapeHatch !== undefined) leaf.escapeHatch = token.escapeHatch;
     node[segments[segments.length - 1]] = leaf;
   }
 
@@ -1879,11 +1959,12 @@ export function extractSources(inputs: string[], options: ExtractionOptions = {}
 
   const validation = validateDesignContract(contract);
   const report: SourceExtractionReport = {
-    ok: validation.ok && gaps.length === 0,
+    ok: validation.ok && fatalGaps.length === 0,
     sources: files,
     contractTheme,
     themes: themeSummary,
     tokens,
+    omittedColors,
     overrides,
     duplicateColors,
     states,
@@ -2015,6 +2096,7 @@ function cli(): void {
             sources: report.sources,
             contractTheme: report.contractTheme,
             tokenCount: report.tokens.length,
+            omittedColorCount: report.omittedColors.length,
             overrideCount: report.overrides.length,
             duplicateColorGroups: report.duplicateColors,
             states: report.states,
