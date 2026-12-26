@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-26T14:17:02.218Z",
-  "head": "af915b7f48a29e9a8b418f516af74ebf701b5a7c",
+  "updatedAt": "2026-12-26T14:26:40.773Z",
+  "head": "dd8c465d075ed70713e00cb7f3090a485199ec67",
   "watermark": {
-    "point": 401,
-    "commit": "af915b7f48a29e9a8b418f516af74ebf701b5a7c",
-    "date": "2026-12-26T14:17:02.219Z",
+    "point": 404,
+    "commit": "dd8c465d075ed70713e00cb7f3090a485199ec67",
+    "date": "2026-12-26T14:26:40.774Z",
     "releaseTag": "v10.4.2"
   },
   "agentWatermark": {
@@ -18768,6 +18768,124 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-26T14:16:57.162Z"
+    },
+    {
+      "id": "DP-0402",
+      "point": 402,
+      "commit": "081e39d77d3851a817e64591b80640cdf8af1f6c",
+      "shortCommit": "081e39d",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #686 from harshsinghmp/docs/post-design-media-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T14:26:35.529Z"
+    },
+    {
+      "id": "DP-0403",
+      "point": 403,
+      "commit": "ce93ccb0ace6a47ef73fd60db46873e957f2a407",
+      "shortCommit": "ce93ccb",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "muse-design",
+      "summary": "add scroll motion rules and rendered motion checks",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "docs/muse-design-coverage-signoff.md",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/audit.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/visual-foundations.md",
+        "skills/agency-delivery/muse-design/scripts/rendered-motion.ts",
+        "skills/agency-delivery/muse-design/templates/responsive-qa-checklist.md",
+        "skills/agency-delivery/muse-design/templates/scroll-motion.md",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"scroll motion\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"scroll motion\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"scroll motion\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T14:26:35.530Z"
+    },
+    {
+      "id": "DP-0404",
+      "point": 404,
+      "commit": "dd8c465d075ed70713e00cb7f3090a485199ec67",
+      "shortCommit": "dd8c465",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #687 from harshsinghmp/feat/muse-design-scroll-motion",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T14:26:35.530Z"
     }
   ]
 }
