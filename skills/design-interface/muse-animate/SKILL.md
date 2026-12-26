@@ -113,7 +113,7 @@ Loadable by topic; also routable as `/animate-<file>` commands (not separate rou
 | Springs, layout animations, exit animations, gestures | **Motion** (`motion.dev`) — default for React | [motion-dev.md](references/motion-dev.md) |
 | Timeline choreography, scroll pinning, SVG morph, complex sequencing | **GSAP** — *explicit ask only* | [gsap.md](references/gsap.md) |
 | Designer-authored vector/illustration, state machines | **Lottie / Rive** | [other-libraries.md](references/other-libraries.md) |
-| Lightweight imperative (non-React, SVG, timeline) | **Anime.js v4** | [other-libraries.md](references/other-libraries.md) |
+| Lightweight imperative (non-React, SVG, timeline) | **Anime.js v4.x** | [other-libraries.md](references/other-libraries.md) |
 | Real 3D (heavy — *minimum unless asked*) | **Three.js / R3F** | [other-libraries.md](references/other-libraries.md) |
 | Native mobile (Reanimated / SwiftUI / Compose / Flutter) | — *explicit ask only* | [mobile.md](references/mobile.md) |
 
@@ -155,11 +155,11 @@ Need another curve? Take it from [easing.dev](https://easing.dev/) / [easings.co
 Reach for a **spring** for drag-with-momentum, "alive" elements, interruptible gestures, decorative mouse-tracking:
 
 ```js
-{ type: "spring", duration: 0.5, bounce: 0.2 }            // Apple-style, easy to reason about
-{ type: "spring", mass: 1, stiffness: 100, damping: 10 }  // traditional physics, more control
+{ type: "spring", visualDuration: 0.4, bounce: 0.2 }       // Apple-style, easy to reason about
+{ type: "spring", mass: 1, stiffness: 100, damping: 10 }   // traditional physics, more control
 ```
 
-Keep bounce in 0.1–0.3, and avoid it in most UI — reserve for drag-to-dismiss and playful interactions.
+`visualDuration` is in seconds and carries interruption velocity; `duration` + `bounce` still works when velocity does not matter. Keep bounce in 0.1–0.3, and avoid it in most UI — reserve for drag-to-dismiss and playful interactions.
 
 ### Reference map
 
@@ -221,11 +221,12 @@ Walk the selection table above; stop at the first that fits. If the task needs a
 - **Never `scale(0)`** — start from `scale(0.9–0.97)` + `opacity: 0`.
 - **`transform-origin` at the trigger** for popovers/dropdowns/menus (`var(--transform-origin)`); **modals exempt** (stay centered).
 - **Percentage `translate()`** is relative to element size — `translateY(100%)` = own height. Prefer over px.
-- **Motion: use the full transform string.** `x`/`y`/`scale` shorthands are not hardware-accelerated and drop frames under load:
+- **Motion: both transform forms are accelerated.** Independent `x`/`y`/`scale` shorthands and full `transform` strings both drive compositor-only transforms and are hardware-accelerated in capable browsers/devices; independent transforms are a Motion advantage over WAAPI/CSS:
   ```jsx
-  <motion.div animate={{ transform: "translateX(100px)" }} /> // accelerated
-  <motion.div animate={{ x: 100 }} />                          // drops frames under load
+  <motion.div animate={{ transform: "translateX(100px)" }} /> // compositor-driven
+  <motion.div animate={{ x: 100 }} />                          // independent transform, also compositor-driven
   ```
+  Treat acceleration as progressive enhancement and test on target devices.
 
 ### Step 5: Easing and duration — or a spring
 
@@ -271,7 +272,7 @@ Emit the code. Then in ≤3 lines: the **gate result** (frequency tier + named p
 - **Built-in `ease-out` on a deliberate animation** — too weak; use `cubic-bezier(0.23, 1, 0.32, 1)`.
 - **UI duration over 300ms** without a reason.
 - **Keyframes on toasts/toggles** — restart from zero; use transitions.
-- **Motion `x`/`y`/`scale` shorthands under load** — use the full `transform` string.
+- **Assuming Motion transform shorthands bypass the compositor** — `x`/`y`/`scale` shorthands and full `transform` strings are both compositor-driven; test acceleration on target devices.
 - **Ungated `:hover` motion** — wrap in `@media (hover: hover) and (pointer: fine)`.
 - **Missing `prefers-reduced-motion`** — ships with the animation, not as a follow-up.
 - **Everything entering at once** — 30–80ms stagger.

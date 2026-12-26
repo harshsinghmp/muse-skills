@@ -16,7 +16,7 @@ Reviewing a motion PR, auditing existing animations, or gating whether a candida
 | 4 | Duration | UI < 300ms. Press 100–160ms, tooltip/popover 125–200ms, dropdown 150–250ms, modal/drawer 200–500ms. |
 | 5 | Physicality | Never `scale(0)` → `scale(0.9–0.97)` + `opacity: 0`. Popovers scale from trigger (`transform-origin: var(--transform-origin)`), not center (modals exempt). |
 | 6 | Interruptibility | Rapid/gesture motion uses transitions or springs (retarget from current state), not keyframes (restart from zero). |
-| 7 | Performance | `transform` + `opacity` only. No `width`/`height`/`margin`/`padding`/`top`/`left`, no `transition: all`, no `x`/`y`/`scale` shorthands under load, no CSS-var-on-parent driving child transforms. |
+| 7 | Performance | `transform` + `opacity` only. No `width`/`height`/`margin`/`padding`/`top`/`left`, no `transition: all`, no layout-property animation; Motion `x`/`y`/`scale` shorthands and `transform` strings are both compositor-driven and hardware-accelerated (browser/device dependent), no CSS-var-on-parent driving child transforms. |
 | 8 | Reduced motion | `prefers-reduced-motion` honored (gentler not zero — keep opacity/color, drop movement). Hover gated by `@media (hover: hover) and (pointer: fine)`. |
 | 9 | Asymmetry | Deliberate phase (press/hold/confirm) slow; system response snaps. Symmetric press-and-release = flag. |
 | 10 | Stagger | Group entrances stagger 30–80ms. Decorative only — never block interaction. |
@@ -25,7 +25,7 @@ Reviewing a motion PR, auditing existing animations, or gating whether a candida
 
 ## Aggressive escalation triggers
 
-Flag hard on sight: `transition: all`; `scale(0)` or pure-fade with no initial transform; `ease-in` on an entrance; animation on keyboard/palette/100+/day action; >300ms UI with no reason; `transform-origin: center` on trigger-anchored popover; keyframes on toasts/toggles; animated layout properties; `x`/`y`/`scale` on busy pages; CSS-var→child-transform recalc storm; missing reduced-motion on movement; ungated `:hover`; symmetric press-release; everything-at-once entrance.
+Flag hard on sight: `transition: all`; `scale(0)` or pure-fade with no initial transform; `ease-in` on an entrance; animation on keyboard/palette/100+/day action; >300ms UI with no reason; `transform-origin: center` on trigger-anchored popover; keyframes on toasts/toggles; animated layout properties; CSS-var→child-transform recalc storm; missing reduced-motion on movement; ungated `:hover`; symmetric press-release; everything-at-once entrance.
 
 ## Qualitative standards
 
@@ -35,7 +35,7 @@ Flag hard on sight: `transition: all`; `scale(0)` or pure-fade with no initial t
 | Fast | Sub-300ms UI. 180ms dropdown feels faster than 400ms. Instant tooltips after the first. |
 | Subtle | Small transforms (`scale(0.95–0.98)` press, `translateY(8px)` stagger), bounce 0.1–0.3, blur < 20px. |
 | Consistent | Shared easing/duration tokens; one vocabulary. No five near-identical hand-typed curves. |
-| Spring-feel | `{ type: "spring", duration: 0.5, bounce: 0.2 }` for gestures/drag momentum/alive elements. Interruptible, carries velocity. |
+| Spring-feel | `{ type: "spring", visualDuration: 0.4, bounce: 0.2 }` for gestures/drag momentum/alive elements. Interruptible, carries velocity. |
 
 ```css
 /* canonical tokens */
@@ -88,7 +88,7 @@ The default-to-boring signals to kill:
 ## Gotchas
 
 - `ease-in` *feels* slower than `ease-out` at the same 200ms — the user watches the fast phase.
-- Framer Motion `x`/`y`/`scale` run on the main thread (rAF) and drop frames under load — use `animate={{ transform: "translateX(100px)" }}`.
+- Motion `x`/`y`/`scale` shorthands and `transform` strings are both compositor-driven and hardware-accelerated in capable browsers/devices (independent transforms are a Motion advantage over WAAPI/CSS) — do not flag shorthands as main-thread-only; test on target devices.
 - Keyframes restart from zero on retrigger; transitions/springs retarget from current state.
 - `scale()` scales children (font/icons) — a feature for press feedback, a bug if unintended.
 - Reduced motion = fewer/gentler, *not* zero — keep opacity/color, drop movement.

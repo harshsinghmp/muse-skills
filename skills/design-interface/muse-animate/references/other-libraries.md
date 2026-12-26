@@ -6,47 +6,57 @@ Recommended-when-appropriate tools beyond Motion/CSS. Each loaded only when the 
 
 A need for a lightweight imperative timeline, designer-authored vector/illustration, interactive state-machine animation, hand-drawn SVG, or real 3D.
 
-## 1. Anime.js v4 — lightweight imperative
+## 1. Anime.js v4.x — lightweight imperative
 
 Choose over Motion when: no React (or want framework-agnostic), or SVG-heavy timeline/stagger with a tiny footprint.
 
 ```js
-import anime from "animejs";
+import { animate, createTimeline, stagger, svg, spring, steps, utils } from "animejs";
 
-anime({
-  targets: ".el",
-  translateX: 100,             // individual transform props — NEVER a `transform` string
-  rotate: 45, scale: 1.2,
+animate(".el", {
+  x: 100,                      // individual transform props — not a transform string
+  rotate: 45,
+  scale: 1.2,
   opacity: [0, 1],
   duration: 600,
-  easing: "steps(5)",          // or "easeOutQuad" / "spring(1, 80, 10, 0)"
-  round: 1,                    // snap numeric tweens to integers
-  delay: anime.stagger(50, { grid: [14, 5], from: "center" }),
+  ease: "outQuad",             // stepped/spring: steps(5) | spring({ stiffness: 100, damping: 10 })
+  modifier: utils.round(0),    // snap numeric tweens to integers
+  delay: stagger(50, { grid: [14, 5], from: "center" }),
 });
 
-// line-draw: setDashoffset reads the real path length then tweens to 0
-strokeDashoffset: [anime.setDashoffset, 0],
-// path morph (equal segment counts)
-d: [{ value: "M10 80 Q 95 10 180 80" }, "M10 80 Q 95 80 180 80"],
+// stepped and spring easings are functions, not strings
+animate(".step", { x: 40, duration: 500, ease: steps(5) });
+animate(".spring", { scale: 1.05, duration: 800, ease: spring({ stiffness: 100, damping: 10 }) });
 
-// move along a path via anime.path() probe functions
-const p = anime.path("svg path");
-anime({ targets, translateX: p("x"), translateY: p("y") }); // also p("angle") for rotate
+// line draw: createDrawable() sets up the draw property ("start end" progress)
+animate(svg.createDrawable(".line"), { draw: ["0 0", "0 1", "1 1"], duration: 1200, ease: "inOutQuad" });
 
-// timeline offsets: "-=500" / "+=200" are RELATIVE to the prior tween end;
-//   a plain number (500) is ABSOLUTE from timeline start — common pitfall
-const tl = anime.timeline({ easing: "easeOutExpo" });
-tl.add({ targets: ".a", opacity: 1, duration: 300 }, "-=150");
-tl.add({ targets: ".b", translateY: -20, duration: 300 }, "+=200");
+// morph: use d for <path>, points for <polygon>/<polyline>
+animate(".shape", { d: svg.morphTo("#shape-b"), duration: 800 });
+
+// move along a path: createMotionPath() returns translateX/translateY/rotate tween values
+const p = svg.createMotionPath("#route");
+animate(".mover", { ...p, duration: 1500, ease: "linear" });
+
+// timeline offsets: "-=150" / "+=200" are RELATIVE to the prior tween end;
+//   a plain number (0) is ABSOLUTE from timeline start — common pitfall
+const tl = createTimeline({ autoplay: false, defaults: { ease: "outExpo" } });
+tl.add(".a", { opacity: 1, duration: 300 }, 0);
+tl.add(".b", { y: -20, duration: 300 }, "-=150");
+tl.add(".c", { opacity: 0, duration: 200 }, "+=200");
+tl.play(); // start the manually created timeline
 
 // scroll-scrub: build inert, drive position by scroll
-const anim = anime({ targets, autoplay: false, ... });
+const anim = animate(".card", { y: 0, duration: 300, autoplay: false });
 anim.seek((scrollTop / maxScroll) * anim.duration);
+
+// cleanup: cancel and restore original values + inline styles
+anim.revert();
 ```
 
-- Targets CSS selectors / DOM nodes / JS objects; tweens transforms, opacity, SVG attrs (`strokeDashoffset`, `d`), and any numeric prop — units are REQUIRED for non-default (`width: "200px"`).
-- `anime.stagger(n, {grid,from})`; `anime.timeline()` sequencing; `anime.set/get/remove`; `anime.path()` for path-relative motion; `spring(mass, stiffness, damping, velocity)` easing; `steps(n)`, `round`.
-- Gotcha: imperative — you own mount/unmount. In React, `animation.pause()` in the effect cleanup or you leak tweens/rAF into unmounted nodes.
+- Named exports only — `animejs` has no default export in v4.x. Targets CSS selectors / DOM nodes / JS objects; tweens transforms, opacity, SVG attrs (`d`/`points`), and any numeric prop — units are REQUIRED for non-default (`width: "200px"`).
+- `stagger(n, {grid, from})`; `createTimeline()` sequencing; `svg.createDrawable()`, `svg.createMotionPath()`, `svg.morphTo()`; `spring({ mass, stiffness, damping, velocity })` and `steps(n)` easings; `utils.round(decimalLength)` as a modifier (`0` rounds to integers).
+- Gotcha: imperative — you own mount/unmount. In React, call `animation.revert()` in the effect cleanup to cancel and restore values/inline styles; `pause()` only halts playback.
 
 ## 2. Lottie — designer-authored animation
 

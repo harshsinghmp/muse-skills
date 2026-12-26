@@ -49,12 +49,11 @@ Diagnosing jank, choosing animatable properties, LCP/CLS concerns, optimizing ex
 
 ## 5. Tool tradeoffs
 
-| Tool | Off main thread | Interruptible | When |
+| Tool | Compositor-driven | Interruptible | When |
 |---|---|---|---|
-| CSS transition/animation | Yes | transition yes, keyframes no | Predetermined / two-state |
-| WAAPI (`element.animate()`) | Yes | Yes | JS control, no library |
-| Motion (React) springs | Varies — full `transform` string keeps it accelerated | Yes | Springs, layout, gestures |
-| Motion `x`/`y`/`scale` props | **No** (rAF) | Yes | ❌ drops frames under load |
+| CSS transition/animation | Yes — compositor-only properties | transition yes, keyframes no | Predetermined / two-state |
+| WAAPI (`element.animate()`) | Yes — compositor-only properties | Yes | JS control, no library |
+| Motion (React) transforms | Yes — independent `x`/`y`/`scale` shorthands and `transform` strings are both compositor-driven and hardware-accelerated (browser/device dependent) | Yes | Springs, layout, gestures; independent transforms are a Motion advantage over WAAPI/CSS |
 | `requestAnimationFrame` hand-rolled | No | Yes | Only when nothing else fits |
 
 ## 6. Avoid layout/paint thrash

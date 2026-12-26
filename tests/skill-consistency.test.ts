@@ -88,3 +88,99 @@ describe("skill documentation consistency (#380)", () => {
     );
   });
 });
+
+describe("muse-animate documentation accuracy (Stage 5)", () => {
+  const animateRoot = "skills/design-interface/muse-animate";
+
+  test("Motion acceleration guidance treats shorthands and transform strings as compositor-driven", () => {
+    const docs = {
+      skill: read(`${animateRoot}/SKILL.md`),
+      motionDev: read(`${animateRoot}/references/motion-dev.md`),
+      performance: read(`${animateRoot}/references/performance.md`),
+      reviewChecklist: read(`${animateRoot}/references/review-checklist.md`),
+    };
+    const combined = Object.values(docs).join("\n");
+    for (const stale of [
+      "not hardware-accelerated",
+      "drops frames under load",
+      "drop frames under load",
+      "run on the main thread",
+      "shorthands under load",
+      "`x`/`y`/`scale` on busy pages",
+      "main thread (rAF)",
+      "full `transform` string keeps it accelerated",
+    ]) {
+      expect(combined).not.toContain(stale);
+    }
+    for (const [name, content] of Object.entries(docs)) {
+      const acceleratedBoth = content
+        .split("\n")
+        .some(
+          (line) =>
+            /`x`\/`y`\/`scale`/i.test(line) &&
+            /`transform` strings?|full `transform`/i.test(line) &&
+            /compositor|hardware-accelerated/i.test(line),
+        );
+      expect({ name, acceleratedBoth }).toEqual({ name, acceleratedBoth: true });
+    }
+    expect(combined).toMatch(/independent transforms are a Motion advantage over WAAPI\/CSS/i);
+  });
+
+  test("Motion mini import and spring examples use one verified API", () => {
+    const motionDev = read(`${animateRoot}/references/motion-dev.md`);
+    expect(motionDev).toContain('import { useAnimate } from "motion/react-mini"');
+    const springDocs = [
+      read(`${animateRoot}/SKILL.md`),
+      motionDev,
+      read(`${animateRoot}/references/review-checklist.md`),
+      read(`${animateRoot}/references/css-animations.md`),
+    ];
+    for (const content of springDocs) {
+      expect(content).not.toContain("framer-motion/mini");
+      expect(content).toContain('{ type: "spring", visualDuration: 0.4, bounce: 0.2 }');
+      expect(content).not.toContain('{ type: "spring", duration: 0.5, bounce: 0.2 }');
+    }
+    expect(motionDev).toContain("`duration` + `bounce` still works");
+  });
+
+  test("Anime.js v4.x section uses only verified named-export APIs", () => {
+    const skill = read(`${animateRoot}/SKILL.md`);
+    const other = read(`${animateRoot}/references/other-libraries.md`);
+    const sectionMatch = other.match(/^## 1\. Anime\.js[^\n]*\n[\s\S]*?(?=^## 2\. )/m);
+    expect(sectionMatch).not.toBeNull();
+    const section = sectionMatch?.[0] ?? "";
+    expect(section).toMatch(/^## 1\. Anime\.js v4\.x —/);
+    expect(section).not.toMatch(/\b(?:current|latest)\b/i);
+    expect(section).toContain('import { animate, createTimeline, stagger, svg, spring, steps, utils } from "animejs";');
+    expect(section).toContain("ease:");
+    expect(section).toContain("createTimeline({ autoplay: false");
+    expect(section).toContain("svg.createDrawable(");
+    expect(section).toContain("svg.createMotionPath(");
+    expect(section).toContain("svg.morphTo(");
+    expect(section).toContain("stagger(");
+    expect(section).toContain("steps(5)");
+    expect(section).toContain("spring({");
+    expect(section).toContain("utils.round(0)");
+    expect(section).toContain(".play()");
+    expect(section).toContain(".seek(");
+    expect(section).toContain(".revert()");
+    for (const stale of [
+      'import anime from "animejs"',
+      "anime.stagger",
+      "anime.timeline",
+      "anime.setDashoffset",
+      "anime.path",
+      "anime.set(",
+      "anime.get(",
+      "anime.remove(",
+      "easing:",
+      '"steps(5)"',
+      "round:",
+    ]) {
+      expect(section).not.toContain(stale);
+    }
+    expect(section).not.toMatch(/\banime\s*\(/);
+    expect(section).not.toMatch(/spring\(\s*\d/);
+    expect(skill).toContain("**Anime.js v4.x**");
+  });
+});
