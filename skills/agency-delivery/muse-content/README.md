@@ -39,6 +39,10 @@ Record a podcast episode outline with broadcast engineering standards, or run a 
 | **frontmatter-guard** | Unquoted YAML Syntax Protection & Frontmatter Sanitizer | [references/frontmatter-guard.md](references/frontmatter-guard.md) |
 | **voice-archetypes** | Newsletter Archetype Defaults | [references/voice-archetypes.md](references/voice-archetypes.md) |
 
+## Media rules for video, UGC, and thumbnails
+
+The `video`, `ugc`, and `thumbnails` modes carry the generated-media rules from `muse-design` (`templates/media-generation.md`, validated by `scripts/media-brief.ts check`): brief/relevance gate before spending credits (use/placement, audience, one claim, real copy, format/safe zones, licence, disclosure); observable-trait prompts with explicit negative constraints (no living-artist styles, third-party brands/characters/logos, or unlicensed likeness/voice); real text, captions, and product UI overlaid in the editor with safe-zone checks; video shot/continuity checks and 15–25s design-workflow default with recorded `durationReason`; provenance asset log (tool/model/prompt reference/seed/date/licence/output); reference rights and creator releases/consent; attribution only where required; synthetic-media disclosure; human frame/asset review with measured audio and explicit audio-by-ear status; honest `NOT RUN` boundaries; never claims legal clearance or fakes customer proof.
+
 ## How it works
 
 1. **Intake** — the department gate in SKILL.md Quick Reference.

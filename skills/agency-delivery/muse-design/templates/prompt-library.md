@@ -35,6 +35,10 @@ brand facts, or test results.
 - Respect ownership: never copy identity, assets, copy, or outlines from a
   reference; disclose generated material where relevant and state remaining
   limits.
+- For image, video, UGC, or thumbnail generation prompts, follow
+  `templates/media-generation.md` and validate the written brief with
+  `scripts/media-brief.ts check`; no living-artist styles, third-party
+  brands/characters/logos, or unlicensed likeness/voice in the prompt.
 - Watch bias and exclusion; use inclusive language and keep accessibility
   constraints active at every step.
 - Treat model confidence as unverified; check whether claims reflect real

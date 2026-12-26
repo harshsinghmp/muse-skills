@@ -4810,7 +4810,7 @@ NextApp relies on RedisCache
         path.join(REPO_ROOT, "skills/agency-delivery/muse-content/SKILL.md"),
         "utf8",
       );
-      expect(contentSkill).toContain("version: 2.0.0");
+      expect(contentSkill).toContain("version: 2.1.0");
       expect(contentSkill).toContain("| **podcast** |");
 
       const podcastRef = fs.readFileSync(

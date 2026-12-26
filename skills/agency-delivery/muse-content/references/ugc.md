@@ -57,6 +57,17 @@ Every UGC campaign deliverable must include an exportable production brief for e
 - Complete shot lists and B-roll instructions.
 - Native platform caption copy and targeted hashtag clusters.
 
+### 5. Media Generation, Rights, and Disclosure Gate (UGC-005)
+When AI tools generate or edit any UGC asset (avatar, B-roll, voiceover, voice clone, product insert, or thumbnail frame), the media-generation rules from `muse-design` (`skills/agency-delivery/muse-design/templates/media-generation.md`) apply alongside UGC-001–UGC-004:
+
+- **Brief before generation**: record use/placement, audience, one claim, real copy, format/aspect (9:16), safe zones, must-show/must-avoid, brand tokens, licence/terms, and disclosure line at `.agents/media/<name>-brief.json`; validate with `bun skills/agency-delivery/muse-design/scripts/media-brief.ts check`.
+- **Relevance gate**: every generated asset must support the beat's claim; drop generic blobs, gradients, stock/generated generic emotion, or decorative filler. For emotional payoff or testimonial proof, use a real creator/testimonial subject with consent, never a synthetic "real customer" or fake result.
+- **Prompt guardrails**: describe observable traits (subject/action, framing, lighting/material, lens/depth, colour roles) and explicit negative constraints; never request a living artist's style, third-party brands/logos/characters/trade dress, or an unlicensed person's likeness or voice. Never generate a real person doing or endorsing something they did not do.
+- **Text, captions, and UI**: overlay real type, captions, and product UI in the editor rather than baking them into generated frames; verify spelling, glyphs, contrast, and safe zones; captions/text alternatives cover meaningful speech and sound.
+- **Video rules**: keep generated shots on the shared clock, short enough for continuity; verify frame-by-frame for warping, face drift, extra limbs, flicker, gibberish text, watermarks, or invented logos; prefer cuts over long morphs. For design-workflow motion pieces use the 15–25s default or record `durationReason`/`shortFormReason`; audio uses licensed music/SFX or code-written music, never cloned real voice without documented consent; loudness/true peak measured and audio-by-ear status explicit (`NOT RUN` if not heard).
+- **Provenance and rights**: log every generated/edited asset (asset, tool/model, prompt reference, seed or non-deterministic note, date, licence/terms, output path) in `assetLog`; supplied references need recorded owned/licensed/commissioned/public-domain rights; real creators sign releases covering organic/paid use and duration; record mandatory attribution only where the licence requires it; synthetic-media disclosure recorded wherever it ships. This workflow flags rights and consent but never claims legal clearance — human/legal review owns clearance.
+- **Human review**: a named curator inspects each asset/frame at final size and placement for relevance, artefacts, continuity, text/contrast, safe zones, resolution/export, audio/captions, provenance, consent, and disclosure; findings use six fields (location, issue, evidence, user impact, correction, verification method) and `PASS / FAIL / NOT RUN / N/A` with evidence labels. The offline validator never generates media, inspects pixels, listens to audio, or clears rights (those stay `NOT RUN` until a human records them).
+
 ---
 
 ## 🎬 Two-Column A/V Storyboard Template
@@ -115,3 +126,5 @@ Before releasing any UGC script deliverable:
 - [ ] Visual cues explicitly specify 9:16 vertical safe zone boundaries (UGC-003).
 - [ ] Banned corporate buzzwords eliminated (UGC-003).
 - [ ] Complete creator technical brief with deliverable specs and DOs/DON'Ts exported (UGC-004).
+- [ ] Any AI-generated or edited asset has a validated media brief, relevance gate, prompt negatives (no living-artist styles, third-party brands/characters, or unlicensed likeness/voice), real text/captions overlaid in the editor, and frame/asset human review (UGC-005).
+- [ ] Asset log (tool/model/prompt ref/seed/date/licence/output), reference rights, creator releases/consent, attribution where required, disclosure line, measured audio levels, explicit audio-by-ear status, and honest `NOT RUN` tool boundaries recorded; no fake customer/testimonial or legal-clearance claim (UGC-005).
