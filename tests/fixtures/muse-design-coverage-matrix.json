@@ -1,0 +1,2267 @@
+{
+  "version": 1,
+  "register": "muse-design-upgrade plan \u00a75 coverage register",
+  "description": "Register-ID coverage matrix: every P0/P1 row maps to a shipped design file and an existing anchor.",
+  "expectedCounts": {
+    "P0": 123,
+    "P1": 252
+  },
+  "consolidation": {
+    "BS": "branding.md (Strategy research protocol + critical rules)",
+    "UXM": "ux.md (Research protocol essentials + research method matrix + pillars)",
+    "AI": "ux.md Research protocol essentials (prompt formula, divergence/convergence)",
+    "PC": "ux.md Practice and portfolio sub-workflow"
+  },
+  "entries": [
+    {
+      "id": "A01",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ui.md",
+      "anchor": "## Procedure"
+    },
+    {
+      "id": "A02",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/wireframe.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "A03",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/audit.md",
+      "anchor": "## Mode-specific checks"
+    },
+    {
+      "id": "A04",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/audit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "A05",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 10 Usability Heuristics Audit"
+    },
+    {
+      "id": "A06",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 3. Typography"
+    },
+    {
+      "id": "A07",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "A08",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "A09",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "A10",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 3. Typography"
+    },
+    {
+      "id": "A11",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "A12",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Mode-specific checks"
+    },
+    {
+      "id": "A13",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ui.md",
+      "anchor": "## Procedure"
+    },
+    {
+      "id": "A14",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "A15",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ui.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "A16",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/audit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "A17",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "A19",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "A20",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 9. Styleguide and template checklist"
+    },
+    {
+      "id": "B01",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Intake"
+    },
+    {
+      "id": "B02",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 4-Stage Progressive Disclosure Onboarding Arc"
+    },
+    {
+      "id": "B03",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 6. Elevation, radius, effects, motion basics"
+    },
+    {
+      "id": "B04",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 4. Spacing, grid, alignment, proximity, whitespace"
+    },
+    {
+      "id": "B05",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/uikit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "B06",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 7. Icons, affordances, drag, and help"
+    },
+    {
+      "id": "B07",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ui.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "B08",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 1. States and feedback contract"
+    },
+    {
+      "id": "B09",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/story.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "B12",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "B13",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 6. Elevation, radius, effects, motion basics"
+    },
+    {
+      "id": "C01",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 2. Colour"
+    },
+    {
+      "id": "C02",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 2. Colour"
+    },
+    {
+      "id": "C03",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 2. Colour"
+    },
+    {
+      "id": "C04",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 2. Colour"
+    },
+    {
+      "id": "C05",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 2. Colour"
+    },
+    {
+      "id": "C06",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "C07",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "C08",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "C09",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "C10",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 4. Spacing, grid, alignment, proximity, whitespace"
+    },
+    {
+      "id": "C11",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "C12",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "C13",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "C14",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "C15",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 8. Imagery relevance model"
+    },
+    {
+      "id": "C16",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 4. Spacing, grid, alignment, proximity, whitespace"
+    },
+    {
+      "id": "C17",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 4. Spacing, grid, alignment, proximity, whitespace"
+    },
+    {
+      "id": "C18",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 4. Spacing, grid, alignment, proximity, whitespace"
+    },
+    {
+      "id": "C19",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 4. Spacing, grid, alignment, proximity, whitespace"
+    },
+    {
+      "id": "C20",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 4. Spacing, grid, alignment, proximity, whitespace"
+    },
+    {
+      "id": "C21",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 2. Colour"
+    },
+    {
+      "id": "C22",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 5. Layout, composition, scanning, hierarchy"
+    },
+    {
+      "id": "C23",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 2. Colour"
+    },
+    {
+      "id": "C24",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 2. Colour"
+    },
+    {
+      "id": "C25",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "C26",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 9. Measurements and defaults table"
+    },
+    {
+      "id": "C27",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 6. Elevation, radius, effects, motion basics"
+    },
+    {
+      "id": "C28",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/wireframe.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "C29",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "C30",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/prototype.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "C32",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/uikit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "C33",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ui.md",
+      "anchor": "## Procedure"
+    },
+    {
+      "id": "C34",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "C35",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 1. States and feedback contract"
+    },
+    {
+      "id": "D01",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "D02",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "D04",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "D05",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "D07",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "D08",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "D09",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "D11",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "D12",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 3. Navigation, IA, and wayfinding"
+    },
+    {
+      "id": "D13",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 3. Navigation, IA, and wayfinding"
+    },
+    {
+      "id": "D14",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 3. Navigation, IA, and wayfinding"
+    },
+    {
+      "id": "D15",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 4. Cards, lists, settings, and tables"
+    },
+    {
+      "id": "D17",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 4. Cards, lists, settings, and tables"
+    },
+    {
+      "id": "D18",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 4. Cards, lists, settings, and tables"
+    },
+    {
+      "id": "D21",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 6. Mobile, touch, overlays, and scrolling"
+    },
+    {
+      "id": "D23",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 6. Mobile, touch, overlays, and scrolling"
+    },
+    {
+      "id": "D25",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 1. States and feedback contract"
+    },
+    {
+      "id": "D26",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "D27",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 2. Colour"
+    },
+    {
+      "id": "D28",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 1. States and feedback contract"
+    },
+    {
+      "id": "D29",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 2. Colour"
+    },
+    {
+      "id": "D30",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 5. Feedback, toasts, errors, alerts, and dialogs"
+    },
+    {
+      "id": "D31",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 5. Feedback, toasts, errors, alerts, and dialogs"
+    },
+    {
+      "id": "D32",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 1. States and feedback contract"
+    },
+    {
+      "id": "D33",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 5. Feedback, toasts, errors, alerts, and dialogs"
+    },
+    {
+      "id": "D34",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 4. Cards, lists, settings, and tables"
+    },
+    {
+      "id": "D35",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "D36",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 7. Icons, affordances, drag, and help"
+    },
+    {
+      "id": "D38",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 1. States and feedback contract"
+    },
+    {
+      "id": "D39",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Pillar 4: Onboarding UX & Adoption Flow (`onboarding-ux`)"
+    },
+    {
+      "id": "D40",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ui.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "D41",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "## Operational Safety"
+    },
+    {
+      "id": "D42",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/story.md",
+      "anchor": "## 4. Information Design & Data Storytelling"
+    },
+    {
+      "id": "E01",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Intake"
+    },
+    {
+      "id": "E02",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Deliverable"
+    },
+    {
+      "id": "E04",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Intake"
+    },
+    {
+      "id": "E05",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "### Strategy research protocol"
+    },
+    {
+      "id": "E06",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Intake"
+    },
+    {
+      "id": "E07",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Intake"
+    },
+    {
+      "id": "E08",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Procedure"
+    },
+    {
+      "id": "E09",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "### Strategy research protocol"
+    },
+    {
+      "id": "E10",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "E11",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "### Strategy research protocol"
+    },
+    {
+      "id": "E13",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "E15",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "### Strategy research protocol"
+    },
+    {
+      "id": "E16",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "### Strategy research protocol"
+    },
+    {
+      "id": "E17",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "### Strategy research protocol"
+    },
+    {
+      "id": "E18",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "E19",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "### Strategy research protocol"
+    },
+    {
+      "id": "E20",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "E21",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "### Strategy research protocol"
+    },
+    {
+      "id": "E22",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "E24",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "E25",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "### Strategy research protocol"
+    },
+    {
+      "id": "E26",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "E27",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "### Strategy research protocol"
+    },
+    {
+      "id": "E28",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Deliverable"
+    },
+    {
+      "id": "E29",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "### Strategy research protocol"
+    },
+    {
+      "id": "E30",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "E31",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Deliverable"
+    },
+    {
+      "id": "E32",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "### Design authority and thesis gate"
+    },
+    {
+      "id": "E33",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "E34",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/brand-immersion.md",
+      "anchor": "## 1. Brand Selection Styling (`::selection`)"
+    },
+    {
+      "id": "F01",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 5-Second Test"
+    },
+    {
+      "id": "F02",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Pillar 3: Cognitive Persona Walkthroughs & Conversion Auditing"
+    },
+    {
+      "id": "F03",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "F04",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Intake"
+    },
+    {
+      "id": "F05",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "F06",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "F07",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 10 Usability Heuristics Audit"
+    },
+    {
+      "id": "F08",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "F09",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Pillar 1: UX Architecture & Systems Foundations (ArchitectUX)"
+    },
+    {
+      "id": "F10",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/prototype.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "F11",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/prototype.md",
+      "anchor": "## Procedure"
+    },
+    {
+      "id": "F12",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 10 Usability Heuristics Audit"
+    },
+    {
+      "id": "F13",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/prototype.md",
+      "anchor": "## Deliverable"
+    },
+    {
+      "id": "F14",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "### Department intake gate v2 (silent checklist, one-question cap)"
+    },
+    {
+      "id": "F15",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Pillar 4: Onboarding UX & Adoption Flow (`onboarding-ux`)"
+    },
+    {
+      "id": "F16",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 10 Usability Heuristics Audit"
+    },
+    {
+      "id": "F18",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "G01",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ui.md",
+      "anchor": "## Mode-specific checks"
+    },
+    {
+      "id": "G02",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 8. Imagery relevance model"
+    },
+    {
+      "id": "G03",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 6. Elevation, radius, effects, motion basics"
+    },
+    {
+      "id": "G04",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 8. Imagery relevance model"
+    },
+    {
+      "id": "G05",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/wireframe.md",
+      "anchor": "## Mode-specific checks"
+    },
+    {
+      "id": "G06",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ui.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "G07",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 4. Spacing, grid, alignment, proximity, whitespace"
+    },
+    {
+      "id": "G08",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ui.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "G09",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ui.md",
+      "anchor": "## Mode-specific checks"
+    },
+    {
+      "id": "G10",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ui.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "G11",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 8. Imagery relevance model"
+    },
+    {
+      "id": "G12",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/wireframe.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "G13",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/wireframe.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "G14",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 9. Styleguide and template checklist"
+    },
+    {
+      "id": "G15",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ui.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "G17",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/wireframe.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "G18",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ui.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "G19",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 2. Colour"
+    },
+    {
+      "id": "G21",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/audit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "G23",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "### Design authority and thesis gate"
+    },
+    {
+      "id": "G24",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ui.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "G25",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "## Modes"
+    },
+    {
+      "id": "H01",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 3. The Fogg Behavior Model ($B = \\text{MAP}$)"
+    },
+    {
+      "id": "H02",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 2. Usability Testing & Research Protocols"
+    },
+    {
+      "id": "H03",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "H04",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Practice and portfolio sub-workflow"
+    },
+    {
+      "id": "H05",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 10 Usability Heuristics Audit"
+    },
+    {
+      "id": "H06",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "H07",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research protocol essentials"
+    },
+    {
+      "id": "H08",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Pillar 3: Cognitive Persona Walkthroughs & Conversion Auditing"
+    },
+    {
+      "id": "H09",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research protocol essentials"
+    },
+    {
+      "id": "H10",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "H11",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "H12",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "H13",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 10 Usability Heuristics Audit"
+    },
+    {
+      "id": "H19",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "## Modes"
+    },
+    {
+      "id": "H20",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "H22",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Practice and portfolio sub-workflow"
+    },
+    {
+      "id": "H24",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research protocol essentials"
+    },
+    {
+      "id": "I01",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Pillar 4: Onboarding UX & Adoption Flow (`onboarding-ux`)"
+    },
+    {
+      "id": "I02",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Pillar 1: UX Architecture & Systems Foundations (ArchitectUX)"
+    },
+    {
+      "id": "I04",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "I05",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 10 Usability Heuristics Audit"
+    },
+    {
+      "id": "I06",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/prototype.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "J01",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 5. Layout, composition, scanning, hierarchy"
+    },
+    {
+      "id": "J02",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 2. Colour"
+    },
+    {
+      "id": "J03",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "K01",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Pillar 2: UX Research & Usability Engineering (UX Researcher)"
+    },
+    {
+      "id": "K02",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 2. Usability Testing & Research Protocols"
+    },
+    {
+      "id": "K03",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 3. The Fogg Behavior Model ($B = \\text{MAP}$)"
+    },
+    {
+      "id": "K04",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research method matrix"
+    },
+    {
+      "id": "K05",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research method matrix"
+    },
+    {
+      "id": "K06",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 5-Second Test"
+    },
+    {
+      "id": "K07",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 10 Usability Heuristics Audit"
+    },
+    {
+      "id": "K08",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 5-Second Test"
+    },
+    {
+      "id": "K10",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "K11",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/uikit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "K12",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Deliverable"
+    },
+    {
+      "id": "K13",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 10 Usability Heuristics Audit"
+    },
+    {
+      "id": "K14",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 10 Usability Heuristics Audit"
+    },
+    {
+      "id": "K15",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 10 Usability Heuristics Audit"
+    },
+    {
+      "id": "K16",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 10 Usability Heuristics Audit"
+    },
+    {
+      "id": "K17",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 10 Usability Heuristics Audit"
+    },
+    {
+      "id": "K23",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research protocol essentials"
+    },
+    {
+      "id": "K24",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 10 Usability Heuristics Audit"
+    },
+    {
+      "id": "K25",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "K26",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Intake"
+    },
+    {
+      "id": "T001",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Procedure"
+    },
+    {
+      "id": "T004",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "T006",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Practice and portfolio sub-workflow"
+    },
+    {
+      "id": "T007",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research protocol essentials"
+    },
+    {
+      "id": "T008",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research protocol essentials"
+    },
+    {
+      "id": "T010",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Practice and portfolio sub-workflow"
+    },
+    {
+      "id": "T012",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 5. Feedback, toasts, errors, alerts, and dialogs"
+    },
+    {
+      "id": "T015",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "T017",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research protocol essentials"
+    },
+    {
+      "id": "T018",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research protocol essentials"
+    },
+    {
+      "id": "T020",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "T021",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research protocol essentials"
+    },
+    {
+      "id": "T025",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 4. Spacing, grid, alignment, proximity, whitespace"
+    },
+    {
+      "id": "T031",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research protocol essentials"
+    },
+    {
+      "id": "T032",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research protocol essentials"
+    },
+    {
+      "id": "T033",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Practice and portfolio sub-workflow"
+    },
+    {
+      "id": "T034",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "T035",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ui.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "T036",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 2. Colour"
+    },
+    {
+      "id": "T037",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 5. Layout, composition, scanning, hierarchy"
+    },
+    {
+      "id": "T038",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 6. Mobile, touch, overlays, and scrolling"
+    },
+    {
+      "id": "T042",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 4. Spacing, grid, alignment, proximity, whitespace"
+    },
+    {
+      "id": "T043",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 10 Usability Heuristics Audit"
+    },
+    {
+      "id": "T047",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 5. Layout, composition, scanning, hierarchy"
+    },
+    {
+      "id": "T048",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 1. States and feedback contract"
+    },
+    {
+      "id": "T049",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 6. Mobile, touch, overlays, and scrolling"
+    },
+    {
+      "id": "T050",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 5. Feedback, toasts, errors, alerts, and dialogs"
+    },
+    {
+      "id": "T051",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "T052",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "T053",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+      "anchor": "## 4. Negative tests and role separation"
+    },
+    {
+      "id": "T055",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 7. Copy-first and typographic framing"
+    },
+    {
+      "id": "T056",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "T058",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "## Modes"
+    },
+    {
+      "id": "T059",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research protocol essentials"
+    },
+    {
+      "id": "T060",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "T063",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 7. Icons, affordances, drag, and help"
+    },
+    {
+      "id": "T064",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Pillar 4: Onboarding UX & Adoption Flow (`onboarding-ux`)"
+    },
+    {
+      "id": "T065",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 5. Layout, composition, scanning, hierarchy"
+    },
+    {
+      "id": "T066",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 1. States and feedback contract"
+    },
+    {
+      "id": "T067",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 6. Mobile, touch, overlays, and scrolling"
+    },
+    {
+      "id": "T071",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 6. Mobile, touch, overlays, and scrolling"
+    },
+    {
+      "id": "T072",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 6. Mobile, touch, overlays, and scrolling"
+    },
+    {
+      "id": "T074",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 1. States and feedback contract"
+    },
+    {
+      "id": "T079",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research protocol essentials"
+    },
+    {
+      "id": "T094",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "T095",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Practice and portfolio sub-workflow"
+    },
+    {
+      "id": "U001",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "## Modes"
+    },
+    {
+      "id": "U002",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "## Modes"
+    },
+    {
+      "id": "U003",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "U005",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "### Design authority and thesis gate"
+    },
+    {
+      "id": "U006",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 7. Copy-first and typographic framing"
+    },
+    {
+      "id": "U007",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "U008",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "U009",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "U010",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 5. Layout, composition, scanning, hierarchy"
+    },
+    {
+      "id": "U011",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 4. Spacing, grid, alignment, proximity, whitespace"
+    },
+    {
+      "id": "U012",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "U013",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 1. States and feedback contract"
+    },
+    {
+      "id": "U014",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U015",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "U018",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U019",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U020",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U022",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Pillar 4: Onboarding UX & Adoption Flow (`onboarding-ux`)"
+    },
+    {
+      "id": "U023",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U024",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U026",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U027",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 6. Mobile, touch, overlays, and scrolling"
+    },
+    {
+      "id": "U028",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 2. The LIFT Model Conversion Audit"
+    },
+    {
+      "id": "U029",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U030",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "## Modes"
+    },
+    {
+      "id": "U031",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 5. Layout, composition, scanning, hierarchy"
+    },
+    {
+      "id": "U032",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "## Modes"
+    },
+    {
+      "id": "U033",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 1. States and feedback contract"
+    },
+    {
+      "id": "U034",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 1. States and feedback contract"
+    },
+    {
+      "id": "U035",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "U037",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "## Modes"
+    },
+    {
+      "id": "U039",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "### Strategy research protocol"
+    },
+    {
+      "id": "U040",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "### Strategy research protocol"
+    },
+    {
+      "id": "U041",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Intake"
+    },
+    {
+      "id": "U042",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "### Defaults (client tokens override whenever they exist)"
+    },
+    {
+      "id": "U043",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "### Department intake gate v2 (silent checklist, one-question cap)"
+    },
+    {
+      "id": "U045",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "U047",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U048",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Pillar 4: Onboarding UX & Adoption Flow (`onboarding-ux`)"
+    },
+    {
+      "id": "U049",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U050",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 4. Spacing, grid, alignment, proximity, whitespace"
+    },
+    {
+      "id": "U052",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "### Design authority and thesis gate"
+    },
+    {
+      "id": "U053",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+      "anchor": "## 1. Status vocabulary and honest claims"
+    },
+    {
+      "id": "U054",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research protocol essentials"
+    },
+    {
+      "id": "U055",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "### Strategy research protocol"
+    },
+    {
+      "id": "U056",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U057",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U059",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "### Strategy research protocol"
+    },
+    {
+      "id": "U060",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "### Strategy research protocol"
+    },
+    {
+      "id": "U061",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. The 10 Usability Heuristics Audit"
+    },
+    {
+      "id": "U062",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Practice and portfolio sub-workflow"
+    },
+    {
+      "id": "U063",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research protocol essentials"
+    },
+    {
+      "id": "U064",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Research protocol essentials"
+    },
+    {
+      "id": "U066",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 3. Navigation, IA, and wayfinding"
+    },
+    {
+      "id": "U067",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "### 1. Information Architecture & Navigation Rules"
+    },
+    {
+      "id": "U068",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/wireframe.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U069",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 3. Navigation, IA, and wayfinding"
+    },
+    {
+      "id": "U070",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U071",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Practice and portfolio sub-workflow"
+    },
+    {
+      "id": "U072",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/wireframe.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U073",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/wireframe.md",
+      "anchor": "## Deliverable"
+    },
+    {
+      "id": "U074",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "U075",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 3. Typography"
+    },
+    {
+      "id": "U076",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 6. Mobile, touch, overlays, and scrolling"
+    },
+    {
+      "id": "U077",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 1. States and feedback contract"
+    },
+    {
+      "id": "U078",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/story.md",
+      "anchor": "## 4. Information Design & Data Storytelling"
+    },
+    {
+      "id": "U079",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/visual-foundations.md",
+      "anchor": "## 1. Principles and anti-dogmatism"
+    },
+    {
+      "id": "U080",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U082",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 1. States and feedback contract"
+    },
+    {
+      "id": "U083",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U084",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U085",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/uikit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U086",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/uikit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U087",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U089",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "U090",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 5. Feedback, toasts, errors, alerts, and dialogs"
+    },
+    {
+      "id": "U091",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "U092",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 2. Buttons, actions, forms, and selection"
+    },
+    {
+      "id": "U093",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/interface-patterns.md",
+      "anchor": "## 1. States and feedback contract"
+    },
+    {
+      "id": "U094",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/prototype.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U095",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+      "anchor": "## 1. Status vocabulary and honest claims"
+    },
+    {
+      "id": "U096",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/audit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U097",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+      "anchor": "## 4. Negative tests and role separation"
+    },
+    {
+      "id": "U098",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/audit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "U099",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/ux.md",
+      "anchor": "## Practice and portfolio sub-workflow"
+    },
+    {
+      "id": "N01",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "### Department intake gate v2 (silent checklist, one-question cap)"
+    },
+    {
+      "id": "N02",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/SKILL.md",
+      "anchor": "## Modes"
+    },
+    {
+      "id": "N03",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/scope.md",
+      "anchor": "## Layer 2 \u2014 System (tokens)"
+    },
+    {
+      "id": "N04",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/scope.md",
+      "anchor": "### Step 3.1 \u2014 Identify the scope"
+    },
+    {
+      "id": "N05",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+      "anchor": "## 2. Baseline and evidence receipts"
+    },
+    {
+      "id": "N06",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/scope.md",
+      "anchor": "## Layer 2 \u2014 System (tokens)"
+    },
+    {
+      "id": "N07",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/uikit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "N08",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/uikit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "N09",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/uikit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "N10",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+      "anchor": "## 5. Before/after diffs and handoff gates"
+    },
+    {
+      "id": "N11",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+      "anchor": "## 1. Status vocabulary and honest claims"
+    },
+    {
+      "id": "N12",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/uikit.md",
+      "anchor": "## Mode-specific checks"
+    },
+    {
+      "id": "N13",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+      "anchor": "## 2. Baseline and evidence receipts"
+    },
+    {
+      "id": "N14",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+      "anchor": "## 2. Baseline and evidence receipts"
+    },
+    {
+      "id": "N15",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/scope.md",
+      "anchor": "## 8. Read-only token mapping report"
+    },
+    {
+      "id": "N16",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/scope.md",
+      "anchor": "### Step 3.1 \u2014 Identify the scope"
+    },
+    {
+      "id": "N17",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/scope.md",
+      "anchor": "## Art Direction Patterns \u2014 QA pass before finalizing"
+    },
+    {
+      "id": "N18",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/scope.md",
+      "anchor": "## 8. Read-only token mapping report"
+    },
+    {
+      "id": "N19",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/scope.md",
+      "anchor": "## 8. Read-only token mapping report"
+    },
+    {
+      "id": "N20",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/scope.md",
+      "anchor": "### Step 3.1 \u2014 Identify the scope"
+    },
+    {
+      "id": "N21",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/uikit.md",
+      "anchor": "## Mode-specific checks"
+    },
+    {
+      "id": "N22",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+      "anchor": "## 2. Baseline and evidence receipts"
+    },
+    {
+      "id": "N23",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+      "anchor": "## 1. Status vocabulary and honest claims"
+    },
+    {
+      "id": "N24",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+      "anchor": "## 4. Negative tests and role separation"
+    },
+    {
+      "id": "N25",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/uikit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "N26",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/audit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "N27",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/audit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "N28",
+      "priority": "P0",
+      "file": "skills/agency-delivery/muse-design/references/audit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "N29",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/audit.md",
+      "anchor": "## Critical rules"
+    },
+    {
+      "id": "N30",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/logo.md",
+      "anchor": "## Mode-specific checks"
+    },
+    {
+      "id": "N31",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/branding.md",
+      "anchor": "## Mode-specific checks"
+    },
+    {
+      "id": "N32",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/story.md",
+      "anchor": "## 3. Video Storyboarding & Motion Design Direction"
+    },
+    {
+      "id": "N33",
+      "priority": "P1",
+      "file": "skills/agency-delivery/muse-design/references/uikit.md",
+      "anchor": "## Critical rules"
+    }
+  ]
+}

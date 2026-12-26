@@ -2,14 +2,30 @@
 
 Playbook for decision-ready pitch decks, client proposals, product demos, case studies, and QBRs, with deck arcs and visual layouts presented as starting heuristics that evidence can override.
 
+## Critical rules
+
+- Start from the decision requested, decider, deadline, and one ask; arcs/layouts/lengths are heuristic defaults overridden by audience and evidence.
+- Every factual claim needs a receipt; never invent metrics, quotes, or proof; mark unverified `ASSUMED`.
+- One idea per slide, scannable in 3 seconds; WCAG 2.2 AA contrast measured, alt text/reading order, reduced-motion alternative.
+- Fixed-ratio decks mark page-viewport matrix/CWV `N/A` with reason; web-rendered decks follow the 2027 responsive/accessibility standard.
+- Evidence labels and `PASS / FAIL / NOT RUN / N/A` are mandatory; no unverified claim of accessibility.
+
 ---
 
-## 1. When to Use
+## Intake
 - Building investor pitch decks (Seed, Series A), sales presentations, keynote slide decks, product demos, quarterly business reviews (QBRs), and conference presentations.
 - Enriching `design:story` with executive presentation design patterns.
 - **Applicability:** decks are fixed-ratio presentation artifacts, so the page-viewport matrix and web Core Web Vitals are `N/A` with a reason (record the deck aspect/export size). Apply WCAG 2.2 AA contrast, legible type, alt text/reading order, and reduced-motion rules; if slides are delivered as a web-rendered/interactive deck, apply the relevant 2027 responsive/accessibility rules and required views.
 
 ---
+
+## Deliverable
+
+Decision-first deck outline or export (fixed ratio, one takeaway per slide), with evidence receipts on factual claims, an applicable objection/decision log, and `PASS / FAIL / NOT RUN / N/A` check table; non-web matrix/CWV marked `N/A` with reason.
+
+## Procedure
+
+Run the mechanics, structures, blueprint, layouts, and delivery heuristics below in order, keeping decision, audience, and evidence above heuristic defaults.
 
 ## 2. Decision-First Deck Mechanics
 1. **Decision requested**: state the one decision in a sentence, with the decider, owner, and deadline on the opening slide or in the cover note.
@@ -82,12 +98,26 @@ Use these as defaults when they make the argument clearer; replace them when aud
 
 ---
 
-## 6. Slide Delivery Default Heuristics
+## 6. Slide Delivery Default Heuristics (supporting detail)
 Treat these as defaults; override when audience evidence or decision context calls for it.
 1. **One Idea Per Slide**: If a slide needs more than one major takeaway, split it into two slides.
 2. **Scannable in 3 Seconds**: The title should state the conclusion, not the topic (e.g. *"Revenue grew 4.2x QoQ across EMEA"* instead of *"Regional Revenue Overview"*).
 3. **Typography Contrast**: Default heuristic minimums of 24pt for body text and 44pt for headings; override with evidence, but never use unreadable faint gray text on projectors. Measure text/background pairs to WCAG 2.2 AA (4.5:1 body, 3:1 large) and never rely on colour alone.
 4. **Accessible Delivery**: use real slide titles/reading order, alt text for charts/images, captions where media is embedded, and a reduced-motion/static alternative for animated builds. Record `PASS / FAIL / NOT RUN / N/A` with evidence labels; non-web matrix/CWV checks stay `N/A` with reason.
+
+## Mode-specific checks
+
+- One decision/takeaway named on the opening slide/cover note; one ask with options and cost of inaction.
+- Every factual claim carries a receipt; unverified claims `ASSUMED`, unrun checks `NOT RUN`; no invented statistics/quotes.
+- Defend the design with audience-aware storytelling; frame the ask for stakeholders (decider, objection owner, decision log).
+- WCAG 2.2 AA contrast measured; one idea per slide; readable type; alt text/reading order; reduced-motion static alternative when animated.
+- Fixed-ratio/export artifact marks page-viewport matrix and web CWV `N/A` with reason; web-rendered deck applies the 2027 standard.
+
+## Routing
+
+- Narrative arc/storyboard or campaign video -> `story`; live dashboard metrics -> `muse-analytics:dashboards`.
+- Decks as marketing landing page/web page -> `ui`; copy-only rewrite -> `muse-content`.
+- Do not use a deck to fabricate proof; route missing evidence back to the owning team.
 
 ## Support refs
 

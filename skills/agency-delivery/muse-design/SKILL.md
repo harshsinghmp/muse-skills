@@ -1,6 +1,6 @@
 ---
 name: muse-design
-aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "branding", "wireframe", "logo-design", "brandkit", "banner-creator", "stitch-design-taste", "starwind-ui", "uikit", "visual-storyteller", "storyboarding", "canvas", "canvas-relay", "extract-design", "design-tokens", "layout-tree", "design"]
+aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "branding", "wireframe", "logo-design", "brandkit", "banner-creator", "uikit", "visual-storyteller", "storyboarding", "canvas", "canvas-relay", "extract-design", "design-tokens", "layout-tree", "design"]
 description: "Full website design department: evidence-guided visual and product design from a brief, idea, or reference — UI design, UX flows, in-product UX writing, dense dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, dynamic visual canvas previews, and interactive 3D web scenes — routed through eighteen modes, with decision adoption, design authority precedence, validated-thesis gates, project taste controls, and persistent design-contract validation. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, create a wireframe or mockup, design a logo or brand identity, build social media templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, stream live component canvas previews, integrate interactive 3D assets, or extract a design system from a screenshot, URL, or design file. Not for refactoring existing UI (refactor-ui) or animation (animate)."
 argument-hint: "[ui|ux|wireframe|logo|branding|socials|graphics|prototype|uikit|story|canvas|3d|audit|brand-immersion|slides|scope|ux-writing|dashboard]"
 user-invocable: true
@@ -12,17 +12,17 @@ category: agency-delivery
 metadata:
   category: agency-delivery
   priority: 23
-  aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "branding", "wireframe", "logo-design", "brandkit", "banner-creator", "stitch-design-taste", "starwind-ui", "uikit", "visual-storyteller", "storyboarding", "3d-design", "canvas", "canvas-relay", "extract-design", "design-tokens", "layout-tree", "design"]
+  aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "branding", "wireframe", "logo-design", "brandkit", "banner-creator", "uikit", "visual-storyteller", "storyboarding", "3d-design", "canvas", "canvas-relay", "extract-design", "design-tokens", "layout-tree", "design"]
   suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
   hermes:
-    tags: ["design", "ui", "ux", "wireframe", "logo", "branding", "brand-identity", "social-media-design", "graphics", "visual-design", "design-tokens", "typography", "color", "layout", "starwind-ui", "brandkit", "banner-creator", "stitch-design-taste", "uikit", "visual-storytelling", "storyboard", "narrative-arc", "data-storytelling", "3d", "interactive-3d", "webgl", "brand-immersion", "favicon", "canvas", "canvas-relay", "ux-writing", "dashboard"]
+    tags: ["design", "ui", "ux", "wireframe", "logo", "branding", "brand-identity", "social-media-design", "graphics", "visual-design", "design-tokens", "typography", "color", "layout", "brandkit", "banner-creator", "uikit", "visual-storytelling", "storyboard", "narrative-arc", "data-storytelling", "3d", "interactive-3d", "webgl", "brand-immersion", "favicon", "canvas", "canvas-relay", "ux-writing", "dashboard"]
     related_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
     suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"]
   openclaw:
     category: agency-delivery
     suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
-    primary_triggers: ["design a website", "design a landing page", "create a wireframe", "design a logo", "build a brand identity", "social media templates", "design our dashboard", "write UX copy", "error messages", "graphic design", "starwind-ui", "ui kit", "stitch-design-taste", "brandkit", "banner creator", "visual storytelling", "storyboard", "3d scene", "interactive 3d", "brand immersion", "adaptive favicon", "brand assets audit", "design canvas", "canvas relay", "live component preview"]
+    primary_triggers: ["design a website", "design a landing page", "create a wireframe", "design a logo", "build a brand identity", "social media templates", "design our dashboard", "write UX copy", "error messages", "graphic design", "ui kit", "brandkit", "banner creator", "visual storytelling", "storyboard", "3d scene", "interactive 3d", "brand immersion", "adaptive favicon", "brand assets audit", "design canvas", "canvas relay", "live component preview"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
@@ -51,7 +51,7 @@ only the matched reference:
 | **socials** | "social templates", "post designs", "profile kit" | Social template system: profiles, post formats, grid consistency | [references/socials.md](references/socials.md) |
 | **graphics** | "banner", "OG image", "hero art", "flyer", "banner-creator" | One-off graphic assets: banners, OG/social share, print-adjacent | [references/graphics.md](references/graphics.md) |
 | **prototype** | "prototype this flow", "clickable mock", "test the riskiest screen first" | Riskiest-visual-unknown-first clickable mock → fast test → locked/iterate/kill verdict | [references/prototype.md](references/prototype.md) |
-| **uikit** | "uikit", "ui kit", "component library", "starwind-ui", "stitch-design-taste", "design system components", "primitives" | Component libraries, headless primitives, reusable component kits, tokens-to-components | [references/uikit.md](references/uikit.md) |
+| **uikit** | "uikit", "ui kit", "component library", "design system components", "primitives" | Component libraries, headless primitives, reusable component kits, tokens-to-components | [references/uikit.md](references/uikit.md) |
 | **story** | "visual storytelling", "visual narrative", "storyboard", "data storytelling", "infographic narrative", "emotional journey" | Visual narrative design: story arcs (setup → conflict → resolution), video storyboards, infographics/data storytelling, emotional journeys, cross-platform visual adaptations | [references/story.md](references/story.md) |
 | **canvas** | "design canvas", "canvas relay", "live component preview", "component preview pipe", "oklch visualizer", "mermaid export", "visual sandbox" | Dynamic visual artifact streaming, live component preview pipe (1440×900 desktop reference / 390 mobile / optional 1024 tablet; 1280 compact test), OKLCH palette contrast visualizer, and interactive Mermaid graph exporter | [references/canvas.md](references/canvas.md) |
 | **3d** | "3d scene", "interactive 3d", "webgl", "3d asset optimization" | Interactive 3D web scenes, real-time embeds, render setups, and glTF optimization with web-performance fallbacks | [references/3d.md](references/3d.md) |

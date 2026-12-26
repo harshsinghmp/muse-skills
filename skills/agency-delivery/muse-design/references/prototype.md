@@ -2,6 +2,12 @@
 
 Disposable by design. Answers one visual question ("does this flow read?") before hi-fi investment. Mock never becomes production markup.
 
+## Critical rules
+
+- Test exactly one riskiest visual unknown; the mock stays disposable, time-boxed, and never production markup.
+- Real copy on the tested path; fake data is flagged; simulation is never real-device evidence (`PASS / FAIL / NOT RUN / N/A`).
+- Build only on approved structure/direction; do not invent tokens or visual system inside a prototype.
+
 ## Intake
 
 - The single riskiest visual unknown, stated as one user question (e.g. "can first-time buyers find checkout in this layout?")
@@ -26,7 +32,7 @@ Clickable mock of the tested path only (real copy, fake data; motion only if the
    - **Kill** → capture learnings, log whether any follow-up is funded, delete the mock.
 5. Disposable rules (every run): `prototype-` naming for all mock files, time-boxed in hours, learnings captured before delete, mock never merges to production.
 
-## Quality gate
+## Mode-specific checks
 
 - [ ] Exactly one user/test question stated (separate from the decider question); riskiest visual unknown tested first.
 - [ ] Real copy on the tested path; fake data flagged, never presented as real.
@@ -53,7 +59,3 @@ Load only the linked sections:
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts, §3 Read-only boundaries
 - `decision-adoption.md` §1 Decision and stakeholder map, §4 Objection and evidence pack, §6 Adoption and follow-through
 - `templates/state-matrix.md` for tested states and widths; `templates/decision-brief.md` when the test unlocks a funded decision; `templates/handoff-packet.md` for learnings and next-mode handoff; `templates/responsive-qa-checklist.md` for browser evidence
-
-## Sources
-
-pocock prototype-UI branch (to-spec/prototype/incremental program: disposable mock before build); hallmark study-verb/direction-lock patterns (enrich, not duplicate); deepen (design-quality bar for the locked direction); design (token-extraction DNA — referenced, never duplicated here). When a cited source conflicts with a default above, the source wins — record the override and why.

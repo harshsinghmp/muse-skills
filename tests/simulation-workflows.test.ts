@@ -1135,28 +1135,26 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(cfRef).toContain("wrangler dev --remote");
     });
 
-    test("design: uikit mode consolidates starwind-ui, stitch-design-taste, headless primitives, and CVA", () => {
+    test("design: uikit mode covers headless primitives, typed variants, and token-bound component kits", () => {
       const designSkill = fs.readFileSync(
         path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "SKILL.md"),
         "utf8",
       );
       expect(designSkill).toContain("| **uikit** |");
-      expect(designSkill).toContain("starwind-ui");
-      expect(designSkill).toContain("stitch-design-taste");
       expect(designSkill).toContain("references/uikit.md");
 
       const uikitRef = fs.readFileSync(
         path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "references", "uikit.md"),
         "utf8",
       );
-      expect(uikitRef).toContain("stitch-design-taste");
-      expect(uikitRef).toContain("Starwind UI");
-      expect(uikitRef).toContain("Class Variance Authority / CVA");
+      expect(uikitRef).toContain("headless");
+      expect(uikitRef).toContain("Typed Variant Architecture");
       expect(uikitRef).toContain("44×44px");
       expect(uikitRef).toContain("focus-visible");
+      expect(uikitRef).toContain("design-contract.ts validate");
     });
 
-    test("design: 3d mode covers Spline, Three.js/R3F, Blender asset optimization, and polygon budgets", () => {
+    test("design: 3d mode covers interactive scene pipelines, asset optimization, and polygon budgets", () => {
       const designSkill = fs.readFileSync(
         path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "SKILL.md"),
         "utf8",
@@ -1168,12 +1166,13 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
         path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "references", "3d.md"),
         "utf8",
       );
-      expect(ref).toContain("Spline");
-      expect(ref).toContain("Three.js / React Three Fiber");
-      expect(ref).toContain("Asset Optimization & Compression Protocol (Blender → Web)");
+      expect(ref).toContain("Hosted scene embed");
+      expect(ref).toContain("Code-first real-time scene");
+      expect(ref).toContain("Asset Optimization & Compression Protocol");
       expect(ref).toContain("Polygon Budget");
       expect(ref).toContain("Draco Geometry Compression");
-      expect(ref).toContain("React Three Fiber (R3F) Clean Implementation Pattern");
+      expect(ref).toContain("Clean Implementation Pattern");
+      expect(ref).toContain("Graceful WebGL Failure");
     });
 
     test("growth: launch mode incorporates Product Hunt launch playbook", () => {
@@ -1325,7 +1324,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
       // Pillar 2: UX Research & Usability
       expect(uxRef).toContain("Pillar 2: UX Research & Usability Engineering (UX Researcher)");
-      expect(uxRef).toContain("The 10 Nielsen-Norman Usability Heuristics Audit");
+      expect(uxRef).toContain("The 10 Usability Heuristics Audit");
       expect(uxRef).toContain("System Usability Scale (SUS");
 
       // Pillar 3: Persona Walkthrough & Psychological Auditing

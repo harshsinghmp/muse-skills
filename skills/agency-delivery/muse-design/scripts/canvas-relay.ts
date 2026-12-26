@@ -111,7 +111,7 @@ export function generateComponentPreview(input: PreviewInput): PreviewBundle {
   };
 
   const width = viewportWidths[viewport];
-  const cspPolicy = `default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'nonce-${scriptNonce}' https://cdn.jsdelivr.net; img-src 'self' data: https:;`;
+  const cspPolicy = `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${scriptNonce}'; img-src 'self' data:;`;
 
   const containerStyle =
     width > 0
@@ -125,7 +125,6 @@ export function generateComponentPreview(input: PreviewInput): PreviewBundle {
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="${cspPolicy}">
   <title>Canvas Preview: ${previewId}</title>
-  ${input.includeTailwind !== false ? '<script src="https://cdn.jsdelivr.net/npm/@unocss/runtime"></script>' : ""}
   <style>
     :root {
       /* Fluid typography: zero static px, clamp-scaled across viewports */
@@ -358,8 +357,7 @@ export function validateAndExportMermaidGraph(mermaidSource: string): MermaidExp
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Mermaid Canvas Export</title>
-  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-  <script nonce="${scriptNonce}">mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+  <script nonce="${scriptNonce}">if (typeof mermaid !== "undefined") { mermaid.initialize({ startOnLoad: true, theme: 'neutral' }); }</script>
   <style>
     *, *::before, *::after {
       box-sizing: border-box;

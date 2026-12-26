@@ -2058,7 +2058,7 @@
   },
   "muse-design": {
     "3d": {
-      "heading": "3d — Interactive 3D Web Scenes, Spline & Asset Optimization",
+      "heading": "3d — Interactive 3D Web Scenes and Asset Optimization",
       "anchors": [
         "> Operating Principle: 3D on the web should elevate spatial storytelling and product…",
         "Keep assets strictly optimized (<2MB target), leverage progressive loading with fallback…",
@@ -2074,16 +2074,16 @@
     "audit": {
       "heading": "audit — Strict 2027 design critic: evidence probes, weighted verdict, severity-routed fixes.",
       "anchors": [
-        "When to Use",
-        "Design QA / pre-handoff audit: score a page, screen, component, or flow",
-        "against the 2027 visual, responsive, accessibility, performance, interaction,",
-        "and QA standard before handoff.",
-        "Design-system adherence: verify an implementation actually uses the",
-        "declared tokens/scales and that design and code agree state by state.",
-        "Accessibility/responsive check: probe keyboard, focus, contrast, zoom,",
-        "targets, reflow, viewport matrix, media, and CWV evidence."
+        "Critical rules",
+        "Read-only: writes are blocked; never edit source, tokens, or baseline.",
+        "A vague \"fix our design system\" ask starts read-only audit or one clarifying question;…",
+        "Probe the 2027 standard: required QA views 1440/390/320/768/1280/1920, WCAG 2.2 AA, 200%…",
+        "Cite measured/rule evidence; mark unrun checks NOT RUN / Not tested / Blocked; never claim…",
+        "Use all six finding fields; drop taste-only items with a reason; any Critical…",
+        "Covers pre-handoff design QA, design-system adherence, and accessibility/responsive…",
+        "Intake"
       ],
-      "text": "- **Design QA / pre-handoff audit**: score a page, screen, component, or flow against the 2027 visual, responsive, accessibility, performance, interaction, and QA standard before handoff. - **Design-system adherence**: verify an implementation actually uses the declared tokens/scales and that design and code agree state by state. - **Accessibility/responsive check**: probe keyboard, focus, contrast, zoom, targets, re"
+      "text": "- Read-only: writes are blocked; never edit source, tokens, or baseline. A vague \"fix our design system\" ask starts read-only audit or one clarifying question; never auto-start migration, branch, or commit. - Probe the 2027 standard: required QA views 1440/390/320/768/1280/1920, WCAG 2.2 AA, 200% zoom, 320 reflow, targets ≥24×24 CSS px (~44–48 preferred), p75 LCP ≤2.5s / INP ≤200ms / CLS ≤0.1. - Cite measured/rule ev"
     },
     "brand-immersion": {
       "heading": "Brand Immersion & Adaptive Asset Standard",
@@ -2122,8 +2122,8 @@
         "The canvas mode bridges generative AI coding and visual design fidelity.",
         "It streams live UI components, interactive OKLCH design token palettes, and Mermaid…",
         "It enforces the 2027 web standard: 1440×900 desktop reference, 390 mobile, 320 reflow,…",
-        "The 4 Core Invariants (CNV-001 – CNV-004)",
-        "Asset[\"Design Component / OKLCH Tokens / Mermaid MMD\"] --> Relay[\"canvas-relay CLI…"
+        "Critical rules",
+        "Preview simulation is not real-device QA; required QA views are…"
       ],
       "text": "> **Operating Role**: Jasper (Creative Technologist & Growth Mastermind) & Sol (Product Architect) > **Direct Triggers**: \"design canvas\", \"canvas relay\", \"live component preview\", \"component preview pipe\", \"oklch visualizer\", \"mermaid export\", \"visual sandbox\", \"token-gated canvas\", \"stream visual artifact\" > **Core Directives**: CNV-001 through CNV-004 The `canvas` mode bridges generative AI coding and visual desig"
     },
@@ -2144,7 +2144,7 @@
     "graphics": {
       "heading": "graphics — Graphic assets: web banners, OG/share images, hero art, print-adjacent collateral.",
       "anchors": [
-        "Applicability",
+        "Critical rules",
         "Fixed-dimension graphics/export assets are non-web artifacts: mark page-viewport matrix…",
         "If a graphic is a responsive web component/embed (hero art, OG preview page), apply the…",
         "Use PASS / FAIL / NOT RUN / N/A plus evidence labels.",
@@ -2158,7 +2158,7 @@
     "logo": {
       "heading": "logo — Logo design: brief → concept territories → refinement → variants and usage rules.",
       "anchors": [
-        "Applicability",
+        "Critical rules",
         "Logo/identity assets are non-web artifacts: mark the page-viewport matrix and web Core Web…",
         "When the mark is delivered as a responsive web asset (favicon/manifest/header logo), apply…",
         "Intake",
@@ -2175,13 +2175,13 @@
         "Disposable by design.",
         "Answers one visual question (\"does this flow read?\") before hi-fi investment.",
         "Mock never becomes production markup.",
-        "Intake",
-        "The single riskiest visual unknown, stated as one user question (e.g.",
-        "\"can first-time buyers find checkout in this layout?\")",
-        "Separate decider question: what must the decider approve or fund next, and what proof do…",
-        "Approved structure (wireframe) and direction inputs (tokens, brand doc, or style tile) —…"
+        "Critical rules",
+        "Test exactly one riskiest visual unknown; the mock stays disposable, time-boxed, and never…",
+        "Real copy on the tested path; fake data is flagged; simulation is never real-device…",
+        "Build only on approved structure/direction; do not invent tokens or visual system inside a…",
+        "Intake"
       ],
-      "text": "Disposable by design. Answers one visual question (\"does this flow read?\") before hi-fi investment. Mock never becomes production markup. - The single riskiest visual unknown, stated as one user question (e.g. \"can first-time buyers find checkout in this layout?\") - Separate decider question: what must the decider approve or fund next, and what proof do they need? - Approved structure (`wireframe`) and direction inpu"
+      "text": "Disposable by design. Answers one visual question (\"does this flow read?\") before hi-fi investment. Mock never becomes production markup. - Test exactly one riskiest visual unknown; the mock stays disposable, time-boxed, and never production markup. - Real copy on the tested path; fake data is flagged; simulation is never real-device evidence (`PASS / FAIL / NOT RUN / N/A`). - Build only on approved structure/directi"
     },
     "scope": {
       "heading": "scope — Design System Extraction, Token Mapping & Documentation",
@@ -2201,20 +2201,20 @@
       "heading": "design:slides — Presentation Decks, Slide Layouts & Narrative Pitch Structures",
       "anchors": [
         "Playbook for decision-ready pitch decks, client proposals, product demos, case studies,…",
-        "1. When to Use",
-        "Building investor pitch decks (Seed, Series A), sales presentations, keynote slide decks,…",
-        "Enriching design:story with executive presentation design patterns.",
-        "Applicability: decks are fixed-ratio presentation artifacts, so the page-viewport matrix…",
-        "Apply WCAG 2.2 AA contrast, legible type, alt text/reading order, and reduced-motion…",
-        "2. Decision-First Deck Mechanics",
-        "Decision requested: state the one decision in a sentence, with the decider, owner, and…"
+        "Critical rules",
+        "Start from the decision requested, decider, deadline, and one ask; arcs/layouts/lengths…",
+        "Every factual claim needs a receipt; never invent metrics, quotes, or proof; mark…",
+        "One idea per slide, scannable in 3 seconds; WCAG 2.2 AA contrast measured, alt…",
+        "Fixed-ratio decks mark page-viewport matrix/CWV N/A with reason; web-rendered decks follow…",
+        "Evidence labels and PASS / FAIL / NOT RUN / N/A are mandatory; no unverified claim of…",
+        "Intake"
       ],
-      "text": "Playbook for decision-ready pitch decks, client proposals, product demos, case studies, and QBRs, with deck arcs and visual layouts presented as starting heuristics that evidence can override. --- - Building investor pitch decks (Seed, Series A), sales presentations, keynote slide decks, product demos, quarterly business reviews (QBRs), and conference presentations. - Enriching `design:story` with executive presentat"
+      "text": "Playbook for decision-ready pitch decks, client proposals, product demos, case studies, and QBRs, with deck arcs and visual layouts presented as starting heuristics that evidence can override. - Start from the decision requested, decider, deadline, and one ask; arcs/layouts/lengths are heuristic defaults overridden by audience and evidence. - Every factual claim needs a receipt; never invent metrics, quotes, or proof"
     },
     "socials": {
       "heading": "socials — Social design system: profile kit, post templates per format, grid rhythm.",
       "anchors": [
-        "Applicability",
+        "Critical rules",
         "Fixed-dimension social assets are non-web artifacts: mark page-viewport matrix and web…",
         "If an asset is delivered as a responsive web embed/page, apply the 2027 web standard and…",
         "Intake",
@@ -2230,14 +2230,14 @@
       "anchors": [
         "> Executive Scope: Visual communication, narrative architecture, storyboarding, data…",
         "Translates brand strategy, complex data, and messaging into compelling visual narratives.",
-        "1. Visual Storytelling Philosophy & The 4 Pillars",
-        "Visual storytelling transforms abstract information or raw product features into an…",
-        "Narrative Arc: Every visual experience has a beginning (setup/context), middle…",
-        "Emotional Journey: Deliberately modulate cognitive load, tension, curiosity, delight, and…",
-        "Visual Metaphor & Symbolism: Anchor complex or intangible concepts (e.g.",
-        "security, speed, scale, autonomy) in intuitive physical or visual analogies."
+        "Critical rules",
+        "One-sentence story, first-3s hook, and one signature move govern every narrative piece;…",
+        "Script in beats on a shared clock; default ≤25s for short launch video (state reason if…",
+        "Use only licensed fonts/imagery/tools; never name third-party reference brands in outputs.",
+        "WCAG 2.2 AA contrast, meaningful alt text, color-blind-safe encoding, reduced-motion…",
+        "Record PASS / FAIL / NOT RUN / N/A with evidence labels; never pass a storyboard/mock as…"
       ],
-      "text": "> **Executive Scope**: Visual communication, narrative architecture, storyboarding, data storytelling, and emotional journey mapping across digital and physical touchpoints. Translates brand strategy, complex data, and messaging into compelling visual narratives. --- Visual storytelling transforms abstract information or raw product features into an emotionally resonant, visually structured journey. 1. **Narrative Ar"
+      "text": "> **Executive Scope**: Visual communication, narrative architecture, storyboarding, data storytelling, and emotional journey mapping across digital and physical touchpoints. Translates brand strategy, complex data, and messaging into compelling visual narratives. --- - One-sentence story, first-3s hook, and one signature move govern every narrative piece; cut anything that does not serve them. - Script in beats on a "
     },
     "ui": {
       "heading": "ui — Design interfaces: layout, hierarchy, tokens, states, and copy-first specs.",
@@ -2254,7 +2254,7 @@
       "text": "- Copy-first framing before visuals: draft the real H1, subhead, proof, CTA, and key labels before choosing type/colour/imagery. No lorem in final output. - Existing brand tokens/doc win over skill defaults. If project code exists, read its tokens, fonts, spacing, motion stance, and framework first; preserve what exists and state any introduction. - Design authority: one primary design system plus at most one seconda"
     },
     "uikit": {
-      "heading": "uikit — Component libraries, headless primitives, Starwind UI / Tailwind kits, and design taste stitching.",
+      "heading": "uikit — Component libraries, headless primitives, token-bound kits, and design taste direction.",
       "anchors": [
         "Critical rules",
         "Apply the 2027 web standard to every component kit: mobile-first, 1440×900",
@@ -2270,16 +2270,16 @@
     "ux": {
       "heading": "ux — UX architecture, research, cognitive walkthroughs, onboarding, and interaction flows",
       "anchors": [
+        "Critical rules",
         "Frame the problem from the user's viewpoint before proposing screens or fixes.",
         "Every persona, segment, and finding traces to evidence or is marked provisional; every…",
         "Choose just-enough research by the riskiest assumption; do not run methods for show.",
         "AI/variable surfaces name streaming, partial, refusal, retry, handoff, and uncertainty…",
         "Do not default to a tour; choose onboarding from task complexity and required knowledge.",
         "Read-only audits do not edit source; mark unrun checks NOT RUN using PASS / FAIL / NOT RUN…",
-        "One mode per invocation: deliver the UX flow/contract here; pair with ui/wireframe only…",
-        "Resolve one primary design system plus at most one secondary (primary wins conflicts;…"
+        "One mode per invocation: deliver the UX flow/contract here; pair with ui/wireframe only…"
       ],
-      "text": "**Critical rules** - Frame the problem from the user's viewpoint before proposing screens or fixes. - Every persona, segment, and finding traces to evidence or is marked `provisional`; every flow maps entry, success, error, empty, recovery, and exit; no happy-path-only work. - Choose just-enough research by the riskiest assumption; do not run methods for show. - AI/variable surfaces name streaming, partial, refusal, "
+      "text": "- Frame the problem from the user's viewpoint before proposing screens or fixes. - Every persona, segment, and finding traces to evidence or is marked `provisional`; every flow maps entry, success, error, empty, recovery, and exit; no happy-path-only work. - Choose just-enough research by the riskiest assumption; do not run methods for show. - AI/variable surfaces name streaming, partial, refusal, retry, handoff, and"
     },
     "ux-writing": {
       "heading": "ux-writing — In-product interface copy: labels, errors, empty states, onboarding, notifications.",

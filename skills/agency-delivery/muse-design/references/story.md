@@ -4,6 +4,44 @@
 
 ---
 
+## Critical rules
+
+- One-sentence story, first-3s hook, and one signature move govern every narrative piece; cut anything that does not serve them.
+- Script in beats on a shared clock; default ≤25s for short launch video (state reason if longer); audio loudness target measured, never judged only by ear.
+- Use only licensed fonts/imagery/tools; never name third-party reference brands in outputs.
+- WCAG 2.2 AA contrast, meaningful alt text, color-blind-safe encoding, reduced-motion alternative; mark page matrix/CWV `N/A` with reason for non-web outputs.
+- Record `PASS / FAIL / NOT RUN / N/A` with evidence labels; never pass a storyboard/mock as browser or audio QA.
+
+## Intake
+
+- Objective/audience/channel/duration, core message, brand/tokens, approved references or direction, available media/script/audio assets, and legal/licensing constraints; ask at most one blocking question.
+
+## Deliverable
+
+Narrative brief; one-sentence story + hook + signature move; scripted beats on a shared clock; storyboard with theme/contrast notes; audio measurement plan (loudness target + NOT-by-ear note); stills/contact sheet and checks/receipts; open gates/next mode.
+
+## Procedure
+
+1. State the one-sentence story, audience takeaway, and first-3s hook.
+2. Choose a narrative framework and adaptation for the channel below.
+3. Script beats on a shared clock, marking one signature move and on-screen text.
+4. Storyboard/still frames with theme, contrast, audio, and motion notes.
+5. Run `Mode-specific checks`, record receipts, and route production/handoff.
+
+## Mode-specific checks
+
+- One-sentence story, first-3s hook, one signature move, script beats aligned to shared clock.
+- Theme/contrast pairs measured to WCAG 2.2 AA; alt text/descriptive takeaway; color-blind-safe; reduced-motion alternative.
+- Audio measurement plan with loudness target; never claim music/sound "sounds good" by ear alone.
+- Stills/contact sheet produced and checked; non-web outputs mark page-viewport matrix/CWV `N/A` with reason.
+- Evidence statuses use `PASS / FAIL / NOT RUN / N/A`; unrun checks `NOT RUN`.
+
+## Routing
+
+- Landing page/UI layout -> `ui`; wireframe -> `wireframe`; pitch deck -> `slides`.
+- Copy/marketing writing -> `muse-content`; motion implementation -> `muse-animate`; design tokens from live site -> `scope`.
+- Do not promise video production or paid asset generation beyond approved tooling/permissions.
+
 ## 1. Visual Storytelling Philosophy & The 4 Pillars
 
 Visual storytelling transforms abstract information or raw product features into an emotionally resonant, visually structured journey.
@@ -100,7 +138,6 @@ Complex data must never be dumped onto a canvas. Structure it using **Progressiv
 - **Screen Reader Parity**: Every narrative visual must output descriptive, meaningful alt text describing both the visual content and the core takeaway.
 - **Applicability & 2027 Web Narrative**: web-rendered scrollytelling/interactive story pages apply the 2027 standard — mobile-first, 1440×900 desktop reference, mandatory 390 mobile and 320 reflow, required QA views 1440/390/320/768/1280/1920, intrinsic Grid/Flexbox/container-query layout, fluid `clamp()` tokens (`rem`/`em`), responsive media (`srcset`/`sizes`, `aspect-ratio`, explicit dimensions), `prefers-reduced-motion` alternatives for every scroll/reveal/motion sequence, WCAG 2.2 AA contrast + keyboard/focus, 200% zoom/320 reflow, targets ≥24×24 CSS px (~44–48px preferred), and p75 LCP ≤2.5s / INP ≤200ms / CLS ≤0.1. Video, deck, carousel, and static infographic outputs mark the page-viewport matrix and CWV `N/A` with reason and keep contrast/alt-text/motion-safety checks.
 - **Evidence**: record `PASS / FAIL / NOT RUN / N/A` with evidence labels `Verified / Not tested / Inferred / Blocked`; never pass a storyboard/mockup as browser QA.
-
 ## Support refs
 
 Load only the linked sections:
