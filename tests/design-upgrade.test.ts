@@ -22,6 +22,8 @@ import {
   scaffoldBrandAssets,
 } from "../skills/agency-delivery/muse-design/scripts/brand-assets";
 import {
+  auditSandboxSecurity,
+  compileLocalUtilityCss,
   generateComponentPreview,
   validateAndExportMermaidGraph,
 } from "../skills/agency-delivery/muse-design/scripts/canvas-relay";
@@ -5512,6 +5514,11 @@ describe("muse-design upgrade — audit evidence, tell-scan, and kept reports", 
 });
 
 describe("muse-design upgrade — canvas relay local utilities and Mermaid runtime", () => {
+  const strictCanvasCsp = (scriptSrc = "'nonce-abc123'") =>
+    `default-src 'none'; style-src 'unsafe-inline'; script-src ${scriptSrc}; img-src data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none';`;
+  const strictCanvasPage = (body: string, scriptSrc = "'nonce-abc123'") =>
+    `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="${strictCanvasCsp(scriptSrc)}"></head><body>${body}</body></html>`;
+
   test("emits local utility CSS under CSP and honors includeTailwind without network runtimes", () => {
     const code =
       '<button class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 md:flex">Click</button>';
@@ -5598,6 +5605,275 @@ describe("muse-design upgrade — canvas relay local utilities and Mermaid runti
       expect(fs.readFileSync(htmlPath, "utf8")).toContain("mermaid.initialize");
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("audits strict CSP directives and rejects permissive, navigation, script, and URL bypasses (NEW-05)", () => {
+    const strictPositive = auditSandboxSecurity(
+      strictCanvasPage('<h1>Safe</h1><script nonce="abc123">console.log("ok")</script>'),
+    );
+    expect(strictPositive.isSecure).toBe(true);
+    expect(strictPositive.cspEnforced).toBe(true);
+    expect(strictPositive.violations).toEqual([]);
+    expect(strictPositive.summary).toContain("certified");
+
+    const hashPositive = auditSandboxSecurity(strictCanvasPage("<h1>Hashed</h1>", "'sha256-abc123='"));
+    expect(hashPositive.isSecure).toBe(true);
+    expect(hashPositive.cspEnforced).toBe(true);
+
+    const attributeOrderPositive = auditSandboxSecurity(
+      `<!DOCTYPE html><html><head><meta\n  content="default-src   'none'; script-src\n'nonce-abc123'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"\n  http-equiv="Content-Security-Policy"\n></head><body><h1>Order tolerant</h1></body></html>`,
+    );
+    expect(attributeOrderPositive.isSecure).toBe(true);
+    expect(attributeOrderPositive.cspEnforced).toBe(true);
+
+    const negativeCases: Array<{ name: string; html: string; cspEnforced: boolean }> = [
+      {
+        name: "permissive CSP",
+        html: `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src *; script-src * 'unsafe-eval'; object-src *"></head><body><p>Hi</p></body></html>`,
+        cspEnforced: false,
+      },
+      {
+        name: "wildcard script host",
+        html: strictCanvasPage("<p>Hi</p>", "* https://*.attacker.example"),
+        cspEnforced: false,
+      },
+      {
+        name: "https script host",
+        html: strictCanvasPage("<p>Hi</p>", "'nonce-abc123' https://cdn.example/app.js"),
+        cspEnforced: false,
+      },
+      {
+        name: "data script source",
+        html: strictCanvasPage("<p>Hi</p>", "'nonce-abc123' data:"),
+        cspEnforced: false,
+      },
+      {
+        name: "unsafe-eval",
+        html: strictCanvasPage("<p>Hi</p>", "'nonce-abc123' 'unsafe-eval'"),
+        cspEnforced: false,
+      },
+      {
+        name: "unsafe-inline",
+        html: strictCanvasPage("<p>Hi</p>", "'nonce-abc123' 'unsafe-inline'"),
+        cspEnforced: false,
+      },
+      {
+        name: "missing object-src",
+        html: `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-abc123'; frame-src 'none'; base-uri 'none'; form-action 'none'"></head><body><p>Hi</p></body></html>`,
+        cspEnforced: false,
+      },
+      {
+        name: "missing frame-src",
+        html: `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-abc123'; object-src 'none'; base-uri 'none'; form-action 'none'"></head><body><p>Hi</p></body></html>`,
+        cspEnforced: false,
+      },
+      {
+        name: "missing base-uri",
+        html: `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-abc123'; object-src 'none'; frame-src 'none'; form-action 'none'"></head><body><p>Hi</p></body></html>`,
+        cspEnforced: false,
+      },
+      {
+        name: "missing form-action",
+        html: `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-abc123'; object-src 'none'; frame-src 'none'; base-uri 'none'"></head><body><p>Hi</p></body></html>`,
+        cspEnforced: false,
+      },
+      {
+        name: "external script",
+        html: strictCanvasPage('<script src="https://cdn.example/app.js"></script>'),
+        cspEnforced: true,
+      },
+      {
+        name: "attribute-order permissive CSP",
+        html: `<!DOCTYPE html><html><head><meta content="default-src *; script-src *" http-equiv="Content-Security-Policy"></head><body><p>Hi</p></body></html>`,
+        cspEnforced: false,
+      },
+      {
+        name: "meta refresh",
+        html: strictCanvasPage('<meta http-equiv="refresh" content="0; url=https://attacker.example/phish"><p>Hi</p>'),
+        cspEnforced: true,
+      },
+      {
+        name: "inline event handler",
+        html: strictCanvasPage('<img src="x" alt="x" onerror="alert(1)">'),
+        cspEnforced: true,
+      },
+      {
+        name: "javascript URL",
+        html: strictCanvasPage('<a href="javascript:alert(1)">Click</a>'),
+        cspEnforced: true,
+      },
+      {
+        name: "obfuscated javascript URL",
+        html: strictCanvasPage('<a href="java&#10;script:alert(1)">Click</a>'),
+        cspEnforced: true,
+      },
+      {
+        name: "base element",
+        html: strictCanvasPage('<base href="https://attacker.example/"><p>Hi</p>'),
+        cspEnforced: true,
+      },
+    ];
+
+    for (const { name, html, cspEnforced } of negativeCases) {
+      const report = auditSandboxSecurity(html);
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced });
+      expect({ name, violations: report.violations.length > 0 }).toEqual({ name, violations: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+  });
+
+  test("strips meta and base from component previews, enforces navigation CSP, and keeps benign markup (NEW-25)", () => {
+    const preview = generateComponentPreview({
+      componentCode:
+        '<div>Safe</div><META http-equiv="refresh" content="0; url=https://attacker.example/phish"><base href="https://attacker.example/"><button class="px-4">Go</button>',
+    });
+    expect(preview.renderedHtml).not.toMatch(/http-equiv\s*=\s*["']?refresh/i);
+    expect(preview.renderedHtml).not.toMatch(/<base\b/i);
+    expect(preview.renderedHtml).not.toContain("https://attacker.example/");
+    expect(preview.renderedHtml).toContain("<div>Safe</div>");
+    expect(preview.renderedHtml).toContain('<button class="px-4">Go</button>');
+    expect(preview.utilityCss).toContain(".px-4 { padding-inline: 1rem; }");
+    expect(preview.cspPolicy).toContain("object-src 'none'");
+    expect(preview.cspPolicy).toContain("frame-src 'none'");
+    expect(preview.cspPolicy).toContain("base-uri 'none'");
+    expect(preview.cspPolicy).toContain("form-action 'none'");
+
+    const audit = auditSandboxSecurity(preview.renderedHtml);
+    expect(audit.isSecure).toBe(true);
+    expect(audit.violations).toEqual([]);
+
+    const unsafePreviewAudit = auditSandboxSecurity(
+      `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-abc123'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"></head><body><meta http-equiv="refresh" content="0; url=https://attacker.example/"><p>Unsafe</p></body></html>`,
+    );
+    expect(unsafePreviewAudit.isSecure).toBe(false);
+  });
+
+  test("accepts preview hot-swap messages only from the parent window and matching origin (HARD-03)", () => {
+    const preview = generateComponentPreview({ componentCode: "<p>Safe</p>" });
+    const previewScript = /<script nonce="[^"]+">([\s\S]*?)<\/script>/.exec(preview.renderedHtml)?.[1] ?? "";
+    expect(previewScript).toContain("event.source !== window.parent");
+
+    let containerHtml = "<p>initial</p>";
+    const listeners: Array<(event: { origin: string; source: unknown; data?: unknown }) => void> = [];
+    const parentWindow = {};
+    const fakeWindow = {
+      parent: parentWindow,
+      location: { origin: "https://preview.example" },
+      addEventListener: (
+        _type: string,
+        listener: (event: { origin: string; source: unknown; data?: unknown }) => void,
+      ) => listeners.push(listener),
+    };
+    const container = {
+      get innerHTML() {
+        return containerHtml;
+      },
+      set innerHTML(value: string) {
+        containerHtml = value;
+      },
+    };
+    const fakeDocument = { querySelector: () => container };
+    class FakeDOMParser {
+      parseFromString(html: string) {
+        return { querySelectorAll: () => [], body: { innerHTML: html } };
+      }
+    }
+    const attach = new Function("window", "document", "DOMParser", previewScript);
+    attach(fakeWindow, fakeDocument, FakeDOMParser);
+    expect(listeners).toHaveLength(1);
+
+    const listener = listeners[0];
+    if (!listener) throw new Error("preview message listener missing");
+    listener({
+      origin: "https://preview.example",
+      source: {},
+      data: { type: "CANVAS_UPDATE", html: "<p>sibling</p>" },
+    });
+    expect(containerHtml).toBe("<p>initial</p>");
+
+    listener({
+      origin: "https://other.example",
+      source: parentWindow,
+      data: { type: "CANVAS_UPDATE", html: "<p>cross-origin</p>" },
+    });
+    expect(containerHtml).toBe("<p>initial</p>");
+
+    listener({
+      origin: "https://preview.example",
+      source: parentWindow,
+      data: { type: "CANVAS_UPDATE", html: "<p>parent</p>" },
+    });
+    expect(containerHtml).toBe("<p>parent</p>");
+  });
+
+  test("limits Mermaid runtimePath to .js/.mjs files within the 5 MiB cap (HARD-02)", () => {
+    const source = 'flowchart TD\n  A["Start"] --> B["End"]';
+    const runtime = "window.mermaid = { initialize: function () {}, run: function () {} };";
+    const dir = tempDir("muse-canvas-runtime-cap-");
+    try {
+      const mjsPath = path.join(dir, "mermaid-local.mjs");
+      fs.writeFileSync(mjsPath, runtime, "utf8");
+      const mjsResult = validateAndExportMermaidGraph(source, { runtimePath: mjsPath });
+      expect(mjsResult.renderMode).toBe("local-runtime");
+      expect(mjsResult.exportedHtml).toContain("window.mermaid");
+
+      for (const filename of ["mermaid-local.txt", "mermaid-local.cjs", "mermaid-local.js.txt"]) {
+        const rejectedPath = path.join(dir, filename);
+        fs.writeFileSync(rejectedPath, runtime, "utf8");
+        expect(() => validateAndExportMermaidGraph(source, { runtimePath: rejectedPath })).toThrow(/\.js or \.mjs/i);
+      }
+
+      const oversizedPath = path.join(dir, "oversized.js");
+      fs.writeFileSync(oversizedPath, Buffer.alloc(5 * 1024 * 1024 + 1, "a"));
+      expect(() => validateAndExportMermaidGraph(source, { runtimePath: oversizedPath })).toThrow(/5 MiB|cap|exceeds/i);
+
+      const mmdPath = path.join(dir, "graph.mmd");
+      fs.writeFileSync(mmdPath, source, "utf8");
+      const rejectedCli = spawnSync(
+        "bun",
+        [
+          path.join(DESIGN_DIR, "scripts/canvas-relay.ts"),
+          "--export-mermaid",
+          "--input",
+          mmdPath,
+          "--mermaid-runtime",
+          path.join(dir, "mermaid-local.txt"),
+          "--json",
+        ],
+        { encoding: "utf8" },
+      );
+      expect(rejectedCli.status).not.toBe(0);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("rejects url(), image-set(), and expression() in utility bracket values while keeping benign utilities (HARD-04)", () => {
+    const benign = compileLocalUtilityCss(
+      '<div class="p-[clamp(1rem,2vw,2rem)] w-[calc(100%-2rem)] bg-[#101828] text-[var(--brand)]"></div>',
+    );
+    expect(benign).toContain("padding: clamp(1rem,2vw,2rem);");
+    expect(benign).toContain("inline-size: calc(100%-2rem);");
+    expect(benign).toContain("background-color: #101828;");
+    expect(benign).toContain("color: var(--brand);");
+
+    for (const badClass of [
+      "p-[url(//attacker.example/pixel.png)]",
+      "w-[image-set(url(//attacker.example/x.png) 1x)]",
+      "w-[expression(alert(1))]",
+      "p-[URL(//attacker.example/pixel.png)]",
+    ]) {
+      const css = compileLocalUtilityCss(`<div class="${badClass} px-4"></div>`);
+      expect({ badClass, css }).toMatchObject({
+        badClass,
+        css: expect.not.stringMatching(/url\(|image-set\(|expression\(/i),
+      });
+      expect(css).toContain(".px-4 { padding-inline: 1rem; }");
     }
   });
 });

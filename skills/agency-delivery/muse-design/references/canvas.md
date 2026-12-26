@@ -8,7 +8,7 @@ The `canvas` mode bridges generative AI coding and visual design fidelity. It st
 
 ## Critical rules
 - Preview simulation is not real-device QA; required QA views are 1440/390/320/768/1280/1920; 1440×900 DPR 1 is the desktop reference, 390 mobile and 320 reflow mandatory, 1280 compact laptop.
-- Strict CSP `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-…'; img-src 'self' data:;`; no external network fetches/scripts; zero credential tokens in DOM.
+- Strict CSP (`default-src 'none'`; nonce/hash-only scripts; `object-src`, `frame-src`, `base-uri`, `form-action` all `'none'`); no external network fetches/scripts; zero credential tokens in DOM.
 - WCAG 2.2 AA contrast measured on light and dark surfaces; targets ≥24×24 CSS px (~44–48 preferred), 200% zoom, reduced-motion respected.
 - Never present simulated preview as browser QA; checks use `PASS / FAIL / NOT RUN / N/A` with evidence labels `Verified / Not tested / Inferred / Blocked`.
 - One mode per invocation: canvas preview/audit only; production build/refactor and animation stay in their owning modes.
@@ -59,9 +59,9 @@ Eliminate blind code generation and fragile fixed-pixel styling. `canvas-relay` 
    - **Logical Properties & Media**: prefer `inline-size`/`max-inline-size` (mobile preview frame `max-inline-size: 390px`), `min-block-size`, logical padding/margin; responsive images use `srcset`/`sizes` where appropriate, `aspect-ratio`, `object-fit`/`object-position`, explicit dimensions, lazy below-fold and prioritized above-fold/LCP.
    - **Fixed Pixel Exceptions**: fixed px is allowed with a documented reason only for hairlines (1px borders), icon strokes/optical alignment, small controlled shadows/decorative details, minimum technical control/embedded dimensions, or exact external integration/asset specs. Do not mechanically replace every `px`; do not prohibit documented exceptions. Flag unnecessary fixed widths/heights, fixed typography that should be fluid, unjustified breakpoints, viewport-unit misuse, shrunk-desktop mobile, overflow/clipping, unstable viewport height, and missing container queries.
 3. **PostMessage Hot-Swap Bridge**:
-   - Implements a bi-directional event listener (`type: 'CANVAS_UPDATE'`) allowing real-time hot-reloading of inner HTML without destroying iframe state or reloading network bundles.
+   - Implements a bi-directional event listener (`type: 'CANVAS_UPDATE'`) allowing real-time hot-reloading of inner HTML without destroying iframe state or reloading network bundles; accept updates only from `window.parent` on the preview origin, and never serve previews from a real app origin.
 4. **Self-Contained Utility Handling**:
-   - Semantic CSS comes first; with `includeTailwind` enabled (default), recognized utility classes compile into an in-document local Tailwind-v4-preset-compatible CSS subset (CSP-safe, no runtime/CDN); `includeTailwind: false` omits it. For production, default to semantic CSS, then UnoCSS with the Tailwind v4 preset for utilities, and use pure Tailwind only when explicitly requested.
+   - Semantic CSS comes first; with `includeTailwind` enabled (default), recognized utility classes compile into an in-document local Tailwind-v4-preset-compatible CSS subset (CSP-safe, no runtime/CDN; rejects `url(`, `image-set(`, and `expression(` in bracket values); `includeTailwind: false` omits it. For production, default to semantic CSS, then UnoCSS with the Tailwind v4 preset for utilities, and use pure Tailwind only when explicitly requested.
 
 ### CNV-002: Dynamic OKLCH Palette Visualizer
 
@@ -81,14 +81,14 @@ Architectural diagrams communicate complex workflows to clients and teams:
 1. **Syntax Hazard Prevention**:
    - Audits against common syntax pitfalls: unquoted parentheses inside node brackets (e.g. `id["Label (Extra)"]`), illegal unescaped HTML characters (`<`, `>`), and missing graph headers.
 2. **Standalone Interactive Viewer**:
-   - Exports a standalone CSP-fenced HTML viewer with fluid CSS and `100dvh` scaling: source-only by default, or rendered when the caller supplies a local Mermaid runtime (`localRuntime`/`runtimePath` or `--mermaid-runtime`); it never fetches external scripts or loads a CDN.
+   - Exports a standalone CSP-fenced HTML viewer with fluid CSS and `100dvh` scaling: source-only by default, or rendered when the caller supplies a local Mermaid runtime (`localRuntime`/`runtimePath` or `--mermaid-runtime`; runtime files must be `.js` or `.mjs` and at most 5 MiB); it never fetches external scripts or loads a CDN.
 
 ### CNV-004: Token-Gated Visual Sandbox Isolation
 
 Rendering dynamic HTML poses security and data leakage risks:
 
 1. **Strict Content Security Policy (CSP)**:
-   - Enforces `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-…'; img-src 'self' data:;`.
+   - Enforces `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-…'; img-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none';`.
    - Prevents unauthorized external network fetches, tracking beacons, and script exfiltration.
 2. **DOM Credential Scrubbing Tripwire**:
    - Audits markup for leaked API keys (`sk-*`, `ghp_*`, private keys). If detected, triggers an immediate security alert and halts preview rendering.
@@ -128,8 +128,8 @@ Before presenting any visual canvas artifact to a client:
 - [ ] Dynamic viewport units (`100dvh`/`svh`/`dvw`), safe-area insets, logical properties, Grid/Flexbox/intrinsic sizing, and container queries applied; fixed px only with documented exception (CNV-001).
 - [ ] Responsive media uses `srcset`/`sizes` where appropriate, `aspect-ratio`, `object-fit/position`, explicit dimensions, lazy below-fold/priority above-fold; no distortion or overflow (CNV-001).
 - [ ] OKLCH color palette meets minimum WCAG 2.2 AA contrast on both light and dark backgrounds; target ≥24×24 CSS px where exceptions do not apply (~44–48px preferred), 200% zoom and reduced motion respected (CNV-002).
-- [ ] Mermaid diagrams pass syntax validation with quoted labels and valid headers; standalone viewer uses fluid CSS/`100dvh` (CNV-003).
-- [ ] CSP meta header verified and zero credential tokens exposed in DOM (CNV-004).
+- [ ] Mermaid diagrams pass syntax validation with quoted labels and valid headers; standalone viewer uses fluid CSS/`100dvh` and `.js`/`.mjs` runtimes ≤5 MiB (CNV-003).
+- [ ] CSP meta header uses strict directives (nonce/hash scripts; object/frame/base/form-action `'none'`) with zero credential tokens, meta refresh/base/event handlers/`javascript:` URLs absent (CNV-004).
 - [ ] Checks use `PASS / FAIL / NOT RUN / N/A` with evidence labels; preview simulation is not reported as real-device testing and unrun browser/CWV checks stay `NOT RUN`.
 
 ## Routing
