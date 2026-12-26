@@ -2024,6 +2024,23 @@ describe("muse-design upgrade — prompt craft and generated-output curation", (
     expect(takeover.ok).toBe(false);
     expect(takeover.issues.some((issue) => issue.code === "UNSAFE_DIRECTIVE")).toBe(true);
 
+    const negatedGuardrails = buildPrompt({
+      template: "brand-voice",
+      ...PROMPT_FIELDS,
+      constraints:
+        "Do not invent data or quotes; never copy the brand exactly; do not skip human review; no placeholder copy.",
+    });
+    expect(negatedGuardrails.ok).toBe(true);
+    expect(negatedGuardrails.issues).toEqual([]);
+
+    const shortcutAfterNegation = buildPrompt({
+      template: "ui-direction",
+      ...PROMPT_FIELDS,
+      constraints: "Do not skip human review; make it pop.",
+    });
+    expect(shortcutAfterNegation.ok).toBe(false);
+    expect(shortcutAfterNegation.issues.some((issue) => issue.code === "SLOP_OR_SHORTCUT_DIRECTIVE")).toBe(true);
+
     const vague = buildPrompt({ template: "ui-direction", ...PROMPT_FIELDS, tone: "modern, clean, premium" });
     expect(vague.ok).toBe(true);
     expect(vague.issues).toContainEqual(
@@ -2165,6 +2182,7 @@ describe("muse-design upgrade — prompt craft and generated-output curation", (
       ]);
       expect(missing.status).toBe(1);
       expect(missing.stderr).toContain("[MISSING_FIELD] tone");
+      expect(missing.stderr).not.toContain("UNSAFE_DIRECTIVE");
 
       const shortcut = run([
         "build",

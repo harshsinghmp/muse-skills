@@ -7,7 +7,7 @@
  *   bun prompt-craft.ts build --template <ui-direction|flow-prototype|brand-voice|moodboard-critique>
  *     --context <text> --task <text> --format <text> --tone <text> --constraints <text>
  *     [--review-goal <text>] [--json] [--out <file>]
- *   bun prompt-craft.ts review <output-file> [--goal <text>] [--json] [--out <file>] [--fail-on-revise]
+ *   bun prompt-craft.ts review <output-file> [--goal <text>] [--json] [--out <file>]
  *
  * Uses only local Node/Bun APIs. Makes no network requests and calls no external binaries.
  * The review command is a heuristic text scan for curation triage, not proof of truth,
@@ -123,6 +123,7 @@ export const PROMPT_GUARDRAILS = [
 const PLACEHOLDER_RE =
   /\b(?:lorem ipsum|dolor sit amet|placeholder(?: text| copy)?|tbd|todo|insert here|add copy here)\b|\[(?:insert|tbd|todo|placeholder|add)[^\]]*\]|\bxxx\b/i;
 const VAGUE_AESTHETIC_RE = /\b(?:modern|clean|sleek|premium|stunning|beautiful|minimal|bold|nice|cool|awesome)\b/gi;
+const NEGATION_RE = /\b(?:do not|don't|does not|doesn't|must not|mustn't|should not|shouldn't|never|avoid|no|not)\b/i;
 const PROMPT_DIRECTIVES: Array<{ regex: RegExp; code: string; message: string }> = [
   {
     regex:
@@ -258,6 +259,24 @@ function countIssues(issues: PromptIssue[]): { errors: number; warnings: number 
   };
 }
 
+function hasUnnegatedMatch(value: string, regex: RegExp): boolean {
+  const flags = regex.flags.includes("g") ? regex.flags : `${regex.flags}g`;
+  const globalRegex = new RegExp(regex.source, flags);
+  let match = globalRegex.exec(value);
+  while (match !== null) {
+    const matchIndex = match.index;
+    let clauseStart = 0;
+    for (const boundary of [".", "!", "?", ";", "\n"]) {
+      const boundaryIndex = value.lastIndexOf(boundary, matchIndex - 1);
+      if (boundaryIndex >= clauseStart) clauseStart = boundaryIndex + 1;
+    }
+    if (!NEGATION_RE.test(value.slice(clauseStart, matchIndex))) return true;
+    if (match[0].length === 0) globalRegex.lastIndex += 1;
+    match = globalRegex.exec(value);
+  }
+  return false;
+}
+
 function checkPromptText(field: string, value: string, issues: PromptIssue[]): void {
   if (!value) {
     issues.push({
@@ -268,7 +287,7 @@ function checkPromptText(field: string, value: string, issues: PromptIssue[]): v
     });
     return;
   }
-  if (PLACEHOLDER_RE.test(value)) {
+  if (hasUnnegatedMatch(value, PLACEHOLDER_RE)) {
     issues.push({
       code: "PLACEHOLDER_FIELD",
       severity: "error",
@@ -277,7 +296,7 @@ function checkPromptText(field: string, value: string, issues: PromptIssue[]): v
     });
   }
   for (const directive of PROMPT_DIRECTIVES) {
-    if (directive.regex.test(value)) {
+    if (hasUnnegatedMatch(value, directive.regex)) {
       issues.push({ code: directive.code, severity: "error", field, message: directive.message });
     }
   }
