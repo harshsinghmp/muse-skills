@@ -3581,6 +3581,27 @@ async function main() {
     }
   }
 
+  // 1.5a Seed Design Contract from muse-design starter (upstream brand templates stay untouched)
+  const designContractSrc = join(REPO_ROOT, "skills/agency-delivery/muse-design/templates/design-contract.json");
+  const designContractDest = join(brandDest, "design-contract.json");
+  if (existsSync(designContractSrc) && (!existsSync(designContractDest) || isForce)) {
+    if (!isDryRun) {
+      let starter: Record<string, unknown>;
+      try {
+        starter = JSON.parse(readFileSync(designContractSrc, "utf8")) as Record<string, unknown>;
+      } catch (error) {
+        throw new Error(
+          `Invalid muse-design starter contract at ${designContractSrc}: ${error instanceof Error ? error.message : String(error)}`,
+        );
+      }
+      const today = new Date().toISOString().split("T")[0];
+      starter.name = `${projectName} Design Contract`;
+      starter.updated = today;
+      writeFileSync(designContractDest, `${JSON.stringify(starter, null, 2)}\n`, "utf8");
+    }
+    console.log("  ✅ Provisioned: `./.agents/brand/design-contract.json` starter contract");
+  }
+
   // 1.5b Copy Project-Scoped Skills (.agents/skills/oklch-skill)
   const skillsSrc = join(TEMPLATES_DIR, ".agents/skills");
   const skillsDest = join(agentsDir, "skills");
@@ -7845,6 +7866,7 @@ input, button, textarea, select {
 - Progressive Disclosure DOX container active with 13 modular standards, brand token baseline, and cognitive memory.
 - Client intake brief provisioned at \`./Client-Intake/00-Intake-Brief.md\`.
 - Client content map provisioned at \`./.agents/brand/CONTENT_MAP.md\` (zero-hardcoded-strings contract).
+- Starter design contract provisioned at \`./.agents/brand/design-contract.json\` (validate before styling with \`skills/agency-delivery/muse-design/scripts/design-contract.ts\`; revise it against the chosen palette before the first UI build).
 ${clientOnboardingEnabled ? `- Client onboarding captured for **${clientOnboarding.brandName || clientOnboarding.clientLegalName}** (${clientOnboarding.status}), engagement \`${clientOnboarding.engagement || "n/a"}\`, SLA \`${clientOnboarding.slaTier || "n/a"}\`; docs in \`./Client-Intake/\` and \`./start-here.md\` were generated from those answers.` : "- Intake docs are produced by the AI agent from the brief after employee answers."}
 
 ## 2. Live Deliverables & Key Artifacts
