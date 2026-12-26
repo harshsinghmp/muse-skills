@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-26T13:45:11.510Z",
-  "head": "f89a5b0d818149fbff7341ce1008b9f43195a263",
+  "updatedAt": "2026-12-26T14:05:19.244Z",
+  "head": "074e9a8640f255d19f3596a0074a6ffdcd53748b",
   "watermark": {
-    "point": 395,
-    "commit": "f89a5b0d818149fbff7341ce1008b9f43195a263",
-    "date": "2026-12-26T13:45:11.510Z",
+    "point": 398,
+    "commit": "074e9a8640f255d19f3596a0074a6ffdcd53748b",
+    "date": "2026-12-26T14:05:19.244Z",
     "releaseTag": "v10.4.2"
   },
   "agentWatermark": {
@@ -18532,6 +18532,125 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-26T13:44:40.283Z"
+    },
+    {
+      "id": "DP-0396",
+      "point": 396,
+      "commit": "c6512cb7ef3285a73f37d47b40ed5e6b3c685dc0",
+      "shortCommit": "c6512cb",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #682 from harshsinghmp/docs/post-design-logo-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T14:04:49.043Z"
+    },
+    {
+      "id": "DP-0397",
+      "point": 397,
+      "commit": "6a3112184dcda536df948bf42a0028357a88a61d",
+      "shortCommit": "6a31121",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "muse-design",
+      "summary": "add slide plans and motion timing gates",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "docs/muse-design-coverage-signoff.md",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/slides.md",
+        "skills/agency-delivery/muse-design/references/story.md",
+        "skills/agency-delivery/muse-design/scripts/story-timing.ts",
+        "skills/agency-delivery/muse-design/templates/deck-plan.md",
+        "skills/agency-delivery/muse-design/templates/motion-storyboard.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/design-upgrade.test.ts",
+        "tests/simulation-workflows.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"slide plans\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"slide plans\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"slide plans\" found in llms.txt"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T14:04:49.043Z"
+    },
+    {
+      "id": "DP-0398",
+      "point": 398,
+      "commit": "074e9a8640f255d19f3596a0074a6ffdcd53748b",
+      "shortCommit": "074e9a8",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #683 from harshsinghmp/feat/muse-design-slides-motion",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-26T14:04:49.043Z"
     }
   ]
 }
