@@ -7,6 +7,7 @@ Consumes a `spec` packet. No spec → run `spec` first (or `prototype` if the un
 - Spec packet with ready-for-agent label (Problem / Solution / Stories / Seams / Assumptions)
 - Existing stack detected (package.json, router, 2–3 representative files) — repo patterns win
 - Scope boundary from the spec's non-goals; anything outside is a new spec, not scope creep
+- Project design contract at `.agents/brand/design-contract.json` for UI slices (validate/export with `muse-design/scripts/design-contract.ts` and follow `templates/design-contract-usage.md`)
 
 ## Deliverable
 
@@ -18,7 +19,7 @@ Working, gated code: one vertical tracer slice per story (test → impl, data �
 2. Simplicity-First (Rule 0): fewest files, shortest diff, installed deps only. Justify every abstraction with the deletion test — one implementation behind an interface is indirection, not abstraction.
 3. TDD at pre-agreed seams only: write the failing test at the seam the spec named; no test at an unconfirmed seam (confirm the seam first, then test). Repro test before any bugfix.
 4. Scope discipline: the spec's non-goals are rejections, not suggestions. New need mid-build → park it as a named follow-up, keep building.
-5. State matrix for UI slices: every screen × loading/empty/error/success before polish.
+5. State matrix for UI slices: every screen × loading/empty/error/success before polish; bind values to named design-contract tokens (approved `escapeHatch` with role + reason for any literal), record view evidence at 1440/390/320, and validate the usage receipt with `scripts/contract-usage.ts check` when a contract exists.
 6. Finish chain, in order: typecheck → full verification gate → `code-review` on the diff → address findings → done. Skipping a link fails the gate.
 
 ## Quality gate
@@ -28,6 +29,7 @@ Working, gated code: one vertical tracer slice per story (test → impl, data �
 - [ ] Simplicity-First held: no new deps without justification, deletion test passed.
 - [ ] Non-goals respected; follow-ups parked by name, none smuggled in.
 - [ ] Typecheck + verification gate green + `code-review` run with findings addressed.
+- [ ] For UI slices with a design contract: contract validated/exported, token bindings recorded (no unapproved literals), contract diff clean, usage receipt `PASS`.
 
 ## Routing
 

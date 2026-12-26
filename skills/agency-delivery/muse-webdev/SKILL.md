@@ -1,10 +1,10 @@
 ---
 name: muse-webdev
 aliases: ["web-development", "web-engineering", "frontend", "backend", "fullstack", "fullstack-guardian", "ecommerce", "cms", "spec-miner", "responsiveness-check", "cli-developer", "cache-component", "wordpress-pro", "wordpress-elementor", "react-native-expert", "wordpress", "webdev"]
-description: "Full web engineering department: frontend, backend, fullstack builds with layered security, e-commerce, CMS integration, web performance, accessibility, migrations, developer onboarding, funnel pipelines, edge runtime architecture, edge rate limiting, offline-first PWA caching and background sync, real-time pub/sub bus, deploy, and responsive audits — routed through twenty-three modes. Use when asked to build or refactor web features or apps, design APIs or data models, deploy Hono edge micro-APIs, enforce sliding-window rate limiting, implement offline PWA service workers and mutation queues, deploy WebSockets and pub/sub messaging, implement e-commerce or CMS functionality, build funnel and checkout flows, fix performance or accessibility issues, audit mobile responsiveness, migrate sites and stacks, reverse-engineer legacy codebases into specs, orient developers on unfamiliar repositories, or ship builds. Not for design (design, refactor-ui, design), animation (animate), or mobile apps (mobile)."
+description: "Web engineering: frontend, backend, fullstack builds with layered security and design-contract usage, e-commerce, CMS integration, web performance, accessibility, migrations, developer onboarding, funnel pipelines, edge runtime architecture, edge rate limiting, offline-first PWA caching and background sync, real-time pub/sub bus, deploy, and responsive audits — routed through twenty-three modes. Use when asked to build or refactor web features or apps, design APIs or data models, deploy Hono edge micro-APIs, enforce sliding-window rate limiting, implement offline PWA service workers and mutation queues, deploy WebSockets and pub/sub messaging, implement e-commerce or CMS functionality, build funnel and checkout flows, fix performance or accessibility issues, audit mobile responsiveness, migrate sites and stacks, reverse-engineer legacy codebases into specs, orient developers on unfamiliar repositories, or ship builds. Not for design (design, refactor-ui, design), animation (animate), or mobile apps (mobile)."
 argument-hint: "[frontend|backend|fullstack|ecommerce|cms|performance|accessibility|migrations|prototype|spec|implement|onboard|funnel|edge|rate-limit|offline|realtime-bus|deploy|audit|hydration-polish|security-headers|technical-resilience|takeover-audit]"
 user-invocable: true
-version: 2.0.0
+version: 2.1.0
 author: Harsh Singh
 license: Apache-2.0
 platforms: [macos, linux, windows]
@@ -15,14 +15,14 @@ metadata:
   aliases: ["web-development", "web-engineering", "frontend", "backend", "fullstack", "fullstack-guardian", "ecommerce", "cms", "spec-miner", "responsiveness-check", "cli-developer", "cache-component", "wordpress-pro", "wordpress-elementor", "react-native-expert", "wordpress", "webdev"]
   suggested_skills: ["muse-new-project", "muse-code-review", "muse-gauntlet-loop", "muse-relay"]
   hermes:
-    tags: ["web-development", "frontend", "backend", "fullstack", "fullstack-guardian", "spec-miner", "responsiveness-check", "cli-developer", "cache-component", "wordpress-pro", "wordpress-elementor", "react-native-expert", "wordpress", "api", "rest", "graphql", "database", "orm", "ecommerce", "cms", "performance", "core-web-vitals", "accessibility", "wcag", "migrations", "nextjs", "react", "astro", "nodejs", "typescript", "anti-fouc", "zero-cls", "print-css", "anchor-offset", "port-sanitizer", "typosquat-guard", "ssr-boundary"]
+    tags: ["web-development", "frontend", "backend", "fullstack", "fullstack-guardian", "spec-miner", "responsiveness-check", "cli-developer", "cache-component", "wordpress-pro", "wordpress-elementor", "react-native-expert", "wordpress", "api", "rest", "graphql", "database", "orm", "ecommerce", "cms", "performance", "core-web-vitals", "accessibility", "wcag", "migrations", "nextjs", "react", "astro", "nodejs", "typescript", "anti-fouc", "zero-cls", "print-css", "anchor-offset", "port-sanitizer", "typosquat-guard", "ssr-boundary", "design-contract", "contract-usage", "design-tokens"]
     related_skills: ["muse-new-project", "muse-code-review", "muse-gauntlet-loop", "muse-relay"]
     suggested_skills: ["muse-new-project", "muse-code-review", "muse-gauntlet-loop", "muse-relay"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name", "run_command"]
   openclaw:
     category: agency-delivery
     suggested_skills: ["muse-new-project", "muse-code-review", "muse-gauntlet-loop", "muse-relay"]
-    primary_triggers: ["build a web app", "frontend work", "backend api", "fullstack", "fullstack-guardian", "spec-miner", "reverse engineer", "responsiveness-check", "audit mobile responsiveness", "ecommerce site", "cms integration", "web performance", "accessibility fix", "site migration", "lighthouse", "wordpress pro", "elementor", "react native expert", "anti-fouc", "dark mode flash", "zero cls font", "print stylesheet", "anchor scroll offset", "clean port", "port in use", "verify package", "ssr boundary check"]
+    primary_triggers: ["build a web app", "frontend work", "backend api", "fullstack", "fullstack-guardian", "spec-miner", "reverse engineer", "responsiveness-check", "audit mobile responsiveness", "ecommerce site", "cms integration", "web performance", "accessibility fix", "site migration", "lighthouse", "wordpress pro", "elementor", "react native expert", "anti-fouc", "dark mode flash", "zero cls font", "print stylesheet", "anchor scroll offset", "clean port", "port in use", "verify package", "ssr boundary check", "design contract", "use design tokens"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name", "run_command"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
@@ -39,7 +39,7 @@ Every invocation resolves to exactly **one** mode. Match the request, then load 
 
 | Mode | Trigger phrases | Behavior | Reference |
 |:---|:---|:---|:---|
-| **frontend** | "build this page/component", "frontend work", "react/astro/vue work", "popular-web-design", "imagegen-frontend-mobile", "userinterface-wiki", "developer homepage", "developer landing page", "anti-fouc", "zero-cls" | Component/page implementation against design spec, including developer 7-block architecture, anti-FOUC hydrator, and zero-CLS font fallbacks | [references/frontend.md](references/frontend.md) & [references/hydration-polish.md](references/hydration-polish.md) |
+| **frontend** | "build this page/component", "build from the design contract", "frontend work", "react/astro/vue work", "popular-web-design", "imagegen-frontend-mobile", "userinterface-wiki", "developer homepage", "developer landing page", "anti-fouc", "zero-cls" | Component/page implementation against design spec, including developer 7-block architecture, anti-FOUC hydrator, and zero-CLS font fallbacks | [references/frontend.md](references/frontend.md) & [references/hydration-polish.md](references/hydration-polish.md) |
 | **backend** | "api design", "endpoint", "database schema", "auth flow", "cli-developer" | APIs, data models, integrations, auth, and CLI developer tooling | [references/backend.md](references/backend.md) |
 | **fullstack** | "fullstack feature", "end-to-end build", "ship the feature", "fullstack-guardian" | Full-feature build with Three-Perspective Security Architecture (Frontend, Backend, Security): data → API → UI → verified | [references/fullstack.md](references/fullstack.md) |
 | **ecommerce** | "ecommerce", "checkout", "product catalog", "cart", "payment gateway" | Catalog, cart, checkout, payments, post-purchase flows | [references/ecommerce.md](references/ecommerce.md) |
@@ -49,7 +49,7 @@ Every invocation resolves to exactly **one** mode. Match the request, then load 
 | **migrations** | "migrate the site", "platform migration", "react 18 to 19", "major version upgrade" | Planned migrations: audit → map → execute → verify with rollback | [references/migrations.md](references/migrations.md) |
 | **prototype** | "spike this", "is this approach feasible", "riskiest unknown first", "throwaway probe" | Riskiest-technical-unknown-first throwaway tracer → proven/disproven/needs-probe verdict; code never ships | [references/prototype.md](references/prototype.md) |
 | **spec** | "write the spec", "spec this feature", "ready-for-agent", "scope this build", "spec-miner", "reverse engineer" | Build-ready spec packet and legacy code reverse-engineering (EARS format, Arch Hat vs QA Hat, deep seams); human gate per phase | [references/spec.md](references/spec.md) |
-| **implement** | "implement the spec", "build from spec", "tracer slices", "ship this story" | Spec-to-shipped tracer slices (one test → one impl); Simplicity-First; review chain before done | [references/implement.md](references/implement.md) |
+| **implement** | "implement the spec", "build from spec", "use our design tokens", "tracer slices", "ship this story" | Spec-to-shipped tracer slices (one test → one impl); Simplicity-First; review chain before done | [references/implement.md](references/implement.md) |
 | **onboard** | "onboard", "oinboard", "codebase onboarding", "orient", "explain this repo", "explore codebase" | Rapid codebase orientation, execution path tracing, mental models, and repository exploration without speculation | [references/onboard.md](references/onboard.md) |
 | **funnel** | "build funnel", "sales funnel", "checkout flow", "multi-step form", "upsell flow", "funnel engineering", "conversion tracking" | Full-stack funnel engineering: multi-step form state machines, 1-click upsells/downsells, Stripe checkout, server-side tracking pixels (CAPI), and CRM webhooks | [references/funnel.md](references/funnel.md) |
 | **edge** | "edge runtime", "cloudflare workers", "hono edge", "d1 sql", "sub-10ms cold start" | Serverless edge computing: Hono v4, Cloudflare D1 parameterized queries, edge KV caching, and sub-10ms cold starts | [references/edge.md](references/edge.md) |
@@ -142,6 +142,16 @@ A change is not done until the gate is green. If no gate exists, say so and add 
 | `bun sw-generator.ts --generate-sw` | Generate production Service Worker with CacheFirst & NetworkFirst | `sw.js` with offline fallback shell |
 | `bun sw-generator.ts --audit-pwa [dir]` | Audit target codebase for PWA compliance (SW, manifest, icons) | Structured scorecard (0-100) with remediation steps |
 
+### Design Contract Usage (`templates/design-contract-usage.md`, `scripts/contract-usage.ts`)
+
+When a project carries a `muse-design` contract at `.agents/brand/design-contract.json`, `frontend`, `implement`, `accessibility`, and `audit` consume it instead of inventing values:
+
+- **Validate before styling**: `bun skills/agency-delivery/muse-design/scripts/design-contract.ts validate .agents/brand/design-contract.json`; a `FAIL` blocks styling and routes to `muse-design`.
+- **Export tokens**: `design-contract.ts export <contract> --format tailwind|dtcg --out <file>` into the project's existing styling layer; never add a dependency just to carry tokens.
+- **Bind to named tokens**: component values reference named contract tokens (`color.primary`, `space.md`, `radius.md`, `typography.size.body`); a raw literal needs an approved `escapeHatch` with `role` and `reason`. Protect `Keep` items with evidence.
+- **Diff contract changes**: when the contract itself changed, run `design-contract.ts diff <before> <after>` and block on any contrast drop, removed token/section, or new error.
+- **Usage receipt**: write the receipt from `templates/design-contract-usage.md` and validate with `bun skills/agency-delivery/muse-webdev/scripts/contract-usage.ts check <usage.json> [--json] [--strict] [--out <file>]`; it checks metadata, contract validation/export/diff receipts, `Keep` protection, token-only bindings, token resolution/value equality against a readable contract, and view evidence at 1440/390/320. The offline validator always reports the tool boundary `NOT RUN` and exits 1 on `FAIL` (and on `NOT RUN` with `--strict`).
+
 ### Sourcing rule
 
 When the user provides reference URLs (docs, examples, prior art) — fetch, read, and follow them as the
@@ -171,7 +181,7 @@ a mutation failure with `|| true` or `2>/dev/null`.
 1. **Intake.** detect the existing stack from the manifest and imports before proposing anything — the repo wins over preference every time.
 2. **Resolve the mode.** Match the request against the mode table; exactly one mode. Ambiguous → ask one question, then proceed.
 3. **Execute the mode playbook.** Load `references/<mode>.md` and follow its Intake → Deliverable → Procedure → Quality gate in order.
-4. **Gate and deliver.** Pass this file's Verification checklist plus the mode's quality gate, then deliver the artifact where the client expects it.
+4. **Gate and deliver.** Pass this file's Verification checklist plus the mode's quality gate, then deliver the artifact where the client expects it. UI builds consume the project's design contract via `templates/design-contract-usage.md` and `scripts/contract-usage.ts check`.
 
 ---
 
@@ -184,6 +194,7 @@ a mutation failure with `|| true` or `2>/dev/null`.
 - A11y as a final coat — build accessible markup from the start; retrofitting costs 5×.
 - Migrations without a rollback plan and content freeze strategy.
 - Checkout flows without handling failure states (payment declines, inventory races).
+- Styling UI from raw literals or a parallel palette when the project has a validated design contract — validate/export the contract, bind named tokens, and record the usage receipt.
 
 ---
 
@@ -203,4 +214,5 @@ a mutation failure with `|| true` or `2>/dev/null`.
 - [ ] Dependencies vetted against typosquats and hallucinated compound packages.
 - [ ] SSR boundaries verified (no unquarantined top-level browser globals).
 - [ ] Interactive elements keyboard-navigable and labeled (default, not afterthought).
+- [ ] Design contract validated and tokens exported (or explicit `NOT RUN`/`N/A` with reason); components bind named tokens (escape hatches have role + reason); contract diff clean; `Keep` items preserved; usage receipt passes `contract-usage.ts check`.
 - [ ] Mode-specific gate in the loaded reference passed.
