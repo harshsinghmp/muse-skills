@@ -312,6 +312,26 @@ describe("muse-webdev design-contract usage — validator", () => {
       evidence: ["after/pricing.png"],
     };
     expect(findCheck(checkUsageReceipt(labeled, "usage.json"), "views")?.status).toBe("PASS");
+
+    const prefixed = baseReceipt();
+    prefixed.views = {
+      recorded: [
+        "Desktop 1440x900",
+        "Mobile 390x844",
+        "Mobile 320x568",
+        "Tablet 768x1024",
+        "Desktop 1280x800",
+        "Desktop 1920x1080",
+      ],
+      evidence: ["after/pricing.png"],
+    };
+    const prefixedResult = checkUsageReceipt(prefixed, "usage.json");
+    expect(prefixedResult.verdict).toBe("PASS");
+    expect(findCheck(prefixedResult, "views")?.status).toBe("PASS");
+
+    const plain = baseReceipt();
+    plain.views = { recorded: [...REQUIRED_VIEWS], evidence: ["after/pricing.png"] };
+    expect(findCheck(checkUsageReceipt(plain, "usage.json"), "views")?.status).toBe("PASS");
   });
 
   test("rejects NOT RUN/N/A reported checks without reasons and accepts explicit ones", () => {
