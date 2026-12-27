@@ -1202,7 +1202,10 @@ const HTML_NAMED_ENTITIES: Record<string, string> = {
   sol: "/",
   bsol: "\\",
   semi: ";",
+  plus: "+",
 };
+
+const HTML_ENTITY_REFERENCE_RE = /&#(?:[xX]([0-9a-fA-F]+)|([0-9]+));?|&([a-zA-Z][a-zA-Z0-9]*);/g;
 
 function decodeHtmlCodePoint(code: number, fallback: string): string {
   return Number.isFinite(code) && code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : fallback;
@@ -1210,7 +1213,7 @@ function decodeHtmlCodePoint(code: number, fallback: string): string {
 
 function decodeHtmlEntities(value: string): string {
   return value.replace(
-    /&#(?:[xX]([0-9a-fA-F]+)|([0-9]+));?|&([a-zA-Z][a-zA-Z0-9]*);/g,
+    HTML_ENTITY_REFERENCE_RE,
     (match, hex: string | undefined, decimal: string | undefined, name: string | undefined) => {
       if (hex !== undefined) return decodeHtmlCodePoint(Number.parseInt(hex, 16), match);
       if (decimal !== undefined) return decodeHtmlCodePoint(Number.parseInt(decimal, 10), match);
@@ -1218,6 +1221,55 @@ function decodeHtmlEntities(value: string): string {
       return match;
     },
   );
+}
+
+function isAmbiguousHtmlCodePoint(code: number): boolean {
+  return (
+    !Number.isFinite(code) ||
+    code <= 0 ||
+    code > 0x10ffff ||
+    (code >= 0xd800 && code <= 0xdfff) ||
+    (code >= 0x80 && code <= 0x9f)
+  );
+}
+
+function hasUnresolvedHtmlEntities(value: string): boolean {
+  let index = 0;
+  while (index < value.length) {
+    const amp = value.indexOf("&", index);
+    if (amp === -1) return false;
+    index = amp + 1;
+    if (value[index] === "#") {
+      index += 1;
+      let isHex = false;
+      if (value[index] === "x" || value[index] === "X") {
+        isHex = true;
+        index += 1;
+      }
+      const digitStart = index;
+      while (index < value.length && (isHex ? /[0-9a-fA-F]/ : /[0-9]/).test(value[index] ?? "")) {
+        index += 1;
+      }
+      if (index === digitStart) continue;
+      const code = Number.parseInt(value.slice(digitStart, index), isHex ? 16 : 10);
+      if (isAmbiguousHtmlCodePoint(code)) return true;
+      if (value[index] === ";") index += 1;
+      continue;
+    }
+    if (!/[a-zA-Z]/.test(value[index] ?? "")) continue;
+    const nameStart = index;
+    while (index < value.length && /[a-zA-Z0-9]/.test(value[index] ?? "")) index += 1;
+    const name = value.slice(nameStart, index);
+    if (value[index] === ";") {
+      if (!Object.hasOwn(HTML_NAMED_ENTITIES, name)) return true;
+      index += 1;
+      continue;
+    }
+    if (value[index] !== "=") {
+      return true;
+    }
+  }
+  return false;
 }
 
 type CanvasHtmlToken =
@@ -1461,7 +1513,9 @@ function parseStartTagAt(html: string, lt: number): ParsedStartTag {
     cursor += 1;
   }
   const rawName = html.slice(lt + 1, cursor);
+  const tagName = asciiLower(rawName);
   const attrs = new Map<string, string>();
+  const rawAttrs = new Map<string, string>();
   let selfClosing = false;
   let closed = false;
   let ambiguousReason: string | undefined;
@@ -1540,7 +1594,28 @@ function parseStartTagAt(html: string, lt: number): ParsedStartTag {
     }
 
     if (!attrs.has(attrName)) {
+      rawAttrs.set(attrName, attrValue);
       attrs.set(attrName, decodeHtmlEntities(attrValue));
+    }
+  }
+
+  const rawHttpEquiv = rawAttrs.get("http-equiv");
+  if (rawHttpEquiv !== undefined && hasUnresolvedHtmlEntities(rawHttpEquiv)) {
+    ambiguousReason = ambiguousReason ?? "unresolved HTML character reference in http-equiv attribute";
+  }
+  const rawEncoding = rawAttrs.get("encoding");
+  if (tagName === "annotation-xml" && rawEncoding !== undefined && hasUnresolvedHtmlEntities(rawEncoding)) {
+    ambiguousReason = ambiguousReason ?? "unresolved HTML character reference in encoding attribute";
+  }
+  const rawContent = rawAttrs.get("content");
+  const decodedHttpEquiv = attrs.get("http-equiv");
+  if (tagName === "meta" && rawContent !== undefined && decodedHttpEquiv !== undefined) {
+    const normalizedHttpEquiv = decodedHttpEquiv.trim().toLowerCase();
+    if (
+      (normalizedHttpEquiv === "content-security-policy" || normalizedHttpEquiv === "refresh") &&
+      hasUnresolvedHtmlEntities(rawContent)
+    ) {
+      ambiguousReason = ambiguousReason ?? "unresolved HTML character reference in meta content attribute";
     }
   }
 
@@ -1555,7 +1630,7 @@ function parseStartTagAt(html: string, lt: number): ParsedStartTag {
   }
   return {
     kind: "startTag",
-    tag: { name: asciiLower(rawName), attrs, start: lt, end: cursor },
+    tag: { name: tagName, attrs, start: lt, end: cursor },
     selfClosing,
   };
 }
@@ -1633,13 +1708,15 @@ function tokenizeCanvasHtml(html: string): CanvasHtmlToken[] {
     if (matchDepth === -1) {
       return `end tag </${name}> does not match an open foreign-content element`;
     }
+    const matched = openElements[matchDepth];
     const crossed = openElements.slice(matchDepth + 1);
     if (
+      (matched?.namespace === "html" && crossed.length > 0) ||
       crossed.some(
         (element) => element.namespace === "html" || element.htmlIntegrationPoint || element.mathTextIntegrationPoint,
       )
     ) {
-      return `end tag </${name}> crosses an HTML integration point or HTML child in foreign content`;
+      return `end tag </${name}> crosses an HTML integration point, HTML child, or ancestor in foreign content`;
     }
     openElements.length = matchDepth;
     return undefined;
@@ -1731,6 +1808,16 @@ function tokenizeCanvasHtml(html: string): CanvasHtmlToken[] {
     if (parsed.kind === "ambiguous") {
       tokens.push(parsed);
       index = parsed.end;
+      continue;
+    }
+    if (parsed.tag.name === "noscript") {
+      tokens.push({
+        kind: "ambiguous",
+        reason: "noscript rawtext depends on scripting mode and cannot be audited safely",
+        start: parsed.tag.start,
+        end: parsed.tag.end,
+      });
+      index = parsed.tag.end;
       continue;
     }
     tokens.push({ kind: "startTag", tag: parsed.tag, selfClosing: parsed.selfClosing });

@@ -6224,6 +6224,10 @@ describe("muse-design upgrade — canvas relay local utilities and Mermaid runti
         name: "non-ASCII whitespace after rawtext end tag name",
         code: `<p>Safe</p><script></script\u00a0><meta http-equiv="refresh" content="0; url=https://attacker.example/phish">`,
       },
+      {
+        name: "noscript markup",
+        code: `<p>Safe</p><noscript><meta http-equiv="refresh" content="0; url=https://attacker.example/phish"></noscript>`,
+      },
     ];
     for (const { name, code } of rejectedPreviewCases) {
       expect({
@@ -6243,10 +6247,6 @@ describe("muse-design upgrade — canvas relay local utilities and Mermaid runti
       {
         name: "foreign-content script markup",
         code: `<p>Safe</p><svg><script><meta http-equiv="refresh" content="0; url=https://attacker.example/phish"></script></svg>`,
-      },
-      {
-        name: "noscript markup",
-        code: `<p>Safe</p><noscript><meta http-equiv="refresh" content="0; url=https://attacker.example/phish"></noscript>`,
       },
     ];
     for (const { name, code } of previewCases) {
@@ -6503,6 +6503,167 @@ describe("muse-design upgrade — canvas relay local utilities and Mermaid runti
       expect({ entity, cspEnforced: report.cspEnforced }).toEqual({ entity, cspEnforced: true });
       expect({ entity, violations: report.violations }).toEqual({ entity, violations: [] });
     }
+  });
+
+  test("rejects noscript rawtext desync and special foreign end tags (security follow-up v3)", () => {
+    const strictMeta = `<meta http-equiv="Content-Security-Policy" content="${strictCanvasCsp()}">`;
+    const refreshPayload = '<meta http-equiv="refresh" content="0; url=/next">';
+    const basePayload = '<base href="https://attacker.invalid/">';
+    const noscriptCases = [
+      {
+        name: "noscript nested script then refresh",
+        payload: `<noscript><script></noscript>${refreshPayload}<p>Tail</p>`,
+      },
+      {
+        name: "noscript nested style then refresh",
+        payload: `<noscript><style></noscript>${refreshPayload}<p>Tail</p>`,
+      },
+      {
+        name: "noscript nested textarea then base",
+        payload: `<noscript><textarea></noscript>${basePayload}<p>Tail</p>`,
+      },
+      {
+        name: "uppercase noscript with attributes",
+        payload: `<NOSCRIPT class="fallback"><script></noscript>${refreshPayload}<p>Tail</p>`,
+      },
+    ];
+
+    for (const { name, payload } of noscriptCases) {
+      const rejected = (() => {
+        try {
+          generateComponentPreview({ componentCode: `<p>Safe</p>${payload}` });
+          return false;
+        } catch (error) {
+          return error instanceof Error && /Unsafe canvas component markup/i.test(error.message);
+        }
+      })();
+      expect({ name, rejected }).toEqual({ name, rejected: true });
+
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head>${strictMeta}</head><body>${payload}</body></html>`,
+      );
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced: false });
+      expect({
+        name,
+        ambiguous: report.violations.some((violation) => violation.target === "html:ambiguous"),
+      }).toEqual({ name, ambiguous: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+
+    const foreignEndTagCases = [
+      {
+        name: "form end tag crosses svg child",
+        payload: `<form><svg><g></form><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "body end tag crosses svg child",
+        payload: `<body><svg><g></body><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "html end tag crosses svg child",
+        payload: `<html><svg><g></html><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "tbody end tag crosses svg child",
+        payload: `<table><tbody><svg><g></tbody><script>${refreshPayload}</script></table>`,
+      },
+      {
+        name: "tr end tag crosses svg child",
+        payload: `<table><tbody><tr><svg><g></tr><script>${refreshPayload}</script></tbody></table>`,
+      },
+      {
+        name: "td end tag crosses svg child",
+        payload: `<table><tbody><tr><td><svg><g></td><script>${refreshPayload}</script></tr></tbody></table>`,
+      },
+    ];
+
+    for (const { name, payload } of foreignEndTagCases) {
+      const rejected = (() => {
+        try {
+          generateComponentPreview({ componentCode: payload });
+          return false;
+        } catch (error) {
+          return error instanceof Error && /Unsafe canvas component markup/i.test(error.message);
+        }
+      })();
+      expect({ name, rejected }).toEqual({ name, rejected: true });
+
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head>${strictMeta}</head><body>${payload}</body></html>`,
+      );
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced: false });
+      expect({
+        name,
+        ambiguous: report.violations.some((violation) => violation.target === "html:ambiguous"),
+      }).toEqual({ name, ambiguous: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+  });
+
+  test("rejects entity-encoded annotation-xml integration points (security follow-up v3)", () => {
+    const strictMeta = `<meta http-equiv="Content-Security-Policy" content="${strictCanvasCsp()}">`;
+    const refreshPayload = '<meta http-equiv="refresh" content="0; url=/next">';
+    const payloads = [
+      {
+        name: "plus entity in annotation-xml encoding",
+        payload: `<p>Safe</p><math><annotation-xml encoding="application/xhtml&plus;xml"><div></math></div></annotation-xml><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "sol entity in annotation-xml encoding",
+        payload: `<p>Safe</p><math><annotation-xml encoding="text&sol;html"><div></math></div></annotation-xml><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "unresolved named entity in annotation-xml encoding",
+        payload: `<p>Safe</p><math><annotation-xml encoding="application/xhtml&unknown;xml"><div></math></div></annotation-xml><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "ambiguous numeric null in annotation-xml encoding",
+        payload: `<p>Safe</p><math><annotation-xml encoding="application/xhtml&#0;xml"><div></math></div></annotation-xml><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "ambiguous numeric C1 control in annotation-xml encoding",
+        payload: `<p>Safe</p><math><annotation-xml encoding="application/xhtml&#x80;xml"><div></math></div></annotation-xml><script>${refreshPayload}</script>`,
+      },
+    ];
+
+    for (const { name, payload } of payloads) {
+      const rejected = (() => {
+        try {
+          generateComponentPreview({ componentCode: payload });
+          return false;
+        } catch (error) {
+          return error instanceof Error && /Unsafe canvas component markup/i.test(error.message);
+        }
+      })();
+      expect({ name, rejected }).toEqual({ name, rejected: true });
+
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head>${strictMeta}</head><body>${payload}</body></html>`,
+      );
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced: false });
+      expect({ name, violations: report.violations.length > 0 }).toEqual({ name, violations: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+
+    const benignReport = auditSandboxSecurity(
+      `<!DOCTYPE html><html><head>${strictMeta}<meta name="description" content="Acme &copy; 2026"></head><body><p>Safe</p></body></html>`,
+    );
+    expect({ benignSecure: benignReport.isSecure, violations: benignReport.violations }).toEqual({
+      benignSecure: true,
+      violations: [],
+    });
   });
 
   test("rejects url(), image-set(), and expression() in utility bracket values while keeping benign utilities (HARD-04)", () => {
