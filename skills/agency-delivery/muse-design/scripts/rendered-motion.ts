@@ -70,8 +70,9 @@ export const LAYOUT_PROPERTIES = [
   "border-width",
 ];
 
-export const MAX_MICRO_INTERACTION_MS = 2000;
-export const MAX_PRESS_FEEDBACK_MS = 100;
+export const MAX_MICRO_INTERACTION_MS = 200;
+export const MAX_CONTENT_TRANSITION_MS = 500;
+export const MAX_PRESS_FEEDBACK_MS = 160;
 export const MAX_LOADING_DELAY_MS = 300;
 export const AUTO_MOTION_LIMIT_MS = 5000;
 export const MAX_FLASHES_PER_SECOND = 3;
@@ -94,6 +95,7 @@ export interface MotionEntry {
   feedbackMs?: number;
   appearsAfterMs?: number;
   layoutExceptionReason?: string;
+  durationExceptionReason?: string;
 }
 
 export interface MotionMetrics {
@@ -178,11 +180,16 @@ function validateMotionEntry(entry: MotionEntry, index: number): string[] {
   }
   if (!isFiniteNumber(entry.durationMs) || entry.durationMs < 0) {
     issues.push(`${label} missing or invalid durationMs`);
-  } else if (
-    (entry.kind === "micro-interaction" || entry.kind === "page-transition" || entry.kind === "scroll-reveal") &&
-    entry.durationMs > MAX_MICRO_INTERACTION_MS
-  ) {
+  } else if (entry.kind === "micro-interaction" && entry.durationMs > MAX_MICRO_INTERACTION_MS) {
     issues.push(`${label} duration ${entry.durationMs}ms exceeds ${MAX_MICRO_INTERACTION_MS}ms budget`);
+  } else if (
+    (entry.kind === "page-transition" || entry.kind === "scroll-reveal") &&
+    entry.durationMs > MAX_CONTENT_TRANSITION_MS &&
+    !hasText(entry.durationExceptionReason)
+  ) {
+    issues.push(
+      `${label} duration ${entry.durationMs}ms exceeds ${MAX_CONTENT_TRANSITION_MS}ms budget without durationExceptionReason`,
+    );
   }
   if (!Array.isArray(entry.properties) || entry.properties.length === 0) {
     issues.push(`${label} missing properties list`);
@@ -193,8 +200,8 @@ function validateMotionEntry(entry: MotionEntry, index: number): string[] {
     }
   }
   if (entry.kind === "press-feedback") {
-    if (!isFiniteNumber(entry.feedbackMs) || entry.feedbackMs >= MAX_PRESS_FEEDBACK_MS) {
-      issues.push(`${label} press-feedback requires feedbackMs < ${MAX_PRESS_FEEDBACK_MS}`);
+    if (!isFiniteNumber(entry.feedbackMs) || entry.feedbackMs < 0 || entry.feedbackMs > MAX_PRESS_FEEDBACK_MS) {
+      issues.push(`${label} press-feedback requires feedbackMs <= ${MAX_PRESS_FEEDBACK_MS}`);
     }
   }
   if (entry.kind === "loading-feedback") {

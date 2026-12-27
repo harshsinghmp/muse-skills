@@ -29,8 +29,8 @@ applicable cell; mark `N/A` with a reason rather than leaving ambiguous blanks.
 
 - Precedence when multiple states apply: disabled > loading > active > focus >
   hover > default.
-- Loading feedback appears after ~300ms; press feedback is immediate;
-  micro-interactions stay <= 2s.
+- Loading feedback appears after ~300ms; press feedback is immediate (≤160ms);
+  micro-interactions stay ≤200ms; page transitions ≤500ms with justification.
 - Hover-only behavior is prohibited on touch; focus-visible is preserved for
   keyboard; reduced-motion alternative is defined; pointer targets are
   ≥24×24 CSS px where WCAG 2.2 exceptions do not apply (~44–48px preferred).

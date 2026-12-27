@@ -9,7 +9,7 @@
 
 - [ ] All animations respect `prefers-reduced-motion: reduce`
 - [ ] No animation causes layout shift (only `transform`/`opacity` animated)
-- [ ] Animation durations within canonical tables (sub-300ms for UI)
+- [ ] Animation durations within the canonical scale in `principles.md` §3 (micro/state ≤200ms, press ≤160ms, popover/modal 200–400ms, large/route ≤500ms with justification)
 - [ ] No scroll-jack or content hiding
 - [ ] Tab-focus indicators visible on animated elements
 - [ ] No infinite loops without user control (pause/reverse)
@@ -21,7 +21,7 @@
 |:---|:---|:---|
 | Reduced-motion ignored | `AUTO-REPAIR` | `animate` (add media query) |
 | Layout-shift-inducing animation | `PROPOSE-DIFF` | `refactor-ui` |
-| Duration >500ms for UI feedback | `AUTO-REPAIR` | `animate` (tighten to ≤300ms) |
+| Duration outside the canonical scale (`principles.md` §3) for UI feedback | `AUTO-REPAIR` | `animate` (tighten to the matching tier) |
 | Vestibular trigger risk | `PROPOSE-DIFF` | `design` (redesign motion) |
 
 ## Output

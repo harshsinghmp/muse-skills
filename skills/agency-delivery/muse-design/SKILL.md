@@ -394,7 +394,7 @@ and no support reference.
   enhancement (static fallback, transform/opacity only, no layout properties
   without documented exception); restrained decorative parallax; scroll-snap and
   carousel controls without traps or unstopped autoplay; motion budgets (press
-  feedback <100ms, micro/transitions ≤2s, loading feedback by ~300ms, flashing
+  feedback ≤160ms, micro-interactions ≤200ms, page transitions ≤500ms with justification, loading feedback by ~300ms, flashing
   ≤3/sec, pause/stop for auto-loop >5s, hover/focus content dismissible and
   persistent); required views and real browser/device evidence; rendered-motion report
   shape; six-field critical findings; explicit tool boundary.

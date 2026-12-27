@@ -158,7 +158,7 @@ Toggle `data-active` in/out of `startViewTransition` to curtain the old state ov
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-  .overlay { transition: opacity 300ms ease; opacity: 0; }
+  .overlay { transition: opacity 200ms ease; opacity: 0; }
   .overlay[data-active] { opacity: 1; transform: none; } /* short opacity fade instead of scale */
 }
 ```
