@@ -22,6 +22,8 @@ import {
   scaffoldBrandAssets,
 } from "../skills/agency-delivery/muse-design/scripts/brand-assets";
 import {
+  auditSandboxSecurity,
+  compileLocalUtilityCss,
   generateComponentPreview,
   validateAndExportMermaidGraph,
 } from "../skills/agency-delivery/muse-design/scripts/canvas-relay";
@@ -5590,6 +5592,11 @@ describe("muse-design upgrade — audit evidence, tell-scan, and kept reports", 
 });
 
 describe("muse-design upgrade — canvas relay local utilities and Mermaid runtime", () => {
+  const strictCanvasCsp = (scriptSrc = "'nonce-abc123'") =>
+    `default-src 'none'; style-src 'unsafe-inline'; script-src ${scriptSrc}; img-src data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none';`;
+  const strictCanvasPage = (body: string, scriptSrc = "'nonce-abc123'") =>
+    `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="${strictCanvasCsp(scriptSrc)}"></head><body>${body}</body></html>`;
+
   test("emits local utility CSS under CSP and honors includeTailwind without network runtimes", () => {
     const code =
       '<button class="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 md:flex">Click</button>';
@@ -5676,6 +5683,1010 @@ describe("muse-design upgrade — canvas relay local utilities and Mermaid runti
       expect(fs.readFileSync(htmlPath, "utf8")).toContain("mermaid.initialize");
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("audits strict CSP directives and rejects permissive, navigation, script, and URL bypasses (NEW-05)", () => {
+    const strictPositive = auditSandboxSecurity(
+      strictCanvasPage('<h1>Safe</h1><script nonce="abc123">console.log("ok")</script>'),
+    );
+    expect(strictPositive.isSecure).toBe(true);
+    expect(strictPositive.cspEnforced).toBe(true);
+    expect(strictPositive.violations).toEqual([]);
+    expect(strictPositive.summary).toContain("certified");
+
+    const hashPositive = auditSandboxSecurity(strictCanvasPage("<h1>Hashed</h1>", "'sha256-abc123='"));
+    expect(hashPositive.isSecure).toBe(true);
+    expect(hashPositive.cspEnforced).toBe(true);
+
+    const attributeOrderPositive = auditSandboxSecurity(
+      `<!DOCTYPE html><html><head><meta\n  content="default-src   'none'; script-src\n'nonce-abc123'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"\n  http-equiv="Content-Security-Policy"\n></head><body><h1>Order tolerant</h1></body></html>`,
+    );
+    expect(attributeOrderPositive.isSecure).toBe(true);
+    expect(attributeOrderPositive.cspEnforced).toBe(true);
+
+    const negativeCases: Array<{ name: string; html: string; cspEnforced: boolean }> = [
+      {
+        name: "permissive CSP",
+        html: `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src *; script-src * 'unsafe-eval'; object-src *"></head><body><p>Hi</p></body></html>`,
+        cspEnforced: false,
+      },
+      {
+        name: "wildcard script host",
+        html: strictCanvasPage("<p>Hi</p>", "* https://*.attacker.example"),
+        cspEnforced: false,
+      },
+      {
+        name: "https script host",
+        html: strictCanvasPage("<p>Hi</p>", "'nonce-abc123' https://cdn.example/app.js"),
+        cspEnforced: false,
+      },
+      {
+        name: "data script source",
+        html: strictCanvasPage("<p>Hi</p>", "'nonce-abc123' data:"),
+        cspEnforced: false,
+      },
+      {
+        name: "unsafe-eval",
+        html: strictCanvasPage("<p>Hi</p>", "'nonce-abc123' 'unsafe-eval'"),
+        cspEnforced: false,
+      },
+      {
+        name: "unsafe-inline",
+        html: strictCanvasPage("<p>Hi</p>", "'nonce-abc123' 'unsafe-inline'"),
+        cspEnforced: false,
+      },
+      {
+        name: "missing object-src",
+        html: `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-abc123'; frame-src 'none'; base-uri 'none'; form-action 'none'"></head><body><p>Hi</p></body></html>`,
+        cspEnforced: false,
+      },
+      {
+        name: "missing frame-src",
+        html: `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-abc123'; object-src 'none'; base-uri 'none'; form-action 'none'"></head><body><p>Hi</p></body></html>`,
+        cspEnforced: false,
+      },
+      {
+        name: "missing base-uri",
+        html: `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-abc123'; object-src 'none'; frame-src 'none'; form-action 'none'"></head><body><p>Hi</p></body></html>`,
+        cspEnforced: false,
+      },
+      {
+        name: "missing form-action",
+        html: `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-abc123'; object-src 'none'; frame-src 'none'; base-uri 'none'"></head><body><p>Hi</p></body></html>`,
+        cspEnforced: false,
+      },
+      {
+        name: "external script",
+        html: strictCanvasPage('<script src="https://cdn.example/app.js"></script>'),
+        cspEnforced: true,
+      },
+      {
+        name: "attribute-order permissive CSP",
+        html: `<!DOCTYPE html><html><head><meta content="default-src *; script-src *" http-equiv="Content-Security-Policy"></head><body><p>Hi</p></body></html>`,
+        cspEnforced: false,
+      },
+      {
+        name: "meta refresh",
+        html: strictCanvasPage('<meta http-equiv="refresh" content="0; url=https://attacker.example/phish"><p>Hi</p>'),
+        cspEnforced: true,
+      },
+      {
+        name: "inline event handler",
+        html: strictCanvasPage('<img src="x" alt="x" onerror="alert(1)">'),
+        cspEnforced: true,
+      },
+      {
+        name: "javascript URL",
+        html: strictCanvasPage('<a href="javascript:alert(1)">Click</a>'),
+        cspEnforced: true,
+      },
+      {
+        name: "obfuscated javascript URL",
+        html: strictCanvasPage('<a href="java&#10;script:alert(1)">Click</a>'),
+        cspEnforced: true,
+      },
+      {
+        name: "base element",
+        html: strictCanvasPage('<base href="https://attacker.example/"><p>Hi</p>'),
+        cspEnforced: true,
+      },
+    ];
+
+    for (const { name, html, cspEnforced } of negativeCases) {
+      const report = auditSandboxSecurity(html);
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced });
+      expect({ name, violations: report.violations.length > 0 }).toEqual({ name, violations: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+  });
+
+  test("strips meta and base from component previews, enforces navigation CSP, and keeps benign markup (NEW-25)", () => {
+    const preview = generateComponentPreview({
+      componentCode:
+        '<div>Safe</div><META http-equiv="refresh" content="0; url=https://attacker.example/phish"><base href="https://attacker.example/"><button class="px-4">Go</button>',
+    });
+    expect(preview.renderedHtml).not.toMatch(/http-equiv\s*=\s*["']?refresh/i);
+    expect(preview.renderedHtml).not.toMatch(/<base\b/i);
+    expect(preview.renderedHtml).not.toContain("https://attacker.example/");
+    expect(preview.renderedHtml).toContain("<div>Safe</div>");
+    expect(preview.renderedHtml).toContain('<button class="px-4">Go</button>');
+    expect(preview.utilityCss).toContain(".px-4 { padding-inline: 1rem; }");
+    expect(preview.cspPolicy).toContain("object-src 'none'");
+    expect(preview.cspPolicy).toContain("frame-src 'none'");
+    expect(preview.cspPolicy).toContain("base-uri 'none'");
+    expect(preview.cspPolicy).toContain("form-action 'none'");
+
+    const audit = auditSandboxSecurity(preview.renderedHtml);
+    expect(audit.isSecure).toBe(true);
+    expect(audit.violations).toEqual([]);
+
+    const unsafePreviewAudit = auditSandboxSecurity(
+      `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-abc123'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"></head><body><meta http-equiv="refresh" content="0; url=https://attacker.example/"><p>Unsafe</p></body></html>`,
+    );
+    expect(unsafePreviewAudit.isSecure).toBe(false);
+  });
+
+  test("accepts preview hot-swap messages only from the parent window and matching origin (HARD-03)", () => {
+    const preview = generateComponentPreview({ componentCode: "<p>Safe</p>" });
+    const previewScript = /<script nonce="[^"]+">([\s\S]*?)<\/script>/.exec(preview.renderedHtml)?.[1] ?? "";
+    expect(previewScript).toContain("event.source !== window.parent");
+
+    let containerHtml = "<p>initial</p>";
+    const listeners: Array<(event: { origin: string; source: unknown; data?: unknown }) => void> = [];
+    const parentWindow = {};
+    const fakeWindow = {
+      parent: parentWindow,
+      location: { origin: "https://preview.example" },
+      addEventListener: (
+        _type: string,
+        listener: (event: { origin: string; source: unknown; data?: unknown }) => void,
+      ) => listeners.push(listener),
+    };
+    const container = {
+      get innerHTML() {
+        return containerHtml;
+      },
+      set innerHTML(value: string) {
+        containerHtml = value;
+      },
+    };
+    const fakeDocument = { querySelector: () => container };
+    class FakeDOMParser {
+      parseFromString(html: string) {
+        return { querySelectorAll: () => [], body: { innerHTML: html } };
+      }
+    }
+    const attach = new Function("window", "document", "DOMParser", previewScript);
+    attach(fakeWindow, fakeDocument, FakeDOMParser);
+    expect(listeners).toHaveLength(1);
+
+    const listener = listeners[0];
+    if (!listener) throw new Error("preview message listener missing");
+    listener({
+      origin: "https://preview.example",
+      source: {},
+      data: { type: "CANVAS_UPDATE", html: "<p>sibling</p>" },
+    });
+    expect(containerHtml).toBe("<p>initial</p>");
+
+    listener({
+      origin: "https://other.example",
+      source: parentWindow,
+      data: { type: "CANVAS_UPDATE", html: "<p>cross-origin</p>" },
+    });
+    expect(containerHtml).toBe("<p>initial</p>");
+
+    listener({
+      origin: "https://preview.example",
+      source: parentWindow,
+      data: { type: "CANVAS_UPDATE", html: "<p>parent</p>" },
+    });
+    expect(containerHtml).toBe("<p>parent</p>");
+  });
+
+  test("limits Mermaid runtimePath to .js/.mjs files within the 5 MiB cap (HARD-02)", () => {
+    const source = 'flowchart TD\n  A["Start"] --> B["End"]';
+    const runtime = "window.mermaid = { initialize: function () {}, run: function () {} };";
+    const dir = tempDir("muse-canvas-runtime-cap-");
+    try {
+      const mjsPath = path.join(dir, "mermaid-local.mjs");
+      fs.writeFileSync(mjsPath, runtime, "utf8");
+      const mjsResult = validateAndExportMermaidGraph(source, { runtimePath: mjsPath });
+      expect(mjsResult.renderMode).toBe("local-runtime");
+      expect(mjsResult.exportedHtml).toContain("window.mermaid");
+
+      for (const filename of ["mermaid-local.txt", "mermaid-local.cjs", "mermaid-local.js.txt"]) {
+        const rejectedPath = path.join(dir, filename);
+        fs.writeFileSync(rejectedPath, runtime, "utf8");
+        expect(() => validateAndExportMermaidGraph(source, { runtimePath: rejectedPath })).toThrow(/\.js or \.mjs/i);
+      }
+
+      const oversizedPath = path.join(dir, "oversized.js");
+      fs.writeFileSync(oversizedPath, Buffer.alloc(5 * 1024 * 1024 + 1, "a"));
+      expect(() => validateAndExportMermaidGraph(source, { runtimePath: oversizedPath })).toThrow(/5 MiB|cap|exceeds/i);
+
+      const mmdPath = path.join(dir, "graph.mmd");
+      fs.writeFileSync(mmdPath, source, "utf8");
+      const rejectedCli = spawnSync(
+        "bun",
+        [
+          path.join(DESIGN_DIR, "scripts/canvas-relay.ts"),
+          "--export-mermaid",
+          "--input",
+          mmdPath,
+          "--mermaid-runtime",
+          path.join(dir, "mermaid-local.txt"),
+          "--json",
+        ],
+        { encoding: "utf8" },
+      );
+      expect(rejectedCli.status).not.toBe(0);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("rejects ambiguous HTML tokenizer constructs in previews and audits (NEW-25 security follow-up)", () => {
+    const strictMeta = `<meta http-equiv="Content-Security-Policy" content="${strictCanvasCsp()}">`;
+    const ambiguousPreviewCases = [
+      {
+        name: "script end-tag attributes bypass",
+        code: '<p>Safe</p><script></script foo><meta http-equiv="refresh" content="0; url=https://attacker.example/phish"><base href="https://attacker.example/">',
+      },
+      {
+        name: "script end-tag solidus bypass",
+        code: '<p>Safe</p><script></script/><meta http-equiv="refresh" content="0; url=https://attacker.example/phish">',
+      },
+      {
+        name: "style end-tag attributes bypass",
+        code: '<p>Safe</p><style></style foo><meta http-equiv="refresh" content="0; url=https://attacker.example/phish">',
+      },
+      {
+        name: "abrupt comment close bypass",
+        code: '<p>Safe</p><!--><meta http-equiv="refresh" content="0; url=https://attacker.example/phish">',
+      },
+      {
+        name: "bang comment close bypass",
+        code: '<p>Safe</p><!-- --!><meta http-equiv="refresh" content="0; url=https://attacker.example/phish">',
+      },
+      {
+        name: "bogus CDATA bypass",
+        code: '<p>Safe</p><![CDATA[><meta http-equiv="refresh" content="0; url=https://attacker.example/phish">',
+      },
+    ];
+
+    for (const { name, code } of ambiguousPreviewCases) {
+      expect({
+        name,
+        rejected: (() => {
+          try {
+            generateComponentPreview({ componentCode: code });
+            return false;
+          } catch (error) {
+            return error instanceof Error && /Unsafe canvas component markup/i.test(error.message);
+          }
+        })(),
+      }).toEqual({ name, rejected: true });
+    }
+
+    const ambiguousAuditCases = [
+      {
+        name: "abrupt comment close",
+        payload: '<!--><meta http-equiv="refresh" content="0; url=https://attacker.example/phish">',
+      },
+      {
+        name: "bang comment close",
+        payload: '<!-- --!><meta http-equiv="refresh" content="0; url=https://attacker.example/phish">',
+      },
+      {
+        name: "script end-tag attributes",
+        payload: '<script></script foo><meta http-equiv="refresh" content="0; url=https://attacker.example/phish">',
+      },
+      {
+        name: "script end-tag solidus",
+        payload: '<script></script/><meta http-equiv="refresh" content="0; url=https://attacker.example/phish">',
+      },
+      {
+        name: "style end-tag attributes",
+        payload: '<style></style foo><meta http-equiv="refresh" content="0; url=https://attacker.example/phish">',
+      },
+      {
+        name: "bogus CDATA",
+        payload: '<![CDATA[><meta http-equiv="refresh" content="0; url=https://attacker.example/phish">',
+      },
+      {
+        name: "script end-tag attributes before external script",
+        payload: '<script></script foo><script src="https://attacker.example/x.js"></script>',
+      },
+    ];
+
+    for (const { name, payload } of ambiguousAuditCases) {
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head>${strictMeta}${payload}</head><body><p>Safe</p></body></html>`,
+      );
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced: false });
+      expect({ name, violations: report.violations.length > 0 }).toEqual({ name, violations: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+  });
+
+  test("requires active CSP meta in head before content and rejects inert contexts (NEW-05 security follow-up)", () => {
+    const strictMeta = `<meta http-equiv="Content-Security-Policy" content="${strictCanvasCsp()}">`;
+    const contextCases = [
+      {
+        name: "inline script before CSP meta",
+        html: `<!DOCTYPE html><html><head><script>alert(document.domain)</script>${strictMeta}</head><body><p>Safe</p></body></html>`,
+      },
+      {
+        name: "CSP meta in body",
+        html: `<!DOCTYPE html><html><head></head><body>${strictMeta}<script>alert(1)</script></body></html>`,
+      },
+      {
+        name: "CSP meta inside template",
+        html: `<!DOCTYPE html><html><head><template>${strictMeta}</template><script>alert(1)</script></head><body></body></html>`,
+      },
+      {
+        name: "CSP meta inside noscript",
+        html: `<!DOCTYPE html><html><head><noscript>${strictMeta}</noscript><script>alert(1)</script></head><body></body></html>`,
+      },
+      {
+        name: "CSP meta after style in head",
+        html: `<!DOCTYPE html><html><head><style>body{color:red}</style>${strictMeta}</head><body><p>Safe</p></body></html>`,
+      },
+      {
+        name: "non-whitespace text before CSP meta",
+        html: `<!DOCTYPE html><html><head>prelude${strictMeta}</head><body><p>Safe</p></body></html>`,
+      },
+    ];
+
+    for (const { name, html } of contextCases) {
+      const report = auditSandboxSecurity(html);
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced: false });
+      expect({ name, violations: report.violations.length > 0 }).toEqual({ name, violations: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+
+    const benignHeadOrder = auditSandboxSecurity(
+      `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Safe</title>${strictMeta}</head><body><p>Safe</p></body></html>`,
+    );
+    expect(benignHeadOrder.isSecure).toBe(true);
+    expect(benignHeadOrder.cspEnforced).toBe(true);
+  });
+
+  test("validates granular script directives, external fetch directives, and SVG script attributes (NEW-05 security follow-up)", () => {
+    const cspWith = (replacements: Array<[string, string]>) => {
+      let policy = strictCanvasCsp();
+      for (const [from, to] of replacements) policy = policy.replace(from, to);
+      return policy;
+    };
+    const pageWith = (policy: string, body = "<p>Safe</p>") =>
+      `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="${policy}"></head><body>${body}</body></html>`;
+
+    const directiveCases = [
+      {
+        name: "script-src-elem unsafe-inline",
+        html: pageWith(
+          cspWith([["script-src 'nonce-abc123';", "script-src 'nonce-abc123'; script-src-elem 'unsafe-inline';"]]),
+          "<script>alert(1)</script>",
+        ),
+        target: "meta:CSP:script-src-elem",
+      },
+      {
+        name: "script-src-elem remote source",
+        html: pageWith(
+          cspWith([
+            ["script-src 'nonce-abc123';", "script-src 'nonce-abc123'; script-src-elem https://attacker.example/x.js;"],
+          ]),
+        ),
+        target: "meta:CSP:script-src-elem",
+      },
+      {
+        name: "script-src-attr unsafe-inline",
+        html: pageWith(
+          cspWith([["script-src 'nonce-abc123';", "script-src 'nonce-abc123'; script-src-attr 'unsafe-inline';"]]),
+        ),
+        target: "meta:CSP:script-src-attr",
+      },
+      {
+        name: "permissive img-src",
+        html: pageWith(cspWith([["img-src data:", "img-src *;"]]), '<img src="https://attacker.example/pixel">'),
+        target: "meta:CSP:img-src",
+      },
+      {
+        name: "remote img-src host",
+        html: pageWith(
+          cspWith([["img-src data:", "img-src https://attacker.example/pixel.png;"]]),
+          '<img src="https://attacker.example/pixel">',
+        ),
+        target: "meta:CSP:img-src",
+      },
+      {
+        name: "permissive connect-src",
+        html: pageWith(
+          cspWith([["img-src data:", "img-src data:; connect-src *;"]]),
+          '<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">',
+        ),
+        target: "meta:CSP:connect-src",
+      },
+      {
+        name: "permissive style-src",
+        html: pageWith(cspWith([["style-src 'unsafe-inline';", "style-src * 'unsafe-inline';"]])),
+        target: "meta:CSP:style-src",
+      },
+      {
+        name: "permissive worker-src",
+        html: pageWith(
+          cspWith([["img-src data:", "img-src data:; worker-src *;"]]),
+          '<img src="https://attacker.example/pixel">',
+        ),
+        target: "meta:CSP:worker-src",
+      },
+      {
+        name: "permissive font-src",
+        html: pageWith(
+          cspWith([["img-src data:", "img-src data:; font-src https://attacker.example/font.woff2;"]]),
+          '<img src="https://attacker.example/pixel">',
+        ),
+        target: "meta:CSP:font-src",
+      },
+      {
+        name: "permissive media-src",
+        html: pageWith(
+          cspWith([["img-src data:", "img-src data:; media-src https://attacker.example/audio.mp3;"]]),
+          '<img src="https://attacker.example/pixel">',
+        ),
+        target: "meta:CSP:media-src",
+      },
+      {
+        name: "report-uri exfiltration",
+        html: pageWith(
+          cspWith([["img-src data:", "img-src data:; report-uri https://attacker.example/report;"]]),
+          '<img src="https://attacker.example/pixel">',
+        ),
+        target: "meta:CSP:report-uri",
+      },
+      {
+        name: "svg script href external",
+        html: pageWith(strictCanvasCsp(), '<svg><script href="https://attacker.example/x.js"></script></svg>'),
+        target: "script:external",
+      },
+      {
+        name: "svg script xlink:href external",
+        html: pageWith(strictCanvasCsp(), '<svg><script xlink:href="https://attacker.example/x.js"></script></svg>'),
+        target: "script:external",
+      },
+    ];
+
+    for (const { name, html, target } of directiveCases) {
+      const report = auditSandboxSecurity(html);
+      const expectedCspEnforced = target === "script:external";
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({
+        name,
+        cspEnforced: expectedCspEnforced,
+      });
+      expect({ name, targets: report.violations.some((violation) => violation.target === target) }).toEqual({
+        name,
+        targets: true,
+      });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+
+    const positive = auditSandboxSecurity(
+      pageWith(
+        cspWith([
+          [
+            "script-src 'nonce-abc123';",
+            "script-src 'nonce-abc123'; script-src-elem 'nonce-abc123'; script-src-attr 'none';",
+          ],
+          ["img-src data:", "img-src 'self' data:; connect-src 'none'; worker-src 'none';"],
+        ]),
+        '<svg><script nonce="abc123">console.log("ok")</script></svg>',
+      ),
+    );
+    expect(positive.isSecure).toBe(true);
+    expect(positive.cspEnforced).toBe(true);
+  });
+
+  test("rejects tag-name, stray-quote, foreign-content, and noscript tokenizer divergences (security follow-up)", () => {
+    const strictMeta = `<meta http-equiv="Content-Security-Policy" content="${strictCanvasCsp()}">`;
+    const refreshPayload = '<meta http-equiv="refresh" content="0; url=https://attacker.example/phish">';
+    const rejectedPreviewCases = [
+      {
+        name: "stray quote in malformed end tag",
+        code: `<p>Safe</p></div ">${refreshPayload}`,
+      },
+      {
+        name: "stray quote in body doctype",
+        code: `<p>Safe</p><!doctype html ">${refreshPayload}`,
+      },
+      {
+        name: "malformed script-like tag name",
+        code: `<p>Safe</p><script_x><meta http-equiv="refresh" content="0; url=https://attacker.example/phish"><base href="https://attacker.example/"></script>`,
+      },
+      {
+        name: "non-ASCII whitespace after rawtext end tag name",
+        code: `<p>Safe</p><script></script\u00a0><meta http-equiv="refresh" content="0; url=https://attacker.example/phish">`,
+      },
+      {
+        name: "noscript markup",
+        code: `<p>Safe</p><noscript><meta http-equiv="refresh" content="0; url=https://attacker.example/phish"></noscript>`,
+      },
+    ];
+    for (const { name, code } of rejectedPreviewCases) {
+      expect({
+        name,
+        rejected: (() => {
+          try {
+            generateComponentPreview({ componentCode: code });
+            return false;
+          } catch (error) {
+            return error instanceof Error && /Unsafe canvas component markup/i.test(error.message);
+          }
+        })(),
+      }).toEqual({ name, rejected: true });
+    }
+
+    const previewCases = [
+      {
+        name: "foreign-content script markup",
+        code: `<p>Safe</p><svg><script><meta http-equiv="refresh" content="0; url=https://attacker.example/phish"></script></svg>`,
+      },
+    ];
+    for (const { name, code } of previewCases) {
+      const preview = generateComponentPreview({ componentCode: code });
+      const audit = auditSandboxSecurity(preview.renderedHtml);
+      expect({ name, rawRefresh: /http-equiv\s*=\s*["']?refresh/i.test(preview.renderedHtml) }).toEqual({
+        name,
+        rawRefresh: false,
+      });
+      expect({ name, rawBase: /<base\b/i.test(preview.renderedHtml) }).toEqual({ name, rawBase: false });
+      expect({ name, hasAttackerUrl: preview.renderedHtml.includes("attacker.example") }).toEqual({
+        name,
+        hasAttackerUrl: false,
+      });
+      expect({ name, previewAudit: audit.isSecure }).toEqual({ name, previewAudit: true });
+    }
+
+    const auditCases = [
+      {
+        name: "stray quote in malformed end tag",
+        payload: `<p>Safe</p></div ">${refreshPayload}`,
+      },
+      {
+        name: "stray quote in body doctype",
+        payload: `<p>Safe</p><!doctype html ">${refreshPayload}`,
+      },
+      {
+        name: "malformed script-like tag name",
+        payload: `<script_x>${refreshPayload}</script>`,
+      },
+      {
+        name: "non-ASCII whitespace after rawtext end tag name",
+        payload: `<script></script\u00a0>${refreshPayload}`,
+      },
+      {
+        name: "svg script markup",
+        payload: `<svg><script>${refreshPayload}</script></svg>`,
+      },
+      {
+        name: "svg style markup",
+        payload: `<svg><style>${refreshPayload}</style></svg>`,
+      },
+      {
+        name: "math style markup",
+        payload: `<math><style>${refreshPayload}</style></math>`,
+      },
+      {
+        name: "noscript markup",
+        payload: `<noscript>${refreshPayload}</noscript>`,
+      },
+    ];
+
+    for (const { name, payload } of auditCases) {
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head>${strictMeta}</head><body>${payload}</body></html>`,
+      );
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, refresh: report.violations.some((violation) => violation.target === "meta:refresh") }).toEqual({
+        name,
+        refresh: true,
+      });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+
+    const forgedPolicies = [
+      {
+        name: "meta_x tag name",
+        html: `<!DOCTYPE html><html><head><meta_x http-equiv="Content-Security-Policy" content="${strictCanvasCsp()}"></head><body><script>alert(1)</script></body></html>`,
+      },
+      {
+        name: "NBSP tag name",
+        html: `<!DOCTYPE html><html><head><meta\u00a0http-equiv="Content-Security-Policy" content="${strictCanvasCsp()}"></head><body><script>alert(1)</script></body></html>`,
+      },
+    ];
+
+    for (const { name, html } of forgedPolicies) {
+      const report = auditSandboxSecurity(html);
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced: false });
+      expect({ name, violations: report.violations.length > 0 }).toEqual({ name, violations: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+  });
+
+  test("requires exact http-equiv matching and ASCII-only CSP whitespace/directives (security follow-up)", () => {
+    const strict = strictCanvasCsp();
+    const cspWithPaddedHttpEquiv = [
+      {
+        name: "space-padded http-equiv",
+        value: " Content-Security-Policy ",
+      },
+      {
+        name: "tab/newline-padded http-equiv",
+        value: "\tContent-Security-Policy\n",
+      },
+    ];
+    for (const { name, value } of cspWithPaddedHttpEquiv) {
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head><meta http-equiv="${value}" content="${strict}"></head><body><script>alert(1)</script></body></html>`,
+      );
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced: false });
+      expect({ name, violations: report.violations.length > 0 }).toEqual({ name, violations: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+
+    const paddedRefresh = auditSandboxSecurity(
+      `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="${strict}"></head><body><meta http-equiv=" refresh " content="0; url=https://attacker.example/phish"><p>Safe</p></body></html>`,
+    );
+    expect(paddedRefresh.isSecure).toBe(false);
+    expect(paddedRefresh.violations.some((violation) => violation.target === "meta:refresh")).toBe(true);
+
+    const policyCases = [
+      {
+        name: "NBSP prefix on directives",
+        policy: strict
+          .split(";")
+          .filter((part) => part.trim())
+          .map((part) => `\u00a0${part.trim()}`)
+          .join("; "),
+      },
+      {
+        name: "vertical-tab prefix on directives",
+        policy: strict
+          .split(";")
+          .filter((part) => part.trim())
+          .map((part) => `\u000b${part.trim()}`)
+          .join("; "),
+      },
+      {
+        name: "unknown directive",
+        policy: `${strict} unknown-directive *;`,
+      },
+    ];
+
+    for (const { name, policy } of policyCases) {
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="${policy}"></head><body><script>alert(1)</script></body></html>`,
+      );
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced: false });
+      expect({ name, violations: report.violations.length > 0 }).toEqual({ name, violations: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+  });
+
+  test("rejects namespace-crossing foreign content hiding live navigation tags (security follow-up v2)", () => {
+    const strictMeta = `<meta http-equiv="Content-Security-Policy" content="${strictCanvasCsp()}">`;
+    const refreshPayload = '<meta http-equiv="refresh" content="0; url=/next">';
+    const foreignPayloads = [
+      {
+        name: "svg foreignObject div math end tag",
+        payload: `<svg><foreignObject><div><math></svg><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "svg desc div math end tag",
+        payload: `<svg><desc><div><math></svg><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "svg title div math end tag",
+        payload: `<svg><title><div><math></svg><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "math mtext div math end tag",
+        payload: `<math><mtext><div><math></svg><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "mismatched end tag before html child close",
+        payload: `<svg><foreignObject><div></svg></div></foreignObject><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "foreign base hidden after namespace crossing",
+        payload: '<svg><foreignObject><div><math></svg><script><base href="https://attacker.example/"></script>',
+      },
+      {
+        name: "foreign style rawtext after namespace crossing",
+        payload: `<svg><foreignObject><div><math></svg><style>${refreshPayload}</style>`,
+      },
+      {
+        name: "foreign textarea rawtext after namespace crossing",
+        payload: `<svg><desc><div><math></svg><textarea>${refreshPayload}</textarea>`,
+      },
+    ];
+
+    for (const { name, payload } of foreignPayloads) {
+      const rejected = (() => {
+        try {
+          generateComponentPreview({ componentCode: payload });
+          return false;
+        } catch (error) {
+          return error instanceof Error && /Unsafe canvas component markup/i.test(error.message);
+        }
+      })();
+      expect({ name, rejected }).toEqual({ name, rejected: true });
+
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head>${strictMeta}</head><body>${payload}</body></html>`,
+      );
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced: false });
+      expect({
+        name,
+        ambiguous: report.violations.some((violation) => violation.target === "html:ambiguous"),
+      }).toEqual({ name, ambiguous: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+  });
+
+  test("rejects invalid HTML character references in CSP directives (security follow-up v2)", () => {
+    const cspWithEntity = (entity: string) =>
+      strictCanvasCsp()
+        .split(";")
+        .filter((part) => part.trim())
+        .map((part) => {
+          const [directive = "", ...sources] = part.trim().split(/\s+/);
+          return `${directive}${entity} ${sources.join(" ")}`;
+        })
+        .join("; ")
+        .concat(";");
+
+    for (const entity of ["&tab;", "&TAB;", "&newline;", "&NEWLINE;", "&#38;tab;", "&#x26;tab;", "&#38;newline;"]) {
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="${cspWithEntity(entity)}"></head><body><script>alert(1)</script></body></html>`,
+      );
+      expect({ entity, isSecure: report.isSecure }).toEqual({ entity, isSecure: false });
+      expect({ entity, cspEnforced: report.cspEnforced }).toEqual({ entity, cspEnforced: false });
+      expect({ entity, violations: report.violations.length > 0 }).toEqual({ entity, violations: true });
+      expect({ entity, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        entity,
+        certified: false,
+      });
+    }
+
+    for (const entity of ["&Tab;", "&#9;", "&#x9;"]) {
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="${cspWithEntity(entity)}"></head><body><script nonce="abc123">console.log("ok")</script></body></html>`,
+      );
+      expect({ entity, isSecure: report.isSecure }).toEqual({ entity, isSecure: true });
+      expect({ entity, cspEnforced: report.cspEnforced }).toEqual({ entity, cspEnforced: true });
+      expect({ entity, violations: report.violations }).toEqual({ entity, violations: [] });
+    }
+  });
+
+  test("rejects noscript rawtext desync and special foreign end tags (security follow-up v3)", () => {
+    const strictMeta = `<meta http-equiv="Content-Security-Policy" content="${strictCanvasCsp()}">`;
+    const refreshPayload = '<meta http-equiv="refresh" content="0; url=/next">';
+    const basePayload = '<base href="https://attacker.invalid/">';
+    const noscriptCases = [
+      {
+        name: "noscript nested script then refresh",
+        payload: `<noscript><script></noscript>${refreshPayload}<p>Tail</p>`,
+      },
+      {
+        name: "noscript nested style then refresh",
+        payload: `<noscript><style></noscript>${refreshPayload}<p>Tail</p>`,
+      },
+      {
+        name: "noscript nested textarea then base",
+        payload: `<noscript><textarea></noscript>${basePayload}<p>Tail</p>`,
+      },
+      {
+        name: "uppercase noscript with attributes",
+        payload: `<NOSCRIPT class="fallback"><script></noscript>${refreshPayload}<p>Tail</p>`,
+      },
+    ];
+
+    for (const { name, payload } of noscriptCases) {
+      const rejected = (() => {
+        try {
+          generateComponentPreview({ componentCode: `<p>Safe</p>${payload}` });
+          return false;
+        } catch (error) {
+          return error instanceof Error && /Unsafe canvas component markup/i.test(error.message);
+        }
+      })();
+      expect({ name, rejected }).toEqual({ name, rejected: true });
+
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head>${strictMeta}</head><body>${payload}</body></html>`,
+      );
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced: false });
+      expect({
+        name,
+        ambiguous: report.violations.some((violation) => violation.target === "html:ambiguous"),
+      }).toEqual({ name, ambiguous: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+
+    const foreignEndTagCases = [
+      {
+        name: "form end tag crosses svg child",
+        payload: `<form><svg><g></form><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "body end tag crosses svg child",
+        payload: `<body><svg><g></body><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "html end tag crosses svg child",
+        payload: `<html><svg><g></html><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "tbody end tag crosses svg child",
+        payload: `<table><tbody><svg><g></tbody><script>${refreshPayload}</script></table>`,
+      },
+      {
+        name: "tr end tag crosses svg child",
+        payload: `<table><tbody><tr><svg><g></tr><script>${refreshPayload}</script></tbody></table>`,
+      },
+      {
+        name: "td end tag crosses svg child",
+        payload: `<table><tbody><tr><td><svg><g></td><script>${refreshPayload}</script></tr></tbody></table>`,
+      },
+    ];
+
+    for (const { name, payload } of foreignEndTagCases) {
+      const rejected = (() => {
+        try {
+          generateComponentPreview({ componentCode: payload });
+          return false;
+        } catch (error) {
+          return error instanceof Error && /Unsafe canvas component markup/i.test(error.message);
+        }
+      })();
+      expect({ name, rejected }).toEqual({ name, rejected: true });
+
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head>${strictMeta}</head><body>${payload}</body></html>`,
+      );
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced: false });
+      expect({
+        name,
+        ambiguous: report.violations.some((violation) => violation.target === "html:ambiguous"),
+      }).toEqual({ name, ambiguous: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+  });
+
+  test("rejects entity-encoded annotation-xml integration points (security follow-up v3)", () => {
+    const strictMeta = `<meta http-equiv="Content-Security-Policy" content="${strictCanvasCsp()}">`;
+    const refreshPayload = '<meta http-equiv="refresh" content="0; url=/next">';
+    const payloads = [
+      {
+        name: "plus entity in annotation-xml encoding",
+        payload: `<p>Safe</p><math><annotation-xml encoding="application/xhtml&plus;xml"><div></math></div></annotation-xml><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "sol entity in annotation-xml encoding",
+        payload: `<p>Safe</p><math><annotation-xml encoding="text&sol;html"><div></math></div></annotation-xml><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "unresolved named entity in annotation-xml encoding",
+        payload: `<p>Safe</p><math><annotation-xml encoding="application/xhtml&unknown;xml"><div></math></div></annotation-xml><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "ambiguous numeric null in annotation-xml encoding",
+        payload: `<p>Safe</p><math><annotation-xml encoding="application/xhtml&#0;xml"><div></math></div></annotation-xml><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "ambiguous numeric C1 control in annotation-xml encoding",
+        payload: `<p>Safe</p><math><annotation-xml encoding="application/xhtml&#x80;xml"><div></math></div></annotation-xml><script>${refreshPayload}</script>`,
+      },
+    ];
+
+    for (const { name, payload } of payloads) {
+      const rejected = (() => {
+        try {
+          generateComponentPreview({ componentCode: payload });
+          return false;
+        } catch (error) {
+          return error instanceof Error && /Unsafe canvas component markup/i.test(error.message);
+        }
+      })();
+      expect({ name, rejected }).toEqual({ name, rejected: true });
+
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head>${strictMeta}</head><body>${payload}</body></html>`,
+      );
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced: false });
+      expect({ name, violations: report.violations.length > 0 }).toEqual({ name, violations: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+
+    const benignReport = auditSandboxSecurity(
+      `<!DOCTYPE html><html><head>${strictMeta}<meta name="description" content="Acme &copy; 2026"></head><body><p>Safe</p></body></html>`,
+    );
+    expect({ benignSecure: benignReport.isSecure, violations: benignReport.violations }).toEqual({
+      benignSecure: true,
+      violations: [],
+    });
+  });
+
+  test("rejects url(), image-set(), and expression() in utility bracket values while keeping benign utilities (HARD-04)", () => {
+    const benign = compileLocalUtilityCss(
+      '<div class="p-[clamp(1rem,2vw,2rem)] w-[calc(100%-2rem)] bg-[#101828] text-[var(--brand)]"></div>',
+    );
+    expect(benign).toContain("padding: clamp(1rem,2vw,2rem);");
+    expect(benign).toContain("inline-size: calc(100%-2rem);");
+    expect(benign).toContain("background-color: #101828;");
+    expect(benign).toContain("color: var(--brand);");
+
+    for (const badClass of [
+      "p-[url(//attacker.example/pixel.png)]",
+      "w-[image-set(url(//attacker.example/x.png) 1x)]",
+      "w-[expression(alert(1))]",
+      "p-[URL(//attacker.example/pixel.png)]",
+    ]) {
+      const css = compileLocalUtilityCss(`<div class="${badClass} px-4"></div>`);
+      expect({ badClass, css }).toMatchObject({
+        badClass,
+        css: expect.not.stringMatching(/url\(|image-set\(|expression\(/i),
+      });
+      expect(css).toContain(".px-4 { padding-inline: 1rem; }");
     }
   });
 });

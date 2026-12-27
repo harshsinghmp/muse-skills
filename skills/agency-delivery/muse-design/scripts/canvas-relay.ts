@@ -95,11 +95,17 @@ export interface MermaidExportResult {
   summary: string;
 }
 
+export interface SandboxViolation {
+  ruleId: string;
+  description: string;
+  target: string;
+}
+
 export interface SandboxSecurityReport {
   isSecure: boolean;
   cspEnforced: boolean;
   hasCredentialLeaks: boolean;
-  violations: Array<{ ruleId: string; description: string; target: string }>;
+  violations: SandboxViolation[];
   summary: string;
 }
 
@@ -725,11 +731,14 @@ const STATIC_UTILITIES: Record<string, string> = {
 };
 
 const SAFE_CSS_VALUE_RE = /^[a-zA-Z0-9#%().,\-+_/\s*]+$/;
+const UNSAFE_BRACKET_FUNCTION_RE = /(?:url|image-set|expression)\s*\(/i;
 
 function safeBracketValue(raw: string): string | null {
   if (!raw.startsWith("[") || !raw.endsWith("]")) return null;
   const value = raw.slice(1, -1).trim();
   if (!value || !SAFE_CSS_VALUE_RE.test(value)) return null;
+  if (value.includes("/*") || value.includes("*/")) return null;
+  if (UNSAFE_BRACKET_FUNCTION_RE.test(value)) return null;
   return value;
 }
 
@@ -1170,6 +1179,957 @@ export function compileLocalUtilityCss(componentCode: string): string {
   ].join("\n");
 }
 
+interface CanvasHtmlTag {
+  name: string;
+  attrs: Map<string, string>;
+  start: number;
+  end: number;
+}
+
+const HTML_NAMED_ENTITIES: Record<string, string> = {
+  amp: "&",
+  AMP: "&",
+  quot: '"',
+  QUOT: '"',
+  apos: "'",
+  lt: "<",
+  LT: "<",
+  gt: ">",
+  GT: ">",
+  colon: ":",
+  Tab: "\t",
+  NewLine: "\n",
+  sol: "/",
+  bsol: "\\",
+  semi: ";",
+  plus: "+",
+};
+
+const HTML_ENTITY_REFERENCE_RE = /&#(?:[xX]([0-9a-fA-F]+)|([0-9]+));?|&([a-zA-Z][a-zA-Z0-9]*);/g;
+
+function decodeHtmlCodePoint(code: number, fallback: string): string {
+  return Number.isFinite(code) && code >= 0 && code <= 0x10ffff ? String.fromCodePoint(code) : fallback;
+}
+
+function decodeHtmlEntities(value: string): string {
+  return value.replace(
+    HTML_ENTITY_REFERENCE_RE,
+    (match, hex: string | undefined, decimal: string | undefined, name: string | undefined) => {
+      if (hex !== undefined) return decodeHtmlCodePoint(Number.parseInt(hex, 16), match);
+      if (decimal !== undefined) return decodeHtmlCodePoint(Number.parseInt(decimal, 10), match);
+      if (name !== undefined) return HTML_NAMED_ENTITIES[name] ?? match;
+      return match;
+    },
+  );
+}
+
+function isAmbiguousHtmlCodePoint(code: number): boolean {
+  return (
+    !Number.isFinite(code) ||
+    code <= 0 ||
+    code > 0x10ffff ||
+    (code >= 0xd800 && code <= 0xdfff) ||
+    (code >= 0x80 && code <= 0x9f)
+  );
+}
+
+function hasUnresolvedHtmlEntities(value: string): boolean {
+  let index = 0;
+  while (index < value.length) {
+    const amp = value.indexOf("&", index);
+    if (amp === -1) return false;
+    index = amp + 1;
+    if (value[index] === "#") {
+      index += 1;
+      let isHex = false;
+      if (value[index] === "x" || value[index] === "X") {
+        isHex = true;
+        index += 1;
+      }
+      const digitStart = index;
+      while (index < value.length && (isHex ? /[0-9a-fA-F]/ : /[0-9]/).test(value[index] ?? "")) {
+        index += 1;
+      }
+      if (index === digitStart) continue;
+      const code = Number.parseInt(value.slice(digitStart, index), isHex ? 16 : 10);
+      if (isAmbiguousHtmlCodePoint(code)) return true;
+      if (value[index] === ";") index += 1;
+      continue;
+    }
+    if (!/[a-zA-Z]/.test(value[index] ?? "")) continue;
+    const nameStart = index;
+    while (index < value.length && /[a-zA-Z0-9]/.test(value[index] ?? "")) index += 1;
+    const name = value.slice(nameStart, index);
+    if (value[index] === ";") {
+      if (!Object.hasOwn(HTML_NAMED_ENTITIES, name)) return true;
+      index += 1;
+      continue;
+    }
+    if (value[index] !== "=") {
+      return true;
+    }
+  }
+  return false;
+}
+
+type CanvasHtmlToken =
+  | { kind: "startTag"; tag: CanvasHtmlTag; selfClosing: boolean }
+  | { kind: "endTag"; name: string; start: number; end: number }
+  | { kind: "comment"; start: number; end: number }
+  | { kind: "doctype"; start: number; end: number }
+  | { kind: "text"; text: string; start: number; end: number }
+  | { kind: "ambiguous"; reason: string; start: number; end: number };
+
+const HTML_RAW_TEXT_ELEMENTS = new Set([
+  "script",
+  "style",
+  "textarea",
+  "title",
+  "xmp",
+  "iframe",
+  "noembed",
+  "noframes",
+  "plaintext",
+]);
+
+const HTML_VOID_ELEMENTS = new Set([
+  "area",
+  "base",
+  "br",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "param",
+  "source",
+  "track",
+  "wbr",
+]);
+
+const HTML_FOREIGN_BREAKOUT_ELEMENTS = new Set([
+  "b",
+  "big",
+  "blockquote",
+  "body",
+  "br",
+  "center",
+  "code",
+  "dd",
+  "div",
+  "dl",
+  "dt",
+  "em",
+  "embed",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "head",
+  "hr",
+  "i",
+  "img",
+  "li",
+  "listing",
+  "menu",
+  "meta",
+  "nobr",
+  "ol",
+  "p",
+  "pre",
+  "ruby",
+  "s",
+  "small",
+  "span",
+  "strong",
+  "strike",
+  "sub",
+  "sup",
+  "table",
+  "tt",
+  "u",
+  "ul",
+  "var",
+]);
+
+const MATHML_TEXT_INTEGRATION_POINTS = new Set(["mi", "mo", "mn", "ms", "mtext"]);
+
+type CanvasHtmlNamespace = "html" | "svg" | "math";
+
+interface CanvasOpenElement {
+  name: string;
+  namespace: CanvasHtmlNamespace;
+  htmlIntegrationPoint: boolean;
+  mathTextIntegrationPoint: boolean;
+}
+
+function isHtmlBreakoutTag(tag: CanvasHtmlTag): boolean {
+  if (HTML_FOREIGN_BREAKOUT_ELEMENTS.has(tag.name)) return true;
+  return tag.name === "font" && (tag.attrs.has("color") || tag.attrs.has("face") || tag.attrs.has("size"));
+}
+
+function createOpenElement(tag: CanvasHtmlTag, namespace: CanvasHtmlNamespace): CanvasOpenElement {
+  const encoding = asciiLower(tag.attrs.get("encoding") ?? "");
+  const htmlIntegrationPoint =
+    (namespace === "svg" && (tag.name === "foreignobject" || tag.name === "desc" || tag.name === "title")) ||
+    (namespace === "math" &&
+      tag.name === "annotation-xml" &&
+      (encoding === "text/html" || encoding === "application/xhtml+xml"));
+  return {
+    name: tag.name,
+    namespace,
+    htmlIntegrationPoint,
+    mathTextIntegrationPoint: namespace === "math" && MATHML_TEXT_INTEGRATION_POINTS.has(tag.name),
+  };
+}
+
+function stackHasForeignContent(stack: CanvasOpenElement[]): boolean {
+  return stack.some((element) => element.namespace !== "html");
+}
+
+const HEAD_ALLOWED_ELEMENTS = new Set([
+  "base",
+  "basefont",
+  "bgsound",
+  "link",
+  "meta",
+  "title",
+  "noscript",
+  "noframes",
+  "style",
+  "script",
+  "template",
+]);
+
+const BENIGN_BEFORE_CSP = new Set(["html", "head", "meta", "title"]);
+
+const HTML_TAG_NAME_RE = /^[a-zA-Z][a-zA-Z0-9-]*$/;
+
+function isHtmlAsciiWhitespace(char: string | undefined): boolean {
+  return char === " " || char === "\t" || char === "\n" || char === "\f" || char === "\r";
+}
+
+function asciiLower(value: string): string {
+  return value.replace(/[A-Z]/g, (char) => char.toLowerCase());
+}
+
+function asciiTrim(value: string): string {
+  return value.replace(/^[ \t\n\f\r]+/, "").replace(/[ \t\n\f\r]+$/, "");
+}
+
+function findHtmlBogusClose(html: string, from: number): number {
+  const gt = html.indexOf(">", from);
+  return gt === -1 ? html.length : gt + 1;
+}
+
+function parseEndTagAt(html: string, lt: number): CanvasHtmlToken {
+  let cursor = lt + 2;
+  const nameStart = cursor;
+  if (!/[a-zA-Z]/.test(html[cursor] ?? "")) {
+    return {
+      kind: "ambiguous",
+      reason: "malformed end tag",
+      start: lt,
+      end: findHtmlBogusClose(html, lt + 2),
+    };
+  }
+  while (cursor < html.length) {
+    const char = html[cursor];
+    if (char === undefined || char === ">" || char === "/" || isHtmlAsciiWhitespace(char)) break;
+    cursor += 1;
+  }
+  const rawName = html.slice(nameStart, cursor);
+  if (!HTML_TAG_NAME_RE.test(rawName)) {
+    return {
+      kind: "ambiguous",
+      reason: "nonstandard HTML end-tag name",
+      start: lt,
+      end: findHtmlBogusClose(html, cursor),
+    };
+  }
+  let after = cursor;
+  while (after < html.length && isHtmlAsciiWhitespace(html[after])) after += 1;
+  if (html[after] === ">") {
+    return { kind: "endTag", name: asciiLower(rawName), start: lt, end: after + 1 };
+  }
+  return {
+    kind: "ambiguous",
+    reason: "end tag with attributes, trailing solidus, or stray quote",
+    start: lt,
+    end: findHtmlBogusClose(html, cursor),
+  };
+}
+
+function parseDoctypeToken(html: string, lt: number): CanvasHtmlToken {
+  let cursor = lt + 9;
+  while (cursor < html.length && isHtmlAsciiWhitespace(html[cursor])) cursor += 1;
+  const nameStart = cursor;
+  while (cursor < html.length) {
+    const char = html[cursor];
+    if (char === undefined || char === ">" || isHtmlAsciiWhitespace(char)) break;
+    cursor += 1;
+  }
+  const name = html.slice(nameStart, cursor);
+  if (!name) {
+    if (html[cursor] === ">") return { kind: "doctype", start: lt, end: cursor + 1 };
+    return {
+      kind: "ambiguous",
+      reason: "malformed doctype",
+      start: lt,
+      end: findHtmlBogusClose(html, cursor),
+    };
+  }
+  if (!HTML_TAG_NAME_RE.test(name)) {
+    return {
+      kind: "ambiguous",
+      reason: "nonstandard doctype name",
+      start: lt,
+      end: findHtmlBogusClose(html, cursor),
+    };
+  }
+  while (cursor < html.length && isHtmlAsciiWhitespace(html[cursor])) cursor += 1;
+  if (html[cursor] === ">") return { kind: "doctype", start: lt, end: cursor + 1 };
+  return {
+    kind: "ambiguous",
+    reason: "doctype identifiers or stray quotes cannot be audited safely",
+    start: lt,
+    end: findHtmlBogusClose(html, cursor),
+  };
+}
+
+type ParsedStartTag =
+  | { kind: "startTag"; tag: CanvasHtmlTag; selfClosing: boolean }
+  | { kind: "ambiguous"; reason: string; start: number; end: number };
+
+function parseStartTagAt(html: string, lt: number): ParsedStartTag {
+  let cursor = lt + 1;
+  while (cursor < html.length) {
+    const char = html[cursor];
+    if (char === undefined || char === ">" || char === "/" || isHtmlAsciiWhitespace(char)) break;
+    cursor += 1;
+  }
+  const rawName = html.slice(lt + 1, cursor);
+  const tagName = asciiLower(rawName);
+  const attrs = new Map<string, string>();
+  const rawAttrs = new Map<string, string>();
+  let selfClosing = false;
+  let closed = false;
+  let ambiguousReason: string | undefined;
+  if (!HTML_TAG_NAME_RE.test(rawName)) {
+    ambiguousReason = "nonstandard HTML tag name";
+  }
+
+  while (cursor < html.length) {
+    while (cursor < html.length && isHtmlAsciiWhitespace(html[cursor])) cursor += 1;
+    if (cursor >= html.length) break;
+
+    const char = html[cursor];
+    if (char === ">") {
+      cursor += 1;
+      closed = true;
+      break;
+    }
+    if (char === "/") {
+      if (html[cursor + 1] === ">") {
+        selfClosing = true;
+        cursor += 2;
+        closed = true;
+        break;
+      }
+      cursor += 1;
+      continue;
+    }
+
+    const attrStart = cursor;
+    while (cursor < html.length) {
+      const attrChar = html[cursor];
+      if (
+        attrChar === undefined ||
+        attrChar === "=" ||
+        attrChar === "/" ||
+        attrChar === ">" ||
+        isHtmlAsciiWhitespace(attrChar)
+      ) {
+        break;
+      }
+      cursor += 1;
+    }
+    const attrName = asciiLower(html.slice(attrStart, cursor));
+    if (!attrName) {
+      ambiguousReason = ambiguousReason ?? "malformed attribute syntax";
+      cursor += 1;
+      continue;
+    }
+    while (cursor < html.length && isHtmlAsciiWhitespace(html[cursor])) cursor += 1;
+
+    let attrValue = "";
+    if (html[cursor] === "=") {
+      cursor += 1;
+      while (cursor < html.length && isHtmlAsciiWhitespace(html[cursor])) cursor += 1;
+      const quote = html[cursor];
+      if (quote === '"' || quote === "'") {
+        cursor += 1;
+        const valueStart = cursor;
+        while (cursor < html.length && html[cursor] !== quote) cursor += 1;
+        if (cursor >= html.length) {
+          ambiguousReason = ambiguousReason ?? "unclosed quoted attribute value";
+          attrValue = html.slice(valueStart);
+        } else {
+          attrValue = html.slice(valueStart, cursor);
+          cursor += 1;
+        }
+      } else {
+        const valueStart = cursor;
+        while (cursor < html.length) {
+          const valueChar = html[cursor];
+          if (valueChar === undefined || valueChar === ">" || isHtmlAsciiWhitespace(valueChar)) break;
+          cursor += 1;
+        }
+        attrValue = html.slice(valueStart, cursor);
+      }
+    }
+
+    if (!attrs.has(attrName)) {
+      rawAttrs.set(attrName, attrValue);
+      attrs.set(attrName, decodeHtmlEntities(attrValue));
+    }
+  }
+
+  const rawHttpEquiv = rawAttrs.get("http-equiv");
+  if (rawHttpEquiv !== undefined && hasUnresolvedHtmlEntities(rawHttpEquiv)) {
+    ambiguousReason = ambiguousReason ?? "unresolved HTML character reference in http-equiv attribute";
+  }
+  const rawEncoding = rawAttrs.get("encoding");
+  if (tagName === "annotation-xml" && rawEncoding !== undefined && hasUnresolvedHtmlEntities(rawEncoding)) {
+    ambiguousReason = ambiguousReason ?? "unresolved HTML character reference in encoding attribute";
+  }
+  const rawContent = rawAttrs.get("content");
+  const decodedHttpEquiv = attrs.get("http-equiv");
+  if (tagName === "meta" && rawContent !== undefined && decodedHttpEquiv !== undefined) {
+    const normalizedHttpEquiv = decodedHttpEquiv.trim().toLowerCase();
+    if (
+      (normalizedHttpEquiv === "content-security-policy" || normalizedHttpEquiv === "refresh") &&
+      hasUnresolvedHtmlEntities(rawContent)
+    ) {
+      ambiguousReason = ambiguousReason ?? "unresolved HTML character reference in meta content attribute";
+    }
+  }
+
+  if (!closed && !ambiguousReason) ambiguousReason = "unclosed start tag";
+  if (ambiguousReason) {
+    return {
+      kind: "ambiguous",
+      reason: ambiguousReason,
+      start: lt,
+      end: cursor > lt ? cursor : Math.min(html.length, lt + 1),
+    };
+  }
+  return {
+    kind: "startTag",
+    tag: { name: tagName, attrs, start: lt, end: cursor },
+    selfClosing,
+  };
+}
+
+function findRawTextEndTag(
+  html: string,
+  name: string,
+  from: number,
+): { status: "proper" | "ambiguous" | "none"; start: number; end: number } {
+  let cursor = from;
+  while (cursor < html.length) {
+    const lt = html.indexOf("</", cursor);
+    if (lt === -1) return { status: "none", start: html.length, end: html.length };
+    const nameStart = lt + 2;
+    if (!/[a-zA-Z]/.test(html[nameStart] ?? "")) {
+      cursor = lt + 2;
+      continue;
+    }
+    let nameEnd = nameStart;
+    while (nameEnd < html.length) {
+      const char = html[nameEnd];
+      if (char === undefined || char === ">" || char === "/" || isHtmlAsciiWhitespace(char)) break;
+      nameEnd += 1;
+    }
+    const candidate = asciiLower(html.slice(nameStart, nameEnd));
+    if (candidate !== name) {
+      const suffixChar = html[nameStart + name.length];
+      if (candidate.startsWith(name) && nameEnd > nameStart + name.length && !/[a-zA-Z0-9-]/.test(suffixChar ?? "")) {
+        return {
+          status: "ambiguous",
+          start: lt,
+          end: findHtmlBogusClose(html, nameEnd),
+        };
+      }
+      cursor = Math.max(nameEnd, lt + 2);
+      continue;
+    }
+    let after = nameEnd;
+    while (after < html.length && isHtmlAsciiWhitespace(html[after])) after += 1;
+    if (html[after] === ">") {
+      return { status: "proper", start: lt, end: after + 1 };
+    }
+    return {
+      status: "ambiguous",
+      start: lt,
+      end: findHtmlBogusClose(html, nameEnd),
+    };
+  }
+  return { status: "none", start: html.length, end: html.length };
+}
+
+function tokenizeCanvasHtml(html: string): CanvasHtmlToken[] {
+  const tokens: CanvasHtmlToken[] = [];
+  const pushText = (start: number, end: number) => {
+    if (end > start) tokens.push({ kind: "text", text: html.slice(start, end), start, end });
+  };
+  const openElements: CanvasOpenElement[] = [];
+  const processEndTag = (name: string): string | undefined => {
+    if (!stackHasForeignContent(openElements)) {
+      for (let depth = openElements.length - 1; depth >= 0; depth -= 1) {
+        if (openElements[depth]?.name === name) {
+          openElements.length = depth;
+          break;
+        }
+      }
+      return undefined;
+    }
+    let matchDepth = -1;
+    for (let depth = openElements.length - 1; depth >= 0; depth -= 1) {
+      if (openElements[depth]?.name === name) {
+        matchDepth = depth;
+        break;
+      }
+    }
+    if (matchDepth === -1) {
+      return `end tag </${name}> does not match an open foreign-content element`;
+    }
+    const matched = openElements[matchDepth];
+    const crossed = openElements.slice(matchDepth + 1);
+    if (
+      (matched?.namespace === "html" && crossed.length > 0) ||
+      crossed.some(
+        (element) => element.namespace === "html" || element.htmlIntegrationPoint || element.mathTextIntegrationPoint,
+      )
+    ) {
+      return `end tag </${name}> crosses an HTML integration point, HTML child, or ancestor in foreign content`;
+    }
+    openElements.length = matchDepth;
+    return undefined;
+  };
+  let index = 0;
+
+  while (index < html.length) {
+    const lt = html.indexOf("<", index);
+    if (lt === -1) {
+      pushText(index, html.length);
+      break;
+    }
+    if (lt > index) pushText(index, lt);
+
+    if (html.startsWith("<!--", lt)) {
+      if (html.startsWith("<!-->", lt) || html.startsWith("<!--->", lt)) {
+        const end = html.startsWith("<!-->", lt) ? lt + 5 : lt + 6;
+        tokens.push({ kind: "ambiguous", reason: "abruptly closed HTML comment", start: lt, end });
+        index = end;
+        continue;
+      }
+      const close = html.indexOf("-->", lt + 4);
+      const bangClose = html.indexOf("--!>", lt + 4);
+      if (bangClose !== -1 && (close === -1 || bangClose < close)) {
+        tokens.push({
+          kind: "ambiguous",
+          reason: "HTML comment closed with --!>",
+          start: lt,
+          end: bangClose + 4,
+        });
+        index = bangClose + 4;
+        continue;
+      }
+      const end = close === -1 ? html.length : close + 3;
+      tokens.push({ kind: "comment", start: lt, end });
+      index = end;
+      continue;
+    }
+
+    if (/^<!\[CDATA\[/i.test(html.slice(lt, lt + 9))) {
+      tokens.push({ kind: "ambiguous", reason: "CDATA section in HTML markup", start: lt, end: lt + 9 });
+      index = lt + 9;
+      continue;
+    }
+
+    if (/^<!doctype(?:[ \t\n\f\r]|>)/i.test(html.slice(lt, lt + 10))) {
+      const doctype = parseDoctypeToken(html, lt);
+      tokens.push(doctype);
+      index = doctype.end;
+      continue;
+    }
+
+    if (html.startsWith("<!", lt) || html.startsWith("<?", lt)) {
+      const gt = html.indexOf(">", lt + 2);
+      const end = gt === -1 ? html.length : gt + 1;
+      tokens.push({ kind: "comment", start: lt, end });
+      index = end;
+      continue;
+    }
+
+    if (html.startsWith("</", lt)) {
+      const endTag = parseEndTagAt(html, lt);
+      index = endTag.end;
+      if (endTag.kind === "endTag") {
+        const ambiguousReason = processEndTag(endTag.name);
+        if (ambiguousReason) {
+          tokens.push({
+            kind: "ambiguous",
+            reason: ambiguousReason,
+            start: endTag.start,
+            end: endTag.end,
+          });
+        } else {
+          tokens.push(endTag);
+        }
+      } else {
+        tokens.push(endTag);
+      }
+      continue;
+    }
+
+    if (!/[a-zA-Z]/.test(html[lt + 1] ?? "")) {
+      tokens.push({ kind: "text", text: "<", start: lt, end: lt + 1 });
+      index = lt + 1;
+      continue;
+    }
+
+    const parsed = parseStartTagAt(html, lt);
+    if (parsed.kind === "ambiguous") {
+      tokens.push(parsed);
+      index = parsed.end;
+      continue;
+    }
+    if (parsed.tag.name === "noscript") {
+      tokens.push({
+        kind: "ambiguous",
+        reason: "noscript rawtext depends on scripting mode and cannot be audited safely",
+        start: parsed.tag.start,
+        end: parsed.tag.end,
+      });
+      index = parsed.tag.end;
+      continue;
+    }
+    tokens.push({ kind: "startTag", tag: parsed.tag, selfClosing: parsed.selfClosing });
+    index = parsed.tag.end;
+    const name = parsed.tag.name;
+    const current = openElements[openElements.length - 1];
+    let processAsHtml = !current || current.namespace === "html" || current.htmlIntegrationPoint;
+    if (!processAsHtml && current?.mathTextIntegrationPoint && name !== "mglyph" && name !== "malignmark") {
+      processAsHtml = true;
+    }
+    if (!processAsHtml && current?.namespace === "math" && current.name === "annotation-xml" && name === "svg") {
+      processAsHtml = true;
+    }
+    if (!processAsHtml && isHtmlBreakoutTag(parsed.tag)) {
+      while (openElements.length > 0) {
+        const active = openElements[openElements.length - 1];
+        if (!active || active.namespace === "html" || active.htmlIntegrationPoint || active.mathTextIntegrationPoint) {
+          break;
+        }
+        openElements.pop();
+      }
+      processAsHtml = true;
+    }
+    const insertionNamespace: CanvasHtmlNamespace = processAsHtml
+      ? name === "svg"
+        ? "svg"
+        : name === "math"
+          ? "math"
+          : "html"
+      : current?.namespace === "math"
+        ? "math"
+        : "svg";
+    const isRawText = insertionNamespace === "html" && HTML_RAW_TEXT_ELEMENTS.has(name);
+    if (!isRawText) {
+      const isVoid = insertionNamespace === "html" && HTML_VOID_ELEMENTS.has(name);
+      const selfClosesForeign = insertionNamespace !== "html" && parsed.selfClosing;
+      if (!isVoid && !selfClosesForeign) {
+        openElements.push(createOpenElement(parsed.tag, insertionNamespace));
+      }
+      continue;
+    }
+
+    if (name === "plaintext") {
+      pushText(index, html.length);
+      index = html.length;
+      continue;
+    }
+
+    const rawEnd = findRawTextEndTag(html, name, index);
+    const contentEnd = rawEnd.status === "none" ? html.length : rawEnd.start;
+    if (name === "script" && html.slice(index, contentEnd).includes("<!--")) {
+      tokens.push({
+        kind: "ambiguous",
+        reason: "script rawtext with HTML comment escape",
+        start: index,
+        end: contentEnd,
+      });
+    }
+    if (rawEnd.status === "proper") {
+      pushText(index, rawEnd.start);
+      tokens.push({ kind: "endTag", name, start: rawEnd.start, end: rawEnd.end });
+      index = rawEnd.end;
+    } else if (rawEnd.status === "ambiguous") {
+      tokens.push({
+        kind: "ambiguous",
+        reason: `rawtext end tag for <${name}> with attributes or trailing solidus`,
+        start: rawEnd.start,
+        end: rawEnd.end,
+      });
+      index = rawEnd.end;
+    } else {
+      pushText(index, html.length);
+      index = html.length;
+    }
+  }
+
+  return tokens;
+}
+
+function assertNoAmbiguousTokens(tokens: CanvasHtmlToken[], label: string): void {
+  const ambiguous = tokens.find((token) => token.kind === "ambiguous");
+  if (ambiguous && ambiguous.kind === "ambiguous") {
+    throw new Error(`Unsafe canvas component markup (${label}): ${ambiguous.reason}.`);
+  }
+}
+
+function stripPreviewNavigationTags(html: string): string {
+  const tokens = tokenizeCanvasHtml(html);
+  assertNoAmbiguousTokens(tokens, "preview input");
+  const forbidden = tokens.filter(
+    (token): token is Extract<CanvasHtmlToken, { kind: "startTag" }> =>
+      token.kind === "startTag" && (token.tag.name === "meta" || token.tag.name === "base"),
+  );
+  let stripped = html;
+  if (forbidden.length > 0) {
+    let result = "";
+    let cursor = 0;
+    for (const token of forbidden) {
+      if (token.tag.start < cursor) continue;
+      result += html.slice(cursor, token.tag.start);
+      cursor = token.tag.end;
+    }
+    stripped = result + html.slice(cursor);
+  }
+  const residualTags = tokenizeCanvasHtml(stripped);
+  assertNoAmbiguousTokens(residualTags, "stripped preview");
+  const residual = residualTags.find(
+    (token) => token.kind === "startTag" && (token.tag.name === "meta" || token.tag.name === "base"),
+  );
+  if (residual) {
+    throw new Error("Unsafe canvas component markup: meta/base navigation tags remain after stripping.");
+  }
+  return stripped;
+}
+
+const CSP_NONCE_OR_HASH_RE = /^'(?:nonce-[a-z0-9+/_-]+=*|sha(?:256|384|512)-[a-z0-9+/_-]+=*)'$/i;
+const JAVASCRIPT_URL_ATTRS = new Set([
+  "href",
+  "src",
+  "action",
+  "formaction",
+  "xlink:href",
+  "poster",
+  "cite",
+  "data",
+  "background",
+  "longdesc",
+  "usemap",
+  "manifest",
+  "codebase",
+  "ping",
+  "srcset",
+]);
+
+const CSP_KNOWN_DIRECTIVES = new Set([
+  "default-src",
+  "script-src",
+  "script-src-elem",
+  "script-src-attr",
+  "object-src",
+  "frame-src",
+  "base-uri",
+  "form-action",
+  "style-src",
+  "style-src-elem",
+  "img-src",
+  "font-src",
+  "media-src",
+  "connect-src",
+  "worker-src",
+  "child-src",
+  "manifest-src",
+  "prefetch-src",
+  "report-uri",
+  "report-to",
+]);
+
+function parseCspDirectives(policy: string): Map<string, string[]> {
+  const directives = new Map<string, string[]>();
+  for (const rawDirective of policy.split(";")) {
+    const trimmed = asciiTrim(rawDirective);
+    if (!trimmed) continue;
+    const parts = trimmed.split(/[ \t\n\f\r]+/);
+    const name = asciiLower(parts.shift() ?? "");
+    if (name && !directives.has(name)) directives.set(name, parts);
+  }
+  return directives;
+}
+
+function auditStrictCsp(policy: string, violations: SandboxViolation[]): boolean {
+  const before = violations.length;
+  const directives = parseCspDirectives(policy);
+
+  for (const directive of directives.keys()) {
+    if (!CSP_KNOWN_DIRECTIVES.has(directive)) {
+      violations.push({
+        ruleId: "CNV-004",
+        description: `CSP directive "${directive}" is not recognized by the canvas policy auditor; unknown directives are rejected.`,
+        target: `meta:CSP:${directive}`,
+      });
+    }
+  }
+
+  const requireNone = (directive: string) => {
+    const sources = directives.get(directive);
+    if (sources?.length !== 1 || sources[0]?.toLowerCase() !== "'none'") {
+      violations.push({
+        ruleId: "CNV-004",
+        description: `CSP ${directive} must be exactly 'none'.`,
+        target: `meta:CSP:${directive}`,
+      });
+    }
+  };
+
+  requireNone("default-src");
+  requireNone("object-src");
+  requireNone("frame-src");
+  requireNone("base-uri");
+  requireNone("form-action");
+
+  const auditScriptDirective = (directive: string, sources: string[] | undefined, allowNone: boolean) => {
+    if (!sources || sources.length === 0) {
+      violations.push({
+        ruleId: "CNV-004",
+        description: `CSP ${directive} is missing; allow only nonce, hash, or 'none' sources.`,
+        target: `meta:CSP:${directive}`,
+      });
+      return;
+    }
+    if (allowNone && sources.length === 1 && sources[0]?.toLowerCase() === "'none'") return;
+    for (const source of sources) {
+      if (CSP_NONCE_OR_HASH_RE.test(source)) continue;
+      const lower = source.toLowerCase();
+      if (lower === "'unsafe-inline'") {
+        violations.push({
+          ruleId: "CNV-004",
+          description: `CSP allows 'unsafe-inline' in ${directive}; use a nonce or hash instead.`,
+          target: `meta:CSP:${directive}`,
+        });
+      } else if (lower === "'unsafe-eval'") {
+        violations.push({
+          ruleId: "CNV-004",
+          description: `CSP allows 'unsafe-eval' in ${directive}; remove it.`,
+          target: `meta:CSP:${directive}`,
+        });
+      } else {
+        violations.push({
+          ruleId: "CNV-004",
+          description: `CSP ${directive} must allow only nonces or hashes; disallowed source "${source}".`,
+          target: `meta:CSP:${directive}`,
+        });
+      }
+    }
+  };
+
+  auditScriptDirective("script-src", directives.get("script-src"), true);
+  const scriptSrcElem = directives.get("script-src-elem");
+  if (scriptSrcElem !== undefined) {
+    auditScriptDirective("script-src-elem", scriptSrcElem, true);
+  }
+  const scriptSrcAttr = directives.get("script-src-attr");
+  if (scriptSrcAttr !== undefined) {
+    if (scriptSrcAttr.length !== 1 || scriptSrcAttr[0]?.toLowerCase() !== "'none'") {
+      violations.push({
+        ruleId: "CNV-004",
+        description: "CSP script-src-attr must be exactly 'none'; inline event handlers are not allowed.",
+        target: "meta:CSP:script-src-attr",
+      });
+    }
+  }
+
+  const fetchAllowedSources: Record<string, Set<string>> = {
+    "style-src": new Set(["'none'", "'self'", "'unsafe-inline'", "data:"]),
+    "style-src-elem": new Set(["'none'", "'self'", "'unsafe-inline'", "data:"]),
+    "img-src": new Set(["'none'", "'self'", "data:"]),
+    "font-src": new Set(["'none'", "'self'", "data:"]),
+    "media-src": new Set(["'none'", "'self'", "data:"]),
+    "connect-src": new Set(["'none'"]),
+    "worker-src": new Set(["'none'"]),
+    "child-src": new Set(["'none'"]),
+    "manifest-src": new Set(["'none'"]),
+    "prefetch-src": new Set(["'none'"]),
+  };
+  for (const [directive, allowed] of Object.entries(fetchAllowedSources)) {
+    const sources = directives.get(directive);
+    if (sources === undefined) continue;
+    if (sources.length === 0) {
+      violations.push({
+        ruleId: "CNV-004",
+        description: `CSP ${directive} must declare explicit sources.`,
+        target: `meta:CSP:${directive}`,
+      });
+      continue;
+    }
+    for (const source of sources) {
+      const lower = source.toLowerCase();
+      const styleNonce =
+        (directive === "style-src" || directive === "style-src-elem") && CSP_NONCE_OR_HASH_RE.test(source);
+      if (allowed.has(lower) || styleNonce) continue;
+      violations.push({
+        ruleId: "CNV-004",
+        description: `CSP ${directive} source "${source}" can reopen external fetch or tracking; use only ${[...allowed].join(", ")}.`,
+        target: `meta:CSP:${directive}`,
+      });
+    }
+  }
+
+  for (const directive of ["report-uri", "report-to"]) {
+    if (directives.has(directive)) {
+      violations.push({
+        ruleId: "CNV-004",
+        description: `CSP ${directive} can exfiltrate reports to an external endpoint; remove it from canvas policies.`,
+        target: `meta:CSP:${directive}`,
+      });
+    }
+  }
+
+  return violations.length === before;
+}
+
+function isJavascriptUrl(value: string): boolean {
+  let normalized = "";
+  for (const char of value) {
+    const code = char.codePointAt(0) ?? 0;
+    if (code > 0x20 && code !== 0x7f) normalized += char;
+  }
+  return normalized
+    .toLowerCase()
+    .split(",")
+    .some((part) => part.startsWith("javascript:"));
+}
+
 // =========================================================================
 // CNV-001: Live Component Preview Pipe
 // =========================================================================
@@ -1179,7 +2139,8 @@ export function generateComponentPreview(input: PreviewInput): PreviewBundle {
   const viewport = input.viewport || "desktop";
   const theme = input.theme || "light";
   const includeTailwind = input.includeTailwind !== false;
-  const utilityCss = includeTailwind ? compileLocalUtilityCss(input.componentCode) : "";
+  const componentCode = stripPreviewNavigationTags(input.componentCode);
+  const utilityCss = includeTailwind ? compileLocalUtilityCss(componentCode) : "";
   const scriptNonce = randomBytes(16).toString("base64");
 
   const viewportWidths: Record<ViewportMode, number> = {
@@ -1190,7 +2151,7 @@ export function generateComponentPreview(input: PreviewInput): PreviewBundle {
   };
 
   const width = viewportWidths[viewport];
-  const cspPolicy = `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${scriptNonce}'; img-src 'self' data:;`;
+  const cspPolicy = `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${scriptNonce}'; img-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none';`;
 
   const containerStyle =
     width > 0
@@ -1267,7 +2228,7 @@ ${utilityCss}
 </head>
 <body>
   <div class="canvas-container">
-    ${input.componentCode}
+    ${componentCode}
   </div>
   <script nonce="${scriptNonce}">
     function sanitizeCanvasHtml(html) {
@@ -1281,7 +2242,7 @@ ${utilityCss}
       return doc.body.innerHTML;
     }
     window.addEventListener('message', (event) => {
-      if (event.origin !== window.location.origin) return;
+      if (event.source !== window.parent || event.origin !== window.location.origin) return;
       if (event.data && event.data.type === 'CANVAS_UPDATE') {
         const container = document.querySelector('.canvas-container');
         if (container && event.data.html) {
@@ -1387,12 +2348,31 @@ function escapeMermaidSource(source: string): string {
   return source.replace(/&(?!(?:[a-zA-Z]+|#\d+|#x[0-9a-fA-F]+);)/g, "&amp;").replace(/</g, "&lt;");
 }
 
+export const MERMAID_RUNTIME_MAX_BYTES = 5 * 1024 * 1024;
+
 function resolveLocalMermaidRuntime(options: MermaidExportOptions): string | null {
   if (options.runtimePath) {
+    if (!/\.(?:js|mjs)$/i.test(options.runtimePath)) {
+      throw new Error(`Local Mermaid runtime must use a .js or .mjs extension: ${options.runtimePath}`);
+    }
     if (!fs.existsSync(options.runtimePath)) {
       throw new Error(`Local Mermaid runtime not found: ${options.runtimePath}`);
     }
+    const stat = fs.statSync(options.runtimePath);
+    if (!stat.isFile()) {
+      throw new Error(`Local Mermaid runtime is not a file: ${options.runtimePath}`);
+    }
+    if (stat.size > MERMAID_RUNTIME_MAX_BYTES) {
+      throw new Error(
+        `Local Mermaid runtime exceeds the ${MERMAID_RUNTIME_MAX_BYTES / (1024 * 1024)} MiB (${MERMAID_RUNTIME_MAX_BYTES} byte) cap: ${options.runtimePath}`,
+      );
+    }
     const runtime = fs.readFileSync(options.runtimePath, "utf8");
+    if (Buffer.byteLength(runtime, "utf8") > MERMAID_RUNTIME_MAX_BYTES) {
+      throw new Error(
+        `Local Mermaid runtime exceeds the ${MERMAID_RUNTIME_MAX_BYTES / (1024 * 1024)} MiB (${MERMAID_RUNTIME_MAX_BYTES} byte) cap: ${options.runtimePath}`,
+      );
+    }
     if (!runtime.trim()) {
       throw new Error(`Local Mermaid runtime is empty: ${options.runtimePath}`);
     }
@@ -1464,7 +2444,7 @@ export function validateAndExportMermaidGraph(
   }
 
   const isValid = errors.length === 0;
-  const cspPolicy = `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${scriptNonce}'; img-src data:;`;
+  const cspPolicy = `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${scriptNonce}'; img-src data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none';`;
   const escapedSource = escapeMermaidSource(mermaidSource);
   const runtimeMarkup = runtimeCode
     ? `
@@ -1566,28 +2546,230 @@ ${escapedSource}
 // =========================================================================
 
 export function auditSandboxSecurity(htmlContent: string): SandboxSecurityReport {
-  const violations: Array<{ ruleId: string; description: string; target: string }> = [];
+  const violations: SandboxViolation[] = [];
+  const tokens = tokenizeCanvasHtml(htmlContent);
+  const tags: CanvasHtmlTag[] = [];
+  const activeCspMetas: CanvasHtmlTag[] = [];
+  let hasAmbiguous = false;
+  let headPhase: "before" | "in" | "after" = "before";
+  const stack: string[] = [];
+  let templateDepth = 0;
+  let activeCspCount = 0;
+  let cspPlacementValid = true;
+  let invalidCspContext = false;
+  let dangerousBeforeFirstCsp = false;
 
-  // 1. Check for CSP meta header
-  const hasCsp = /<meta\s+http-equiv=["']Content-Security-Policy["']/i.test(htmlContent);
-  if (!hasCsp) {
+  for (const token of tokens) {
+    if (token.kind === "ambiguous") {
+      hasAmbiguous = true;
+      violations.push({
+        ruleId: "CNV-004",
+        description: `Ambiguous HTML construct cannot be audited safely: ${token.reason}.`,
+        target: "html:ambiguous",
+      });
+      continue;
+    }
+    if (token.kind === "comment" || token.kind === "doctype") continue;
+    if (token.kind === "text") {
+      if (headPhase === "in" && templateDepth === 0 && stack[stack.length - 1] === "head" && /\S/.test(token.text)) {
+        if (activeCspCount === 0) dangerousBeforeFirstCsp = true;
+        headPhase = "after";
+        const headIdx = stack.lastIndexOf("head");
+        if (headIdx !== -1) stack.length = headIdx;
+      }
+      continue;
+    }
+    if (token.kind === "endTag") {
+      if (token.name === "template" && templateDepth > 0) {
+        templateDepth -= 1;
+        continue;
+      }
+      if (templateDepth > 0) continue;
+      if (token.name === "head" && headPhase === "in") {
+        headPhase = "after";
+        const headIdx = stack.lastIndexOf("head");
+        if (headIdx !== -1) stack.length = headIdx;
+        continue;
+      }
+      if (headPhase === "in") {
+        const matchIdx = stack.lastIndexOf(token.name);
+        if (matchIdx !== -1) stack.length = matchIdx;
+      }
+      continue;
+    }
+
+    const tag = token.tag;
+    tags.push(tag);
+    const rawHttpEquiv = tag.attrs.get("http-equiv");
+    const httpEquiv = rawHttpEquiv === undefined ? undefined : asciiLower(rawHttpEquiv);
+    const trimmedHttpEquiv = rawHttpEquiv === undefined ? undefined : rawHttpEquiv.trim().toLowerCase();
+    const isCspMeta = tag.name === "meta" && httpEquiv === "content-security-policy";
+    const looksLikeRefresh = trimmedHttpEquiv === "refresh";
+    if (
+      tag.name === "meta" &&
+      trimmedHttpEquiv === "content-security-policy" &&
+      httpEquiv !== "content-security-policy"
+    ) {
+      violations.push({
+        ruleId: "CNV-004",
+        description:
+          "Content-Security-Policy meta http-equiv must match exactly without surrounding whitespace or non-ASCII padding.",
+        target: "meta:CSP:http-equiv",
+      });
+      invalidCspContext = true;
+    }
+
+    if (tag.name === "template") {
+      templateDepth += 1;
+      continue;
+    }
+    if (templateDepth > 0) {
+      if (isCspMeta) {
+        violations.push({
+          ruleId: "CNV-004",
+          description:
+            "Content-Security-Policy meta header inside template content is inert and cannot enforce the sandbox.",
+          target: "meta:CSP:context",
+        });
+        invalidCspContext = true;
+      }
+      continue;
+    }
+
+    if (tag.name === "head") {
+      if (headPhase === "before") {
+        headPhase = "in";
+        stack.push("head");
+      }
+      continue;
+    }
+    if (tag.name === "html") continue;
+    if (tag.name === "body") {
+      if (headPhase !== "after") {
+        headPhase = "after";
+        const headIdx = stack.lastIndexOf("head");
+        if (headIdx !== -1) stack.length = headIdx;
+      }
+      continue;
+    }
+
+    if (headPhase === "before") {
+      if (HEAD_ALLOWED_ELEMENTS.has(tag.name)) {
+        headPhase = "in";
+        stack.push("head");
+      } else {
+        headPhase = "after";
+      }
+    } else if (headPhase === "in" && stack[stack.length - 1] === "head" && !HEAD_ALLOWED_ELEMENTS.has(tag.name)) {
+      headPhase = "after";
+      if (stack[stack.length - 1] === "head") stack.pop();
+    }
+
+    if (isCspMeta) {
+      const inActiveHead = headPhase === "in" && stack[stack.length - 1] === "head";
+      if (inActiveHead) {
+        if (activeCspCount === 0 && dangerousBeforeFirstCsp) {
+          violations.push({
+            ruleId: "CNV-004",
+            description:
+              "Content-Security-Policy meta header must precede executable, style, form, or URL-bearing content.",
+            target: "meta:CSP:order",
+          });
+          cspPlacementValid = false;
+        }
+        activeCspMetas.push(tag);
+        activeCspCount += 1;
+      } else {
+        violations.push({
+          ruleId: "CNV-004",
+          description:
+            "Content-Security-Policy meta header must be a direct child of <head> outside inert or rawtext containers.",
+          target: "meta:CSP:context",
+        });
+        invalidCspContext = true;
+      }
+      continue;
+    }
+
+    if (activeCspCount === 0 && headPhase !== "after") {
+      if (tag.name === "meta") {
+        if (httpEquiv === "refresh" || looksLikeRefresh) dangerousBeforeFirstCsp = true;
+      } else if (!BENIGN_BEFORE_CSP.has(tag.name)) {
+        dangerousBeforeFirstCsp = true;
+      }
+    }
+
+    if (!HTML_VOID_ELEMENTS.has(tag.name)) {
+      stack.push(tag.name);
+    }
+  }
+
+  if (activeCspMetas.length === 0) {
     violations.push({
       ruleId: "CNV-004",
       description: "Visual canvas preview missing Content-Security-Policy meta header.",
       target: "meta:CSP",
     });
   }
-
-  // 2. A CSP that permits inline scripts is not a real fence
-  if (/script-src[^;]*'unsafe-inline'/i.test(htmlContent)) {
-    violations.push({
-      ruleId: "CNV-004",
-      description: "CSP allows 'unsafe-inline' scripts; use a nonce or hash instead.",
-      target: "meta:CSP:script-src",
-    });
+  let cspStrict = activeCspMetas.length > 0;
+  for (const meta of activeCspMetas) {
+    const content = meta.attrs.get("content");
+    if (content === undefined) {
+      violations.push({
+        ruleId: "CNV-004",
+        description: "Content-Security-Policy meta header is missing its content attribute.",
+        target: "meta:CSP:content",
+      });
+      cspStrict = false;
+      continue;
+    }
+    if (!auditStrictCsp(content, violations)) cspStrict = false;
   }
 
-  // 3. Check for script injection or dangerous eval
+  for (const tag of tags) {
+    const rawHttpEquiv = tag.attrs.get("http-equiv");
+    const httpEquiv = rawHttpEquiv === undefined ? undefined : asciiLower(rawHttpEquiv);
+    const trimmedHttpEquiv = rawHttpEquiv === undefined ? undefined : rawHttpEquiv.trim().toLowerCase();
+    if (tag.name === "meta" && (httpEquiv === "refresh" || trimmedHttpEquiv === "refresh")) {
+      violations.push({
+        ruleId: "CNV-004",
+        description: "Meta refresh navigation is not allowed inside a visual sandbox page.",
+        target: "meta:refresh",
+      });
+    }
+    if (tag.name === "base") {
+      violations.push({
+        ruleId: "CNV-004",
+        description: "Base element is not allowed inside a visual sandbox page.",
+        target: "element:base",
+      });
+    }
+    if (tag.name === "script" && (tag.attrs.has("src") || tag.attrs.has("href") || tag.attrs.has("xlink:href"))) {
+      violations.push({
+        ruleId: "CNV-004",
+        description: "External script source is not allowed; use only a nonce or hash-scoped inline script.",
+        target: "script:external",
+      });
+    }
+    for (const [attrName, attrValue] of tag.attrs) {
+      if (attrName.startsWith("on") && attrName.length > 2) {
+        violations.push({
+          ruleId: "CNV-004",
+          description: `Inline event handler "${attrName}" is not allowed.`,
+          target: `element:${tag.name}:${attrName}`,
+        });
+      }
+      if (JAVASCRIPT_URL_ATTRS.has(attrName) && isJavascriptUrl(attrValue)) {
+        violations.push({
+          ruleId: "CNV-004",
+          description: "javascript: URL is not allowed in sandbox markup.",
+          target: `element:${tag.name}:${attrName}`,
+        });
+      }
+    }
+  }
+
+  // Existing script-eval and credential checks run after CSP and markup checks.
   if (/eval\s*\(/i.test(htmlContent) || /document\.cookie/i.test(htmlContent)) {
     violations.push({
       ruleId: "CNV-004",
@@ -1596,9 +2778,7 @@ export function auditSandboxSecurity(htmlContent: string): SandboxSecurityReport
     });
   }
 
-  // 3. Credential leakage tripwire in DOM
   const credPatterns = [/sk-[a-zA-Z0-9]{24,}/, /gh[pousr]-[a-zA-Z0-9]{36,}/, /-----BEGIN\s+PRIVATE\s+KEY-----/];
-
   let hasCredentialLeaks = false;
   for (const pat of credPatterns) {
     if (pat.test(htmlContent)) {
@@ -1618,7 +2798,7 @@ export function auditSandboxSecurity(htmlContent: string): SandboxSecurityReport
 
   return {
     isSecure,
-    cspEnforced: hasCsp,
+    cspEnforced: activeCspMetas.length > 0 && cspStrict && cspPlacementValid && !invalidCspContext && !hasAmbiguous,
     hasCredentialLeaks,
     violations,
     summary,
@@ -1735,7 +2915,7 @@ export async function main() {
   }
 
   console.log(
-    "Usage: canvas-relay.ts [--preview-component|--audit-palette|--export-mermaid|--audit-sandbox] [--mermaid-runtime <local-runtime.js>] [options]",
+    "Usage: canvas-relay.ts [--preview-component|--audit-palette|--export-mermaid|--audit-sandbox] [--mermaid-runtime <local-runtime.js|.mjs>] [options]",
   );
 }
 

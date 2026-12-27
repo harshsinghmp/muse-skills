@@ -3550,7 +3550,7 @@ window.alert('Blocking modal');`,
       expect(invalidRes.errors.length).toBeGreaterThanOrEqual(1);
 
       // 4. Token-Gated Visual Sandbox Isolation (CNV-004)
-      const secureHtml = `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'"></head><body><h1>Safe</h1></body></html>`;
+      const secureHtml = `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-abc123'; img-src data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none';"></head><body><h1>Safe</h1></body></html>`;
       const secReport = auditSandboxSecurity(secureHtml);
       expect(secReport.isSecure).toBe(true);
       expect(secReport.cspEnforced).toBe(true);
