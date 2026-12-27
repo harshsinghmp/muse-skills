@@ -420,3 +420,115 @@ describe("muse-animate GSAP, diagram and CSS example accuracy (Stage 5)", () => 
     expect(css).toMatch(/layout-triggering/i);
   });
 });
+
+describe("muse-animate 3D and native/delight accessibility accuracy (Stage 5)", () => {
+  const animateRoot = "skills/design-interface/muse-animate";
+  const designRoot = "skills/agency-delivery/muse-design";
+  const budget = "<=2.5MB hard cap (ideal target <1.5MB)";
+
+  test("3D examples hide only the canvas, gate motion on matchMedia, and share one budget", () => {
+    const three = read(`${animateRoot}/references/threejs.md`);
+    const design3d = read(`${designRoot}/references/3d.md`);
+
+    // R3F wrapper stays exposed; loading status is a live region outside the canvas.
+    const r3f =
+      three.match(/function LoadingStatus[\s\S]*?(?=\n```)/)?.[0] ??
+      three.match(/function ProductCanvas[\s\S]*?(?=\n```)/)?.[0] ??
+      "";
+    expect(r3f).not.toBe("");
+    expect(three).not.toContain('<div className="relative h-[500px] w-full" aria-hidden="true">');
+    expect(three).toContain('gl.domElement.setAttribute("aria-hidden", "true")');
+    expect(r3f).toContain('role="status"');
+    expect(r3f).toContain('aria-live="polite"');
+
+    // LoadingStatus clears after load; reduced motion is SSR-safe, reactive, and gated on matchMedia.
+    expect(r3f).toMatch(/const\s*\{\s*active,\s*progress\s*\}\s*=\s*useProgress\(\)/);
+    expect(r3f).toContain("if (!active) return null");
+    expect(three).toMatch(/function useReducedMotion\(\)[\s\S]*?useSyncExternalStore[\s\S]*?\(\) => false/);
+    expect(r3f).toContain("useReducedMotion()");
+    expect(r3f).not.toContain("window.matchMedia");
+
+    // Raw HTML example puts aria-hidden on the canvas element only.
+    expect(three).toMatch(/<canvas[^>]*aria-hidden="true"/);
+    expect(three).not.toMatch(/<div id="three-canvas-container"[^>]*aria-hidden="true"/);
+    expect(three).toMatch(/canvas[^\n]*aria-hidden="true"[^\n]*(only|element)/i);
+    expect(three).toMatch(/never[^\n]*aria-hidden[^\n]*(wrapper|loading|controls)/i);
+
+    // Globe auto-rotation is gated on prefers-reduced-motion (static frame otherwise).
+    const globe = three.match(/export function initGlobalTrafficGlobe[\s\S]*?(?=\n```)/)?.[0] ?? "";
+    expect(globe).toContain("matchMedia('(prefers-reduced-motion: reduce)')");
+    expect(globe).toMatch(/autoRotate\s*=\s*!\w+\.matches/);
+    expect(globe).toContain("addEventListener('change'");
+    expect(globe).not.toMatch(/autoRotate\s*=\s*true/);
+
+    // No ungated autoRotate anywhere in either 3D file; 3d.md shows the same gate and static frameloop.
+    expect(three).not.toMatch(/autoRotate(?=\s*(?:[,/>]|\s*$))/m);
+    expect(design3d).toContain("matchMedia");
+    expect(design3d).toContain("prefers-reduced-motion: reduce");
+    expect(design3d).toMatch(/autoRotate=\{!reduce\}/);
+    expect(design3d).not.toMatch(/autoRotate(?=[\s/>])/);
+    expect(design3d).toContain('frameloop={reduce ? "demand" : "always"}');
+
+    // One shared budget literal: <=2.5MB primary hard cap with labelled ideal target.
+    expect(three).toContain(budget);
+    expect(design3d.split(budget).length - 1).toBeGreaterThanOrEqual(2);
+    expect(three).not.toMatch(/<\s*3MB/i);
+    expect(three).not.toMatch(/<\s*2MB\s+target/i);
+    expect(design3d).not.toContain("<2MB target");
+  });
+
+  test("delight and native examples gate hover, avoid moving targets, balance backticks and inline reduced motion", () => {
+    const delight = read(`${animateRoot}/references/delight.md`);
+    const mobile = read(`${animateRoot}/references/mobile.md`);
+
+    // Hover lift/scale sits inside a hover-capable, fine-pointer media query.
+    const beforeHoverMedia = delight.split("@media (hover: hover) and (pointer: fine)")[0] ?? "";
+    expect(delight).toContain("@media (hover: hover) and (pointer: fine)");
+    expect(beforeHoverMedia).not.toContain(".btn-delight:hover");
+    const hoverMedia = delight.match(/@media \(hover: hover\) and \(pointer: fine\) \{([\s\S]*?)\n\}/)?.[0] ?? "";
+    expect(hoverMedia).toContain(".btn-delight:hover");
+    // Active press feedback stays after the hover block so it wins on press.
+    expect(delight.indexOf(".btn-delight:active")).toBeGreaterThan(
+      delight.indexOf("@media (hover: hover) and (pointer: fine)"),
+    );
+
+    // Overshoot is reserved for delight-only examples paired with a plain default; no runaway button.
+    expect(delight).toMatch(/overshoot[^\n]*(delight-only|reserved)/i);
+    expect(delight).toMatch(/plain default/i);
+    expect(delight).not.toMatch(/runs away|runaway/i);
+    expect(delight).toMatch(/in-place bounded decoration/i);
+    expect(delight).toMatch(/WCAG 2\.2\.2/);
+    expect(delight).toMatch(/2\.5\.3/);
+    expect(delight).toMatch(/2\.5\.8/);
+    expect(delight).toMatch(/moving[- ]target/i);
+
+    // Broken inline code span in mobile.md is fixed and balanced.
+    const webAnalog = mobile.split("\n").find((line) => line.includes("Web analog:")) ?? "";
+    expect(webAnalog).toContain("`entering`/`exiting`");
+    expect(webAnalog.split("`").length % 2).toBe(1);
+
+    // Reanimated and SwiftUI snippets also handle reduced motion inline.
+    const reanimated = mobile.split("## 1. React Native")[1]?.split("## 2. SwiftUI")[0] ?? "";
+    expect(reanimated).toContain("useReducedMotion");
+    expect(reanimated).toMatch(/reduceMotion \? 100 : withSpring/);
+    expect(reanimated).toContain("reduceMotion ? 100 : withTiming");
+    const swift = mobile.split("## 2. SwiftUI")[1]?.split("## 3. Jetpack Compose")[0] ?? "";
+    expect(swift).toContain("accessibilityReduceMotion");
+    expect(swift).toMatch(/reduceMotion \? nil :/);
+
+    // Compose snippet handles reduced motion inline with an explicit generic annotation.
+    const compose = mobile.split("## 3. Jetpack Compose")[1]?.split("## 4. Flutter")[0] ?? "";
+    expect(compose).toContain("ANIMATOR_DURATION_SCALE");
+    expect(compose).toContain("snap()");
+    expect(compose).toContain("AnimationSpec<Float>");
+    expect(compose).toContain("EnterTransition.None");
+    expect(compose).toMatch(/if \(reduceMotion\)|if \(reduce\)/);
+
+    // Flutter snippet handles Android disable-animations and iOS reduce-motion inline.
+    const flutter = mobile.split("## 4. Flutter")[1]?.split("## Gotchas")[0] ?? "";
+    expect(flutter).toMatch(/MediaQuery\.(?:disableAnimationsOf\(context\)|of\(context\)\.disableAnimations)/);
+    expect(flutter).toContain("MediaQuery.reduceMotionOf(context)");
+    expect(flutter).toContain("Duration.zero");
+    expect(flutter).toMatch(/reduceMotion|disableAnimations/);
+  });
+});

@@ -1953,7 +1953,7 @@
         "1. React Native — Reanimated",
         "Reanimated runs animations on the UI thread (no JS bridge stall), unlike the legacy…",
         "Default choice for RN.",
-        "useSharedValue, useAnimatedStyle,"
+        "useSharedValue, useAnimatedStyle, useReducedMotion,"
       ],
       "text": "> **Load only when the user explicitly asks for native/mobile animation** — React Native (Reanimated), SwiftUI, Jetpack Compose, or Flutter. Web motion defaults (Motion/CSS) don't apply here. Explicit request for mobile/native animation, one of the four platforms below named. Reanimated runs animations on the UI thread (no JS bridge stall), unlike the legacy `Animated` API. Default choice for RN. - **`useSharedValue`"
     },
@@ -2061,7 +2061,7 @@
       "heading": "3d — Interactive 3D Web Scenes and Asset Optimization",
       "anchors": [
         "> Operating Principle: 3D on the web should elevate spatial storytelling and product…",
-        "Keep assets strictly optimized (<2MB target), leverage progressive loading with fallback…",
+        "Keep assets strictly optimized — primary hero scene: <=2.5MB hard cap (ideal target…",
         "Critical rules",
         "Scope: interactive 3D embedded in a web page inherits the 2027 web standard —",
         "mobile-first 1440×900 desktop reference, 390 mobile, 320 reflow,",
@@ -2069,7 +2069,7 @@
         "1440/390/320/768/1280/1920, responsive container (intrinsic size,",
         "aspect-ratio, min-block-size/dvh/svh), fallback poster with explicit"
       ],
-      "text": "> **Operating Principle**: 3D on the web should elevate spatial storytelling and product tangibility without destroying page performance, frame rates, or mobile battery life. Keep assets strictly optimized (<2MB target), leverage progressive loading with fallback posters, and enforce a strict 60fps budget. --- - Scope: interactive 3D embedded in a web page inherits the 2027 web standard — mobile-first **1440×900 desk"
+      "text": "> **Operating Principle**: 3D on the web should elevate spatial storytelling and product tangibility without destroying page performance, frame rates, or mobile battery life. Keep assets strictly optimized — primary hero scene: <=2.5MB hard cap (ideal target <1.5MB); micro-interaction/icon 3D <=500KB — leverage progressive loading with fallback posters, and enforce a strict 60fps budget. --- - Scope: interactive 3D e"
     },
     "audit": {
       "heading": "audit — Strict 2027 design critic: evidence probes, weighted verdict, severity-routed fixes.",
