@@ -12,10 +12,16 @@
   responsive `srcset`/`sizes`, `aspect-ratio`, and dynamic viewport units/safe
   areas. Avoid fixed px except documented exceptions; mobile is intentional.
 - Default to WCAG 2.2 AA: semantic roles/names, keyboard path, `:focus-visible`,
-  labels/errors, 4.5:1 body / 3:1 large and control contrast, reduced motion,
-  200% zoom, 320 reflow. Targets ≥24×24 CSS px where exceptions do not apply
-  (~44–48px preferred; keep 44×44px touch ergonomics). Performance p75 targets:
-  LCP ≤2.5s, INP ≤200ms, CLS ≤0.1; reserve media dimensions and limit JS/DOM.
+  labels/errors, 4.5:1 normal text and 3:1 large text, UI components and focus
+  indicators, reduced motion, 200% zoom, 320 reflow. AAA 7:1 applies only to
+  body text where the project or scope requires AAA, never as a blanket target.
+  Targets ≥24×24 CSS px where exceptions do not apply (~44–48px preferred; keep
+  44×44px touch ergonomics). Performance p75 targets: LCP ≤2.5s, INP ≤200ms,
+  CLS ≤0.1; reserve media dimensions and limit JS/DOM.
+- Styling workflow: default to semantic CSS, then UnoCSS with the Tailwind v4
+  preset for utilities, and use pure Tailwind only when explicitly requested.
+  Semantic CSS custom properties are the source of truth; utility classes are
+  optional equivalents, not the default.
 - Non-web/print component kits mark the page matrix `N/A` with a reason and keep
   only applicable contrast/legibility checks. Never claim compliance without
   evidence; use `PASS / FAIL / NOT RUN / N/A` with evidence labels
@@ -30,7 +36,7 @@
 ## Intake
 
 - Brand tokens (`brand.md`, DTCG `design-tokens.json`, or style anchors)
-- Target framework and styling engine (Astro, Tailwind CSS v3/v4, React, Vue, Svelte, or native CSS)
+- Target framework and styling engine (Astro, React, Vue, Svelte, or native CSS); styling follows the workflow: default to semantic CSS, then UnoCSS with the Tailwind v4 preset for utilities, and use pure Tailwind only when explicitly requested.
 - Component scope: Atomic primitives (Buttons, Inputs, Badges), Molecules (Cards, Form Groups, Dialogs), or Organisms (Headers, Sidebars, Data Tables)
 - Visual taste and personality direction (minimal, technical, brutalist, luxury editorial, or friendly SaaS)
 
@@ -45,15 +51,15 @@ A production-grade, accessible UI component kit architecture:
 ## Procedure
 
 1. **Establish Design Taste & Point-of-View**:
-   - Never settle for generic bootstrap defaults. Infuse distinctive visual personality through deliberate styling details:
-     - **Elevation & Light**: Ambient + key shadow layering (`box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.08)`), subtle inset highlights (`inset 0 1px 0 rgba(255,255,255,0.1)`).
-     - **Borders & Separation**: 1px borders with alpha channel transparency (`border-border/60`), subtle contrast dividers.
-     - **Surface Depth**: Nuanced surface layering (`bg-surface-lowest`, `bg-surface-base`, `bg-surface-raised`, `bg-surface-overlay`).
-     - **Typography Hierarchy**: Crisp tracking (`tracking-tight` on headings), proper tabular numbers (`tabular-nums`) for data/stats, strict optical contrast.
+   - Never settle for generic bootstrap defaults. Infuse distinctive visual personality through deliberate semantic CSS; default to semantic CSS, then UnoCSS with the Tailwind v4 preset for utilities, and use pure Tailwind only when explicitly requested. Each example below is semantic CSS with an optional Tailwind utility equivalent:
+     - **Elevation & Light**: Ambient + key shadow layering (`box-shadow: 0 1px 2px color-mix(in oklab, var(--shadow-color) 5%, transparent), 0 4px 12px color-mix(in oklab, var(--shadow-color) 8%, transparent)`), subtle inset highlights (`inset 0 1px 0 color-mix(in oklab, var(--highlight-color) 10%, transparent)`).
+     - **Borders & Separation**: 1px borders with alpha-channel transparency (`border: 1px solid color-mix(in oklab, var(--border) 60%, transparent)`; optional Tailwind equivalent `border-border/60`), subtle contrast dividers.
+     - **Surface Depth**: Nuanced surface layering through semantic variables (`background: var(--surface-lowest)`, `var(--surface-base)`, `var(--surface-raised)`, `var(--surface-overlay)`; optional Tailwind equivalents `bg-surface-lowest`/`bg-surface-base`/`bg-surface-raised`/`bg-surface-overlay`).
+     - **Typography Hierarchy**: Crisp tracking (`letter-spacing: -0.02em` on headings; optional Tailwind utility `tracking-tight`), proper tabular numbers (`font-variant-numeric: tabular-nums` for data/stats; optional Tailwind utility `tabular-nums`), strict optical contrast.
 
-2. **Scaffold Token Bridge (DTCG to CSS / Tailwind)**:
-   - Map semantic roles directly to CSS custom properties / Tailwind utility tokens:
-     - `--primary`, `--primary-foreground`, `--muted`, `--muted-foreground`, `--accent`, `--destructive`, `--border`, `--ring`, `--radius`.
+2. **Scaffold Token Bridge (DTCG to Semantic CSS)**:
+   - Map semantic roles directly to CSS custom properties (the contract export emits token values; optional utilities consume the same variables):
+     - `--primary`, `--primary-foreground`, `--background`, `--foreground`, `--muted`, `--muted-foreground`, `--accent`, `--destructive`, `--border`, `--ring`, `--radius`, `--surface-lowest`, `--surface-base`, `--surface-raised`, `--surface-overlay`, plus theme-defined elevation tokens `--shadow-color` and `--highlight-color`.
    - Support dark mode out of the box via OKLCH semantic tokens.
    - Persist the source system as `.agents/brand/design-contract.json` from
      `templates/design-contract.json`; run `design-contract.ts validate` (checks
@@ -75,15 +81,15 @@ A production-grade, accessible UI component kit architecture:
    - Implement type-safe variants using a variant helper or utility pattern:
      - Intent variants: `default`, `secondary`, `outline`, `ghost`, `destructive`, `link`.
      - Size variants: `sm` (compact, dense data), `md` (standard touch/desktop), `lg` (hero/emphasis), `icon` (1:1 square ratio).
-   - Ensure class merging preserves custom overrides safely (e.g. a class-merging utility or native pattern).
+   - Ensure overrides preserve the cascade and custom properties safely (e.g. CSS cascade layers or a native pattern; a class-merging utility only if utility classes are in use).
 
 5. **State Machine & Accessibility Hardening**:
    - Every interactive component must handle the full state lifecycle:
-     - `default` → resting state with compliant text contrast (WCAG 2.2 AA ≥ 4.5:1).
-     - `hover` → subtle brightness/surface transition (150ms ease-out).
-     - `focus-visible` → 2px high-contrast focus ring with 2px offset (`ring-2 ring-ring ring-offset-2 ring-offset-background`).
-     - `active` → slight scale/compression (`active:scale-[0.98]` or darker surface).
-     - `disabled` → `opacity-50 cursor-not-allowed pointer-events-none` with `aria-disabled="true"`.
+     - `default` → resting state with discernible text at WCAG 2.2 AA (≥4.5:1 normal text; ≥3:1 large text); AAA (≥7:1) only for body text where the project or scope requires AAA.
+     - `hover` → subtle brightness/surface transition (150ms ease-out), e.g. `filter: brightness(0.98)` or a surface token change.
+     - `focus-visible` → 2px high-contrast focus indicator with 2px offset and 3:1 contrast against adjacent colors (`outline: 2px solid var(--ring); outline-offset: 2px;`; optional Tailwind equivalent `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`).
+     - `active` → slight scale/compression (`transform: scale(0.98)` or a darker surface token; optional Tailwind equivalent `active:scale-[0.98]`).
+     - `disabled` → muted appearance and non-interactive semantics (`opacity: 0.5; cursor: not-allowed; pointer-events: none;`; optional Tailwind equivalents `opacity-50 cursor-not-allowed pointer-events-none`) with `aria-disabled="true"`.
      - `loading` → accessible spinner indicator with `aria-busy="true"` and label preserved for screen readers.
      - `invalid` → destructive border, `aria-invalid="true"`, and linked `aria-describedby` error text.
 
@@ -93,16 +99,17 @@ A production-grade, accessible UI component kit architecture:
 
 ## Mode-specific checks
 
-- [ ] All components conform to WCAG 2.2 AA contrast standards (minimum 4.5:1 for normal text, 3:1 for large text and UI controls).
+- [ ] All components conform to WCAG 2.2 AA contrast (minimum 4.5:1 normal text; 3:1 large text, UI components and focus indicators). AAA 7:1 applies only to body text where the project or scope requires AAA; never require it for all text or interactive tokens.
 - [ ] Keyboard navigation is fully functional (Tab, Shift+Tab, Enter, Space, Escape, Arrow keys for menus/tabs).
-- [ ] Focus rings use `:focus-visible` exclusively — no focus outlines on mouse click, clear indicators on keyboard focus.
+- [ ] Focus rings use `:focus-visible` exclusively — no focus outlines on mouse click, clear indicators on keyboard focus with 3:1 contrast.
 - [ ] Components are headless and composable, allowing slot/child injection without DOM hacking.
 - [ ] Dark mode is supported cleanly through token inversion without manual hardcoded class overrides.
 - [ ] Pointer targets meet at least 24×24 CSS px where exceptions do not apply; touch ergonomics prefer 44×44px or larger.
 - [ ] Responsive/fluid: container queries or intrinsic layout where components adapt, `clamp()` type/spacing tokens, no fixed px without documented exception, mobile intentional; checked at 1440/390/320/768/1280/1920 (full matrix where relevant).
 - [ ] Accessibility/performance: 200% zoom, 320 reflow, reduced motion, accessible names/labels/errors, dialog/navigation focus return; p75 LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 or explicit `NOT RUN`.
 - [ ] Checks use `PASS / FAIL / NOT RUN / N/A` and evidence labels; non-web kits mark matrix/CWV `N/A` with reason; no simulated preview reported as real-device evidence.
-- [ ] Zero unneeded runtime dependencies; prefer native DOM APIs, clean SVG icons, and standard CSS/Tailwind utilities.
+- [ ] Styling workflow respected: default to semantic CSS, then UnoCSS with the Tailwind v4 preset for utilities, and use pure Tailwind only when explicitly requested. Semantic CSS custom properties are primary and any utility classes are optional equivalents.
+- [ ] Zero unneeded runtime dependencies; prefer native DOM APIs, clean SVG icons, and semantic CSS (UnoCSS with the Tailwind v4 preset for utilities; pure Tailwind only when explicitly requested).
 - [ ] Persistent design contract passes `design-contract.ts validate` with primary + typography roles, measured contrast pairs, canonical sections, zero orphaned tokens/broken references/typos, and no inline component values; every escape hatch is a named token with role and reason; `diff` against the approved base has no regressions; Tailwind or DTCG export matches the validated tokens.
 
 ## Routing
