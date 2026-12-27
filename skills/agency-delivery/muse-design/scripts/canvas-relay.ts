@@ -1212,109 +1212,319 @@ function decodeHtmlEntities(value: string): string {
     });
 }
 
-function parseHtmlTags(html: string): CanvasHtmlTag[] {
-  const tags: CanvasHtmlTag[] = [];
+type CanvasHtmlToken =
+  | { kind: "startTag"; tag: CanvasHtmlTag; selfClosing: boolean }
+  | { kind: "endTag"; name: string; start: number; end: number }
+  | { kind: "comment"; start: number; end: number }
+  | { kind: "doctype"; start: number; end: number }
+  | { kind: "text"; text: string; start: number; end: number }
+  | { kind: "ambiguous"; reason: string; start: number; end: number };
+
+const HTML_RAW_TEXT_ELEMENTS = new Set([
+  "script",
+  "style",
+  "textarea",
+  "title",
+  "xmp",
+  "iframe",
+  "noembed",
+  "noframes",
+  "plaintext",
+  "noscript",
+]);
+
+const HTML_VOID_ELEMENTS = new Set([
+  "area",
+  "base",
+  "br",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "param",
+  "source",
+  "track",
+  "wbr",
+]);
+
+const HEAD_ALLOWED_ELEMENTS = new Set([
+  "base",
+  "basefont",
+  "bgsound",
+  "link",
+  "meta",
+  "title",
+  "noscript",
+  "noframes",
+  "style",
+  "script",
+  "template",
+]);
+
+const BENIGN_BEFORE_CSP = new Set(["html", "head", "meta", "title"]);
+
+function findHtmlTagClose(html: string, from: number): number {
+  let quote = "";
+  for (let cursor = from; cursor < html.length; cursor += 1) {
+    const char = html[cursor];
+    if (quote) {
+      if (char === quote) quote = "";
+      continue;
+    }
+    if (char === '"' || char === "'") {
+      quote = char;
+      continue;
+    }
+    if (char === ">") return cursor + 1;
+  }
+  return html.length;
+}
+
+function parseStartTagAt(html: string, lt: number): { tag: CanvasHtmlTag; selfClosing: boolean } {
+  let cursor = lt + 1;
+  while (cursor < html.length && /[a-zA-Z0-9:-]/.test(html[cursor] ?? "")) cursor += 1;
+  const name = html.slice(lt + 1, cursor).toLowerCase();
+  const attrs = new Map<string, string>();
+  let selfClosing = false;
+
+  while (cursor < html.length) {
+    while (cursor < html.length && /\s/.test(html[cursor] ?? "")) cursor += 1;
+    if (cursor >= html.length) break;
+
+    const char = html[cursor];
+    if (char === ">") {
+      cursor += 1;
+      break;
+    }
+    if (char === "/") {
+      if (html[cursor + 1] === ">") {
+        selfClosing = true;
+        cursor += 2;
+        break;
+      }
+      cursor += 1;
+      continue;
+    }
+
+    const attrStart = cursor;
+    while (cursor < html.length && !/[\s=/>]/.test(html[cursor] ?? "")) cursor += 1;
+    const attrName = html.slice(attrStart, cursor).toLowerCase();
+    if (!attrName) {
+      cursor += 1;
+      continue;
+    }
+    while (cursor < html.length && /\s/.test(html[cursor] ?? "")) cursor += 1;
+
+    let attrValue = "";
+    if (html[cursor] === "=") {
+      cursor += 1;
+      while (cursor < html.length && /\s/.test(html[cursor] ?? "")) cursor += 1;
+      const quote = html[cursor];
+      if (quote === '"' || quote === "'") {
+        cursor += 1;
+        const valueStart = cursor;
+        while (cursor < html.length && html[cursor] !== quote) cursor += 1;
+        attrValue = html.slice(valueStart, cursor);
+        if (cursor < html.length) cursor += 1;
+      } else {
+        const valueStart = cursor;
+        while (cursor < html.length && !/[\s>]/.test(html[cursor] ?? "")) cursor += 1;
+        attrValue = html.slice(valueStart, cursor);
+      }
+    }
+
+    if (!attrs.has(attrName)) {
+      attrs.set(attrName, decodeHtmlEntities(attrValue));
+    }
+  }
+
+  return { tag: { name, attrs, start: lt, end: cursor }, selfClosing };
+}
+
+function findRawTextEndTag(
+  html: string,
+  name: string,
+  from: number,
+): { status: "proper" | "ambiguous" | "none"; start: number; end: number } {
+  const pattern = new RegExp(`</${name}(?=[\\s/>])`, "gi");
+  pattern.lastIndex = from;
+  const match = pattern.exec(html);
+  if (!match) return { status: "none", start: html.length, end: html.length };
+  let cursor = match.index + 2 + name.length;
+  while (cursor < html.length && /\s/.test(html[cursor] ?? "")) cursor += 1;
+  if (html[cursor] === ">") {
+    return { status: "proper", start: match.index, end: cursor + 1 };
+  }
+  return {
+    status: "ambiguous",
+    start: match.index,
+    end: findHtmlTagClose(html, match.index + 2 + name.length),
+  };
+}
+
+function tokenizeCanvasHtml(html: string, options: { noscriptAsRawText?: boolean } = {}): CanvasHtmlToken[] {
+  const noscriptAsRawText = options.noscriptAsRawText !== false;
+  const tokens: CanvasHtmlToken[] = [];
+  const pushText = (start: number, end: number) => {
+    if (end > start) tokens.push({ kind: "text", text: html.slice(start, end), start, end });
+  };
   let index = 0;
 
   while (index < html.length) {
     const lt = html.indexOf("<", index);
-    if (lt === -1) break;
+    if (lt === -1) {
+      pushText(index, html.length);
+      break;
+    }
+    if (lt > index) pushText(index, lt);
 
     if (html.startsWith("<!--", lt)) {
-      const commentEnd = html.indexOf("-->", lt + 4);
-      index = commentEnd === -1 ? html.length : commentEnd + 3;
+      if (html.startsWith("<!-->", lt) || html.startsWith("<!--->", lt)) {
+        const end = html.startsWith("<!-->", lt) ? lt + 5 : lt + 6;
+        tokens.push({ kind: "ambiguous", reason: "abruptly closed HTML comment", start: lt, end });
+        index = end;
+        continue;
+      }
+      const close = html.indexOf("-->", lt + 4);
+      const bangClose = html.indexOf("--!>", lt + 4);
+      if (bangClose !== -1 && (close === -1 || bangClose < close)) {
+        tokens.push({
+          kind: "ambiguous",
+          reason: "HTML comment closed with --!>",
+          start: lt,
+          end: bangClose + 4,
+        });
+        index = bangClose + 4;
+        continue;
+      }
+      const end = close === -1 ? html.length : close + 3;
+      tokens.push({ kind: "comment", start: lt, end });
+      index = end;
       continue;
     }
-    if (html.startsWith("<![CDATA[", lt)) {
-      const cdataEnd = html.indexOf("]]>", lt + 9);
-      index = cdataEnd === -1 ? html.length : cdataEnd + 3;
+
+    if (/^<!\[CDATA\[/i.test(html.slice(lt, lt + 9))) {
+      tokens.push({ kind: "ambiguous", reason: "CDATA section in HTML markup", start: lt, end: lt + 9 });
+      index = lt + 9;
       continue;
     }
+
+    if (/^<!doctype(?:\s|>)/i.test(html.slice(lt, lt + 10))) {
+      const end = findHtmlTagClose(html, lt + 2);
+      tokens.push({ kind: "doctype", start: lt, end });
+      index = end;
+      continue;
+    }
+
+    if (html.startsWith("<!", lt) || html.startsWith("<?", lt)) {
+      const gt = html.indexOf(">", lt + 2);
+      const end = gt === -1 ? html.length : gt + 1;
+      tokens.push({ kind: "comment", start: lt, end });
+      index = end;
+      continue;
+    }
+
+    if (html.startsWith("</", lt)) {
+      const nameMatch = /^[a-zA-Z][a-zA-Z0-9:-]*/.exec(html.slice(lt + 2));
+      if (!nameMatch) {
+        tokens.push({ kind: "text", text: "<", start: lt, end: lt + 1 });
+        index = lt + 1;
+        continue;
+      }
+      const name = nameMatch[0].toLowerCase();
+      const end = findHtmlTagClose(html, lt + 2 + nameMatch[0].length);
+      tokens.push({ kind: "endTag", name, start: lt, end });
+      index = end;
+      continue;
+    }
+
     if (!/[a-zA-Z]/.test(html[lt + 1] ?? "")) {
+      tokens.push({ kind: "text", text: "<", start: lt, end: lt + 1 });
       index = lt + 1;
       continue;
     }
 
-    const start = lt;
-    let cursor = lt + 1;
-    while (cursor < html.length && /[a-zA-Z0-9:-]/.test(html[cursor] ?? "")) cursor += 1;
-    const name = html.slice(lt + 1, cursor).toLowerCase();
-    const attrs = new Map<string, string>();
-    let selfClosing = false;
+    const parsed = parseStartTagAt(html, lt);
+    tokens.push({ kind: "startTag", tag: parsed.tag, selfClosing: parsed.selfClosing });
+    index = parsed.tag.end;
+    const name = parsed.tag.name;
+    const isRawText = HTML_RAW_TEXT_ELEMENTS.has(name) && !(name === "noscript" && !noscriptAsRawText);
+    if (!isRawText) continue;
 
-    while (cursor < html.length) {
-      while (cursor < html.length && /\s/.test(html[cursor] ?? "")) cursor += 1;
-      if (cursor >= html.length) break;
-
-      const char = html[cursor];
-      if (char === ">") {
-        cursor += 1;
-        break;
-      }
-      if (char === "/") {
-        if (html[cursor + 1] === ">") {
-          selfClosing = true;
-          cursor += 2;
-          break;
-        }
-        cursor += 1;
-        continue;
-      }
-
-      const attrStart = cursor;
-      while (cursor < html.length && !/[\s=/>]/.test(html[cursor] ?? "")) cursor += 1;
-      const attrName = html.slice(attrStart, cursor).toLowerCase();
-      while (cursor < html.length && /\s/.test(html[cursor] ?? "")) cursor += 1;
-
-      let attrValue = "";
-      if (html[cursor] === "=") {
-        cursor += 1;
-        while (cursor < html.length && /\s/.test(html[cursor] ?? "")) cursor += 1;
-        const quote = html[cursor];
-        if (quote === '"' || quote === "'") {
-          cursor += 1;
-          const valueStart = cursor;
-          while (cursor < html.length && html[cursor] !== quote) cursor += 1;
-          attrValue = html.slice(valueStart, cursor);
-          if (cursor < html.length) cursor += 1;
-        } else {
-          const valueStart = cursor;
-          while (cursor < html.length && !/[\s>]/.test(html[cursor] ?? "")) cursor += 1;
-          attrValue = html.slice(valueStart, cursor);
-        }
-      }
-
-      if (attrName && !attrs.has(attrName)) {
-        attrs.set(attrName, decodeHtmlEntities(attrValue));
-      }
+    if (name === "plaintext") {
+      pushText(index, html.length);
+      index = html.length;
+      continue;
     }
 
-    tags.push({ name, attrs, start, end: cursor });
-
-    if (!selfClosing && (name === "script" || name === "style" || name === "textarea" || name === "title")) {
-      const closePattern = new RegExp(`</${name}\\s*>`, "ig");
-      closePattern.lastIndex = cursor;
-      const closeMatch = closePattern.exec(html);
-      cursor = closeMatch ? closeMatch.index + closeMatch[0].length : html.length;
+    const rawEnd = findRawTextEndTag(html, name, index);
+    const contentEnd = rawEnd.status === "none" ? html.length : rawEnd.start;
+    if (name === "script" && html.slice(index, contentEnd).includes("<!--")) {
+      tokens.push({
+        kind: "ambiguous",
+        reason: "script rawtext with HTML comment escape",
+        start: index,
+        end: contentEnd,
+      });
     }
-    index = cursor;
+    if (rawEnd.status === "proper") {
+      pushText(index, rawEnd.start);
+      tokens.push({ kind: "endTag", name, start: rawEnd.start, end: rawEnd.end });
+      index = rawEnd.end;
+    } else if (rawEnd.status === "ambiguous") {
+      tokens.push({
+        kind: "ambiguous",
+        reason: `rawtext end tag for <${name}> with attributes or trailing solidus`,
+        start: rawEnd.start,
+        end: rawEnd.end,
+      });
+      index = rawEnd.end;
+    } else {
+      pushText(index, html.length);
+      index = html.length;
+    }
   }
 
-  return tags;
+  return tokens;
+}
+
+function assertNoAmbiguousTokens(tokens: CanvasHtmlToken[], label: string): void {
+  const ambiguous = tokens.find((token) => token.kind === "ambiguous");
+  if (ambiguous && ambiguous.kind === "ambiguous") {
+    throw new Error(`Unsafe canvas component markup (${label}): ${ambiguous.reason}.`);
+  }
 }
 
 function stripPreviewNavigationTags(html: string): string {
-  const forbidden = parseHtmlTags(html).filter((tag) => tag.name === "meta" || tag.name === "base");
-  if (forbidden.length === 0) return html;
-
-  let result = "";
-  let cursor = 0;
-  for (const tag of forbidden) {
-    if (tag.start < cursor) continue;
-    result += html.slice(cursor, tag.start);
-    cursor = tag.end;
+  const tokens = tokenizeCanvasHtml(html, { noscriptAsRawText: false });
+  assertNoAmbiguousTokens(tokens, "preview input");
+  const forbidden = tokens.filter(
+    (token): token is Extract<CanvasHtmlToken, { kind: "startTag" }> =>
+      token.kind === "startTag" && (token.tag.name === "meta" || token.tag.name === "base"),
+  );
+  let stripped = html;
+  if (forbidden.length > 0) {
+    let result = "";
+    let cursor = 0;
+    for (const token of forbidden) {
+      if (token.tag.start < cursor) continue;
+      result += html.slice(cursor, token.tag.start);
+      cursor = token.tag.end;
+    }
+    stripped = result + html.slice(cursor);
   }
-  return result + html.slice(cursor);
+  const residualTags = tokenizeCanvasHtml(stripped, { noscriptAsRawText: false });
+  assertNoAmbiguousTokens(residualTags, "stripped preview");
+  const residual = residualTags.find(
+    (token) => token.kind === "startTag" && (token.tag.name === "meta" || token.tag.name === "base"),
+  );
+  if (residual) {
+    throw new Error("Unsafe canvas component markup: meta/base navigation tags remain after stripping.");
+  }
+  return stripped;
 }
 
 const CSP_NONCE_OR_HASH_RE = /^'(?:nonce-[a-z0-9+/_-]+=*|sha(?:256|384|512)-[a-z0-9+/_-]+=*)'$/i;
@@ -1369,36 +1579,100 @@ function auditStrictCsp(policy: string, violations: SandboxViolation[]): boolean
   requireNone("base-uri");
   requireNone("form-action");
 
-  const scriptSources = directives.get("script-src");
-  if (!scriptSources || scriptSources.length === 0) {
-    violations.push({
-      ruleId: "CNV-004",
-      description: "CSP script-src is missing; allow only nonce or hash sources.",
-      target: "meta:CSP:script-src",
-    });
-  } else if (!(scriptSources.length === 1 && scriptSources[0]?.toLowerCase() === "'none'")) {
-    for (const source of scriptSources) {
+  const auditScriptDirective = (directive: string, sources: string[] | undefined, allowNone: boolean) => {
+    if (!sources || sources.length === 0) {
+      violations.push({
+        ruleId: "CNV-004",
+        description: `CSP ${directive} is missing; allow only nonce, hash, or 'none' sources.`,
+        target: `meta:CSP:${directive}`,
+      });
+      return;
+    }
+    if (allowNone && sources.length === 1 && sources[0]?.toLowerCase() === "'none'") return;
+    for (const source of sources) {
       if (CSP_NONCE_OR_HASH_RE.test(source)) continue;
       const lower = source.toLowerCase();
       if (lower === "'unsafe-inline'") {
         violations.push({
           ruleId: "CNV-004",
-          description: "CSP allows 'unsafe-inline' scripts; use a nonce or hash instead.",
-          target: "meta:CSP:script-src",
+          description: `CSP allows 'unsafe-inline' in ${directive}; use a nonce or hash instead.`,
+          target: `meta:CSP:${directive}`,
         });
       } else if (lower === "'unsafe-eval'") {
         violations.push({
           ruleId: "CNV-004",
-          description: "CSP allows 'unsafe-eval' in script-src; remove it.",
-          target: "meta:CSP:script-src",
+          description: `CSP allows 'unsafe-eval' in ${directive}; remove it.`,
+          target: `meta:CSP:${directive}`,
         });
       } else {
         violations.push({
           ruleId: "CNV-004",
-          description: `CSP script-src must allow only nonces or hashes; disallowed source "${source}".`,
-          target: "meta:CSP:script-src",
+          description: `CSP ${directive} must allow only nonces or hashes; disallowed source "${source}".`,
+          target: `meta:CSP:${directive}`,
         });
       }
+    }
+  };
+
+  auditScriptDirective("script-src", directives.get("script-src"), true);
+  const scriptSrcElem = directives.get("script-src-elem");
+  if (scriptSrcElem !== undefined) {
+    auditScriptDirective("script-src-elem", scriptSrcElem, true);
+  }
+  const scriptSrcAttr = directives.get("script-src-attr");
+  if (scriptSrcAttr !== undefined) {
+    if (scriptSrcAttr.length !== 1 || scriptSrcAttr[0]?.toLowerCase() !== "'none'") {
+      violations.push({
+        ruleId: "CNV-004",
+        description: "CSP script-src-attr must be exactly 'none'; inline event handlers are not allowed.",
+        target: "meta:CSP:script-src-attr",
+      });
+    }
+  }
+
+  const fetchAllowedSources: Record<string, Set<string>> = {
+    "style-src": new Set(["'none'", "'self'", "'unsafe-inline'", "data:"]),
+    "style-src-elem": new Set(["'none'", "'self'", "'unsafe-inline'", "data:"]),
+    "img-src": new Set(["'none'", "'self'", "data:"]),
+    "font-src": new Set(["'none'", "'self'", "data:"]),
+    "media-src": new Set(["'none'", "'self'", "data:"]),
+    "connect-src": new Set(["'none'"]),
+    "worker-src": new Set(["'none'"]),
+    "child-src": new Set(["'none'"]),
+    "manifest-src": new Set(["'none'"]),
+    "prefetch-src": new Set(["'none'"]),
+  };
+  for (const [directive, allowed] of Object.entries(fetchAllowedSources)) {
+    const sources = directives.get(directive);
+    if (sources === undefined) continue;
+    if (sources.length === 0) {
+      violations.push({
+        ruleId: "CNV-004",
+        description: `CSP ${directive} must declare explicit sources.`,
+        target: `meta:CSP:${directive}`,
+      });
+      continue;
+    }
+    for (const source of sources) {
+      const lower = source.toLowerCase();
+      const styleNonce =
+        (directive === "style-src" || directive === "style-src-elem") && CSP_NONCE_OR_HASH_RE.test(source);
+      if (allowed.has(lower) || styleNonce) continue;
+      violations.push({
+        ruleId: "CNV-004",
+        description: `CSP ${directive} source "${source}" can reopen external fetch or tracking; use only ${[...allowed].join(", ")}.`,
+        target: `meta:CSP:${directive}`,
+      });
+    }
+  }
+
+  for (const directive of ["report-uri", "report-to"]) {
+    if (directives.has(directive)) {
+      violations.push({
+        ruleId: "CNV-004",
+        description: `CSP ${directive} can exfiltrate reports to an external endpoint; remove it from canvas policies.`,
+        target: `meta:CSP:${directive}`,
+      });
     }
   }
 
@@ -1834,36 +2108,167 @@ ${escapedSource}
 
 export function auditSandboxSecurity(htmlContent: string): SandboxSecurityReport {
   const violations: SandboxViolation[] = [];
-  const tags = parseHtmlTags(htmlContent);
+  const tokens = tokenizeCanvasHtml(htmlContent);
+  const tags: CanvasHtmlTag[] = [];
+  const activeCspMetas: CanvasHtmlTag[] = [];
+  let hasAmbiguous = false;
+  let headPhase: "before" | "in" | "after" = "before";
+  const stack: string[] = [];
+  let templateDepth = 0;
+  let activeCspCount = 0;
+  let cspPlacementValid = true;
+  let invalidCspContext = false;
+  let dangerousBeforeFirstCsp = false;
 
-  const cspMetas = tags.filter(
-    (tag) =>
-      tag.name === "meta" && (tag.attrs.get("http-equiv") ?? "").trim().toLowerCase() === "content-security-policy",
-  );
-  const hasCsp = cspMetas.length > 0;
-  let cspStrict = false;
-  if (!hasCsp) {
+  for (const token of tokens) {
+    if (token.kind === "ambiguous") {
+      hasAmbiguous = true;
+      violations.push({
+        ruleId: "CNV-004",
+        description: `Ambiguous HTML construct cannot be audited safely: ${token.reason}.`,
+        target: "html:ambiguous",
+      });
+      continue;
+    }
+    if (token.kind === "comment" || token.kind === "doctype") continue;
+    if (token.kind === "text") {
+      if (headPhase === "in" && templateDepth === 0 && stack[stack.length - 1] === "head" && /\S/.test(token.text)) {
+        if (activeCspCount === 0) dangerousBeforeFirstCsp = true;
+        headPhase = "after";
+        const headIdx = stack.lastIndexOf("head");
+        if (headIdx !== -1) stack.length = headIdx;
+      }
+      continue;
+    }
+    if (token.kind === "endTag") {
+      if (token.name === "template" && templateDepth > 0) {
+        templateDepth -= 1;
+        continue;
+      }
+      if (templateDepth > 0) continue;
+      if (token.name === "head" && headPhase === "in") {
+        headPhase = "after";
+        const headIdx = stack.lastIndexOf("head");
+        if (headIdx !== -1) stack.length = headIdx;
+        continue;
+      }
+      if (headPhase === "in") {
+        const matchIdx = stack.lastIndexOf(token.name);
+        if (matchIdx !== -1) stack.length = matchIdx;
+      }
+      continue;
+    }
+
+    const tag = token.tag;
+    tags.push(tag);
+    const httpEquiv = (tag.attrs.get("http-equiv") ?? "").trim().toLowerCase();
+    const isCspMeta = tag.name === "meta" && httpEquiv === "content-security-policy";
+
+    if (tag.name === "template") {
+      templateDepth += 1;
+      continue;
+    }
+    if (templateDepth > 0) {
+      if (isCspMeta) {
+        violations.push({
+          ruleId: "CNV-004",
+          description:
+            "Content-Security-Policy meta header inside template content is inert and cannot enforce the sandbox.",
+          target: "meta:CSP:context",
+        });
+        invalidCspContext = true;
+      }
+      continue;
+    }
+
+    if (tag.name === "head") {
+      if (headPhase === "before") {
+        headPhase = "in";
+        stack.push("head");
+      }
+      continue;
+    }
+    if (tag.name === "html") continue;
+    if (tag.name === "body") {
+      if (headPhase !== "after") {
+        headPhase = "after";
+        const headIdx = stack.lastIndexOf("head");
+        if (headIdx !== -1) stack.length = headIdx;
+      }
+      continue;
+    }
+
+    if (headPhase === "before") {
+      if (HEAD_ALLOWED_ELEMENTS.has(tag.name)) {
+        headPhase = "in";
+        stack.push("head");
+      } else {
+        headPhase = "after";
+      }
+    } else if (headPhase === "in" && stack[stack.length - 1] === "head" && !HEAD_ALLOWED_ELEMENTS.has(tag.name)) {
+      headPhase = "after";
+      if (stack[stack.length - 1] === "head") stack.pop();
+    }
+
+    if (isCspMeta) {
+      const inActiveHead = headPhase === "in" && stack[stack.length - 1] === "head";
+      if (inActiveHead) {
+        if (activeCspCount === 0 && dangerousBeforeFirstCsp) {
+          violations.push({
+            ruleId: "CNV-004",
+            description:
+              "Content-Security-Policy meta header must precede executable, style, form, or URL-bearing content.",
+            target: "meta:CSP:order",
+          });
+          cspPlacementValid = false;
+        }
+        activeCspMetas.push(tag);
+        activeCspCount += 1;
+      } else {
+        violations.push({
+          ruleId: "CNV-004",
+          description:
+            "Content-Security-Policy meta header must be a direct child of <head> outside inert or rawtext containers.",
+          target: "meta:CSP:context",
+        });
+        invalidCspContext = true;
+      }
+      continue;
+    }
+
+    if (activeCspCount === 0 && headPhase !== "after") {
+      if (tag.name === "meta") {
+        if (httpEquiv === "refresh") dangerousBeforeFirstCsp = true;
+      } else if (!BENIGN_BEFORE_CSP.has(tag.name)) {
+        dangerousBeforeFirstCsp = true;
+      }
+    }
+
+    if (!HTML_VOID_ELEMENTS.has(tag.name)) {
+      stack.push(tag.name);
+    }
+  }
+
+  if (activeCspMetas.length === 0) {
     violations.push({
       ruleId: "CNV-004",
       description: "Visual canvas preview missing Content-Security-Policy meta header.",
       target: "meta:CSP",
     });
-  } else {
-    let allPoliciesStrict = true;
-    for (const meta of cspMetas) {
-      const content = meta.attrs.get("content");
-      if (content === undefined) {
-        violations.push({
-          ruleId: "CNV-004",
-          description: "Content-Security-Policy meta header is missing its content attribute.",
-          target: "meta:CSP:content",
-        });
-        allPoliciesStrict = false;
-        continue;
-      }
-      if (!auditStrictCsp(content, violations)) allPoliciesStrict = false;
+  }
+  let cspStrict = activeCspMetas.length > 0;
+  for (const meta of activeCspMetas) {
+    const content = meta.attrs.get("content");
+    if (content === undefined) {
+      violations.push({
+        ruleId: "CNV-004",
+        description: "Content-Security-Policy meta header is missing its content attribute.",
+        target: "meta:CSP:content",
+      });
+      cspStrict = false;
+      continue;
     }
-    cspStrict = allPoliciesStrict;
+    if (!auditStrictCsp(content, violations)) cspStrict = false;
   }
 
   for (const tag of tags) {
@@ -1882,7 +2287,7 @@ export function auditSandboxSecurity(htmlContent: string): SandboxSecurityReport
         target: "element:base",
       });
     }
-    if (tag.name === "script" && tag.attrs.has("src")) {
+    if (tag.name === "script" && (tag.attrs.has("src") || tag.attrs.has("href") || tag.attrs.has("xlink:href"))) {
       violations.push({
         ruleId: "CNV-004",
         description: "External script source is not allowed; use only a nonce or hash-scoped inline script.",
@@ -1936,7 +2341,7 @@ export function auditSandboxSecurity(htmlContent: string): SandboxSecurityReport
 
   return {
     isSecure,
-    cspEnforced: hasCsp && cspStrict,
+    cspEnforced: activeCspMetas.length > 0 && cspStrict && cspPlacementValid && !invalidCspContext && !hasAmbiguous,
     hasCredentialLeaks,
     violations,
     summary,
