@@ -90,6 +90,6 @@ CSS motion stays inside the same reduced-motion media query; SMIL packet motion 
 
 ## Routing
 
-- Interactive UI components and Framer Motion / Motion.dev code → `animate` (build mode).
-- Full brand design system color tokens and typography → `designsystem`.
-- High-level project requirements and architecture documents → `webdev` / `new-project`.
+- Interactive UI components and Framer Motion / Motion.dev code → `muse-animate` (build mode).
+- Full brand design system color tokens and typography → `muse-design`.
+- High-level project requirements and architecture documents → `muse-webdev` / `muse-new-project`.

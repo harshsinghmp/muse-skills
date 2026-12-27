@@ -19,10 +19,10 @@
 
 | Severity | Action | Route to |
 |:---|:---|:---|
-| Reduced-motion ignored | `AUTO-REPAIR` | `animate` (add media query) |
-| Layout-shift-inducing animation | `PROPOSE-DIFF` | `refactor-ui` |
-| Duration outside the canonical scale (`principles.md` §3) for UI feedback | `AUTO-REPAIR` | `animate` (tighten to the matching tier) |
-| Vestibular trigger risk | `PROPOSE-DIFF` | `design` (redesign motion) |
+| Reduced-motion ignored | `AUTO-REPAIR` | `muse-animate` (add media query) |
+| Layout-shift-inducing animation | `PROPOSE-DIFF` | `muse-refactor` |
+| Duration outside the canonical scale (`principles.md` §3) for UI feedback | `AUTO-REPAIR` | `muse-animate` (tighten to the matching tier) |
+| Vestibular trigger risk | `PROPOSE-DIFF` | `muse-design` (redesign motion) |
 
 ## Output
 
@@ -30,5 +30,5 @@
 
 ## Sources
 
-- `animate/SKILL.md` — the department contract this audit verifies
+- `skills/design-interface/muse-animate/SKILL.md` — the department contract this audit verifies
 - `skills/references/audit-mode-guidance.md` — companion authority referenced above
