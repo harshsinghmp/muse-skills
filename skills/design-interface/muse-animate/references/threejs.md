@@ -266,7 +266,7 @@ export function createParticleField(scene: THREE.Scene, count = 2000) {
 ## 6. GLTF & Draco 3D Asset Pipeline
 
 ### Optimization Rules Before Loading
-1. **Target Budget**: Keep web 3D models < 3MB (ideal < 1.5MB).
+1. **Target Budget**: Primary hero scene: <=2.5MB hard cap (ideal target <1.5MB); micro-interaction/icon 3D <=500KB.
 2. **Mesh Optimization**: Max 50,000–100,000 triangles for mobile; bake complex high-poly normals into low-poly meshes.
 3. **Draco Compression**: Compresses geometry by 80–90% using Google Draco.
 4. **Command-line Compression**:
@@ -447,32 +447,31 @@ When working in React or Next.js, use `@react-three/fiber` and `@react-three/dre
 
 import React, { Suspense, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, useGLTF, Float, ContactShadows, Html, useProgress } from '@react-three/drei';
+import { OrbitControls, useGLTF, Float, ContactShadows, useProgress } from '@react-three/drei';
 import * as THREE from 'three';
 
-function LoadingFallback() {
+function LoadingStatus() {
   const { progress } = useProgress();
   return (
-    <Html center>
-      <div className="rounded-full bg-black/80 px-4 py-2 text-xs font-mono text-white backdrop-blur">
-        Loading 3D {progress.toFixed(0)}%
-      </div>
-    </Html>
+    <div role="status" aria-live="polite" className="absolute left-4 top-4 rounded-full bg-black/80 px-4 py-2 text-xs font-mono text-white backdrop-blur">
+      Loading 3D {progress.toFixed(0)}%
+    </div>
   );
 }
 
 function ProductModel({ url }: { url: string }) {
   const { scene } = useGLTF(url);
   const meshRef = useRef<THREE.Group>(null);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   useFrame((_state, delta) => {
-    if (meshRef.current) {
+    if (meshRef.current && !reduceMotion) {
       meshRef.current.rotation.y += delta * 0.2;
     }
   });
 
   return (
-    <Float speed={1.5} rotationIntensity={0.5} floatIntensity={0.5}>
+    <Float speed={reduceMotion ? 0 : 1.5} rotationIntensity={reduceMotion ? 0 : 0.5} floatIntensity={reduceMotion ? 0 : 0.5}>
       <primitive ref={meshRef} object={scene} scale={1.2} />
     </Float>
   );
@@ -480,20 +479,22 @@ function ProductModel({ url }: { url: string }) {
 
 export function ProductCanvas({ modelUrl }: { modelUrl: string }) {
   return (
-    <div className="relative h-[500px] w-full" aria-hidden="true">
+    <div className="relative h-[500px] w-full">
       <Canvas
         camera={{ position: [0, 1.5, 4], fov: 45 }}
         dpr={[1, 2]} // Cap DPR automatically
         gl={{ antialias: true, powerPreference: 'high-performance' }}
+        onCreated={({ gl }) => gl.domElement.setAttribute("aria-hidden", "true")}
       >
         <ambientLight intensity={0.6} />
         <directionalLight position={[5, 8, 5]} intensity={1.5} castShadow />
-        <Suspense fallback={<LoadingFallback />}>
+        <Suspense fallback={null}>
           <ProductModel url={modelUrl} />
           <ContactShadows position={[0, -0.8, 0]} opacity={0.6} scale={10} blur={2} far={4} />
         </Suspense>
         <OrbitControls enableZoom={false} autoRotate={false} />
       </Canvas>
+      <LoadingStatus />
     </div>
   );
 }
@@ -521,9 +522,14 @@ export function initGlobalTrafficGlobe(container: HTMLElement, points: Array<{ l
     .atmosphereColor('#6366f1')
     .atmosphereAltitude(0.25);
 
-  // Auto-rotate
-  globe.controls().autoRotate = true;
-  globe.controls().autoRotateSpeed = 0.6;
+  // Auto-rotate only when reduced motion is not requested; otherwise render a static frame
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const syncRotation = () => {
+    globe.controls().autoRotate = !motionQuery.matches;
+    globe.controls().autoRotateSpeed = 0.6;
+  };
+  syncRotation();
+  motionQuery.addEventListener('change', syncRotation);
   globe.controls().enableZoom = false; // Never trap document scroll
 
   return globe;
@@ -537,19 +543,26 @@ export function initGlobalTrafficGlobe(container: HTMLElement, points: Array<{ l
 ### 🛡️ Non-Negotiable 3D Quality Gates
 1. **`prefers-reduced-motion` Contract**:
    ```typescript
-   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-   if (prefersReducedMotion) {
-     // Freeze auto-rotation, eliminate camera fly-throughs, render static single frame
-   }
+   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+   const applyMotionPreference = () => {
+     if (motionQuery.matches) {
+       // Freeze auto-rotation, eliminate camera fly-throughs, render static single frame
+     }
+   };
+   applyMotionPreference();
+   motionQuery.addEventListener('change', applyMotionPreference);
    ```
 2. **Screen Reader Accessibility & Semantic HTML**:
-   - The `<canvas>` element MUST be paired with `aria-hidden="true"`.
+   - The `<canvas>` element carries `aria-hidden="true"` only for decorative/duplicate scenes; when a framework owns the node, set it on `gl.domElement`. Never put `aria-hidden` on a wrapper that holds loading status or interactive controls.
+   - Keep loading indicators in a live region (`role="status"`, `aria-live="polite"`) and keyboard-operable controls as real DOM elements outside the hidden canvas; for an interactive scene with no DOM alternative, provide an accessible name/description and keyboard path (canvas hidden only when semantic alternatives expose the same information).
    - Always place real semantic HTML (headings, copy, interactive buttons, alt-text descriptions) in front of or beside the canvas.
    - Example:
      ```html
      <section class="relative isolate overflow-hidden">
-       <!-- 3D Canvas layer behind -->
-       <div id="three-canvas-container" class="absolute inset-0 -z-10" aria-hidden="true"></div>
+       <!-- 3D Canvas layer behind: aria-hidden belongs on the canvas itself -->
+       <div id="three-canvas-container" class="absolute inset-0 -z-10">
+         <canvas id="three-canvas" class="h-full w-full" aria-hidden="true"></canvas>
+       </div>
        <!-- Accessible Content layer above -->
        <div class="relative z-10 mx-auto max-w-4xl">
          <h1>Real-Time Global Infrastructure</h1>
