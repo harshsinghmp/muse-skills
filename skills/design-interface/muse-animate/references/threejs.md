@@ -445,13 +445,28 @@ When working in React or Next.js, use `@react-three/fiber` and `@react-three/dre
 ```tsx
 'use client';
 
-import React, { Suspense, useRef } from 'react';
+import React, { Suspense, useRef, useSyncExternalStore } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, useGLTF, Float, ContactShadows, useProgress } from '@react-three/drei';
 import * as THREE from 'three';
 
+const mq = () => window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function useReducedMotion() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = mq();
+      query.addEventListener('change', onChange);
+      return () => query.removeEventListener('change', onChange);
+    },
+    () => mq().matches,
+    () => false, // server snapshot: no window during prerender
+  );
+}
+
 function LoadingStatus() {
-  const { progress } = useProgress();
+  const { active, progress } = useProgress();
+  if (!active) return null;
   return (
     <div role="status" aria-live="polite" className="absolute left-4 top-4 rounded-full bg-black/80 px-4 py-2 text-xs font-mono text-white backdrop-blur">
       Loading 3D {progress.toFixed(0)}%
@@ -462,7 +477,7 @@ function LoadingStatus() {
 function ProductModel({ url }: { url: string }) {
   const { scene } = useGLTF(url);
   const meshRef = useRef<THREE.Group>(null);
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = useReducedMotion();
 
   useFrame((_state, delta) => {
     if (meshRef.current && !reduceMotion) {
@@ -522,7 +537,7 @@ export function initGlobalTrafficGlobe(container: HTMLElement, points: Array<{ l
     .atmosphereColor('#6366f1')
     .atmosphereAltitude(0.25);
 
-  // Auto-rotate only when reduced motion is not requested; otherwise render a static frame
+  // Auto-rotate only when reduced motion is not requested; otherwise hold a static view
   const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const syncRotation = () => {
     globe.controls().autoRotate = !motionQuery.matches;

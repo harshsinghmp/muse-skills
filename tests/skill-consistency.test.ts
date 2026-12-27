@@ -441,6 +441,13 @@ describe("muse-animate 3D and native/delight accessibility accuracy (Stage 5)", 
     expect(r3f).toContain('role="status"');
     expect(r3f).toContain('aria-live="polite"');
 
+    // LoadingStatus clears after load; reduced motion is SSR-safe, reactive, and gated on matchMedia.
+    expect(r3f).toMatch(/const\s*\{\s*active,\s*progress\s*\}\s*=\s*useProgress\(\)/);
+    expect(r3f).toContain("if (!active) return null");
+    expect(three).toMatch(/function useReducedMotion\(\)[\s\S]*?useSyncExternalStore[\s\S]*?\(\) => false/);
+    expect(r3f).toContain("useReducedMotion()");
+    expect(r3f).not.toContain("window.matchMedia");
+
     // Raw HTML example puts aria-hidden on the canvas element only.
     expect(three).toMatch(/<canvas[^>]*aria-hidden="true"/);
     expect(three).not.toMatch(/<div id="three-canvas-container"[^>]*aria-hidden="true"/);
@@ -480,6 +487,10 @@ describe("muse-animate 3D and native/delight accessibility accuracy (Stage 5)", 
     expect(beforeHoverMedia).not.toContain(".btn-delight:hover");
     const hoverMedia = delight.match(/@media \(hover: hover\) and \(pointer: fine\) \{([\s\S]*?)\n\}/)?.[0] ?? "";
     expect(hoverMedia).toContain(".btn-delight:hover");
+    // Active press feedback stays after the hover block so it wins on press.
+    expect(delight.indexOf(".btn-delight:active")).toBeGreaterThan(
+      delight.indexOf("@media (hover: hover) and (pointer: fine)"),
+    );
 
     // Overshoot is reserved for delight-only examples paired with a plain default; no runaway button.
     expect(delight).toMatch(/overshoot[^\n]*(delight-only|reserved)/i);
@@ -496,16 +507,27 @@ describe("muse-animate 3D and native/delight accessibility accuracy (Stage 5)", 
     expect(webAnalog).toContain("`entering`/`exiting`");
     expect(webAnalog.split("`").length % 2).toBe(1);
 
-    // Compose snippet handles reduced motion inline.
+    // Reanimated and SwiftUI snippets also handle reduced motion inline.
+    const reanimated = mobile.split("## 1. React Native")[1]?.split("## 2. SwiftUI")[0] ?? "";
+    expect(reanimated).toContain("useReducedMotion");
+    expect(reanimated).toMatch(/reduceMotion \? 100 : withSpring/);
+    expect(reanimated).toContain("reduceMotion ? 100 : withTiming");
+    const swift = mobile.split("## 2. SwiftUI")[1]?.split("## 3. Jetpack Compose")[0] ?? "";
+    expect(swift).toContain("accessibilityReduceMotion");
+    expect(swift).toMatch(/reduceMotion \? nil :/);
+
+    // Compose snippet handles reduced motion inline with an explicit generic annotation.
     const compose = mobile.split("## 3. Jetpack Compose")[1]?.split("## 4. Flutter")[0] ?? "";
     expect(compose).toContain("ANIMATOR_DURATION_SCALE");
     expect(compose).toContain("snap()");
+    expect(compose).toContain("AnimationSpec<Float>");
     expect(compose).toContain("EnterTransition.None");
     expect(compose).toMatch(/if \(reduceMotion\)|if \(reduce\)/);
 
-    // Flutter snippet handles reduced motion inline.
+    // Flutter snippet handles Android disable-animations and iOS reduce-motion inline.
     const flutter = mobile.split("## 4. Flutter")[1]?.split("## Gotchas")[0] ?? "";
     expect(flutter).toMatch(/MediaQuery\.(?:disableAnimationsOf\(context\)|of\(context\)\.disableAnimations)/);
+    expect(flutter).toContain("MediaQuery.reduceMotionOf(context)");
     expect(flutter).toContain("Duration.zero");
     expect(flutter).toMatch(/reduceMotion|disableAnimations/);
   });

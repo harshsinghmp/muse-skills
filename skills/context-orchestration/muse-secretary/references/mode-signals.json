@@ -1953,7 +1953,7 @@
         "1. React Native — Reanimated",
         "Reanimated runs animations on the UI thread (no JS bridge stall), unlike the legacy…",
         "Default choice for RN.",
-        "useSharedValue, useAnimatedStyle,"
+        "useSharedValue, useAnimatedStyle, useReducedMotion,"
       ],
       "text": "> **Load only when the user explicitly asks for native/mobile animation** — React Native (Reanimated), SwiftUI, Jetpack Compose, or Flutter. Web motion defaults (Motion/CSS) don't apply here. Explicit request for mobile/native animation, one of the four platforms below named. Reanimated runs animations on the UI thread (no JS bridge stall), unlike the legacy `Animated` API. Default choice for RN. - **`useSharedValue`"
     },

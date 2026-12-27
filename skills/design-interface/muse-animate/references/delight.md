@@ -46,14 +46,14 @@ Overshoot is reserved for delight-only examples and paired with a plain default:
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.btn-delight:active {
-  transform: translateY(1px) scale(0.98);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .btn-delight:hover {
     transform: translateY(-2px) scale(1.02);
   }
+}
+
+.btn-delight:active {
+  transform: translateY(1px) scale(0.98);
 }
 
 @media (prefers-reduced-motion: reduce) {
