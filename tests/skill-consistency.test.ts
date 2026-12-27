@@ -717,3 +717,17 @@ describe("muse-design uikit and canvas CSS workflow, contrast and type rules (St
     expect(uikit.split("\n").length).toBeLessThanOrEqual(150);
   });
 });
+
+describe("muse-design branding research protocol (Stage 5)", () => {
+  const branding = read("skills/agency-delivery/muse-design/references/branding.md");
+
+  test("uses a stage-adapted interview target instead of an ungrounded fixed benchmark", () => {
+    expect(branding).not.toMatch(/≥\s*20\s+loyal clients/i);
+    expect(branding).not.toMatch(/loyal clients[^.]*over\s*~?\s*1\s*week/i);
+    expect(branding).toContain("stage-adapted target");
+    expect(branding).toContain("empirically grounded sample size");
+    expect(branding).toContain("explain value/consent, build trust, open-ended questions");
+    expect(branding).toContain("optional incentive (E11)");
+    expect(branding.split("\n").length).toBeLessThanOrEqual(150);
+  });
+});
