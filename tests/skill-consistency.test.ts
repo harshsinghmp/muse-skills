@@ -363,3 +363,60 @@ describe("muse-animate duration and reduced-motion consistency (Stage 5)", () =>
     expect(principles).not.toContain("animation: exit 200ms cubic-bezier");
   });
 });
+
+describe("muse-animate GSAP, diagram and CSS example accuracy (Stage 5)", () => {
+  const animateRoot = "skills/design-interface/muse-animate";
+
+  test("GSAP scrub demo uses compositor transforms, correct refresh guidance and gsap.matchMedia", () => {
+    const gsap = read(`${animateRoot}/references/gsap.md`);
+    const scrub = gsap.match(/\/\/ Scrub[\s\S]*?(?=\n\/\/ Pin)/);
+    expect(scrub).not.toBeNull();
+    expect(scrub?.[0]).toContain("scaleX");
+    expect(scrub?.[0]).toMatch(/transform-origin:\s*left|transformOrigin:\s*"left"/);
+    expect(scrub?.[0]).not.toMatch(/width:\s*"100%"/);
+    expect(gsap).not.toContain("ScrollTrigger.matchMedia");
+    expect(gsap).not.toContain("Non-scroll animations must call `ScrollTrigger.refresh()`");
+    expect(gsap).toMatch(/[Ss]croll-triggered animations[^\n]*ScrollTrigger\.refresh\(\)/);
+    expect(gsap).toContain("gsap.matchMedia()");
+  });
+
+  test("technical diagram snippets respect reduced motion, one <15KB budget, and non-colour cues", () => {
+    const diagrams = read(`${animateRoot}/references/technical-diagrams.md`);
+    const packetBlock = diagrams.match(/### Traveling Request Packet[\s\S]*?(?=\n## )/)?.[0] ?? "";
+    expect(packetBlock).toContain("offset-path");
+    expect(packetBlock).toContain("offset-distance");
+    expect(packetBlock).toContain("@media (prefers-reduced-motion: reduce)");
+    expect(packetBlock).toMatch(/\.packet\s*\{[^}]*animation:\s*none/);
+    expect(packetBlock).not.toContain("repeatCount");
+    expect(packetBlock).not.toContain("animateMotion");
+    expect(diagrams).not.toContain("animateMotion");
+    expect(diagrams).not.toContain("repeatCount");
+    expect(diagrams).toContain("<15KB");
+    expect(diagrams).not.toContain("<10KB");
+    expect(diagrams).not.toContain("under 15KB");
+    expect(diagrams.match(/<15KB/g)?.length).toBeGreaterThanOrEqual(2);
+    expect(diagrams).toMatch(/not rely on colou?r alone|never colou?r-only/i);
+    expect(diagrams).toMatch(/WCAG 2\.2 AA/);
+    expect(diagrams).toContain("4.5:1");
+    expect(diagrams).not.toMatch(/pele/i);
+  });
+
+  test("CSS animation examples use valid steps, accessible marquee, CSS-first Tailwind v4 and qualified claims", () => {
+    const css = read(`${animateRoot}/references/css-animations.md`);
+    expect(css).toContain("steps(4, jump-end)");
+    expect(css).not.toContain("jump-term");
+    expect(css).toMatch(/WCAG 2\.2\.2/);
+    expect(css).toMatch(/pause\/stop|pause, stop/);
+    expect(css).toMatch(/prefers-reduced-motion:\s*reduce/);
+    expect(css).toContain("static fallback");
+    expect(css).toContain("@theme");
+    expect(css).not.toContain("tailwind.config");
+    expect(css).not.toContain("theme.extend");
+    expect(css).toContain(
+      "For production, default to semantic CSS, then UnoCSS with the Tailwind v4 preset for utilities, and use pure Tailwind only when explicitly requested.",
+    );
+    expect(css).toMatch(/compositor[^\n]*off the main thread|off the main thread[^\n]*compositor/i);
+    expect(css).not.toContain("predetermined motion. Runs off the main thread — beats JS under load.");
+    expect(css).toMatch(/layout-triggering/i);
+  });
+});

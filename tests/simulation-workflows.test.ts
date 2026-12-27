@@ -544,7 +544,9 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(fs.existsSync(diagPath)).toBe(true);
       const content = fs.readFileSync(diagPath, "utf8");
       expect(content).toContain("stroke-dashoffset");
-      expect(content).toContain("animateMotion");
+      expect(content).toContain("offset-path");
+      expect(content).toContain("offset-distance");
+      expect(content).not.toContain("animateMotion");
       expect(content).toContain("Flow Mode");
       expect(content).toContain("Architecture Mode");
       expect(content).toContain("prefers-reduced-motion");
