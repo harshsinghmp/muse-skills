@@ -9,7 +9,7 @@ The `canvas` mode bridges generative AI coding and visual design fidelity. It st
 ## Critical rules
 - Preview simulation is not real-device QA; required QA views are 1440/390/320/768/1280/1920; 1440×900 DPR 1 is the desktop reference, 390 mobile and 320 reflow mandatory, 1280 compact laptop.
 - Strict CSP (`default-src 'none'`; nonce/hash-only scripts; `object-src`, `frame-src`, `base-uri`, `form-action` all `'none'`); no external network fetches/scripts; zero credential tokens in DOM.
-- WCAG 2.2 AA contrast measured on light and dark surfaces; targets ≥24×24 CSS px (~44–48 preferred), 200% zoom, reduced-motion respected.
+- WCAG 2.2 AA base contrast measured on light and dark surfaces (4.5:1 normal text; 3:1 large text, UI components and focus indicators; AAA 7:1 only for body text where the project or scope requires AAA); targets ≥24×24 CSS px (~44–48 preferred), 200% zoom, reduced-motion respected.
 - Never present simulated preview as browser QA; checks use `PASS / FAIL / NOT RUN / N/A` with evidence labels `Verified / Not tested / Inferred / Blocked`.
 - One mode per invocation: canvas preview/audit only; production build/refactor and animation stay in their owning modes.
 
@@ -28,7 +28,7 @@ flowchart TD
     Pipe --> Fluid["Modern Fluid CSS: clamp() tokens, dvh/svh/dvw, Container Queries, Safe Areas, Logical Properties"]
     Pipe --> Runtime["Self-Contained Utility Class Handling"]
     Relay --> Palette["CNV-002: Dynamic OKLCH Palette Visualizer"]
-    Palette --> Contrast["WCAG 2.2 AA / AAA Mathematical Contrast Gate"]
+    Palette --> Contrast["WCAG 2.2 AA Contrast Gate; AAA Scoped to Required Body Text"]
     Palette --> Tokens["CSS Custom Properties Emission (:root)"]
     Relay --> Exporter["CNV-003: Interactive Mermaid Graph Exporter"]
     Exporter --> SyntaxAudit["Parens & Entity Syntax Sanitization"]
@@ -47,7 +47,7 @@ Eliminate blind code generation and fragile fixed-pixel styling. `canvas-relay` 
    - Preview simulation is a convenience, not real-device QA. Required QA views are 1440/390/320/768/1280/1920; run the full test matrix 320/360/390/430/480/640/768/900/1024/1280/1440/1920/2560/3440 where layout, content, media, or interactions change. Test widths are not forced breakpoints; breakpoints are content-driven.
    - `1280` is the compact-laptop test, not the desktop reference; desktop is a starting reference, not a max content width.
 2. **Modern Fluid CSS Guidelines (2027 Standard)**:
-   - **Fluid Typography**: never hardcode static `px` font sizes. Scale with `clamp()` using `rem`/`em` plus appropriate `dvw`/`cqw`, never viewport units alone:
+   - **Fluid Typography**: avoid unjustified static `px` font sizes (documented exceptions below); scale with `clamp()` using `rem`/`em` plus appropriate `dvw`/`cqw`, never viewport units alone:
      - Fluid Base Text: `clamp(1rem, 0.95rem + 0.25dvw, 1.125rem)` (16px to 18px smoothly)
      - Fluid Heading 1: `clamp(2rem, 1.3rem + 3dvw, 3.25rem)` (32px to 52px)
      - Fluid Heading 2: `clamp(1.5rem, 1.1rem + 1.8dvw, 2.25rem)` (24px to 36px)
@@ -69,7 +69,7 @@ Perceptually uniform color is standard in modern design systems:
 
 1. **Mathematical Contrast Verification**:
    - Evaluates lightness ($L$) and relative luminance contrast against light ($L \approx 0.98$) and dark ($L \approx 0.12$) canvas surfaces.
-   - Enforces **WCAG 2.2 AA** contrast: **AA** ($\ge 4.5:1$) and **AAA** ($\ge 7.0:1$) for all text and interactive accent tokens; report measured pairs and never rely on colour alone.
+   - Enforces **WCAG 2.2 AA** as the base: **AA** ($\ge 4.5:1$ normal text; $\ge 3:1$ large text, UI components and focus indicators); **AAA** ($\ge 7.0:1$) applies to body text only where the project or scope requires AAA; report measured pairs and never rely on colour alone.
 2. **Instant Design Token Export**:
    - Generates production-ready CSS custom properties block (`:root { --color-primary: oklch(...); }`) compatible with utility/token systems.
    - Supports modern CSS `color-mix(in oklch, ...)` tokens for surface alpha and dynamic contrast fences.
@@ -124,10 +124,10 @@ bun skills/agency-delivery/muse-design/scripts/canvas-relay.ts \
 ## Mode-specific checks
 Before presenting any visual canvas artifact to a client:
 - [ ] Responsive preview checked at 1440×900 desktop reference, 390 mobile, 320 reflow, 1280 compact-laptop, plus optional 1024 tablet and required 1440/390/320/768/1280/1920 QA views; full matrix where relevant (CNV-001).
-- [ ] Typography uses fluid `clamp()` with `rem`/`em` and appropriate viewport/container units; no static px type and no viewport-only text sizing (CNV-001).
+- [ ] Typography uses fluid `clamp()` with `rem`/`em` and appropriate viewport/container units; no unjustified static px type (documented exceptions allowed) and no viewport-only text sizing (CNV-001).
 - [ ] Dynamic viewport units (`100dvh`/`svh`/`dvw`), safe-area insets, logical properties, Grid/Flexbox/intrinsic sizing, and container queries applied; fixed px only with documented exception (CNV-001).
 - [ ] Responsive media uses `srcset`/`sizes` where appropriate, `aspect-ratio`, `object-fit/position`, explicit dimensions, lazy below-fold/priority above-fold; no distortion or overflow (CNV-001).
-- [ ] OKLCH color palette meets minimum WCAG 2.2 AA contrast on both light and dark backgrounds; target ≥24×24 CSS px where exceptions do not apply (~44–48px preferred), 200% zoom and reduced motion respected (CNV-002).
+- [ ] OKLCH color palette meets minimum WCAG 2.2 AA contrast on both light and dark backgrounds (4.5:1 normal text; 3:1 large text, UI components and focus indicators; AAA 7:1 only for required body text); target ≥24×24 CSS px where exceptions do not apply (~44–48px preferred), 200% zoom and reduced motion respected (CNV-002).
 - [ ] Mermaid diagrams pass syntax validation with quoted labels and valid headers; standalone viewer uses fluid CSS/`100dvh` and `.js`/`.mjs` runtimes ≤5 MiB (CNV-003).
 - [ ] Strict CSP meta is a direct `<head>` child before executable/style/URL content (never inert/rawtext/body), matches `http-equiv` exactly, parses ASCII-only directives and rejects unknown ones, uses nonce/hash `script-src` plus strict `script-src-elem`/`script-src-attr` and fetch/report directives, and has zero credential tokens, meta refresh/base/event handlers/`javascript:` URLs, external script `src`/`href`, or ambiguous HTML/tag-name/doctype/foreign-content namespace/`noscript`/character-reference constructs (CNV-004).
 - [ ] Checks use `PASS / FAIL / NOT RUN / N/A` with evidence labels; preview simulation is not reported as real-device testing and unrun browser/CWV checks stay `NOT RUN`.

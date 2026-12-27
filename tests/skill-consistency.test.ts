@@ -622,3 +622,98 @@ describe("muse-animate routing and cross-skill names (Stage 5)", () => {
     }
   });
 });
+
+describe("muse-design uikit and canvas CSS workflow, contrast and type rules (Stage 5)", () => {
+  const designRoot = "skills/agency-delivery/muse-design";
+  const uikit = read(`${designRoot}/references/uikit.md`);
+  const canvas = read(`${designRoot}/references/canvas.md`);
+  const workflow =
+    "default to semantic CSS, then UnoCSS with the Tailwind v4 preset for utilities, and use pure Tailwind only when explicitly requested.";
+  const flatten = (text: string) => text.replace(/\s+/g, " ");
+
+  test("both references carry the exact CSS workflow order and uikit intake is not Tailwind-first", () => {
+    expect(uikit).toContain(workflow);
+    expect(canvas).toContain(workflow);
+    const intake = uikit.split("## Intake")[1]?.split("## Deliverable")[0] ?? "";
+    expect(intake).toContain(workflow);
+    expect(intake).not.toMatch(/Tailwind CSS v3\/v4/);
+    const procedure = uikit.split("## Procedure")[1]?.split("## Mode-specific checks")[0] ?? "";
+    expect(procedure).toContain(workflow);
+    const checks = uikit.split("## Mode-specific checks")[1]?.split("## Routing")[0] ?? "";
+    expect(checks).toContain(workflow);
+  });
+
+  test("uikit leads with semantic CSS custom properties and keeps utility classes optional", () => {
+    for (const semantic of [
+      "color-mix(in oklab, var(--border) 60%, transparent)",
+      "background: var(--surface-lowest)",
+      "font-variant-numeric: tabular-nums",
+      "outline: 2px solid var(--ring); outline-offset: 2px;",
+      "transform: scale(0.98)",
+      "opacity: 0.5; cursor: not-allowed; pointer-events: none;",
+    ]) {
+      expect(uikit).toContain(semantic);
+    }
+    const legacyUtilities = [
+      "border-border/60",
+      "bg-surface-lowest",
+      "bg-surface-base",
+      "bg-surface-raised",
+      "bg-surface-overlay",
+      "tracking-tight",
+      "`tabular-nums`",
+      "focus-visible:ring-2 focus-visible:ring-ring",
+      "active:scale-[0.98]",
+      "opacity-50 cursor-not-allowed pointer-events-none",
+    ];
+    for (const line of uikit.split("\n")) {
+      for (const utility of legacyUtilities) {
+        if (!line.includes(utility)) continue;
+        expect({ utility, line, optional: /optional Tailwind/i.test(line) }).toEqual({
+          utility,
+          line,
+          optional: true,
+        });
+      }
+    }
+    expect(uikit).not.toMatch(/Tailwind CSS v3\/v4/);
+    expect(uikit).not.toMatch(/\(`ring-2 ring-ring/);
+    expect(uikit).not.toContain("(`active:scale-[0.98]` or darker surface)");
+  });
+
+  test("uikit and canvas align on AA base thresholds and scoped AAA body text", () => {
+    const flattenedUikit = flatten(uikit);
+    const flattenedCanvas = flatten(canvas);
+    for (const [name, text] of [
+      ["uikit", flattenedUikit],
+      ["canvas", flattenedCanvas],
+    ] as const) {
+      expect({ name, aaNormal: /4\.5:1[^.;)]*normal text/i.test(text) }).toEqual({ name, aaNormal: true });
+      expect({
+        name,
+        aaUi: /3:1[^.;)]*large text, UI components and focus indicators/i.test(text),
+      }).toEqual({ name, aaUi: true });
+      expect({
+        name,
+        scopedAaa: /AAA[^.;]*7(?:\.0)?:1[^.;]*body text (?:only )?where (?:the project or scope requires AAA)/i.test(
+          text,
+        ),
+      }).toEqual({ name, scopedAaa: true });
+    }
+    expect(uikit).toMatch(
+      /`default` → resting state with discernible text at WCAG 2\.2 AA \(≥4\.5:1 normal text; ≥3:1 large text\); AAA \(≥7:1\) only for body text where the project or scope requires AAA\./,
+    );
+    expect(flattenedUikit).toContain("never require it for all text or interactive tokens");
+    expect(canvas).not.toContain("for all text and interactive accent tokens");
+    expect(canvas).not.toContain("WCAG 2.2 AA / AAA Mathematical Contrast Gate");
+  });
+
+  test("canvas reopens static px type only for documented exceptions and both refs stay within budget", () => {
+    expect(canvas).toMatch(/no unjustified static px type \(documented exceptions allowed\)/);
+    expect(canvas).not.toContain("no static px type");
+    expect(canvas).not.toContain("never hardcode static `px` font sizes");
+    expect(canvas).toMatch(/documented exceptions below/);
+    expect(canvas.split("\n").length).toBeLessThanOrEqual(150);
+    expect(uikit.split("\n").length).toBeLessThanOrEqual(150);
+  });
+});
