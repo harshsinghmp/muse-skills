@@ -225,6 +225,53 @@ describe("muse-qa-launch acceptance bundle — validator", () => {
     };
     expect(checkAcceptanceBundle(labeled, "bundle.json").verdict).toBe("Ship");
 
+    const prefixed = baseBundle();
+    prefixed.checks!["responsive-views"] = {
+      status: "PASS",
+      views: [
+        "Desktop 1440x900",
+        "Mobile 390x844",
+        "Mobile 320x568",
+        "Tablet 768x1024",
+        "Desktop 1280x800",
+        "Desktop 1920x1080",
+      ],
+      evidence: ["qa/full.png"],
+    };
+    const prefixedResult = checkAcceptanceBundle(prefixed, "bundle.json");
+    expect(prefixedResult.verdict).toBe("Ship");
+    expect(findCheck(prefixedResult, "responsive-views")?.status).toBe("PASS");
+
+    const prefixedScroll = baseBundle();
+    const prefixedScrollViews = ["Desktop 1440x900", "Mobile 390x844", "Mobile 320x568"];
+    prefixedScroll.checks!["scroll-checkpoints"] = {
+      ...prefixedScroll.checks!["scroll-checkpoints"]!,
+      views: prefixedScrollViews,
+      checkpoints: prefixedScrollViews.flatMap((view) =>
+        SCROLL_POSITIONS.map((position) => ({
+          view,
+          position,
+          receipt: `qa/${view}-${position}.png`,
+          focusVisible: true,
+          noShift: true,
+          readable: true,
+        })),
+      ),
+    };
+    const prefixedScrollResult = checkAcceptanceBundle(prefixedScroll, "bundle.json");
+    expect(prefixedScrollResult.verdict).toBe("Ship");
+    expect(findCheck(prefixedScrollResult, "scroll-checkpoints")?.status).toBe("PASS");
+
+    const plain = baseBundle();
+    plain.checks!["responsive-views"] = {
+      status: "PASS",
+      views: [...REQUIRED_VIEWS],
+      evidence: ["qa/full.png"],
+    };
+    const plainResult = checkAcceptanceBundle(plain, "bundle.json");
+    expect(plainResult.verdict).toBe("Ship");
+    expect(findCheck(plainResult, "responsive-views")?.status).toBe("PASS");
+
     const na = baseBundle();
     na.checks!["responsive-views"] = { status: "N/A", reason: "API-only release, no UI surface" };
     const naResult = checkAcceptanceBundle(na, "bundle.json");

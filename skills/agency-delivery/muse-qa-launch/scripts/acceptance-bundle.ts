@@ -128,8 +128,8 @@ function textList(value: unknown): string[] {
 }
 
 function normView(value: string): string {
-  const match = value.trim().match(/^(\d+)/);
-  return match ? match[1] : value.trim().toLowerCase();
+  const match = value.trim().match(/\d{3,4}/);
+  return match ? match[0] : value.trim().toLowerCase();
 }
 
 function missingViews(views: readonly string[], required: readonly string[]): string[] {

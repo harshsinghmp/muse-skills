@@ -99,8 +99,8 @@ function hasText(value: unknown): value is string {
 }
 
 function normView(value: string): string {
-  const match = value.trim().match(/^(\d+)/);
-  return match ? match[1] : value.trim().toLowerCase();
+  const match = value.trim().match(/\d{3,4}/);
+  return match ? match[0] : value.trim().toLowerCase();
 }
 
 function viewSet(evidence?: CleanupEvidence): Set<string> {
@@ -178,7 +178,10 @@ export function checkCleanupPlan(plan: CleanupPlan, file: string): CleanupResult
   const contractValidation = plan.contract?.validation;
   let contractStatus: CheckStatus;
   let contractEvidence: string;
-  if (contractValidation === "PASS" && hasText(plan.contract?.receipt)) {
+  if (!hasText(plan.contract?.path)) {
+    contractStatus = "FAIL";
+    contractEvidence = "No design contract path recorded";
+  } else if (contractValidation === "PASS" && hasText(plan.contract?.receipt)) {
     contractStatus = "PASS";
     contractEvidence = `${plan.contract?.path ?? "design contract"} — ${plan.contract?.receipt}`;
   } else if (contractValidation === "NOT RUN" && hasText(plan.contract?.reason)) {
@@ -189,9 +192,7 @@ export function checkCleanupPlan(plan: CleanupPlan, file: string): CleanupResult
     contractEvidence = plan.contract?.reason ?? "";
   } else {
     contractStatus = "FAIL";
-    contractEvidence = hasText(plan.contract?.path)
-      ? `Contract validation is ${String(contractValidation ?? "missing")}; a PASS verdict with receipt is required`
-      : "No design contract path recorded";
+    contractEvidence = `Contract validation is ${String(contractValidation ?? "missing")}; a PASS verdict with receipt is required`;
   }
   add("contract-validation", "Design contract validated before cleanup", contractStatus, contractEvidence);
 

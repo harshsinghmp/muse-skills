@@ -118,7 +118,7 @@ describe("muse-refactor UI cleanup workflow — validator", () => {
     expect(findCheck(noEvidenceResult, "baseline-evidence")?.evidence).toContain("No baseline evidence");
   });
 
-  test("requires all six views before and after and accepts viewport labels like 1440x900", () => {
+  test("requires all six views before and after and accepts plain, suffixed, and prefixed viewport labels", () => {
     const missing = basePlan();
     missing.after = { ...missing.after!, views: ["1440", "390", "320"] };
     const failed = checkCleanupPlan(missing, "plan.json");
@@ -133,6 +133,30 @@ describe("muse-refactor UI cleanup workflow — validator", () => {
       views: ["1440x900", "390x844", "320x568", "768x1024", "1280x800", "1920x1080"],
     };
     expect(findCheck(checkCleanupPlan(labeled, "plan.json"), "required-views")?.status).toBe("PASS");
+
+    const prefixed = basePlan();
+    const prefixedViews = [
+      "Desktop 1440x900",
+      "Mobile 390x844",
+      "Mobile 320x568",
+      "Tablet 768x1024",
+      "Desktop 1280x800",
+      "Desktop 1920x1080",
+    ];
+    prefixed.baseline = { ...prefixed.baseline!, views: prefixedViews };
+    prefixed.after = { ...prefixed.after!, views: [...prefixedViews] };
+    const prefixedResult = checkCleanupPlan(prefixed, "plan.json");
+    expect(prefixedResult.verdict).toBe("PASS");
+    expect(findCheck(prefixedResult, "required-views")?.status).toBe("PASS");
+    expect(findCheck(prefixedResult, "baseline-evidence")?.status).toBe("PASS");
+
+    const plain = basePlan();
+    const plainViews = ["1440", "390", "320", "768", "1280", "1920"];
+    plain.baseline = { ...plain.baseline!, views: plainViews };
+    plain.after = { ...plain.after!, views: [...plainViews] };
+    const plainResult = checkCleanupPlan(plain, "plan.json");
+    expect(plainResult.verdict).toBe("PASS");
+    expect(findCheck(plainResult, "required-views")?.status).toBe("PASS");
   });
 
   test("blocks on missing, failed, or unrun design contract validation without a reason", () => {
@@ -159,6 +183,25 @@ describe("muse-refactor UI cleanup workflow — validator", () => {
     const missing = basePlan();
     missing.contract = undefined;
     expect(findCheck(checkCleanupPlan(missing, "plan.json"), "contract-validation")?.status).toBe("FAIL");
+  });
+
+  test("requires a contract path before contract validation can pass", () => {
+    const missingPath = basePlan();
+    missingPath.contract = { validation: "PASS", receipt: "validate: PASS" };
+    const missingResult = checkCleanupPlan(missingPath, "plan.json");
+    expect(missingResult.verdict).toBe("FAIL");
+    expect(findCheck(missingResult, "contract-validation")?.status).toBe("FAIL");
+    expect(findCheck(missingResult, "contract-validation")?.evidence).toContain("No design contract path recorded");
+
+    const blankPath = basePlan();
+    blankPath.contract = { path: "   ", validation: "PASS", receipt: "validate: PASS" };
+    expect(findCheck(checkCleanupPlan(blankPath, "plan.json"), "contract-validation")?.status).toBe("FAIL");
+
+    const present = basePlan();
+    const presentResult = checkCleanupPlan(present, "plan.json");
+    expect(presentResult.verdict).toBe("PASS");
+    expect(findCheck(presentResult, "contract-validation")?.status).toBe("PASS");
+    expect(findCheck(presentResult, "contract-validation")?.evidence).toContain(".agents/brand/design-contract.json");
   });
 
   test("requires audit findings mapped to steps or justified manual steps", () => {
