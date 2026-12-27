@@ -1188,15 +1188,20 @@ interface CanvasHtmlTag {
 
 const HTML_NAMED_ENTITIES: Record<string, string> = {
   amp: "&",
+  AMP: "&",
   quot: '"',
+  QUOT: '"',
   apos: "'",
   lt: "<",
+  LT: "<",
   gt: ">",
+  GT: ">",
   colon: ":",
-  tab: "\t",
-  newline: "\n",
+  Tab: "\t",
+  NewLine: "\n",
   sol: "/",
   bsol: "\\",
+  semi: ";",
 };
 
 function decodeHtmlCodePoint(code: number, fallback: string): string {
@@ -1204,12 +1209,15 @@ function decodeHtmlCodePoint(code: number, fallback: string): string {
 }
 
 function decodeHtmlEntities(value: string): string {
-  return value
-    .replace(/&#x([0-9a-f]+);?/gi, (match, hex: string) => decodeHtmlCodePoint(Number.parseInt(hex, 16), match))
-    .replace(/&#(\d+);?/g, (match, decimal: string) => decodeHtmlCodePoint(Number.parseInt(decimal, 10), match))
-    .replace(/&(amp|quot|apos|lt|gt|colon|tab|newline|sol|bsol);/gi, (match, name: string) => {
-      return HTML_NAMED_ENTITIES[name.toLowerCase()] ?? match;
-    });
+  return value.replace(
+    /&#(?:[xX]([0-9a-fA-F]+)|([0-9]+));?|&([a-zA-Z][a-zA-Z0-9]*);/g,
+    (match, hex: string | undefined, decimal: string | undefined, name: string | undefined) => {
+      if (hex !== undefined) return decodeHtmlCodePoint(Number.parseInt(hex, 16), match);
+      if (decimal !== undefined) return decodeHtmlCodePoint(Number.parseInt(decimal, 10), match);
+      if (name !== undefined) return HTML_NAMED_ENTITIES[name] ?? match;
+      return match;
+    },
+  );
 }
 
 type CanvasHtmlToken =
@@ -1248,6 +1256,88 @@ const HTML_VOID_ELEMENTS = new Set([
   "track",
   "wbr",
 ]);
+
+const HTML_FOREIGN_BREAKOUT_ELEMENTS = new Set([
+  "b",
+  "big",
+  "blockquote",
+  "body",
+  "br",
+  "center",
+  "code",
+  "dd",
+  "div",
+  "dl",
+  "dt",
+  "em",
+  "embed",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+  "head",
+  "hr",
+  "i",
+  "img",
+  "li",
+  "listing",
+  "menu",
+  "meta",
+  "nobr",
+  "ol",
+  "p",
+  "pre",
+  "ruby",
+  "s",
+  "small",
+  "span",
+  "strong",
+  "strike",
+  "sub",
+  "sup",
+  "table",
+  "tt",
+  "u",
+  "ul",
+  "var",
+]);
+
+const MATHML_TEXT_INTEGRATION_POINTS = new Set(["mi", "mo", "mn", "ms", "mtext"]);
+
+type CanvasHtmlNamespace = "html" | "svg" | "math";
+
+interface CanvasOpenElement {
+  name: string;
+  namespace: CanvasHtmlNamespace;
+  htmlIntegrationPoint: boolean;
+  mathTextIntegrationPoint: boolean;
+}
+
+function isHtmlBreakoutTag(tag: CanvasHtmlTag): boolean {
+  if (HTML_FOREIGN_BREAKOUT_ELEMENTS.has(tag.name)) return true;
+  return tag.name === "font" && (tag.attrs.has("color") || tag.attrs.has("face") || tag.attrs.has("size"));
+}
+
+function createOpenElement(tag: CanvasHtmlTag, namespace: CanvasHtmlNamespace): CanvasOpenElement {
+  const encoding = asciiLower(tag.attrs.get("encoding") ?? "");
+  const htmlIntegrationPoint =
+    (namespace === "svg" && (tag.name === "foreignobject" || tag.name === "desc" || tag.name === "title")) ||
+    (namespace === "math" &&
+      tag.name === "annotation-xml" &&
+      (encoding === "text/html" || encoding === "application/xhtml+xml"));
+  return {
+    name: tag.name,
+    namespace,
+    htmlIntegrationPoint,
+    mathTextIntegrationPoint: namespace === "math" && MATHML_TEXT_INTEGRATION_POINTS.has(tag.name),
+  };
+}
+
+function stackHasForeignContent(stack: CanvasOpenElement[]): boolean {
+  return stack.some((element) => element.namespace !== "html");
+}
 
 const HEAD_ALLOWED_ELEMENTS = new Set([
   "base",
@@ -1522,8 +1612,38 @@ function tokenizeCanvasHtml(html: string): CanvasHtmlToken[] {
   const pushText = (start: number, end: number) => {
     if (end > start) tokens.push({ kind: "text", text: html.slice(start, end), start, end });
   };
-  const foreignStack: string[] = [];
-  const inForeignContent = () => foreignStack.length > 0;
+  const openElements: CanvasOpenElement[] = [];
+  const processEndTag = (name: string): string | undefined => {
+    if (!stackHasForeignContent(openElements)) {
+      for (let depth = openElements.length - 1; depth >= 0; depth -= 1) {
+        if (openElements[depth]?.name === name) {
+          openElements.length = depth;
+          break;
+        }
+      }
+      return undefined;
+    }
+    let matchDepth = -1;
+    for (let depth = openElements.length - 1; depth >= 0; depth -= 1) {
+      if (openElements[depth]?.name === name) {
+        matchDepth = depth;
+        break;
+      }
+    }
+    if (matchDepth === -1) {
+      return `end tag </${name}> does not match an open foreign-content element`;
+    }
+    const crossed = openElements.slice(matchDepth + 1);
+    if (
+      crossed.some(
+        (element) => element.namespace === "html" || element.htmlIntegrationPoint || element.mathTextIntegrationPoint,
+      )
+    ) {
+      return `end tag </${name}> crosses an HTML integration point or HTML child in foreign content`;
+    }
+    openElements.length = matchDepth;
+    return undefined;
+  };
   let index = 0;
 
   while (index < html.length) {
@@ -1582,15 +1702,21 @@ function tokenizeCanvasHtml(html: string): CanvasHtmlToken[] {
 
     if (html.startsWith("</", lt)) {
       const endTag = parseEndTagAt(html, lt);
-      tokens.push(endTag);
       index = endTag.end;
       if (endTag.kind === "endTag") {
-        for (let depth = foreignStack.length - 1; depth >= 0; depth -= 1) {
-          if (foreignStack[depth] === endTag.name) {
-            foreignStack.length = depth;
-            break;
-          }
+        const ambiguousReason = processEndTag(endTag.name);
+        if (ambiguousReason) {
+          tokens.push({
+            kind: "ambiguous",
+            reason: ambiguousReason,
+            start: endTag.start,
+            end: endTag.end,
+          });
+        } else {
+          tokens.push(endTag);
         }
+      } else {
+        tokens.push(endTag);
       }
       continue;
     }
@@ -1610,14 +1736,42 @@ function tokenizeCanvasHtml(html: string): CanvasHtmlToken[] {
     tokens.push({ kind: "startTag", tag: parsed.tag, selfClosing: parsed.selfClosing });
     index = parsed.tag.end;
     const name = parsed.tag.name;
-    const wasForeignContent = inForeignContent();
-    if (wasForeignContent && !HTML_VOID_ELEMENTS.has(name) && !parsed.selfClosing) {
-      foreignStack.push(name);
-    } else if (!wasForeignContent && (name === "svg" || name === "math") && !parsed.selfClosing) {
-      foreignStack.push(name);
+    const current = openElements[openElements.length - 1];
+    let processAsHtml = !current || current.namespace === "html" || current.htmlIntegrationPoint;
+    if (!processAsHtml && current?.mathTextIntegrationPoint && name !== "mglyph" && name !== "malignmark") {
+      processAsHtml = true;
     }
-    const isRawText = !inForeignContent() && HTML_RAW_TEXT_ELEMENTS.has(name);
-    if (!isRawText) continue;
+    if (!processAsHtml && current?.namespace === "math" && current.name === "annotation-xml" && name === "svg") {
+      processAsHtml = true;
+    }
+    if (!processAsHtml && isHtmlBreakoutTag(parsed.tag)) {
+      while (openElements.length > 0) {
+        const active = openElements[openElements.length - 1];
+        if (!active || active.namespace === "html" || active.htmlIntegrationPoint || active.mathTextIntegrationPoint) {
+          break;
+        }
+        openElements.pop();
+      }
+      processAsHtml = true;
+    }
+    const insertionNamespace: CanvasHtmlNamespace = processAsHtml
+      ? name === "svg"
+        ? "svg"
+        : name === "math"
+          ? "math"
+          : "html"
+      : current?.namespace === "math"
+        ? "math"
+        : "svg";
+    const isRawText = insertionNamespace === "html" && HTML_RAW_TEXT_ELEMENTS.has(name);
+    if (!isRawText) {
+      const isVoid = insertionNamespace === "html" && HTML_VOID_ELEMENTS.has(name);
+      const selfClosesForeign = insertionNamespace !== "html" && parsed.selfClosing;
+      if (!isVoid && !selfClosesForeign) {
+        openElements.push(createOpenElement(parsed.tag, insertionNamespace));
+      }
+      continue;
+    }
 
     if (name === "plaintext") {
       pushText(index, html.length);

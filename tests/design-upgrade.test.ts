@@ -6405,6 +6405,106 @@ describe("muse-design upgrade — canvas relay local utilities and Mermaid runti
     }
   });
 
+  test("rejects namespace-crossing foreign content hiding live navigation tags (security follow-up v2)", () => {
+    const strictMeta = `<meta http-equiv="Content-Security-Policy" content="${strictCanvasCsp()}">`;
+    const refreshPayload = '<meta http-equiv="refresh" content="0; url=/next">';
+    const foreignPayloads = [
+      {
+        name: "svg foreignObject div math end tag",
+        payload: `<svg><foreignObject><div><math></svg><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "svg desc div math end tag",
+        payload: `<svg><desc><div><math></svg><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "svg title div math end tag",
+        payload: `<svg><title><div><math></svg><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "math mtext div math end tag",
+        payload: `<math><mtext><div><math></svg><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "mismatched end tag before html child close",
+        payload: `<svg><foreignObject><div></svg></div></foreignObject><script>${refreshPayload}</script>`,
+      },
+      {
+        name: "foreign base hidden after namespace crossing",
+        payload: '<svg><foreignObject><div><math></svg><script><base href="https://attacker.example/"></script>',
+      },
+      {
+        name: "foreign style rawtext after namespace crossing",
+        payload: `<svg><foreignObject><div><math></svg><style>${refreshPayload}</style>`,
+      },
+      {
+        name: "foreign textarea rawtext after namespace crossing",
+        payload: `<svg><desc><div><math></svg><textarea>${refreshPayload}</textarea>`,
+      },
+    ];
+
+    for (const { name, payload } of foreignPayloads) {
+      const rejected = (() => {
+        try {
+          generateComponentPreview({ componentCode: payload });
+          return false;
+        } catch (error) {
+          return error instanceof Error && /Unsafe canvas component markup/i.test(error.message);
+        }
+      })();
+      expect({ name, rejected }).toEqual({ name, rejected: true });
+
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head>${strictMeta}</head><body>${payload}</body></html>`,
+      );
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced: false });
+      expect({
+        name,
+        ambiguous: report.violations.some((violation) => violation.target === "html:ambiguous"),
+      }).toEqual({ name, ambiguous: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+  });
+
+  test("rejects invalid HTML character references in CSP directives (security follow-up v2)", () => {
+    const cspWithEntity = (entity: string) =>
+      strictCanvasCsp()
+        .split(";")
+        .filter((part) => part.trim())
+        .map((part) => {
+          const [directive = "", ...sources] = part.trim().split(/\s+/);
+          return `${directive}${entity} ${sources.join(" ")}`;
+        })
+        .join("; ")
+        .concat(";");
+
+    for (const entity of ["&tab;", "&TAB;", "&newline;", "&NEWLINE;", "&#38;tab;", "&#x26;tab;", "&#38;newline;"]) {
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="${cspWithEntity(entity)}"></head><body><script>alert(1)</script></body></html>`,
+      );
+      expect({ entity, isSecure: report.isSecure }).toEqual({ entity, isSecure: false });
+      expect({ entity, cspEnforced: report.cspEnforced }).toEqual({ entity, cspEnforced: false });
+      expect({ entity, violations: report.violations.length > 0 }).toEqual({ entity, violations: true });
+      expect({ entity, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        entity,
+        certified: false,
+      });
+    }
+
+    for (const entity of ["&Tab;", "&#9;", "&#x9;"]) {
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="${cspWithEntity(entity)}"></head><body><script nonce="abc123">console.log("ok")</script></body></html>`,
+      );
+      expect({ entity, isSecure: report.isSecure }).toEqual({ entity, isSecure: true });
+      expect({ entity, cspEnforced: report.cspEnforced }).toEqual({ entity, cspEnforced: true });
+      expect({ entity, violations: report.violations }).toEqual({ entity, violations: [] });
+    }
+  });
+
   test("rejects url(), image-set(), and expression() in utility bracket values while keeping benign utilities (HARD-04)", () => {
     const benign = compileLocalUtilityCss(
       '<div class="p-[clamp(1rem,2vw,2rem)] w-[calc(100%-2rem)] bg-[#101828] text-[var(--brand)]"></div>',
