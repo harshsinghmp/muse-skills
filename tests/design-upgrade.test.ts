@@ -6204,6 +6204,207 @@ describe("muse-design upgrade — canvas relay local utilities and Mermaid runti
     expect(positive.cspEnforced).toBe(true);
   });
 
+  test("rejects tag-name, stray-quote, foreign-content, and noscript tokenizer divergences (security follow-up)", () => {
+    const strictMeta = `<meta http-equiv="Content-Security-Policy" content="${strictCanvasCsp()}">`;
+    const refreshPayload = '<meta http-equiv="refresh" content="0; url=https://attacker.example/phish">';
+    const rejectedPreviewCases = [
+      {
+        name: "stray quote in malformed end tag",
+        code: `<p>Safe</p></div ">${refreshPayload}`,
+      },
+      {
+        name: "stray quote in body doctype",
+        code: `<p>Safe</p><!doctype html ">${refreshPayload}`,
+      },
+      {
+        name: "malformed script-like tag name",
+        code: `<p>Safe</p><script_x><meta http-equiv="refresh" content="0; url=https://attacker.example/phish"><base href="https://attacker.example/"></script>`,
+      },
+      {
+        name: "non-ASCII whitespace after rawtext end tag name",
+        code: `<p>Safe</p><script></script\u00a0><meta http-equiv="refresh" content="0; url=https://attacker.example/phish">`,
+      },
+    ];
+    for (const { name, code } of rejectedPreviewCases) {
+      expect({
+        name,
+        rejected: (() => {
+          try {
+            generateComponentPreview({ componentCode: code });
+            return false;
+          } catch (error) {
+            return error instanceof Error && /Unsafe canvas component markup/i.test(error.message);
+          }
+        })(),
+      }).toEqual({ name, rejected: true });
+    }
+
+    const previewCases = [
+      {
+        name: "foreign-content script markup",
+        code: `<p>Safe</p><svg><script><meta http-equiv="refresh" content="0; url=https://attacker.example/phish"></script></svg>`,
+      },
+      {
+        name: "noscript markup",
+        code: `<p>Safe</p><noscript><meta http-equiv="refresh" content="0; url=https://attacker.example/phish"></noscript>`,
+      },
+    ];
+    for (const { name, code } of previewCases) {
+      const preview = generateComponentPreview({ componentCode: code });
+      const audit = auditSandboxSecurity(preview.renderedHtml);
+      expect({ name, rawRefresh: /http-equiv\s*=\s*["']?refresh/i.test(preview.renderedHtml) }).toEqual({
+        name,
+        rawRefresh: false,
+      });
+      expect({ name, rawBase: /<base\b/i.test(preview.renderedHtml) }).toEqual({ name, rawBase: false });
+      expect({ name, hasAttackerUrl: preview.renderedHtml.includes("attacker.example") }).toEqual({
+        name,
+        hasAttackerUrl: false,
+      });
+      expect({ name, previewAudit: audit.isSecure }).toEqual({ name, previewAudit: true });
+    }
+
+    const auditCases = [
+      {
+        name: "stray quote in malformed end tag",
+        payload: `<p>Safe</p></div ">${refreshPayload}`,
+      },
+      {
+        name: "stray quote in body doctype",
+        payload: `<p>Safe</p><!doctype html ">${refreshPayload}`,
+      },
+      {
+        name: "malformed script-like tag name",
+        payload: `<script_x>${refreshPayload}</script>`,
+      },
+      {
+        name: "non-ASCII whitespace after rawtext end tag name",
+        payload: `<script></script\u00a0>${refreshPayload}`,
+      },
+      {
+        name: "svg script markup",
+        payload: `<svg><script>${refreshPayload}</script></svg>`,
+      },
+      {
+        name: "svg style markup",
+        payload: `<svg><style>${refreshPayload}</style></svg>`,
+      },
+      {
+        name: "math style markup",
+        payload: `<math><style>${refreshPayload}</style></math>`,
+      },
+      {
+        name: "noscript markup",
+        payload: `<noscript>${refreshPayload}</noscript>`,
+      },
+    ];
+
+    for (const { name, payload } of auditCases) {
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head>${strictMeta}</head><body>${payload}</body></html>`,
+      );
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, refresh: report.violations.some((violation) => violation.target === "meta:refresh") }).toEqual({
+        name,
+        refresh: true,
+      });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+
+    const forgedPolicies = [
+      {
+        name: "meta_x tag name",
+        html: `<!DOCTYPE html><html><head><meta_x http-equiv="Content-Security-Policy" content="${strictCanvasCsp()}"></head><body><script>alert(1)</script></body></html>`,
+      },
+      {
+        name: "NBSP tag name",
+        html: `<!DOCTYPE html><html><head><meta\u00a0http-equiv="Content-Security-Policy" content="${strictCanvasCsp()}"></head><body><script>alert(1)</script></body></html>`,
+      },
+    ];
+
+    for (const { name, html } of forgedPolicies) {
+      const report = auditSandboxSecurity(html);
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced: false });
+      expect({ name, violations: report.violations.length > 0 }).toEqual({ name, violations: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+  });
+
+  test("requires exact http-equiv matching and ASCII-only CSP whitespace/directives (security follow-up)", () => {
+    const strict = strictCanvasCsp();
+    const cspWithPaddedHttpEquiv = [
+      {
+        name: "space-padded http-equiv",
+        value: " Content-Security-Policy ",
+      },
+      {
+        name: "tab/newline-padded http-equiv",
+        value: "\tContent-Security-Policy\n",
+      },
+    ];
+    for (const { name, value } of cspWithPaddedHttpEquiv) {
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head><meta http-equiv="${value}" content="${strict}"></head><body><script>alert(1)</script></body></html>`,
+      );
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced: false });
+      expect({ name, violations: report.violations.length > 0 }).toEqual({ name, violations: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+
+    const paddedRefresh = auditSandboxSecurity(
+      `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="${strict}"></head><body><meta http-equiv=" refresh " content="0; url=https://attacker.example/phish"><p>Safe</p></body></html>`,
+    );
+    expect(paddedRefresh.isSecure).toBe(false);
+    expect(paddedRefresh.violations.some((violation) => violation.target === "meta:refresh")).toBe(true);
+
+    const policyCases = [
+      {
+        name: "NBSP prefix on directives",
+        policy: strict
+          .split(";")
+          .filter((part) => part.trim())
+          .map((part) => `\u00a0${part.trim()}`)
+          .join("; "),
+      },
+      {
+        name: "vertical-tab prefix on directives",
+        policy: strict
+          .split(";")
+          .filter((part) => part.trim())
+          .map((part) => `\u000b${part.trim()}`)
+          .join("; "),
+      },
+      {
+        name: "unknown directive",
+        policy: `${strict} unknown-directive *;`,
+      },
+    ];
+
+    for (const { name, policy } of policyCases) {
+      const report = auditSandboxSecurity(
+        `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="${policy}"></head><body><script>alert(1)</script></body></html>`,
+      );
+      expect({ name, isSecure: report.isSecure }).toEqual({ name, isSecure: false });
+      expect({ name, cspEnforced: report.cspEnforced }).toEqual({ name, cspEnforced: false });
+      expect({ name, violations: report.violations.length > 0 }).toEqual({ name, violations: true });
+      expect({ name, certified: report.summary.toLowerCase().includes("certified") }).toEqual({
+        name,
+        certified: false,
+      });
+    }
+  });
+
   test("rejects url(), image-set(), and expression() in utility bracket values while keeping benign utilities (HARD-04)", () => {
     const benign = compileLocalUtilityCss(
       '<div class="p-[clamp(1rem,2vw,2rem)] w-[calc(100%-2rem)] bg-[#101828] text-[var(--brand)]"></div>',

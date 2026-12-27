@@ -129,7 +129,7 @@ Before presenting any visual canvas artifact to a client:
 - [ ] Responsive media uses `srcset`/`sizes` where appropriate, `aspect-ratio`, `object-fit/position`, explicit dimensions, lazy below-fold/priority above-fold; no distortion or overflow (CNV-001).
 - [ ] OKLCH color palette meets minimum WCAG 2.2 AA contrast on both light and dark backgrounds; target ≥24×24 CSS px where exceptions do not apply (~44–48px preferred), 200% zoom and reduced motion respected (CNV-002).
 - [ ] Mermaid diagrams pass syntax validation with quoted labels and valid headers; standalone viewer uses fluid CSS/`100dvh` and `.js`/`.mjs` runtimes ≤5 MiB (CNV-003).
-- [ ] Strict CSP meta is a direct `<head>` child before executable/style/URL content (never inert/rawtext/body), uses nonce/hash `script-src` plus strict `script-src-elem`/`script-src-attr` and fetch/report directives, and has zero credential tokens, meta refresh/base/event handlers/`javascript:` URLs, external script `src`/`href`, or ambiguous HTML constructs (CNV-004).
+- [ ] Strict CSP meta is a direct `<head>` child before executable/style/URL content (never inert/rawtext/body), matches `http-equiv` exactly, parses ASCII-only directives and rejects unknown ones, uses nonce/hash `script-src` plus strict `script-src-elem`/`script-src-attr` and fetch/report directives, and has zero credential tokens, meta refresh/base/event handlers/`javascript:` URLs, external script `src`/`href`, or ambiguous HTML/tag-name/doctype/foreign-content/`noscript` constructs (CNV-004).
 - [ ] Checks use `PASS / FAIL / NOT RUN / N/A` with evidence labels; preview simulation is not reported as real-device testing and unrun browser/CWV checks stay `NOT RUN`.
 
 ## Routing

@@ -1230,7 +1230,6 @@ const HTML_RAW_TEXT_ELEMENTS = new Set([
   "noembed",
   "noframes",
   "plaintext",
-  "noscript",
 ]);
 
 const HTML_VOID_ELEMENTS = new Set([
@@ -1266,43 +1265,135 @@ const HEAD_ALLOWED_ELEMENTS = new Set([
 
 const BENIGN_BEFORE_CSP = new Set(["html", "head", "meta", "title"]);
 
-function findHtmlTagClose(html: string, from: number): number {
-  let quote = "";
-  for (let cursor = from; cursor < html.length; cursor += 1) {
-    const char = html[cursor];
-    if (quote) {
-      if (char === quote) quote = "";
-      continue;
-    }
-    if (char === '"' || char === "'") {
-      quote = char;
-      continue;
-    }
-    if (char === ">") return cursor + 1;
-  }
-  return html.length;
+const HTML_TAG_NAME_RE = /^[a-zA-Z][a-zA-Z0-9-]*$/;
+
+function isHtmlAsciiWhitespace(char: string | undefined): boolean {
+  return char === " " || char === "\t" || char === "\n" || char === "\f" || char === "\r";
 }
 
-function parseStartTagAt(html: string, lt: number): { tag: CanvasHtmlTag; selfClosing: boolean } {
+function asciiLower(value: string): string {
+  return value.replace(/[A-Z]/g, (char) => char.toLowerCase());
+}
+
+function asciiTrim(value: string): string {
+  return value.replace(/^[ \t\n\f\r]+/, "").replace(/[ \t\n\f\r]+$/, "");
+}
+
+function findHtmlBogusClose(html: string, from: number): number {
+  const gt = html.indexOf(">", from);
+  return gt === -1 ? html.length : gt + 1;
+}
+
+function parseEndTagAt(html: string, lt: number): CanvasHtmlToken {
+  let cursor = lt + 2;
+  const nameStart = cursor;
+  if (!/[a-zA-Z]/.test(html[cursor] ?? "")) {
+    return {
+      kind: "ambiguous",
+      reason: "malformed end tag",
+      start: lt,
+      end: findHtmlBogusClose(html, lt + 2),
+    };
+  }
+  while (cursor < html.length) {
+    const char = html[cursor];
+    if (char === undefined || char === ">" || char === "/" || isHtmlAsciiWhitespace(char)) break;
+    cursor += 1;
+  }
+  const rawName = html.slice(nameStart, cursor);
+  if (!HTML_TAG_NAME_RE.test(rawName)) {
+    return {
+      kind: "ambiguous",
+      reason: "nonstandard HTML end-tag name",
+      start: lt,
+      end: findHtmlBogusClose(html, cursor),
+    };
+  }
+  let after = cursor;
+  while (after < html.length && isHtmlAsciiWhitespace(html[after])) after += 1;
+  if (html[after] === ">") {
+    return { kind: "endTag", name: asciiLower(rawName), start: lt, end: after + 1 };
+  }
+  return {
+    kind: "ambiguous",
+    reason: "end tag with attributes, trailing solidus, or stray quote",
+    start: lt,
+    end: findHtmlBogusClose(html, cursor),
+  };
+}
+
+function parseDoctypeToken(html: string, lt: number): CanvasHtmlToken {
+  let cursor = lt + 9;
+  while (cursor < html.length && isHtmlAsciiWhitespace(html[cursor])) cursor += 1;
+  const nameStart = cursor;
+  while (cursor < html.length) {
+    const char = html[cursor];
+    if (char === undefined || char === ">" || isHtmlAsciiWhitespace(char)) break;
+    cursor += 1;
+  }
+  const name = html.slice(nameStart, cursor);
+  if (!name) {
+    if (html[cursor] === ">") return { kind: "doctype", start: lt, end: cursor + 1 };
+    return {
+      kind: "ambiguous",
+      reason: "malformed doctype",
+      start: lt,
+      end: findHtmlBogusClose(html, cursor),
+    };
+  }
+  if (!HTML_TAG_NAME_RE.test(name)) {
+    return {
+      kind: "ambiguous",
+      reason: "nonstandard doctype name",
+      start: lt,
+      end: findHtmlBogusClose(html, cursor),
+    };
+  }
+  while (cursor < html.length && isHtmlAsciiWhitespace(html[cursor])) cursor += 1;
+  if (html[cursor] === ">") return { kind: "doctype", start: lt, end: cursor + 1 };
+  return {
+    kind: "ambiguous",
+    reason: "doctype identifiers or stray quotes cannot be audited safely",
+    start: lt,
+    end: findHtmlBogusClose(html, cursor),
+  };
+}
+
+type ParsedStartTag =
+  | { kind: "startTag"; tag: CanvasHtmlTag; selfClosing: boolean }
+  | { kind: "ambiguous"; reason: string; start: number; end: number };
+
+function parseStartTagAt(html: string, lt: number): ParsedStartTag {
   let cursor = lt + 1;
-  while (cursor < html.length && /[a-zA-Z0-9:-]/.test(html[cursor] ?? "")) cursor += 1;
-  const name = html.slice(lt + 1, cursor).toLowerCase();
+  while (cursor < html.length) {
+    const char = html[cursor];
+    if (char === undefined || char === ">" || char === "/" || isHtmlAsciiWhitespace(char)) break;
+    cursor += 1;
+  }
+  const rawName = html.slice(lt + 1, cursor);
   const attrs = new Map<string, string>();
   let selfClosing = false;
+  let closed = false;
+  let ambiguousReason: string | undefined;
+  if (!HTML_TAG_NAME_RE.test(rawName)) {
+    ambiguousReason = "nonstandard HTML tag name";
+  }
 
   while (cursor < html.length) {
-    while (cursor < html.length && /\s/.test(html[cursor] ?? "")) cursor += 1;
+    while (cursor < html.length && isHtmlAsciiWhitespace(html[cursor])) cursor += 1;
     if (cursor >= html.length) break;
 
     const char = html[cursor];
     if (char === ">") {
       cursor += 1;
+      closed = true;
       break;
     }
     if (char === "/") {
       if (html[cursor + 1] === ">") {
         selfClosing = true;
         cursor += 2;
+        closed = true;
         break;
       }
       cursor += 1;
@@ -1310,28 +1401,50 @@ function parseStartTagAt(html: string, lt: number): { tag: CanvasHtmlTag; selfCl
     }
 
     const attrStart = cursor;
-    while (cursor < html.length && !/[\s=/>]/.test(html[cursor] ?? "")) cursor += 1;
-    const attrName = html.slice(attrStart, cursor).toLowerCase();
+    while (cursor < html.length) {
+      const attrChar = html[cursor];
+      if (
+        attrChar === undefined ||
+        attrChar === "=" ||
+        attrChar === "/" ||
+        attrChar === ">" ||
+        isHtmlAsciiWhitespace(attrChar)
+      ) {
+        break;
+      }
+      cursor += 1;
+    }
+    const attrName = asciiLower(html.slice(attrStart, cursor));
     if (!attrName) {
+      ambiguousReason = ambiguousReason ?? "malformed attribute syntax";
       cursor += 1;
       continue;
     }
-    while (cursor < html.length && /\s/.test(html[cursor] ?? "")) cursor += 1;
+    while (cursor < html.length && isHtmlAsciiWhitespace(html[cursor])) cursor += 1;
 
     let attrValue = "";
     if (html[cursor] === "=") {
       cursor += 1;
-      while (cursor < html.length && /\s/.test(html[cursor] ?? "")) cursor += 1;
+      while (cursor < html.length && isHtmlAsciiWhitespace(html[cursor])) cursor += 1;
       const quote = html[cursor];
       if (quote === '"' || quote === "'") {
         cursor += 1;
         const valueStart = cursor;
         while (cursor < html.length && html[cursor] !== quote) cursor += 1;
-        attrValue = html.slice(valueStart, cursor);
-        if (cursor < html.length) cursor += 1;
+        if (cursor >= html.length) {
+          ambiguousReason = ambiguousReason ?? "unclosed quoted attribute value";
+          attrValue = html.slice(valueStart);
+        } else {
+          attrValue = html.slice(valueStart, cursor);
+          cursor += 1;
+        }
       } else {
         const valueStart = cursor;
-        while (cursor < html.length && !/[\s>]/.test(html[cursor] ?? "")) cursor += 1;
+        while (cursor < html.length) {
+          const valueChar = html[cursor];
+          if (valueChar === undefined || valueChar === ">" || isHtmlAsciiWhitespace(valueChar)) break;
+          cursor += 1;
+        }
         attrValue = html.slice(valueStart, cursor);
       }
     }
@@ -1341,7 +1454,20 @@ function parseStartTagAt(html: string, lt: number): { tag: CanvasHtmlTag; selfCl
     }
   }
 
-  return { tag: { name, attrs, start: lt, end: cursor }, selfClosing };
+  if (!closed && !ambiguousReason) ambiguousReason = "unclosed start tag";
+  if (ambiguousReason) {
+    return {
+      kind: "ambiguous",
+      reason: ambiguousReason,
+      start: lt,
+      end: cursor > lt ? cursor : Math.min(html.length, lt + 1),
+    };
+  }
+  return {
+    kind: "startTag",
+    tag: { name: asciiLower(rawName), attrs, start: lt, end: cursor },
+    selfClosing,
+  };
 }
 
 function findRawTextEndTag(
@@ -1349,28 +1475,55 @@ function findRawTextEndTag(
   name: string,
   from: number,
 ): { status: "proper" | "ambiguous" | "none"; start: number; end: number } {
-  const pattern = new RegExp(`</${name}(?=[\\s/>])`, "gi");
-  pattern.lastIndex = from;
-  const match = pattern.exec(html);
-  if (!match) return { status: "none", start: html.length, end: html.length };
-  let cursor = match.index + 2 + name.length;
-  while (cursor < html.length && /\s/.test(html[cursor] ?? "")) cursor += 1;
-  if (html[cursor] === ">") {
-    return { status: "proper", start: match.index, end: cursor + 1 };
+  let cursor = from;
+  while (cursor < html.length) {
+    const lt = html.indexOf("</", cursor);
+    if (lt === -1) return { status: "none", start: html.length, end: html.length };
+    const nameStart = lt + 2;
+    if (!/[a-zA-Z]/.test(html[nameStart] ?? "")) {
+      cursor = lt + 2;
+      continue;
+    }
+    let nameEnd = nameStart;
+    while (nameEnd < html.length) {
+      const char = html[nameEnd];
+      if (char === undefined || char === ">" || char === "/" || isHtmlAsciiWhitespace(char)) break;
+      nameEnd += 1;
+    }
+    const candidate = asciiLower(html.slice(nameStart, nameEnd));
+    if (candidate !== name) {
+      const suffixChar = html[nameStart + name.length];
+      if (candidate.startsWith(name) && nameEnd > nameStart + name.length && !/[a-zA-Z0-9-]/.test(suffixChar ?? "")) {
+        return {
+          status: "ambiguous",
+          start: lt,
+          end: findHtmlBogusClose(html, nameEnd),
+        };
+      }
+      cursor = Math.max(nameEnd, lt + 2);
+      continue;
+    }
+    let after = nameEnd;
+    while (after < html.length && isHtmlAsciiWhitespace(html[after])) after += 1;
+    if (html[after] === ">") {
+      return { status: "proper", start: lt, end: after + 1 };
+    }
+    return {
+      status: "ambiguous",
+      start: lt,
+      end: findHtmlBogusClose(html, nameEnd),
+    };
   }
-  return {
-    status: "ambiguous",
-    start: match.index,
-    end: findHtmlTagClose(html, match.index + 2 + name.length),
-  };
+  return { status: "none", start: html.length, end: html.length };
 }
 
-function tokenizeCanvasHtml(html: string, options: { noscriptAsRawText?: boolean } = {}): CanvasHtmlToken[] {
-  const noscriptAsRawText = options.noscriptAsRawText !== false;
+function tokenizeCanvasHtml(html: string): CanvasHtmlToken[] {
   const tokens: CanvasHtmlToken[] = [];
   const pushText = (start: number, end: number) => {
     if (end > start) tokens.push({ kind: "text", text: html.slice(start, end), start, end });
   };
+  const foreignStack: string[] = [];
+  const inForeignContent = () => foreignStack.length > 0;
   let index = 0;
 
   while (index < html.length) {
@@ -1412,10 +1565,10 @@ function tokenizeCanvasHtml(html: string, options: { noscriptAsRawText?: boolean
       continue;
     }
 
-    if (/^<!doctype(?:\s|>)/i.test(html.slice(lt, lt + 10))) {
-      const end = findHtmlTagClose(html, lt + 2);
-      tokens.push({ kind: "doctype", start: lt, end });
-      index = end;
+    if (/^<!doctype(?:[ \t\n\f\r]|>)/i.test(html.slice(lt, lt + 10))) {
+      const doctype = parseDoctypeToken(html, lt);
+      tokens.push(doctype);
+      index = doctype.end;
       continue;
     }
 
@@ -1428,16 +1581,17 @@ function tokenizeCanvasHtml(html: string, options: { noscriptAsRawText?: boolean
     }
 
     if (html.startsWith("</", lt)) {
-      const nameMatch = /^[a-zA-Z][a-zA-Z0-9:-]*/.exec(html.slice(lt + 2));
-      if (!nameMatch) {
-        tokens.push({ kind: "text", text: "<", start: lt, end: lt + 1 });
-        index = lt + 1;
-        continue;
+      const endTag = parseEndTagAt(html, lt);
+      tokens.push(endTag);
+      index = endTag.end;
+      if (endTag.kind === "endTag") {
+        for (let depth = foreignStack.length - 1; depth >= 0; depth -= 1) {
+          if (foreignStack[depth] === endTag.name) {
+            foreignStack.length = depth;
+            break;
+          }
+        }
       }
-      const name = nameMatch[0].toLowerCase();
-      const end = findHtmlTagClose(html, lt + 2 + nameMatch[0].length);
-      tokens.push({ kind: "endTag", name, start: lt, end });
-      index = end;
       continue;
     }
 
@@ -1448,10 +1602,21 @@ function tokenizeCanvasHtml(html: string, options: { noscriptAsRawText?: boolean
     }
 
     const parsed = parseStartTagAt(html, lt);
+    if (parsed.kind === "ambiguous") {
+      tokens.push(parsed);
+      index = parsed.end;
+      continue;
+    }
     tokens.push({ kind: "startTag", tag: parsed.tag, selfClosing: parsed.selfClosing });
     index = parsed.tag.end;
     const name = parsed.tag.name;
-    const isRawText = HTML_RAW_TEXT_ELEMENTS.has(name) && !(name === "noscript" && !noscriptAsRawText);
+    const wasForeignContent = inForeignContent();
+    if (wasForeignContent && !HTML_VOID_ELEMENTS.has(name) && !parsed.selfClosing) {
+      foreignStack.push(name);
+    } else if (!wasForeignContent && (name === "svg" || name === "math") && !parsed.selfClosing) {
+      foreignStack.push(name);
+    }
+    const isRawText = !inForeignContent() && HTML_RAW_TEXT_ELEMENTS.has(name);
     if (!isRawText) continue;
 
     if (name === "plaintext") {
@@ -1499,7 +1664,7 @@ function assertNoAmbiguousTokens(tokens: CanvasHtmlToken[], label: string): void
 }
 
 function stripPreviewNavigationTags(html: string): string {
-  const tokens = tokenizeCanvasHtml(html, { noscriptAsRawText: false });
+  const tokens = tokenizeCanvasHtml(html);
   assertNoAmbiguousTokens(tokens, "preview input");
   const forbidden = tokens.filter(
     (token): token is Extract<CanvasHtmlToken, { kind: "startTag" }> =>
@@ -1516,7 +1681,7 @@ function stripPreviewNavigationTags(html: string): string {
     }
     stripped = result + html.slice(cursor);
   }
-  const residualTags = tokenizeCanvasHtml(stripped, { noscriptAsRawText: false });
+  const residualTags = tokenizeCanvasHtml(stripped);
   assertNoAmbiguousTokens(residualTags, "stripped preview");
   const residual = residualTags.find(
     (token) => token.kind === "startTag" && (token.tag.name === "meta" || token.tag.name === "base"),
@@ -1546,13 +1711,36 @@ const JAVASCRIPT_URL_ATTRS = new Set([
   "srcset",
 ]);
 
+const CSP_KNOWN_DIRECTIVES = new Set([
+  "default-src",
+  "script-src",
+  "script-src-elem",
+  "script-src-attr",
+  "object-src",
+  "frame-src",
+  "base-uri",
+  "form-action",
+  "style-src",
+  "style-src-elem",
+  "img-src",
+  "font-src",
+  "media-src",
+  "connect-src",
+  "worker-src",
+  "child-src",
+  "manifest-src",
+  "prefetch-src",
+  "report-uri",
+  "report-to",
+]);
+
 function parseCspDirectives(policy: string): Map<string, string[]> {
   const directives = new Map<string, string[]>();
   for (const rawDirective of policy.split(";")) {
-    const trimmed = rawDirective.trim();
+    const trimmed = asciiTrim(rawDirective);
     if (!trimmed) continue;
-    const parts = trimmed.split(/\s+/);
-    const name = parts.shift()?.toLowerCase() ?? "";
+    const parts = trimmed.split(/[ \t\n\f\r]+/);
+    const name = asciiLower(parts.shift() ?? "");
     if (name && !directives.has(name)) directives.set(name, parts);
   }
   return directives;
@@ -1561,6 +1749,16 @@ function parseCspDirectives(policy: string): Map<string, string[]> {
 function auditStrictCsp(policy: string, violations: SandboxViolation[]): boolean {
   const before = violations.length;
   const directives = parseCspDirectives(policy);
+
+  for (const directive of directives.keys()) {
+    if (!CSP_KNOWN_DIRECTIVES.has(directive)) {
+      violations.push({
+        ruleId: "CNV-004",
+        description: `CSP directive "${directive}" is not recognized by the canvas policy auditor; unknown directives are rejected.`,
+        target: `meta:CSP:${directive}`,
+      });
+    }
+  }
 
   const requireNone = (directive: string) => {
     const sources = directives.get(directive);
@@ -2161,8 +2359,24 @@ export function auditSandboxSecurity(htmlContent: string): SandboxSecurityReport
 
     const tag = token.tag;
     tags.push(tag);
-    const httpEquiv = (tag.attrs.get("http-equiv") ?? "").trim().toLowerCase();
+    const rawHttpEquiv = tag.attrs.get("http-equiv");
+    const httpEquiv = rawHttpEquiv === undefined ? undefined : asciiLower(rawHttpEquiv);
+    const trimmedHttpEquiv = rawHttpEquiv === undefined ? undefined : rawHttpEquiv.trim().toLowerCase();
     const isCspMeta = tag.name === "meta" && httpEquiv === "content-security-policy";
+    const looksLikeRefresh = trimmedHttpEquiv === "refresh";
+    if (
+      tag.name === "meta" &&
+      trimmedHttpEquiv === "content-security-policy" &&
+      httpEquiv !== "content-security-policy"
+    ) {
+      violations.push({
+        ruleId: "CNV-004",
+        description:
+          "Content-Security-Policy meta http-equiv must match exactly without surrounding whitespace or non-ASCII padding.",
+        target: "meta:CSP:http-equiv",
+      });
+      invalidCspContext = true;
+    }
 
     if (tag.name === "template") {
       templateDepth += 1;
@@ -2238,7 +2452,7 @@ export function auditSandboxSecurity(htmlContent: string): SandboxSecurityReport
 
     if (activeCspCount === 0 && headPhase !== "after") {
       if (tag.name === "meta") {
-        if (httpEquiv === "refresh") dangerousBeforeFirstCsp = true;
+        if (httpEquiv === "refresh" || looksLikeRefresh) dangerousBeforeFirstCsp = true;
       } else if (!BENIGN_BEFORE_CSP.has(tag.name)) {
         dangerousBeforeFirstCsp = true;
       }
@@ -2272,8 +2486,10 @@ export function auditSandboxSecurity(htmlContent: string): SandboxSecurityReport
   }
 
   for (const tag of tags) {
-    const httpEquiv = (tag.attrs.get("http-equiv") ?? "").trim().toLowerCase();
-    if (tag.name === "meta" && httpEquiv === "refresh") {
+    const rawHttpEquiv = tag.attrs.get("http-equiv");
+    const httpEquiv = rawHttpEquiv === undefined ? undefined : asciiLower(rawHttpEquiv);
+    const trimmedHttpEquiv = rawHttpEquiv === undefined ? undefined : rawHttpEquiv.trim().toLowerCase();
+    if (tag.name === "meta" && (httpEquiv === "refresh" || trimmedHttpEquiv === "refresh")) {
       violations.push({
         ruleId: "CNV-004",
         description: "Meta refresh navigation is not allowed inside a visual sandbox page.",
