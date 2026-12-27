@@ -1905,7 +1905,7 @@
       "heading": "CSS Animations, Transitions & Modern Motion",
       "anchors": [
         "The cheapest tool for quick fixes: hovers, presses, state toggles, and predetermined…",
-        "Runs off the main thread — beats JS under load.",
+        "transform/opacity animations run on the compositor off the main thread — beat JS under…",
         "When to load",
         "Hover/press/color changes, @starting-style entry, keyframes, @property, scroll-driven…",
         "1. Transition vs keyframe",
@@ -1913,7 +1913,7 @@
         "| Entry on mount with no JS state | @starting-style |",
         "| Multi-step / looping / predetermined motion | @keyframes |"
       ],
-      "text": "The cheapest tool for quick fixes: hovers, presses, state toggles, and predetermined motion. Runs off the main thread — beats JS under load. Hover/press/color changes, `@starting-style` entry, keyframes, `@property`, scroll-driven animations, WAAPI, View Transitions, Tailwind animation config, seamless marquee loops, dependency-free word reveals, scroll-scrubbed text, progress timelines, progressive blur, spotlight r"
+      "text": "The cheapest tool for quick fixes: hovers, presses, state toggles, and predetermined motion. `transform`/`opacity` animations run on the compositor off the main thread — beat JS under load; layout properties (`height`, `grid-template-rows`) still trigger main-thread layout. Hover/press/color changes, `@starting-style` entry, keyframes, `@property`, scroll-driven animations, WAAPI, View Transitions, Tailwind animation"
     },
     "delight": {
       "heading": "delight — Purposeful Whimsy, Personality & Delightful Micro-Interactions",
@@ -2033,13 +2033,13 @@
         "Scope",
         "Generation of animated, moving technical diagrams for software architectures, request…",
         "Native, dependency-free SVG/HTML output using SVG stroke-dashoffset flowing dashed…",
-        "Zero client-side JavaScript or external libraries required (<10KB standalone payload).",
+        "Zero client-side JavaScript or external libraries required (<15KB standalone payload).",
         "Seamless embedding into Astro (.astro), Next.js (.tsx), and Markdown/MDX documentation.",
         "Deliverable",
         "A single, self-contained SVG or HTML snippet containing styled vector elements, semantic…",
         "Two Core Visualization Modes"
       ],
-      "text": "- Generation of animated, moving technical diagrams for software architectures, request journeys, CI/CD pipelines, and infrastructure topologies. - Native, dependency-free SVG/HTML output using SVG `stroke-dashoffset` flowing dashed connectors and `animateMotion` traveling packet dots. - Zero client-side JavaScript or external libraries required (<10KB standalone payload). - Seamless embedding into Astro (`.astro`), "
+      "text": "- Generation of animated, moving technical diagrams for software architectures, request journeys, CI/CD pipelines, and infrastructure topologies. - Native, dependency-free SVG/HTML output using SVG `stroke-dashoffset` flowing dashed connectors and CSS `offset-path` traveling packet dots. - Zero client-side JavaScript or external libraries required (`<15KB` standalone payload). - Seamless embedding into Astro (`.astro"
     },
     "threejs": {
       "heading": "animate:threejs — Three.js, WebGL & 3D Interactive Graphics",
