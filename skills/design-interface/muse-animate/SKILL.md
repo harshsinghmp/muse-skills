@@ -31,7 +31,7 @@ metadata:
 
 Build motion that would survive a strict design-engineering review, on the first pass. The skill is a **router + build sequence**: decide *whether* to animate, *why*, *which tool*, then write correct code with defensible easing and timing.
 
-Three principles govern everything:
+Four principles govern everything:
 
 1. **The correct answer is sometimes zero animation.** An action fired 100×/day (keyboard shortcut, command palette, toggle) should not animate at all. Saying "this shouldn't move" is success, not a dodge.
 2. **Cheapest tool that works.** Don't install a motion library for a fade; don't hand-roll a drawer that should be a component.
@@ -42,7 +42,7 @@ Three principles govern everything:
 
 ## Modes
 
-Every invocation resolves to one of nine modes. Route on the *verb*, not the noun:
+Every invocation resolves to one row in this table — core modes plus reference-routed workflows. Route on the *verb*, not the noun:
 
 | Mode | Trigger phrases | Behavior | Reference |
 |:---|:---|:---|:---|
@@ -65,7 +65,7 @@ Every invocation resolves to one of nine modes. Route on the *verb*, not the nou
 | **review-checklist** | "review-checklist" | Review Checklist & Quality Gate | [references/review-checklist.md](references/review-checklist.md) |
 | **technical-diagrams** | "technical-diagrams" | Animated Moving SVG Technical & Architecture Diagrams | [references/technical-diagrams.md](references/technical-diagrams.md) |
 
-In **review / improve / audit / find**, load `references/review-checklist.md` and follow its workflow — do not write animation code in those modes. In **threejs**, load `references/threejs.md` for 3D/WebGL workflows. In **delight**, load `references/delight.md` for purposeful whimsy and celebratory feedback. In **gsap**, load `references/gsap.md` for GSAP 3 timelines and scroll pinning. Only **build** edits code.
+In **review / improve / audit / find**, load `references/review-checklist.md` and follow its workflow — do not write animation code in those modes. In **threejs**, load `references/threejs.md` for 3D/WebGL workflows. In **delight**, load `references/delight.md` for purposeful whimsy and celebratory feedback. In **gsap**, load `references/gsap.md` for GSAP 3 timelines and scroll pinning. Only the build-family workflows (**build**, **threejs**, **gsap**, **delight**) edit code.
 
 ---
 
@@ -94,7 +94,7 @@ Loadable by topic; also routable as `/animate-<file>` commands (not separate rou
 ### Anti-Triggers
 
 - Building a *component* (toast, drawer, dropdown, command menu) rather than an animation → that is a UI-library decision, not motion.
-- Pure **layout/visual design** without motion → [`muse-refactor`](../muse-refactor/SKILL.md).
+- Pure **layout/visual design** without motion → [`muse-design`](../../agency-delivery/muse-design/SKILL.md).
 - Extracting a **design system / design tokens** → [`muse-design`](../../agency-delivery/muse-design/SKILL.md).
 - Native mobile animation is **explicit-ask-only**; do not reach for `references/mobile.md` unless the user names a mobile platform.
 

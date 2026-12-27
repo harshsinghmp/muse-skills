@@ -532,3 +532,93 @@ describe("muse-animate 3D and native/delight accessibility accuracy (Stage 5)", 
     expect(flutter).toMatch(/reduceMotion|disableAnimations/);
   });
 });
+
+describe("muse-animate routing and cross-skill names (Stage 5)", () => {
+  const animateRoot = "skills/design-interface/muse-animate";
+
+  test("SKILL.md states the real principle count, mode table shape and build-family code boundary", () => {
+    const skill = read(`${animateRoot}/SKILL.md`);
+
+    // Four principles are listed, not three.
+    expect(skill).toContain("Four principles govern everything:");
+    expect(skill).not.toMatch(/Three principles/i);
+
+    // The intro describes the table accurately instead of inventing a mode count.
+    expect(skill).not.toMatch(/one of nine modes/i);
+    expect(skill).toContain("Every invocation resolves to one row in this table");
+    expect(skill).toMatch(/core modes plus reference-routed workflows/i);
+    const modes = skill.split("## Modes")[1]?.split("### Support references")[0] ?? "";
+    const tableRows = modes.split("\n").filter((line) => line.startsWith("| **"));
+    expect(tableRows.length).toBe(18);
+
+    // Build-family workflows, not only build, edit code.
+    expect(skill).toMatch(
+      /Only the build-family workflows \(\*\*build\*\*, \*\*threejs\*\*, \*\*gsap\*\*, \*\*delight\*\*\) edit code\./,
+    );
+    expect(skill).not.toContain("Only **build** edits code");
+
+    // Pure layout/visual design without motion routes to muse-design, not muse-refactor.
+    const antiTriggers = skill.split("### Anti-Triggers")[1]?.split("---")[0] ?? "";
+    expect(antiTriggers).toMatch(
+      /Pure \*\*layout\/visual design\*\* without motion → \[`muse-design`\]\(\.\.\/\.\.\/agency-delivery\/muse-design\/SKILL\.md\)\./,
+    );
+    expect(antiTriggers).not.toMatch(/layout\/visual design[^\n]*muse-refactor/i);
+    expect(antiTriggers).toMatch(/design system \/ design tokens[^\n]*\[`muse-design`\]/);
+  });
+
+  test("audit and diagram routing use canonical registered skill names", () => {
+    const audit = read(`${animateRoot}/references/audit.md`);
+    const diagrams = read(`${animateRoot}/references/technical-diagrams.md`);
+    const registry = JSON.parse(read("skills.json")) as {
+      skills: Array<{ name: string; aliases?: string[] }>;
+    };
+    const registered = new Set<string>();
+    for (const skill of registry.skills) {
+      registered.add(skill.name);
+      for (const alias of skill.aliases ?? []) registered.add(alias);
+    }
+
+    // No unregistered design system label or non-canonical route targets remain.
+    expect(audit).not.toContain("designsystem");
+    expect(diagrams).not.toContain("designsystem");
+    expect(audit).not.toMatch(/`animate`|`refactor-ui`|`design`/);
+    expect(diagrams).not.toMatch(/→ `(?:animate|design|refactor-ui|webdev|new-project)`/);
+    expect(audit).toContain("`skills/design-interface/muse-animate/SKILL.md`");
+    expect(audit).not.toContain("`animate/SKILL.md`");
+
+    // audit.md Severity & routing table keeps actions and parentheticals with canonical targets.
+    expect(audit).toMatch(/\| Reduced-motion ignored \| `AUTO-REPAIR` \| `muse-animate` \(add media query\) \|/);
+    expect(audit).toMatch(/\| Layout-shift-inducing animation \| `PROPOSE-DIFF` \| `muse-refactor` \|/);
+    expect(audit).toMatch(
+      /\| Duration outside the canonical scale \(`principles\.md` §3\) for UI feedback \| `AUTO-REPAIR` \| `muse-animate` \(tighten to the matching tier\) \|/,
+    );
+    expect(audit).toMatch(/\| Vestibular trigger risk \| `PROPOSE-DIFF` \| `muse-design` \(redesign motion\) \|/);
+
+    // technical-diagrams Routing bullets point at canonical skills.
+    expect(diagrams).toContain(
+      "- Interactive UI components and Framer Motion / Motion.dev code → `muse-animate` (build mode).",
+    );
+    expect(diagrams).toContain("- Full brand design system color tokens and typography → `muse-design`.");
+    expect(diagrams).toContain(
+      "- High-level project requirements and architecture documents → `muse-webdev` / `muse-new-project`.",
+    );
+
+    // Every routed target resolves to a registered skill name or alias.
+    const auditRouting = audit.split("## Severity & routing")[1]?.split("## Output")[0] ?? "";
+    const auditRows = auditRouting
+      .split("\n")
+      .filter((line) => line.startsWith("|") && !line.startsWith("| Severity") && !line.startsWith("|:---"));
+    const auditTargets = auditRows.flatMap((row) =>
+      [...(row.split("|")[3] ?? "").matchAll(/`([^`]+)`/g)].map((match) => match[1] ?? ""),
+    );
+    const diagramRouting = diagrams.split("## Routing")[1] ?? "";
+    const diagramTargets = [...diagramRouting.matchAll(/→ ([^\n]+)/g)].flatMap((line) =>
+      [...(line[1] ?? "").matchAll(/`([^`]+)`/g)].map((match) => match[1] ?? ""),
+    );
+    expect(auditTargets).toEqual(["muse-animate", "muse-refactor", "muse-animate", "muse-design"]);
+    expect(diagramTargets).toEqual(["muse-animate", "muse-design", "muse-webdev", "muse-new-project"]);
+    for (const target of [...auditTargets, ...diagramTargets]) {
+      expect({ target, registered: registered.has(target) }).toEqual({ target, registered: true });
+    }
+  });
+});
