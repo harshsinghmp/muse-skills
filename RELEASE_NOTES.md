@@ -1,121 +1,53 @@
-# 🏛️ Muse Skills v10.5.0 — <one line for humans>
+# 🏛️ Muse Skills v10.5.0 — Design Contracts, Current Web Standards, and Stage 5 Hardening
 
-> **<Patch|Minor> release: <what changed and why it matters>.** <N> automated tests. <F> test files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+> **Minor release: turns `muse-design` into a contract-first design system with offline validation, read-only source extraction, contract-grounded prompts, audit reports, and end-to-end contract receipts across webdev, refactor, QA, new-project, and content, then closes the Stage 5 design and animation hardening series.** 1,288 automated tests across 101 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
 
 ---
 
-## 🛠️ What Changed in v10.5.0
+## ✨ Highlights
 
-- **Merge v10.4.2 release into dev** (`21da4e5`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #665 from harshsinghmp/chore/backmerge-v10.4.2** (`ea18c41`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #666 from harshsinghmp/docs/v10.4.2-post-release-ledger** (`9c98ead`, other): see the CHANGELOG entry for the detailed evidence.
-- **add decision and adoption layer to muse-design** (`6ccf389`, feat(design)): see the CHANGELOG entry for the detailed evidence.
-- **apply review fixes to decision and adoption layer** (`dbb1df7`, fix(design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #668 from harshsinghmp/feat/muse-design-decision-adoption** (`1e9ebdc`, other): see the CHANGELOG entry for the detailed evidence.
-- **modernize muse-design with 2027 web standards** (`fc8dcdb`, feat(design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #669 from harshsinghmp/feat/muse-design-2027-web-modernization** (`8914528`, other): see the CHANGELOG entry for the detailed evidence.
-- **add design authority precedence and revision rules** (`c2df9b9`, feat(design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #670 from harshsinghmp/feat/muse-design-authority-precedence** (`b43b1e3`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #671 from harshsinghmp/docs/post-design-ledger-2.3.0** (`7ab2408`, other): see the CHANGELOG entry for the detailed evidence.
-- **add persistent design contract validator** (`4cbde48`, feat(design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #672 from harshsinghmp/feat/muse-design-design-contract** (`ecc725c`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #673 from harshsinghmp/docs/post-design-ledger-2.4.0** (`da1f375`, other): see the CHANGELOG entry for the detailed evidence.
-- **close section 10 acceptance gaps** (`cd47729`, fix(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #674 from harshsinghmp/fix/muse-design-acceptance** (`088b896`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #675 from harshsinghmp/docs/post-design-acceptance-ledger** (`ba092d8`, other): see the CHANGELOG entry for the detailed evidence.
-- **add read-only source extraction into design contract** (`d7b9b8d`, feat(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #676 from harshsinghmp/feat/muse-design-source-extraction** (`914927a`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #677 from harshsinghmp/docs/post-design-source-extraction-ledger** (`0b742ef`, other): see the CHANGELOG entry for the detailed evidence.
-- **add prompt craft and output curation** (`2734952`, feat(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #678 from harshsinghmp/feat/muse-design-prompt-craft** (`f31a202`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #679 from harshsinghmp/docs/post-design-prompt-craft-ledger** (`749505e`, other): see the CHANGELOG entry for the detailed evidence.
-- **add logo geometry checks and preview sheets** (`8237fef`, feat(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #681 from harshsinghmp/feat/muse-design-logo-geometry** (`f89a5b0`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #682 from harshsinghmp/docs/post-design-logo-ledger** (`c6512cb`, other): see the CHANGELOG entry for the detailed evidence.
-- **add slide plans and motion timing gates** (`6a31121`, feat(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #683 from harshsinghmp/feat/muse-design-slides-motion** (`074e9a8`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #684 from harshsinghmp/docs/post-design-slides-motion-ledger** (`ffb0073`, other): see the CHANGELOG entry for the detailed evidence.
-- **add image and video generation rules** (`a282bd5`, feat(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #685 from harshsinghmp/feat/muse-design-media-rules** (`af915b7`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #686 from harshsinghmp/docs/post-design-media-ledger** (`081e39d`, other): see the CHANGELOG entry for the detailed evidence.
-- **add scroll motion rules and rendered motion checks** (`ce93ccb`, feat(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #687 from harshsinghmp/feat/muse-design-scroll-motion** (`dd8c465`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #688 from harshsinghmp/docs/post-design-scroll-motion-ledger** (`617a6e3`, other): see the CHANGELOG entry for the detailed evidence.
-- **carry media generation rules into video, UGC, and thumbnail prompts** (`557c064`, feat(content)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #689 from harshsinghmp/feat/muse-content-media-rules** (`1830190`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #690 from harshsinghmp/docs/post-content-media-ledger** (`7b57150`, other): see the CHANGELOG entry for the detailed evidence.
-- **add audit evidence, tell-scan, and kept reports** (`617bdb9`, feat(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #691 from harshsinghmp/feat/muse-design-audit-report** (`bcb6290`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #692 from harshsinghmp/docs/post-design-audit-report-ledger** (`72f9b88`, other): see the CHANGELOG entry for the detailed evidence.
-- **accept negated guardrail constraints in prompt craft** (`873254c`, fix(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #680 from harshsinghmp/fix/muse-design-prompt-negation** (`54520be`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #693 from harshsinghmp/docs/post-design-prompt-negation-ledger** (`6cc0dca`, other): see the CHANGELOG entry for the detailed evidence.
-- **add audit-backed UI cleanup workflow** (`4180efa`, feat(refactor)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #694 from harshsinghmp/feat/muse-refactor-ui-cleanup** (`43ee099`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #695 from harshsinghmp/docs/post-refactor-ui-cleanup-ledger** (`576a0be`, other): see the CHANGELOG entry for the detailed evidence.
-- **consume design contracts in frontend and implement** (`9ec0bf5`, feat(webdev)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #696 from harshsinghmp/feat/muse-webdev-design-contract** (`a031f5a`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #697 from harshsinghmp/docs/post-webdev-design-contract-ledger** (`22ec625`, other): see the CHANGELOG entry for the detailed evidence.
-- **add acceptance bundle with scroll checkpoints** (`c0c93f0`, feat(qa-launch)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #698 from harshsinghmp/feat/muse-qa-launch-acceptance-bundle** (`5ce8f75`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #699 from harshsinghmp/docs/post-qa-launch-acceptance-bundle-ledger** (`64d2457`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #700 from harshsinghmp/test/qa-launch-preservation** (`ffcf8e9`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #701 from harshsinghmp/docs/post-qa-launch-preservation-ledger** (`4dd4e34`, other): see the CHANGELOG entry for the detailed evidence.
-- **seed design contract in scaffolded projects** (`4fbb3ea`, feat(new-project)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #702 from harshsinghmp/feat/muse-new-project-design-contract-seed** (`cf8fb70`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #703 from harshsinghmp/docs/post-new-project-design-contract-ledger** (`69c5593`, other): see the CHANGELOG entry for the detailed evidence.
-- **bound prompt-craft negation scope** (`a3124d4`, fix(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #704 from harshsinghmp/fix/muse-design-prompt-negation-scope** (`a23e0ef`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #705 from harshsinghmp/docs/post-design-prompt-scope-ledger** (`68658ad`, other): see the CHANGELOG entry for the detailed evidence.
-- **contain linked stylesheets to HTML snapshot** (`b7b322b`, fix(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #706 from harshsinghmp/fix/muse-design-source-stylesheet-containment** (`03fa21d`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #707 from harshsinghmp/docs/post-design-source-containment-ledger** (`51b2023`, other): see the CHANGELOG entry for the detailed evidence.
-- **compile contract-grounded design requests** (`192eba6`, fix(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #708 from harshsinghmp/fix/muse-design-pr6-request-compiler** (`762862d`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #709 from harshsinghmp/docs/post-design-pr6-compiler-ledger** (`40ef717`, other): see the CHANGELOG entry for the detailed evidence.
-- **resolve eight change-review findings** (`123e7b7`, fix(design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #710 from harshsinghmp/fix/muse-review-8-findings** (`49464d3`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #711 from harshsinghmp/docs/post-review-8-ledger** (`bca275b`, other): see the CHANGELOG entry for the detailed evidence.
-- **sandbox logo previews** (`897e4ab`, fix(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **add SVG namespace to logo previews** (`2fb81f3`, fix(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #712 from harshsinghmp/fix/muse-design-logo-preview-sandbox** (`5f12e54`, other): see the CHANGELOG entry for the detailed evidence.
-- **correct Motion and Anime.js claims** (`464e8ee`, fix(muse-animate)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #713 from harshsinghmp/fix/muse-animate-motion-anime-claims** (`664c613`, other): see the CHANGELOG entry for the detailed evidence.
-- **repair DTCG round-trip and color parsing** (`87bd976`, fix(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #715 from harshsinghmp/fix/muse-design-dtcg-color-roundtrip** (`9158ecd`, other): see the CHANGELOG entry for the detailed evidence.
-- **unify duration and reduced-motion rules** (`aa2fdeb`, fix(muse-animate)): see the CHANGELOG entry for the detailed evidence.
-- **align duration tiers and address motion review findings** (`4921c90`, fix(muse-animate)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #714 from harshsinghmp/fix/muse-animate-unify-duration-reduced-motion** (`39a284e`, other): see the CHANGELOG entry for the detailed evidence.
-- **harden canvas sandbox CSP and audit checks** (`1ed1609`, fix(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **fail closed on ambiguous canvas HTML and tighten CSP audit** (`4526fa2`, fix(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **close canvas tokenizer and CSP parser gaps** (`6292c07`, fix(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **validate foreign namespaces and decode CSP entities safely** (`5186711`, fix(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **fail closed on noscript rawtext and foreign end tags** (`bc2c5b4`, fix(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #716 from harshsinghmp/fix/muse-design-canvas-sandbox-audit** (`48862e7`, other): see the CHANGELOG entry for the detailed evidence.
-- **repair GSAP, CSS and diagram examples** (`0fd1ed6`, fix(muse-animate)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #717 from harshsinghmp/fix/muse-animate-gsap-css-diagrams** (`5644cd4`, other): see the CHANGELOG entry for the detailed evidence.
-- **fix 3D and native/delight accessibility examples** (`7d462fa`, fix(muse-animate)): see the CHANGELOG entry for the detailed evidence.
-- **address 3D and native reduced-motion review findings** (`cf34061`, fix(muse-animate)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #718 from harshsinghmp/fix/muse-animate-3d-native-delight** (`a42023b`, other): see the CHANGELOG entry for the detailed evidence.
-- **repair routing and cross-skill names** (`2b277cd`, fix(muse-animate)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #719 from harshsinghmp/fix/muse-animate-routing-cross-skill-names** (`9198128`, other): see the CHANGELOG entry for the detailed evidence.
-- **align CSS workflow, contrast and type rules** (`01c0893`, fix(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #720 from harshsinghmp/fix/muse-design-css-workflow-contrast-type** (`7c03a00`, other): see the CHANGELOG entry for the detailed evidence.
-- **guard prompt-craft contract text** (`8024d10`, fix(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #721 from harshsinghmp/fix/muse-design-prompt-craft-guard** (`1162d46`, other): see the CHANGELOG entry for the detailed evidence.
-- **align viewport labels and contract receipts** (`68d151e`, fix(validators)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #722 from harshsinghmp/fix/validators-viewport-labels-contract-receipts** (`3f2fa5c`, other): see the CHANGELOG entry for the detailed evidence.
-- **soften ungrounded branding benchmark** (`425b440`, fix(muse-design)): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #723 from harshsinghmp/fix/muse-design-branding-benchmark** (`7f1c55c`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #725 from harshsinghmp/docs/stage5-docs-ledger** (`c3d4b40`, other): see the CHANGELOG entry for the detailed evidence.
-- **Merge pull request #726 from harshsinghmp/docs/post-stage5-merge-ledger** (`da2ce3e`, other): see the CHANGELOG entry for the detailed evidence.
+### 🎨 Contract-first design workflow (`muse-design` 2.12.0)
+- **Persistent design contract and validator:** versioned design-system contract with typed tokens, contrast pairs and named-token component bindings, plus `validate`, `diff` and Tailwind/DTCG `export` commands by @openbotgit[bot] in #672.
+- **Source extraction and 2027 web standards:** extracts tokens, overrides, contrast pairs and gaps from local CSS, HTML snapshots, DTCG JSON and CSS-variable captures; adds the 2027 viewport, QA, WCAG 2.2 AA, Core Web Vitals and critic rules by @harshsinghmp in #676 and @openbotgit[bot] in #669.
+- **Authority, decision and revision rules:** adds design-system authority and precedence, `replace`/`branch` revision semantics, and the decision brief/adoption workflow by @harshsinghmp in #670 and @openbotgit[bot] in #668.
+- **Contract-grounded prompt compiler:** compiles required design-system blocks, structure and targeted edits from a validated contract, rejecting missing contracts, directionless slop removal and wordmark mutation by @harshsinghmp in #708.
+
+### 🔗 Downstream contract chain
+- **Webdev, refactor and QA receipts:** adds `muse-webdev` 2.1.0 contract usage, `muse-refactor` 2.1.0 audit-backed UI cleanup, and `muse-qa-launch` 2.1.0 Ship/Block acceptance bundles with nine scroll checkpoints plus preservation tests by @harshsinghmp in #694, #696, #698, #700.
+- **New-project seed and content media rules:** scaffolds projects with a personalized `.agents/brand/design-contract.json` (`muse-new-project` 3.1.0) and carries media-generation rules into video, UGC and thumbnail prompts (`muse-content` 2.1.0) by @harshsinghmp in #689, #702.
+
+### 🛠️ Design craft, safety and animation
+- **Prompt craft, logos, slides, media, motion and audits:** adds prompt building/review, SVG logo geometry and preview sheets, deck plans and motion storyboards, image/video generation rules, scroll-motion reports, and audit report/tell-scan tooling by @harshsinghmp in #678, #681, #683, #685, #687, #691.
+- **Stage 5 design and animation hardening:** fixes 26 findings and four hard requirements across `muse-design` 2.12.0 and `muse-animate` 2.1.0, covering logo preview sandboxing, canvas CSP audit, DTCG/OKLCH round-trips, Motion/Anime.js accuracy, reduced-motion and duration rules, accessibility and canonical routing by @harshsinghmp in #712, #713, #714, #715, #716, #717, #718, #719, #720, #721, #722, #723; docs, version metadata and ledger consolidated by @openbotgit[bot] in #725 and @harshsinghmp in #726.
+
+---
+
+## 🛠️ What's Changed
+
+### ✨ Features
+- **Design contract, source extraction and request compiler** (`muse-design`): persistent contract, offline validator, read-only extraction, 2027 web standards, decision/adoption, authority/precedence, acceptance fixes, prompt craft/compile, logo geometry, slide/motion timing, media briefs, scroll-motion reports and audit/tell-scan by @openbotgit[bot] in #668, #669, #672 and @harshsinghmp in #670, #674, #676, #678, #681, #683, #685, #687, #691, #708.
+- **Downstream contract consumers:** `muse-webdev` contract usage, `muse-refactor` UI cleanup, `muse-qa-launch` acceptance bundle and preservation tests, `muse-new-project` design-contract seed, and `muse-content` media rules by @harshsinghmp in #689, #694, #696, #698, #700, #702.
+
+### 🐛 Fixes
+- **Prompt-craft safety:** accepts negated guardrail constraints, bounds negation to the current clause, and rejects comma/`but`/`then` bypasses while keeping honest drafts passing by @harshsinghmp in #680, #704.
+- **Snapshot containment and review fixes:** blocks linked stylesheet escapes from HTML snapshots and resolves eight review findings across design, webdev and refactor tooling by @harshsinghmp in #706, #710.
+- **Stage 5 accuracy and safety:** sandboxes logo previews, hardens the canvas CSP/markup audit, repairs DTCG/OKLCH round-trips, aligns CSS/contrast/type rules, corrects Motion/Anime.js/GSAP/CSS/diagram examples, 3D and native accessibility, cross-skill routing names and branding benchmark wording by @harshsinghmp in #712, #713, #714, #715, #716, #717, #718, #719, #720, #721, #722, #723.
+
+### 📚 Documentation
+- **Stage 5 docs and ledger:** consolidated `[Unreleased]` changelog and `llms.txt` for PRs #712-#723, recorded `HARD-05` and `POL-03` deferrals, marked parked draft PR #724 as excluded, advanced skill versions and checkpointed the docs ledger by @openbotgit[bot] in #725 and @harshsinghmp in #726.
+
+### 🏗️ Infrastructure
+- **Post-release ledgers and back-merge:** back-merged v10.4.2 into `dev` and advanced docs-ledger checkpoints after each merged change by @harshsinghmp in #665, #666, #671, #673, #675, #677, #679, #682, #684, #686, #688, #690, #692, #693, #695, #697, #699, #701, #703, #705, #707, #709, #711.
+
+---
 
 ## 📊 Verification
 
 | Metric | v10.4.2 | v10.5.0 |
 |:---|:---|:---|
-| Automated Tests | <n> | **<n>** |
-| Test Files | <n> | **<n>** |
+| Automated Tests | 1,082 | **1,288** |
+| Test Files | 95 | **101** |
+| Slash Commands per Harness | 471 | **471** |
 | Test Failures | 0 | **0** |
 | Secret Leaks | 0 | **0** |
 

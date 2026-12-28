@@ -1814,8 +1814,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/invariants.md"],
-          "evidence": "phrase \"merge sync\" found in .agents/context/invariants.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"merge sync\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -2158,8 +2158,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"entry point\" found in .agents/context/current.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"entry point\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -4019,8 +4019,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/decisions.md"],
-          "evidence": "phrase \"secret scan\" found in .agents/context/decisions.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"secret scan\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -4054,8 +4054,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/invariants.md"],
-          "evidence": "phrase \"sync gate\" found in .agents/context/invariants.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"sync gate\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -13170,8 +13170,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"post merge\" found in .agents/context/current.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"post merge\" found in AGENTS.md"
         }
       },
       "shipped": true,
