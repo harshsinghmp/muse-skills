@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [10.5.0] - 2026-12-28
+
 ### Added
 
 - **Design-contract seed for new projects** (`skills/core-engine/muse-new-project/scripts/new-project.ts`, `skills/core-engine/muse-new-project/SKILL.md`, `skills/core-engine/muse-new-project/README.md`, `tests/new-project-design-contract.test.ts`): projects created by the project engine now receive `.agents/brand/design-contract.json` seeded from `muse-design/templates/design-contract.json` with project name and date personalized (starter tokens, contrast pairs, and components preserved), skipped on `--dry-run`, preserved across re-runs unless `--force`, and validated by `muse-design/scripts/design-contract.ts validate`; upstream brand templates stay untouched; bumped `muse-new-project` to 3.1.0.
@@ -42,6 +44,8 @@ All notable changes to this project are documented in this file.
 
 - **Decision-aware design modes and canvas baselines** (`skills/agency-delivery/muse-design/references/{ui,ux,branding,prototype,slides,evidence-protocol,canvas,scope}.md`, `skills/agency-delivery/muse-design/SKILL.md`, `skills/agency-delivery/muse-design/README.md`, `skills/agency-delivery/muse-design/scripts/canvas-relay.ts`, `skills/agency-delivery/muse-design/templates/saas.md`): wired decision and adoption guidance into `ui`, `ux`, `branding`, `prototype`, and `slides`, added approval/adoption receipt bullets to the evidence protocol, and aligned canvas preview baselines to 390px mobile and 1280px desktop (optional 1024px tablet).
 - **2027 web modernization for `muse-design`** (`skills/agency-delivery/muse-design/references/{web-standards-2027,design-critic-2027,ui,ux,wireframe,audit,scope,dashboard,canvas,uikit,prototype,ux-writing,3d,brand-immersion,graphics,logo,slides,socials,story}.md`, `skills/agency-delivery/muse-design/templates/`, `skills/agency-delivery/muse-design/scripts/`, `tests/design-upgrade.test.ts`): recorded the merged 2.2.0 change adding the 2027 viewport and QA matrix, modern CSS and responsive media rules, WCAG 2.2 AA, p75 Core Web Vitals targets, the strict weighted critic with auto-rejection, six-field findings and evidence labels, and supporting templates and token-fence checks.
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.4.2...v10.5.0
 
 ## [10.4.2] - 2026-12-25
 

@@ -879,13 +879,14 @@ describe("muse-design and shared canonical routing names (Stage 5 docs)", () => 
     }
   });
 
-  test("Stage 5 skill version metadata advances only the two approved skills and keeps the package release tag", () => {
+  test("Stage 5 skill version metadata advances only the two approved skills and keeps package and ledger release stamps aligned", () => {
     expect(read("skills/agency-delivery/muse-design/SKILL.md")).toContain("version: 2.12.0");
     expect(read("skills/design-interface/muse-animate/SKILL.md")).toContain("version: 2.1.0");
     expect(read("skills/agency-delivery/muse-design/SKILL.md")).not.toContain("version: 2.11.0");
     expect(read("skills/design-interface/muse-animate/SKILL.md")).not.toContain("version: 2.0.0");
-    expect(read("package.json")).toContain('"version": "10.4.2"');
-    expect(JSON.parse(read(".docs-ledger.json")).watermark.releaseTag).toBe("v10.4.2");
+    const pkg = JSON.parse(read("package.json")) as { version: string };
+    expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(JSON.parse(read(".docs-ledger.json")).watermark.releaseTag).toBe(`v${pkg.version}`);
   });
 });
 
