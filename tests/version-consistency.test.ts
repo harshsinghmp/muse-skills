@@ -22,6 +22,13 @@ describe("release version consistency", () => {
     expect(installer).toContain('MUSE_SKILLS_REF="${MUSE_SKILLS_REF:-${LATEST_REF:-$PINNED_REF}}"');
   });
 
+  test("the README What's New section leads with the current version", () => {
+    const readme = read("README.md");
+    const section = readme.match(/^## 🆕 What's New\n([\s\S]*?)\n---/m)?.[1] ?? "";
+    const firstBullet = section.split("\n").find((line) => line.startsWith("- **")) ?? "";
+    expect(firstBullet).toContain(`(v${version})`);
+  });
+
   test("the current version has a curated release-notes section", () => {
     const notes = read("RELEASE_NOTES.md");
     const escaped = version.replace(/\./g, "\\.");
