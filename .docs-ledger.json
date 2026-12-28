@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-28T21:08:46.954Z",
-  "head": "c3d4b40dd9d50d41f35f37ae11843e3abadbff16",
+  "updatedAt": "2026-12-28T22:22:46.922Z",
+  "head": "da2ce3e9ff1f59558ccdb178c8680157644b8d10",
   "watermark": {
     "point": 472,
     "commit": "c3d4b40dd9d50d41f35f37ae11843e3abadbff16",
     "date": "2026-12-28T21:08:23.494Z",
-    "releaseTag": "v10.4.2"
+    "releaseTag": "v10.5.0"
   },
   "agentWatermark": {
     "point": 472,
@@ -17507,8 +17507,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-25T08:35:27.291Z"
     },
     {
@@ -17542,8 +17542,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-25T08:35:27.291Z"
     },
     {
@@ -17577,8 +17577,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T09:56:03.992Z"
     },
     {
@@ -17632,8 +17632,8 @@
           "evidence": "phrase \"decision adoption\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T09:56:03.993Z"
     },
     {
@@ -17682,8 +17682,8 @@
           "evidence": "phrase \"decision adoption\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T09:56:03.993Z"
     },
     {
@@ -17717,8 +17717,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T09:56:03.993Z"
     },
     {
@@ -17795,8 +17795,8 @@
           "evidence": "phrase \"muse design\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T09:56:03.993Z"
     },
     {
@@ -17830,8 +17830,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T09:56:03.993Z"
     },
     {
@@ -17878,8 +17878,8 @@
           "evidence": "phrase \"design authority\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T09:56:03.993Z"
     },
     {
@@ -17913,8 +17913,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T09:56:03.993Z"
     },
     {
@@ -17948,8 +17948,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T10:15:06.734Z"
     },
     {
@@ -17997,8 +17997,8 @@
           "evidence": "phrase \"persistent design\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T10:15:06.734Z"
     },
     {
@@ -18032,8 +18032,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T10:15:06.734Z"
     },
     {
@@ -18067,8 +18067,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T12:15:43.474Z"
     },
     {
@@ -18135,8 +18135,8 @@
           "evidence": "phrase \"acceptance gaps\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T12:15:43.475Z"
     },
     {
@@ -18170,8 +18170,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T12:15:43.475Z"
     },
     {
@@ -18205,8 +18205,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T13:05:57.383Z"
     },
     {
@@ -18254,8 +18254,8 @@
           "evidence": "phrase \"read only\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T13:05:57.384Z"
     },
     {
@@ -18289,8 +18289,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T13:05:57.384Z"
     },
     {
@@ -18324,8 +18324,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T13:29:58.756Z"
     },
     {
@@ -18377,8 +18377,8 @@
           "evidence": "phrase \"prompt craft\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T13:29:58.756Z"
     },
     {
@@ -18412,8 +18412,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T13:29:58.756Z"
     },
     {
@@ -18447,8 +18447,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T13:44:40.282Z"
     },
     {
@@ -18494,8 +18494,8 @@
           "evidence": "phrase \"logo geometry\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T13:44:40.283Z"
     },
     {
@@ -18529,8 +18529,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T13:44:40.283Z"
     },
     {
@@ -18564,8 +18564,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:04:49.043Z"
     },
     {
@@ -18613,8 +18613,8 @@
           "evidence": "phrase \"slide plans\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:04:49.043Z"
     },
     {
@@ -18648,8 +18648,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:04:49.043Z"
     },
     {
@@ -18683,8 +18683,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:16:57.162Z"
     },
     {
@@ -18730,8 +18730,8 @@
           "evidence": "phrase \"video generation\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:16:57.162Z"
     },
     {
@@ -18765,8 +18765,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:16:57.162Z"
     },
     {
@@ -18800,8 +18800,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:26:35.529Z"
     },
     {
@@ -18848,8 +18848,8 @@
           "evidence": "phrase \"scroll motion\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:26:35.530Z"
     },
     {
@@ -18883,8 +18883,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:26:35.530Z"
     },
     {
@@ -18918,8 +18918,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:35:21.533Z"
     },
     {
@@ -18968,8 +18968,8 @@
           "evidence": "phrase \"carry media\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:35:21.534Z"
     },
     {
@@ -19003,8 +19003,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:35:21.534Z"
     },
     {
@@ -19038,8 +19038,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:47:53.013Z"
     },
     {
@@ -19088,8 +19088,8 @@
           "evidence": "phrase \"audit evidence\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:47:53.014Z"
     },
     {
@@ -19123,8 +19123,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:47:53.014Z"
     },
     {
@@ -19158,8 +19158,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:56:35.648Z"
     },
     {
@@ -19193,8 +19193,8 @@
           "evidence": "phrase \"negated guardrail\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:56:35.648Z"
     },
     {
@@ -19228,8 +19228,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T14:56:35.648Z"
     },
     {
@@ -19263,8 +19263,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:05:28.217Z"
     },
     {
@@ -19309,8 +19309,8 @@
           "evidence": "phrase \"audit backed\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:05:28.218Z"
     },
     {
@@ -19344,8 +19344,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:05:28.218Z"
     },
     {
@@ -19379,8 +19379,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:14:16.086Z"
     },
     {
@@ -19428,8 +19428,8 @@
           "evidence": "phrase \"consume design\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:14:16.087Z"
     },
     {
@@ -19463,8 +19463,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:14:16.087Z"
     },
     {
@@ -19498,8 +19498,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:22:52.054Z"
     },
     {
@@ -19546,8 +19546,8 @@
           "evidence": "phrase \"acceptance bundle\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:22:52.055Z"
     },
     {
@@ -19581,8 +19581,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:22:52.055Z"
     },
     {
@@ -19616,8 +19616,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:31:58.355Z"
     },
     {
@@ -19651,8 +19651,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:31:58.355Z"
     },
     {
@@ -19686,8 +19686,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:41:27.193Z"
     },
     {
@@ -19729,8 +19729,8 @@
           "evidence": "phrase \"design contract\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:41:27.194Z"
     },
     {
@@ -19764,8 +19764,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:41:27.194Z"
     },
     {
@@ -19799,8 +19799,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:53:30.585Z"
     },
     {
@@ -19834,8 +19834,8 @@
           "evidence": "phrase \"prompt craft\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:53:30.586Z"
     },
     {
@@ -19869,8 +19869,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T15:53:30.586Z"
     },
     {
@@ -19904,8 +19904,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T16:03:03.977Z"
     },
     {
@@ -19939,8 +19939,8 @@
           "evidence": "phrase \"linked stylesheets\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T16:03:03.978Z"
     },
     {
@@ -19974,8 +19974,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T16:03:03.978Z"
     },
     {
@@ -20009,8 +20009,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T16:33:44.481Z"
     },
     {
@@ -20057,8 +20057,8 @@
           "evidence": "phrase \"contract grounded\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T16:33:44.482Z"
     },
     {
@@ -20092,8 +20092,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T16:33:44.482Z"
     },
     {
@@ -20127,8 +20127,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T18:20:07.634Z"
     },
     {
@@ -20176,8 +20176,8 @@
           "evidence": "phrase \"review findings\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T18:20:07.635Z"
     },
     {
@@ -20211,8 +20211,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-26T18:20:07.635Z"
     },
     {
@@ -20246,8 +20246,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.278Z"
     },
     {
@@ -20299,8 +20299,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.278Z"
     },
     {
@@ -20352,8 +20352,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.278Z"
     },
     {
@@ -20387,8 +20387,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.278Z"
     },
     {
@@ -20448,8 +20448,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.278Z"
     },
     {
@@ -20483,8 +20483,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.278Z"
     },
     {
@@ -20548,8 +20548,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.278Z"
     },
     {
@@ -20583,8 +20583,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.278Z"
     },
     {
@@ -20637,8 +20637,8 @@
           "evidence": "phrase \"reduced motion\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.278Z"
     },
     {
@@ -20705,8 +20705,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.278Z"
     },
     {
@@ -20740,8 +20740,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.278Z"
     },
     {
@@ -20783,8 +20783,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.278Z"
     },
     {
@@ -20825,8 +20825,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -20867,8 +20867,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -20909,8 +20909,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -20947,8 +20947,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -20982,8 +20982,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -21048,8 +21048,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -21083,8 +21083,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -21143,8 +21143,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -21184,8 +21184,8 @@
           "evidence": "phrase \"reduced motion\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -21219,8 +21219,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -21259,8 +21259,8 @@
           "evidence": "phrase \"cross skill\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -21294,8 +21294,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -21351,8 +21351,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -21386,8 +21386,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -21421,8 +21421,8 @@
           "evidence": "phrase \"prompt craft\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -21456,8 +21456,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -21528,8 +21528,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -21563,8 +21563,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -21601,8 +21601,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -21636,8 +21636,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T17:03:44.279Z"
     },
     {
@@ -21671,9 +21671,44 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.5.0",
       "createdAt": "2026-12-28T21:08:09.910Z"
+    },
+    {
+      "id": "DP-0473",
+      "point": 473,
+      "commit": "da2ce3e9ff1f59558ccdb178c8680157644b8d10",
+      "shortCommit": "da2ce3e",
+      "date": "2026-12-28",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #726 from harshsinghmp/docs/post-stage5-merge-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T22:22:40.234Z"
     }
   ]
 }
