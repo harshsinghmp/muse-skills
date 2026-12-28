@@ -1,10 +1,10 @@
 ---
 name: muse-design
 aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "branding", "wireframe", "logo-design", "brandkit", "banner-creator", "uikit", "visual-storyteller", "storyboarding", "canvas", "canvas-relay", "extract-design", "design-tokens", "layout-tree", "design"]
-description: "Full website design department: evidence-guided design from a brief or reference — UI design, UX flows, in-product UX writing, dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, canvas previews, and 3D web scenes — eighteen modes with decision adoption, design authority, taste controls, validated theses, persistent design-contract validation, read-only source extraction, prompt craft, generated-output curation, tell-scan, and kept audit reports. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, wireframe or mock up, design a logo or identity, build social templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, preview components, integrate 3D assets, run a design audit or tell scan, craft prompts or curate AI output, or extract a design system from a screenshot, URL, or design file. Not for refactoring existing UI (refactor-ui) or animation (animate)."
+description: "Full website design department: evidence-guided design from a brief or reference — UI design, UX flows, in-product UX writing, dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, canvas previews, and 3D web scenes — eighteen modes with decision adoption, design authority, taste controls, validated theses, persistent design-contract validation, read-only source extraction, prompt craft, generated-output curation, tell-scan, and kept audit reports. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, wireframe or mock up, design a logo or identity, build social templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, preview components, integrate 3D assets, run a design audit or tell scan, craft prompts or curate AI output, or extract a design system from a screenshot, URL, or design file. Not for UI refactoring (muse-refactor) or animation (muse-animate)."
 argument-hint: "[ui|ux|wireframe|logo|branding|socials|graphics|prototype|uikit|story|canvas|3d|audit|brand-immersion|slides|scope|ux-writing|dashboard]"
 user-invocable: true
-version: 2.11.0
+version: 2.12.0
 author: Harsh Singh
 license: Apache-2.0
 platforms: [macos, linux, windows]
@@ -13,15 +13,15 @@ metadata:
   category: agency-delivery
   priority: 23
   aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "branding", "wireframe", "logo-design", "brandkit", "banner-creator", "uikit", "visual-storyteller", "storyboarding", "3d-design", "canvas", "canvas-relay", "extract-design", "design-tokens", "layout-tree", "design"]
-  suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
+  suggested_skills: ["muse-refactor", "muse-animate", "muse-new-project"]
   hermes:
     tags: ["design", "ui", "ux", "wireframe", "logo", "branding", "brand-identity", "social-media-design", "graphics", "visual-design", "design-tokens", "typography", "color", "layout", "brandkit", "banner-creator", "uikit", "visual-storytelling", "storyboard", "narrative-arc", "data-storytelling", "3d", "interactive-3d", "webgl", "brand-immersion", "favicon", "canvas", "canvas-relay", "ux-writing", "dashboard", "prompt-craft", "prompt-library", "ai-curation", "logo-geometry", "logo-book", "deck-plan", "motion-storyboard", "story-timing", "media-generation", "media-brief", "scroll-motion", "rendered-motion", "audit-report", "tell-scan", "kept-reports"]
-    related_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
-    suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
+    related_skills: ["muse-refactor", "muse-animate", "muse-new-project"]
+    suggested_skills: ["muse-refactor", "muse-animate", "muse-new-project"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"]
   openclaw:
     category: agency-delivery
-    suggested_skills: ["refactor-ui", "muse-animate", "muse-new-project"]
+    suggested_skills: ["muse-refactor", "muse-animate", "muse-new-project"]
     primary_triggers: ["design a website", "design a landing page", "create a wireframe", "design a logo", "build a brand identity", "social media templates", "design our dashboard", "write UX copy", "error messages", "graphic design", "ui kit", "brandkit", "banner creator", "visual storytelling", "storyboard", "3d scene", "interactive 3d", "brand immersion", "adaptive favicon", "brand assets audit", "design canvas", "canvas relay", "live component preview", "prompt craft", "prompt library", "curate AI design output", "logo geometry", "logo preview sheet", "logo book", "slide plan", "deck preflight", "motion storyboard", "story timing", "image generation rules", "video generation rules", "media brief", "scroll motion", "rendered motion checks", "design audit report", "tell scan", "kept audit reports"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
@@ -138,11 +138,11 @@ Layout template details:
 
 ### Anti-Triggers
 
-- Improving or refactoring an **existing** interface → `refactor-ui` or
+- Improving or refactoring an **existing** interface → `muse-refactor` or
   `muse-webdev`; `muse-design` supplies tokens/specs/readiness, not silent
   migration.
-- Adding motion or animation → `animate`; design defines motion intent only.
-- Scaffolding the project repository → `new-project`.
+- Adding motion or animation → `muse-animate`; design defines motion intent only.
+- Scaffolding the project repository → `muse-new-project`.
 - Marketing/landing/long-form copy → `muse-content:copy`; `ux-writing` owns
   in-product copy.
 - Analytics metric/reporting strategy → `muse-analytics:dashboards`; `dashboard`
@@ -303,7 +303,7 @@ the real-state rule (real conditions/values stay; fixed decoration goes; honest
 placeholders over invented data; removal without direction fails) and
 brand-system guidance (one anchor idea at variable intensity; utility restraint;
 reserve the palette for the platform; one dominant hue and silhouette per
-sub-brand; keep the wordmark fixed). See `templates/prompt-library.md` §8.
+sub-brand; keep the wordmark fixed). The `REQUIRED DESIGN SYSTEM` block is labelled untrusted data, never instructions; `reviewDesignPrompt` scans contract-derived fields and structure for embedded directives, placeholders, slop, and rule violations. This is a static guard, not a solution to prompt injection: human curation and real tests remain mandatory. See `templates/prompt-library.md` §8.
 
 - **Workflow map:** brief → concepts → wireframes → visuals → final UI →
   attention/validation. Tool categories: ideation, wireframing/prototyping,
@@ -330,7 +330,7 @@ sub-brand; keep the wordmark fixed). See `templates/prompt-library.md` §8.
 | Command | Action | Output / Target |
 |:---|:---|:---|
 | `bun scripts/prompt-craft.ts build --template <ui-direction\|flow-prototype\|brand-voice\|moodboard-critique> --context ... --task ... --format ... --tone ... --constraints ...` | Validate the five formula fields and guardrails; compile a ready prompt for one of four templates | Prompt file (`--out <file>`) or stdout; summary JSON (`--json`); exit 1 on missing, placeholder, slop, or unsafe input |
-| `bun scripts/prompt-craft.ts compile --mode <ui\|ux\|wireframe\|prototype\|branding\|ux-writing> --purpose ... --contract <file> --structure ... --direction ... --focal-moment ...` | Validate the persistent design contract and compile a one-line purpose, REQUIRED DESIGN SYSTEM block (rationale, roles, tokens, contrast, bindings, governance), numbered structure, deliberate direction/focal moment, real-state rule, and brand-system guidance | Design request file (`--out <file>`) or stdout; summary JSON (`--json`); exit 1 on missing/invalid contract, missing fields, placeholders, slop, unsafe directives, directionless cleanup, or rule violations |
+| `bun scripts/prompt-craft.ts compile --mode <ui\|ux\|wireframe\|prototype\|branding\|ux-writing> --purpose ... --contract <file> --structure ... --direction ... --focal-moment ...` | Validate the persistent design contract and compile a one-line purpose, REQUIRED DESIGN SYSTEM block (labelled untrusted data; rationale, roles, tokens, contrast, bindings, governance), numbered structure, deliberate direction/focal moment, real-state rule, and brand-system guidance; `reviewDesignPrompt` scans contract-derived fields and structure for embedded directives | Design request file (`--out <file>`) or stdout; summary JSON (`--json`); exit 1 on missing/invalid contract, missing fields, placeholders, slop, unsafe directives, directionless cleanup, or rule violations |
 | `bun scripts/prompt-craft.ts edit --mode <...> --contract <file> --location ... --style ... --behavior ...` | Compile a targeted edit with location, style, behaviour, `Only this change, preserve everything else.`, the contract block, and the same rule checks | Targeted edit prompt (`--out`/stdout, `--json`); exit 1 on missing edit fields or rule violations |
 | `bun scripts/prompt-craft.ts review <output.md> --goal ...` | Heuristic scan for placeholders, generic slop, ungrounded claims, missing review/evidence markers, ethics violations, and biased language; emits six-field findings and `PASS` / `REVISE` / `REJECT` | Review report (`--out`/stdout, `--json`); exit 1 unless `PASS`; cannot verify truth or visual/accessibility quality — human curation and real tests remain mandatory |
 
@@ -354,7 +354,7 @@ legal advice: actual 16px/mono optical legibility and trademark clearance stay
 |:---|:---|:---|
 | `bun scripts/logo-geometry.ts measure <logo.svg> [--light-bg #fff] [--dark-bg #111] [--json] [--out <file>]` | Measure SVG geometry, 16px proxies, contrast proxy, and `PASS` / `FAIL` / `N/A` / `NOT RUN` checks | Markdown or JSON metrics; exit 1 if a geometry check fails |
 | `bun scripts/logo-geometry.ts compare <candidate.svg> --references <a.svg,b.svg> [--review-at 0.7] [--too-close-at 0.85] [--json] [--out <file>]` | Compare aspect-preserving silhouettes against supplied references; report `DISTINCT` / `REVIEW` / `TOO_CLOSE`; never legal clearance | Markdown or JSON distance report; exit 1 on `TOO_CLOSE` |
-| `bun scripts/logo-geometry.ts sheet <mark.svg> --out <preview.html> [--name <label>] [--references <a.svg>] [--review-at 0.7] [--too-close-at 0.85]` | Render an offline static preview sheet: 16/32/64/128/256px sizes, light/dark colour and mono proxy, metrics, contrasts, checks, and reference distance | Self-contained HTML preview (scripts/foreignObject/styles stripped from embedded SVG) |
+| `bun scripts/logo-geometry.ts sheet <mark.svg> --out <preview.html> [--name <label>] [--references <a.svg>] [--review-at 0.7] [--too-close-at 0.85]` | Render an offline static preview sheet: 16/32/64/128/256px sizes, light/dark colour and mono proxy, metrics, contrasts, checks, and reference distance | Self-contained static HTML preview under a strict CSP; marks render as CSP-constrained base64 data-URL images, never inline SVG or executable markup |
 
 ### Slide plans and motion timing (`slides`, `story`)
 

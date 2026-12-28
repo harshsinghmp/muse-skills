@@ -43,7 +43,7 @@ QA the release candidate and give me a Block-or-Ship verdict.
 bun skills/agency-delivery/muse-qa-launch/scripts/acceptance-bundle.ts check bundle.json [--json] [--strict] [--out <file>]
 ```
 
-- Checks design-audit, contract-usage, responsive views (1440/390/320 + 768/1280/1920), nine scroll checkpoints (top/middle/bottom × 1440/390/320) plus five scroll behavior checks, rendered-motion, tell-scan, CWV p75 budgets, and six-field findings.
+- Checks design-audit, contract-usage, responsive views (1440/390/320 + 768/1280/1920, prefixed viewport labels such as `desktop-1440` accepted), nine scroll checkpoints (top/middle/bottom × 1440/390/320) plus five scroll behavior checks, rendered-motion, tell-scan, CWV p75 budgets, and six-field findings.
 - Verdict is `Ship` only when every check is `PASS` or justified `N/A`; any `FAIL` or `NOT RUN` yields `Block` with the narrowest unblock condition. Walkthrough and JSON template: `templates/acceptance-bundle.md`.
 
 **Local models**: `scripts/eval-provider.ts` runs the evals judges against Ollama or vLLM through the OpenAI-compatible API, with deterministic seeds and token telemetry — no cloud credential or external network required.

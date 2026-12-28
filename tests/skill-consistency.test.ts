@@ -124,6 +124,7 @@ describe("muse-animate documentation accuracy (Stage 5)", () => {
       expect({ name, acceleratedBoth }).toEqual({ name, acceleratedBoth: true });
     }
     expect(combined).toMatch(/independent transforms are a Motion advantage over WAAPI\/CSS/i);
+    expect(combined).not.toMatch(/always[^.\n]*60\s?fps/i);
   });
 
   test("Motion mini import and spring examples use one verified API", () => {
@@ -497,10 +498,12 @@ describe("muse-animate 3D and native/delight accessibility accuracy (Stage 5)", 
     expect(delight).toMatch(/plain default/i);
     expect(delight).not.toMatch(/runs away|runaway/i);
     expect(delight).toMatch(/in-place bounded decoration/i);
-    expect(delight).toMatch(/WCAG 2\.2\.2/);
-    expect(delight).toMatch(/2\.5\.3/);
-    expect(delight).toMatch(/2\.5\.8/);
+    expect(delight).toContain("WCAG 2.3.3 Animation from Interactions at AAA for interaction-triggered motion");
+    expect(delight).toMatch(/2\.2\.2 for auto-moving content over 5s/);
+    expect(delight).toMatch(/2\.5\.8[^)]*only where target size is affected/);
+    expect(delight).toMatch(/2\.5\.3 (?:is )?Label in Name/);
     expect(delight).toMatch(/moving[- ]target/i);
+    expect(delight).not.toContain("WCAG 2.2.2, 2.5.3, 2.5.8");
 
     // Broken inline code span in mobile.md is fixed and balanced.
     const webAnalog = mobile.split("\n").find((line) => line.includes("Web analog:")) ?? "";
@@ -695,17 +698,42 @@ describe("muse-design uikit and canvas CSS workflow, contrast and type rules (St
       }).toEqual({ name, aaUi: true });
       expect({
         name,
-        scopedAaa: /AAA[^.;]*7(?:\.0)?:1[^.;]*body text (?:only )?where (?:the project or scope requires AAA)/i.test(
-          text,
-        ),
+        scopedAaa:
+          /AAA[^;]*7(?:\.0)?:1[^;]*(?:only to body text where|body text only where) (?:the project or scope requires AAA)/i.test(
+            text,
+          ),
       }).toEqual({ name, scopedAaa: true });
     }
     expect(uikit).toMatch(
-      /`default` → resting state with discernible text at WCAG 2\.2 AA \(≥4\.5:1 normal text; ≥3:1 large text\); AAA \(≥7:1\) only for body text where the project or scope requires AAA\./,
+      /`default` → resting state with discernible text at WCAG 2\.2 AA \(≥4\.5:1 normal text; ≥3:1 large text\); AAA \(≥7:1 normal, ≥4\.5:1 large\) only for body text where the project or scope requires AAA\./,
     );
+    for (const [name, text] of [
+      ["uikit", flattenedUikit],
+      ["canvas", flattenedCanvas],
+    ] as const) {
+      expect({ name, aaaLargeText: /AAA 7(?:\.0)?:1 normal \/ 4\.5:1 large text/i.test(text) }).toEqual({
+        name,
+        aaaLargeText: true,
+      });
+    }
     expect(flattenedUikit).toContain("never require it for all text or interactive tokens");
     expect(canvas).not.toContain("for all text and interactive accent tokens");
     expect(canvas).not.toContain("WCAG 2.2 AA / AAA Mathematical Contrast Gate");
+  });
+
+  test("uikit and canvas require theme colour tokens mapped to CSS variables for optional Tailwind utilities", () => {
+    for (const [name, text] of [
+      ["uikit", flatten(uikit)],
+      ["canvas", flatten(canvas)],
+    ] as const) {
+      expect({
+        name,
+        tokenMapping:
+          /Optional Tailwind utilities require matching theme colour tokens mapped to CSS variables; semantic CSS stays primary\./.test(
+            text,
+          ),
+      }).toEqual({ name, tokenMapping: true });
+    }
   });
 
   test("canvas reopens static px type only for documented exceptions and both refs stay within budget", () => {
@@ -715,6 +743,149 @@ describe("muse-design uikit and canvas CSS workflow, contrast and type rules (St
     expect(canvas).toMatch(/documented exceptions below/);
     expect(canvas.split("\n").length).toBeLessThanOrEqual(150);
     expect(uikit.split("\n").length).toBeLessThanOrEqual(150);
+  });
+
+  test("canvas documents strict static audit scope and CSP-constrained base64 logo previews", () => {
+    const skill = read(`${designRoot}/SKILL.md`);
+    const readme = read(`${designRoot}/README.md`);
+    expect(canvas).toContain("static CSP, markup, and credential checks only");
+    expect(canvas).toContain("not runtime or browser certification");
+    expect(canvas).toContain("real browser rendering, script execution, and device QA remain `NOT RUN`");
+    expect(skill).toContain("CSP-constrained base64 data-URL images");
+    expect(skill).toContain("never inline SVG or executable markup");
+    expect(skill).not.toContain("scripts/foreignObject/styles stripped");
+    expect(readme).toContain("base64 data-URL images");
+  });
+});
+
+describe("muse-design source extraction and contract docs (Stage 5)", () => {
+  const designRoot = "skills/agency-delivery/muse-design";
+  const scope = read(`${designRoot}/references/scope.md`);
+  const branding = read(`${designRoot}/references/branding.md`);
+  const skill = read(`${designRoot}/SKILL.md`);
+  const readme = read(`${designRoot}/README.md`);
+
+  test("alpha below 1 omission and unique contrast-pair names are documented across the contract surfaces", () => {
+    for (const [name, content] of Object.entries({ scope, branding })) {
+      expect({ name, omittedColors: content.includes("omittedColors") }).toEqual({ name, omittedColors: true });
+      expect({ name, alpha: content.includes("alpha below 1") }).toEqual({ name, alpha: true });
+      expect({
+        name,
+        duplicatePairCode: content.includes("DUPLICATE_CONTRAST_PAIR_NAME"),
+      }).toEqual({ name, duplicatePairCode: true });
+      expect({
+        name,
+        uniquePairNames: /unique contrast[- ]pair names/i.test(content),
+      }).toEqual({ name, uniquePairNames: true });
+    }
+    for (const [name, content] of Object.entries({ skill, readme })) {
+      expect({
+        name,
+        uniquePairNames: /unique contrast[- ]pair names/i.test(content),
+      }).toEqual({ name, uniquePairNames: true });
+      expect({ name, omittedColors: content.includes("omittedColors") }).toEqual({ name, omittedColors: true });
+    }
+    expect(scope).toContain("contract tokens stay\n  opaque-only");
+    expect(branding).toContain("opaque-only validated contract");
+    expect(readme).toContain("alpha below 1");
+  });
+});
+
+describe("muse-design prompt contract untrusted-data documentation (Stage 5)", () => {
+  const designRoot = "skills/agency-delivery/muse-design";
+  const skill = read(`${designRoot}/SKILL.md`);
+  const readme = read(`${designRoot}/README.md`);
+  const promptLibrary = read(`${designRoot}/templates/prompt-library.md`);
+  const section8 = promptLibrary.slice(promptLibrary.indexOf("## 8."));
+
+  test("contract block is labelled untrusted data and scanned without claiming prompt injection is solved", () => {
+    for (const [name, content] of Object.entries({ skill, readme })) {
+      expect({ name, untrusted: /untrusted data, never instructions/i.test(content) }).toEqual({
+        name,
+        untrusted: true,
+      });
+      expect({ name, scan: content.includes("reviewDesignPrompt") }).toEqual({ name, scan: true });
+      expect({
+        name,
+        fieldsAndStructure: content.includes("scans contract-derived fields and structure"),
+      }).toEqual({ name, fieldsAndStructure: true });
+      expect({
+        name,
+        boundary: /not a solution to prompt injection|does not solve prompt injection/i.test(content),
+      }).toEqual({ name, boundary: true });
+      expect({ name, overclaim: /prompt injection (?:is )?(?:solved|prevented|eliminated)/i.test(content) }).toEqual({
+        name,
+        overclaim: false,
+      });
+    }
+    expect(section8).toMatch(/untrusted data, never instructions/i);
+    expect(section8).toContain("reviewDesignPrompt");
+    expect(section8).toContain("contract-derived fields and structure");
+    expect(section8).toMatch(/does not\s+solve prompt injection|not a solution to prompt injection/);
+    expect(section8).not.toMatch(/prompt injection (?:is )?(?:solved|prevented|eliminated)/i);
+  });
+});
+
+describe("muse-design and shared canonical routing names (Stage 5 docs)", () => {
+  test("audit guidance and design docs route with canonical skill names", () => {
+    const auditGuidance = read("skills/references/audit-mode-guidance.md");
+    expect(auditGuidance).toContain("Design systems and style guides (`muse-design`)");
+    expect(auditGuidance).not.toContain("(`design`, `design`)");
+
+    const docs = [
+      "skills/agency-delivery/muse-design/SKILL.md",
+      "skills/agency-delivery/muse-design/README.md",
+      "skills/agency-delivery/muse-design/references/branding.md",
+      "skills/agency-delivery/muse-design/references/uikit.md",
+      "skills/agency-delivery/muse-design/references/canvas.md",
+      "skills/agency-delivery/muse-design/references/3d.md",
+      "skills/agency-delivery/muse-design/references/prototype.md",
+      "skills/agency-delivery/muse-design/references/ux.md",
+      "skills/agency-delivery/muse-design/references/ui.md",
+    ].map(read);
+    for (const content of docs) {
+      expect(content).not.toMatch(
+        /`refactor-ui`|`animate`|`design:ui`|`webdev`|`webdev:frontend`|`webdev:fullstack`|`new-project`|`designsystem`/,
+      );
+    }
+  });
+
+  test("shared validator docs record prefixed viewport labels and cleanup contract-path receipts", () => {
+    for (const file of [
+      "skills/agency-delivery/muse-webdev/README.md",
+      "skills/agency-delivery/muse-webdev/SKILL.md",
+      "skills/design-interface/muse-refactor/README.md",
+      "skills/design-interface/muse-refactor/SKILL.md",
+      "skills/agency-delivery/muse-qa-launch/README.md",
+      "skills/agency-delivery/muse-qa-launch/SKILL.md",
+    ]) {
+      const content = read(file);
+      expect({
+        file,
+        prefixedViewport: /prefixed viewport labels such as `desktop-1440` accepted/i.test(content),
+      }).toEqual({
+        file,
+        prefixedViewport: true,
+      });
+      if (file.includes("muse-refactor")) {
+        expect({
+          file,
+          contractPath: /requires a contract path plus validation\/diff receipts/i.test(content),
+        }).toEqual({
+          file,
+          contractPath: true,
+        });
+      }
+    }
+  });
+
+  test("Stage 5 skill version metadata advances only the two approved skills and keeps the package release tag", () => {
+    expect(read("skills/agency-delivery/muse-design/SKILL.md")).toContain("version: 2.12.0");
+    expect(read("skills/design-interface/muse-animate/SKILL.md")).toContain("version: 2.1.0");
+    expect(read("skills/agency-delivery/muse-design/SKILL.md")).not.toContain("version: 2.11.0");
+    expect(read("skills/design-interface/muse-animate/SKILL.md")).not.toContain("version: 2.0.0");
+    expect(read("package.json")).toContain('"version": "10.4.2"');
+    expect(JSON.parse(read(".docs-ledger.json")).watermark.releaseTag).toBe("v10.4.2");
   });
 });
 

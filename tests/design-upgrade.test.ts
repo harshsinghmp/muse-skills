@@ -1650,7 +1650,7 @@ describe("muse-design upgrade — persistent design contract and offline validat
       expect(content).toContain("scripts/design-contract.ts");
       expect(content).toContain("escapeHatch");
     }
-    expect(skill).toContain("version: 2.11.0");
+    expect(skill).toContain("version: 2.12.0");
     expect(modeRows(skill)).toHaveLength(18);
     expect(getSkills()).toHaveLength(46);
     expect(getSkills().find((entry) => entry.name === "muse-design")?.description).toContain(
@@ -2361,7 +2361,7 @@ describe("muse-design upgrade — read-only source extraction into the design co
     }
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
     const readme = fs.readFileSync(path.join(DESIGN_DIR, "README.md"), "utf8");
-    expect(skill).toContain("version: 2.11.0");
+    expect(skill).toContain("version: 2.12.0");
     expect(skill).toContain("scripts/source-extract.ts");
     expect(skill).toContain("fixed-canvas");
     expect(skill).toContain("unique contrast pair names");
@@ -3486,7 +3486,7 @@ describe("muse-design upgrade — prompt craft and generated-output curation", (
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.11.0");
+    expect(skill).toContain("version: 2.12.0");
     for (const required of [
       "### Prompt craft and generated-output curation (`prompt-craft.ts`)",
       "templates/prompt-library.md",
@@ -3873,7 +3873,7 @@ describe("muse-design upgrade — logo geometry checks and preview sheets", () =
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.11.0");
+    expect(skill).toContain("version: 2.12.0");
     for (const required of [
       "### Logo geometry checks and preview sheets (`logo-geometry.ts`)",
       "templates/logo-book.md",
@@ -4442,7 +4442,7 @@ describe("muse-design upgrade — slide plans, motion timing, and presentation f
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.11.0");
+    expect(skill).toContain("version: 2.12.0");
     for (const required of [
       "### Slide plans and motion timing (`slides`, `story`)",
       "templates/deck-plan.md",
@@ -4924,7 +4924,7 @@ describe("muse-design upgrade — image and video generation rules and media bri
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.11.0");
+    expect(skill).toContain("version: 2.12.0");
     for (const required of [
       "### Image and video generation rules (`media-generation.md`, `media-brief.ts`)",
       "templates/media-generation.md",
@@ -5601,7 +5601,7 @@ describe("muse-design upgrade — scroll motion rules and rendered-motion checks
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.11.0");
+    expect(skill).toContain("version: 2.12.0");
     for (const required of [
       "### Scroll motion rules and rendered-motion checks (`scroll-motion.md`, `rendered-motion.ts`)",
       "templates/scroll-motion.md",
@@ -5873,7 +5873,7 @@ describe("muse-design upgrade — audit evidence, tell-scan, and kept reports", 
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.11.0");
+    expect(skill).toContain("version: 2.12.0");
     for (const required of [
       "### Audit evidence, tell-scan, and kept reports (`audit-report.md`, `tell-scan.ts`)",
       "templates/audit-report.md",

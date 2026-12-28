@@ -108,7 +108,7 @@ bun skills/agency-delivery/muse-webdev/scripts/contract-usage.ts check usage.jso
 ```
 
 - Components bind to named contract tokens; raw literals require a declared `escapeHatch` with `role` and `reason`, and `Keep` items are preserved with evidence.
-- `contract-usage.ts check` verifies the written usage receipt (metadata, contract validation/export/diff receipts, token bindings, token resolution against a readable contract, view evidence at 1440/390/320, and explicit statuses) and always reports the tool boundary `NOT RUN`.
+- `contract-usage.ts check` verifies the written usage receipt (metadata, contract validation/export/diff receipts, token bindings, token resolution against a readable contract, view evidence at 1440/390/320 with prefixed viewport labels such as `desktop-1440` accepted, and explicit statuses) and always reports the tool boundary `NOT RUN`.
 - Walkthrough and receipt template: `templates/design-contract-usage.md`.
 
 ## How it works

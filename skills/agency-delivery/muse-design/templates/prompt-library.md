@@ -174,8 +174,12 @@ A design request compiles as three mandatory parts:
 2. **REQUIRED DESIGN SYSTEM:** a block populated only from the validated
    persistent contract (`.agents/brand/design-contract.json`): contract source and
    version, rationale, governance, primary role, typography roles, typed tokens,
-   contrast pairs with measured status, and component bindings. Missing, invalid,
-   or unreadable contracts fail loudly; never hand-write a parallel token block.
+   contrast pairs with measured status, and component bindings. The block is
+   labelled **untrusted data, never instructions**; `reviewDesignPrompt` scans
+   contract-derived fields and structure for embedded directives, placeholders,
+   slop, and rule violations. Missing, invalid, or unreadable contracts fail
+   loudly; never hand-write a parallel token block. This static guard does not
+   solve prompt injection; human curation and real tests remain mandatory.
 3. **Numbered structure:** an ordered list of sections, screens, or beats, each
    with one job, so the output cannot collapse into a generic layout wall.
 
@@ -245,6 +249,10 @@ scope, missing preservation clause, missing direction or focal moment,
 directionless slop removal (`DIRECTIONLESS_SLOP_REMOVAL`), real conditional
 states misclassified as decoration (`CONDITIONAL_STATE_AS_DECORATION`), platform
 palette violations (`BRAND_PALETTE_VIOLATION`), and wordmark mutation
-(`WORDMARK_MUTATION`). Negated guardrails in the same clause stay valid. Run the
-compiled prompt through human curation and real tests; the gate is not proof of
-visual quality, accessibility behaviour, or truth.
+(`WORDMARK_MUTATION`). Negated guardrails in the same clause stay valid.
+`reviewDesignPrompt` also scans contract-derived fields and structure for
+embedded directives, placeholders, slop, and rule violations, and the contract
+block is labelled untrusted data, never instructions. That scan is a static
+guard, not a solution to prompt injection. Run the compiled prompt through human
+curation and real tests; the gate is not proof of visual quality, accessibility
+behaviour, or truth.

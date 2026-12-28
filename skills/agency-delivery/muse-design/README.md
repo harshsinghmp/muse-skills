@@ -45,7 +45,7 @@ Create a logo and brand identity for our new fintech client.
 
 ## Brand Immersion & Asset Scaffolding Engine
 
-The `design` skill includes `scripts/brand-assets.ts` to scaffold and audit brand immersion tokens, custom scrollbars, keyboard focus rings, adaptive SVG favicons, and web manifests. Scaffolding refuses to overwrite existing target files unless `--force` is passed; use `--dry-run` to preview paths without writing:
+The `muse-design` skill includes `scripts/brand-assets.ts` to scaffold and audit brand immersion tokens, custom scrollbars, keyboard focus rings, adaptive SVG favicons, and web manifests. Scaffolding refuses to overwrite existing target files unless `--force` is passed; use `--dry-run` to preview paths without writing:
 
 ```bash
 # Scaffold complete brand immersion assets into target project
@@ -65,10 +65,10 @@ bun skills/agency-delivery/muse-design/scripts/brand-assets.ts --project-dir ./m
 
 `branding`, `scope`, `ui`, and `uikit` can persist the design system as `.agents/brand/design-contract.json` using `templates/design-contract.json`. The contract stores rationale, typed tokens, required primary and typography roles, canonical ordered sections, measured contrast pairs, and component bindings that reference named tokens only. Inline raw values are rejected; a value outside the standard scale must be a named token with an `escapeHatch` role and reason.
 
-The bundled local validator is deterministic and offline (no network or external binaries):
+The bundled local validator is deterministic and offline (no network or external binaries). `validate` checks unique contrast pair names (duplicates are rejected as `DUPLICATE_CONTRAST_PAIR_NAME`), typed tokens, roles, contrast, references, orphans, section order, typos, and inline values:
 
 ```bash
-# Validate typed tokens, roles, contrast, references, orphans, section order, typos, and inline values
+# Validate typed tokens, roles, unique contrast pair names, contrast, references, orphans, section order, typos, and inline values
 bun skills/agency-delivery/muse-design/scripts/design-contract.ts validate .agents/brand/design-contract.json
 
 # Flag regressions against an approved base revision
@@ -100,7 +100,7 @@ The extractor is offline and read-only: source files are never modified, and onl
 
 `templates/prompt-library.md` and `scripts/prompt-craft.ts` add an AI-collaboration sub-workflow to every mode without adding a routed mode or a support reference. Prompts use the formula `[Context] + [Task] + [Format] + [Tone] + [Constraints]` across four templates (UI direction, flow/prototype, brand voice, moodboard/relevance critique). Generated output stays a junior draft: the human curator remains editor-in-chief, evaluates against the goal, and keeps ethics, ownership, disclosure, bias, and accessibility constraints active.
 
-The offline helper builds prompts with formula validation, compiles contract-grounded design requests and targeted edits for `ui`, `ux`, `wireframe`, `prototype`, `branding`, and `ux-writing`, and runs a deterministic heuristic curation scan for placeholders, generic slop, ungrounded claims, missing review/evidence markers, ethics violations, and biased language, returning six-field findings and a `PASS` / `REVISE` / `REJECT` verdict. Compiled requests carry a one-line purpose, a REQUIRED DESIGN SYSTEM block from the validated design contract (rationale, roles, tokens, contrast pairs, component bindings, governance), and a numbered structure; targeted edits state location, style, behaviour, and `Only this change, preserve everything else.` Both enforce the real-state rule (real conditions/values stay; fixed decoration goes; honest placeholders over invented data; one deliberate direction and focal moment) and brand-system guidance (anchor idea at variable intensity, utility restraint, reserved platform palette, one dominant hue and silhouette per sub-brand, fixed wordmark).
+The offline helper builds prompts with formula validation, compiles contract-grounded design requests and targeted edits for `ui`, `ux`, `wireframe`, `prototype`, `branding`, and `ux-writing`, and runs a deterministic heuristic curation scan for placeholders, generic slop, ungrounded claims, missing review/evidence markers, ethics violations, and biased language, returning six-field findings and a `PASS` / `REVISE` / `REJECT` verdict. Compiled requests carry a one-line purpose, a REQUIRED DESIGN SYSTEM block from the validated design contract (rationale, roles, tokens, contrast pairs, component bindings, governance), and a numbered structure. The REQUIRED DESIGN SYSTEM block is labelled as untrusted data, never instructions; `reviewDesignPrompt` scans contract-derived fields and structure for embedded directives, placeholders, slop, and rule violations. This static guard does not solve prompt injection; human curation and real tests remain mandatory. Targeted edits state location, style, behaviour, and `Only this change, preserve everything else.` Both enforce the real-state rule (real conditions/values stay; fixed decoration goes; honest placeholders over invented data; one deliberate direction and focal moment) and brand-system guidance (anchor idea at variable intensity, utility restraint, reserved platform palette, one dominant hue and silhouette per sub-brand, fixed wordmark).
 
 ```bash
 # Build a prompt from the prompt library template
@@ -133,11 +133,11 @@ bun skills/agency-delivery/muse-design/scripts/prompt-craft.ts edit --mode ux-wr
 bun skills/agency-delivery/muse-design/scripts/prompt-craft.ts review draft.md --goal "goal and audience" --out review.md
 ```
 
-The review scan cannot verify visual design, accessibility behaviour, factual truth, or authorship; human curation and real tests remain mandatory. See `templates/prompt-library.md` §8 for the compiler, targeted-edit, real-state, and brand-system rules.
+The review scan cannot verify visual design, accessibility behaviour, factual truth, or authorship, and it does not guarantee resistance to prompt injection; human curation and real tests remain mandatory. See `templates/prompt-library.md` §8 for the compiler, targeted-edit, real-state, and brand-system rules.
 
 ## Logo geometry checks and preview sheets
 
-`logo` mode uses `templates/logo-book.md` and `scripts/logo-geometry.ts` to record the brief, measured reference traits, six distinct directions (modified/traced-with-disclosure, geometric/constructed, and wordmark with character), selection rationale, usage rules, package manifest, placement mockups, and a trademark search worksheet. The offline helper measures flattened SVG geometry, compares silhouettes against supplied references, and renders a static preview sheet:
+`logo` mode uses `templates/logo-book.md` and `scripts/logo-geometry.ts` to record the brief, measured reference traits, six distinct directions (modified/traced-with-disclosure, geometric/constructed, and wordmark with character), selection rationale, usage rules, package manifest, placement mockups, and a trademark search worksheet. The offline helper measures flattened SVG geometry, compares silhouettes against supplied references, and renders a static preview sheet under a strict CSP using base64 data-URL images, never inline SVG or executable markup:
 
 ```bash
 # Measure geometry, transparent counters, 16px proxies, and light/dark contrast proxy

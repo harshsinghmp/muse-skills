@@ -9,7 +9,7 @@ The `canvas` mode bridges generative AI coding and visual design fidelity. It st
 ## Critical rules
 - Preview simulation is not real-device QA; required QA views are 1440/390/320/768/1280/1920; 1440×900 DPR 1 is the desktop reference, 390 mobile and 320 reflow mandatory, 1280 compact laptop.
 - Strict CSP (`default-src 'none'`; nonce/hash-only scripts; `object-src`, `frame-src`, `base-uri`, `form-action` all `'none'`); no external network fetches/scripts; zero credential tokens in DOM.
-- WCAG 2.2 AA base contrast measured on light and dark surfaces (4.5:1 normal text; 3:1 large text, UI components and focus indicators; AAA 7:1 only for body text where the project or scope requires AAA); targets ≥24×24 CSS px (~44–48 preferred), 200% zoom, reduced-motion respected.
+- WCAG 2.2 AA base contrast measured on light and dark surfaces (4.5:1 normal text; 3:1 large text, UI components and focus indicators); AAA 7:1 normal / 4.5:1 large text applies only to body text where the project or scope requires AAA; targets ≥24×24 CSS px (~44–48 preferred), 200% zoom, reduced-motion respected.
 - Never present simulated preview as browser QA; checks use `PASS / FAIL / NOT RUN / N/A` with evidence labels `Verified / Not tested / Inferred / Blocked`.
 - One mode per invocation: canvas preview/audit only; production build/refactor and animation stay in their owning modes.
 
@@ -28,7 +28,7 @@ flowchart TD
     Pipe --> Fluid["Modern Fluid CSS: clamp() tokens, dvh/svh/dvw, Container Queries, Safe Areas, Logical Properties"]
     Pipe --> Runtime["Self-Contained Utility Class Handling"]
     Relay --> Palette["CNV-002: Dynamic OKLCH Palette Visualizer"]
-    Palette --> Contrast["WCAG 2.2 AA Contrast Gate; AAA Scoped to Required Body Text"]
+    Palette --> Contrast["WCAG 2.2 AA Contrast Gate; AAA 7:1 Normal / 4.5:1 Large Only Where Required"]
     Palette --> Tokens["CSS Custom Properties Emission (:root)"]
     Relay --> Exporter["CNV-003: Interactive Mermaid Graph Exporter"]
     Exporter --> SyntaxAudit["Parens & Entity Syntax Sanitization"]
@@ -61,7 +61,7 @@ Eliminate blind code generation and fragile fixed-pixel styling. `canvas-relay` 
 3. **PostMessage Hot-Swap Bridge**:
    - Implements a bi-directional event listener (`type: 'CANVAS_UPDATE'`) allowing real-time hot-reloading of inner HTML without destroying iframe state or reloading network bundles; accept updates only from `window.parent` on the preview origin, and never serve previews from a real app origin.
 4. **Self-Contained Utility Handling**:
-   - Semantic CSS comes first; with `includeTailwind` enabled (default), recognized utility classes compile into an in-document local Tailwind-v4-preset-compatible CSS subset (CSP-safe, no runtime/CDN; rejects `url(`, `image-set(`, and `expression(` in bracket values); `includeTailwind: false` omits it. For production, default to semantic CSS, then UnoCSS with the Tailwind v4 preset for utilities, and use pure Tailwind only when explicitly requested.
+   - Semantic CSS comes first; with `includeTailwind` enabled (default), recognized utility classes compile into an in-document local Tailwind-v4-preset-compatible CSS subset (CSP-safe, no runtime/CDN; rejects `url(`, `image-set(`, and `expression(` in bracket values); `includeTailwind: false` omits it. For production, default to semantic CSS, then UnoCSS with the Tailwind v4 preset for utilities, and use pure Tailwind only when explicitly requested. Optional Tailwind utilities require matching theme colour tokens mapped to CSS variables; semantic CSS stays primary.
 
 ### CNV-002: Dynamic OKLCH Palette Visualizer
 
@@ -69,7 +69,7 @@ Perceptually uniform color is standard in modern design systems:
 
 1. **Mathematical Contrast Verification**:
    - Evaluates lightness ($L$) and relative luminance contrast against light ($L \approx 0.98$) and dark ($L \approx 0.12$) canvas surfaces.
-   - Enforces **WCAG 2.2 AA** as the base: **AA** ($\ge 4.5:1$ normal text; $\ge 3:1$ large text, UI components and focus indicators); **AAA** ($\ge 7.0:1$) applies to body text only where the project or scope requires AAA; report measured pairs and never rely on colour alone.
+   - Enforces **WCAG 2.2 AA** as the base: **AA** ($\ge 4.5:1$ normal text; $\ge 3:1$ large text, UI components and focus indicators); **AAA** ($\ge 7.0:1$ normal text, $\ge 4.5:1$ large text) applies to body text only where the project or scope requires AAA; report measured pairs and never rely on colour alone.
 2. **Instant Design Token Export**:
    - Generates production-ready CSS custom properties block (`:root { --color-primary: oklch(...); }`) compatible with utility/token systems.
    - Supports modern CSS `color-mix(in oklch, ...)` tokens for surface alpha and dynamic contrast fences.
@@ -92,6 +92,7 @@ Rendering dynamic HTML poses security and data leakage risks:
    - Prevents unauthorized external network fetches, tracking beacons, and script exfiltration.
 2. **DOM Credential Scrubbing Tripwire**:
    - Audits markup for leaked API keys (`sk-*`, `ghp_*`, private keys). If detected, triggers an immediate security alert and halts preview rendering.
+- **Strict audit scope:** `--audit-sandbox` runs static CSP, markup, and credential checks only; it is not runtime or browser certification, so real browser rendering, script execution, and device QA remain `NOT RUN` until separately tested.
 
 ## Procedure
 Use the relay CLI for each artifact type, then run the mode-specific checks below and record receipts.
@@ -127,14 +128,14 @@ Before presenting any visual canvas artifact to a client:
 - [ ] Typography uses fluid `clamp()` with `rem`/`em` and appropriate viewport/container units; no unjustified static px type (documented exceptions allowed) and no viewport-only text sizing (CNV-001).
 - [ ] Dynamic viewport units (`100dvh`/`svh`/`dvw`), safe-area insets, logical properties, Grid/Flexbox/intrinsic sizing, and container queries applied; fixed px only with documented exception (CNV-001).
 - [ ] Responsive media uses `srcset`/`sizes` where appropriate, `aspect-ratio`, `object-fit/position`, explicit dimensions, lazy below-fold/priority above-fold; no distortion or overflow (CNV-001).
-- [ ] OKLCH color palette meets minimum WCAG 2.2 AA contrast on both light and dark backgrounds (4.5:1 normal text; 3:1 large text, UI components and focus indicators; AAA 7:1 only for required body text); target ≥24×24 CSS px where exceptions do not apply (~44–48px preferred), 200% zoom and reduced motion respected (CNV-002).
+- [ ] OKLCH color palette meets minimum WCAG 2.2 AA contrast on both light and dark backgrounds (4.5:1 normal text; 3:1 large text, UI components and focus indicators); AAA 7:1 normal / 4.5:1 large text applies only to body text where the project or scope requires AAA; target ≥24×24 CSS px where exceptions do not apply (~44–48px preferred), 200% zoom and reduced motion respected (CNV-002).
 - [ ] Mermaid diagrams pass syntax validation with quoted labels and valid headers; standalone viewer uses fluid CSS/`100dvh` and `.js`/`.mjs` runtimes ≤5 MiB (CNV-003).
 - [ ] Strict CSP meta is a direct `<head>` child before executable/style/URL content (never inert/rawtext/body), matches `http-equiv` exactly, parses ASCII-only directives and rejects unknown ones, uses nonce/hash `script-src` plus strict `script-src-elem`/`script-src-attr` and fetch/report directives, and has zero credential tokens, meta refresh/base/event handlers/`javascript:` URLs, external script `src`/`href`, or ambiguous HTML/tag-name/doctype/foreign-content namespace/`noscript`/character-reference constructs (CNV-004).
 - [ ] Checks use `PASS / FAIL / NOT RUN / N/A` with evidence labels; preview simulation is not reported as real-device testing and unrun browser/CWV checks stay `NOT RUN`.
 
 ## Routing
 - Production component build or app layout -> `uikit` or `ui`; token extraction from a live reference -> `scope`.
-- Motion/choreography -> `animate`; data dashboards/charts -> `dashboard` or `muse-analytics:dashboards`.
+- Motion/choreography -> `muse-animate`; data dashboards/charts -> `muse-analytics:dashboards`.
 - Anti-triggers: never load external runtime scripts into the sandbox; never edit client source while auditing a canvas artifact; non-web exports mark page matrix/CWV `N/A` with reason.
 
 ## Support refs

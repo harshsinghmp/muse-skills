@@ -154,7 +154,7 @@ export function registerKonami(callback: () => void) {
 
 ### 4. Contextual Whimsy (Charming Empty States & Errors)
 Turn negative moments into brand-building opportunities:
-- **404 Not Found**: *"Looks like this page took an unscheduled vacation. Let's get you back home."* + in-place bounded decoration (e.g., a small mascot wiggle inside a fixed box) while the recovery link stays static and keyboard-reachable — never dodge the pointer or focus (moving-target hazard; WCAG 2.2.2, 2.5.3, 2.5.8).
+- **404 Not Found**: *"Looks like this page took an unscheduled vacation. Let's get you back home."* + in-place bounded decoration (e.g., a small mascot wiggle inside a fixed box) while the recovery link stays static and keyboard-reachable — never dodge the pointer or focus (moving-target hazard; WCAG 2.3.3 Animation from Interactions at AAA for interaction-triggered motion, 2.2.2 for auto-moving content over 5s, 2.5.8 Target Size (Minimum) only where target size is affected, and 2.5.3 Label in Name).
 - **Empty Inbox / Zero Tasks**: *"All caught up! Grab a cup of coffee ☕ — you've crushed today's list."*
 - **Offline / Disconnected**: An astronaut drifting with an Ethernet cable: *"Lost in space? Check your connection."*
 
@@ -181,7 +181,7 @@ Turn negative moments into brand-building opportunities:
    - Never trigger sound effects unprompted.
    - Limit celebratory bursts to significant milestones (never on everyday clicks).
 5. **No Moving Targets**:
-   - Interactive controls stay stationary under hover/focus; use in-place bounded decoration only (WCAG 2.2.2, 2.5.3, 2.5.8).
+   - Interactive controls stay stationary under hover/focus; use in-place bounded decoration only (WCAG 2.3.3 at AAA for interaction-triggered motion, 2.2.2 for auto-moving content over 5s, 2.5.8 only where target size is affected; 2.5.3 is Label in Name).
 
 ---
 

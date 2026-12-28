@@ -94,7 +94,7 @@ Per-screen design spec and persistent design contract from `templates/design-con
    `scripts/rendered-motion.ts`: no scroll-jacking/motion-gated content/unbounded
    pins). Media uses `srcset`/`sizes`, `aspect-ratio`, `object-fit/position`, lazy LCP.
 9. **Spec package and gate.** Emit spec + tokens + copy deck + checks table;
-   hand off to engineering, or `refactor-ui`/`muse-webdev` for code changes. For
+   hand off to engineering, or `muse-refactor`/`muse-webdev` for code changes. For
    web review use the strict critic and `templates/responsive-qa-checklist.md`;
    browser/device claims need real evidence, never simulated previews.
 
@@ -129,12 +129,12 @@ Per-screen design spec and persistent design contract from `templates/design-con
 
 ## Routing
 
-- Existing UI verdict/score/polish/drift triage → `refactor-ui`.
+- Existing UI verdict/score/polish/drift triage → `muse-refactor`.
 - Extracting tokens from a screenshot/live reference → `scope` first, then return.
 - Dense data dashboards/admin consoles → `dashboard`.
 - In-product copy as the main job → `ux-writing`; marketing copy → `muse-content:copy`.
 - Structure-first wireframes → `wireframe`; clickable validation → `prototype`.
-- Motion choreography execution → `animate` (this mode notes intent only).
+- Motion choreography execution → `muse-animate` (this mode notes intent only).
 - AI assistant/agent UI states → `ux` (AI-product sub-workflow).
 
 ## Support refs

@@ -55,7 +55,7 @@ Problem statement; evidence summary; assumptions and `We believe...` hypotheses;
 - **4px / 8px grid**: intra-component spacing <= half of inter-section spacing.
 - **Responsive strategy**: mobile-first; 1440×900 desktop ref, 390 mobile, 320 reflow, 1280 compact, optional 1024 tablet; required QA 1440/390/320/768/1280/1920 + full matrix; content-driven @media/@container, fluid clamp() tokens, Grid/Flexbox/intrinsic sizing, dynamic viewport/safe areas; test widths are not forced breakpoints.
 - **Mandatory Theme Ergonomics**: specify Light, Dark, and System (Auto) via semantic custom properties; dark mode uses lighter surface elevation, not blur shadows.
-- **Developer handoff**: define component boundaries, data-flow contracts, loading/error/empty/offline states; coordinate with `webdev:frontend` / `webdev:fullstack`.
+- **Developer handoff**: define component boundaries, data-flow contracts, loading/error/empty/offline states; coordinate with `muse-webdev:frontend` / `muse-webdev:fullstack`.
 ## Pillar 2: UX Research & Usability Engineering (UX Researcher)
 ### 1. The 10 Usability Heuristics Audit
 Score each screen/interaction 1–5 with specific remediation:
@@ -136,7 +136,7 @@ Load only this sub-workflow when the ask is personal practice, portfolio review,
 - Structural grayscale layouts -> `wireframe`; visual UI/tokens -> `ui`; component libraries -> `uikit`.
 - In-product labels/errors/microcopy as the main job -> `ux-writing`; marketing/landing/long-form copy -> `muse-content:copy`.
 - Dense operational/analytics screens -> `dashboard`; clickable validation/prototype tests -> `prototype`.
-- Code-level audit/polish/refactor -> `audit` or `refactor-ui`.
+- Code-level audit/polish/refactor -> `audit` or `muse-refactor`.
 - Portfolio/career review -> practice sub-workflow above; never force a UI audit or design-system build.
 ## Support refs
 Load only the linked sections:
