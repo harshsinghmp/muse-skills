@@ -25,10 +25,10 @@ Clickable mock of the tested path only (real copy, fake data; motion only if the
 ## Procedure
 
 1. Name the one user question. Riskiest visual unknown first — everything else stays out of scope. Record the separate decider question and adoption signal if approval or funding is a gate.
-2. Build the thinnest clickable mock that can answer it: real copy on the tested path, fake data clearly flagged, grayscale-or-tokens (no new visual invention). Motion only if the question is motion (choreography itself routes to `animate`). Use fluid/intrinsic layout, `clamp()` type/spacing, `@media`/`@container` only where justified, responsive images with dimensions, and real keyboard/focus/error states.
+2. Build the thinnest clickable mock that can answer it: real copy on the tested path, fake data clearly flagged, grayscale-or-tokens (no new visual invention). Motion only if the question is motion (choreography itself routes to `muse-animate`). Use fluid/intrinsic layout, `clamp()` type/spacing, `@media`/`@container` only where justified, responsive images with dimensions, and real keyboard/focus/error states.
 3. Fast test with fresh eyes: 3-second gut check (what do you see? what is this for? where next?) + one task attempt on the tested path. Check at least 390, 320 reflow, 768, 1280, 1440, 1920 where tooling allows; record browser/device and mark unrun dynamic checks `NOT RUN` / `Not tested`, never pass simulation as real device. Note what happened, not what was said.
 4. Verdict (each records who must fund or approve and what proof they need, or `N/A` with reason):
-   - **Locked** → log surviving tokens/patterns to the design system, confirm decider/funding owner and required proof, hand the locked direction to engineering (`webdev` prototype/spec/implement rebuilds from it — the mock is never production markup).
+   - **Locked** → log surviving tokens/patterns to the design system, confirm decider/funding owner and required proof, hand the locked direction to engineering (`muse-webdev` prototype/spec/implement rebuilds from it — the mock is never production markup).
    - **Iterate** → name the changes, set a new time-box, name the decider and proof needed to re-test.
    - **Kill** → capture learnings, log whether any follow-up is funded, delete the mock.
 5. Disposable rules (every run): `prototype-` naming for all mock files, time-boxed in hours, learnings captured before delete, mock never merges to production.
@@ -46,9 +46,9 @@ Clickable mock of the tested path only (real copy, fake data; motion only if the
 
 ## Routing
 
-- Locked direction → `webdev` (prototype/spec/implement modes) rebuilds from the locked direction.
-- Tokens must be extracted from a live reference first → `design`, then return here (never re-extract here).
-- Structure questions → `wireframe`/`ux`; visual polish of approved UI → `ui`; motion choreography → `animate`.
+- Locked direction → `muse-webdev` (prototype/spec/implement modes) rebuilds from the locked direction.
+- Tokens must be extracted from a live reference first → `muse-design` `scope` mode, then return here (never re-extract here).
+- Structure questions → `wireframe`/`ux`; visual polish of approved UI → `ui`; motion choreography → `muse-animate`.
 
 ## Support refs
 

@@ -13,8 +13,9 @@
   areas. Avoid fixed px except documented exceptions; mobile is intentional.
 - Default to WCAG 2.2 AA: semantic roles/names, keyboard path, `:focus-visible`,
   labels/errors, 4.5:1 normal text and 3:1 large text, UI components and focus
-  indicators, reduced motion, 200% zoom, 320 reflow. AAA 7:1 applies only to
-  body text where the project or scope requires AAA, never as a blanket target.
+  indicators, reduced motion, 200% zoom, 320 reflow. AAA 7:1 normal / 4.5:1 large
+  text applies only to body text where the project or scope requires AAA, never
+  as a blanket target.
   Targets ≥24×24 CSS px where exceptions do not apply (~44–48px preferred; keep
   44×44px touch ergonomics). Performance p75 targets: LCP ≤2.5s, INP ≤200ms,
   CLS ≤0.1; reserve media dimensions and limit JS/DOM.
@@ -51,7 +52,7 @@ A production-grade, accessible UI component kit architecture:
 ## Procedure
 
 1. **Establish Design Taste & Point-of-View**:
-   - Never settle for generic bootstrap defaults. Infuse distinctive visual personality through deliberate semantic CSS; default to semantic CSS, then UnoCSS with the Tailwind v4 preset for utilities, and use pure Tailwind only when explicitly requested. Each example below is semantic CSS with an optional Tailwind utility equivalent:
+   - Never settle for generic bootstrap defaults. Infuse distinctive visual personality through deliberate semantic CSS; default to semantic CSS, then UnoCSS with the Tailwind v4 preset for utilities, and use pure Tailwind only when explicitly requested. Optional Tailwind utilities require matching theme colour tokens mapped to CSS variables; semantic CSS stays primary. Each example below is semantic CSS with an optional Tailwind utility equivalent:
      - **Elevation & Light**: Ambient + key shadow layering (`box-shadow: 0 1px 2px color-mix(in oklab, var(--shadow-color) 5%, transparent), 0 4px 12px color-mix(in oklab, var(--shadow-color) 8%, transparent)`), subtle inset highlights (`inset 0 1px 0 color-mix(in oklab, var(--highlight-color) 10%, transparent)`).
      - **Borders & Separation**: 1px borders with alpha-channel transparency (`border: 1px solid color-mix(in oklab, var(--border) 60%, transparent)`; optional Tailwind equivalent `border-border/60`), subtle contrast dividers.
      - **Surface Depth**: Nuanced surface layering through semantic variables (`background: var(--surface-lowest)`, `var(--surface-base)`, `var(--surface-raised)`, `var(--surface-overlay)`; optional Tailwind equivalents `bg-surface-lowest`/`bg-surface-base`/`bg-surface-raised`/`bg-surface-overlay`).
@@ -85,7 +86,7 @@ A production-grade, accessible UI component kit architecture:
 
 5. **State Machine & Accessibility Hardening**:
    - Every interactive component must handle the full state lifecycle:
-     - `default` → resting state with discernible text at WCAG 2.2 AA (≥4.5:1 normal text; ≥3:1 large text); AAA (≥7:1) only for body text where the project or scope requires AAA.
+     - `default` → resting state with discernible text at WCAG 2.2 AA (≥4.5:1 normal text; ≥3:1 large text); AAA (≥7:1 normal, ≥4.5:1 large) only for body text where the project or scope requires AAA.
      - `hover` → subtle brightness/surface transition (150ms ease-out), e.g. `filter: brightness(0.98)` or a surface token change.
      - `focus-visible` → 2px high-contrast focus indicator with 2px offset and 3:1 contrast against adjacent colors (`outline: 2px solid var(--ring); outline-offset: 2px;`; optional Tailwind equivalent `focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`).
      - `active` → slight scale/compression (`transform: scale(0.98)` or a darker surface token; optional Tailwind equivalent `active:scale-[0.98]`).
@@ -99,7 +100,7 @@ A production-grade, accessible UI component kit architecture:
 
 ## Mode-specific checks
 
-- [ ] All components conform to WCAG 2.2 AA contrast (minimum 4.5:1 normal text; 3:1 large text, UI components and focus indicators). AAA 7:1 applies only to body text where the project or scope requires AAA; never require it for all text or interactive tokens.
+- [ ] All components conform to WCAG 2.2 AA contrast (minimum 4.5:1 normal text; 3:1 large text, UI components and focus indicators). AAA 7:1 normal / 4.5:1 large text applies only to body text where the project or scope requires AAA; never require it for all text or interactive tokens.
 - [ ] Keyboard navigation is fully functional (Tab, Shift+Tab, Enter, Space, Escape, Arrow keys for menus/tabs).
 - [ ] Focus rings use `:focus-visible` exclusively — no focus outlines on mouse click, clear indicators on keyboard focus with 3:1 contrast.
 - [ ] Components are headless and composable, allowing slot/child injection without DOM hacking.
@@ -108,16 +109,16 @@ A production-grade, accessible UI component kit architecture:
 - [ ] Responsive/fluid: container queries or intrinsic layout where components adapt, `clamp()` type/spacing tokens, no fixed px without documented exception, mobile intentional; checked at 1440/390/320/768/1280/1920 (full matrix where relevant).
 - [ ] Accessibility/performance: 200% zoom, 320 reflow, reduced motion, accessible names/labels/errors, dialog/navigation focus return; p75 LCP ≤2.5s, INP ≤200ms, CLS ≤0.1 or explicit `NOT RUN`.
 - [ ] Checks use `PASS / FAIL / NOT RUN / N/A` and evidence labels; non-web kits mark matrix/CWV `N/A` with reason; no simulated preview reported as real-device evidence.
-- [ ] Styling workflow respected: default to semantic CSS, then UnoCSS with the Tailwind v4 preset for utilities, and use pure Tailwind only when explicitly requested. Semantic CSS custom properties are primary and any utility classes are optional equivalents.
+- [ ] Styling workflow respected: default to semantic CSS, then UnoCSS with the Tailwind v4 preset for utilities, and use pure Tailwind only when explicitly requested. Semantic CSS custom properties are primary and any utility classes are optional equivalents; optional Tailwind utilities require matching theme colour tokens mapped to CSS variables.
 - [ ] Zero unneeded runtime dependencies; prefer native DOM APIs, clean SVG icons, and semantic CSS (UnoCSS with the Tailwind v4 preset for utilities; pure Tailwind only when explicitly requested).
 - [ ] Persistent design contract passes `design-contract.ts validate` with primary + typography roles, measured contrast pairs, canonical sections, zero orphaned tokens/broken references/typos, and no inline component values; every escape hatch is a named token with role and reason; `diff` against the approved base has no regressions; Tailwind or DTCG export matches the validated tokens.
 
 ## Routing
 
-- Extracting tokens from an existing website → `design`.
-- Refactoring and polishing an existing UI component → `refactor-ui`.
-- Building full application pages or layouts → `design:ui` or `webdev:frontend`.
-- Adding rich scroll or interactive animations → `animate`.
+- Extracting tokens from an existing website → `muse-design` `scope` mode.
+- Refactoring and polishing an existing UI component → `muse-refactor`.
+- Building full application pages or layouts → `muse-design` `ui` mode or `muse-webdev`.
+- Adding rich scroll or interactive animations → `muse-animate`.
 
 ## Support refs
 

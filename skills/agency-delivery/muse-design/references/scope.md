@@ -40,7 +40,7 @@ Read-only `design.md` brief, DTCG `design-tokens.json`, layout tree, optional WC
 
 - Read-only working tree confirmed unchanged; no source/token/baseline edits.
 - Token list traced to project tokens/theme or captured source; role-based mapping; values normalized (px/OKLCH etc.) and classified exact/semantic/ambiguous/gap; report coverage and not-actionable threshold.
-- Source extraction separates intended theme/token definitions from shipped overrides, folds near-duplicate colours with a stated delta, marks unobserved hover/focus/breakpoint/state values `UNKNOWN`, fails loudly on unreadable source, and skips repo-wide UI initialisation for fixed-canvas graphics or decks unless brand matching is explicitly needed.
+- Source extraction separates intended theme/token definitions from shipped overrides, folds near-duplicate colours with a stated delta, omits translucent colour tokens (alpha below 1) from contract tokens and contrast pairs while recording them in `omittedColors` and gaps, marks unobserved hover/focus/breakpoint/state values `UNKNOWN`, fails loudly on unreadable source, and skips repo-wide UI initialisation for fixed-canvas graphics or decks unless brand matching is explicitly needed.
 - URL safety gate enforced for live fetches; never execute fetched markup/scripts.
 - Checks use `PASS / FAIL / NOT RUN / N/A` with evidence labels; unfetched/unrun probes stay `NOT RUN`.
 
@@ -2317,12 +2317,17 @@ offline read-only extractor to build the canonical contract:
 - Fold near-duplicate colours (OKLab distance, default tolerance 0.02, `--color-delta`) into one
   canonical token chosen by role (primary, then surface/background, text, border, focus); folded
   values stay as aliases and the report lists each group and delta.
+- Omit translucent colour tokens (alpha below 1) from contract tokens and contrast pairs, and record
+  each one explicitly in the extraction report (`omittedColors` and gaps); contract tokens stay
+  opaque-only so a translucent value never fails the whole extraction.
 - Track observed evidence for hover, focus, active, disabled, loading, empty, error, and breakpoint
   rules. Unobserved state or breakpoint values stay `UNKNOWN`; never invent them.
 - Write the canonical `muse-design-contract/1` contract from `templates/design-contract.json` and
-  validate it offline with `scripts/design-contract.ts validate`; only passing contrast pairs are
-  emitted, while below-threshold candidates are recorded as `FAIL` in the report and contract
-  accessibility section. Unresolved aliases and unrecognized value types are reported as gaps.
+  validate it offline with `scripts/design-contract.ts validate` (including unique contrast-pair names;
+  duplicates are rejected as `DUPLICATE_CONTRAST_PAIR_NAME`); only passing contrast pairs are
+  emitted, while below-threshold candidates are recorded as `FAIL` in the report and
+  contract accessibility section. Unresolved aliases and unrecognized value types are reported as
+  gaps.
 - Fail loudly with the named path when a source is missing, unreadable, empty, unparseable, or points
   at an external stylesheet that was not captured locally. Never substitute framework defaults.
 - Read-only pass: source files are never modified; `--contract` and `--report` write only the named

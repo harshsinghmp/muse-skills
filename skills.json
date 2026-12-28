@@ -700,7 +700,7 @@
       "name": "muse-animate",
       "description": "Design, build, review, and improve web UI animation and motion: library selection, easing/timing, and correct code for entrances, exits, micro-interactions, scroll, page transitions, hover/press states, and layout shifts. Use when asked to animate something, add motion, build a transition, make a component feel alive, review/audit/improve existing motion, or find places that should animate. Defaults to Motion (motion.dev, formerly Framer Motion) for React and CSS for quick fixes; uses any animation library already present in the project first; GSAP, WebGL, and native-mobile (Reanimated/SwiftUI/Compose/Flutter) are loaded only on explicit request.",
       "path": "skills/design-interface/muse-animate/SKILL.md",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "category": "design-interface",
       "tools": ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "web_fetch"],
       "tags": [
@@ -737,9 +737,9 @@
     },
     {
       "name": "muse-design",
-      "description": "Full website design department: evidence-guided design from a brief or reference \u2014 UI design, UX flows, in-product UX writing, dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, canvas previews, and 3D web scenes \u2014 eighteen modes with decision adoption, design authority, taste controls, validated theses, persistent design-contract validation, read-only source extraction, prompt craft, generated-output curation, tell-scan, and kept audit reports. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, wireframe or mock up, design a logo or identity, build social templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, preview components, integrate 3D assets, run a design audit or tell scan, craft prompts or curate AI output, or extract a design system from a screenshot, URL, or design file. Not for refactoring existing UI (refactor-ui) or animation (animate).",
+      "description": "Full website design department: evidence-guided design from a brief or reference \u2014 UI design, UX flows, in-product UX writing, dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, canvas previews, and 3D web scenes \u2014 eighteen modes with decision adoption, design authority, taste controls, validated theses, persistent design-contract validation, read-only source extraction, prompt craft, generated-output curation, tell-scan, and kept audit reports. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, wireframe or mock up, design a logo or identity, build social templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, preview components, integrate 3D assets, run a design audit or tell scan, craft prompts or curate AI output, or extract a design system from a screenshot, URL, or design file. Not for UI refactoring (muse-refactor) or animation (muse-animate).",
       "path": "skills/agency-delivery/muse-design/SKILL.md",
-      "version": "2.11.0",
+      "version": "2.12.0",
       "category": "agency-delivery",
       "tools": [
         "bash",
@@ -860,7 +860,7 @@
     },
     {
       "name": "muse-webdev",
-      "description": "Web engineering: frontend, backend, fullstack builds with layered security and design-contract usage, e-commerce, CMS integration, web performance, accessibility, migrations, developer onboarding, funnel pipelines, edge runtime architecture, edge rate limiting, offline-first PWA caching and background sync, real-time pub/sub bus, deploy, and responsive audits \u2014 routed through twenty-three modes. Use when asked to build or refactor web features or apps, design APIs or data models, deploy Hono edge micro-APIs, enforce sliding-window rate limiting, implement offline PWA service workers and mutation queues, deploy WebSockets and pub/sub messaging, implement e-commerce or CMS functionality, build funnel and checkout flows, fix performance or accessibility issues, audit mobile responsiveness, migrate sites and stacks, reverse-engineer legacy codebases into specs, orient developers on unfamiliar repositories, or ship builds. Not for design (design, refactor-ui, design), animation (animate), or mobile apps (mobile).",
+      "description": "Web engineering: frontend, backend, fullstack builds with layered security and design-contract usage, e-commerce, CMS integration, web performance, accessibility, migrations, developer onboarding, funnel pipelines, edge runtime architecture, edge rate limiting, offline-first PWA caching and background sync, real-time pub/sub bus, deploy, and responsive audits \u2014 routed through twenty-three modes. Use when asked to build or refactor web apps, design APIs or data models, deploy Hono edge micro-APIs, enforce sliding-window rate limiting, implement offline PWA service workers and mutation queues, deploy WebSockets and pub/sub messaging, implement e-commerce or CMS functionality, build funnel and checkout flows, fix performance or accessibility issues, audit mobile responsiveness, migrate sites and stacks, reverse-engineer legacy codebases, orient developers on unfamiliar repos, or ship builds. Not for design (muse-design), UI refactoring (muse-refactor), animation (muse-animate), or mobile apps (muse-mobile).",
       "path": "skills/agency-delivery/muse-webdev/SKILL.md",
       "version": "2.1.0",
       "category": "agency-delivery",
@@ -903,7 +903,7 @@
     },
     {
       "name": "muse-mobile",
-      "description": "Full mobile app department: iOS (SwiftUI), Android (Compose), cross-platform (React Native/Expo, Flutter), Universal Expo, progressive web apps, and app store optimization — routed through seven modes. Use when asked to build, refactor, or ship mobile apps, build universal Expo apps with New Architecture and NativeWind, convert web apps to native/PWA, implement native features (camera, push, offline), or improve app store visibility. Not for websites (webdev) or UI motion (animate mobile refs).",
+      "description": "Full mobile app department: iOS (SwiftUI), Android (Compose), cross-platform (React Native/Expo, Flutter), Universal Expo, progressive web apps, and app store optimization \u2014 routed through seven modes. Use when asked to build, refactor, or ship mobile apps, build universal Expo apps with New Architecture and NativeWind, convert web apps to native/PWA, implement native features (camera, push, offline), or improve app store visibility. Not for websites (muse-webdev) or UI motion (muse-animate).",
       "path": "skills/agency-delivery/muse-mobile/SKILL.md",
       "version": "2.0.0",
       "category": "agency-delivery",
@@ -1225,7 +1225,7 @@
     },
     {
       "name": "muse-qa-launch",
-      "description": "Pre-launch quality gate: cross-browser and device matrix planning, critical-path functional verification, front-end performance checklist (budgets), Core Web Vitals audit and production gate (INP/CLS/LCP/fonts), AI agent evaluation and synthetic edge testing (dual-model consensus, repro packs, regression scorecards, local Ollama/vLLM adapters), chaos fault injection and resilience testing (latency jitter, 502/504 drops, DB throttling, zero data loss), release-gate checklist with Block-or-Ship verdict, launch acceptance bundle with scroll checkpoints, post-fix regression, and Playwright smoke suites \u2014 routed through ten modes. Use when asked to QA a site before launch, verify a release candidate, audit Core Web Vitals (INP/CLS/LCP/fonts), evaluate AI agent pipelines, run synthetic edge tests, scaffold repro packs, test chaos/resilience, plan browser/device coverage, run Playwright smoke tests, or re-verify fixes. Not for fixing code (webdev), auditing UI visuals (refactor-ui), or deploying (devops).",
+      "description": "Pre-launch quality gate: cross-browser and device matrix planning, critical-path functional verification, front-end performance checklist (budgets), Core Web Vitals audit and production gate (INP/CLS/LCP/fonts), AI agent evaluation and synthetic edge testing (dual-model consensus, repro packs, regression scorecards, local Ollama/vLLM adapters), chaos fault injection and resilience testing (latency jitter, 502/504 drops, DB throttling, zero data loss), release-gate checklist with Block-or-Ship verdict, launch acceptance bundle with scroll checkpoints, post-fix regression, and Playwright smoke suites \u2014 routed through ten modes. Use when asked to QA a site before launch, verify a release candidate, audit Core Web Vitals, evaluate AI agent pipelines, run synthetic edge tests, scaffold repro packs, test chaos/resilience, plan browser/device coverage, run Playwright smoke tests, or re-verify fixes. Not for fixing code (muse-webdev), auditing UI visuals (muse-design / muse-refactor), or deploying (muse-devops).",
       "path": "skills/agency-delivery/muse-qa-launch/SKILL.md",
       "version": "2.1.0",
       "category": "agency-delivery",
@@ -1549,7 +1549,7 @@
     },
     {
       "name": "muse-brand",
-      "description": "Client and brand lifecycle engine: comprehensive brand intake, autonomous web research, sales pipeline qualification, ad and payment account access, cross-department brief synthesis, cross-border e-commerce operations, offboarding, brand asset fencing/font auditing, and multimodal story engine genesis — routed through eleven modes. Use when onboarding a new client or brand, scraping brand assets and web signals, qualifying sales leads, gathering ad account and payment credentials, synthesizing cross-department briefs, scaling cross-border e-commerce, generating brand narrative archetypes and OKLCH story matrices, auditing brand asset fencing and font licenses, offboarding an account, or auditing brand readiness checklists. Not for designing brand marks (design) or negotiating contracts (ops).",
+      "description": "Client and brand lifecycle engine: comprehensive brand intake, autonomous web research, sales pipeline qualification, ad and payment account access, cross-department brief synthesis, cross-border e-commerce operations, offboarding, brand asset fencing/font auditing, and multimodal story engine genesis \u2014 routed through eleven modes. Use when onboarding a new client or brand, scraping brand assets and web signals, qualifying sales leads, gathering ad account and payment credentials, synthesizing cross-department briefs, scaling cross-border e-commerce, generating brand narrative archetypes and OKLCH story matrices, auditing brand asset fencing and font licenses, offboarding an account, or auditing brand readiness checklists. Not for designing brand marks (muse-design) or negotiating contracts (muse-ops).",
       "path": "skills/agency-delivery/muse-brand/SKILL.md",
       "version": "2.0.0",
       "category": "agency-delivery",

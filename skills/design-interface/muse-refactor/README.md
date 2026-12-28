@@ -45,7 +45,7 @@ For visual-only cleanup of an existing interface, follow `templates/ui-cleanup.m
 
 - Validate `.agents/brand/design-contract.json` with `muse-design/scripts/design-contract.ts validate`, read the kept audit report at `.agents/audits/<artifact>-audit.md`, and protect every `Keep` item with evidence.
 - Capture baseline and after receipts at 1440, 390, and 320 (plus 768, 1280, 1920 for claimed-responsive pages), rerun `muse-design/scripts/tell-scan.ts check`, and diff the contract before/after cleanup.
-- Validate the written plan with `scripts/cleanup-plan.ts check <plan.json> [--strict]`; it checks evidence, views, contract/diff status, audit mapping, `Keep` protection, visual-only scope, and explicit `NOT RUN` boundaries, and never captures pixels or edits UI.
+- Validate the written plan with `scripts/cleanup-plan.ts check <plan.json> [--strict]`; it requires a contract path plus validation/diff receipts, prefixed viewport labels such as `desktop-1440` accepted, evidence, views, audit mapping, `Keep` protection, visual-only scope, and explicit `NOT RUN` boundaries; it never captures pixels or edits UI.
 
 ---
 

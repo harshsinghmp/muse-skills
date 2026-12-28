@@ -208,7 +208,7 @@ describe("muse-qa-launch preservation — frontmatter discovery surface", () => 
     expect(description).toStartWith("Pre-launch quality gate:");
     expect(description).toContain("routed through ten modes.");
     expect(description).toContain(
-      "Not for fixing code (webdev), auditing UI visuals (refactor-ui), or deploying (devops).",
+      "Not for fixing code (muse-webdev), auditing UI visuals (muse-design / muse-refactor), or deploying (muse-devops).",
     );
     for (const trigger of [
       '"qa"',
