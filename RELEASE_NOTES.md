@@ -1,3 +1,64 @@
+# 🏛️ Muse Skills v10.5.0 — Design Contracts, Current Web Standards, and Stage 5 Hardening
+
+> **Minor release: turns `muse-design` into a contract-first design system with offline validation, read-only source extraction, contract-grounded prompts, audit reports, and end-to-end contract receipts across webdev, refactor, QA, new-project, and content, then closes the Stage 5 design and animation hardening series.** 1,288 automated tests across 101 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## ✨ Highlights
+
+### 🎨 Contract-first design workflow (`muse-design` 2.12.0)
+- **Persistent design contract and validator:** versioned design-system contract with typed tokens, contrast pairs and named-token component bindings, plus `validate`, `diff` and Tailwind/DTCG `export` commands by @openbotgit[bot] in #672.
+- **Source extraction and 2027 web standards:** extracts tokens, overrides, contrast pairs and gaps from local CSS, HTML snapshots, DTCG JSON and CSS-variable captures; adds the 2027 viewport, QA, WCAG 2.2 AA, Core Web Vitals and critic rules by @harshsinghmp in #676 and @openbotgit[bot] in #669.
+- **Authority, decision and revision rules:** adds design-system authority and precedence, `replace`/`branch` revision semantics, and the decision brief/adoption workflow by @harshsinghmp in #670 and @openbotgit[bot] in #668.
+- **Contract-grounded prompt compiler:** compiles required design-system blocks, structure and targeted edits from a validated contract, rejecting missing contracts, directionless slop removal and wordmark mutation by @harshsinghmp in #708.
+
+### 🔗 Downstream contract chain
+- **Webdev, refactor and QA receipts:** adds `muse-webdev` 2.1.0 contract usage, `muse-refactor` 2.1.0 audit-backed UI cleanup, and `muse-qa-launch` 2.1.0 Ship/Block acceptance bundles with nine scroll checkpoints plus preservation tests by @harshsinghmp in #694, #696, #698, #700.
+- **New-project seed and content media rules:** scaffolds projects with a personalized `.agents/brand/design-contract.json` (`muse-new-project` 3.1.0) and carries media-generation rules into video, UGC and thumbnail prompts (`muse-content` 2.1.0) by @harshsinghmp in #689, #702.
+
+### 🛠️ Design craft, safety and animation
+- **Prompt craft, logos, slides, media, motion and audits:** adds prompt building/review, SVG logo geometry and preview sheets, deck plans and motion storyboards, image/video generation rules, scroll-motion reports, and audit report/tell-scan tooling by @harshsinghmp in #678, #681, #683, #685, #687, #691.
+- **Stage 5 design and animation hardening:** fixes 26 findings and four hard requirements across `muse-design` 2.12.0 and `muse-animate` 2.1.0, covering logo preview sandboxing, canvas CSP audit, DTCG/OKLCH round-trips, Motion/Anime.js accuracy, reduced-motion and duration rules, accessibility and canonical routing by @harshsinghmp in #712, #713, #714, #715, #716, #717, #718, #719, #720, #721, #722, #723; docs, version metadata and ledger consolidated by @openbotgit[bot] in #725 and @harshsinghmp in #726.
+
+---
+
+## 🛠️ What's Changed
+
+### ✨ Features
+- **Design contract, source extraction and request compiler** (`muse-design`): persistent contract, offline validator, read-only extraction, 2027 web standards, decision/adoption, authority/precedence, acceptance fixes, prompt craft/compile, logo geometry, slide/motion timing, media briefs, scroll-motion reports and audit/tell-scan by @openbotgit[bot] in #668, #669, #672 and @harshsinghmp in #670, #674, #676, #678, #681, #683, #685, #687, #691, #708.
+- **Downstream contract consumers:** `muse-webdev` contract usage, `muse-refactor` UI cleanup, `muse-qa-launch` acceptance bundle and preservation tests, `muse-new-project` design-contract seed, and `muse-content` media rules by @harshsinghmp in #689, #694, #696, #698, #700, #702.
+
+### 🐛 Fixes
+- **Prompt-craft safety:** accepts negated guardrail constraints, bounds negation to the current clause, and rejects comma/`but`/`then` bypasses while keeping honest drafts passing by @harshsinghmp in #680, #704.
+- **Snapshot containment and review fixes:** blocks linked stylesheet escapes from HTML snapshots and resolves eight review findings across design, webdev and refactor tooling by @harshsinghmp in #706, #710.
+- **Stage 5 accuracy and safety:** sandboxes logo previews, hardens the canvas CSP/markup audit, repairs DTCG/OKLCH round-trips, aligns CSS/contrast/type rules, corrects Motion/Anime.js/GSAP/CSS/diagram examples, 3D and native accessibility, cross-skill routing names and branding benchmark wording by @harshsinghmp in #712, #713, #714, #715, #716, #717, #718, #719, #720, #721, #722, #723.
+
+### 📚 Documentation
+- **Stage 5 docs and ledger:** consolidated `[Unreleased]` changelog and `llms.txt` for PRs #712-#723, recorded `HARD-05` and `POL-03` deferrals, marked parked draft PR #724 as excluded, advanced skill versions and checkpointed the docs ledger by @openbotgit[bot] in #725 and @harshsinghmp in #726.
+
+### 🏗️ Infrastructure
+- **Post-release ledgers and back-merge:** back-merged v10.4.2 into `dev` and advanced docs-ledger checkpoints after each merged change by @harshsinghmp in #665, #666, #671, #673, #675, #677, #679, #682, #684, #686, #688, #690, #692, #693, #695, #697, #699, #701, #703, #705, #707, #709, #711.
+
+---
+
+## 📊 Verification
+
+| Metric | v10.4.2 | v10.5.0 |
+|:---|:---|:---|
+| Automated Tests | 1,082 | **1,288** |
+| Test Files | 95 | **101** |
+| Slash Commands per Harness | 471 | **471** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.4.2...v10.5.0
+
 # 🏛️ Muse Skills v10.4.2 — Live Harness Health Guard & Updateagents Compiled-Destination Fix
 
 > **Patch release: makes the weekly harness health scan run live against every registry entry with an official-host redirect allowlist before release, stops `updateagents` from treating compiled IDE files as hand-written instruction sources, and fixes worktree-safe release state plus truthful git preflight exit status.** 1,082 automated tests across 95 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
