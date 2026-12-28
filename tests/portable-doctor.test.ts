@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { exportSkills, getSkills, SUBMODE_ALIASES } from "../scripts/export-commands";
+import { isNonRoutedSupportReference } from "../scripts/support-references";
 
 const REPO_ROOT = join(import.meta.dir, "..");
 const DOCTOR = join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/doctor.ts");
@@ -88,6 +89,7 @@ describe("portable doctor (installed skill, no repo)", () => {
       // Complete the one detected destination exactly as the exporter would.
       const commands = join(home, ".claude", "commands");
       const skills = getSkills();
+      let expectedModes = 0;
       for (const skill of skills) writeFileSync(join(commands, `${skill.name}.md`), "# command\n");
       for (const alias of SUBMODE_ALIASES) writeFileSync(join(commands, `${alias.command}.md`), "# alias\n");
       for (const skill of skills) {
@@ -95,12 +97,18 @@ describe("portable doctor (installed skill, no repo)", () => {
         if (!existsSync(refs)) continue;
         for (const file of readdirSync(refs)) {
           if (!/^[a-z0-9-]+\.md$/.test(file)) continue;
+          // Mirror the exporter and the support-reference registry: non-routed
+          // support refs get no command file. If doctor's duplicate allowlist
+          // drifts, either its mode count or harness-surfaces check fails.
+          if (isNonRoutedSupportReference(skill.name, file)) continue;
+          expectedModes += 1;
           writeFileSync(join(commands, `${skill.name}-${file.replace(/\.md$/, "")}.md`), "# mode\n");
         }
       }
       run(home, workspace, "--fix");
       const result = run(home, workspace, "--json");
       const report = JSON.parse(result.stdout);
+      expect(report.modes).toBe(expectedModes);
       const failed = report.checks.filter(
         (check: { ok: boolean; id: string }) => !check.ok && check.id !== "version-marker",
       );

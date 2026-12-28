@@ -7,7 +7,7 @@
 **Production-grade skills for AI coding agents. Turn any coding assistant into an autonomous senior engineering team and full-service digital agency with persistent context, automated verification gates, and zero external dependencies.**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=for-the-badge)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-10.4.2-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
+[![Version](https://img.shields.io/badge/Version-10.5.0-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
 [![Skills Count](https://img.shields.io/badge/Skills-46%20Available-purple.svg?style=for-the-badge)](#-complete-skill-catalog)
 [![Tests Passing](https://img.shields.io/badge/Tests-CI%20Green%20Required-brightgreen.svg?style=for-the-badge)](.github/workflows/ci.yml)
 [![Runtime Compatibility](https://img.shields.io/badge/Compatible%20With-OpenCode%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Hermes%20%7C%20OpenClaw-orange.svg?style=for-the-badge)](#-runtime-compatibility)
@@ -19,7 +19,7 @@
 npx skills add harshsinghmp/muse-skills
 
 # 🚀 Option B: Instant Remote Setup (46 Skills + 471 Slash Commands Per Harness — No Clone Needed)
-curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v10.4.2/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v10.5.0/scripts/install.sh | bash
 
 # 🛠️ Option C: Manual Setup (From Source)
 git clone https://github.com/harshsinghmp/muse-skills.git && cd muse-skills && bun run setup
@@ -346,7 +346,7 @@ The router picks a department and a mode from a prompt. Its accuracy is measured
 | `v9` | unseen | 40 | 2 (5.0%) | 14 (35.0%) |
 
 
-**Mode coverage**: 200 of 415 routable modes (48%) carry a curated routing signal; the other 215 are reachable only by name/description matching (`routing-coverage.json`, gated by `bun run check:routing:coverage`).
+**Mode coverage**: 204 of 415 routable modes (49%) carry a curated routing signal; the other 211 are reachable only by name/description matching (`routing-coverage.json`, gated by `bun run check:routing:coverage`).
 
 Measured 2026-12-03. The **tuned** set is where the router's vocabulary exists; the **unseen** sets are prompts written blind by independent agents, never used for tuning. Read the unseen rows as the honest state of the routing long tail — `bun run check:routing:matrix` fails if any row drops, and `bun run sync:routing:baseline` is the only way to accept a lower number.
 <!-- routing-matrix:end -->
@@ -354,6 +354,8 @@ Measured 2026-12-03. The **tuned** set is where the router's vocabulary exists; 
 ### Changing a skill
 
 A skill change is a cascade: a mode file feeds `skills.json`, the dispatch directory, mode signals, three routing artifacts, five discovery surfaces and the README. Run the ordered cascade rather than remembering it — `scripts/change-skill.ts` (`bun run change:skill --type new-mode|new-skill|edit-mode|edit-skill|rename-mode`) regenerates in dependency order and stops at the first failure. The reasoning, the manual remainder, and which shipped skill does each step are in [`docs/SKILL-CHANGE-PLAYBOOK.md`](docs/SKILL-CHANGE-PLAYBOOK.md).
+
+Design changes additionally close the section 10 acceptance gaps with the P0/P1 coverage audit through `scripts/audit-design-coverage.ts` (`bun run check:design:coverage`), which checks the `tests/fixtures/muse-design-coverage-matrix.json` mapping recorded in [`docs/muse-design-coverage-signoff.md`](docs/muse-design-coverage-signoff.md).
 
 ### Keeping the labels honest
 

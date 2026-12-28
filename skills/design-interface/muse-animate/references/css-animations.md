@@ -1,6 +1,6 @@
 # CSS Animations, Transitions & Modern Motion
 
-The cheapest tool for quick fixes: hovers, presses, state toggles, and predetermined motion. Runs off the main thread — beats JS under load.
+The cheapest tool for quick fixes: hovers, presses, state toggles, and predetermined motion. `transform`/`opacity` animations run on the compositor off the main thread — beat JS under load; layout properties (`height`, `grid-template-rows`) still trigger main-thread layout.
 
 ## When to load
 
@@ -56,7 +56,7 @@ Make non-interpolable values (gradients, colors) animatable:
 --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);   /* iOS drawer */
 ```
 
-- `steps(4)` — stepped/discrete (countdown, sprite). `steps(4, jump-term)` — `jump-start`/`jump-end`/`jump-none`/`jump-both` pick where the step lands.
+- `steps(4)` — stepped/discrete (countdown, sprite). `steps(4, jump-end)` — a step position (`jump-start`/`jump-end`/`jump-none`/`jump-both`) picks where the step lands; `jump-end` is the default.
 - `linear()` — arbitrary curve, incl. an n-point spring without `cubic-bezier`:
   `--spring: linear(0, 0.14 4%, 0.94 17%, 1.15 24% 30%, 1.02 43%, 0.98 51%, 1 77%, 1);` — overshoot >1 then settle (Generated Spring-style bounce).
 - Built-in `ease`/`ease-out` are too weak for deliberate UI — use the strong tokens.
@@ -158,7 +158,7 @@ Toggle `data-active` in/out of `startViewTransition` to curtain the old state ov
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-  .overlay { transition: opacity 300ms ease; opacity: 0; }
+  .overlay { transition: opacity 200ms ease; opacity: 0; }
   .overlay[data-active] { opacity: 1; transform: none; } /* short opacity fade instead of scale */
 }
 ```
@@ -176,17 +176,22 @@ el.getAnimations().forEach(a => a.cancel());
 
 Hardware-accelerated, interruptible, no library. Respect reduced motion via `matchMedia("(prefers-reduced-motion: reduce)")`.
 
-## 8. Tailwind
+## 8. Tailwind v4 (CSS-first `@theme`)
 
-```js
-// tailwind.config — extend keyframes + animation
-theme: {
-  extend: {
-    keyframes: { fadeIn: { from: { opacity: 0 }, to: { opacity: 1 } } },
-    animation: { "fade-in": "fadeIn 300ms cubic-bezier(0.23,1,0.32,1) forwards" },
+For production, default to semantic CSS, then UnoCSS with the Tailwind v4 preset for utilities, and use pure Tailwind only when explicitly requested.
+
+```css
+@import "tailwindcss";
+
+@theme {
+  --animate-fade-in: fadeIn 300ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 }
-// usage: class="animate-fade-in" (arbitrary: animate-[fade-in_300ms_ease-out])
+/* usage: class="animate-fade-in" (arbitrary: animate-[fade-in_300ms_ease-out]) */
 ```
 
 ## 9. Patterns
@@ -209,7 +214,7 @@ theme: {
 /* Border beam — conic-gradient rotating angle via @property */
 ```
 
-- Seamless marquee loop: duplicate the item sequence so end meets beginning, animate the track `0 → -50%` linear, keep item widths stable (no jumps), mask/fade the entry/exit edges, pause-or-slow on hover only when interaction is useful. Never animate must-read unique content; no CPU-heavy shadows/filters on moving items.
+- Seamless marquee loop: duplicate the item sequence so end meets beginning, animate the track `0 → -50%` linear, keep item widths stable (no jumps), and mask/fade the entry/exit edges. Any marquee that moves automatically for more than 5 seconds in parallel with other content needs a keyboard-focusable pause/stop control (or hide mechanism) per WCAG 2.2.2 — toggle `animation-play-state: paused` (or a `data-paused` attribute); hover-only pause/slow does not satisfy it. Under `@media (prefers-reduced-motion: reduce)`, stop the track with a static fallback (`animation: none`). Never animate must-read unique content; no CPU-heavy shadows/filters on moving items.
 - Word reveal (no library): `opacity 0 → 1`, `translateY(20px) → 0`, `0.8s cubic-bezier(0.16,1,0.3,1)`, `transition-delay: calc(var(--word-index) * 0.07s)`; fire once via `IntersectionObserver` at ~20% visible. Keep content visible without JS (`html.js` gate hides only post-activation) and expose the full sentence via `aria-label`. Masked variant: words rise `yPercent 110 → 0` through `overflow: hidden` word masks, trigger at ~82% viewport.
 - Progressive blur edge: stack 5–6 full-size layers with rising `backdrop-filter: blur(0.5px → 16px)` under staggered linear `mask` bands so blur deepens toward the edge; `pointer-events: none`, z-index above content but below modals, and real background behind it (backdrop-filter blurs what is behind).
 - Cursor spotlight reveal: two identically-composed stacked images, feathered radial `mask-image` on the overlay driven by CSS vars, raw pointer eased toward render position in one `requestAnimationFrame` loop (`~0.1` ease), radius collapsing to `0` on pointer exit — never leave a stale spotlight. Keep the native cursor unless the design demands otherwise.
@@ -231,19 +236,21 @@ theme: {
 - `overlay ... allow-discrete`: defers top-layer removal until the exit finishes (else a popover/dialog drops behind content mid-fade). `overlay` is read-only — list it in `transition-property`, never set `overlay: auto`.
 - `@starting-style` is the "from" state for the first style update — without it (or with it placed before the open rule), the entry never animates. Shorthand form: `transition-behavior: allow-discrete;` applies to every discrete property in the list.
 
-## 11. Animating `height: auto`
+## 11. Animating `height: auto` (layout-triggering)
+
+These examples animate `grid-template-rows`/`height`, so they are layout-triggering (not compositor-only) — use them only when content must push siblings, and respect reduced motion.
 
 ```css
-/* Grid track (broadest support; child must not force height) */
+/* Grid track (broadest support; layout-triggering; child must not force height) */
 .acc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 300ms ease; }
 .acc.open { grid-template-rows: 1fr; }
 .acc > .inner { overflow: hidden; min-height: 0; }
 
-/* calc-size() — wraps any intrinsic size */
+/* calc-size() — wraps any intrinsic size; layout-triggering */
 .acc { height: 0; overflow: hidden; transition: height 300ms ease; }
 .acc.open { height: calc-size(auto, size); }
 
-/* interpolate-size — keywords become interpolable (global, affects ALL transitions) */
+/* interpolate-size — layout-triggering; keywords become interpolable (global, affects ALL transitions) */
 :root { interpolate-size: allow-keywords; }
 .acc { height: 0; overflow: hidden; transition: height 300ms ease; }
 .acc.open { height: auto; }

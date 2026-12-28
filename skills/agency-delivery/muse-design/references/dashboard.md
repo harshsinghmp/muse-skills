@@ -15,10 +15,16 @@
 - Do not invent metrics, totals, or real-time behavior. Label mock data and
   assumptions; define refresh/partial-data cues and timezone/date formats.
 - Dense does not mean cramped: preserve typographic hierarchy, row rhythm,
-  hover/focus/selected cues, keyboard operation, and >= 40–44px targets.
-- Adaptation at 390px is designed (columns/priorities transform into rows,
-  stacked cards, or scrollable table with pinned identity column), never a
-  squeezed desktop table or accidental horizontal page scroll.
+  hover/focus/selected cues, keyboard operation, labels/errors, and pointer
+  targets ≥24×24 CSS px where exceptions do not apply (~44–48px touch /
+  comfortable dense controls).
+- Adaptation at 390px and 320px reflow is intentionally designed (columns/
+  priorities transform into rows, stacked cards, or scrollable table with pinned
+  identity column), never a squeezed desktop table or accidental page overflow.
+  Use the 2027 standard: mobile-first, 1440×900 desktop reference, required QA
+  views 1440/390/320/768/1280/1920, full matrix where density changes, fluid
+  `clamp()` type/spacing, `minmax()`/`auto-fit`/container queries, dynamic
+  viewport units/safe areas, and WCAG 2.2 AA.
 - Measurement/reporting strategy belongs to `muse-analytics:dashboards`;
   component library/system construction belongs to `uikit`.
 
@@ -28,10 +34,11 @@ Minimum inputs: role(s), screen job, key questions/decisions, data entities and
 available fields, actions (view/filter/export/edit/bulk), freshness/refresh
 needs, current tokens/system, target devices, and constraints/regulations.
 
-Defaults if missing: desktop-first dense layout with 390px responsive
-adaptation; neutral data palette; standard table + filters + saved views. Ask
-at most one question if the primary role or core decision is ambiguous enough
-to change the whole structure.
+Defaults if missing: mobile-first dense layout with 1440×900 desktop reference,
+390 mobile and 320 reflow adaptation; neutral data palette; standard table +
+filters + saved views. Mark non-web artifacts `N/A` with reason. Ask at most one
+question if the primary role or core decision is ambiguous enough to change the
+whole structure.
 
 ## Deliverable
 
@@ -40,11 +47,17 @@ to change the whole structure.
 3. Layout spec by zones: navigation, KPI/alert summary, filters/saved views,
    data table/chart area, row/detail drawer, bulk actions.
 4. Component and state matrix: table, filters, charts, cards, trays/dialogs,
-   with empty/loading/partial/error/selected states at 390 and 1280.
-5. Tokens/roles, density spec (row heights, spacing, type scale), accessible
-   labels/landmarks, keyboard path, and responsive transformation rules.
+   with empty/loading/partial/error/selected states at 1440/390/320/768/1280/1920
+   (plus full matrix where density/media changes).
+5. Fluid/intrinsic tokens/roles, density spec (row heights, spacing, type
+   scale), accessible labels/landmarks, keyboard path, dialog/navigation
+   semantics, and responsive transformation/container-query rules.
 6. Copy for labels, empty/error/loading states and confirmations.
-7. Checks table with `PASS / FAIL / NOT RUN / N/A` and evidence notes.
+7. Performance/media plan for large datasets: LCP/INP/CLS p75 targets
+   (≤2.5s/≤200ms/≤0.1), responsive images/charts, font/JS/render/DOM budget,
+   lazy/priority loading, stable dimensions.
+8. Checks table with `PASS / FAIL / NOT RUN / N/A`, evidence labels
+   (`Verified / Not tested / Inferred / Blocked`), and real browser/device notes.
 
 ## Procedure
 
@@ -56,17 +69,22 @@ to change the whole structure.
 3. Specify filters, search, saved views, sorting, pagination/load-more, and
    bulk/row actions; include selection and permission states.
 4. Design the data table: column alignment by data type, readable row height,
-   sticky header, truncation/tooltips, sort/filter affordances, and 390px
-   behavior.
+   sticky header, truncation/tooltips, sort/filter affordances, and intentional
+   390/320 behavior using intrinsic/scrollable patterns with pinned identity.
 5. Specify charts by intent (bar comparison, line trend, etc.) with zero
    baselines, direct labels, accessible summaries, and colour-blind-safe
-   redundant encoding.
+   redundant encoding; reserve dimensions/aspect ratios to avoid layout shift.
 6. Define states for each region and data state: empty (first use), filtered
    zero, loading skeleton, partial/stale, error/retry, success toast.
-7. Apply token roles, density scale, focus-visible, keyboard order, contrast,
-   and touch/target rules; annotate responsive collapse.
-8. Verify with `interface-patterns.md` and `visual-foundations.md`; record
-   checks and explicit `NOT RUN` items.
+7. Apply WCAG 2.2 AA focus-visible, keyboard order, contrast, labels/errors,
+   zoom/reflow, and pointer target rules; use fluid `clamp()` type/spacing,
+   Grid/Flexbox/intrinsic layouts, `@container` where components adapt
+   independently, `dvh`/`svh` and safe-area insets where relevant. Record any
+   fixed-px exceptions with reasons; no viewport-only text sizing.
+8. Verify with `interface-patterns.md`, `visual-foundations.md`, and the 2027
+   web standard; run actual browser/device checks where available, mark unrun
+   checks `NOT RUN` / `Not tested`, and never pass simulation as real testing.
+   Use `templates/responsive-qa-checklist.md` and `templates/design-critique.md`.
 
 ## Mode-specific checks
 
@@ -79,13 +97,19 @@ to change the whole structure.
 - [ ] Bulk actions show selection count, confirmation/undo, and permission
       handling; destructive actions are separate.
 - [ ] Charts have one takeaway, truthful axes, direct labels, and accessible
-      text/data alternatives; no colour-only meaning.
-- [ ] 390px and 1280px layouts specified; no unintended horizontal scroll or
-      cramped controls; targets >= 40–44px.
-- [ ] Keyboard navigation, focus-visible, labels/landmarks, and contrast
-      verified or marked `NOT RUN`.
+      text/data alternatives; no colour-only meaning; media has explicit size.
+- [ ] 1440/390/320/768/1280/1920 layouts specified (plus full matrix where
+      appropriate); mobile-first, intentional 390/320 transformation, no
+      unintended horizontal scroll, fluid type/spacing/intrinsic layout, and
+      fixed-px exceptions documented.
+- [ ] Keyboard navigation/focus-visible, labels/errors, accessible navigation/
+      dialogs, contrast, 200% zoom, reduced motion, and targets ≥24×24 CSS px
+      (prefer ~44–48px touch) verified or marked `NOT RUN`.
+- [ ] Performance targets and budget checked or `NOT RUN`: p75 LCP ≤2.5s,
+      INP ≤200ms, CLS ≤0.1, images/fonts/JS/DOM/stable layout.
 - [ ] Mock/invented values are labelled; refresh/timestamp/partial cues stated.
-- [ ] Checks table includes receipts; no unverified "ready" claim.
+- [ ] Checks table includes receipts and evidence labels; no unverified "ready"
+      claim or self-certification.
 
 ## Routing
 
@@ -105,9 +129,9 @@ Anti-triggers: landing-page hero design, slide decks, logo/brand identity.
 
 Load only the linked sections:
 
-- `visual-foundations.md` §2 (colour/hierarchy), §4 (spacing/grid), §5 (layout/
-  scanning)
-- `interface-patterns.md` §1 (states), §2 (controls/forms), §4 (cards/lists/
-  tables), §8 (charts/data display), §9 (measurements)
-- `evidence-protocol.md` §1 (status vocabulary), §2 (baseline/evidence),
-  §3 (read-only boundaries)
+- `web-standards-2027.md` §1 Applicability/N/A, §2 Viewports, §3 Layout, §4 Fluid sizing, §5 Viewport/safe areas, §6 Media, §7 Fixed-value flags, §8 Accessibility, §9 Performance/CWV, §10 QA/evidence
+- `design-critic-2027.md` §2 Scorecard, §5 Findings, §7 Responsive checks, §8 Process
+- `visual-foundations.md` §2 (colour/hierarchy), §4 (spacing/grid), §5 (layout/scanning)
+- `interface-patterns.md` §1 (states), §2 (controls/forms), §4 (cards/lists/tables), §8 (charts/data display), §9 (measurements)
+- `evidence-protocol.md` §1 (status vocabulary), §2 (baseline/evidence), §3 (read-only boundaries)
+- `templates/responsive-qa-checklist.md` and `templates/design-critique.md` for browser QA and critic receipts

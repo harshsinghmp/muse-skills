@@ -75,6 +75,14 @@ Web fonts cause Flash of Unstyled Text (FOUC) or Flash of Invisible Text (FOIT) 
 
 ---
 
+## Scroll Checkpoints & Motion Stability
+
+Before a Ship verdict, verify vertical scroll stability at `1440`, `390`, and `320` to catch layout shift, sticky overlap, and scroll-jacking that lab metrics miss:
+
+1. Capture `top`, `middle`, and `bottom` checkpoints per required view with a receipt path; confirm `focusVisible`, `noShift`, and `readable` are true.
+2. Confirm `keyboard-scroll` reaches every focusable control, `scroll-restoration` returns to the same offset, `reduced-motion` disables or shortens motion, `content-without-motion` keeps content visible, and `no-scroll-jacking` holds (no forced smooth-scroll or pin hijack).
+3. Feed the checkpoints and metrics into `scripts/acceptance-bundle.ts check` (`templates/acceptance-bundle.md`); missing or failed checkpoints block Ship. Rendered-motion checks stay `NOT RUN` until a named human records receipts.
+
 ## Vitals Threshold & Gate Verdict Matrix
 
 | Metric | Target (Good) | Needs Improvement | Block Threshold (Fail) | Inspection Method |

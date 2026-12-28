@@ -4,7 +4,7 @@ aliases: ["Agent Engine","DOX Engine","agent-engine","dox-engine","new-project"]
 description: "Project creator, client onboarding engine, companion configurator, DOX Engine, and Agent Engine provisioner. 7-stage pipeline: identity, hierarchical decision tree (archetype → framework → CMS/commerce → DB/auth → styling/motion → palette → deployment), official installs and companion wiring, OKLCH/BEM tokens, a client onboarding interview (contacts, business model, ICP, objections, competitors, offerings, scope, terms, access, integrations) rendering every Client-Intake doc plus start-here.md from real answers, context compilation, and closeout. Bootstraps Agents-First architecture (AGENTS.md, 9-folder .agents/ container, standards, brand tokens, cognitive memory) for Next.js 16, Astro, Instatic, Roots Bedrock, Expo, plus Payload/Puck, StudioCMS, Emdash, Keystatic, WollyCMS, Medusa v2, Stripe/Razorpay/Vendure, Drizzle/Neon/Supabase/Postgres/SQLite, and Capacitor. Trigger on 'new-project', 'Agent Engine', 'DOX Engine', 'onboard a client project', 'scaffold Project OS', or 'agent-governed workspace'."
 argument-hint: "[scaffold|new-project|Agent-Engine|DOX-Engine|client-onboarding]"
 user-invocable: true
-version: 3.0.0
+version: 3.1.0
 author: DOX Engine Provisioner
 license: Apache-2.0
 platforms: [macos, linux, windows]
@@ -15,14 +15,14 @@ metadata:
   aliases: ["Agent Engine","DOX Engine","agent-engine","dox-engine","new-project"]
   suggested_skills: ["muse-updateagents","muse-updatedocs","muse-git","muse-code-review"]
   hermes:
-    tags: [scaffolding, governance, project-os, architecture, nextjs, astro, instatic, expo, capacitor, nanostores, wordpress, dox, agent-engine, dox-engine]
+    tags: [scaffolding, governance, project-os, architecture, nextjs, astro, instatic, expo, capacitor, nanostores, wordpress, dox, agent-engine, dox-engine, design-contract]
     related_skills: [muse-updateagents, muse-updatedocs, muse-git, muse-code-review]
     suggested_skills: [muse-updateagents, muse-updatedocs, muse-git, muse-code-review]
     requires_tools: [bash, view_file, write_to_file]
   openclaw:
     category: core-engine
     suggested_skills: [muse-updateagents, muse-updatedocs, muse-git, muse-code-review]
-    primary_triggers: ["new-project","Agent Engine","DOX Engine","scaffold Project OS","initialize agent workspace"]
+    primary_triggers: ["new-project","Agent Engine","DOX Engine","scaffold Project OS","initialize agent workspace","seed design contract"]
     requires_tools: [bash, view_file, write_to_file]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
 ---
@@ -278,6 +278,7 @@ The provisioner enforces **Zero Half-Baked Stubs**. Every selected technology is
 - `.agents/skills/oklch-skill/`: Automatically provisions project-scoped `oklch-skill` (strictly project-only, zero global pollution) with full color conversion, APCA/WCAG contrast guidelines, gamut clamping, and UnoCSS Wind 4 `@theme` mappings.
 - `src/styles/semantic.css`: Reusable semantic BEM classes (`.c-card`, `.c-button`, `.c-product-grid`, `.c-product-card`, `.c-cart-drawer`).
 - `src/styles/animations.css`: Hardware-accelerated GPU animations with `prefers-reduced-motion` compliance.
+- `.agents/brand/design-contract.json`: Seeded from `muse-design/templates/design-contract.json` as the validated starter design system of record (name and date personalized; tokens, contrast pairs, and component bindings preserved) so `muse-design`, `muse-webdev`, and `muse-qa-launch` share one contract.
 
 ### Stage 5: Client Onboarding Interview (Answers, Not Placeholders)
 The engine treats client onboarding as a first-class stage, not a post-scaffold afterthought. It never invents client identity. Two entry paths produce the same profile:
@@ -311,6 +312,7 @@ It then runs `brand/scripts/intake-compiler.ts` to compile `.agents/brand/` (`vo
 - Populates `.agents/context/decisions.md` with dynamic Architectural Decision Records (ADR-001 through ADR-006).
 - Populates `.agents/context/product.md` with dynamic project vision, target audience, problem statement, and catalog offerings.
 - Provisions `.agents/brand/CONTENT_MAP.md` establishing the Zero-Hardcoded-Strings CMS Hand-Off Blueprint (mapping UI components to content files or CMS collections for non-technical client editing).
+- Seeds `.agents/brand/design-contract.json` from the `muse-design` starter contract for projects this engine creates; upstream brand templates stay untouched, and re-runs preserve local contract edits unless `--force` is passed.
 - Records initial shipped state in `.agents/context/current.md` and `.agents/context/architecture.md`.
 
 **Poka-Yoke Architectural Scaffolding Contracts**:

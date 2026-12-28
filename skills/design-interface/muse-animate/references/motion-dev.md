@@ -24,7 +24,7 @@ import { domAnimation } from "motion/react";
 ```
 
 - `domAnimation` = transforms + `AnimatePresence`; `domMax` adds `drag` + `layout` animations. Choosing `domAnimation` over `domMax` saves ~17kb.
-- Leaf/RSC component only needs `useAnimate`: `import { useAnimate } from "framer-motion/mini"` (~5kb).
+- Leaf/RSC component only needs `useAnimate`: `import { useAnimate } from "motion/react-mini"` (minimal bundle).
 - `<LazyMotion features={...} strict>` throws at runtime if a child uses a feature you didn't load — catches accidental full-bundle usage.
 
 ## 2. Core props
@@ -52,12 +52,12 @@ import { domAnimation } from "motion/react";
 Prefer springs — they feel natural, carry velocity through interruption, settle physically.
 
 ```js
-{ type: "spring", duration: 0.5, bounce: 0.2 }          // Apple-style (recommended)
+{ type: "spring", visualDuration: 0.4, bounce: 0.2 }    // Apple-style (recommended)
 { type: "spring", stiffness: 100, damping: 10, mass: 1 } // physics-style
 { duration: 0.2, ease: "easeOut" }                       // tween (fixed duration)
 ```
 
-Easings: `"easeOut"`, `"easeInOut"`, `"ease"`, `"linear"`, or a `[a,b,c,d]` cubic-bezier array.
+`visualDuration` is in seconds and carries interruption velocity; `duration` + `bounce` still works when velocity does not matter. Easings: `"easeOut"`, `"easeInOut"`, `"ease"`, `"linear"`, or a `[a,b,c,d]` cubic-bezier array.
 
 ### Tuning bands
 
@@ -226,7 +226,7 @@ React-first above; deltas when the stack differs:
 ## Gotchas
 
 - **Import `motion/react`, not `framer-motion`** (v11 renamed it).
-- **`x`/`y`/`scale` shorthands run on the main thread and drop frames under load** — use `transform: "translateX(100px)"` strings, which are hardware-accelerated.
+- **Assuming only `transform` strings are accelerated** — independent `x`/`y`/`scale` shorthands and full `transform` strings are both compositor-driven and hardware-accelerated in capable browsers/devices (independent transforms are a Motion advantage over WAAPI/CSS); test on target devices.
 - Animate `transform` + `opacity` only; never `width`/`height`/`top`/`left` (layout thrash). `layout` is the sanctioned way to animate size/position.
 - Never animate from `scale(0)` — use `scale(0.9–0.97)` + `opacity: 0`.
 - Give every `<AnimatePresence>` child a stable `key`; with `mode="wait"` a missing/failing exit can deadlock the enter.

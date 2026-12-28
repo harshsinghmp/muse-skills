@@ -58,11 +58,14 @@ gsap.to(".card", {
   duration: 0.6, ease: "power2.out",
 });
 
-// Scrub — tie progress to scroll position
-gsap.to(".progress", {
-  width: "100%",
-  scrollTrigger: { trigger: ".container", start: "top top", end: "bottom bottom", scrub: true },
-});
+// Scrub — tie progress to scroll position (scaleX is compositor-only; .progress { transform-origin: left; })
+gsap.fromTo(".progress",
+  { scaleX: 0, transformOrigin: "left" },
+  {
+    scaleX: 1,
+    scrollTrigger: { trigger: ".container", start: "top top", end: "bottom bottom", scrub: true },
+  },
+);
 
 // Pin a section
 ScrollTrigger.create({
@@ -86,7 +89,7 @@ ScrollTrigger.batch(".card", {
 - `anticipatePin: 1` pads the scroller ahead of a pin instead of injecting a spacer on pin — kills the one-frame layout jump on pin-triggering sections.
 - `fastScrollEnd: true` forces a positional recalc when momentum ends — resolves the "settle" drift you see when Lenis/ScrollSmoother momentum outlives a fast flick.
 - `scrub: true` (or a number = smoothing) ties animation to scroll; `toggleActions` for play/pause/restart.
-- Non-scroll animations must call `ScrollTrigger.refresh()` after layout changes (fonts, images load).
+- Scroll-triggered animations must call `ScrollTrigger.refresh()` after layout changes (fonts, images load, dynamic content).
 
 ## 5. React integration
 
@@ -217,7 +220,7 @@ gsap.from(st.chars, { opacity: 0, yPercent: 120, stagger: 0.02 });
 - `pin` creates a spacer element — account for its height in layout.
 - `elastic`/`back` easing on UI reads as slop — reserve for delight-tier moments.
 - Clean up all tweens/triggers on unmount (useGSAP handles this; manual `gsap.context` needs `.revert()`).
-- Respect `prefers-reduced-motion` — `ScrollTrigger.matchMedia()` can branch to static/instant states.
+- Respect `prefers-reduced-motion` — `gsap.matchMedia()` can branch to static/instant states.
 
 ---
 

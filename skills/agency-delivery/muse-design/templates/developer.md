@@ -1,7 +1,7 @@
 # Developer Homepage & Landing Page Layout Template
 
 > **Type**: `developer`  
-> **Purpose**: Developer-first homepage and landing page layout template synthesized from Jakub Czakon's developer marketing framework and engineering ergonomics. Designed to drive developer trust, frictionless evaluation, and rapid Time to First Value (TTFV < 15 minutes).
+> **Purpose**: Developer-first homepage and landing page layout template built around developer marketing principles and engineering ergonomics. Designed to drive developer trust, frictionless evaluation, and rapid Time to First Value (TTFV < 15 minutes).
 
 ---
 
@@ -39,7 +39,7 @@ Developer landing pages reject vague marketing buzzwords, stock photography, and
   - Highlights keyboard ergonomics (`Ctrl/Cmd + C` confirmation toast).
 - **Dual Technical CTAs**:
   - *Primary*: `Read the Documentation` (linking directly to quickstart/guides).
-  - *Secondary*: `Star on GitHub` (with live SVG star counter badge).
+  - *Secondary*: `Star on Repository` (with live SVG star counter badge).
 
 ### Block 2: Frictionless Demo / Playground (Show, Don't Tell)
 - **Zero-Signup Verification**: The developer MUST experience or see the tool working without providing an email, connecting OAuth, or entering a credit card.
@@ -62,10 +62,10 @@ Developer landing pages reject vague marketing buzzwords, stock photography, and
 
 ### Block 5: Developer Social Proof & Open Source Trust Metrics
 - **Verifiable Quantitative Signals**:
-  - Live GitHub stars, forks, and open PR resolution speed.
-  - Package registry downloads (npm weekly, PyPI monthly, Docker pulls).
-  - Community metrics: Active Discord members, GitHub contributors count.
-- **Engineering Testimonials**: Quotes from named developers with their GitHub avatars, real job titles, and links to public issues, PRs, or tweets.
+  - Live repository stars, forks, and open PR resolution speed.
+  - Package registry downloads (weekly public registry pulls, monthly package index pulls, container pulls).
+  - Community metrics: Active chat members, contributor count.
+- **Engineering Testimonials**: Quotes from named developers with their public avatars, real job titles, and links to public issues, PRs, or posts.
 - **Production Badges**: Logos of engineering teams running the software in staging or production.
 
 ### Block 6: Quickstart & Integration Surface (The TTFV Block)
@@ -73,7 +73,7 @@ Developer landing pages reject vague marketing buzzwords, stock photography, and
   1. *Step 1: Install & Config*: 1-line package install or configuration file placement.
   2. *Step 2: Initialize*: Minimal boiler-plate client instantiation (≤ 3 lines of code).
   3. *Step 3: Execute*: Invoking the primary method or CLI command and observing expected output.
-- **Ecosystem Integration Marquee**: Clear compatibility matrix and logos showing native interoperability with standard tools (Docker, Kubernetes, Next.js, FastAPI, GitHub Actions, AWS, Cloudflare).
+- **Ecosystem Integration Marquee**: Clear compatibility matrix and logos showing native interoperability with standard tools (containers, orchestration, app frameworks, CI workflows, and hosting providers).
 
 ### Block 7: Transparent Pricing & Open Source License
 - **Zero "Contact Sales" Paywall for Developers**:

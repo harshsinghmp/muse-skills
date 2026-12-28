@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-check_contrast.py — WCAG 2.1 contrast ratio for hex color pairs
+check_contrast.py — WCAG 2.2 contrast ratio for hex color pairs
 
 Computes the contrast ratio for given foreground/background hex pairs and
-reports pass/fail for WCAG 2.1 AA and AAA, for normal and large text.
+reports pass/fail for WCAG 2.2 AA and AAA, for normal and large text.
 
-Thresholds (WCAG 2.1):
+Thresholds (WCAG 2.2):
     - AA normal text:  >= 4.5:1
     - AA large text:   >= 3.0:1  (>= 18pt or >= 14pt bold)
     - AAA normal text: >= 7.0:1
@@ -48,7 +48,7 @@ def parse_hex(hex_str):
 
 
 def srgb_channel(c8):
-    """Linearize a single sRGB channel (0..255) per WCAG 2.1."""
+    """Linearize a single sRGB channel (0..255) per WCAG 2.2."""
     c = c8 / 255.0
     if c <= 0.03928:
         return c / 12.92
@@ -56,7 +56,7 @@ def srgb_channel(c8):
 
 
 def relative_luminance(rgb):
-    """WCAG 2.1 relative luminance."""
+    """WCAG 2.2 relative luminance."""
     r, g, b = rgb
     return (
         0.2126 * srgb_channel(r)
@@ -66,7 +66,7 @@ def relative_luminance(rgb):
 
 
 def contrast_ratio(fg, bg):
-    """WCAG 2.1 contrast ratio. Returns a float in [1.0, 21.0]."""
+    """WCAG 2.2 contrast ratio. Returns a float in [1.0, 21.0]."""
     l1 = relative_luminance(fg)
     l2 = relative_luminance(bg)
     lighter, darker = (l1, l2) if l1 >= l2 else (l2, l1)
@@ -125,7 +125,7 @@ def tick(passed):
     return "✅" if passed else "❌"
 
 
-def format_markdown(results, title="WCAG 2.1 Contrast Check"):
+def format_markdown(results, title="WCAG 2.2 Contrast Check"):
     lines = [
         f"# {title}",
         "",
@@ -149,7 +149,7 @@ def format_markdown(results, title="WCAG 2.1 Contrast Check"):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="WCAG 2.1 contrast checker for hex color pairs (stdlib only).",
+        description="WCAG 2.2 contrast checker for hex color pairs (stdlib only).",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
     )
@@ -181,7 +181,7 @@ def main():
     )
     parser.add_argument(
         "--title",
-        default="WCAG 2.1 Contrast Check",
+        default="WCAG 2.2 Contrast Check",
         help="Heading title for the markdown report.",
     )
 

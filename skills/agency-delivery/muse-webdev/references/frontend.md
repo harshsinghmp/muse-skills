@@ -3,6 +3,7 @@
 ## Intake
 
 - Design spec or wireframes (from `design` or client)
+- Project design contract at `.agents/brand/design-contract.json` (validate with `muse-design/scripts/design-contract.ts validate`)
 - Existing component library/patterns to reuse
 - Data requirements and state boundaries
 - Responsive and interactive expectations
@@ -14,7 +15,7 @@ Implemented, tested components/pages following repo conventions, with states (lo
 ## Procedure
 
 1. Read the design spec; list components to build vs reuse — prefer a maintained component registry over restyling bespoke widgets.
-2. Detect the project's styling system (Tailwind/CSS modules/styled) and component patterns; match exactly. Centralize tokens first (rename-and-centralize literals into tokens) before any styling work.
+2. Detect the project's styling system (Tailwind/CSS modules/styled) and component patterns; match exactly. When a design contract exists, validate it and export its tokens (`design-contract.ts export --format tailwind|dtcg`) before any styling work; bind values to named contract tokens and record an approved `escapeHatch` (role + reason) for any literal, following `templates/design-contract-usage.md`. Centralize tokens first (rename-and-centralize literals into tokens) before any styling work.
 3. Build bottom-up: leaf components → composed sections → page.
 4. Wire data with the project's data-fetching convention (server components, SWR, etc.).
 5. Implement all states: loading, empty, error, success — no happy-path-only UI.
@@ -53,7 +54,7 @@ When implementing developer tools, technical SaaS, or open-source homepages, con
 ## Quality gate
 
 - [ ] Reused existing components/registry where they existed (no parallel re-implementations).
-- [ ] Tokens centralized before styling (no new raw literals).
+- [ ] Tokens centralized before styling (no new raw literals); when a design contract exists, it validated, tokens exported, bindings use named tokens or approved escape hatches, and `scripts/contract-usage.ts check` passes.
 - [ ] All interactive states implemented.
 - [ ] Responsive container-first; logical properties for RTL.
 - [ ] Extremes-first tested: narrowest container, 200% zoom, RTL.
@@ -70,7 +71,7 @@ When implementing developer tools, technical SaaS, or open-source homepages, con
 - React & React Native Cross-Platform Standards (`react-native-expert`): Share business logic and state hooks between web (React / Next.js) and mobile (React Native / Expo); use platform-agnostic primitives (NativeWind / Tamagui / StyleX) with zero web-DOM leakage on native; enforce `SafeAreaView`, gesture handling (`react-native-gesture-handler`), and 60/120fps UI thread worklets (`react-native-reanimated`).
 - Perceived quality: skeletons over spinners for content, optimistic updates with a rollback path, realistic content over lorem; native focusables over div-clicks, move/trap focus on content change, label icon-only controls.
 - AI-aesthetic ban + split rule: no generic purple gradients, rounded-2xl-everything, stock grids, or shadow-heavy cards — spacing-scale, type hierarchy, and brand tokens instead; split files past ~200 lines. Source: `addyosmani/agent-skills` (`frontend-ui-engineering`).
-- Design judgments route to `design`/`refactor-ui`; motion/canvas discipline routes to `animate`.
+- Design judgments route to `design`/`refactor-ui`; motion/canvas discipline routes to `animate`. Contract revisions and fresh visual audits route to `muse-design`; visual-only cleanup routes to `muse-refactor` (`templates/ui-cleanup.md`).
 
 ## 🧩 Isolated Widget Standard (Shadow DOM & CSS Scoping for Embeddables)
 

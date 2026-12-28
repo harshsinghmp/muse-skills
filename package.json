@@ -106,10 +106,11 @@
     "export:routing-dataset": "bun scripts/export-routing-dataset.ts",
     "route:log": "bun scripts/log-route.ts",
     "arbitrate:labels": "bun scripts/arbitrate-labels.ts",
-    "change:skill": "bun scripts/change-skill.ts"
+    "change:skill": "bun scripts/change-skill.ts",
+    "check:design:coverage": "bun scripts/audit-design-coverage.ts"
   },
   "type": "module",
-  "version": "10.4.2",
+  "version": "10.5.0",
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
     "bun-types": "1.5.0",

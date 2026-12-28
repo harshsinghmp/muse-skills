@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-25T08:22:06.064Z",
-  "head": "39a7451db936800dff630dbebfcc5af4eb3550bb",
+  "updatedAt": "2026-12-28T22:22:46.922Z",
+  "head": "da2ce3e9ff1f59558ccdb178c8680157644b8d10",
   "watermark": {
-    "point": 364,
-    "commit": "41bc9cf0bd13b611b530167220cf8d2fceb00a06",
-    "date": "2026-12-25T08:01:19.078Z",
-    "releaseTag": "v10.4.2"
+    "point": 472,
+    "commit": "c3d4b40dd9d50d41f35f37ae11843e3abadbff16",
+    "date": "2026-12-28T21:08:23.494Z",
+    "releaseTag": "v10.5.0"
   },
   "agentWatermark": {
-    "point": 364,
-    "commit": "41bc9cf0bd13b611b530167220cf8d2fceb00a06",
-    "syncedAt": "2026-12-25T08:01:19.201Z"
+    "point": 472,
+    "commit": "c3d4b40dd9d50d41f35f37ae11843e3abadbff16",
+    "syncedAt": "2026-12-28T21:08:46.954Z"
   },
   "points": [
     {
@@ -1814,8 +1814,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/invariants.md"],
-          "evidence": "phrase \"merge sync\" found in .agents/context/invariants.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"merge sync\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -2158,8 +2158,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"entry point\" found in .agents/context/current.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"entry point\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -4019,8 +4019,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/decisions.md"],
-          "evidence": "phrase \"secret scan\" found in .agents/context/decisions.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"secret scan\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -4054,8 +4054,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/invariants.md"],
-          "evidence": "phrase \"sync gate\" found in .agents/context/invariants.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"sync gate\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -13170,8 +13170,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"post merge\" found in .agents/context/current.md"
+          "docs": ["AGENTS.md"],
+          "evidence": "phrase \"post merge\" found in AGENTS.md"
         }
       },
       "shipped": true,
@@ -13396,8 +13396,8 @@
         "developer": {
           "required": true,
           "status": "documented",
-          "docs": ["CHANGELOG.md"],
-          "evidence": "phrase \"evidence first\" found in CHANGELOG.md"
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"design contracts\" found in llms.txt"
         },
         "user": {
           "required": true,
@@ -13408,8 +13408,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"evidence first\" found in .agents/context/current.md"
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"design contracts\" found in llms.txt"
         }
       },
       "shipped": true,
@@ -17398,6 +17398,4317 @@
       "shipped": true,
       "releaseTag": "v10.4.2",
       "createdAt": "2026-12-25T08:21:47.364Z"
+    },
+    {
+      "id": "DP-0369",
+      "point": 369,
+      "commit": "4a0416ba83925d57ec6fa23b482cbc1da3e8ab7f",
+      "shortCommit": "4a0416b",
+      "date": "2026-12-25",
+      "type": "chore",
+      "scope": "release",
+      "summary": "v10.4.2",
+      "breaking": false,
+      "files": [
+        ".docs-ledger.json",
+        "CHANGELOG.md",
+        "README.md",
+        "RELEASE_NOTES.md",
+        "package.json",
+        "scripts/install.sh"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"release\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.4.2",
+      "createdAt": "2026-12-25T08:35:27.291Z"
+    },
+    {
+      "id": "DP-0370",
+      "point": 370,
+      "commit": "10030c3b94cb42a2df668d2809b38c068927798d",
+      "shortCommit": "10030c3",
+      "date": "2026-12-25",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #664 from harshsinghmp/release/v10.4.2",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.4.2",
+      "createdAt": "2026-12-25T08:35:27.291Z"
+    },
+    {
+      "id": "DP-0371",
+      "point": 371,
+      "commit": "21da4e51efd2166fa92bfd4c5efe42bf5280ef60",
+      "shortCommit": "21da4e5",
+      "date": "2026-12-25",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge v10.4.2 release into dev",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-25T08:35:27.291Z"
+    },
+    {
+      "id": "DP-0372",
+      "point": 372,
+      "commit": "ea18c419610a68223772cc759a419ed0c9764298",
+      "shortCommit": "ea18c41",
+      "date": "2026-12-25",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #665 from harshsinghmp/chore/backmerge-v10.4.2",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-25T08:35:27.291Z"
+    },
+    {
+      "id": "DP-0373",
+      "point": 373,
+      "commit": "9c98ead869e395293eea9ca7d0a05922f07ca6bd",
+      "shortCommit": "9c98ead",
+      "date": "2026-12-25",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #666 from harshsinghmp/docs/v10.4.2-post-release-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T09:56:03.992Z"
+    },
+    {
+      "id": "DP-0374",
+      "point": 374,
+      "commit": "6ccf389fbfb233b30b3e815b973167a23e532a8b",
+      "shortCommit": "6ccf389",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "design",
+      "summary": "add decision and adoption layer to muse-design",
+      "breaking": false,
+      "files": [
+        "scripts/support-references.ts",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/canvas.md",
+        "skills/agency-delivery/muse-design/references/decision-adoption.md",
+        "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+        "skills/agency-delivery/muse-design/references/prototype.md",
+        "skills/agency-delivery/muse-design/references/scope.md",
+        "skills/agency-delivery/muse-design/references/slides.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/ux.md",
+        "skills/agency-delivery/muse-design/scripts/canvas-relay.ts",
+        "skills/agency-delivery/muse-design/templates/decision-brief.md",
+        "skills/agency-delivery/muse-design/templates/saas.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/core-engine/muse-updateagents/scripts/doctor.ts",
+        "tests/design-upgrade.test.ts",
+        "tests/simulation-workflows.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"decision adoption\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"decision adoption\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"decision adoption\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T09:56:03.993Z"
+    },
+    {
+      "id": "DP-0375",
+      "point": 375,
+      "commit": "dbb1df7f8079d5ff07fac92f224a107e31230677",
+      "shortCommit": "dbb1df7",
+      "date": "2026-12-26",
+      "type": "fix",
+      "scope": "design",
+      "summary": "apply review fixes to decision and adoption layer",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/decision-adoption.md",
+        "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+        "skills/agency-delivery/muse-design/references/prototype.md",
+        "skills/agency-delivery/muse-design/references/scope.md",
+        "skills/agency-delivery/muse-design/references/slides.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/templates/decision-brief.md",
+        "tests/design-upgrade.test.ts",
+        "tests/portable-doctor.test.ts",
+        "tests/simulation-workflows.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"decision adoption\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"decision adoption\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"decision adoption\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T09:56:03.993Z"
+    },
+    {
+      "id": "DP-0376",
+      "point": 376,
+      "commit": "1e9ebdc3cc15a56f5623009f11877de0e50b244d",
+      "shortCommit": "1e9ebdc",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #668 from harshsinghmp/feat/muse-design-decision-adoption",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T09:56:03.993Z"
+    },
+    {
+      "id": "DP-0377",
+      "point": 377,
+      "commit": "fc8dcdb66a7b4d2394d042e779b3c43cbca4b94c",
+      "shortCommit": "fc8dcdb",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "design",
+      "summary": "modernize muse-design with 2027 web standards",
+      "breaking": false,
+      "files": [
+        "scripts/support-references.ts",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/3d.md",
+        "skills/agency-delivery/muse-design/references/audit.md",
+        "skills/agency-delivery/muse-design/references/brand-immersion.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/canvas.md",
+        "skills/agency-delivery/muse-design/references/dashboard.md",
+        "skills/agency-delivery/muse-design/references/design-critic-2027.md",
+        "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+        "skills/agency-delivery/muse-design/references/graphics.md",
+        "skills/agency-delivery/muse-design/references/interface-patterns.md",
+        "skills/agency-delivery/muse-design/references/logo.md",
+        "skills/agency-delivery/muse-design/references/prototype.md",
+        "skills/agency-delivery/muse-design/references/scope.md",
+        "skills/agency-delivery/muse-design/references/slides.md",
+        "skills/agency-delivery/muse-design/references/socials.md",
+        "skills/agency-delivery/muse-design/references/story.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/uikit.md",
+        "skills/agency-delivery/muse-design/references/ux-writing.md",
+        "skills/agency-delivery/muse-design/references/ux.md",
+        "skills/agency-delivery/muse-design/references/visual-foundations.md",
+        "skills/agency-delivery/muse-design/references/web-standards-2027.md",
+        "skills/agency-delivery/muse-design/references/wireframe.md",
+        "skills/agency-delivery/muse-design/scripts/canvas-relay.ts",
+        "skills/agency-delivery/muse-design/scripts/scope/check_contrast.py",
+        "skills/agency-delivery/muse-design/scripts/scope/token_fence.ts",
+        "skills/agency-delivery/muse-design/templates/change-report.md",
+        "skills/agency-delivery/muse-design/templates/design-critique.md",
+        "skills/agency-delivery/muse-design/templates/design-tokens-starter.json",
+        "skills/agency-delivery/muse-design/templates/handoff-packet.md",
+        "skills/agency-delivery/muse-design/templates/responsive-qa-checklist.md",
+        "skills/agency-delivery/muse-design/templates/saas.md",
+        "skills/agency-delivery/muse-design/templates/state-matrix.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/core-engine/muse-updateagents/scripts/doctor.ts",
+        "tests/design-upgrade.test.ts",
+        "tests/simulation-workflows.test.ts",
+        "tests/skills.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"muse design\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"muse design\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"muse design\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T09:56:03.993Z"
+    },
+    {
+      "id": "DP-0378",
+      "point": 378,
+      "commit": "8914528cc50be7c72b6d1f8db9f9761640d9f4af",
+      "shortCommit": "8914528",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #669 from harshsinghmp/feat/muse-design-2027-web-modernization",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T09:56:03.993Z"
+    },
+    {
+      "id": "DP-0379",
+      "point": 379,
+      "commit": "c2df9b9ffd6cbc166b17151b285693cbecf437b7",
+      "shortCommit": "c2df9b9",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "design",
+      "summary": "add design authority precedence and revision rules",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "skills.json",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/audit.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/decision-adoption.md",
+        "skills/agency-delivery/muse-design/references/scope.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/ux.md",
+        "skills/agency-delivery/muse-design/references/visual-foundations.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"design authority\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"authority precedence\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"design authority\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T09:56:03.993Z"
+    },
+    {
+      "id": "DP-0380",
+      "point": 380,
+      "commit": "b43b1e3959da2a99911479e3bf9a172202462f08",
+      "shortCommit": "b43b1e3",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #670 from harshsinghmp/feat/muse-design-authority-precedence",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T09:56:03.993Z"
+    },
+    {
+      "id": "DP-0381",
+      "point": 381,
+      "commit": "7ab24081103d588c1a9022a8f9a44b535987ac5c",
+      "shortCommit": "7ab2408",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #671 from harshsinghmp/docs/post-design-ledger-2.3.0",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T10:15:06.734Z"
+    },
+    {
+      "id": "DP-0382",
+      "point": 382,
+      "commit": "4cbde485eb4767b7c7e8b903b7a9572c603556c6",
+      "shortCommit": "4cbde48",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "design",
+      "summary": "add persistent design contract validator",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "llms.txt",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/scope.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/uikit.md",
+        "skills/agency-delivery/muse-design/scripts/design-contract.ts",
+        "skills/agency-delivery/muse-design/templates/design-contract.json",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"persistent design\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"persistent design\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"persistent design\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T10:15:06.734Z"
+    },
+    {
+      "id": "DP-0383",
+      "point": 383,
+      "commit": "ecc725c66c409365719850a3e00c694b70632602",
+      "shortCommit": "ecc725c",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #672 from harshsinghmp/feat/muse-design-design-contract",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T10:15:06.734Z"
+    },
+    {
+      "id": "DP-0384",
+      "point": 384,
+      "commit": "da1f3759440947742d3b37d215ab3f39a80a0f64",
+      "shortCommit": "da1f375",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #673 from harshsinghmp/docs/post-design-ledger-2.4.0",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T12:15:43.474Z"
+    },
+    {
+      "id": "DP-0385",
+      "point": 385,
+      "commit": "cd47729c66fd0d59a54852982cf25e8845e0e85a",
+      "shortCommit": "cd47729",
+      "date": "2026-12-26",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "close section 10 acceptance gaps",
+      "breaking": false,
+      "files": [
+        "README.md",
+        "docs/muse-design-coverage-signoff.md",
+        "package.json",
+        "routing-coverage.json",
+        "scripts/audit-design-coverage.ts",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/3d.md",
+        "skills/agency-delivery/muse-design/references/audit.md",
+        "skills/agency-delivery/muse-design/references/brand-immersion.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/canvas.md",
+        "skills/agency-delivery/muse-design/references/graphics.md",
+        "skills/agency-delivery/muse-design/references/logo.md",
+        "skills/agency-delivery/muse-design/references/prototype.md",
+        "skills/agency-delivery/muse-design/references/scope.md",
+        "skills/agency-delivery/muse-design/references/slides.md",
+        "skills/agency-delivery/muse-design/references/socials.md",
+        "skills/agency-delivery/muse-design/references/story.md",
+        "skills/agency-delivery/muse-design/references/uikit.md",
+        "skills/agency-delivery/muse-design/references/ux.md",
+        "skills/agency-delivery/muse-design/scripts/canvas-relay.ts",
+        "skills/agency-delivery/muse-design/scripts/scope/extract_css_vars.py",
+        "skills/agency-delivery/muse-design/scripts/scope/verify_design.py",
+        "skills/agency-delivery/muse-design/templates/design-tokens-starter.json",
+        "skills/agency-delivery/muse-design/templates/developer.md",
+        "skills/agency-delivery/muse-design/templates/saas.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/context-orchestration/muse-secretary/references/routing-signals.json",
+        "skills/context-orchestration/muse-secretary/scripts/secretary.ts",
+        "tests/design-upgrade.test.ts",
+        "tests/fixtures/muse-design-coverage-matrix.json",
+        "tests/simulation-workflows.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"acceptance gaps\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"acceptance gaps\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"acceptance gaps\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T12:15:43.475Z"
+    },
+    {
+      "id": "DP-0386",
+      "point": 386,
+      "commit": "088b896b60f8be93058a0049443fec38aa52f10f",
+      "shortCommit": "088b896",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #674 from harshsinghmp/fix/muse-design-acceptance",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T12:15:43.475Z"
+    },
+    {
+      "id": "DP-0387",
+      "point": 387,
+      "commit": "ba092d8d2a54732844364a53adef87671858e1a3",
+      "shortCommit": "ba092d8",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #675 from harshsinghmp/docs/post-design-acceptance-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T13:05:57.383Z"
+    },
+    {
+      "id": "DP-0388",
+      "point": 388,
+      "commit": "d7b9b8dfe9b692e14627d477eb7692add90d69f7",
+      "shortCommit": "d7b9b8d",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "muse-design",
+      "summary": "add read-only source extraction into design contract",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "llms.txt",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/audit.md",
+        "skills/agency-delivery/muse-design/references/brand-immersion.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/scope.md",
+        "skills/agency-delivery/muse-design/scripts/source-extract.ts",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"read only\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"read only\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"read only\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T13:05:57.384Z"
+    },
+    {
+      "id": "DP-0389",
+      "point": 389,
+      "commit": "914927a88c501aa56f3c61c8fd3907512844490c",
+      "shortCommit": "914927a",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #676 from harshsinghmp/feat/muse-design-source-extraction",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T13:05:57.384Z"
+    },
+    {
+      "id": "DP-0390",
+      "point": 390,
+      "commit": "0b742ef924cca9fce20d01adf4def923780fa02c",
+      "shortCommit": "0b742ef",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #677 from harshsinghmp/docs/post-design-source-extraction-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T13:29:58.756Z"
+    },
+    {
+      "id": "DP-0391",
+      "point": 391,
+      "commit": "2734952356c6f003bba9234091139c162e546605",
+      "shortCommit": "2734952",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "muse-design",
+      "summary": "add prompt craft and output curation",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "docs/muse-design-coverage-signoff.md",
+        "llms.txt",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/audit.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/prototype.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/ux.md",
+        "skills/agency-delivery/muse-design/references/wireframe.md",
+        "skills/agency-delivery/muse-design/scripts/prompt-craft.ts",
+        "skills/agency-delivery/muse-design/templates/prompt-library.md",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"prompt craft\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"prompt craft\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"prompt craft\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T13:29:58.756Z"
+    },
+    {
+      "id": "DP-0392",
+      "point": 392,
+      "commit": "f31a2028e4b131360cc571f91914d369868e50a1",
+      "shortCommit": "f31a202",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #678 from harshsinghmp/feat/muse-design-prompt-craft",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T13:29:58.756Z"
+    },
+    {
+      "id": "DP-0393",
+      "point": 393,
+      "commit": "749505e0845902766963a00413f5a0b41ce21211",
+      "shortCommit": "749505e",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #679 from harshsinghmp/docs/post-design-prompt-craft-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T13:44:40.282Z"
+    },
+    {
+      "id": "DP-0394",
+      "point": 394,
+      "commit": "8237fefa07fae1aa6a61eb832778b46ab4cce1b4",
+      "shortCommit": "8237fef",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "muse-design",
+      "summary": "add logo geometry checks and preview sheets",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "docs/muse-design-coverage-signoff.md",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/logo.md",
+        "skills/agency-delivery/muse-design/scripts/logo-geometry.ts",
+        "skills/agency-delivery/muse-design/templates/logo-book.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"logo geometry\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"logo geometry\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"logo geometry\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T13:44:40.283Z"
+    },
+    {
+      "id": "DP-0395",
+      "point": 395,
+      "commit": "f89a5b0d818149fbff7341ce1008b9f43195a263",
+      "shortCommit": "f89a5b0",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #681 from harshsinghmp/feat/muse-design-logo-geometry",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T13:44:40.283Z"
+    },
+    {
+      "id": "DP-0396",
+      "point": 396,
+      "commit": "c6512cb7ef3285a73f37d47b40ed5e6b3c685dc0",
+      "shortCommit": "c6512cb",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #682 from harshsinghmp/docs/post-design-logo-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:04:49.043Z"
+    },
+    {
+      "id": "DP-0397",
+      "point": 397,
+      "commit": "6a3112184dcda536df948bf42a0028357a88a61d",
+      "shortCommit": "6a31121",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "muse-design",
+      "summary": "add slide plans and motion timing gates",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "docs/muse-design-coverage-signoff.md",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/slides.md",
+        "skills/agency-delivery/muse-design/references/story.md",
+        "skills/agency-delivery/muse-design/scripts/story-timing.ts",
+        "skills/agency-delivery/muse-design/templates/deck-plan.md",
+        "skills/agency-delivery/muse-design/templates/motion-storyboard.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/design-upgrade.test.ts",
+        "tests/simulation-workflows.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"slide plans\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"slide plans\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"slide plans\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:04:49.043Z"
+    },
+    {
+      "id": "DP-0398",
+      "point": 398,
+      "commit": "074e9a8640f255d19f3596a0074a6ffdcd53748b",
+      "shortCommit": "074e9a8",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #683 from harshsinghmp/feat/muse-design-slides-motion",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:04:49.043Z"
+    },
+    {
+      "id": "DP-0399",
+      "point": 399,
+      "commit": "ffb0073970ac9a20d5899904debf6538696dd7af",
+      "shortCommit": "ffb0073",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #684 from harshsinghmp/docs/post-design-slides-motion-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:16:57.162Z"
+    },
+    {
+      "id": "DP-0400",
+      "point": 400,
+      "commit": "a282bd5316b97bda08ef0f37f2a3e6a3f4656494",
+      "shortCommit": "a282bd5",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "muse-design",
+      "summary": "add image and video generation rules",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "docs/muse-design-coverage-signoff.md",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/graphics.md",
+        "skills/agency-delivery/muse-design/references/story.md",
+        "skills/agency-delivery/muse-design/scripts/media-brief.ts",
+        "skills/agency-delivery/muse-design/templates/media-generation.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"video generation\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"video generation\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"video generation\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:16:57.162Z"
+    },
+    {
+      "id": "DP-0401",
+      "point": 401,
+      "commit": "af915b7f48a29e9a8b418f516af74ebf701b5a7c",
+      "shortCommit": "af915b7",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #685 from harshsinghmp/feat/muse-design-media-rules",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:16:57.162Z"
+    },
+    {
+      "id": "DP-0402",
+      "point": 402,
+      "commit": "081e39d77d3851a817e64591b80640cdf8af1f6c",
+      "shortCommit": "081e39d",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #686 from harshsinghmp/docs/post-design-media-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:26:35.529Z"
+    },
+    {
+      "id": "DP-0403",
+      "point": 403,
+      "commit": "ce93ccb0ace6a47ef73fd60db46873e957f2a407",
+      "shortCommit": "ce93ccb",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "muse-design",
+      "summary": "add scroll motion rules and rendered motion checks",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "docs/muse-design-coverage-signoff.md",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/audit.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/visual-foundations.md",
+        "skills/agency-delivery/muse-design/scripts/rendered-motion.ts",
+        "skills/agency-delivery/muse-design/templates/responsive-qa-checklist.md",
+        "skills/agency-delivery/muse-design/templates/scroll-motion.md",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"scroll motion\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"scroll motion\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"scroll motion\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:26:35.530Z"
+    },
+    {
+      "id": "DP-0404",
+      "point": 404,
+      "commit": "dd8c465d075ed70713e00cb7f3090a485199ec67",
+      "shortCommit": "dd8c465",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #687 from harshsinghmp/feat/muse-design-scroll-motion",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:26:35.530Z"
+    },
+    {
+      "id": "DP-0405",
+      "point": 405,
+      "commit": "617a6e398c98f2b5fb1c6f60d3846cc72a1691dc",
+      "shortCommit": "617a6e3",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #688 from harshsinghmp/docs/post-design-scroll-motion-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:35:21.533Z"
+    },
+    {
+      "id": "DP-0406",
+      "point": 406,
+      "commit": "557c064eca84f010217fe5d6525570344068338b",
+      "shortCommit": "557c064",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "content",
+      "summary": "carry media generation rules into video, UGC, and thumbnail prompts",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "llms.txt",
+        "skills.json",
+        "skills/agency-delivery/muse-content/README.md",
+        "skills/agency-delivery/muse-content/SKILL.md",
+        "skills/agency-delivery/muse-content/references/thumbnails.md",
+        "skills/agency-delivery/muse-content/references/ugc.md",
+        "skills/agency-delivery/muse-content/references/video.md",
+        "skills/agency-delivery/muse-content/scripts/ugc-generator.ts",
+        "skills/agency-delivery/muse-design/templates/prompt-library.md",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/content-media-rules.test.ts",
+        "tests/simulation-workflows.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"carry media\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"media generation\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"carry media\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:35:21.534Z"
+    },
+    {
+      "id": "DP-0407",
+      "point": 407,
+      "commit": "1830190d6f41b9a3c7a465607d394b2f2e4a51c0",
+      "shortCommit": "1830190",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #689 from harshsinghmp/feat/muse-content-media-rules",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:35:21.534Z"
+    },
+    {
+      "id": "DP-0408",
+      "point": 408,
+      "commit": "7b5715023bf9ca53e65e1415b5283e66884ba5ba",
+      "shortCommit": "7b57150",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #690 from harshsinghmp/docs/post-content-media-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:47:53.013Z"
+    },
+    {
+      "id": "DP-0409",
+      "point": 409,
+      "commit": "617bdb9baf340772a96fcbb559fada1740e6fd21",
+      "shortCommit": "617bdb9",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "muse-design",
+      "summary": "add audit evidence, tell-scan, and kept reports",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "docs/muse-design-coverage-signoff.md",
+        "llms.txt",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/audit.md",
+        "skills/agency-delivery/muse-design/references/visual-foundations.md",
+        "skills/agency-delivery/muse-design/scripts/tell-scan.ts",
+        "skills/agency-delivery/muse-design/templates/audit-report.md",
+        "skills/agency-delivery/muse-design/templates/design-critique.md",
+        "skills/agency-delivery/muse-design/templates/responsive-qa-checklist.md",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"audit evidence\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"audit evidence\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"audit evidence\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:47:53.014Z"
+    },
+    {
+      "id": "DP-0410",
+      "point": 410,
+      "commit": "bcb629040c3280abc21a64b5cc5ce7ba0d6d16bc",
+      "shortCommit": "bcb6290",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #691 from harshsinghmp/feat/muse-design-audit-report",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:47:53.014Z"
+    },
+    {
+      "id": "DP-0411",
+      "point": 411,
+      "commit": "72f9b8847223f88ea3c9e389fa5bcec61d4d998b",
+      "shortCommit": "72f9b88",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #692 from harshsinghmp/docs/post-design-audit-report-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:56:35.648Z"
+    },
+    {
+      "id": "DP-0412",
+      "point": 412,
+      "commit": "873254cabe2a787d2c4e6d7e833339facc2d31fe",
+      "shortCommit": "873254c",
+      "date": "2026-12-26",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "accept negated guardrail constraints in prompt craft",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-design/scripts/prompt-craft.ts", "tests/design-upgrade.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"negated guardrail\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"negated guardrail\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"negated guardrail\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:56:35.648Z"
+    },
+    {
+      "id": "DP-0413",
+      "point": 413,
+      "commit": "54520be8e4ecebd6506001970752f43a60042cd9",
+      "shortCommit": "54520be",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #680 from harshsinghmp/fix/muse-design-prompt-negation",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T14:56:35.648Z"
+    },
+    {
+      "id": "DP-0414",
+      "point": 414,
+      "commit": "6cc0dca3e5b31148d0609232b8b89cfdfd5a2490",
+      "shortCommit": "6cc0dca",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #693 from harshsinghmp/docs/post-design-prompt-negation-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:05:28.217Z"
+    },
+    {
+      "id": "DP-0415",
+      "point": 415,
+      "commit": "4180eface78ac72595dfac2da29f89bcbeb53bac",
+      "shortCommit": "4180efa",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "refactor",
+      "summary": "add audit-backed UI cleanup workflow",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "llms.txt",
+        "skills.json",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "skills/design-interface/muse-refactor/README.md",
+        "skills/design-interface/muse-refactor/SKILL.md",
+        "skills/design-interface/muse-refactor/references/ui.md",
+        "skills/design-interface/muse-refactor/scripts/cleanup-plan.ts",
+        "skills/design-interface/muse-refactor/templates/ui-cleanup.md",
+        "tests/refactor-ui-cleanup.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"audit backed\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"audit backed\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"audit backed\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:05:28.218Z"
+    },
+    {
+      "id": "DP-0416",
+      "point": 416,
+      "commit": "43ee099276430030f7f6dd3b8de01e241ddd4e4d",
+      "shortCommit": "43ee099",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #694 from harshsinghmp/feat/muse-refactor-ui-cleanup",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:05:28.218Z"
+    },
+    {
+      "id": "DP-0417",
+      "point": 417,
+      "commit": "576a0be662e2e62b3923d3fdfe30499307feb206",
+      "shortCommit": "576a0be",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #695 from harshsinghmp/docs/post-refactor-ui-cleanup-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:14:16.086Z"
+    },
+    {
+      "id": "DP-0418",
+      "point": 418,
+      "commit": "9ec0bf5ed4fe22b9dd2cee567a41a91dcdc37702",
+      "shortCommit": "9ec0bf5",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "webdev",
+      "summary": "consume design contracts in frontend and implement",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "llms.txt",
+        "skills.json",
+        "skills/agency-delivery/muse-webdev/README.md",
+        "skills/agency-delivery/muse-webdev/SKILL.md",
+        "skills/agency-delivery/muse-webdev/references/frontend.md",
+        "skills/agency-delivery/muse-webdev/references/implement.md",
+        "skills/agency-delivery/muse-webdev/scripts/contract-usage.ts",
+        "skills/agency-delivery/muse-webdev/templates/design-contract-usage.md",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/simulation-workflows.test.ts",
+        "tests/webdev-contract-usage.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"consume design\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"design contracts\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"consume design\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:14:16.087Z"
+    },
+    {
+      "id": "DP-0419",
+      "point": 419,
+      "commit": "a031f5a1222c8b264b284bfc52b006635430a76b",
+      "shortCommit": "a031f5a",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #696 from harshsinghmp/feat/muse-webdev-design-contract",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:14:16.087Z"
+    },
+    {
+      "id": "DP-0420",
+      "point": 420,
+      "commit": "22ec625ecf00d46912606c247f2127aff6204c59",
+      "shortCommit": "22ec625",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #697 from harshsinghmp/docs/post-webdev-design-contract-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:22:52.054Z"
+    },
+    {
+      "id": "DP-0421",
+      "point": 421,
+      "commit": "c0c93f0d2e2636301edf5d92b0adc57462351fc9",
+      "shortCommit": "c0c93f0",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "qa-launch",
+      "summary": "add acceptance bundle with scroll checkpoints",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "llms.txt",
+        "skills.json",
+        "skills/agency-delivery/muse-qa-launch/README.md",
+        "skills/agency-delivery/muse-qa-launch/SKILL.md",
+        "skills/agency-delivery/muse-qa-launch/references/gate.md",
+        "skills/agency-delivery/muse-qa-launch/references/vitals.md",
+        "skills/agency-delivery/muse-qa-launch/scripts/acceptance-bundle.ts",
+        "skills/agency-delivery/muse-qa-launch/templates/acceptance-bundle.md",
+        "skills/context-orchestration/muse-secretary/references/dispatch.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/qa-acceptance-bundle.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"acceptance bundle\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"acceptance bundle\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"acceptance bundle\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:22:52.055Z"
+    },
+    {
+      "id": "DP-0422",
+      "point": 422,
+      "commit": "5ce8f75cbf215d5cff2323718621b44ef65395d4",
+      "shortCommit": "5ce8f75",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #698 from harshsinghmp/feat/muse-qa-launch-acceptance-bundle",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:22:52.055Z"
+    },
+    {
+      "id": "DP-0423",
+      "point": 423,
+      "commit": "64d24574069c5cb85029178bdb9769a0e40663e6",
+      "shortCommit": "64d2457",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #699 from harshsinghmp/docs/post-qa-launch-acceptance-bundle-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:31:58.355Z"
+    },
+    {
+      "id": "DP-0424",
+      "point": 424,
+      "commit": "ffcf8e9c49fd32065e727fce084cf53dd398f42e",
+      "shortCommit": "ffcf8e9",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #700 from harshsinghmp/test/qa-launch-preservation",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:31:58.355Z"
+    },
+    {
+      "id": "DP-0425",
+      "point": 425,
+      "commit": "4dd4e34994f9a29fd8ff510c4a416d99d3e53894",
+      "shortCommit": "4dd4e34",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #701 from harshsinghmp/docs/post-qa-launch-preservation-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:41:27.193Z"
+    },
+    {
+      "id": "DP-0426",
+      "point": 426,
+      "commit": "4fbb3eabedaffa9bc8b57b568e55a9e37a5918b1",
+      "shortCommit": "4fbb3ea",
+      "date": "2026-12-26",
+      "type": "feat",
+      "scope": "new-project",
+      "summary": "seed design contract in scaffolded projects",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "llms.txt",
+        "skills.json",
+        "skills/core-engine/muse-new-project/README.md",
+        "skills/core-engine/muse-new-project/SKILL.md",
+        "skills/core-engine/muse-new-project/scripts/new-project.ts",
+        "tests/new-project-design-contract.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"design contract\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"design contract\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"design contract\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:41:27.194Z"
+    },
+    {
+      "id": "DP-0427",
+      "point": 427,
+      "commit": "cf8fb702302e957b7cca562a1c586ddded7f0e2e",
+      "shortCommit": "cf8fb70",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #702 from harshsinghmp/feat/muse-new-project-design-contract-seed",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:41:27.194Z"
+    },
+    {
+      "id": "DP-0428",
+      "point": 428,
+      "commit": "69c5593f6249c03b9cbd23094cc5f25a65175a09",
+      "shortCommit": "69c5593",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #703 from harshsinghmp/docs/post-new-project-design-contract-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:53:30.585Z"
+    },
+    {
+      "id": "DP-0429",
+      "point": 429,
+      "commit": "a3124d48a616a439310782bbbc922b21c4754eea",
+      "shortCommit": "a3124d4",
+      "date": "2026-12-26",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "bound prompt-craft negation scope",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-design/scripts/prompt-craft.ts", "tests/design-upgrade.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"prompt craft\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"prompt craft\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"prompt craft\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:53:30.586Z"
+    },
+    {
+      "id": "DP-0430",
+      "point": 430,
+      "commit": "a23e0ef9d37397161d691101c1dc93de4e3e5cf1",
+      "shortCommit": "a23e0ef",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #704 from harshsinghmp/fix/muse-design-prompt-negation-scope",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T15:53:30.586Z"
+    },
+    {
+      "id": "DP-0431",
+      "point": 431,
+      "commit": "68658ad0819dfb2e1fd0b28eb32e91912a7a7193",
+      "shortCommit": "68658ad",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #705 from harshsinghmp/docs/post-design-prompt-scope-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T16:03:03.977Z"
+    },
+    {
+      "id": "DP-0432",
+      "point": 432,
+      "commit": "b7b322be8f49c1bd7f91ee2018dd8bff0f0fe4c5",
+      "shortCommit": "b7b322b",
+      "date": "2026-12-26",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "contain linked stylesheets to HTML snapshot",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-design/scripts/source-extract.ts", "tests/design-upgrade.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"linked stylesheets\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"linked stylesheets\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"linked stylesheets\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T16:03:03.978Z"
+    },
+    {
+      "id": "DP-0433",
+      "point": 433,
+      "commit": "03fa21dc002f7b0db6a62e4536823cb8a545b405",
+      "shortCommit": "03fa21d",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #706 from harshsinghmp/fix/muse-design-source-stylesheet-containment",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T16:03:03.978Z"
+    },
+    {
+      "id": "DP-0434",
+      "point": 434,
+      "commit": "51b2023c411d9648b7e725f1c538861869238f83",
+      "shortCommit": "51b2023",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #707 from harshsinghmp/docs/post-design-source-containment-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T16:33:44.481Z"
+    },
+    {
+      "id": "DP-0435",
+      "point": 435,
+      "commit": "192eba6f117eba8faf02cadf352f23f7192d7a41",
+      "shortCommit": "192eba6",
+      "date": "2026-12-26",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "compile contract-grounded design requests",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/prototype.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/ux-writing.md",
+        "skills/agency-delivery/muse-design/references/ux.md",
+        "skills/agency-delivery/muse-design/references/wireframe.md",
+        "skills/agency-delivery/muse-design/scripts/prompt-craft.ts",
+        "skills/agency-delivery/muse-design/templates/prompt-library.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"contract grounded\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"contract grounded\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"contract grounded\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T16:33:44.482Z"
+    },
+    {
+      "id": "DP-0436",
+      "point": 436,
+      "commit": "762862d6cf4b25c1c3afe9d48361956838b65a54",
+      "shortCommit": "762862d",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #708 from harshsinghmp/fix/muse-design-pr6-request-compiler",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T16:33:44.482Z"
+    },
+    {
+      "id": "DP-0437",
+      "point": 437,
+      "commit": "40ef717e18aaa8f27a0f7719b8af14887bdda3f7",
+      "shortCommit": "40ef717",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #709 from harshsinghmp/docs/post-design-pr6-compiler-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T18:20:07.634Z"
+    },
+    {
+      "id": "DP-0438",
+      "point": 438,
+      "commit": "123e7b7b1051d138857b0b18d7f7f977de5ef3d8",
+      "shortCommit": "123e7b7",
+      "date": "2026-12-26",
+      "type": "fix",
+      "scope": "design",
+      "summary": "resolve eight change-review findings",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-design/references/canvas.md",
+        "skills/agency-delivery/muse-design/scripts/canvas-relay.ts",
+        "skills/agency-delivery/muse-design/scripts/design-contract.ts",
+        "skills/agency-delivery/muse-design/scripts/prompt-craft.ts",
+        "skills/agency-delivery/muse-design/scripts/rendered-motion.ts",
+        "skills/agency-delivery/muse-design/scripts/source-extract.ts",
+        "skills/agency-delivery/muse-design/scripts/tell-scan.ts",
+        "skills/agency-delivery/muse-webdev/scripts/contract-usage.ts",
+        "skills/design-interface/muse-refactor/scripts/cleanup-plan.ts",
+        "tests/design-upgrade.test.ts",
+        "tests/refactor-ui-cleanup.test.ts",
+        "tests/simulation-workflows.test.ts",
+        "tests/webdev-contract-usage.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"review findings\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"eight review\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"review findings\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T18:20:07.635Z"
+    },
+    {
+      "id": "DP-0439",
+      "point": 439,
+      "commit": "49464d37a11a6cc76eca4adfb2a9d0e67924d28d",
+      "shortCommit": "49464d3",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #710 from harshsinghmp/fix/muse-review-8-findings",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-26T18:20:07.635Z"
+    },
+    {
+      "id": "DP-0440",
+      "point": 440,
+      "commit": "bca275be22e284febd307b5704947b9cbd213f15",
+      "shortCommit": "bca275b",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #711 from harshsinghmp/docs/post-review-8-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.278Z"
+    },
+    {
+      "id": "DP-0441",
+      "point": 441,
+      "commit": "897e4ab62018ee5ef66489ea755e1e151d66cab5",
+      "shortCommit": "897e4ab",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "sandbox logo previews",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-design/scripts/logo-geometry.ts", "tests/design-upgrade.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "llms.txt",
+            "CHANGELOG.md",
+            "skills/agency-delivery/muse-design/SKILL.md",
+            "skills/agency-delivery/muse-design/README.md"
+          ],
+          "evidence": "phrase \"CSP-constrained base64 data-URL images\" found in CHANGELOG.md, skills/agency-delivery/muse-design/SKILL.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/agency-delivery/muse-design/SKILL.md",
+            "skills/agency-delivery/muse-design/README.md"
+          ],
+          "evidence": "phrase \"CSP-constrained base64 data-URL images\" found in CHANGELOG.md, skills/agency-delivery/muse-design/SKILL.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "llms.txt",
+            "CHANGELOG.md",
+            "skills/agency-delivery/muse-design/SKILL.md",
+            "skills/agency-delivery/muse-design/README.md"
+          ],
+          "evidence": "phrase \"CSP-constrained base64 data-URL images\" found in CHANGELOG.md, skills/agency-delivery/muse-design/SKILL.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.278Z"
+    },
+    {
+      "id": "DP-0442",
+      "point": 442,
+      "commit": "2fb81f39f3c170ead4fd32dadbadcadfb41dd01c",
+      "shortCommit": "2fb81f3",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "add SVG namespace to logo previews",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-design/scripts/logo-geometry.ts", "tests/design-upgrade.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "llms.txt",
+            "CHANGELOG.md",
+            "skills/agency-delivery/muse-design/SKILL.md",
+            "skills/agency-delivery/muse-design/README.md"
+          ],
+          "evidence": "phrase \"base64 data-URL images\" found in CHANGELOG.md, skills/agency-delivery/muse-design/SKILL.md, skills/agency-delivery/muse-design/README.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/agency-delivery/muse-design/SKILL.md",
+            "skills/agency-delivery/muse-design/README.md"
+          ],
+          "evidence": "phrase \"base64 data-URL images\" found in CHANGELOG.md, skills/agency-delivery/muse-design/SKILL.md, skills/agency-delivery/muse-design/README.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "llms.txt",
+            "CHANGELOG.md",
+            "skills/agency-delivery/muse-design/SKILL.md",
+            "skills/agency-delivery/muse-design/README.md"
+          ],
+          "evidence": "phrase \"base64 data-URL images\" found in CHANGELOG.md, skills/agency-delivery/muse-design/SKILL.md, skills/agency-delivery/muse-design/README.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.278Z"
+    },
+    {
+      "id": "DP-0443",
+      "point": 443,
+      "commit": "5f12e54022305c6fa5f51ed2a6d14d6af68fe8a7",
+      "shortCommit": "5f12e54",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #712 from harshsinghmp/fix/muse-design-logo-preview-sandbox",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.278Z"
+    },
+    {
+      "id": "DP-0444",
+      "point": 444,
+      "commit": "464e8ee0519ab8f7c9a3c95a1f3ebee5b5975ddf",
+      "shortCommit": "464e8ee",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-animate",
+      "summary": "correct Motion and Anime.js claims",
+      "breaking": false,
+      "files": [
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/design-interface/muse-animate/SKILL.md",
+        "skills/design-interface/muse-animate/references/motion-dev.md",
+        "skills/design-interface/muse-animate/references/other-libraries.md",
+        "skills/design-interface/muse-animate/references/performance.md",
+        "skills/design-interface/muse-animate/references/review-checklist.md",
+        "tests/skill-consistency.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/design-interface/muse-animate/SKILL.md",
+            "skills/design-interface/muse-animate/references/other-libraries.md"
+          ],
+          "evidence": "phrase \"compositor-acceleration and Anime.js v4 API guidance\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/design-interface/muse-animate/SKILL.md",
+            "skills/design-interface/muse-animate/references/other-libraries.md"
+          ],
+          "evidence": "phrase \"compositor-acceleration and Anime.js v4 API guidance\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/design-interface/muse-animate/SKILL.md",
+            "skills/design-interface/muse-animate/references/other-libraries.md"
+          ],
+          "evidence": "phrase \"compositor-acceleration and Anime.js v4 API guidance\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.278Z"
+    },
+    {
+      "id": "DP-0445",
+      "point": 445,
+      "commit": "664c613367498f37efba1d4fe0515d4057802751",
+      "shortCommit": "664c613",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #713 from harshsinghmp/fix/muse-animate-motion-anime-claims",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.278Z"
+    },
+    {
+      "id": "DP-0446",
+      "point": 446,
+      "commit": "87bd9767f1119b00b694eb4938cbce44dbd1bae3",
+      "shortCommit": "87bd976",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "repair DTCG round-trip and color parsing",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/scripts/design-contract.ts",
+        "skills/agency-delivery/muse-design/scripts/source-extract.ts",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "llms.txt",
+            "CHANGELOG.md",
+            "skills/agency-delivery/muse-design/SKILL.md",
+            "skills/agency-delivery/muse-design/README.md",
+            "skills/agency-delivery/muse-design/references/scope.md",
+            "skills/agency-delivery/muse-design/references/branding.md"
+          ],
+          "evidence": "phrase \"OKLCH percentage chroma\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/agency-delivery/muse-design/SKILL.md",
+            "skills/agency-delivery/muse-design/README.md",
+            "skills/agency-delivery/muse-design/references/scope.md",
+            "skills/agency-delivery/muse-design/references/branding.md"
+          ],
+          "evidence": "phrase \"OKLCH percentage chroma\" found in CHANGELOG.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "llms.txt",
+            "CHANGELOG.md",
+            "skills/agency-delivery/muse-design/SKILL.md",
+            "skills/agency-delivery/muse-design/README.md",
+            "skills/agency-delivery/muse-design/references/scope.md",
+            "skills/agency-delivery/muse-design/references/branding.md"
+          ],
+          "evidence": "phrase \"OKLCH percentage chroma\" found in CHANGELOG.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.278Z"
+    },
+    {
+      "id": "DP-0447",
+      "point": 447,
+      "commit": "9158ecd838562a890eefca03d6c9ec8653fe17a1",
+      "shortCommit": "9158ecd",
+      "date": "2026-12-26",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #715 from harshsinghmp/fix/muse-design-dtcg-color-roundtrip",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.278Z"
+    },
+    {
+      "id": "DP-0448",
+      "point": 448,
+      "commit": "aa2fdeb70aeddb6e4d908f47acece8b4a8013ea7",
+      "shortCommit": "aa2fdeb",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-animate",
+      "summary": "unify duration and reduced-motion rules",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/interface-patterns.md",
+        "skills/agency-delivery/muse-design/references/visual-foundations.md",
+        "skills/agency-delivery/muse-design/scripts/rendered-motion.ts",
+        "skills/agency-delivery/muse-design/templates/scroll-motion.md",
+        "skills/agency-delivery/muse-design/templates/state-matrix.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/design-interface/muse-animate/README.md",
+        "skills/design-interface/muse-animate/SKILL.md",
+        "skills/design-interface/muse-animate/agents/openai.yaml",
+        "skills/design-interface/muse-animate/references/accessibility.md",
+        "skills/design-interface/muse-animate/references/audit.md",
+        "skills/design-interface/muse-animate/references/css-animations.md",
+        "skills/design-interface/muse-animate/references/principles.md",
+        "skills/design-interface/muse-animate/references/review-checklist.md",
+        "tests/design-upgrade.test.ts",
+        "tests/skill-consistency.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"reduced motion\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"reduced motion\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"reduced motion\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.278Z"
+    },
+    {
+      "id": "DP-0449",
+      "point": 449,
+      "commit": "4921c90e8798ecae768460750e76277dc829ef11",
+      "shortCommit": "4921c90",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-animate",
+      "summary": "align duration tiers and address motion review findings",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/interface-patterns.md",
+        "skills/agency-delivery/muse-design/references/visual-foundations.md",
+        "skills/agency-delivery/muse-design/scripts/rendered-motion.ts",
+        "skills/agency-delivery/muse-design/templates/scroll-motion.md",
+        "skills/agency-delivery/muse-design/templates/state-matrix.md",
+        "skills/design-interface/muse-animate/SKILL.md",
+        "skills/design-interface/muse-animate/examples/micro-interaction.md",
+        "skills/design-interface/muse-animate/references/accessibility.md",
+        "skills/design-interface/muse-animate/references/principles.md",
+        "skills/design-interface/muse-animate/references/review-checklist.md",
+        "tests/design-upgrade.test.ts",
+        "tests/skill-consistency.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/design-interface/muse-animate/SKILL.md",
+            "skills/design-interface/muse-animate/references/principles.md"
+          ],
+          "evidence": "phrase \"micro/state ≤200ms\" found in skills/design-interface/muse-animate/SKILL.md, skills/design-interface/muse-animate/references/principles.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/design-interface/muse-animate/SKILL.md",
+            "skills/design-interface/muse-animate/references/principles.md"
+          ],
+          "evidence": "phrase \"micro/state ≤200ms\" found in skills/design-interface/muse-animate/SKILL.md, skills/design-interface/muse-animate/references/principles.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/design-interface/muse-animate/SKILL.md",
+            "skills/design-interface/muse-animate/references/principles.md"
+          ],
+          "evidence": "phrase \"micro/state ≤200ms\" found in skills/design-interface/muse-animate/SKILL.md, skills/design-interface/muse-animate/references/principles.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.278Z"
+    },
+    {
+      "id": "DP-0450",
+      "point": 450,
+      "commit": "39a284eed1d1d35d9b10d6dd3b043e3cf79a0a43",
+      "shortCommit": "39a284e",
+      "date": "2026-12-27",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #714 from harshsinghmp/fix/muse-animate-unify-duration-reduced-motion",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.278Z"
+    },
+    {
+      "id": "DP-0451",
+      "point": 451,
+      "commit": "1ed16093cacbfc17592660252780444284cdfa7b",
+      "shortCommit": "1ed1609",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "harden canvas sandbox CSP and audit checks",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-design/references/canvas.md",
+        "skills/agency-delivery/muse-design/scripts/canvas-relay.ts",
+        "tests/design-upgrade.test.ts",
+        "tests/simulation-workflows.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt", "CHANGELOG.md", "skills/agency-delivery/muse-design/references/canvas.md"],
+          "evidence": "phrase \"static CSP, markup, and credential checks only\" found in skills/agency-delivery/muse-design/references/canvas.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md", "llms.txt", "skills/agency-delivery/muse-design/references/canvas.md"],
+          "evidence": "phrase \"static CSP, markup, and credential checks only\" found in skills/agency-delivery/muse-design/references/canvas.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt", "CHANGELOG.md", "skills/agency-delivery/muse-design/references/canvas.md"],
+          "evidence": "phrase \"static CSP, markup, and credential checks only\" found in skills/agency-delivery/muse-design/references/canvas.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.278Z"
+    },
+    {
+      "id": "DP-0452",
+      "point": 452,
+      "commit": "4526fa2abdd12e97c8d62eaaf5c391d0dbc690d9",
+      "shortCommit": "4526fa2",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "fail closed on ambiguous canvas HTML and tighten CSP audit",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-design/references/canvas.md",
+        "skills/agency-delivery/muse-design/scripts/canvas-relay.ts",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md", "llms.txt", "skills/agency-delivery/muse-design/references/canvas.md"],
+          "evidence": "phrase \"ambiguous HTML/tag-name/doctype\" found in skills/agency-delivery/muse-design/references/canvas.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md", "llms.txt", "skills/agency-delivery/muse-design/references/canvas.md"],
+          "evidence": "phrase \"ambiguous HTML/tag-name/doctype\" found in skills/agency-delivery/muse-design/references/canvas.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md", "llms.txt", "skills/agency-delivery/muse-design/references/canvas.md"],
+          "evidence": "phrase \"ambiguous HTML/tag-name/doctype\" found in skills/agency-delivery/muse-design/references/canvas.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0453",
+      "point": 453,
+      "commit": "6292c07a475f71c1e08126beaeb2e10183823b27",
+      "shortCommit": "6292c07",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "close canvas tokenizer and CSP parser gaps",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-design/references/canvas.md",
+        "skills/agency-delivery/muse-design/scripts/canvas-relay.ts",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md", "llms.txt", "skills/agency-delivery/muse-design/references/canvas.md"],
+          "evidence": "phrase \"parses ASCII-only directives and rejects unknown ones\" found in skills/agency-delivery/muse-design/references/canvas.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md", "llms.txt", "skills/agency-delivery/muse-design/references/canvas.md"],
+          "evidence": "phrase \"parses ASCII-only directives and rejects unknown ones\" found in skills/agency-delivery/muse-design/references/canvas.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md", "llms.txt", "skills/agency-delivery/muse-design/references/canvas.md"],
+          "evidence": "phrase \"parses ASCII-only directives and rejects unknown ones\" found in skills/agency-delivery/muse-design/references/canvas.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0454",
+      "point": 454,
+      "commit": "518671124a1c7088a9d6dfeeb223a1ff69237b9a",
+      "shortCommit": "5186711",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "validate foreign namespaces and decode CSP entities safely",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-design/references/canvas.md",
+        "skills/agency-delivery/muse-design/scripts/canvas-relay.ts",
+        "tests/design-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md", "llms.txt", "skills/agency-delivery/muse-design/references/canvas.md"],
+          "evidence": "phrase \"character-reference constructs\" found in skills/agency-delivery/muse-design/references/canvas.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md", "llms.txt", "skills/agency-delivery/muse-design/references/canvas.md"],
+          "evidence": "phrase \"character-reference constructs\" found in skills/agency-delivery/muse-design/references/canvas.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md", "llms.txt", "skills/agency-delivery/muse-design/references/canvas.md"],
+          "evidence": "phrase \"character-reference constructs\" found in skills/agency-delivery/muse-design/references/canvas.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0455",
+      "point": 455,
+      "commit": "bc2c5b47e05c0ae0bbc40c685f6caf93c26009df",
+      "shortCommit": "bc2c5b4",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "fail closed on noscript rawtext and foreign end tags",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-design/scripts/canvas-relay.ts", "tests/design-upgrade.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md", "llms.txt", "skills/agency-delivery/muse-design/references/canvas.md"],
+          "evidence": "phrase \"foreign-content namespace\" found in skills/agency-delivery/muse-design/references/canvas.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md", "llms.txt", "skills/agency-delivery/muse-design/references/canvas.md"],
+          "evidence": "phrase \"foreign-content namespace\" found in skills/agency-delivery/muse-design/references/canvas.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md", "llms.txt", "skills/agency-delivery/muse-design/references/canvas.md"],
+          "evidence": "phrase \"foreign-content namespace\" found in skills/agency-delivery/muse-design/references/canvas.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0456",
+      "point": 456,
+      "commit": "48862e7189b580232b0bb0ad9ec06f36aedae80c",
+      "shortCommit": "48862e7",
+      "date": "2026-12-27",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #716 from harshsinghmp/fix/muse-design-canvas-sandbox-audit",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0457",
+      "point": 457,
+      "commit": "0fd1ed67e8047646f98fd3f7a47934e0d49534c2",
+      "shortCommit": "0fd1ed6",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-animate",
+      "summary": "repair GSAP, CSS and diagram examples",
+      "breaking": false,
+      "files": [
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/design-interface/muse-animate/references/css-animations.md",
+        "skills/design-interface/muse-animate/references/gsap.md",
+        "skills/design-interface/muse-animate/references/technical-diagrams.md",
+        "tests/simulation-workflows.test.ts",
+        "tests/skill-consistency.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "llms.txt",
+            "CHANGELOG.md",
+            "skills/design-interface/muse-animate/SKILL.md",
+            "skills/design-interface/muse-animate/references/gsap.md",
+            "skills/design-interface/muse-animate/references/css-animations.md",
+            "skills/design-interface/muse-animate/references/technical-diagrams.md"
+          ],
+          "evidence": "phrase \"GSAP/CSS/diagram examples\" found in CHANGELOG.md, llms.txt",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/design-interface/muse-animate/SKILL.md",
+            "skills/design-interface/muse-animate/references/gsap.md",
+            "skills/design-interface/muse-animate/references/css-animations.md",
+            "skills/design-interface/muse-animate/references/technical-diagrams.md"
+          ],
+          "evidence": "phrase \"GSAP/CSS/diagram examples\" found in CHANGELOG.md, llms.txt",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "llms.txt",
+            "CHANGELOG.md",
+            "skills/design-interface/muse-animate/SKILL.md",
+            "skills/design-interface/muse-animate/references/gsap.md",
+            "skills/design-interface/muse-animate/references/css-animations.md",
+            "skills/design-interface/muse-animate/references/technical-diagrams.md"
+          ],
+          "evidence": "phrase \"GSAP/CSS/diagram examples\" found in CHANGELOG.md, llms.txt",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0458",
+      "point": 458,
+      "commit": "5644cd48365a3ce01cc80bf6ee55ba0638e3b557",
+      "shortCommit": "5644cd4",
+      "date": "2026-12-27",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #717 from harshsinghmp/fix/muse-animate-gsap-css-diagrams",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0459",
+      "point": 459,
+      "commit": "7d462fa41fa7db6c65920677ab25d93a3d31f7f7",
+      "shortCommit": "7d462fa",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-animate",
+      "summary": "fix 3D and native/delight accessibility examples",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-design/references/3d.md",
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/design-interface/muse-animate/references/delight.md",
+        "skills/design-interface/muse-animate/references/mobile.md",
+        "skills/design-interface/muse-animate/references/threejs.md",
+        "tests/skill-consistency.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/design-interface/muse-animate/references/delight.md",
+            "skills/agency-delivery/muse-design/references/3d.md"
+          ],
+          "evidence": "phrase \"WCAG 2.3.3 Animation from Interactions at AAA for interaction-triggered motion\" found in skills/design-interface/muse-animate/references/delight.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/design-interface/muse-animate/references/delight.md",
+            "skills/agency-delivery/muse-design/references/3d.md"
+          ],
+          "evidence": "phrase \"WCAG 2.3.3 Animation from Interactions at AAA for interaction-triggered motion\" found in skills/design-interface/muse-animate/references/delight.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/design-interface/muse-animate/references/delight.md",
+            "skills/agency-delivery/muse-design/references/3d.md"
+          ],
+          "evidence": "phrase \"WCAG 2.3.3 Animation from Interactions at AAA for interaction-triggered motion\" found in skills/design-interface/muse-animate/references/delight.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0460",
+      "point": 460,
+      "commit": "cf340617c7659a89a921a79d9c869d65b2ba5551",
+      "shortCommit": "cf34061",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-animate",
+      "summary": "address 3D and native reduced-motion review findings",
+      "breaking": false,
+      "files": [
+        "skills/context-orchestration/muse-secretary/references/mode-signals.json",
+        "skills/design-interface/muse-animate/references/delight.md",
+        "skills/design-interface/muse-animate/references/mobile.md",
+        "skills/design-interface/muse-animate/references/threejs.md",
+        "tests/skill-consistency.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"reduced motion\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"reduced motion\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"reduced motion\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0461",
+      "point": 461,
+      "commit": "a42023b84c1048ae172eeed9ff1211fb413a260d",
+      "shortCommit": "a42023b",
+      "date": "2026-12-27",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #718 from harshsinghmp/fix/muse-animate-3d-native-delight",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0462",
+      "point": 462,
+      "commit": "2b277cd98a425b6bcee612806f7a6477ef3abe54",
+      "shortCommit": "2b277cd",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-animate",
+      "summary": "repair routing and cross-skill names",
+      "breaking": false,
+      "files": [
+        "skills/design-interface/muse-animate/SKILL.md",
+        "skills/design-interface/muse-animate/references/audit.md",
+        "skills/design-interface/muse-animate/references/technical-diagrams.md",
+        "tests/skill-consistency.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"cross skill\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"cross skill\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"cross skill\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0463",
+      "point": 463,
+      "commit": "91981284563ba98b194195966efb1189ee57da66",
+      "shortCommit": "9198128",
+      "date": "2026-12-27",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #719 from harshsinghmp/fix/muse-animate-routing-cross-skill-names",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0464",
+      "point": 464,
+      "commit": "01c089336c982a5f267bbede8550b1b5e7a5b4c1",
+      "shortCommit": "01c0893",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "align CSS workflow, contrast and type rules",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-design/references/canvas.md",
+        "skills/agency-delivery/muse-design/references/uikit.md",
+        "tests/skill-consistency.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/agency-delivery/muse-design/references/canvas.md",
+            "skills/agency-delivery/muse-design/references/uikit.md"
+          ],
+          "evidence": "phrase \"Optional Tailwind utilities require matching theme colour tokens mapped to CSS variables; semantic CSS stays primary.\" found in skills/agency-delivery/muse-design/references/canvas.md, skills/agency-delivery/muse-design/references/uikit.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/agency-delivery/muse-design/references/canvas.md",
+            "skills/agency-delivery/muse-design/references/uikit.md"
+          ],
+          "evidence": "phrase \"Optional Tailwind utilities require matching theme colour tokens mapped to CSS variables; semantic CSS stays primary.\" found in skills/agency-delivery/muse-design/references/canvas.md, skills/agency-delivery/muse-design/references/uikit.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/agency-delivery/muse-design/references/canvas.md",
+            "skills/agency-delivery/muse-design/references/uikit.md"
+          ],
+          "evidence": "phrase \"Optional Tailwind utilities require matching theme colour tokens mapped to CSS variables; semantic CSS stays primary.\" found in skills/agency-delivery/muse-design/references/canvas.md, skills/agency-delivery/muse-design/references/uikit.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0465",
+      "point": 465,
+      "commit": "7c03a00ca6af86621de4f63b3b74b176808d52da",
+      "shortCommit": "7c03a00",
+      "date": "2026-12-27",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #720 from harshsinghmp/fix/muse-design-css-workflow-contrast-type",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0466",
+      "point": 466,
+      "commit": "8024d10ec3e7be60e8b1f70347c15dfc81c878cb",
+      "shortCommit": "8024d10",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "guard prompt-craft contract text",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-design/scripts/prompt-craft.ts", "tests/design-upgrade.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"prompt craft\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"prompt craft\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"prompt craft\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0467",
+      "point": 467,
+      "commit": "1162d46441f25cf8ab51a40089de55cd67dcf999",
+      "shortCommit": "1162d46",
+      "date": "2026-12-27",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #721 from harshsinghmp/fix/muse-design-prompt-craft-guard",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0468",
+      "point": 468,
+      "commit": "68d151e6cc3dfd60a730d54a42107c1d4657298f",
+      "shortCommit": "68d151e",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "validators",
+      "summary": "align viewport labels and contract receipts",
+      "breaking": false,
+      "files": [
+        "skills/agency-delivery/muse-qa-launch/scripts/acceptance-bundle.ts",
+        "skills/agency-delivery/muse-webdev/scripts/contract-usage.ts",
+        "skills/design-interface/muse-refactor/scripts/cleanup-plan.ts",
+        "tests/qa-acceptance-bundle.test.ts",
+        "tests/refactor-ui-cleanup.test.ts",
+        "tests/webdev-contract-usage.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "llms.txt",
+            "CHANGELOG.md",
+            "skills/agency-delivery/muse-webdev/README.md",
+            "skills/agency-delivery/muse-webdev/SKILL.md",
+            "skills/design-interface/muse-refactor/README.md",
+            "skills/design-interface/muse-refactor/SKILL.md",
+            "skills/agency-delivery/muse-qa-launch/README.md",
+            "skills/agency-delivery/muse-qa-launch/SKILL.md"
+          ],
+          "evidence": "phrase \"requires a contract path plus validation/diff receipts\" found in skills/design-interface/muse-refactor/README.md, skills/design-interface/muse-refactor/SKILL.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "CHANGELOG.md",
+            "llms.txt",
+            "skills/agency-delivery/muse-webdev/README.md",
+            "skills/agency-delivery/muse-webdev/SKILL.md",
+            "skills/design-interface/muse-refactor/README.md",
+            "skills/design-interface/muse-refactor/SKILL.md",
+            "skills/agency-delivery/muse-qa-launch/README.md",
+            "skills/agency-delivery/muse-qa-launch/SKILL.md"
+          ],
+          "evidence": "phrase \"requires a contract path plus validation/diff receipts\" found in skills/design-interface/muse-refactor/README.md, skills/design-interface/muse-refactor/SKILL.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [
+            "llms.txt",
+            "CHANGELOG.md",
+            "skills/agency-delivery/muse-webdev/README.md",
+            "skills/agency-delivery/muse-webdev/SKILL.md",
+            "skills/design-interface/muse-refactor/README.md",
+            "skills/design-interface/muse-refactor/SKILL.md",
+            "skills/agency-delivery/muse-qa-launch/README.md",
+            "skills/agency-delivery/muse-qa-launch/SKILL.md"
+          ],
+          "evidence": "phrase \"requires a contract path plus validation/diff receipts\" found in skills/design-interface/muse-refactor/README.md, skills/design-interface/muse-refactor/SKILL.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0469",
+      "point": 469,
+      "commit": "3f2fa5c9485ee0046bbf0d27a4240ea98bd183be",
+      "shortCommit": "3f2fa5c",
+      "date": "2026-12-27",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #722 from harshsinghmp/fix/validators-viewport-labels-contract-receipts",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0470",
+      "point": 470,
+      "commit": "425b440ac855eb780f6bb071e35f8dcb814e0d74",
+      "shortCommit": "425b440",
+      "date": "2026-12-27",
+      "type": "fix",
+      "scope": "muse-design",
+      "summary": "soften ungrounded branding benchmark",
+      "breaking": false,
+      "files": ["skills/agency-delivery/muse-design/references/branding.md", "tests/skill-consistency.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt", "CHANGELOG.md", "skills/agency-delivery/muse-design/references/branding.md"],
+          "evidence": "phrase \"empirically grounded sample size, rather than a fixed benchmark\" found in skills/agency-delivery/muse-design/references/branding.md",
+          "manual": true
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md", "llms.txt", "skills/agency-delivery/muse-design/references/branding.md"],
+          "evidence": "phrase \"empirically grounded sample size, rather than a fixed benchmark\" found in skills/agency-delivery/muse-design/references/branding.md",
+          "manual": true
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt", "CHANGELOG.md", "skills/agency-delivery/muse-design/references/branding.md"],
+          "evidence": "phrase \"empirically grounded sample size, rather than a fixed benchmark\" found in skills/agency-delivery/muse-design/references/branding.md",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0471",
+      "point": 471,
+      "commit": "7f1c55c32cee0b822997c1e8b8922774c9b5454c",
+      "shortCommit": "7f1c55c",
+      "date": "2026-12-27",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #723 from harshsinghmp/fix/muse-design-branding-benchmark",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T17:03:44.279Z"
+    },
+    {
+      "id": "DP-0472",
+      "point": 472,
+      "commit": "c3d4b40dd9d50d41f35f37ae11843e3abadbff16",
+      "shortCommit": "c3d4b40",
+      "date": "2026-12-28",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #725 from harshsinghmp/docs/stage5-docs-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T21:08:09.910Z"
+    },
+    {
+      "id": "DP-0473",
+      "point": 473,
+      "commit": "da2ce3e9ff1f59558ccdb178c8680157644b8d10",
+      "shortCommit": "da2ce3e",
+      "date": "2026-12-28",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #726 from harshsinghmp/docs/post-stage5-merge-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.5.0",
+      "createdAt": "2026-12-28T22:22:40.234Z"
     }
   ]
 }

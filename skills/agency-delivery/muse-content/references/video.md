@@ -68,6 +68,18 @@ A shooting- or editing-ready video production packet:
 - **Manual captions & timestamped chapters**: upload **verified manual captions** (never rely solely on unreviewed auto-captions for brand names, pricing, or product specs) and add descriptive chapter timestamps matching the page's buyer questions (`[00:00] Verdict`, `[01:30] Pricing`, `[04:10] Limitations`).
 - **Cross-mode link**: hand citation testing and visibility tracking back to `muse-seo` (`aeo` mode).
 
+### 7. Generated Media Rules, Provenance, and Rights
+When any shot, still, voice, or thumbnail uses generated or edited media, apply the rules in `skills/agency-delivery/muse-design/templates/media-generation.md` and validate the written brief with `bun skills/agency-delivery/muse-design/scripts/media-brief.ts check`:
+
+- **Brief and relevance gate**: use/placement, audience, one claim, real copy, format/aspect/safe zones, must-show/must-avoid, brand tokens, licence/terms, and disclosure line; confirm the asset strengthens the beat before spending generation credits. Drop generic blobs, gradients, stock/generated generic emotion, or decorative filler.
+- **Prompt guardrails**: observable traits plus explicit negative constraints; no living-artist styles or imitation wording, no third-party brands/logos/characters/trade dress, no unlicensed likeness or voice. Never depict real people doing/endorsing what they did not do, fake endorsements, or misleading results.
+- **Text, captions, and UI**: overlay real type, captions, and interface inserts in the edit rather than baking them into generated frames; keep safe zones clear; verify spelling, glyphs, legibility, contrast on moving backgrounds, and text alternatives/captions for meaningful speech and sound.
+- **Video and audio checks**: shot cards on the shared clock (15–25s default for design-workflow/sub-25s pieces or recorded `durationReason`/`shortFormReason`); cut rather than long morphs; inspect frames for warping, limb/finger errors, face drift, flicker, gibberish text, watermarks, and invented logos; licensed music/SFX or code-written music only; never clone a real voice without documented consent; measure loudness/true peak and state audio-by-ear status (`NOT RUN` if not heard).
+- **Provenance and rights**: asset log with asset, tool/model, prompt reference, seed or non-deterministic note, date, licence/terms, and output path; references need recorded rights; likeness/release consent kept on file; attribution metadata only where required; synthetic-media disclosure line recorded; flag rights issues but never claim legal clearance.
+- **Human review and boundary**: named curator inspects each asset/frame at target size and placement; record `PASS / FAIL / NOT RUN / N/A` with evidence labels and six-field findings (location, issue, evidence, user impact, correction, verification method). The offline validator never generates media, inspects pixels, listens to audio, or clears rights.
+
+---
+
 ## Quality gate
 
 - [ ] Hook lands within the first 3 seconds across visual, audio, and text layers.
@@ -78,6 +90,8 @@ A shooting- or editing-ready video production packet:
 - [ ] Audio mastered to -14 LUFS (YouTube) or -16 LUFS (Reels/TikTok) with -1.0 dBTP ceiling.
 - [ ] Spoken lines written for natural human speech, free of tongue-tripping corporate jargon.
 - [ ] Companion YouTube videos for money queries include verified manual captions and timestamped chapters ready for on-page embed.
+- [ ] Generated/edited shots, voice, stills, or thumbnails carry a validated media brief, relevance verdict, prompt negatives (no living-artist styles, third-party brands/characters, or unlicensed likeness/voice), editor-overlaid real text/captions, frame/asset human review, asset log/provenance, reference rights, consent/release records, attribution where required, synthetic-media disclosure, measured audio levels, explicit audio-by-ear status, and honest `NOT RUN` boundaries.
+- [ ] No fake endorsements, misleading results, or invented logos/text in generated frames; no claim of legal clearance from the offline validator.
 
 ## Sources
 

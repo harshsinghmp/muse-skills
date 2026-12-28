@@ -323,6 +323,56 @@ export const INTENT_SIGNALS: IntentSignal[] = [
     mode: "scope",
     boost: 16,
   },
+  // Design-mode disambiguation: prototype testing, launch story, social
+  // templates, interactive 3D, portfolio practice, vague design-system fixes,
+  // and landing-copy-first UI work.
+  {
+    regex:
+      /\b(?:clickable|interactive)\s+(?:onboarding\s+|user\s+)?prototype\b|\bonboarding\s+prototype\b|\bprototype\b[^.!?]{0,40}\b(?:test|usability)\b/i,
+    department: "muse-design",
+    mode: "prototype",
+    boost: 26,
+  },
+  {
+    regex:
+      /\b(?:launch|product|brand)\s+video\s+(?:script|storyboard)\b|\bvideo\s+(?:script|storyboard)\b|\bstoryboard\b[^.!?]{0,60}\b(?:launch|video|scene)\b|\b(?:15|20|30)[- ]?second\b[^.!?]{0,40}\b(?:launch\s+)?video\b/i,
+    department: "muse-design",
+    mode: "story",
+    boost: 34,
+  },
+  {
+    regex:
+      /\bsocial(?:\s+media)?\s+templates?\b|\btemplates?\b[^.!?]{0,40}\b(?:social|launch)\b[^.!?]{0,30}\b(?:post|instagram|linkedin|carousel)\b/i,
+    department: "muse-design",
+    mode: "socials",
+    boost: 32,
+  },
+  {
+    regex:
+      /\binteractive\s+3d\b|\b3d\s+(?:hero|scene|product|web|webgl|model|animation)\b|\b(?:add|create|build|design)\b[^.!?]{0,40}\b3d\b|\bwebgl\b/i,
+    department: "muse-design",
+    mode: "3d",
+    boost: 30,
+  },
+  {
+    regex:
+      /\b(?:roast|review|critique|improve)\b[^.!?]{0,40}\b(?:ux\s+|product\s+|design\s+)?portfolio\b|\bux\s+portfolio\b|\bportfolio\b[^.!?]{0,30}\b(?:roast|review|critique|case stud(?:y|ies))\b/i,
+    department: "muse-design",
+    mode: "ux",
+    boost: 30,
+  },
+  {
+    regex: /\b(?:our\s+|the\s+)?ui\s+is\s+a\s+(?:mess|disaster|trainwreck)\b|\bfix\s+(?:our|the)\s+design\s+system\b/i,
+    department: "muse-design",
+    mode: "audit",
+    boost: 34,
+  },
+  {
+    regex: /\bcopy\s+for\s+(?:our|my)\s+(?:landing\s+page|homepage|hero)\b/i,
+    department: "muse-design",
+    mode: "ui",
+    boost: 30,
+  },
 ];
 
 /**
@@ -841,7 +891,7 @@ export const CONCEPTS: Concept[] = [
   {
     department: "muse-new-project",
     mode: "project-os-architecture",
-    boost: 10,
+    boost: 14,
     tokens: ["empty repo", "repository layout", "greenfield"],
   },
   {
@@ -1292,6 +1342,48 @@ export const CONCEPTS: Concept[] = [
     mode: "audit",
     boost: 10,
     tokens: ["last quarter's bets", "decide what to stop", "review last quarter"],
+  },
+  {
+    department: "muse-design",
+    mode: "prototype",
+    boost: 12,
+    tokens: ["clickable prototype", "onboarding prototype", "prototype test", "clickable onboarding"],
+  },
+  {
+    department: "muse-design",
+    mode: "story",
+    boost: 12,
+    tokens: ["storyboard", "video script", "launch video", "narrative arc", "visual story", "storyboarded"],
+  },
+  {
+    department: "muse-design",
+    mode: "socials",
+    boost: 12,
+    tokens: ["social templates", "social template", "template grid", "social covers", "carousel templates"],
+  },
+  {
+    department: "muse-design",
+    mode: "3d",
+    boost: 12,
+    tokens: ["3d", "interactive 3d", "3d hero", "3d scene", "webgl", "spatial scene"],
+  },
+  {
+    department: "muse-design",
+    mode: "ux",
+    boost: 12,
+    tokens: ["ux portfolio", "portfolio review", "portfolio critique", "portfolio roast", "roast my portfolio"],
+  },
+  {
+    department: "muse-design",
+    mode: "audit",
+    boost: 12,
+    tokens: ["ui is a mess", "fix our design system", "fix the design system", "design system fix"],
+  },
+  {
+    department: "muse-design",
+    mode: "ui",
+    boost: 12,
+    tokens: ["copy for our landing page", "landing page copy", "homepage copy", "hero copy"],
   },
 ];
 

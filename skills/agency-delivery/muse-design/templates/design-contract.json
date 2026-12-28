@@ -1,0 +1,403 @@
+{
+  "schema": "muse-design-contract/1",
+  "name": "Starter Design Contract",
+  "version": "1.0.0",
+  "updated": "2026-12-26",
+  "rationale": "One accessible, calm product surface built from a single primary blue, a compact two-family type scale, and a predictable spacing rhythm so every screen, document, and component kit resolves to the same token names.",
+  "sections": [
+    {
+      "id": "rationale",
+      "title": "Rationale and authority",
+      "body": "This contract keeps every surface on one primary design system, with accessibility and safety taking precedence over taste controls. The approved direction uses {color.primary} as the only chromatic accent and {typography.family.display} for headings; no parallel scale is permitted without a new revision."
+    },
+    {
+      "id": "tokens",
+      "title": "Tokens",
+      "body": "Tokens are typed as color, dimension, fontFamily, fontWeight, number, shadow, duration, or cubicBezier. Every component binding references a named token; raw inline values are rejected unless declared as a named-token escape hatch with role and reason, as shown by {shadow.overlay}."
+    },
+    {
+      "id": "typography",
+      "title": "Typography",
+      "body": "Headings use {typography.family.display} at {typography.size.display} with weight {typography.weight.display} and line-height {typography.leading.display}. Body copy uses {typography.family.body} at {typography.size.body} with weight {typography.weight.body} and line-height {typography.leading.body}. Captions use {typography.size.caption} and never drop below 12px rendered."
+    },
+    {
+      "id": "components",
+      "title": "Components",
+      "body": "Reusable components bind to tokens only: buttons use {color.primary} with {color.on-primary} text, inputs use {color.surface} with {color.border}, cards use {color.surface-raised} with {shadow.sm}, and dialogs use {shadow.overlay}."
+    },
+    {
+      "id": "accessibility",
+      "title": "Accessibility",
+      "body": "Text pairs meet WCAG 2.2 AA at 4.5:1 and UI pairs at 3:1; the validator computes every pair declared in contrastPairs. Interactive targets are at least 24x24 CSS px ({size.target-min}) and prefer 44x44 CSS px ({size.target-preferred}); keyboard focus uses {color.focus} with a visible offset ring. Required review views are 1440, 390, 320, 768, 1280, and 1920 CSS px; Core Web Vitals p75 targets are LCP <=2.5s, INP <=200ms, CLS <=0.1."
+    },
+    {
+      "id": "governance",
+      "title": "Governance",
+      "body": "One primary design system wins conflicts; revisions state replace versus branch against the approved version. A value outside the standard scale must be declared as a named token with role and reason, never inlined; accessibility and safety outrank project Keep items, project tokens, project Bans, and house defaults."
+    },
+    {
+      "id": "evidence",
+      "title": "Evidence",
+      "body": "Record verification with PASS / FAIL / NOT RUN / N/A and evidence labels Verified / Not tested / Inferred / Blocked. Validate with `bun skills/agency-delivery/muse-design/scripts/design-contract.ts validate .agents/brand/design-contract.json`; use `diff` before shipping a revision and `export --format tailwind` or `export --format dtcg` to hand tokens to implementation. Validator checks are deterministic and offline."
+    }
+  ],
+  "tokens": {
+    "color": {
+      "primary": {
+        "$type": "color",
+        "$value": "#1D4ED8",
+        "role": "primary",
+        "$description": "Single product and action accent"
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "#1E40AF",
+        "role": "primary-hover"
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "role": "on-primary"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "#F8FAFC",
+        "role": "surface"
+      },
+      "surface-raised": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "role": "surface-raised"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#0F172A",
+        "role": "text"
+      },
+      "text-muted": {
+        "$type": "color",
+        "$value": "#475569",
+        "role": "text-muted"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "#64748B",
+        "role": "border"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "#1D4ED8",
+        "role": "focus"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "#B91C1C",
+        "role": "danger"
+      },
+      "on-danger": {
+        "$type": "color",
+        "$value": "#FFFFFF",
+        "role": "on-danger"
+      }
+    },
+    "typography": {
+      "family": {
+        "display": {
+          "$type": "fontFamily",
+          "$value": ["Source Serif 4", "Georgia", "serif"],
+          "role": "typography-display"
+        },
+        "body": {
+          "$type": "fontFamily",
+          "$value": ["Source Sans 3", "system-ui", "sans-serif"],
+          "role": "typography-body"
+        }
+      },
+      "size": {
+        "display": {
+          "$type": "dimension",
+          "$value": "clamp(2.25rem, 1.6rem + 2.8dvw, 3.75rem)",
+          "role": "fontSize"
+        },
+        "title": {
+          "$type": "dimension",
+          "$value": "clamp(1.5rem, 1.2rem + 1.4dvw, 2.25rem)",
+          "role": "fontSize"
+        },
+        "body": {
+          "$type": "dimension",
+          "$value": "clamp(1rem, 0.96rem + 0.2dvw, 1.125rem)",
+          "role": "fontSize"
+        },
+        "caption": {
+          "$type": "dimension",
+          "$value": "clamp(0.75rem, 0.72rem + 0.15dvw, 0.875rem)",
+          "role": "fontSize"
+        }
+      },
+      "weight": {
+        "body": {
+          "$type": "fontWeight",
+          "$value": 400,
+          "role": "fontWeight"
+        },
+        "strong": {
+          "$type": "fontWeight",
+          "$value": 600,
+          "role": "fontWeight"
+        },
+        "display": {
+          "$type": "fontWeight",
+          "$value": 600,
+          "role": "fontWeight"
+        }
+      },
+      "leading": {
+        "display": {
+          "$type": "number",
+          "$value": 1.15,
+          "role": "lineHeight"
+        },
+        "title": {
+          "$type": "number",
+          "$value": 1.2,
+          "role": "lineHeight"
+        },
+        "body": {
+          "$type": "number",
+          "$value": 1.5,
+          "role": "lineHeight"
+        },
+        "caption": {
+          "$type": "number",
+          "$value": 1.4,
+          "role": "lineHeight"
+        }
+      }
+    },
+    "space": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "0.25rem",
+        "role": "space"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "0.5rem",
+        "role": "space"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "1rem",
+        "role": "space"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "1.5rem",
+        "role": "space"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "2rem",
+        "role": "space"
+      }
+    },
+    "radius": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "0.25rem",
+        "role": "radius"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "0.5rem",
+        "role": "radius"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "0.75rem",
+        "role": "radius"
+      },
+      "full": {
+        "$type": "dimension",
+        "$value": "9999px",
+        "role": "radius"
+      }
+    },
+    "size": {
+      "target-min": {
+        "$type": "dimension",
+        "$value": "1.5rem",
+        "role": "target-min"
+      },
+      "target-preferred": {
+        "$type": "dimension",
+        "$value": "2.75rem",
+        "role": "target-preferred"
+      },
+      "content-max": {
+        "$type": "dimension",
+        "$value": "72rem",
+        "role": "content-max"
+      }
+    },
+    "shadow": {
+      "sm": {
+        "$type": "shadow",
+        "$value": "0 1px 2px rgb(15 23 42 / 0.08)",
+        "role": "elevation-sm"
+      },
+      "overlay": {
+        "$type": "shadow",
+        "$value": "0 16px 40px rgb(15 23 42 / 0.18)",
+        "role": "elevation-overlay",
+        "escapeHatch": {
+          "role": "overlay-elevation",
+          "reason": "Blocking dialogs need one deeper shadow than the base elevation scale provides; kept as a single named token."
+        }
+      }
+    },
+    "motion": {
+      "duration-fast": {
+        "$type": "duration",
+        "$value": "150ms",
+        "role": "motion-speed"
+      },
+      "duration-normal": {
+        "$type": "duration",
+        "$value": "200ms",
+        "role": "motion-speed"
+      },
+      "easing-standard": {
+        "$type": "cubicBezier",
+        "$value": [0.2, 0, 0, 1],
+        "role": "motion-easing"
+      }
+    }
+  },
+  "contrastPairs": [
+    {
+      "name": "body text on surface",
+      "foreground": "{color.text}",
+      "background": "{color.surface}",
+      "kind": "text"
+    },
+    {
+      "name": "muted text on surface",
+      "foreground": "{color.text-muted}",
+      "background": "{color.surface}",
+      "kind": "text"
+    },
+    {
+      "name": "button text on primary",
+      "foreground": "{color.on-primary}",
+      "background": "{color.primary}",
+      "kind": "text"
+    },
+    {
+      "name": "destructive button text on danger",
+      "foreground": "{color.on-danger}",
+      "background": "{color.danger}",
+      "kind": "text"
+    },
+    {
+      "name": "focus ring on surface",
+      "foreground": "{color.focus}",
+      "background": "{color.surface}",
+      "kind": "ui"
+    },
+    {
+      "name": "input border on surface",
+      "foreground": "{color.border}",
+      "background": "{color.surface}",
+      "kind": "ui"
+    }
+  ],
+  "components": {
+    "button": {
+      "background": "{color.primary}",
+      "hoverBackground": "{color.primary-hover}",
+      "foreground": "{color.on-primary}",
+      "paddingInline": "{space.md}",
+      "paddingBlock": "{space.sm}",
+      "radius": "{radius.md}",
+      "fontFamily": "{typography.family.body}",
+      "fontSize": "{typography.size.body}",
+      "fontWeight": "{typography.weight.strong}",
+      "minHeight": "{size.target-min}",
+      "preferredHeight": "{size.target-preferred}",
+      "focusRing": "{color.focus}",
+      "transition": "{motion.duration-fast}"
+    },
+    "button-destructive": {
+      "background": "{color.danger}",
+      "foreground": "{color.on-danger}",
+      "paddingInline": "{space.md}",
+      "paddingBlock": "{space.sm}",
+      "radius": "{radius.md}",
+      "fontFamily": "{typography.family.body}",
+      "fontSize": "{typography.size.body}",
+      "fontWeight": "{typography.weight.strong}",
+      "minHeight": "{size.target-min}",
+      "focusRing": "{color.focus}"
+    },
+    "input": {
+      "background": "{color.surface}",
+      "foreground": "{color.text}",
+      "border": "{color.border}",
+      "focusRing": "{color.focus}",
+      "radius": "{radius.sm}",
+      "paddingInline": "{space.sm}",
+      "minHeight": "{size.target-min}",
+      "fontFamily": "{typography.family.body}",
+      "fontSize": "{typography.size.body}",
+      "fontWeight": "{typography.weight.body}",
+      "lineHeight": "{typography.leading.body}"
+    },
+    "card": {
+      "background": "{color.surface-raised}",
+      "foreground": "{color.text}",
+      "border": "{color.border}",
+      "radius": "{radius.lg}",
+      "padding": "{space.lg}",
+      "gap": "{space.md}",
+      "shadow": "{shadow.sm}",
+      "maxWidth": "{size.content-max}"
+    },
+    "dialog": {
+      "background": "{color.surface}",
+      "foreground": "{color.text}",
+      "border": "{color.border}",
+      "radius": "{radius.lg}",
+      "padding": "{space.xl}",
+      "gap": "{space.md}",
+      "shadow": "{shadow.overlay}",
+      "transition": "{motion.duration-normal}",
+      "easing": "{motion.easing-standard}"
+    },
+    "badge": {
+      "background": "{color.surface-raised}",
+      "foreground": "{color.text-muted}",
+      "radius": "{radius.full}",
+      "paddingInline": "{space.xs}",
+      "fontFamily": "{typography.family.body}",
+      "fontSize": "{typography.size.caption}",
+      "fontWeight": "{typography.weight.body}",
+      "lineHeight": "{typography.leading.caption}"
+    },
+    "heading": {
+      "color": "{color.text}",
+      "fontFamily": "{typography.family.display}",
+      "fontSize": "{typography.size.display}",
+      "fontWeight": "{typography.weight.display}",
+      "lineHeight": "{typography.leading.display}"
+    },
+    "subheading": {
+      "color": "{color.text}",
+      "fontFamily": "{typography.family.display}",
+      "fontSize": "{typography.size.title}",
+      "fontWeight": "{typography.weight.display}",
+      "lineHeight": "{typography.leading.title}"
+    }
+  }
+}

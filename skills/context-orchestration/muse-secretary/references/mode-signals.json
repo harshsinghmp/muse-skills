@@ -1881,9 +1881,9 @@
         "When to load",
         "Any animation — reduced-motion fallback ships with it, never as a follow-up.",
         "1. prefers-reduced-motion across stacks",
+        "@keyframes fade { from { opacity: 0; } to { opacity: 1; } }",
         "@media (prefers-reduced-motion: reduce) {",
-        ".el { animation: fade 0.2s ease; } / keep opacity/color, drop transform motion /",
-        "const reduce = matchMedia(\"(prefers-reduced-motion: reduce)\").matches;"
+        ".el { animation: fade 200ms ease; } / keep opacity/color, drop transform motion /"
       ],
       "text": "Reduced motion is a medical preference, not a nicety. Vestibular-triggering motion can physically harm users (WCAG 2.1 SC 2.2.2, 2.3.1). Any animation — reduced-motion fallback ships with it, never as a follow-up. **CSS** **WAAPI / JS** **Motion (React)** - **Flashing**: no more than **3 flashes per second** (WCAG 2.3.1). Never animate rapid blink/flash pairs. - **Large movement**: full-screen parallax, background tr"
     },
@@ -1896,16 +1896,16 @@
         "Checklist",
         "[ ] All animations respect prefers-reduced-motion: reduce",
         "[ ] No animation causes layout shift (only transform/opacity animated)",
-        "[ ] Animation durations within canonical tables (sub-300ms for UI)",
+        "[ ] Animation durations within the canonical scale in principles.md §3 (micro/state…",
         "[ ] No scroll-jack or content hiding"
       ],
-      "text": "- **Motion audit**: Verify animations respect reduced-motion, stay within performance budget - **Accessibility audit**: Check for vestibular-disorder triggers - [ ] All animations respect `prefers-reduced-motion: reduce` - [ ] No animation causes layout shift (only `transform`/`opacity` animated) - [ ] Animation durations within canonical tables (sub-300ms for UI) - [ ] No scroll-jack or content hiding - [ ] Tab-focu"
+      "text": "- **Motion audit**: Verify animations respect reduced-motion, stay within performance budget - **Accessibility audit**: Check for vestibular-disorder triggers - [ ] All animations respect `prefers-reduced-motion: reduce` - [ ] No animation causes layout shift (only `transform`/`opacity` animated) - [ ] Animation durations within the canonical scale in `principles.md` §3 (micro/state ≤200ms, press ≤160ms, popover/moda"
     },
     "css-animations": {
       "heading": "CSS Animations, Transitions & Modern Motion",
       "anchors": [
         "The cheapest tool for quick fixes: hovers, presses, state toggles, and predetermined…",
-        "Runs off the main thread — beats JS under load.",
+        "transform/opacity animations run on the compositor off the main thread — beat JS under…",
         "When to load",
         "Hover/press/color changes, @starting-style entry, keyframes, @property, scroll-driven…",
         "1. Transition vs keyframe",
@@ -1913,7 +1913,7 @@
         "| Entry on mount with no JS state | @starting-style |",
         "| Multi-step / looping / predetermined motion | @keyframes |"
       ],
-      "text": "The cheapest tool for quick fixes: hovers, presses, state toggles, and predetermined motion. Runs off the main thread — beats JS under load. Hover/press/color changes, `@starting-style` entry, keyframes, `@property`, scroll-driven animations, WAAPI, View Transitions, Tailwind animation config, seamless marquee loops, dependency-free word reveals, scroll-scrubbed text, progress timelines, progressive blur, spotlight r"
+      "text": "The cheapest tool for quick fixes: hovers, presses, state toggles, and predetermined motion. `transform`/`opacity` animations run on the compositor off the main thread — beat JS under load; layout properties (`height`, `grid-template-rows`) still trigger main-thread layout. Hover/press/color changes, `@starting-style` entry, keyframes, `@property`, scroll-driven animations, WAAPI, View Transitions, Tailwind animation"
     },
     "delight": {
       "heading": "delight — Purposeful Whimsy, Personality & Delightful Micro-Interactions",
@@ -1953,7 +1953,7 @@
         "1. React Native — Reanimated",
         "Reanimated runs animations on the UI thread (no JS bridge stall), unlike the legacy…",
         "Default choice for RN.",
-        "useSharedValue, useAnimatedStyle,"
+        "useSharedValue, useAnimatedStyle, useReducedMotion,"
       ],
       "text": "> **Load only when the user explicitly asks for native/mobile animation** — React Native (Reanimated), SwiftUI, Jetpack Compose, or Flutter. Web motion defaults (Motion/CSS) don't apply here. Explicit request for mobile/native animation, one of the four platforms below named. Reanimated runs animations on the UI thread (no JS bridge stall), unlike the legacy `Animated` API. Default choice for RN. - **`useSharedValue`"
     },
@@ -1978,12 +1978,12 @@
         "Each loaded only when the use case genuinely needs it.",
         "When to load",
         "A need for a lightweight imperative timeline, designer-authored vector/illustration,…",
-        "1. Anime.js v4 — lightweight imperative",
+        "1. Anime.js v4.x — lightweight imperative",
         "Choose over Motion when: no React (or want framework-agnostic), or SVG-heavy…",
-        "import anime from \"animejs\";",
-        "translateX: 100, // individual transform props — NEVER a transform string"
+        "import { animate, createTimeline, stagger, svg, spring, steps, utils } from \"animejs\";",
+        "x: 100, // individual transform props — not a transform string"
       ],
-      "text": "Recommended-when-appropriate tools beyond Motion/CSS. Each loaded only when the use case genuinely needs it. A need for a lightweight imperative timeline, designer-authored vector/illustration, interactive state-machine animation, hand-drawn SVG, or real 3D. Choose over Motion when: no React (or want framework-agnostic), or SVG-heavy timeline/stagger with a tiny footprint. - Targets CSS selectors / DOM nodes / JS obj"
+      "text": "Recommended-when-appropriate tools beyond Motion/CSS. Each loaded only when the use case genuinely needs it. A need for a lightweight imperative timeline, designer-authored vector/illustration, interactive state-machine animation, hand-drawn SVG, or real 3D. Choose over Motion when: no React (or want framework-agnostic), or SVG-heavy timeline/stagger with a tiny footprint. - Named exports only — `animejs` has no defa"
     },
     "performance": {
       "heading": "Performance — 60fps Motion",
@@ -2033,13 +2033,13 @@
         "Scope",
         "Generation of animated, moving technical diagrams for software architectures, request…",
         "Native, dependency-free SVG/HTML output using SVG stroke-dashoffset flowing dashed…",
-        "Zero client-side JavaScript or external libraries required (<10KB standalone payload).",
+        "Zero client-side JavaScript or external libraries required (<15KB standalone payload).",
         "Seamless embedding into Astro (.astro), Next.js (.tsx), and Markdown/MDX documentation.",
         "Deliverable",
         "A single, self-contained SVG or HTML snippet containing styled vector elements, semantic…",
         "Two Core Visualization Modes"
       ],
-      "text": "- Generation of animated, moving technical diagrams for software architectures, request journeys, CI/CD pipelines, and infrastructure topologies. - Native, dependency-free SVG/HTML output using SVG `stroke-dashoffset` flowing dashed connectors and `animateMotion` traveling packet dots. - Zero client-side JavaScript or external libraries required (<10KB standalone payload). - Seamless embedding into Astro (`.astro`), "
+      "text": "- Generation of animated, moving technical diagrams for software architectures, request journeys, CI/CD pipelines, and infrastructure topologies. - Native, dependency-free SVG/HTML output using SVG `stroke-dashoffset` flowing dashed connectors and CSS `offset-path` traveling packet dots. - Zero client-side JavaScript or external libraries required (`<15KB` standalone payload). - Seamless embedding into Astro (`.astro"
     },
     "threejs": {
       "heading": "animate:threejs — Three.js, WebGL & 3D Interactive Graphics",
@@ -2058,32 +2058,32 @@
   },
   "muse-design": {
     "3d": {
-      "heading": "3d — Interactive 3D Web Scenes, Spline & Asset Optimization",
+      "heading": "3d — Interactive 3D Web Scenes and Asset Optimization",
       "anchors": [
         "> Operating Principle: 3D on the web should elevate spatial storytelling and product…",
-        "Keep assets strictly optimized (<2MB target), leverage progressive loading with fallback…",
-        "3D Tech Stack & Decision Matrix",
-        "| Tool / Framework | Best For | Typical Asset Format | Integration Method |",
-        "| :--- | :--- | :--- | :--- |",
-        "| Spline | Interactive landing page hero scenes, micro-interactions, responsive 3D UI |…",
-        "| Three.js / React Three Fiber | Custom shader effects, procedural geometry, complex scene…",
-        "| Blender | High-fidelity asset modeling, UV unwrapping, topology retopology, baking…"
+        "Keep assets strictly optimized — primary hero scene: <=2.5MB hard cap (ideal target…",
+        "Critical rules",
+        "Scope: interactive 3D embedded in a web page inherits the 2027 web standard —",
+        "mobile-first 1440×900 desktop reference, 390 mobile, 320 reflow,",
+        "compact test, optional 1024 tablet, required QA views",
+        "1440/390/320/768/1280/1920, responsive container (intrinsic size,",
+        "aspect-ratio, min-block-size/dvh/svh), fallback poster with explicit"
       ],
-      "text": "> **Operating Principle**: 3D on the web should elevate spatial storytelling and product tangibility without destroying page performance, frame rates, or mobile battery life. Keep assets strictly optimized (<2MB target), leverage progressive loading with fallback posters, and enforce a strict 60fps budget. --- | Tool / Framework | Best For | Typical Asset Format | Integration Method | | :--- | :--- | :--- | :--- | | "
+      "text": "> **Operating Principle**: 3D on the web should elevate spatial storytelling and product tangibility without destroying page performance, frame rates, or mobile battery life. Keep assets strictly optimized — primary hero scene: <=2.5MB hard cap (ideal target <1.5MB); micro-interaction/icon 3D <=500KB — leverage progressive loading with fallback posters, and enforce a strict 60fps budget. --- - Scope: interactive 3D e"
     },
     "audit": {
-      "heading": "audit — Measured design QA: evidence probes, severity-routed findings, ship verdict.",
+      "heading": "audit — Strict 2027 design critic: evidence probes, weighted verdict, severity-routed fixes.",
       "anchors": [
-        "When to Use",
-        "Design QA / pre-handoff audit: score a page, screen, component, or flow",
-        "against layout, typography, contrast, states, interaction, copy, and",
-        "responsive integrity before handoff.",
-        "Design-system adherence: verify an implementation actually uses the",
-        "declared tokens/scales and that design and code agree state by state.",
-        "Accessibility/responsive check: probe keyboard, focus, contrast, zoom,",
-        "targets, and reflow at 390px and 1280px."
+        "Critical rules",
+        "Read-only: writes are blocked; never edit source, tokens, or baseline.",
+        "A vague \"fix our design system\" ask starts read-only audit or one clarifying question;…",
+        "Probe the 2027 standard: required QA views 1440/390/320/768/1280/1920, WCAG 2.2 AA, 200%…",
+        "Cite measured/rule evidence; mark unrun checks NOT RUN / Not tested / Blocked; never claim…",
+        "Use all six finding fields; drop taste-only items with a reason; any Critical…",
+        "Covers pre-handoff design QA, design-system adherence, and accessibility/responsive…",
+        "Intake"
       ],
-      "text": "- **Design QA / pre-handoff audit**: score a page, screen, component, or flow against layout, typography, contrast, states, interaction, copy, and responsive integrity before handoff. - **Design-system adherence**: verify an implementation actually uses the declared tokens/scales and that design and code agree state by state. - **Accessibility/responsive check**: probe keyboard, focus, contrast, zoom, targets, and re"
+      "text": "- Read-only: writes are blocked; never edit source, tokens, or baseline. A vague \"fix our design system\" ask starts read-only audit or one clarifying question; never auto-start migration, branch, or commit. - Probe the 2027 standard: required QA views 1440/390/320/768/1280/1920, WCAG 2.2 AA, 200% zoom, 320 reflow, targets ≥24×24 CSS px (~44–48 preferred), p75 LCP ≤2.5s / INP ≤200ms / CLS ≤0.1. - Cite measured/rule ev"
     },
     "brand-immersion": {
       "heading": "Brand Immersion & Adaptive Asset Standard",
@@ -2095,23 +2095,23 @@
         "> micro-interaction.",
         "Critical rules",
         "Consume the existing brand tokens/source first; never invent colors over them.",
-        "If no token source exists, run scope first or mark values ASSUMED."
+        "If no token source exists, run read-only scope source extraction…"
       ],
       "text": "> **The Agency Polish Invariant**: a website or application looks amateur when it > retains default browser artifacts (generic blue selection boxes, default OS > scrollbars, jarring rectangle focus outlines, or missing/static dark-tab > favicons). A premium digital product extends brand identity into every > micro-interaction. - Consume the existing brand tokens/source first; never invent colors over them. If no toke"
     },
     "branding": {
       "heading": "branding — Brand identity system: from logo+brief to tokens, assets rules, and voice guidelines.",
       "anchors": [
-        "Intake",
-        "Approved logo (or run logo mode first)",
-        "Brand personality and positioning",
-        "Existing assets to respect (site, deck, packaging)",
-        "Audience and cultural context",
-        "Deliverable",
-        ".agents/brand/visual-identity.md, .agents/brand/voice.md, and DTCG design tokens in…",
-        "Procedure"
+        "Critical rules",
+        "Apply the 2027 web defaults in the brand-to-web handoff: 1440×900 CSS px DPR 1",
+        "desktop reference, mandatory 390 mobile and 320 reflow, 1280",
+        "compact-laptop test, optional 1024 tablet, required QA views",
+        "1440/390/320/768/1280/1920 plus full matrix where relevant.",
+        "type/spacing tokens (clamp() with rem/em), intrinsic Grid/Flexbox/",
+        "container-query notes, responsive media (srcset/sizes, aspect-ratio),",
+        "dynamic viewport/safe-area notes, and fixed-px exceptions with reasons."
       ],
-      "text": "- Approved logo (or run `logo` mode first) - Brand personality and positioning - Existing assets to respect (site, deck, packaging) - Audience and cultural context `.agents/brand/visual-identity.md`, `.agents/brand/voice.md`, and DTCG design tokens in `.agents/brand/tokens/` (or master `.agents/context/brand.md`): color system with roles, type pairing and scale, spacing/radius/elevation, imagery direction, voice prin"
+      "text": "- Apply the 2027 web defaults in the brand-to-web handoff: **1440×900 CSS px DPR 1 desktop reference**, mandatory **390 mobile** and **320 reflow**, **1280 compact-laptop test**, optional **1024 tablet**, required QA views **1440/390/320/768/1280/1920** plus full matrix where relevant. Emit fluid type/spacing tokens (`clamp()` with `rem`/`em`), intrinsic Grid/Flexbox/ container-query notes, responsive media (`srcset`"
     },
     "canvas": {
       "heading": "canvas — Dynamic Visual Artifact Streaming & Canvas Relay Engine",
@@ -2121,9 +2121,9 @@
         "> Core Directives: CNV-001 through CNV-004",
         "The canvas mode bridges generative AI coding and visual design fidelity.",
         "It streams live UI components, interactive OKLCH design token palettes, and Mermaid…",
-        "It enforces modern web design standards: a 1440px high-resolution widescreen desktop…",
-        "The 4 Core Invariants (CNV-001 – CNV-004)",
-        "Asset[\"Design Component / OKLCH Tokens / Mermaid MMD\"] --> Relay[\"canvas-relay CLI…"
+        "It enforces the 2027 web standard: 1440×900 desktop reference, 390 mobile, 320 reflow,…",
+        "Critical rules",
+        "Preview simulation is not real-device QA; required QA views are…"
       ],
       "text": "> **Operating Role**: Jasper (Creative Technologist & Growth Mastermind) & Sol (Product Architect) > **Direct Triggers**: \"design canvas\", \"canvas relay\", \"live component preview\", \"component preview pipe\", \"oklch visualizer\", \"mermaid export\", \"visual sandbox\", \"token-gated canvas\", \"stream visual artifact\" > **Core Directives**: CNV-001 through CNV-004 The `canvas` mode bridges generative AI coding and visual desig"
     },
@@ -2144,30 +2144,30 @@
     "graphics": {
       "heading": "graphics — Graphic assets: web banners, OG/share images, hero art, print-adjacent collateral.",
       "anchors": [
+        "Critical rules",
+        "Fixed-dimension graphics/export assets are non-web artifacts: mark page-viewport matrix…",
+        "If a graphic is a responsive web component/embed (hero art, OG preview page), apply the…",
+        "Use PASS / FAIL / NOT RUN / N/A plus evidence labels.",
+        "For AI-generated or edited images/video, load templates/media-generation.md and validate…",
+        "Generation never proves likeness, ownership, or visual quality, and never clears rights.",
         "Intake",
-        "Exact purpose and placement (where it will be seen)",
-        "Dimensions, format, bleed/export spec",
-        "Brand tokens and any copy to place",
-        "Success measure (CTR?",
-        "Deliverable",
-        "Production-ready asset or generation spec: correct dimensions and format, token-grounded…",
-        "Procedure"
+        "Exact purpose and placement (where it will be seen)"
       ],
-      "text": "- Exact purpose and placement (where it will be seen) - Dimensions, format, bleed/export spec - Brand tokens and any copy to place - Success measure (CTR? visibility?) Production-ready asset or generation spec: correct dimensions and format, token-grounded colors/type, alt text for web assets, and export variants (1x/2x, formats) where relevant. 1. State the purpose in one line — a banner without a job is wallpaper. "
+      "text": "Fixed-dimension graphics/export assets are non-web artifacts: mark page-viewport matrix and web Core Web Vitals `N/A` with the export dimensions/ratio, and apply only relevant WCAG 2.2 AA contrast/legibility, alt-text, safe-zone, and file-weight checks. If a graphic is a responsive web component/embed (hero art, OG preview page), apply the 2027 web standard (required views 1440/390/320/768/1280/1920, responsive `srcs"
     },
     "logo": {
-      "heading": "logo — Logo design: brief → concept territories → refinement → variants and usage rules.",
+      "heading": "logo — Logo design: brief → measured references → six directions → refinement → variants, usage rules, and logo book.",
       "anchors": [
-        "Intake",
-        "Brand personality (3–5 adjectives) and positioning",
-        "Competitors' marks (to be distinct from)",
-        "Applications (favicon 16px, app icon, print, merch)",
-        "Color constraints; lifespan (avoid trends if the brand must last)",
-        "Deliverable",
-        "2–3 concept territories with rationale, a refined direction, the full variant set…",
-        "Vector spec + raster previews."
+        "Critical rules",
+        "Logo/identity assets are non-web artifacts: mark the page-viewport matrix and web Core Web…",
+        "When the mark is delivered as a responsive web asset (favicon/manifest/header logo), apply…",
+        "Honesty boundary: never call a logo legally cleared or trademark safe.",
+        "A geometry distance check only says the shape is not a near copy of the supplied…",
+        "Disclose any modified, traced, or reference-derived direction and its origin; never copy…",
+        "Design authority: one primary design system plus at most one secondary; the primary wins…",
+        "Precedence: accessibility and safety > project Keep > project tokens and components > Bans…"
       ],
-      "text": "- Brand personality (3–5 adjectives) and positioning - Competitors' marks (to be distinct from) - Applications (favicon 16px, app icon, print, merch) - Color constraints; lifespan (avoid trends if the brand must last) 2–3 concept territories with rationale, a refined direction, the full variant set (primary, stacked/lockup, icon/monogram, mono, reversed), clear-space + minimum-size rules, and a usage sheet. Vector sp"
+      "text": "- Logo/identity assets are non-web artifacts: mark the page-viewport matrix and web Core Web Vitals `N/A` with the reason, and apply relevant WCAG 2.2 AA contrast and legibility at small sizes, alt-text/aria guidance, and export-safe-area checks. When the mark is delivered as a responsive web asset (favicon/manifest/header logo), apply the relevant 2027 web rules (explicit dimensions or `aspect-ratio`, responsive sou"
     },
     "prototype": {
       "heading": "prototype — Riskiest-visual-unknown-first clickable mock: fast test, locked/iterate/kill verdict.",
@@ -2175,13 +2175,13 @@
         "Disposable by design.",
         "Answers one visual question (\"does this flow read?\") before hi-fi investment.",
         "Mock never becomes production markup.",
-        "Intake",
-        "The single riskiest visual unknown, stated as one question (e.g.",
-        "\"can first-time buyers find checkout in this layout?\")",
-        "Approved structure (wireframe) and direction inputs (tokens, brand doc, or style tile) —…",
-        "Real copy for the tested path; fake data flagged as fake"
+        "Critical rules",
+        "Test exactly one riskiest visual unknown; the mock stays disposable, time-boxed, and never…",
+        "Real copy on the tested path; fake data is flagged; simulation is never real-device…",
+        "Build only on approved structure/direction; do not invent tokens or visual system inside a…",
+        "AI-assisted flow/prototype work uses templates/prompt-library.md (§3.2 flow/prototype, §8…"
       ],
-      "text": "Disposable by design. Answers one visual question (\"does this flow read?\") before hi-fi investment. Mock never becomes production markup. - The single riskiest visual unknown, stated as one question (e.g. \"can first-time buyers find checkout in this layout?\") - Approved structure (`wireframe`) and direction inputs (tokens, brand doc, or style tile) — prototype tests, never invents - Real copy for the tested path; fak"
+      "text": "Disposable by design. Answers one visual question (\"does this flow read?\") before hi-fi investment. Mock never becomes production markup. - Test exactly one riskiest visual unknown; the mock stays disposable, time-boxed, and never production markup. - Real copy on the tested path; fake data is flagged; simulation is never real-device evidence (`PASS / FAIL / NOT RUN / N/A`). - Build only on approved structure/directi"
     },
     "scope": {
       "heading": "scope — Design System Extraction, Token Mapping & Documentation",
@@ -2198,88 +2198,88 @@
       "text": "Point at a visual source — screenshot, live URL, design-tool link, mockup, or code — and extract its structured design system: a `design.md` brief with a responsive CSS Grid/Flexbox component layout tree, a W3C DTCG `design-tokens.json`, and an optional WCAG report. Element copy reproduces one component as a rebuild spec or a token-grounded image prompt. Token mapping maps existing code values to project tokens and r"
     },
     "slides": {
-      "heading": "design:slides — Presentation Decks, Slide Layouts & Narrative Pitch Structures",
+      "heading": "slides — Presentation decks, slide layouts, and narrative pitch structures.",
       "anchors": [
-        "Playbook for high-impact pitch decks, client proposals, product demos, case studies, and…",
-        "1. When to Use",
-        "Building investor pitch decks (Seed, Series A), sales presentations, keynote slide decks,…",
-        "Enriching design:story with executive presentation design patterns.",
-        "2. Proven Deck Structures & Emotion Arcs",
-        "| Deck Type | Target Length | Objective | Emotion Arc |",
-        "|:---|:---|:---|:---|",
-        "| YC Seed Pitch | 10–12 slides | Early capital raise | Curiosity ➔ Frustration ➔ Hope ➔…"
+        "Playbook for decision-ready pitch decks, client proposals, product demos, case studies,…",
+        "Arcs, lengths, and layouts are starting heuristics that audience evidence can override.",
+        "Critical rules",
+        "Start from the decision requested, decider, deadline, and one ask; arcs/layouts/lengths…",
+        "Learn the deck plan from templates/deck-plan.md: one audience takeaway (problem →…",
+        "Every factual claim needs a receipt; never invent metrics, quotes, or proof; mark…",
+        "One idea per slide, scannable in 3 seconds, real copy over slop; large type with measured…",
+        "Data slides: one takeaway per chart, direct labels, simplified axes, limited colour,…"
       ],
-      "text": "Playbook for high-impact pitch decks, client proposals, product demos, case studies, and QBRs with proven emotional arcs and modern visual slide layout patterns. --- - Building investor pitch decks (Seed, Series A), sales presentations, keynote slide decks, product demos, quarterly business reviews (QBRs), and conference presentations. - Enriching `design:story` with executive presentation design patterns. --- | Deck"
+      "text": "Playbook for decision-ready pitch decks, client proposals, product demos, case studies, and QBRs. Arcs, lengths, and layouts are starting heuristics that audience evidence can override. - Start from the decision requested, decider, deadline, and one ask; arcs/layouts/lengths are heuristic defaults overridden by audience and evidence. - Learn the deck plan from `templates/deck-plan.md`: one audience takeaway (`problem"
     },
     "socials": {
       "heading": "socials — Social design system: profile kit, post templates per format, grid rhythm.",
       "anchors": [
+        "Critical rules",
+        "Fixed-dimension social assets are non-web artifacts: mark page-viewport matrix and web…",
+        "If an asset is delivered as a responsive web embed/page, apply the 2027 web standard and…",
         "Intake",
         "Platforms and the formats used on each (feed, story, cover, video thumb)",
         "Brand tokens (from branding or client doc)",
         "Content pillars (what gets posted)",
-        "Safe-zone specs per platform",
-        "Deliverable",
-        "Profile kit (avatar, covers/banners per platform at exact dims), post templates per format…",
-        "Procedure"
+        "Safe-zone specs per platform"
       ],
-      "text": "- Platforms and the formats used on each (feed, story, cover, video thumb) - Brand tokens (from `branding` or client doc) - Content pillars (what gets posted) - Safe-zone specs per platform Profile kit (avatar, covers/banners per platform at exact dims), post templates per format (feed, story, carousel cover), series/grid rhythm rules, and export specs per platform. 1. Lock platforms and exact dimensions per asset ty"
+      "text": "Fixed-dimension social assets are non-web artifacts: mark page-viewport matrix and web Core Web Vitals `N/A` with a reason (export ratio/dimensions), and apply only relevant WCAG 2.2 AA contrast/legibility, alt-text, safe-zone, and motion-safety checks. If an asset is delivered as a responsive web embed/page, apply the 2027 web standard and required views; record `PASS / FAIL / NOT RUN / N/A` with evidence labels and"
     },
     "story": {
-      "heading": "design:story — Visual Storytelling & Narrative Architecture Reference",
+      "heading": "story — Visual storytelling: narrative architecture, storyboards, data stories, and motion storyboards.",
       "anchors": [
-        "> Executive Scope: Visual communication, narrative architecture, storyboarding, data…",
-        "Translates brand strategy, complex data, and messaging into compelling visual narratives.",
-        "1. Visual Storytelling Philosophy & The 4 Pillars",
-        "Visual storytelling transforms abstract information or raw product features into an…",
-        "Narrative Arc: Every visual experience has a beginning (setup/context), middle…",
-        "Emotional Journey: Deliberately modulate cognitive load, tension, curiosity, delight, and…",
-        "Visual Metaphor & Symbolism: Anchor complex or intangible concepts (e.g.",
-        "security, speed, scale, autonomy) in intuitive physical or visual analogies."
+        "Translates brand strategy, complex data, and messaging into visual narratives with…",
+        "Critical rules",
+        "One-sentence story, first-3s hook, and one signature product move govern every narrative…",
+        "Script beats on one shared clock.",
+        "Short motion-graphics default 15–25s; longer needs a stated durationReason, shorter needs…",
+        "Storyboard before production: stills and a silent cut come before polish; a stranger must…",
+        "Music written in code follows the cut's key/tempo and is mastered to a stated loudness…",
+        "Use only licensed fonts, imagery, music, and tools; never name third-party reference…"
       ],
-      "text": "> **Executive Scope**: Visual communication, narrative architecture, storyboarding, data storytelling, and emotional journey mapping across digital and physical touchpoints. Translates brand strategy, complex data, and messaging into compelling visual narratives. --- Visual storytelling transforms abstract information or raw product features into an emotionally resonant, visually structured journey. 1. **Narrative Ar"
+      "text": "Translates brand strategy, complex data, and messaging into visual narratives with emotional journey arcs across digital and physical touchpoints. - One-sentence story, first-3s hook, and one signature product move govern every narrative piece; cut anything that does not serve them. - Script beats on one shared clock. Short motion-graphics default **15–25s**; longer needs a stated `durationReason`, shorter needs a `s"
     },
     "ui": {
       "heading": "ui — Design interfaces: layout, hierarchy, tokens, states, and copy-first specs.",
       "anchors": [
         "Critical rules",
-        "Copy-first typographic framing before visuals: draft the real H1, subhead,",
-        "proof, CTA, and key labels before choosing type/colour/imagery.",
+        "Copy-first framing before visuals: draft the real H1, subhead, proof, CTA, and key labels…",
+        "No lorem in final output.",
         "Existing brand tokens/doc win over skill defaults.",
-        "If project code exists, read",
-        "its tokens, fonts, spacing, motion stance, and framework before asking",
-        "anything; preserve what exists and state any introduction.",
-        "One clear primary action per screen; destructive actions are separate."
+        "If project code exists, read its tokens, fonts, spacing, motion stance, and framework…",
+        "Design authority: one primary design system plus at most one secondary; primary wins…",
+        "Precedence: accessibility and safety > project Keep > project tokens and components > Bans…",
+        "Thesis gate: validate the thesis and Allowed patterns (explicit requests named in both;…"
       ],
-      "text": "- Copy-first typographic framing before visuals: draft the real H1, subhead, proof, CTA, and key labels before choosing type/colour/imagery. No lorem in final output. - Existing brand tokens/doc win over skill defaults. If project code exists, read its tokens, fonts, spacing, motion stance, and framework before asking anything; preserve what exists and state any introduction. - One clear primary action per screen; de"
+      "text": "- Copy-first framing before visuals: draft the real H1, subhead, proof, CTA, and key labels before choosing type/colour/imagery. No lorem in final output. - Existing brand tokens/doc win over skill defaults. If project code exists, read its tokens, fonts, spacing, motion stance, and framework first; preserve what exists and state any introduction. - Design authority: one primary design system plus at most one seconda"
     },
     "uikit": {
-      "heading": "uikit — Component libraries, headless primitives, Starwind UI / Tailwind kits, and design taste stitching.",
+      "heading": "uikit — Component libraries, headless primitives, token-bound kits, and design taste direction.",
       "anchors": [
-        "Intake",
-        "Brand tokens (brand.md, DTCG design-tokens.json, or style anchors)",
-        "Target framework and styling engine (Astro, Tailwind CSS v3/v4, React, Vue, Svelte, or…",
-        "Component scope: Atomic primitives (Buttons, Inputs, Badges), Molecules (Cards, Form…",
-        "Visual taste & personality direction (Stitch Design Taste: minimal, technical, brutalist,…",
-        "Deliverable",
-        "A production-grade, accessible UI component kit architecture:",
-        "Composable component primitives (Starwind UI / Radix / Tailwind patterns)."
+        "Critical rules",
+        "Apply the 2027 web standard to every component kit: mobile-first, 1440×900",
+        "desktop reference, 390 mobile, 320 reflow, 1280 compact test,",
+        "optional 1024 tablet, required QA views 1440/390/320/768/1280/1920",
+        "plus full matrix where relevant.",
+        "Test widths are not forced breakpoints.",
+        "Build with CSS Grid/Flexbox/intrinsic sizing (minmax(), min(), max(),",
+        "fit-content(), auto-fit/auto-fill), @container/container-type for"
       ],
-      "text": "- Brand tokens (`brand.md`, DTCG `design-tokens.json`, or style anchors) - Target framework and styling engine (Astro, Tailwind CSS v3/v4, React, Vue, Svelte, or native CSS) - Component scope: Atomic primitives (Buttons, Inputs, Badges), Molecules (Cards, Form Groups, Dialogs), or Organisms (Headers, Sidebars, Data Tables) - Visual taste & personality direction (Stitch Design Taste: minimal, technical, brutalist, lux"
+      "text": "- Apply the 2027 web standard to every component kit: mobile-first, **1440×900 desktop reference**, **390 mobile**, **320 reflow**, **1280 compact test**, optional **1024 tablet**, required QA views **1440/390/320/768/1280/1920** plus full matrix where relevant. Test widths are not forced breakpoints. - Build with CSS Grid/Flexbox/intrinsic sizing (`minmax()`, `min()`, `max()`, `fit-content()`, `auto-fit`/`auto-fill`"
     },
     "ux": {
       "heading": "ux — UX architecture, research, cognitive walkthroughs, onboarding, and interaction flows",
       "anchors": [
+        "Critical rules",
         "Frame the problem from the user's viewpoint before proposing screens or fixes.",
-        "Every persona, segment, and finding traces to evidence or is marked provisional.",
-        "Every flow maps entry, success, error, empty, recovery, and exit; no happy-path-only work.",
+        "Every persona, segment, and finding traces to evidence or is marked provisional; every…",
         "Choose just-enough research by the riskiest assumption; do not run methods for show.",
         "AI/variable surfaces name streaming, partial, refusal, retry, handoff, and uncertainty…",
         "Do not default to a tour; choose onboarding from task complexity and required knowledge.",
         "Read-only audits do not edit source; mark unrun checks NOT RUN using PASS / FAIL / NOT RUN…",
         "One mode per invocation: deliver the UX flow/contract here; pair with ui/wireframe only…"
       ],
-      "text": "**Critical rules** - Frame the problem from the user's viewpoint before proposing screens or fixes. - Every persona, segment, and finding traces to evidence or is marked `provisional`. - Every flow maps entry, success, error, empty, recovery, and exit; no happy-path-only work. - Choose just-enough research by the riskiest assumption; do not run methods for show. - AI/variable surfaces name streaming, partial, refusal"
+      "text": "- Frame the problem from the user's viewpoint before proposing screens or fixes. - Every persona, segment, and finding traces to evidence or is marked `provisional`; every flow maps entry, success, error, empty, recovery, and exit; no happy-path-only work. - Choose just-enough research by the riskiest assumption; do not run methods for show. - AI/variable surfaces name streaming, partial, refusal, retry, handoff, and"
     },
     "ux-writing": {
       "heading": "ux-writing — In-product interface copy: labels, errors, empty states, onboarding, notifications.",
@@ -2782,14 +2782,14 @@
       "anchors": [
         "Intake",
         "Design spec or wireframes (from design or client)",
+        "Project design contract at .agents/brand/design-contract.json (validate with…",
         "Existing component library/patterns to reuse",
         "Data requirements and state boundaries",
         "Responsive and interactive expectations",
         "Deliverable",
-        "Implemented, tested components/pages following repo conventions, with states…",
-        "Procedure"
+        "Implemented, tested components/pages following repo conventions, with states…"
       ],
-      "text": "- Design spec or wireframes (from `design` or client) - Existing component library/patterns to reuse - Data requirements and state boundaries - Responsive and interactive expectations Implemented, tested components/pages following repo conventions, with states (loading/empty/error), responsive behavior, and the verification gate green. 1. Read the design spec; list components to build vs reuse — prefer a maintained c"
+      "text": "- Design spec or wireframes (from `design` or client) - Project design contract at `.agents/brand/design-contract.json` (validate with `muse-design/scripts/design-contract.ts validate`) - Existing component library/patterns to reuse - Data requirements and state boundaries - Responsive and interactive expectations Implemented, tested components/pages following repo conventions, with states (loading/empty/error), resp"
     },
     "fullstack": {
       "heading": "fullstack — Fullstack: full features data-to-UI with Three-Perspective Security Architecture (fullstack-guardian) and verification gate.",
@@ -2843,7 +2843,7 @@
         "Spec packet with ready-for-agent label (Problem / Solution / Stories / Seams /…",
         "Existing stack detected (package.json, router, 2–3 representative files) — repo patterns…",
         "Scope boundary from the spec's non-goals; anything outside is a new spec, not scope creep",
-        "Deliverable"
+        "Project design contract at .agents/brand/design-contract.json for UI slices…"
       ],
       "text": "Consumes a `spec` packet. No spec → run `spec` first (or `prototype` if the unknown is technical, not textual). Code ships only through the review chain. - Spec packet with ready-for-agent label (Problem / Solution / Stories / Seams / Assumptions) - Existing stack detected (package.json, router, 2–3 representative files) — repo patterns win - Scope boundary from the spec's non-goals; anything outside is a new spec, n"
     },
@@ -3416,7 +3416,7 @@
     "thumbnails": {
       "heading": "content:thumbnails — High-CTR YouTube Thumbnail Generation & Prompt Engineering",
       "anchors": [
-        "Engineering guidelines and prompt frameworks for crafting high-click-through-rate (CTR)…",
+        "Engineering guidelines, media-generation rules, and prompt frameworks for crafting…",
         "1. High-CTR Thumbnail Principles",
         "The 3-Element Rule: A high-CTR thumbnail contains at most three visual elements:",
         "Element 1: The Subject (Expressive human face, character, or hero object).",
@@ -3425,7 +3425,7 @@
         "Extreme Contrast: The thumbnail must be legible when scaled down to a tiny 120px mobile…",
         "Complementary Title-Thumbnail Dynamic: Never repeat the exact video title on the…"
       ],
-      "text": "Engineering guidelines and prompt frameworks for crafting high-click-through-rate (CTR) video thumbnails using Midjourney, Imagen, and FLUX. --- 1. **The 3-Element Rule**: A high-CTR thumbnail contains at most three visual elements: - Element 1: **The Subject** (Expressive human face, character, or hero object). - Element 2: **The Action / Contrast** (The focal point of curiosity, danger, or mystery). - Element 3: **"
+      "text": "Engineering guidelines, media-generation rules, and prompt frameworks for crafting high-click-through-rate (CTR) video thumbnails with image-generation tools. --- 1. **The 3-Element Rule**: A high-CTR thumbnail contains at most three visual elements: - Element 1: **The Subject** (Expressive human face, character, or hero object). - Element 2: **The Action / Contrast** (The focal point of curiosity, danger, or mystery"
     },
     "ugc": {
       "heading": "ugc — Direct-Response UGC Video Scripts, 4-Hook Matrix, and Creator Briefs",
@@ -4425,13 +4425,13 @@
         "Intake",
         "Release candidate URL + what changed since last gate",
         "functional results if they exist",
+        "Design acceptance evidence: kept audit report at .agents/audits/<artifact>-audit.md,…",
         "Launch date and rollback owner",
         "Deliverable",
         "Gate report: checklist with pass/block per item, severity-ordered findings, and a final…",
-        "Procedure",
-        "Run the gate checklist: critical paths pass, no HIGH findings open, keyboard-only path…"
+        "Procedure"
       ],
-      "text": "- Release candidate URL + what changed since last gate - `functional` results if they exist - Launch date and rollback owner Gate report: checklist with pass/block per item, severity-ordered findings, and a final verdict — **Ship** or **Block** (with the single narrowest unblock condition). 1. Run the gate checklist: critical paths pass, no HIGH findings open, keyboard-only path works, 200% zoom reflows without loss,"
+      "text": "- Release candidate URL + what changed since last gate - `functional` results if they exist - Design acceptance evidence: kept audit report at `.agents/audits/<artifact>-audit.md`, contract usage receipt, responsive views, rendered-motion receipt, tell-scan receipt, CWV p75 readings, and scroll checkpoints - Launch date and rollback owner Gate report: checklist with pass/block per item, severity-ordered findings, and"
     },
     "matrix": {
       "heading": "matrix — Browser and device coverage plan: test what the audience uses, nothing else.",

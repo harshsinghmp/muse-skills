@@ -40,3 +40,17 @@ bun skills/design-interface/muse-refactor/scripts/audit-ui.ts <file_or_dir>
 # Verify WCAG contrast compliance:
 bun skills/design-interface/muse-refactor/scripts/check-contrast.ts "#111827" "#ffffff" --large
 ```
+
+
+## 4. UI Cleanup Workflow
+
+Use this when cleaning up an existing interface from a design audit, a design contract, or a visual-polish request:
+
+1. **Validate the contract**: read `.agents/brand/design-contract.json` and run `bun skills/agency-delivery/muse-design/scripts/design-contract.ts validate <contract>`; if missing or `FAIL`, stop and route to `branding`/`scope`.
+2. **Read the audit**: copy finding IDs from `.agents/audits/<artifact>-audit.md` (append-only; never overwrite it). Record `Keep` items and their evidence; never remove a protected item.
+3. **Capture baseline**: receipts at 1440, 390, and 320 mandatory plus 768, 1280, and 1920 for claimed-responsive pages; run `tell-scan.ts check` and contrast checks on any color change.
+4. **Clean in order**: map findings to steps, strip color to grayscale, align spacing/radii/shadows to named tokens, remove border/box clutter, tighten type hierarchy, enforce the 5-state gate, then work through responsive reflow (320, 200% zoom, safe areas, logical properties).
+5. **After evidence**: capture the same views, rerun `tell-scan.ts`, and run `design-contract.ts diff <before> <after>`; any contrast drop, token removal, new validation error, or behavior change is `FAIL`.
+6. **Validate the plan**: follow `templates/ui-cleanup.md` and run `bun skills/design-interface/muse-refactor/scripts/cleanup-plan.ts check <plan.json> [--json] [--strict] [--out <file>]`; the validator never captures pixels or judges visuals and always reports the tool boundary `NOT RUN`.
+
+Route behavior/code changes to `muse-webdev` or a separate feature PR; route design decisions, fresh audits, and scroll/motion review to `muse-design`.

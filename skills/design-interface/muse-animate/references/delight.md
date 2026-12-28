@@ -36,20 +36,33 @@ Micro-animations that feel organic rather than mechanical:
 - **Playful Toggles**: A smiling thumb or fluid squish during switch state toggles.
 - **Micro-Sheen**: A gentle light sweep across primary CTA buttons upon hover.
 
+Overshoot is reserved for delight-only examples and paired with a plain default: everyday CTAs use the default button with no overshoot curve, and `:hover` lift/scale only runs on hover-capable, fine-pointer devices.
+
 ```css
-/* Delightful Button Micro-Spring */
+/* Delightful Button Micro-Spring — delight-only; pair with a plain default button */
 .btn-delight {
   position: relative;
   overflow: hidden;
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.btn-delight:hover {
-  transform: translateY(-2px) scale(1.02);
+@media (hover: hover) and (pointer: fine) {
+  .btn-delight:hover {
+    transform: translateY(-2px) scale(1.02);
+  }
 }
 
 .btn-delight:active {
   transform: translateY(1px) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-delight,
+  .btn-delight:hover,
+  .btn-delight:active {
+    transform: none;
+    transition: none;
+  }
 }
 ```
 
@@ -141,7 +154,7 @@ export function registerKonami(callback: () => void) {
 
 ### 4. Contextual Whimsy (Charming Empty States & Errors)
 Turn negative moments into brand-building opportunities:
-- **404 Not Found**: *"Looks like this page took an unscheduled vacation. Let's get you back home."* + interactive game or button that runs away playfully once before clicking.
+- **404 Not Found**: *"Looks like this page took an unscheduled vacation. Let's get you back home."* + in-place bounded decoration (e.g., a small mascot wiggle inside a fixed box) while the recovery link stays static and keyboard-reachable — never dodge the pointer or focus (moving-target hazard; WCAG 2.3.3 Animation from Interactions at AAA for interaction-triggered motion, 2.2.2 for auto-moving content over 5s, 2.5.8 Target Size (Minimum) only where target size is affected, and 2.5.3 Label in Name).
 - **Empty Inbox / Zero Tasks**: *"All caught up! Grab a cup of coffee ☕ — you've crushed today's list."*
 - **Offline / Disconnected**: An astronaut drifting with an Ethernet cable: *"Lost in space? Check your connection."*
 
@@ -167,6 +180,8 @@ Turn negative moments into brand-building opportunities:
 4. **Cognitive Load Ceiling**:
    - Never trigger sound effects unprompted.
    - Limit celebratory bursts to significant milestones (never on everyday clicks).
+5. **No Moving Targets**:
+   - Interactive controls stay stationary under hover/focus; use in-place bounded decoration only (WCAG 2.3.3 at AAA for interaction-triggered motion, 2.2.2 for auto-moving content over 5s, 2.5.8 only where target size is affected; 2.5.3 is Label in Name).
 
 ---
 

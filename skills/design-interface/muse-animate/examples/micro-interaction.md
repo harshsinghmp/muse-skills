@@ -32,7 +32,10 @@ Two-state toggle triggered by a class/attribute → **CSS transition** (cheapest
 
 ```css
 @media (prefers-reduced-motion: reduce) {
-  .dropdown { transition-duration: 0.01ms; }  /* keep the state change, drop the motion */
+  .dropdown,
+  .dropdown[data-starting-style],
+  .dropdown[data-ending-style] { transform: none; }  /* drop scale motion */
+  .dropdown { transition: opacity 200ms ease; }      /* keep ≤200ms opacity state change */
 }
 ```
 

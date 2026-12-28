@@ -544,7 +544,9 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(fs.existsSync(diagPath)).toBe(true);
       const content = fs.readFileSync(diagPath, "utf8");
       expect(content).toContain("stroke-dashoffset");
-      expect(content).toContain("animateMotion");
+      expect(content).toContain("offset-path");
+      expect(content).toContain("offset-distance");
+      expect(content).not.toContain("animateMotion");
       expect(content).toContain("Flow Mode");
       expect(content).toContain("Architecture Mode");
       expect(content).toContain("prefers-reduced-motion");
@@ -1135,28 +1137,26 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(cfRef).toContain("wrangler dev --remote");
     });
 
-    test("design: uikit mode consolidates starwind-ui, stitch-design-taste, headless primitives, and CVA", () => {
+    test("design: uikit mode covers headless primitives, typed variants, and token-bound component kits", () => {
       const designSkill = fs.readFileSync(
         path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "SKILL.md"),
         "utf8",
       );
       expect(designSkill).toContain("| **uikit** |");
-      expect(designSkill).toContain("starwind-ui");
-      expect(designSkill).toContain("stitch-design-taste");
       expect(designSkill).toContain("references/uikit.md");
 
       const uikitRef = fs.readFileSync(
         path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "references", "uikit.md"),
         "utf8",
       );
-      expect(uikitRef).toContain("stitch-design-taste");
-      expect(uikitRef).toContain("Starwind UI");
-      expect(uikitRef).toContain("Class Variance Authority / CVA");
+      expect(uikitRef).toContain("headless");
+      expect(uikitRef).toContain("Typed Variant Architecture");
       expect(uikitRef).toContain("44×44px");
       expect(uikitRef).toContain("focus-visible");
+      expect(uikitRef).toContain("design-contract.ts validate");
     });
 
-    test("design: 3d mode covers Spline, Three.js/R3F, Blender asset optimization, and polygon budgets", () => {
+    test("design: 3d mode covers interactive scene pipelines, asset optimization, and polygon budgets", () => {
       const designSkill = fs.readFileSync(
         path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "SKILL.md"),
         "utf8",
@@ -1168,12 +1168,13 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
         path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "references", "3d.md"),
         "utf8",
       );
-      expect(ref).toContain("Spline");
-      expect(ref).toContain("Three.js / React Three Fiber");
-      expect(ref).toContain("Asset Optimization & Compression Protocol (Blender → Web)");
+      expect(ref).toContain("Hosted scene embed");
+      expect(ref).toContain("Code-first real-time scene");
+      expect(ref).toContain("Asset Optimization & Compression Protocol");
       expect(ref).toContain("Polygon Budget");
       expect(ref).toContain("Draco Geometry Compression");
-      expect(ref).toContain("React Three Fiber (R3F) Clean Implementation Pattern");
+      expect(ref).toContain("Clean Implementation Pattern");
+      expect(ref).toContain("Graceful WebGL Failure");
     });
 
     test("growth: launch mode incorporates Product Hunt launch playbook", () => {
@@ -1325,7 +1326,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
       // Pillar 2: UX Research & Usability
       expect(uxRef).toContain("Pillar 2: UX Research & Usability Engineering (UX Researcher)");
-      expect(uxRef).toContain("The 10 Nielsen-Norman Usability Heuristics Audit");
+      expect(uxRef).toContain("The 10 Usability Heuristics Audit");
       expect(uxRef).toContain("System Usability Scale (SUS");
 
       // Pillar 3: Persona Walkthrough & Psychological Auditing
@@ -1362,12 +1363,12 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
         path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "references", "story.md"),
         "utf8",
       );
-      expect(storyRef).toContain("Visual Storytelling Philosophy & The 4 Pillars");
-      expect(storyRef).toContain("The 3-Act Visual Arc");
-      expect(storyRef).toContain("The Emotional Journey Map");
-      expect(storyRef).toContain("Video Storyboarding & Motion Design Direction");
-      expect(storyRef).toContain("Information Design & Data Storytelling");
-      expect(storyRef).toContain("Cross-Platform Visual Narrative Adaptation");
+      expect(storyRef).toContain("## 1. Visual storytelling pillars and frameworks");
+      expect(storyRef).toContain("**3-act arc:**");
+      expect(storyRef).toContain("**Emotional journey map (starting heuristic):**");
+      expect(storyRef).toContain("## 3. Video Storyboarding & Motion Design Direction");
+      expect(storyRef).toContain("## 4. Information Design & Data Storytelling");
+      expect(storyRef).toContain("## 2. Cross-platform visual narrative adaptation");
     });
 
     test("devops: cloudflare covers try.cloudflare.com quick tunnels and homelab zero trust", () => {
@@ -3485,15 +3486,20 @@ window.alert('Blocking modal');`,
         theme: "dark",
       });
       expect(preview.viewport).toBe("mobile");
-      expect(preview.viewportWidthPx).toBe(375);
+      expect(preview.viewportWidthPx).toBe(390);
+      expect(preview.renderedHtml).toContain("max-inline-size: 390px");
       expect(preview.isSandboxed).toBe(true);
       expect(preview.renderedHtml).toContain("Content-Security-Policy");
       expect(preview.renderedHtml).toContain("CANVAS_UPDATE");
       expect(preview.renderedHtml).toContain("clamp(");
       expect(preview.renderedHtml).toContain("100dvh");
       expect(preview.renderedHtml).toContain("container-type: inline-size");
+      expect(preview.includeTailwind).toBe(true);
+      expect(preview.utilityCss).toContain(".px-4 { padding-inline: 1rem; }");
+      expect(preview.renderedHtml).toContain('data-canvas-utilities="local-tailwind-v4-subset"');
+      expect(preview.renderedHtml).not.toMatch(/cdn\.tailwindcss\.com|<script[^>]+src=|<link[^>]+href=/i);
 
-      // Verify 1440px Modern Desktop Standard
+      // Verify 1440px 2027 Desktop Reference
       const desktopPreview = generateComponentPreview({
         componentCode: "<h1>Header</h1>",
         viewport: "desktop",
@@ -3501,6 +3507,14 @@ window.alert('Blocking modal');`,
       expect(desktopPreview.viewport).toBe("desktop");
       expect(desktopPreview.viewportWidthPx).toBe(1440);
       expect(desktopPreview.renderedHtml).toContain("max-inline-size: 1440px");
+
+      const fluidPreview = generateComponentPreview({
+        componentCode: "<main>Fluid</main>",
+        viewport: "fluid",
+      });
+      expect(fluidPreview.viewport).toBe("fluid");
+      expect(fluidPreview.viewportWidthPx).toBe(0);
+      expect(fluidPreview.renderedHtml).not.toContain("max-inline-size:");
 
       // 2. OKLCH Palette Visualizer (CNV-002)
       const palette = {
@@ -3521,7 +3535,16 @@ window.alert('Blocking modal');`,
       const exportRes = validateAndExportMermaidGraph(validMmd);
       expect(exportRes.isValid).toBe(true);
       expect(exportRes.graphType).toBe("flowchart");
-      expect(exportRes.exportedHtml).toContain("mermaid.initialize");
+      expect(exportRes.renderMode).toBe("source-only");
+      expect(exportRes.exportedHtml).toContain('data-render-mode="source-only"');
+      expect(exportRes.exportedHtml).not.toContain("mermaid.initialize");
+      const renderedRes = validateAndExportMermaidGraph(validMmd, {
+        localRuntime: "window.mermaid = { initialize: function () {}, run: function () {} };",
+      });
+      expect(renderedRes.renderMode).toBe("local-runtime");
+      expect(renderedRes.exportedHtml).toContain("mermaid.initialize");
+      expect(renderedRes.exportedHtml).toContain("window.mermaid");
+      expect(renderedRes.exportedHtml).not.toMatch(/<script[^>]+src=|<link[^>]+href=/i);
 
       const invalidMmd = `flowchart TD\n  A[Unquoted (Parentheses)] --> B`;
       const invalidRes = validateAndExportMermaidGraph(invalidMmd);
@@ -3529,7 +3552,7 @@ window.alert('Blocking modal');`,
       expect(invalidRes.errors.length).toBeGreaterThanOrEqual(1);
 
       // 4. Token-Gated Visual Sandbox Isolation (CNV-004)
-      const secureHtml = `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'"></head><body><h1>Safe</h1></body></html>`;
+      const secureHtml = `<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-abc123'; img-src data:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none';"></head><body><h1>Safe</h1></body></html>`;
       const secReport = auditSandboxSecurity(secureHtml);
       expect(secReport.isSecure).toBe(true);
       expect(secReport.cspEnforced).toBe(true);
@@ -3552,7 +3575,7 @@ window.alert('Blocking modal');`,
         expect(cliRes.status).toBe(0);
         const parsed = JSON.parse(cliRes.stdout);
         expect(parsed.viewport).toBe("tablet");
-        expect(parsed.viewportWidthPx).toBe(768);
+        expect(parsed.viewportWidthPx).toBe(1024);
       } finally {
         fs.rmSync(tempDir, { recursive: true, force: true });
       }
@@ -4802,7 +4825,7 @@ NextApp relies on RedisCache
         path.join(REPO_ROOT, "skills/agency-delivery/muse-content/SKILL.md"),
         "utf8",
       );
-      expect(contentSkill).toContain("version: 2.0.0");
+      expect(contentSkill).toContain("version: 2.1.0");
       expect(contentSkill).toContain("| **podcast** |");
 
       const podcastRef = fs.readFileSync(
@@ -5109,7 +5132,7 @@ NextApp relies on RedisCache
 
     test("Sol: webdev realtime-bus mode implements distributed pub-sub backplane, monotonic sequence IDs, 45s heartbeat pruning, and sub-50ms fanout", () => {
       const webdevSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev/SKILL.md"), "utf8");
-      expect(webdevSkill).toContain("version: 2.0.0");
+      expect(webdevSkill).toContain("version: 2.1.0");
       expect(webdevSkill).toContain("| **realtime-bus** |");
 
       const busRef = fs.readFileSync(
