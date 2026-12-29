@@ -327,7 +327,7 @@ describe("🛡️ Wave 23 Terrain Engine & Absolute Sovereignty Test Suite", () 
       for (const skillFile of memorySkills) {
         const content = readFileSync(join(REPO_ROOT, skillFile), "utf8");
         expect(content).toContain("~/.memory/USER.md");
-        expect(content).toContain("get_context");
+        expect(content).toContain("memory_context");
         expect(content).toContain("./.memory/");
         expect(content).toContain("CURRENT.md");
         expect(content).toContain("YAML");

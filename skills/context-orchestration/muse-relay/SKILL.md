@@ -100,7 +100,7 @@ Not for durable project memory (updateagents) or live cross-agent messaging (aut
 On workspace entry, resolve prior state by climbing the ladder; stop at the first rung that yields state:
 
 1. **Live Handoff file** — `.agents/artifacts/HANDOFF.md` exists → resume from it directly.
-2. **Memory recall** — query the runtime's session-memory tool (e.g. `memory_sessions` / `memory_recall`), strictly filtered to this directory boundary.
+2. **Memory recall** — query the runtime's session-memory tool (e.g. `memory_sessions` / `memory_context(action="recall")`), strictly filtered to this directory boundary.
 3. **Project context** — `.agents/context/current.md` and `.agents/context/index.md` (maintained by `updateagents` conventions).
 4. **Git forensics** — reconstruct from the repository itself (recipe in [references/resumption-protocol.md](references/resumption-protocol.md)); after reconstructing, **write HANDOFF.md immediately** so the next agent never digs again.
 5. **Cold start** — declare honestly: `No prior session history found for this project directory.` Never invent history. Offer the `updateagents` audit.
@@ -232,9 +232,9 @@ For work spanning sessions, attach a wayfinder map to the timestamped packet (so
 
 Handoff integrates with Muse Memory's dual-scope architecture, without ever touching `.memory/**` raw files directly — that path is owned exclusively by `musememory`:
 
-1. **Global User Truth**: On session start or workspace entry, query global identity and user preferences from `~/.memory/USER.md` via `get_context(query=...)`.
+1. **Global User Truth**: On session start or workspace entry, query global identity and user preferences from `~/.memory/USER.md` via `memory_context(action="session", query=...)`.
 2. **Local Project Constraints**: Local project constraints and active in-flight boundaries read and write to `./.memory/` and `CURRENT.md` (or `.agents/context/current.md`).
-3. **No Direct YAML Mutation**: Never read, write, or modify internal `.memory/**` YAML files directly by hand. Always invoke the MCP tools (`memory_capture`, `search`, `get_context`) or sovereign CLI commands (`memory capture`, `memory search`).
+3. **No Direct YAML Mutation**: Never read, write, or modify internal `.memory/**` YAML files directly by hand. Always invoke the MCP tools (`memory_capture`, `memory_context` with `action="search"` / `action="session"`) or sovereign CLI commands (`memory capture`, `memory search`).
 4. **On outbound handoff or full flush**: Push *durable decisions only* (not the file dump) through `memory_capture(type="decision"|"constraint")`. Ephemeral state stays in `HANDOFF.md`; durable rules and decisions go to memory.
 5. **On workspace entry (ladder rung 2)**: Memory recall is a lookup, filtered strictly to the current directory boundary.
 6. **When no memory tool exists**: Durable findings are reported in the output and recorded in `.agents/context/` via `updateagents` conventions — never written to `.memory/` by hand.

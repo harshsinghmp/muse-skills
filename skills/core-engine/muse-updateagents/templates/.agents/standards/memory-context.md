@@ -31,7 +31,7 @@ The `./.memory` directory at the project root is the local persistent store mana
 > **Store Protection Invariant**: Record session state only through the project's memory tooling or CLI, never by editing store files directly, and skip the step entirely where the project has no memory system. Hand-editing store files corrupts database state and multi-agent coordination.
 
 ### Session Lifecycle & Concurrency
-1. **Pre-Flight Grounding**: At session start, retrieve context via memory tooling or MCP (`get_context()`) to load active invariants and check active concurrent agent workstreams before editing files. If no memory system exists, rely on `./.agents/context/current.md`.
+1. **Pre-Flight Grounding**: At session start, retrieve context via memory tooling or MCP (`memory_context(action="session")`) to load active invariants and check active concurrent agent workstreams before editing files. If no memory system exists, rely on `./.agents/context/current.md`.
 2. **Multi-Agent Coordination (`CURRENT.md`)**:
    - When a project memory system is present, register session ID, active task, and target file scopes via memory tooling (`memory_capture(type="constraint", ...)`). Never edit store files directly.
    - Never modify files currently claimed by another active agent's in-progress workstream.
@@ -41,7 +41,7 @@ The `./.memory` directory at the project root is the local persistent store mana
    - Capture failed approaches (`type: "negative"`) to prevent repeating past mistakes.
    - Bind memories to AST code symbols rather than fragile line numbers.
 4. **Supersession & Storage Hygiene**:
-   - Call `memory_supersede()` when replacing outdated patterns so future sessions never hallucinate deprecated methods.
+   - Call `memory_lifecycle_write(action="supersede")` when replacing outdated patterns so future sessions never hallucinate deprecated methods.
    - Run `memory optimize` periodically or on cadence (7 days / 48h idle) to purge test noise and defragment SQLite.
 
 ### ⚠️ Dual-File Distinction: `.memory/CURRENT.md` vs `./.agents/context/current.md`

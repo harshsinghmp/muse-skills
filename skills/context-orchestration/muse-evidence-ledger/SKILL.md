@@ -353,9 +353,9 @@ Entries are separated by horizontal rules (`---`). Superseded entries retain the
 ## 🧠 Memory Engine Dual-Scope Interop
 
 The evidence ledger integrates seamlessly with Muse Memory's dual-scope architecture:
-- **Global User Truth**: Read from `~/.memory/USER.md` via `get_context(query=...)`. Never invent cross-project facts.
+- **Global User Truth**: Read from `~/.memory/USER.md` via `memory_context(action="session", query=...)`. Never invent cross-project facts.
 - **Local Project Constraints**: Read and write project-specific facts to `./.memory/` and `CURRENT.md` (or `.agents/context/current.md`).
-- **No Direct YAML Mutation**: Strictly prohibits modifying internal raw YAML or database files directly. Always invoke MCP tools (`memory_capture`, `search`, `get_context`) or sovereign CLI commands.
+- **No Direct YAML Mutation**: Strictly prohibits modifying internal raw YAML or database files directly. Always invoke MCP tools (`memory_capture`, `memory_context` with `action="search"` / `action="session"`) or sovereign CLI commands.
 
 ## Pitfalls
 
