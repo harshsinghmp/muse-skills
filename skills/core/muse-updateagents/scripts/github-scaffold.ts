@@ -1,8 +1,9 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const TEMPLATES_DIR = join(import.meta.dir, "../templates/github");
+const TEMPLATES_DIR = join(dirname(fileURLToPath(import.meta.url)), "../templates/github");
 
 export interface GitHubRepository {
   owner: string;
