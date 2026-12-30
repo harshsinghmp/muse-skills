@@ -34,7 +34,7 @@ display sharpness, HDR, wide-gamut appearance, and real-device performance are
 
 **Automation runner:** `scripts/visual-qa-runner.ts` captures profiles, checks
 horizontal overflow, and compares PNGs pixel-by-pixel against `--baseline-dir`
-(writing `.diff.png` hotspots; hash fallback if a PNG can't be decoded). It uses
+(writing `.diff.png` hotspots, including dimension-mismatch annotations; hash fallback if a PNG can't be decoded). It uses
 project-installed `playwright`/`playwright-core`; otherwise `NOT RUN` with a
 reason. Resolution order: explicit `--channel`/`--executable-path` → system
 Chrome/Chromium/Edge scan → existing Playwright managed browser → full Playwright

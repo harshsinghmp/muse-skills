@@ -131,13 +131,32 @@ describe("visual-qa-runner — built-in PNG pixel diff", () => {
   test("tolerates sub-threshold antialiasing differences and dimension mismatches fail", () => {
     const base = solid(2, 2, [10, 20, 30, 255]);
     const slightlyDifferent = solid(2, 2, [12, 20, 30, 255]);
-    expect(diffRasterImages(slightlyDifferent, base, 16, 0.1).changed).toBe(false);
+    const tolerance = diffRasterImages(slightlyDifferent, base, 16, 0.1);
+    expect(tolerance.changed).toBe(false);
+    expect(tolerance.dimensionMismatch).toBe(false);
 
     const oneByOne = solid(1, 1, [10, 20, 30, 255]);
     const mismatch = diffRasterImages(oneByOne, base);
     expect(mismatch.changed).toBe(true);
-    expect(mismatch.diffPercent).toBe(100);
-    expect(mismatch.diffImage).toBeNull();
+    expect(mismatch.dimensionMismatch).toBe(true);
+    expect(mismatch.diffPercent).toBe(75);
+    expect(mismatch.diffImage?.width).toBe(1);
+    expect(mismatch.diffImage?.height).toBe(1);
+    expect(mismatch.dimensions).toEqual({
+      current: { width: 1, height: 1 },
+      baseline: { width: 2, height: 2 },
+    });
+
+    const largerCurrent = solid(2, 2, [10, 20, 30, 255]);
+    const smallerBaseline = solid(1, 1, [10, 20, 30, 255]);
+    const larger = diffRasterImages(largerCurrent, smallerBaseline);
+    expect(larger.changed).toBe(true);
+    expect(larger.diffPixels).toBe(3);
+    expect(larger.diffImage?.width).toBe(2);
+    // Extra out-of-baseline pixels are marked red in the diff image.
+    expect(larger.diffImage?.data[12]).toBe(255);
+    expect(larger.diffImage?.data[13]).toBe(0);
+    expect(larger.diffImage?.data[0]).toBe(238);
   });
 });
 

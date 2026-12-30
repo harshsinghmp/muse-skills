@@ -333,6 +333,11 @@ export interface PixelDiffResult {
   thresholdPercent: number;
   tolerance: number;
   diffImage: RasterImage | null;
+  dimensionMismatch: boolean;
+  dimensions: {
+    current: { width: number; height: number };
+    baseline: { width: number; height: number };
+  };
 }
 
 function paeth(a: number, b: number, c: number): number {
@@ -495,47 +500,56 @@ export function diffRasterImages(
   tolerance = 16,
   thresholdPercent = 0.1,
 ): PixelDiffResult {
-  if (current.width !== baseline.width || current.height !== baseline.height) {
-    const totalPixels = current.width * current.height;
-    return {
-      changed: true,
-      diffPixels: totalPixels,
-      totalPixels,
-      diffPercent: 100,
-      thresholdPercent,
-      tolerance,
-      diffImage: null,
-    };
-  }
-  const totalPixels = current.width * current.height;
-  const diffPixels = current.width * current.height * 4;
-  const diffData = new Uint8Array(diffPixels);
+  const dimensionMismatch = current.width !== baseline.width || current.height !== baseline.height;
+  const dimensions = {
+    current: { width: current.width, height: current.height },
+    baseline: { width: baseline.width, height: baseline.height },
+  };
+  const totalPixels = Math.max(current.width * current.height, baseline.width * baseline.height);
+  const diffData = new Uint8Array(current.width * current.height * 4);
   let changedPixels = 0;
-  for (let i = 0; i < totalPixels; i++) {
-    const offset = i * 4;
-    let differs = false;
-    for (let channel = 0; channel < 4; channel++) {
-      if (Math.abs(current.data[offset + channel] - baseline.data[offset + channel]) > tolerance) {
-        differs = true;
-        break;
+
+  // Missing baseline pixels (when current is smaller) count as changed so the
+  // percentage reflects the full geometry mismatch, not only overlap.
+  const overlapWidth = Math.min(current.width, baseline.width);
+  const overlapHeight = Math.min(current.height, baseline.height);
+  const overlapPixels = overlapWidth * overlapHeight;
+  const extraCurrentPixels = current.width * current.height - overlapPixels;
+  const missingBaselinePixels = baseline.width * baseline.height - overlapPixels;
+  changedPixels += extraCurrentPixels + missingBaselinePixels;
+
+  for (let y = 0; y < current.height; y++) {
+    for (let x = 0; x < current.width; x++) {
+      const offset = (y * current.width + x) * 4;
+      const inBaseline = x < baseline.width && y < baseline.height;
+      let differs = !inBaseline;
+      if (inBaseline) {
+        const baselineOffset = (y * baseline.width + x) * 4;
+        for (let channel = 0; channel < 4; channel++) {
+          if (Math.abs(current.data[offset + channel] - baseline.data[baselineOffset + channel]) > tolerance) {
+            differs = true;
+            break;
+          }
+        }
+      }
+      if (differs) {
+        if (inBaseline) changedPixels++;
+        diffData[offset] = 255;
+        diffData[offset + 1] = 0;
+        diffData[offset + 2] = 0;
+        diffData[offset + 3] = 255;
+      } else {
+        const gray = 238;
+        diffData[offset] = gray;
+        diffData[offset + 1] = gray;
+        diffData[offset + 2] = gray;
+        diffData[offset + 3] = 255;
       }
     }
-    if (differs) {
-      changedPixels++;
-      diffData[offset] = 255;
-      diffData[offset + 1] = 0;
-      diffData[offset + 2] = 0;
-      diffData[offset + 3] = 255;
-    } else {
-      const gray = 238;
-      diffData[offset] = gray;
-      diffData[offset + 1] = gray;
-      diffData[offset + 2] = gray;
-      diffData[offset + 3] = 255;
-    }
   }
+
   const diffPercent = (changedPixels / Math.max(1, totalPixels)) * 100;
-  const changed = diffPercent > thresholdPercent;
+  const changed = dimensionMismatch || diffPercent > thresholdPercent;
   return {
     changed,
     diffPixels: changedPixels,
@@ -544,6 +558,8 @@ export function diffRasterImages(
     thresholdPercent,
     tolerance,
     diffImage: changed ? { width: current.width, height: current.height, data: diffData } : null,
+    dimensionMismatch,
+    dimensions,
   };
 }
 
@@ -660,8 +676,11 @@ function compareBaseline(options: BaselineOptions): ViewportResult["baseline"] {
         diffPath = path.join(options.outDir, options.filename.replace(/\.png$/i, ".diff.png"));
         fs.writeFileSync(diffPath, encodePng(diff.diffImage));
       }
+      const dimensionNote = diff.dimensionMismatch
+        ? `Dimensions differ (current ${diff.dimensions.current.width}×${diff.dimensions.current.height} vs baseline ${diff.dimensions.baseline.width}×${diff.dimensions.baseline.height}). `
+        : "";
       changedNote = diff.changed
-        ? `${diff.diffPercent}% pixels differ (${diff.diffPixels}/${diff.totalPixels}, tolerance ${diff.tolerance}/255, threshold ${diff.thresholdPercent}%).`
+        ? `${dimensionNote}${diff.diffPercent}% pixels differ (${diff.diffPixels}/${diff.totalPixels}, tolerance ${diff.tolerance}/255, threshold ${diff.thresholdPercent}%).`
         : `Pixel diff within threshold (${diff.diffPercent}% pixels differ).`;
     } else {
       method = "hash-fallback";
