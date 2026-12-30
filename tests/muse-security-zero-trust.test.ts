@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import path from "node:path";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
-const SCRIPT = path.join(REPO_ROOT, "skills/quality-review/muse-security/scripts/zero-trust.ts");
+const SCRIPT = path.join(REPO_ROOT, "skills/quality/muse-security/scripts/zero-trust.ts");
 
 function run(...args: string[]) {
   return spawnSync("bun", [SCRIPT, ...args], { encoding: "utf8" });

@@ -17,7 +17,7 @@ function walk(dir: string): string[] {
 
 describe("cold outreach consolidation", () => {
   test("growth:cold is one integrated playbook with explicit cross-routes", () => {
-    const cold = read("skills/agency-delivery/muse-growth/references/cold.md");
+    const cold = read("skills/agency/muse-growth/references/cold.md");
     expect(cold).toContain("single integrated playbook");
     expect(cold).toContain("Gooseworks 4-Tier Fit-Intent Matrix");
     expect(cold).toContain("Reply handling and handover");
@@ -29,14 +29,14 @@ describe("cold outreach consolidation", () => {
   });
 
   test("growth mode table exposes cold and advertises fifteen modes", () => {
-    const skill = read("skills/agency-delivery/muse-growth/SKILL.md");
+    const skill = read("skills/agency/muse-growth/SKILL.md");
     expect(skill).toContain("| **cold** |");
     expect(skill).toContain("fifteen modes");
     expect(skill).not.toMatch(/^aliases:.*"gtm"/m);
   });
 
   test("muse-gtm is scoped to Google Tag Manager and tag-level attribution", () => {
-    const skill = read("skills/agency-delivery/muse-gtm/SKILL.md");
+    const skill = read("skills/agency/muse-gtm/SKILL.md");
     expect(skill).toContain("Google Tag Manager");
     expect(skill).toContain("setup");
     expect(skill).toContain("conversions");

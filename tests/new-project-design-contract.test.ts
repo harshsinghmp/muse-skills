@@ -6,11 +6,11 @@ import path from "node:path";
 import { getSkills } from "../scripts/export-commands";
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
-const NEW_PROJECT = path.join(REPO_ROOT, "skills/core-engine/muse-new-project/scripts/new-project.ts");
-const CONTRACT_VALIDATOR = path.join(REPO_ROOT, "skills/agency-delivery/muse-design/scripts/design-contract.ts");
-const STARTER_CONTRACT = path.join(REPO_ROOT, "skills/agency-delivery/muse-design/templates/design-contract.json");
-const NEW_PROJECT_DIR = path.join(REPO_ROOT, "skills/core-engine/muse-new-project");
-const UPSTREAM_BRAND_DIR = path.join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates/.agents/brand");
+const NEW_PROJECT = path.join(REPO_ROOT, "skills/core/muse-new-project/scripts/new-project.ts");
+const CONTRACT_VALIDATOR = path.join(REPO_ROOT, "skills/design/muse-design/scripts/design-contract.ts");
+const STARTER_CONTRACT = path.join(REPO_ROOT, "skills/design/muse-design/templates/design-contract.json");
+const NEW_PROJECT_DIR = path.join(REPO_ROOT, "skills/core/muse-new-project");
+const UPSTREAM_BRAND_DIR = path.join(REPO_ROOT, "skills/core/muse-updateagents/templates/.agents/brand");
 
 function baseArgs(target: string, extra: string[] = []): string[] {
   return [
@@ -130,7 +130,7 @@ describe("muse-new-project design-contract seed", () => {
 
     const source = fs.readFileSync(NEW_PROJECT, "utf8");
     expect(source).toContain("Seed Design Contract from muse-design starter");
-    expect(source).toContain("skills/agency-delivery/muse-design/templates/design-contract.json");
+    expect(source).toContain("skills/design/muse-design/templates/design-contract.json");
     expect(source).toContain('designContractDest = join(brandDest, "design-contract.json")');
     expect(source).toContain("starter.name = `${projectName} Design Contract`");
     expect(source).toContain("!existsSync(designContractDest) || isForce");

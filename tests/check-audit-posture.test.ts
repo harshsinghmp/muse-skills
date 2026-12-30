@@ -66,24 +66,24 @@ describe("check-audit-posture: secret output", () => {
 
 describe("check-audit-posture: approval gates", () => {
   test("flags a destructive command with no gate", () => {
-    const findings = auditApprovalGates("skills/core-engine/muse-git/SKILL.md", fenced("git reset --hard dev"));
+    const findings = auditApprovalGates("skills/core/muse-git/SKILL.md", fenced("git reset --hard dev"));
     expect(findings).toHaveLength(1);
     expect(findings[0].rule).toBe("missing-approval-gate");
   });
 
   test("accepts a nearby approval, snapshot, or rollback line", () => {
     const body = ["# Approval required", "# Snapshot: git branch backup/x", "git reset --hard dev"].join("\n");
-    expect(auditApprovalGates("skills/core-engine/muse-git/SKILL.md", fenced(body))).toEqual([]);
+    expect(auditApprovalGates("skills/core/muse-git/SKILL.md", fenced(body))).toEqual([]);
   });
 
   test("accepts an explicitly inert defensive example", () => {
     const body = ["# INERT example - the runtime guard must block this; never run", "rm -rf /"].join("\n");
-    expect(auditApprovalGates("skills/quality-review/muse-security/references/runtime.md", fenced(body))).toEqual([]);
+    expect(auditApprovalGates("skills/quality/muse-security/references/runtime.md", fenced(body))).toEqual([]);
   });
 
   test("accepts a dry run", () => {
     const body = "ansible-playbook --check --diff playbook.yml";
-    expect(auditApprovalGates("skills/quality-review/muse-security/references/remediate.md", fenced(body))).toEqual([]);
+    expect(auditApprovalGates("skills/quality/muse-security/references/remediate.md", fenced(body))).toEqual([]);
   });
 });
 
@@ -101,7 +101,7 @@ describe("check-audit-posture: operational safety section", () => {
 describe("check-audit-posture: repo walk", () => {
   test("fails a skill that drops the contract, then passes after the fix", () => {
     withTempDir((root) => {
-      const skillDir = join(root, "skills", "core-engine", "muse-git");
+      const skillDir = join(root, "skills", "core", "muse-git");
       mkdirSync(skillDir, { recursive: true });
       writeFileSync(join(skillDir, "SKILL.md"), SAFE_SKILL);
 

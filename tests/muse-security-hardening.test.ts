@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { auditServerConfig, scanToolManifest } from "../skills/quality-review/muse-security/scripts/mcp-sanitizer";
-import { nativeRegexScan, redactSecret } from "../skills/quality-review/muse-security/scripts/secret-scan";
+import { auditServerConfig, scanToolManifest } from "../skills/quality/muse-security/scripts/mcp-sanitizer";
+import { nativeRegexScan, redactSecret } from "../skills/quality/muse-security/scripts/secret-scan";
 
 describe("muse-security hardening", () => {
   test("a [REDACTED] marker no longer exempts a live secret", () => {

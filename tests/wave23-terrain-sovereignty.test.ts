@@ -7,20 +7,17 @@ import {
   detectCommitmentsFromText,
   evaluateCommitmentBucket,
   parseDate,
-} from "../skills/context-orchestration/muse-evidence-ledger/scripts/commitment-sweep";
-import { auditTerrain, CANONICAL_TERRAIN_MAPS } from "../skills/core-engine/muse-updateagents/scripts/terrain-audit";
-import { isPlaceholderCredential, nativeRegexScan } from "../skills/quality-review/muse-security/scripts/secret-scan";
+} from "../skills/context/muse-evidence-ledger/scripts/commitment-sweep";
+import { auditTerrain, CANONICAL_TERRAIN_MAPS } from "../skills/core/muse-updateagents/scripts/terrain-audit";
+import { isPlaceholderCredential, nativeRegexScan } from "../skills/quality/muse-security/scripts/secret-scan";
 import {
   formatHostVitalsMarkdown,
   getHostVitals,
-} from "../skills/reflection-maintenance/muse-clean-system-cache/scripts/host-vitals";
-import {
-  synthesizeWeeklyWisdom,
-  updateWisdomFrame,
-} from "../skills/reflection-maintenance/muse-coach/scripts/wisdom-updater";
+} from "../skills/reflection/muse-clean-system-cache/scripts/host-vitals";
+import { synthesizeWeeklyWisdom, updateWisdomFrame } from "../skills/reflection/muse-coach/scripts/wisdom-updater";
 
 const REPO_ROOT = process.cwd();
-const UPDATEAGENTS_SCRIPT = join(REPO_ROOT, "skills", "core-engine", "muse-updateagents", "scripts", "updateagents.ts");
+const UPDATEAGENTS_SCRIPT = join(REPO_ROOT, "skills", "core", "muse-updateagents", "scripts", "updateagents.ts");
 const TEST_SANDBOX = mkdtempSync(join(tmpdir(), "muse-wave23-sandbox-"));
 
 afterAll(() => {
@@ -177,7 +174,7 @@ describe("🛡️ Wave 23 Terrain Engine & Absolute Sovereignty Test Suite", () 
       const targetDir = join(TEST_SANDBOX, "new-project-terrain");
       if (existsSync(targetDir)) rmSync(targetDir, { recursive: true, force: true });
 
-      const newProjScript = join(REPO_ROOT, "skills", "core-engine", "muse-new-project", "scripts", "new-project.ts");
+      const newProjScript = join(REPO_ROOT, "skills", "core", "muse-new-project", "scripts", "new-project.ts");
       const res = spawnSync(
         "bun",
         [
@@ -318,10 +315,10 @@ describe("🛡️ Wave 23 Terrain Engine & Absolute Sovereignty Test Suite", () 
   describe("Part 6: Memory Dual-Scope Architecture Interop", () => {
     it("confirms memory-aware skills document the dual-scope contract and zero YAML edits", () => {
       const memorySkills = [
-        "skills/context-orchestration/muse-evidence-ledger/SKILL.md",
-        "skills/context-orchestration/muse-context-anchor/SKILL.md",
-        "skills/context-orchestration/muse-secretary/SKILL.md",
-        "skills/context-orchestration/muse-relay/SKILL.md",
+        "skills/context/muse-evidence-ledger/SKILL.md",
+        "skills/context/muse-context-anchor/SKILL.md",
+        "skills/context/muse-secretary/SKILL.md",
+        "skills/context/muse-relay/SKILL.md",
       ];
 
       for (const skillFile of memorySkills) {

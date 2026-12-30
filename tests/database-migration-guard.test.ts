@@ -23,11 +23,11 @@ import {
   LOCK_LEVEL_SEVERITY,
   scanUnindexedForeignKeys,
   splitSqlStatements,
-} from "../skills/agency-delivery/muse-database/scripts/migration-guard";
+} from "../skills/agency/muse-database/scripts/migration-guard";
 
-const SCRIPT_PATH = path.resolve(__dirname, "../skills/agency-delivery/muse-database/scripts/migration-guard.ts");
+const SCRIPT_PATH = path.resolve(__dirname, "../skills/agency/muse-database/scripts/migration-guard.ts");
 
-describe("🗄️ Database Migration Guard — Core Engine", () => {
+describe("🗄️ Database Migration Guard — Core", () => {
   test("Lock levels are ordered correctly and compared accurately", () => {
     expect(LOCK_LEVEL_SEVERITY.ACCESS_EXCLUSIVE).toBeGreaterThan(LOCK_LEVEL_SEVERITY.EXCLUSIVE);
     expect(LOCK_LEVEL_SEVERITY.EXCLUSIVE).toBeGreaterThan(LOCK_LEVEL_SEVERITY.SHARE);

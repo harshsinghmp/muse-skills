@@ -15,7 +15,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
-const DESIGN_DIR = path.join(REPO_ROOT, "skills/agency-delivery/muse-design");
+const DESIGN_DIR = path.join(REPO_ROOT, "skills/design/muse-design");
 const MATRIX_PATH = path.join(REPO_ROOT, "tests/fixtures/muse-design-coverage-matrix.json");
 
 export interface CoverageEntry {

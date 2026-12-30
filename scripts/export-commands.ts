@@ -448,7 +448,7 @@ export function exportWindsurfWorkflows(destDir: string, skills: SkillItem[]): n
 
 /**
  * Resolve a skill's on-disk source directory from its skills.json `path`
- * (e.g. "skills/core-engine/muse-updatedocs/SKILL.md" → "skills/core-engine/muse-updatedocs").
+ * (e.g. "skills/core/muse-updatedocs/SKILL.md" → "skills/core/muse-updatedocs").
  * Skills never live at REPO_ROOT/<name>; resolving by bare name installs nothing.
  */
 export function resolveSkillSourceDir(skill: SkillItem): string {
@@ -1292,7 +1292,7 @@ if (import.meta.main) {
 
   if (args.includes("--onboard") || args.includes("--interview")) {
     const isGlobal = !args.includes("--project");
-    const updateagentsScript = path.join(REPO_ROOT, "skills/core-engine/muse-updateagents/scripts/updateagents.ts");
+    const updateagentsScript = path.join(REPO_ROOT, "skills/core/muse-updateagents/scripts/updateagents.ts");
     spawnSync("bun", [updateagentsScript, "--onboard", isGlobal ? "--global" : ""].filter(Boolean), {
       stdio: "inherit",
     });

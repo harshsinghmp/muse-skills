@@ -23,9 +23,9 @@ import {
   auditWorktreeLeases,
   formatBoundaryReport,
   isWithinBoundary,
-} from "../skills/quality-review/muse-security/scripts/boundary-audit";
+} from "../skills/quality/muse-security/scripts/boundary-audit";
 
-const SCRIPT_PATH = path.resolve(__dirname, "../skills/quality-review/muse-security/scripts/boundary-audit.ts");
+const SCRIPT_PATH = path.resolve(__dirname, "../skills/quality/muse-security/scripts/boundary-audit.ts");
 
 describe("🛡️ Subagent Boundary Auditor — Core Invariants", () => {
   describe("1. Symlink & Workspace Containment (BND-001)", () => {

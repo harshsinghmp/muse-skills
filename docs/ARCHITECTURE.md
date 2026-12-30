@@ -33,8 +33,8 @@ muse-skills/
 │   ├── CHANGELOG.md                # Historical archive (frozen at v7.8.0; canonical is ../CHANGELOG.md)
 │   └── SKILL_SPECIFICATION.md      # RFC skill authoring standard
 │
-│   # All 46 skills live under skills/{core-engine,quality-review,
-│   # context-orchestration,reflection-maintenance,design-interface,agency-delivery}/
+│   # All 46 skills live under skills/{core,quality,
+│   # context,reflection,design,agency}/
 │
 ├── muse-updatedocs/               # Documentation sync & drift detection (Priority #1)
 │   ├── agents/openai.yaml          # Agent tool definition

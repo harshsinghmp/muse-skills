@@ -13,6 +13,7 @@ import {
   supportReferencesFor,
 } from "../scripts/support-references";
 import { getModesForSkill } from "../scripts/sync-dispatch";
+import { triagePrompt } from "../skills/context/muse-secretary/scripts/secretary";
 import {
   auditBrandAesthetics,
   contrastRatio,
@@ -20,13 +21,13 @@ import {
   generateImmersionCss,
   generateWebManifest,
   scaffoldBrandAssets,
-} from "../skills/agency-delivery/muse-design/scripts/brand-assets";
+} from "../skills/design/muse-design/scripts/brand-assets";
 import {
   auditSandboxSecurity,
   compileLocalUtilityCss,
   generateComponentPreview,
   validateAndExportMermaidGraph,
-} from "../skills/agency-delivery/muse-design/scripts/canvas-relay";
+} from "../skills/design/muse-design/scripts/canvas-relay";
 import {
   CANONICAL_SECTIONS,
   contrastRatio as contractContrastRatio,
@@ -35,19 +36,19 @@ import {
   toDtcgContract,
   toTailwindContract,
   validateDesignContract,
-} from "../skills/agency-delivery/muse-design/scripts/design-contract";
+} from "../skills/design/muse-design/scripts/design-contract";
 import {
   compareLogos,
   contrastBetween,
   LOGO_GRID,
   measureLogo,
   renderPreviewSheet,
-} from "../skills/agency-delivery/muse-design/scripts/logo-geometry";
+} from "../skills/design/muse-design/scripts/logo-geometry";
 import {
   checkMediaBrief,
   MEDIA_CHECK_KEYS,
   renderMediaBriefMarkdown,
-} from "../skills/agency-delivery/muse-design/scripts/media-brief";
+} from "../skills/design/muse-design/scripts/media-brief";
 import {
   BRAND_SYSTEM_RULES,
   buildPrompt,
@@ -62,7 +63,7 @@ import {
   renderReviewMarkdown,
   reviewDesignPrompt,
   reviewOutput,
-} from "../skills/agency-delivery/muse-design/scripts/prompt-craft";
+} from "../skills/design/muse-design/scripts/prompt-craft";
 import {
   checkRenderedMotion,
   GATE_CHECKS,
@@ -71,14 +72,14 @@ import {
   MAX_PRESS_FEEDBACK_MS,
   RENDERED_MOTION_CHECK_KEYS,
   renderRenderedMotionMarkdown,
-} from "../skills/agency-delivery/muse-design/scripts/rendered-motion";
-import { extractSources, SourceExtractionError } from "../skills/agency-delivery/muse-design/scripts/source-extract";
+} from "../skills/design/muse-design/scripts/rendered-motion";
+import { extractSources, SourceExtractionError } from "../skills/design/muse-design/scripts/source-extract";
 import {
   checkStoryPlan,
   MOTION_MAX_SECONDS,
   MOTION_MIN_SECONDS,
   renderStoryTimingMarkdown,
-} from "../skills/agency-delivery/muse-design/scripts/story-timing";
+} from "../skills/design/muse-design/scripts/story-timing";
 import {
   checkTellScan,
   renderTellScanMarkdown,
@@ -86,11 +87,10 @@ import {
   scanTellText,
   TELL_RULE_IDS,
   TELL_RULES,
-} from "../skills/agency-delivery/muse-design/scripts/tell-scan";
-import { triagePrompt } from "../skills/context-orchestration/muse-secretary/scripts/secretary";
+} from "../skills/design/muse-design/scripts/tell-scan";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
-const DESIGN_DIR = path.join(REPO_ROOT, "skills/agency-delivery/muse-design");
+const DESIGN_DIR = path.join(REPO_ROOT, "skills/design/muse-design");
 const DESIGN_REFS = path.join(DESIGN_DIR, "references");
 const DESIGN_TEMPLATES = path.join(DESIGN_DIR, "templates");
 const SKILL_PATH = path.join(DESIGN_DIR, "SKILL.md");
@@ -121,7 +121,7 @@ const ROUTED_MODES = [
 const SUPPORT_FILES = [
   "color-tokens.md",
   "decision-adoption.md",
-  "design-critic-2027.md",
+  "design-critic.md",
   "evidence-protocol.md",
   "interface-patterns.md",
   "motion-performance.md",
@@ -129,7 +129,7 @@ const SUPPORT_FILES = [
   "semantics-accessibility.md",
   "visual-foundations.md",
   "visual-qa.md",
-  "web-standards-2027.md",
+  "web-standards.md",
 ];
 
 const UPGRADED_MODE_REFS = [
@@ -204,10 +204,7 @@ describe("muse-design upgrade — routed surface and progressive disclosure", ()
     expect(getModesForSkill("muse-design")).toEqual(ROUTED_MODES);
 
     const modeSignals = JSON.parse(
-      fs.readFileSync(
-        path.join(REPO_ROOT, "skills/context-orchestration/muse-secretary/references/mode-signals.json"),
-        "utf8",
-      ),
+      fs.readFileSync(path.join(REPO_ROOT, "skills/context/muse-secretary/references/mode-signals.json"), "utf8"),
     ) as Record<string, Record<string, unknown>>;
     expect(Object.keys(modeSignals["muse-design"]).sort()).toEqual(ROUTED_MODES);
 
@@ -310,8 +307,8 @@ describe("muse-design upgrade — support-ref anchors and evidence vocabulary", 
       "interface-patterns.md": 9,
       "evidence-protocol.md": 6,
       "decision-adoption.md": 9,
-      "web-standards-2027.md": 10,
-      "design-critic-2027.md": 8,
+      "web-standards.md": 10,
+      "design-critic.md": 8,
       "color-tokens.md": 5,
       "responsive-css.md": 6,
       "semantics-accessibility.md": 5,
@@ -415,7 +412,7 @@ describe("muse-design upgrade — support-ref anchors and evidence vocabulary", 
   });
 
   test("2027 web standard encodes the mandatory viewport matrix and modern CSS contracts", () => {
-    const standard = fs.readFileSync(path.join(DESIGN_REFS, "web-standards-2027.md"), "utf8");
+    const standard = fs.readFileSync(path.join(DESIGN_REFS, "web-standards.md"), "utf8");
     const normalized = standard.replace(/\s+/g, " ").replace(/\*\*/g, "").replace(/`/g, "");
     for (const required of [
       "Non-routed support reference",
@@ -469,7 +466,7 @@ describe("muse-design upgrade — support-ref anchors and evidence vocabulary", 
   });
 
   test("strict critic rubric encodes weights, bands, automatic rejection, six-field findings, and labels", () => {
-    const critic = fs.readFileSync(path.join(DESIGN_REFS, "design-critic-2027.md"), "utf8");
+    const critic = fs.readFileSync(path.join(DESIGN_REFS, "design-critic.md"), "utf8");
     const normalized = critic.replace(/\s+/g, " ").replace(/\*\*/g, "").replace(/`/g, "");
     for (const required of [
       "Non-routed support reference",
@@ -571,11 +568,11 @@ describe("muse-design upgrade — support-ref anchors and evidence vocabulary", 
       const content = fs.readFileSync(path.join(DESIGN_REFS, `${mode}.md`), "utf8");
       const normalized = content.replace(/\s+/g, " ");
       expect({ mode, wcag22: normalized.includes("WCAG 2.2") }).toEqual({ mode, wcag22: true });
-      expect({ mode, standard: normalized.includes("web-standards-2027.md") }).toEqual({
+      expect({ mode, standard: normalized.includes("web-standards.md") }).toEqual({
         mode,
         standard: true,
       });
-      expect({ mode, critic: normalized.includes("design-critic-2027.md") }).toEqual({ mode, critic: true });
+      expect({ mode, critic: normalized.includes("design-critic.md") }).toEqual({ mode, critic: true });
       expect({ mode, statuses: normalized.includes("PASS / FAIL / NOT RUN / N/A") }).toEqual({
         mode,
         statuses: true,

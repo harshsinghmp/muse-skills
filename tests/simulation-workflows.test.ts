@@ -8,7 +8,7 @@ const REPO_ROOT = path.resolve(__dirname, "..");
 
 describe("🔬 Workflow Simulation & Integration Engine", () => {
   describe("1. muse-security Suite Simulation", () => {
-    const securityDir = path.join(REPO_ROOT, "skills/quality-review/muse-security");
+    const securityDir = path.join(REPO_ROOT, "skills/quality/muse-security");
     const skillPath = path.join(securityDir, "SKILL.md");
 
     test("muse-security declares all 9 core operating modes and matching references", () => {
@@ -51,7 +51,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
         auditServerConfig,
         hydrateDynamicTools,
         auditToolPayload,
-      } = require("../skills/quality-review/muse-security/scripts/mcp-sanitizer");
+      } = require("../skills/quality/muse-security/scripts/mcp-sanitizer");
 
       // 1. Tool manifest scanner (MCP-001)
       const cleanManifest = {
@@ -175,7 +175,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
   });
 
   describe("2. smm Multi-Channel Dispatch & Carousel Growth Engine Simulation", () => {
-    const smmDir = path.join(REPO_ROOT, "skills/agency-delivery/muse-smm");
+    const smmDir = path.join(REPO_ROOT, "skills/agency/muse-smm");
     const postizRefPath = path.join(smmDir, "references", "postiz.md");
     const carouselRefPath = path.join(smmDir, "references", "carousel.md");
 
@@ -224,12 +224,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
   });
 
   describe("3. database Vector Search & Quantization Contract", () => {
-    const vectorRefPath = path.join(
-      REPO_ROOT,
-      "skills/agency-delivery/muse-database",
-      "references",
-      "vector-search.md",
-    );
+    const vectorRefPath = path.join(REPO_ROOT, "skills/agency/muse-database", "references", "vector-search.md");
 
     test("vector-search reference documents Scalar, Product, and Binary Quantization trade-offs", () => {
       expect(fs.existsSync(vectorRefPath)).toBe(true);
@@ -244,7 +239,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
   });
 
   describe("4. seo Citlyze AEO & Citation SoV Calculation Simulation", () => {
-    const aeoRefPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-seo", "references", "aeo.md");
+    const aeoRefPath = path.join(REPO_ROOT, "skills/agency/muse-seo", "references", "aeo.md");
 
     test("aeo reference contains the Citlyze Citation SoV mathematical formula and 6 platform engines", () => {
       expect(fs.existsSync(aeoRefPath)).toBe(true);
@@ -259,8 +254,8 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("seo programmatic reference enforces anti-thin invariants, dynamic schema, and sitemap partitioning", () => {
-      const progPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-seo", "references", "programmatic.md");
-      const seoSkill = path.join(REPO_ROOT, "skills/agency-delivery/muse-seo", "SKILL.md");
+      const progPath = path.join(REPO_ROOT, "skills/agency/muse-seo", "references", "programmatic.md");
+      const seoSkill = path.join(REPO_ROOT, "skills/agency/muse-seo", "SKILL.md");
 
       expect(fs.existsSync(progPath)).toBe(true);
 
@@ -286,7 +281,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
   describe("5. Cognitive & Execution Low-Hanging Enrichments", () => {
     test("content copy reference contains Aaron 8 Pre-Flight Auditor Gates", () => {
       const copyRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-content", "references", "copy.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-content", "references", "copy.md"),
         "utf8",
       );
       expect(copyRef).toContain("Aaron 8 Pre-Flight Auditor Gates");
@@ -302,7 +297,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
     test("cold playbook contains Gooseworks 4-Tier Fit-Intent Matrix and intent signal harvesters", () => {
       const scoreRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-growth", "references", "cold.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-growth", "references", "cold.md"),
         "utf8",
       );
       expect(scoreRef).toContain("Gooseworks 4-Tier Fit-Intent Matrix");
@@ -314,7 +309,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
     test("growth referral reference contains Viral Factor formula and Cycle Time acceleration", () => {
       const referralRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-growth", "references", "referral.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-growth", "references", "referral.md"),
         "utf8",
       );
       expect(referralRef).toContain("K = i \\times c");
@@ -324,7 +319,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
     test("code-review triage matrix contains Isolated Fresh-Eyes Protocol and strict dependency bump rules", () => {
       const triageRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/quality-review/muse-code-review", "references", "triage-matrix.md"),
+        path.join(REPO_ROOT, "skills/quality/muse-code-review", "references", "triage-matrix.md"),
         "utf8",
       );
       expect(triageRef).toContain("Isolated Fresh-Eyes Review Protocol (`context: fork`)");
@@ -335,7 +330,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
     test("git issue-to-pr-discipline contains Section 9 Pre-PR Adversarial Grilling Checklist", () => {
       const gitRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/core-engine/muse-git", "references", "issue-to-pr-discipline.md"),
+        path.join(REPO_ROOT, "skills/core/muse-git", "references", "issue-to-pr-discipline.md"),
         "utf8",
       );
       expect(gitRef).toContain("9. Pre-PR Adversarial Grilling Checklist");
@@ -345,10 +340,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("new-project contains Poka-Yoke architectural contracts and Milestone Exclusion List", () => {
-      const newProjSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/core-engine/muse-new-project", "SKILL.md"),
-        "utf8",
-      );
+      const newProjSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/core/muse-new-project", "SKILL.md"), "utf8");
       expect(newProjSkill).toContain("Poka-Yoke Architectural Scaffolding Contracts");
       expect(newProjSkill).toContain("Unrepresentable Misuse States");
       expect(newProjSkill).toContain("Three Regulatory Axes");
@@ -357,7 +349,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
     test("humanize patterns contains expanded P51-P60 anti-slop rules", () => {
       const patternsRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/quality-review/muse-humanize", "references", "patterns.md"),
+        path.join(REPO_ROOT, "skills/quality/muse-humanize", "references", "patterns.md"),
         "utf8",
       );
       expect(patternsRef).toContain("P51 Somatic Cliche Mapping");
@@ -374,7 +366,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
   });
 
   describe("6. accounts Financial Operations Engine Simulation", () => {
-    const accountsDir = path.join(REPO_ROOT, "skills/agency-delivery/muse-accounts");
+    const accountsDir = path.join(REPO_ROOT, "skills/agency/muse-accounts");
     const skillPath = path.join(accountsDir, "SKILL.md");
 
     test("accounts declares all 9 core operating modes and matching references", () => {
@@ -535,12 +527,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
   describe("7. Council Persona Capabilities & Multi-Ecosystem Simulation", () => {
     test("Jasper: animate technical-diagrams generates zero-JS moving SVG architectures", () => {
-      const diagPath = path.join(
-        REPO_ROOT,
-        "skills/design-interface/muse-animate",
-        "references",
-        "technical-diagrams.md",
-      );
+      const diagPath = path.join(REPO_ROOT, "skills/design/muse-animate", "references", "technical-diagrams.md");
       expect(fs.existsSync(diagPath)).toBe(true);
       const content = fs.readFileSync(diagPath, "utf8");
       expect(content).toContain("stroke-dashoffset");
@@ -553,8 +540,8 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("Jasper: animate gsap mode enforces ScrollTrigger, Flip, and reduced-motion invariants", () => {
-      const gsapPath = path.join(REPO_ROOT, "skills/design-interface/muse-animate", "references", "gsap.md");
-      const animateSkill = path.join(REPO_ROOT, "skills/design-interface/muse-animate", "SKILL.md");
+      const gsapPath = path.join(REPO_ROOT, "skills/design/muse-animate", "references", "gsap.md");
+      const animateSkill = path.join(REPO_ROOT, "skills/design/muse-animate", "SKILL.md");
       expect(fs.existsSync(gsapPath)).toBe(true);
       const content = fs.readFileSync(gsapPath, "utf8");
       const skill = fs.readFileSync(animateSkill, "utf8");
@@ -568,13 +555,8 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("Jasper & Crew: client-comms proposal mode scaffolds high-converting proposals with stop-the-clock terms", () => {
-      const proposalPath = path.join(
-        REPO_ROOT,
-        "skills/agency-delivery/muse-client-comms",
-        "references",
-        "proposal.md",
-      );
-      const commsSkill = path.join(REPO_ROOT, "skills/agency-delivery/muse-client-comms", "SKILL.md");
+      const proposalPath = path.join(REPO_ROOT, "skills/agency/muse-client-comms", "references", "proposal.md");
+      const commsSkill = path.join(REPO_ROOT, "skills/agency/muse-client-comms", "SKILL.md");
       expect(fs.existsSync(proposalPath)).toBe(true);
       const content = fs.readFileSync(proposalPath, "utf8");
       const skill = fs.readFileSync(commsSkill, "utf8");
@@ -588,7 +570,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(content).toContain("Milestone Delivery & Acceptance Receipts");
 
       // CLI execution test
-      const cliPath = "skills/agency-delivery/muse-client-comms/scripts/client-comms.ts";
+      const cliPath = "skills/agency/muse-client-comms/scripts/client-comms.ts";
       const res = spawnSync(
         "bun",
         [cliPath, "--proposal", "--client", "Alpha Corp", "--framework", "QUEST", "--json"],
@@ -608,8 +590,8 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("Jasper & Crew: growth cro mode enforces 5-second hero test, anti-slop copy gates, and CTA contrast", () => {
-      const croPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-growth", "references", "cro.md");
-      const growthSkill = path.join(REPO_ROOT, "skills/agency-delivery/muse-growth", "SKILL.md");
+      const croPath = path.join(REPO_ROOT, "skills/agency/muse-growth", "references", "cro.md");
+      const growthSkill = path.join(REPO_ROOT, "skills/agency/muse-growth", "SKILL.md");
       expect(fs.existsSync(croPath)).toBe(true);
       const content = fs.readFileSync(croPath, "utf8");
       const skill = fs.readFileSync(growthSkill, "utf8");
@@ -624,7 +606,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("Jasper: smm social-intel harvests multi-platform sentiment and viral hooks at zero cost", () => {
-      const intelPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-smm", "references", "social-intel.md");
+      const intelPath = path.join(REPO_ROOT, "skills/agency/muse-smm", "references", "social-intel.md");
       expect(fs.existsSync(intelPath)).toBe(true);
       const content = fs.readFileSync(intelPath, "utf8");
       expect(content).toContain("Twitter / X");
@@ -635,8 +617,8 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("Crew: retain sla mode implements 30-day bug warranty defense, bug vs enhancement triage, and capacity burn-down", () => {
-      const slaPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-retain", "references", "sla.md");
-      const retainSkill = path.join(REPO_ROOT, "skills/agency-delivery/muse-retain", "SKILL.md");
+      const slaPath = path.join(REPO_ROOT, "skills/agency/muse-retain", "references", "sla.md");
+      const retainSkill = path.join(REPO_ROOT, "skills/agency/muse-retain", "SKILL.md");
       expect(fs.existsSync(slaPath)).toBe(true);
 
       const skillContent = fs.readFileSync(retainSkill, "utf8");
@@ -658,18 +640,9 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("Nexus: coupling-router federation mode manages multi-tenant worktree fleets with collision protection", () => {
-      const fedPath = path.join(
-        REPO_ROOT,
-        "skills/context-orchestration/muse-coupling-router",
-        "references",
-        "federation.md",
-      );
-      const routerSkill = path.join(REPO_ROOT, "skills/context-orchestration/muse-coupling-router", "SKILL.md");
-      const fedScript = path.join(
-        REPO_ROOT,
-        "skills/context-orchestration/muse-coupling-router/scripts",
-        "worktree-federation.ts",
-      );
+      const fedPath = path.join(REPO_ROOT, "skills/context/muse-coupling-router", "references", "federation.md");
+      const routerSkill = path.join(REPO_ROOT, "skills/context/muse-coupling-router", "SKILL.md");
+      const fedScript = path.join(REPO_ROOT, "skills/context/muse-coupling-router/scripts", "worktree-federation.ts");
 
       expect(fs.existsSync(fedPath)).toBe(true);
       expect(fs.existsSync(fedScript)).toBe(true);
@@ -708,7 +681,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
         pulseLease,
         quarantineWorktree,
         sweepFederatedWorktrees,
-      } = require("../skills/context-orchestration/muse-coupling-router/scripts/worktree-federation");
+      } = require("../skills/context/muse-coupling-router/scripts/worktree-federation");
 
       // 1. Spawn primary worktree
       const res1 = spawnFederatedWorktree({
@@ -774,7 +747,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("Sol: database tuning runs semantic parameter optimization loops against real metrics", () => {
-      const tuningPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-database", "references", "tuning.md");
+      const tuningPath = path.join(REPO_ROOT, "skills/agency/muse-database", "references", "tuning.md");
       expect(fs.existsSync(tuningPath)).toBe(true);
       const content = fs.readFileSync(tuningPath, "utf8");
       expect(content).toContain("Semantic parameter reasoning");
@@ -784,12 +757,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("Sol & Crew: automation browser-relay connects authenticated browser tabs with zero credential leak", () => {
-      const relayPath = path.join(
-        REPO_ROOT,
-        "skills/agency-delivery/muse-automation",
-        "references",
-        "browser-relay.md",
-      );
+      const relayPath = path.join(REPO_ROOT, "skills/agency/muse-automation", "references", "browser-relay.md");
       expect(fs.existsSync(relayPath)).toBe(true);
       const content = fs.readFileSync(relayPath, "utf8");
       expect(content).toContain("127.0.0.1:18795");
@@ -799,10 +767,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("Sol: automation voice mode covers Retell AI, Bland AI, Twilio SIP, and sub-600ms latency", () => {
-      const autoSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-automation", "SKILL.md"),
-        "utf8",
-      );
+      const autoSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-automation", "SKILL.md"), "utf8");
       expect(autoSkill).toContain("| **voice** |");
       expect(autoSkill).toContain("references/voice.md");
       expect(autoSkill).toContain(
@@ -810,7 +775,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       );
 
       const voiceRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-automation", "references", "voice.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-automation", "references", "voice.md"),
         "utf8",
       );
       expect(voiceRef).toContain("sub-600ms round-trip latency");
@@ -832,7 +797,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
         simulateProviderFailover,
         evaluateSentimentAndEscalation,
         scaffoldTwimlMediaStream,
-      } = require("../skills/agency-delivery/muse-automation/scripts/voice-bridge");
+      } = require("../skills/agency/muse-automation/scripts/voice-bridge");
 
       // 1. Latency budget (VOC-001)
       const optimal = calculateLatencyBudget(100, 180, 100, 30);
@@ -896,15 +861,12 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("Sol: automation realtime mode covers WebSockets, SSE streaming, and jittered reconnection backoff", () => {
-      const autoSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-automation", "SKILL.md"),
-        "utf8",
-      );
+      const autoSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-automation", "SKILL.md"), "utf8");
       expect(autoSkill).toContain("| **realtime** |");
       expect(autoSkill).toContain("references/realtime.md");
 
       const realtimeRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-automation", "references", "realtime.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-automation", "references", "realtime.md"),
         "utf8",
       );
       expect(realtimeRef).toContain("Server-Sent Events (SSE)");
@@ -915,12 +877,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("Nexus: code-review boundary-governance strictly enforces the 5 checkpoints", () => {
-      const govPath = path.join(
-        REPO_ROOT,
-        "skills/quality-review/muse-code-review",
-        "references",
-        "boundary-governance.md",
-      );
+      const govPath = path.join(REPO_ROOT, "skills/quality/muse-code-review", "references", "boundary-governance.md");
       expect(fs.existsSync(govPath)).toBe(true);
       const content = fs.readFileSync(govPath, "utf8");
       expect(content).toContain("The 5 Checkpoints");
@@ -933,12 +890,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("Crew: client-comms factual-reporting grounds status updates in verified Git evidence", () => {
-      const repPath = path.join(
-        REPO_ROOT,
-        "skills/agency-delivery/muse-client-comms",
-        "references",
-        "factual-reporting.md",
-      );
+      const repPath = path.join(REPO_ROOT, "skills/agency/muse-client-comms", "references", "factual-reporting.md");
       expect(fs.existsSync(repPath)).toBe(true);
       const content = fs.readFileSync(repPath, "utf8");
       expect(content).toContain("Evidence Precedes Claims");
@@ -947,7 +899,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("Council Overall: updateagents global-atoms caps active cross-project invariants at <=20", () => {
-      const atomPath = path.join(REPO_ROOT, "skills/core-engine/muse-updateagents", "references", "global-atoms.md");
+      const atomPath = path.join(REPO_ROOT, "skills/core/muse-updateagents", "references", "global-atoms.md");
       expect(fs.existsSync(atomPath)).toBe(true);
       const content = fs.readFileSync(atomPath, "utf8");
       expect(content).toContain("Global Atom Cap (≤20 active invariant atoms)");
@@ -959,15 +911,12 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
   describe("8. Department Upgrades & Consolidations Simulation", () => {
     test("content: registers podcast mode and implements broadcast audio engineering standards", () => {
-      const contentSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-content", "SKILL.md"),
-        "utf8",
-      );
+      const contentSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-content", "SKILL.md"), "utf8");
       expect(contentSkill).toContain("| **podcast** |");
       expect(contentSkill).toContain("references/podcast.md");
 
       const podcastRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-content", "references", "podcast.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-content", "references", "podcast.md"),
         "utf8",
       );
       expect(podcastRef).toContain("-16.0 LUFS");
@@ -979,7 +928,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
     test("content: video mode houses HeyFrames AI editing, short-form retention, and long-form essay strategies", () => {
       const videoRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-content", "references", "video.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-content", "references", "video.md"),
         "utf8",
       );
       expect(videoRef).toContain("HeyFrames & Automated AI Video Workflows");
@@ -991,13 +940,13 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("database: registers optimize mode consolidating database-optimizer with memory and query tuning", () => {
-      const dbSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency-delivery/muse-database", "SKILL.md"), "utf8");
+      const dbSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-database", "SKILL.md"), "utf8");
       expect(dbSkill).toContain("| **optimize** |");
       expect(dbSkill).toContain("database-optimizer");
       expect(dbSkill).toContain("references/optimize.md");
 
       const optRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-database", "references", "optimize.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-database", "references", "optimize.md"),
         "utf8",
       );
       expect(optRef).toContain("EXPLAIN (ANALYZE, BUFFERS");
@@ -1009,7 +958,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
     test("webdev: fullstack mode consolidates fullstack-guardian with Three-Perspective Security Architecture", () => {
       const fsRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev", "references", "fullstack.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-webdev", "references", "fullstack.md"),
         "utf8",
       );
       expect(fsRef).toContain("Three-Perspective Security Architecture (fullstack-guardian)");
@@ -1022,7 +971,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
     test("webdev: spec mode consolidates spec-miner with Arch/QA hats and EARS requirements extraction", () => {
       const specRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev", "references", "spec.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-webdev", "references", "spec.md"),
         "utf8",
       );
       expect(specRef).toContain("legacy reverse-engineering (spec-miner)");
@@ -1036,16 +985,13 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("webdev: audit mode registers responsiveness-check, viewport test matrix, and touch targets", () => {
-      const webdevSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev", "SKILL.md"),
-        "utf8",
-      );
+      const webdevSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-webdev", "SKILL.md"), "utf8");
       expect(webdevSkill).toContain("| **audit** |");
       expect(webdevSkill).toContain("responsiveness-check");
       expect(webdevSkill).toContain("references/audit.md");
 
       const auditRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev", "references", "audit.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-webdev", "references", "audit.md"),
         "utf8",
       );
       expect(auditRef).toContain("Viewport Breakdown Matrix");
@@ -1056,9 +1002,9 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("Sol: webdev edge and rate-limit modes enforce Hono v4, D1 parameterized SQL, and sliding-window limits", () => {
-      const edgePath = path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev", "references", "edge.md");
-      const rateLimitPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev", "references", "rate-limit.md");
-      const webdevSkill = path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev", "SKILL.md");
+      const edgePath = path.join(REPO_ROOT, "skills/agency/muse-webdev", "references", "edge.md");
+      const rateLimitPath = path.join(REPO_ROOT, "skills/agency/muse-webdev", "references", "rate-limit.md");
+      const webdevSkill = path.join(REPO_ROOT, "skills/agency/muse-webdev", "SKILL.md");
 
       expect(fs.existsSync(edgePath)).toBe(true);
       expect(fs.existsSync(rateLimitPath)).toBe(true);
@@ -1085,15 +1031,12 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("webdev: frontend mode implements Jakub Czakon 7-block developer homepage standard", () => {
-      const webdevSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev", "SKILL.md"),
-        "utf8",
-      );
+      const webdevSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-webdev", "SKILL.md"), "utf8");
       expect(webdevSkill).toContain("developer homepage");
       expect(webdevSkill).toContain("references/frontend.md");
 
       const frontendRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev", "references", "frontend.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-webdev", "references", "frontend.md"),
         "utf8",
       );
       expect(frontendRef).toContain("Jakub Czakon 7-Block Standard");
@@ -1110,22 +1053,19 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(frontendRef).toContain("<ProductHero />");
 
       const auditRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev", "references", "audit.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-webdev", "references", "audit.md"),
         "utf8",
       );
       expect(auditRef).toContain("Vertical component alignment verified");
     });
 
     test("devops: cloudflare mode consolidates Workers, Pages, Full (Strict) SSL, and Zero Trust tunnels", () => {
-      const devopsSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-devops", "SKILL.md"),
-        "utf8",
-      );
+      const devopsSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-devops", "SKILL.md"), "utf8");
       expect(devopsSkill).toContain("| **cloudflare** |");
       expect(devopsSkill).toContain("references/cloudflare.md");
 
       const cfRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-devops", "references", "cloudflare.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-devops", "references", "cloudflare.md"),
         "utf8",
       );
       expect(cfRef).toContain("Full (Strict)");
@@ -1138,15 +1078,12 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("design: uikit mode covers headless primitives, typed variants, and token-bound component kits", () => {
-      const designSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "SKILL.md"),
-        "utf8",
-      );
+      const designSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/design/muse-design", "SKILL.md"), "utf8");
       expect(designSkill).toContain("| **uikit** |");
       expect(designSkill).toContain("references/uikit.md");
 
       const uikitRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "references", "uikit.md"),
+        path.join(REPO_ROOT, "skills/design/muse-design", "references", "uikit.md"),
         "utf8",
       );
       expect(uikitRef).toContain("headless");
@@ -1157,17 +1094,11 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("design: 3d mode covers interactive scene pipelines, asset optimization, and polygon budgets", () => {
-      const designSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "SKILL.md"),
-        "utf8",
-      );
+      const designSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/design/muse-design", "SKILL.md"), "utf8");
       expect(designSkill).toContain("| **3d** |");
       expect(designSkill).toContain("references/3d.md");
 
-      const ref = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "references", "3d.md"),
-        "utf8",
-      );
+      const ref = fs.readFileSync(path.join(REPO_ROOT, "skills/design/muse-design", "references", "3d.md"), "utf8");
       expect(ref).toContain("Hosted scene embed");
       expect(ref).toContain("Code-first real-time scene");
       expect(ref).toContain("Asset Optimization & Compression Protocol");
@@ -1178,15 +1109,12 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("growth: launch mode incorporates Product Hunt launch playbook", () => {
-      const growthSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-growth", "SKILL.md"),
-        "utf8",
-      );
+      const growthSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-growth", "SKILL.md"), "utf8");
       expect(growthSkill).toContain("producthunt");
       expect(growthSkill).toContain("product hunt launch");
 
       const launchRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-growth", "references", "launch.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-growth", "references", "launch.md"),
         "utf8",
       );
       expect(launchRef).toContain("Product Hunt Launch Playbook (`producthunt`)");
@@ -1195,10 +1123,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("growth: community mode covers Discord/Skool/Slack onboarding, engagement rituals, and moderation", () => {
-      const growthSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-growth", "SKILL.md"),
-        "utf8",
-      );
+      const growthSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-growth", "SKILL.md"), "utf8");
       expect(growthSkill).toContain(
         'argument-hint: "[positioning|funnels|pricing|launch|cold|competitor|referral|retention|pr|community|cro|viral|programmatic-cro|audit|affiliates-referrals]"',
       );
@@ -1206,7 +1131,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(growthSkill).toContain("references/community.md");
 
       const communityRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-growth", "references", "community.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-growth", "references", "community.md"),
         "utf8",
       );
       expect(communityRef).toContain("Discord, Skool, Slack, and Circle");
@@ -1217,7 +1142,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("design: saas landing page template enforces 9-section sequence and 9 copywriting frameworks", () => {
-      const templatePath = path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "templates", "saas.md");
+      const templatePath = path.join(REPO_ROOT, "skills/design/muse-design", "templates", "saas.md");
       expect(fs.existsSync(templatePath)).toBe(true);
 
       const tpl = fs.readFileSync(templatePath, "utf8");
@@ -1244,21 +1169,18 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(tpl).toContain("SPIN (Situation → Problem → Implication → Need-Payoff)");
 
       // Cross references in ui and wireframe references
-      const uiRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "references", "ui.md"),
-        "utf8",
-      );
+      const uiRef = fs.readFileSync(path.join(REPO_ROOT, "skills/design/muse-design", "references", "ui.md"), "utf8");
       expect(uiRef).toContain("templates/saas.md");
 
       const wireframeRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "references", "wireframe.md"),
+        path.join(REPO_ROOT, "skills/design/muse-design", "references", "wireframe.md"),
         "utf8",
       );
       expect(wireframeRef).toContain("templates/saas.md");
     });
 
     test("design: developer homepage template enforces 7-block architecture and anti-puffery standards", () => {
-      const templatePath = path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "templates", "developer.md");
+      const templatePath = path.join(REPO_ROOT, "skills/design/muse-design", "templates", "developer.md");
       expect(fs.existsSync(templatePath)).toBe(true);
 
       const tpl = fs.readFileSync(templatePath, "utf8");
@@ -1280,34 +1202,25 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(tpl).toContain("Professional Services & Consulting");
 
       // Cross references in ui, wireframe, and SKILL.md
-      const uiRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "references", "ui.md"),
-        "utf8",
-      );
+      const uiRef = fs.readFileSync(path.join(REPO_ROOT, "skills/design/muse-design", "references", "ui.md"), "utf8");
       expect(uiRef).toContain("templates/developer.md");
       expect(uiRef).toContain("Vertical Template Matching Gate");
       expect(uiRef).toContain("Template Mismatch Prohibition");
 
       const wireframeRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "references", "wireframe.md"),
+        path.join(REPO_ROOT, "skills/design/muse-design", "references", "wireframe.md"),
         "utf8",
       );
       expect(wireframeRef).toContain("templates/developer.md");
       expect(wireframeRef).toContain("Vertical Layout Gate");
 
-      const designSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "SKILL.md"),
-        "utf8",
-      );
+      const designSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/design/muse-design", "SKILL.md"), "utf8");
       expect(designSkill).toContain("templates/developer.md");
       expect(designSkill).toContain("Vertical Selector Matrix");
     });
 
     test("design: ux mode consolidates UX Architecture, Research, Persona Walkthroughs, Onboarding UX, and Interaction Patterns", () => {
-      const designSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "SKILL.md"),
-        "utf8",
-      );
+      const designSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/design/muse-design", "SKILL.md"), "utf8");
       expect(designSkill).toContain("| **ux** |");
       expect(designSkill).toContain("ux-architect");
       expect(designSkill).toContain("ux-researcher");
@@ -1315,10 +1228,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(designSkill).toContain("onboarding-ux");
       expect(designSkill).toContain("ux-patterns");
 
-      const uxRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "references", "ux.md"),
-        "utf8",
-      );
+      const uxRef = fs.readFileSync(path.join(REPO_ROOT, "skills/design/muse-design", "references", "ux.md"), "utf8");
       // Pillar 1: UX Architecture & Systems
       expect(uxRef).toContain("Pillar 1: UX Architecture & Systems Foundations (ArchitectUX)");
       expect(uxRef).toContain("The 3-Click / 3-Level Rule");
@@ -1348,10 +1258,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("design: story mode implements visual storytelling, narrative arcs, and video storyboards", () => {
-      const designSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "SKILL.md"),
-        "utf8",
-      );
+      const designSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/design/muse-design", "SKILL.md"), "utf8");
       expect(designSkill).toContain("| **story** |");
       expect(designSkill).toContain("visual storytelling");
       expect(designSkill).toContain("references/story.md");
@@ -1360,7 +1267,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       );
 
       const storyRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "references", "story.md"),
+        path.join(REPO_ROOT, "skills/design/muse-design", "references", "story.md"),
         "utf8",
       );
       expect(storyRef).toContain("## 1. Visual storytelling pillars and frameworks");
@@ -1372,7 +1279,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("devops: cloudflare covers try.cloudflare.com quick tunnels and homelab zero trust", () => {
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-devops", "scripts", "tunnel.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-devops", "scripts", "tunnel.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const script = fs.readFileSync(scriptPath, "utf8");
@@ -1381,7 +1288,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(script).toContain("pacman -S cloudflared");
 
       const cfRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-devops", "references", "cloudflare.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-devops", "references", "cloudflare.md"),
         "utf8",
       );
       expect(cfRef).toContain("try.cloudflare.com");
@@ -1395,7 +1302,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
     test("content: copy mode incorporates comprehensive copywriting formulas and auto-suggestion matrix", () => {
       const copyRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-content", "references", "copy.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-content", "references", "copy.md"),
         "utf8",
       );
 
@@ -1449,15 +1356,12 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(agentsMd).toContain("AI Engine Optimization (AEO");
 
       // content SKILL.md
-      const contentSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-content", "SKILL.md"),
-        "utf8",
-      );
+      const contentSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-content", "SKILL.md"), "utf8");
       expect(contentSkill).toContain("Universal Copywriting & SEO/AEO Mandate");
 
       // content blog mode
       const blogRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-content", "references", "blog.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-content", "references", "blog.md"),
         "utf8",
       );
       expect(blogRef).toContain("Select a proven copywriting formula from `copy.md`");
@@ -1466,7 +1370,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
       // content email mode
       const emailRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-content", "references", "email.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-content", "references", "email.md"),
         "utf8",
       );
       expect(emailRef).toContain("proven sequence formula from `copy.md`");
@@ -1475,7 +1379,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
       // smm content mode
       const smmRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-smm", "references", "content.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-smm", "references", "content.md"),
         "utf8",
       );
       expect(smmRef).toContain("Select a proven copywriting formula from `copy.md`");
@@ -1516,7 +1420,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
   });
 
   describe("8. Brand Lifecycle & Client Onboarding Engine (brand)", () => {
-    const brandDir = path.join(REPO_ROOT, "skills/agency-delivery/muse-brand");
+    const brandDir = path.join(REPO_ROOT, "skills/agency/muse-brand");
 
     test("brand SKILL.md registers all 10 modes in table and frontmatter", () => {
       const skillMd = fs.readFileSync(path.join(brandDir, "SKILL.md"), "utf8");
@@ -1579,7 +1483,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(pipeRef).toContain("Stage 2: Discovery & Qualification (BANT & MEDDIC)");
       expect(pipeRef).toContain("Stage 3: Solution Architecture & Proposal Blueprint");
       expect(pipeRef).toContain("Stage 4: Contract, SOW & Payment Kickoff");
-      expect(pipeRef).toContain("Stage 5: Handover to Agency Delivery Council");
+      expect(pipeRef).toContain("Stage 5: Handover to Agency Council");
       expect(pipeRef).toContain("Budget");
       expect(pipeRef).toContain("Authority");
       expect(pipeRef).toContain("Need");
@@ -1732,7 +1636,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
   });
 
   describe("9. Agency Operations Department (ops) & Obsidian PKM Workflows", () => {
-    const opsDir = path.join(REPO_ROOT, "skills/agency-delivery/muse-ops");
+    const opsDir = path.join(REPO_ROOT, "skills/agency/muse-ops");
 
     test("ops SKILL.md registers obsidian mode in frontmatter and modes table", () => {
       const skillPath = path.join(opsDir, "SKILL.md");
@@ -1803,7 +1707,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
   });
 
   describe("10. Executive Secretary Controller (secretary) & Universal Dispatcher", () => {
-    const secretaryDir = path.join(REPO_ROOT, "skills/context-orchestration/muse-secretary");
+    const secretaryDir = path.join(REPO_ROOT, "skills/context/muse-secretary");
 
     test("secretary SKILL.md registers dispatch mode in frontmatter, aliases, and modes table", () => {
       const skillPath = path.join(secretaryDir, "SKILL.md");
@@ -1843,7 +1747,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
     test("downstream skills (content, design, paidads) reference modular .agents/brand standards and accounts registry", () => {
       const copyRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-content", "references", "copy.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-content", "references", "copy.md"),
         "utf8",
       );
       expect(copyRef).toContain(".agents/brand/voice.md");
@@ -1851,14 +1755,14 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(copyRef).toContain(".agents/brand/personas.md");
 
       const brandingRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "references", "branding.md"),
+        path.join(REPO_ROOT, "skills/design/muse-design", "references", "branding.md"),
         "utf8",
       );
       expect(brandingRef).toContain(".agents/brand/visual-identity.md");
       expect(brandingRef).toContain(".agents/brand/tokens/");
 
       const paidadsRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-paidads", "references", "audit.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-paidads", "references", "audit.md"),
         "utf8",
       );
       expect(paidadsRef).toContain(".agents/context/accounts.md");
@@ -1868,7 +1772,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     test("updateagents product template contains Sub-App Topology & Domain Map", () => {
       const templatePath = path.join(
         REPO_ROOT,
-        "skills/core-engine/muse-updateagents",
+        "skills/core/muse-updateagents",
         "templates",
         ".agents",
         "context",
@@ -1883,7 +1787,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
   });
 
   describe("11. Customer Relationship & Event-Driven Marketing Flows (crm)", () => {
-    const crmDir = path.join(REPO_ROOT, "skills/agency-delivery/muse-crm");
+    const crmDir = path.join(REPO_ROOT, "skills/agency/muse-crm");
     const skillPath = path.join(crmDir, "SKILL.md");
 
     test("crm SKILL.md registers all 7 modes in table and frontmatter", () => {
@@ -1892,7 +1796,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
 
       expect(content).toContain('argument-hint: "[onboard|abandon|nurture|winback|deliverability|sms|contacts|audit]"');
       expect(content).toContain("priority: 47");
-      expect(content).toContain("category: agency-delivery");
+      expect(content).toContain("category: agency");
 
       const expectedModes = ["onboard", "abandon", "nurture", "winback", "deliverability", "sms", "contacts"];
       for (const mode of expectedModes) {
@@ -1955,7 +1859,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("client-comms intake mode processes client briefs and auto-scaffolds context vault", () => {
-      const intakePath = path.join(REPO_ROOT, "skills/agency-delivery/muse-client-comms/references/intake.md");
+      const intakePath = path.join(REPO_ROOT, "skills/agency/muse-client-comms/references/intake.md");
       expect(fs.existsSync(intakePath)).toBe(true);
       const intakeContent = fs.readFileSync(intakePath, "utf8");
       expect(intakeContent).toContain("Zero-Jargon Intake Normalization (INT-001)");
@@ -1963,7 +1867,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(intakeContent).toContain("Vault Auto-Scaffold Contract (INT-003)");
       expect(intakeContent).toContain("48-Hour Stop-The-Clock Protocol (INT-004)");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-client-comms/scripts/client-comms.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-client-comms/scripts/client-comms.ts");
       const res = spawnSync(
         "bun",
         [
@@ -2015,7 +1919,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("automation:alerts mode defines 4-tier matrix and alert-router CLI formats multi-channel payloads", () => {
-      const alertsRefPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-automation/references/alerts.md");
+      const alertsRefPath = path.join(REPO_ROOT, "skills/agency/muse-automation/references/alerts.md");
       expect(fs.existsSync(alertsRefPath)).toBe(true);
       const content = fs.readFileSync(alertsRefPath, "utf8");
       expect(content).toContain("Zero-Spam Sliding-Window Deduplication (ALT-001)");
@@ -2023,7 +1927,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(content).toContain("Native Multi-Platform Payload Formatting (ALT-003)");
       expect(content).toContain("Failure-Safe Circuit Breaker & Dead-Letter Fallback (ALT-004)");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-automation/scripts/alert-router.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-automation/scripts/alert-router.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       // 1. Test dispatch dry-run
@@ -2098,7 +2002,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("devops:preview mode defines living deliverable protocol and enforces 48h TTL and token gating", () => {
-      const previewRefPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-devops/references/preview.md");
+      const previewRefPath = path.join(REPO_ROOT, "skills/agency/muse-devops/references/preview.md");
       expect(fs.existsSync(previewRefPath)).toBe(true);
       const content = fs.readFileSync(previewRefPath, "utf8");
       expect(content).toContain("Zero Cloud Overhead & Local Edge Execution (PRV-001)");
@@ -2106,7 +2010,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(content).toContain("Deterministic 48-Hour TTL Expiration (PRV-003)");
       expect(content).toContain("Non-Destructive Review Overlay & Viewport Switcher (PRV-004)");
 
-      const devopsSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency-delivery/muse-devops/SKILL.md"), "utf8");
+      const devopsSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-devops/SKILL.md"), "utf8");
       expect(devopsSkill).toContain("| **preview** |");
       expect(devopsSkill).toContain("references/preview.md");
       expect(devopsSkill).toContain(
@@ -2115,7 +2019,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("brand:assets mode audits font licenses, sanitizes SVGs, and certifies OKLCH contrast", () => {
-      const assetsRefPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-brand/references/assets.md");
+      const assetsRefPath = path.join(REPO_ROOT, "skills/agency/muse-brand/references/assets.md");
       expect(fs.existsSync(assetsRefPath)).toBe(true);
       const content = fs.readFileSync(assetsRefPath, "utf8");
       expect(content).toContain("Brand Asset Isolation & Fencing (BAS-001)");
@@ -2123,7 +2027,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(content).toContain("Vector SVG Sanitization & ViewBox Integrity (BAS-003)");
       expect(content).toContain("Color Palette & OKLCH Contrast Certification (BAS-004)");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-brand/scripts/asset-auditor.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-brand/scripts/asset-auditor.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       // 1. Contrast check
@@ -2172,10 +2076,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("analytics:events mode audits PII scrubbing, schema validation, and SHA-256 idempotency", () => {
-      const analyticsSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-analytics", "SKILL.md"),
-        "utf8",
-      );
+      const analyticsSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-analytics", "SKILL.md"), "utf8");
       expect(analyticsSkill).toContain("| **events** |");
       expect(analyticsSkill).toContain("references/events.md");
       expect(analyticsSkill).toContain(
@@ -2183,7 +2084,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       );
 
       const eventsRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-analytics", "references", "events.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-analytics", "references", "events.md"),
         "utf8",
       );
       expect(eventsRef).toContain("EVT-001: Zero-PII Ingestion Gate");
@@ -2191,7 +2092,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(eventsRef).toContain("EVT-003: Dual-Rail Transport & Non-Blocking Edge Ingestion");
       expect(eventsRef).toContain("EVT-004: Deterministic Multi-Touch Attribution Binding");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-analytics/scripts/event-collector.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-analytics/scripts/event-collector.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "analytics-event-test-"));
@@ -2285,16 +2186,13 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("content:vsl mode implements Jasper 6-beat spine, two-column storyboard, and anti-slop pacing", () => {
-      const contentSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-content", "SKILL.md"),
-        "utf8",
-      );
+      const contentSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-content", "SKILL.md"), "utf8");
       expect(contentSkill).toContain("| **vsl** |");
       expect(contentSkill).toContain("references/vsl.md");
       expect(contentSkill).toContain("vsl");
 
       const vslRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-content", "references", "vsl.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-content", "references", "vsl.md"),
         "utf8",
       );
       expect(vslRef).toContain("VSL-001: The 3-Second Retention Law");
@@ -2302,7 +2200,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(vslRef).toContain("VSL-003: Two-Column Audio/Visual Storyboard Standard");
       expect(vslRef).toContain("VSL-004: Anti-Slop Conversion Copy Gate");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-content/scripts/vsl-generator.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-content/scripts/vsl-generator.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "content-vsl-test-"));
@@ -2382,16 +2280,13 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("content:ugc mode implements Jasper 4-hook matrix, 5-beat storyboard spine, retention pacing, and creator brief export", () => {
-      const contentSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-content", "SKILL.md"),
-        "utf8",
-      );
+      const contentSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-content", "SKILL.md"), "utf8");
       expect(contentSkill).toContain("| **ugc** |");
       expect(contentSkill).toContain("references/ugc.md");
       expect(contentSkill).toContain("fourteen modes");
 
       const ugcRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-content", "references", "ugc.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-content", "references", "ugc.md"),
         "utf8",
       );
       expect(ugcRef).toContain("UGC-001");
@@ -2401,7 +2296,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(ugcRef).toContain("4-Hook Matrix");
       expect(ugcRef).toContain("5-Beat Narrative Storyboard Spine");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-content/scripts/ugc-generator.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-content/scripts/ugc-generator.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "content-ugc-test-"));
@@ -2521,16 +2416,13 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("retain:renewal mode enforces 60-day calendar, 3.0x ROI threshold, and 3-tier expansion", () => {
-      const retainSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-retain", "SKILL.md"),
-        "utf8",
-      );
+      const retainSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-retain", "SKILL.md"), "utf8");
       expect(retainSkill).toContain("| **renewal** |");
       expect(retainSkill).toContain("references/renewal.md");
       expect(retainSkill).toContain("renewal");
 
       const renewalRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-retain", "references", "renewal.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-retain", "references", "renewal.md"),
         "utf8",
       );
       expect(renewalRef).toContain("RNW-001: 60-Day Proactive Timeline Gate");
@@ -2538,7 +2430,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(renewalRef).toContain("RNW-003: Three-Tier Expansion Proposal Architecture");
       expect(renewalRef).toContain("RNW-004: Scope Creep Retro & Margin Calibration");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-retain/scripts/renewal-engine.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-retain/scripts/renewal-engine.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "retain-renewal-test-"));
@@ -2633,16 +2525,13 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
     });
 
     test("retain:health mode enforces tri-vector health scoring, churn early warning radar, stop-the-clock intervention, and nrr modeling", () => {
-      const retainSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-retain", "SKILL.md"),
-        "utf8",
-      );
+      const retainSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-retain", "SKILL.md"), "utf8");
       expect(retainSkill).toContain("| **health** |");
       expect(retainSkill).toContain("references/health.md");
       expect(retainSkill).toContain("ten modes");
 
       const healthRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-retain", "references", "health.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-retain", "references", "health.md"),
         "utf8",
       );
       expect(healthRef).toContain("HLT-001");
@@ -2653,7 +2542,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(healthRef).toContain("Churn Early Warning Radar");
       expect(healthRef).toContain("Stop-the-Clock Intervention Plan");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-retain/scripts/client-health-telemetry.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-retain/scripts/client-health-telemetry.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "retain-health-test-"));
@@ -2664,7 +2553,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
           evaluateAccountHealth,
           calculateNrr,
           generatePortfolioScorecard,
-        } = require("../skills/agency-delivery/muse-retain/scripts/client-health-telemetry");
+        } = require("../skills/agency/muse-retain/scripts/client-health-telemetry");
 
         const greenScore = calculateHealthScore(90, 85, 95);
         expect(greenScore.compositeScore).toBe(90);
@@ -2787,10 +2676,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       }
     });
     test("qa-launch:e2e mode enforces semantic accessible locators, critical smoke matrix, and error guards", () => {
-      const qaSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch", "SKILL.md"),
-        "utf8",
-      );
+      const qaSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-qa-launch", "SKILL.md"), "utf8");
       expect(qaSkill).toContain("| **e2e** |");
       expect(qaSkill).toContain("references/e2e.md");
       expect(qaSkill).toContain(
@@ -2798,7 +2684,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       );
 
       const e2eRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch", "references", "e2e.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-qa-launch", "references", "e2e.md"),
         "utf8",
       );
       expect(e2eRef).toContain("E2E-001: Semantic & Accessible Locators First");
@@ -2808,7 +2694,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(e2eRef).toContain("getByRole");
       expect(e2eRef).toContain("trace: 'on-first-retry'");
 
-      const runnerPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch/scripts/e2e-runner.ts");
+      const runnerPath = path.join(REPO_ROOT, "skills/agency/muse-qa-launch/scripts/e2e-runner.ts");
       expect(fs.existsSync(runnerPath)).toBe(true);
 
       const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "qa-launch-e2e-test-"));
@@ -2881,16 +2767,13 @@ test('bad test', async ({ page }) => {
     });
 
     test("Sol: webdev offline mode implements two-tier caching, offline mutation queue, and manifest compliance", () => {
-      const webdevSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev", "SKILL.md"),
-        "utf8",
-      );
+      const webdevSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-webdev", "SKILL.md"), "utf8");
       expect(webdevSkill).toContain("| **offline** |");
       expect(webdevSkill).toContain("references/offline.md");
       expect(webdevSkill).toContain("offline");
 
       const offlineRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev", "references", "offline.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-webdev", "references", "offline.md"),
         "utf8",
       );
       expect(offlineRef).toContain("PWA-001: Two-Tier Caching Architecture");
@@ -2901,7 +2784,7 @@ test('bad test', async ({ page }) => {
       expect(offlineRef).toContain("NetworkFirst");
       expect(offlineRef).toContain("sync-mutations");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev/scripts/sw-generator.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-webdev/scripts/sw-generator.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "webdev-offline-test-"));
@@ -2957,16 +2840,13 @@ test('bad test', async ({ page }) => {
     });
 
     test("Crew: accounts pricing mode implements value triangulation, delivery models, and margin floor checks", () => {
-      const accountsSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-accounts", "SKILL.md"),
-        "utf8",
-      );
+      const accountsSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-accounts", "SKILL.md"), "utf8");
       expect(accountsSkill).toContain("| **pricing** |");
       expect(accountsSkill).toContain("references/pricing.md");
       expect(accountsSkill).toContain("pricing");
 
       const pricingRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-accounts", "references", "pricing.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-accounts", "references", "pricing.md"),
         "utf8",
       );
       expect(pricingRef).toContain("PRC-001: Value-Based Pricing Triangulation");
@@ -2977,7 +2857,7 @@ test('bad test', async ({ page }) => {
       expect(pricingRef).toContain("Weekly Sprint Retainer");
       expect(pricingRef).toContain("Performance / Rev-Share Hybrid");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-accounts/scripts/pricing-calculator.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-accounts/scripts/pricing-calculator.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "accounts-pricing-test-"));
@@ -3051,7 +2931,7 @@ test('bad test', async ({ page }) => {
 
     test("Jasper: smm calendar mode implements 30-day matrix, 18-token quotable gate, and repurposing cascade", () => {
       const calendarRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-smm", "references", "calendar.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-smm", "references", "calendar.md"),
         "utf8",
       );
       expect(calendarRef).toContain("CAL-001: Omnichannel 30-Day Matrix Architecture");
@@ -3059,7 +2939,7 @@ test('bad test', async ({ page }) => {
       expect(calendarRef).toContain("CAL-003: Pillar Asset Repurposing Multiplier");
       expect(calendarRef).toContain("CAL-004: Anti-Fatigue Cadence & 7-Day Slack Buffer");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-smm/scripts/calendar-matrix.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-smm/scripts/calendar-matrix.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "smm-calendar-test-"));
@@ -3103,7 +2983,7 @@ test('bad test', async ({ page }) => {
 
     test("Nexus: qa-launch vitals mode enforces sub-200ms INP, zero-CLS fences, sub-2.5s LCP, and font budgets", () => {
       const vitalsRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch", "references", "vitals.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-qa-launch", "references", "vitals.md"),
         "utf8",
       );
       expect(vitalsRef).toContain("VIT-001: Sub-200ms INP Gate & Long Task Elimination");
@@ -3111,7 +2991,7 @@ test('bad test', async ({ page }) => {
       expect(vitalsRef).toContain("VIT-003: Sub-2.5s LCP Boundary & Critical Resource Prioritization");
       expect(vitalsRef).toContain("VIT-004: Web Font FOUC/FOIT Elimination & Real User Monitoring (RUM) Budget");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch/scripts/vitals-guard.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-qa-launch/scripts/vitals-guard.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "qa-vitals-test-"));
@@ -3217,7 +3097,7 @@ window.alert('Blocking modal');`,
 
     test("Nexus & Sol: qa-launch evals mode enforces synthetic edge testing, dual-model consensus, repro packaging, and regression scorecards", () => {
       const evalsRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch", "references", "evals.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-qa-launch", "references", "evals.md"),
         "utf8",
       );
       expect(evalsRef).toContain("EVL-001: Synthetic Edge Test Generator");
@@ -3225,14 +3105,11 @@ window.alert('Blocking modal');`,
       expect(evalsRef).toContain("EVL-003: Minimal Failing Repro Pack Scaffolder");
       expect(evalsRef).toContain("EVL-004: Regression Scorecard & Production Gate");
 
-      const qaSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch", "SKILL.md"),
-        "utf8",
-      );
+      const qaSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-qa-launch", "SKILL.md"), "utf8");
       expect(qaSkill).toContain("| **evals** |");
       expect(qaSkill).toContain("references/evals.md");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch/scripts/eval-runner.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-qa-launch/scripts/eval-runner.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const {
@@ -3240,7 +3117,7 @@ window.alert('Blocking modal');`,
         evaluateDualModelConsensus,
         scaffoldReproPack,
         calculateRegressionScorecard,
-      } = require("../skills/agency-delivery/muse-qa-launch/scripts/eval-runner");
+      } = require("../skills/agency/muse-qa-launch/scripts/eval-runner");
 
       // 1. Synthetic Edge Test Battery (EVL-001)
       const spec = {
@@ -3352,20 +3229,17 @@ window.alert('Blocking modal');`,
     });
 
     test("Crew & Jasper: ops sku mode enforces turnkey productized packaging, 5.0x ROI value pricing, SOW generation, and milestone receipts", () => {
-      const skuRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-ops", "references", "sku.md"),
-        "utf8",
-      );
+      const skuRef = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-ops", "references", "sku.md"), "utf8");
       expect(skuRef).toContain("SKU-001: Turnkey Productized SKU Scaffolder");
       expect(skuRef).toContain("SKU-002: Value Triangulation Engine");
       expect(skuRef).toContain("SKU-003: SOW & Intake Brief Scaffolder");
       expect(skuRef).toContain("SKU-004: Milestone Verification Gate");
 
-      const opsSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency-delivery/muse-ops", "SKILL.md"), "utf8");
+      const opsSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-ops", "SKILL.md"), "utf8");
       expect(opsSkill).toContain("| **sku** |");
       expect(opsSkill).toContain("references/sku.md");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-ops/scripts/sku-packager.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-ops/scripts/sku-packager.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const {
@@ -3373,7 +3247,7 @@ window.alert('Blocking modal');`,
         calculateSkuPricing,
         generateSowAndIntakeBrief,
         generateMilestoneSignoffPacket,
-      } = require("../skills/agency-delivery/muse-ops/scripts/sku-packager");
+      } = require("../skills/agency/muse-ops/scripts/sku-packager");
 
       // 1. SKU Scaffolder (SKU-001)
       const sku = scaffoldProductizedSku({
@@ -3454,7 +3328,7 @@ window.alert('Blocking modal');`,
 
     test("Jasper & Sol: design canvas mode enforces live component preview, OKLCH contrast visualizer, Mermaid exporter, and sandbox CSP", () => {
       const canvasRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "references", "canvas.md"),
+        path.join(REPO_ROOT, "skills/design/muse-design", "references", "canvas.md"),
         "utf8",
       );
       expect(canvasRef).toContain("CNV-001: Live Component Preview Pipe");
@@ -3462,14 +3336,11 @@ window.alert('Blocking modal');`,
       expect(canvasRef).toContain("CNV-003: Interactive Mermaid Graph Exporter");
       expect(canvasRef).toContain("CNV-004: Token-Gated Visual Sandbox Isolation");
 
-      const designSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-design", "SKILL.md"),
-        "utf8",
-      );
+      const designSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/design/muse-design", "SKILL.md"), "utf8");
       expect(designSkill).toContain("| **canvas** |");
       expect(designSkill).toContain("references/canvas.md");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-design/scripts/canvas-relay.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/design/muse-design/scripts/canvas-relay.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const {
@@ -3477,7 +3348,7 @@ window.alert('Blocking modal');`,
         visualizeOklchPalette,
         validateAndExportMermaidGraph,
         auditSandboxSecurity,
-      } = require("../skills/agency-delivery/muse-design/scripts/canvas-relay");
+      } = require("../skills/design/muse-design/scripts/canvas-relay");
 
       // 1. Live Component Preview (CNV-001)
       const preview = generateComponentPreview({
@@ -3606,7 +3477,7 @@ window.alert('Blocking modal');`,
 
     test("Jasper: growth viral mode implements K-factor triangulation, cycle time compression, and incentive scaffolds", () => {
       const viralRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-growth", "references", "viral.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-growth", "references", "viral.md"),
         "utf8",
       );
       expect(viralRef).toContain("VIR-001: Mathematical $K$-Factor Triangulation & Loop Dynamics");
@@ -3614,7 +3485,7 @@ window.alert('Blocking modal');`,
       expect(viralRef).toContain("VIR-003: Double-Sided Asymmetric Incentive Architecture");
       expect(viralRef).toContain('VIR-004: Contextual "Aha!" Trigger Placement (Zero Cold Asks)');
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-growth/scripts/viral-engine.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-growth/scripts/viral-engine.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "growth-viral-test-"));
@@ -3742,16 +3613,13 @@ window.alert('Blocking modal');`,
     });
 
     test("Crew: paidads roas mode implements MER triangulation, haircut discounts, pacing gates, and CAPI tracking", () => {
-      const paidadsSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-paidads", "SKILL.md"),
-        "utf8",
-      );
+      const paidadsSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-paidads", "SKILL.md"), "utf8");
       expect(paidadsSkill).toContain("| **roas** |");
       expect(paidadsSkill).toContain("references/roas.md");
       expect(paidadsSkill).toContain("version: 2.0.0");
 
       const roasRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-paidads", "references", "roas.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-paidads", "references", "roas.md"),
         "utf8",
       );
       expect(roasRef).toContain("ROAS-001: Omnichannel Blended CAC & Marketing Efficiency Ratio (MER) Triangulation");
@@ -3761,7 +3629,7 @@ window.alert('Blocking modal');`,
       expect(roasRef).toContain("flowchart TD");
       expect(roasRef).toContain("EMQ");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-paidads/scripts/roas-calculator.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-paidads/scripts/roas-calculator.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "paidads-roas-test-"));
@@ -3920,16 +3788,13 @@ window.alert('Blocking modal');`,
     });
 
     test("Sol: mobile expo mode implements SDK 52 universal architecture, NativeWind v4, deep linking, and expo-scaffold CLI", () => {
-      const mobileSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-mobile", "SKILL.md"),
-        "utf8",
-      );
+      const mobileSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-mobile", "SKILL.md"), "utf8");
       expect(mobileSkill).toContain("| **expo** |");
       expect(mobileSkill).toContain("references/expo.md");
       expect(mobileSkill).toContain('argument-hint: "[ios|android|cross|pwa|aso|expo|audit]"');
 
       const expoRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-mobile", "references", "expo.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-mobile", "references", "expo.md"),
         "utf8",
       );
       expect(expoRef).toContain("EXP-001: Modern Expo Universal Architecture");
@@ -3942,7 +3807,7 @@ window.alert('Blocking modal');`,
       expect(expoRef).toContain("applinks:");
       expect(expoRef).toContain("flowchart TD");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-mobile/scripts/expo-scaffold.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-mobile/scripts/expo-scaffold.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "mobile-expo-test-"));
@@ -4038,13 +3903,13 @@ window.alert('Blocking modal');`,
     });
 
     test("Sol: telegram webhook mode implements production webhook receiver, timing-safe verification, and deduplication", async () => {
-      const tgSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency-delivery/muse-telegram", "SKILL.md"), "utf8");
+      const tgSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-telegram", "SKILL.md"), "utf8");
       expect(tgSkill).toContain("| **webhook** |");
       expect(tgSkill).toContain("references/webhook.md");
       expect(tgSkill).toContain('argument-hint: "[notify|approve|hook|route|setup|webhook|audit]"');
 
       const webhookRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-telegram", "references", "webhook.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-telegram", "references", "webhook.md"),
         "utf8",
       );
       expect(webhookRef).toContain("WBK-001 (Pure-Runtime Webhook Listener & Health Probe)");
@@ -4055,7 +3920,7 @@ window.alert('Blocking modal');`,
       expect(webhookRef).toContain("crypto.timingSafeEqual");
       expect(webhookRef).toContain("max_drift_seconds");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-telegram/scripts/webhook-receiver.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-telegram/scripts/webhook-receiver.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "tg-webhook-test-"));
@@ -4174,9 +4039,7 @@ window.alert('Blocking modal');`,
         expect(auditData.checks.urlIsHttps).toBe(true);
 
         // 6. Test In-Process Webhook Listener & Deduplication
-        const { createWebhookListener } = await import(
-          "../skills/agency-delivery/muse-telegram/scripts/webhook-receiver"
-        );
+        const { createWebhookListener } = await import("../skills/agency/muse-telegram/scripts/webhook-receiver");
         let receivedUpdateId = 0;
         const testPort = 19876;
         const testServer = createWebhookListener({
@@ -4261,7 +4124,7 @@ window.alert('Blocking modal');`,
 
     test("Sol & Nexus: coupling-router swarm mode implements DAG wave partitioning, Byzantine consensus, token budget, and fast-fail pruning", () => {
       const swarmRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/context-orchestration/muse-coupling-router", "references", "swarm.md"),
+        path.join(REPO_ROOT, "skills/context/muse-coupling-router", "references", "swarm.md"),
         "utf8",
       );
       expect(swarmRef).toContain("SWM-001: Topological DAG Wave Partitioning & Cycle Detection");
@@ -4270,23 +4133,20 @@ window.alert('Blocking modal');`,
       expect(swarmRef).toContain("SWM-004: Fast-Fail Dependent Pruning");
 
       const routerSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/context-orchestration/muse-coupling-router", "SKILL.md"),
+        path.join(REPO_ROOT, "skills/context/muse-coupling-router", "SKILL.md"),
         "utf8",
       );
       expect(routerSkill).toContain("| **`swarm`** |");
       expect(routerSkill).toContain("references/swarm.md");
 
-      const scriptPath = path.join(
-        REPO_ROOT,
-        "skills/context-orchestration/muse-coupling-router/scripts/swarm-dispatcher.ts",
-      );
+      const scriptPath = path.join(REPO_ROOT, "skills/context/muse-coupling-router/scripts/swarm-dispatcher.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const {
         partitionDagIntoWaves,
         evaluateByzantineConsensus,
         dispatchSwarmPlan,
-      } = require("../skills/context-orchestration/muse-coupling-router/scripts/swarm-dispatcher");
+      } = require("../skills/context/muse-coupling-router/scripts/swarm-dispatcher");
 
       // 1. DAG Wave Partitioning & Cycle Detection (SWM-001)
       const validDag = [
@@ -4367,7 +4227,7 @@ window.alert('Blocking modal');`,
 
     test("Sol & Muse: database graph mode implements SPO triples extraction, temporal supersession, sub-10ms traversal, and tenant fencing", () => {
       const graphRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-database", "references", "graph.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-database", "references", "graph.md"),
         "utf8",
       );
       expect(graphRef).toContain("GRP-001: SPO Triples Extraction");
@@ -4375,17 +4235,17 @@ window.alert('Blocking modal');`,
       expect(graphRef).toContain("GRP-003: Sub-10ms Graph Traversal");
       expect(graphRef).toContain("GRP-004: Context Vault Fencing");
 
-      const dbSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency-delivery/muse-database", "SKILL.md"), "utf8");
+      const dbSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-database", "SKILL.md"), "utf8");
       expect(dbSkill).toContain("| **graph** |");
       expect(dbSkill).toContain("references/graph.md");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-database/scripts/cognitive-graph.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-database/scripts/cognitive-graph.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const {
         CognitiveGraphEngine,
         extractTriplesFromText,
-      } = require("../skills/agency-delivery/muse-database/scripts/cognitive-graph");
+      } = require("../skills/agency/muse-database/scripts/cognitive-graph");
 
       // 1. SPO Triples Extraction (GRP-001)
       const doc = `
@@ -4457,7 +4317,7 @@ NextApp relies on RedisCache
 
     test("Jasper: brand story-engine mode implements founder archetypes, OKLCH resonance curves, tagline matrix, and voice constitution", () => {
       const storyRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-brand", "references", "story-engine.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-brand", "references", "story-engine.md"),
         "utf8",
       );
       expect(storyRef).toContain("STR-001");
@@ -4466,14 +4326,14 @@ NextApp relies on RedisCache
       expect(storyRef).toContain("STR-004");
       expect(storyRef).toContain("Jasper");
 
-      const brandSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency-delivery/muse-brand", "SKILL.md"), "utf8");
+      const brandSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-brand", "SKILL.md"), "utf8");
       expect(brandSkill).toContain("story-engine");
       expect(brandSkill).toContain("version: 2.0.0");
       expect(brandSkill).toContain(
         "[intake|research|pipeline|accounts-access|brief|ecommerce|offboard|assets|story-engine|audit|persona]",
       );
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-brand/scripts/story-engine.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-brand/scripts/story-engine.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       // Programmatic verification of StoryEngine
@@ -4548,7 +4408,7 @@ NextApp relies on RedisCache
 
     test("Nexus: qa-launch chaos mode implements latency degradation, upstream drops, DB throttling, and zero data loss audit", async () => {
       const chaosRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch", "references", "chaos.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-qa-launch", "references", "chaos.md"),
         "utf8",
       );
       expect(chaosRef).toContain("CHS-001");
@@ -4557,10 +4417,7 @@ NextApp relies on RedisCache
       expect(chaosRef).toContain("CHS-004");
       expect(chaosRef).toContain("Nexus");
 
-      const qaSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch", "SKILL.md"),
-        "utf8",
-      );
+      const qaSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-qa-launch", "SKILL.md"), "utf8");
       expect(qaSkill).toContain("chaos");
       const qaRegistry = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "skills.json"), "utf8")) as {
         skills: Array<{ name: string; version: string }>;
@@ -4570,7 +4427,7 @@ NextApp relies on RedisCache
       expect(qaSkill).toContain(`version: ${qaVersion}`);
       expect(qaSkill).toContain("[matrix|functional|performance|gate|regression|e2e|vitals|evals|chaos|audit]");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch/scripts/chaos-runner.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-qa-launch/scripts/chaos-runner.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const { ChaosRunner } = require(scriptPath);
@@ -4637,7 +4494,7 @@ NextApp relies on RedisCache
 
     test("Nexus & Sol: muse-security zero-trust mode implements SPIFFE attestation, capability jails, mTLS, and cryptographic audit chains", () => {
       const ztRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/quality-review/muse-security", "references", "zero-trust.md"),
+        path.join(REPO_ROOT, "skills/quality/muse-security", "references", "zero-trust.md"),
         "utf8",
       );
       expect(ztRef).toContain("ZTR-001");
@@ -4647,12 +4504,12 @@ NextApp relies on RedisCache
       expect(ztRef).toContain("Nexus");
       expect(ztRef).toContain("Sol");
 
-      const secSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/quality-review/muse-security", "SKILL.md"), "utf8");
+      const secSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/quality/muse-security", "SKILL.md"), "utf8");
       expect(secSkill).toContain("zero-trust");
       expect(secSkill).toContain("version: 1.1.0");
       expect(secSkill).toContain("[cve|remediate|cloud-waf|sast|runtime|boundary|mcp-guard|zero-trust|audit]");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/quality-review/muse-security/scripts/zero-trust.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/quality/muse-security/scripts/zero-trust.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const { ZeroTrustEngine } = require(scriptPath);
@@ -4725,7 +4582,7 @@ NextApp relies on RedisCache
 
     test("Nexus & Jasper: analytics attribution-graph mode implements Shapley attribution, identity stitching, haircut discounts, and budget advisor", () => {
       const atbRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-analytics", "references", "attribution-graph.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-analytics", "references", "attribution-graph.md"),
         "utf8",
       );
       expect(atbRef).toContain("ATB-001");
@@ -4735,15 +4592,12 @@ NextApp relies on RedisCache
       expect(atbRef).toContain("Nexus");
       expect(atbRef).toContain("Jasper");
 
-      const anSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-analytics", "SKILL.md"),
-        "utf8",
-      );
+      const anSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-analytics", "SKILL.md"), "utf8");
       expect(anSkill).toContain("attribution-graph");
       expect(anSkill).toContain("version: 2.0.0");
       expect(anSkill).toContain("[tracking|dashboards|attribution|reporting|cro|events|attribution-graph|audit]");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-analytics/scripts/attribution-graph.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-analytics/scripts/attribution-graph.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const { AttributionGraphEngine } = require(scriptPath);
@@ -4844,15 +4698,12 @@ NextApp relies on RedisCache
     });
 
     test("Jasper & Crew: content podcast mode implements dialectical tension, SSML prosody, 18-token quotables, and chapter scaffolding", () => {
-      const contentSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-content/SKILL.md"),
-        "utf8",
-      );
+      const contentSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-content/SKILL.md"), "utf8");
       expect(contentSkill).toContain("version: 2.1.0");
       expect(contentSkill).toContain("| **podcast** |");
 
       const podcastRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-content/references/podcast.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-content/references/podcast.md"),
         "utf8",
       );
       expect(podcastRef).toContain("POD-001");
@@ -4864,7 +4715,7 @@ NextApp relies on RedisCache
       expect(podcastRef).toContain("-1.0 dBTP");
       expect(podcastRef).toContain("80 Hz");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-content/scripts/podcast-showrunner.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-content/scripts/podcast-showrunner.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const { scaffoldPodcastShow, auditPodcastScript, validate18TokenQuote } = require(scriptPath);
@@ -4921,12 +4772,12 @@ NextApp relies on RedisCache
     });
 
     test("Jasper & Nexus: growth programmatic-cro mode implements Bayesian Thompson sampling, significance gate, zero-CLS fences, and revenue triangulation", () => {
-      const growthSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency-delivery/muse-growth/SKILL.md"), "utf8");
+      const growthSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-growth/SKILL.md"), "utf8");
       expect(growthSkill).toContain("version: 2.1.0");
       expect(growthSkill).toContain("| **programmatic-cro** |");
 
       const croRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-growth/references/programmatic-cro.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-growth/references/programmatic-cro.md"),
         "utf8",
       );
       expect(croRef).toContain("MAB-001");
@@ -4936,7 +4787,7 @@ NextApp relies on RedisCache
       expect(croRef).toContain("Thompson Sampling");
       expect(croRef).toContain("Zero-CLS");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-growth/scripts/bandit-cro.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-growth/scripts/bandit-cro.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const { BanditCroEngine } = require(scriptPath);
@@ -5031,15 +4882,12 @@ NextApp relies on RedisCache
     });
 
     test("Crew & Sol: accounts billing-engine mode implements idempotent telemetry ingestion, tiered pricing, circuit breakers, Stripe tax sync, and smart dunning", () => {
-      const accountsSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-accounts/SKILL.md"),
-        "utf8",
-      );
+      const accountsSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-accounts/SKILL.md"), "utf8");
       expect(accountsSkill).toContain("version: 2.0.0");
       expect(accountsSkill).toContain("| **billing-engine** |");
 
       const billingRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-accounts/references/billing-engine.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-accounts/references/billing-engine.md"),
         "utf8",
       );
       expect(billingRef).toContain("BIL-001");
@@ -5049,7 +4897,7 @@ NextApp relies on RedisCache
       expect(billingRef).toContain("Idempotent Event Ingestion");
       expect(billingRef).toContain("Circuit Breaker");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-accounts/scripts/metering-engine.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-accounts/scripts/metering-engine.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const { MeteringBillingEngine } = require(scriptPath);
@@ -5154,12 +5002,12 @@ NextApp relies on RedisCache
     });
 
     test("Sol: webdev realtime-bus mode implements distributed pub-sub backplane, monotonic sequence IDs, 45s heartbeat pruning, and sub-50ms fanout", () => {
-      const webdevSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev/SKILL.md"), "utf8");
+      const webdevSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-webdev/SKILL.md"), "utf8");
       expect(webdevSkill).toContain("version: 2.1.0");
       expect(webdevSkill).toContain("| **realtime-bus** |");
 
       const busRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev/references/realtime-bus.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-webdev/references/realtime-bus.md"),
         "utf8",
       );
       expect(busRef).toContain("BUS-001");
@@ -5169,7 +5017,7 @@ NextApp relies on RedisCache
       expect(busRef).toContain("Distributed Pub/Sub Backplane");
       expect(busRef).toContain("Monotonic Message Sequencer");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev/scripts/realtime-bus.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-webdev/scripts/realtime-bus.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const { RealtimeBusEngine } = require(scriptPath);
@@ -5232,12 +5080,12 @@ NextApp relies on RedisCache
     });
 
     test("Sol: devops edge-mesh mode implements geographic Anycast proximity routing, SWR edge caching, sub-500ms failover, and IaC scaffolding", () => {
-      const devopsSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency-delivery/muse-devops/SKILL.md"), "utf8");
+      const devopsSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-devops/SKILL.md"), "utf8");
       expect(devopsSkill).toContain("version: 2.0.0");
       expect(devopsSkill).toContain("| **edge-mesh** |");
 
       const meshRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-devops/references/edge-mesh.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-devops/references/edge-mesh.md"),
         "utf8",
       );
       expect(meshRef).toContain("MSH-001");
@@ -5247,7 +5095,7 @@ NextApp relies on RedisCache
       expect(meshRef).toContain("Anycast Edge Proximity Routing");
       expect(meshRef).toContain("Stale-While-Revalidate");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-devops/scripts/edge-mesh.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-devops/scripts/edge-mesh.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const { EdgeMeshEngine, calculateHaversineDistanceKm } = require(scriptPath);
@@ -5309,15 +5157,12 @@ NextApp relies on RedisCache
     });
 
     test("Crew & Jasper: client-comms executive-pulse mode implements layman impact translation, velocity & runway tracking, 48h risk radar, and HTML one-pager scaffolding", () => {
-      const commsSkill = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-client-comms/SKILL.md"),
-        "utf8",
-      );
+      const commsSkill = fs.readFileSync(path.join(REPO_ROOT, "skills/agency/muse-client-comms/SKILL.md"), "utf8");
       expect(commsSkill).toContain("version: 2.0.0");
       expect(commsSkill).toContain("| **executive-pulse** |");
 
       const pulseRef = fs.readFileSync(
-        path.join(REPO_ROOT, "skills/agency-delivery/muse-client-comms/references/executive-pulse.md"),
+        path.join(REPO_ROOT, "skills/agency/muse-client-comms/references/executive-pulse.md"),
         "utf8",
       );
       expect(pulseRef).toContain("PLS-001");
@@ -5327,7 +5172,7 @@ NextApp relies on RedisCache
       expect(pulseRef).toContain("Layman Impact Translation");
       expect(pulseRef).toContain("Blocker & Risk Radar");
 
-      const scriptPath = path.join(REPO_ROOT, "skills/agency-delivery/muse-client-comms/scripts/executive-pulse.ts");
+      const scriptPath = path.join(REPO_ROOT, "skills/agency/muse-client-comms/scripts/executive-pulse.ts");
       expect(fs.existsSync(scriptPath)).toBe(true);
 
       const { ExecutivePulseEngine, sanitizeJargon } = require(scriptPath);

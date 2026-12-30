@@ -47,7 +47,7 @@ User-facing work ends with the technical report, then an additive **Layman Repor
 ## Skill Conventions Checklist (enforced by bun test)
 
 - Valid frontmatter (`name`, trigger-rich `description`, `argument-hint`, `user-invocable`) + byte-parity across `SKILL.md`/`skills.json`/`llms.txt`
-- One `SKILL.md` per dir + `README.md` + `agents/openai.yaml`; agency-delivery heads carry a Modes table with one `references/<mode>.md` per mode
+- One `SKILL.md` per dir + `README.md` + `agents/openai.yaml`; agency heads carry a Modes table with one `references/<mode>.md` per mode
 - Modern-tool primacy (installed set only), tool-independent mechanisms with Default-stack lines, no secrets or personal values in shipped files
 
 [//]: # (muse-secretary-router:start)
