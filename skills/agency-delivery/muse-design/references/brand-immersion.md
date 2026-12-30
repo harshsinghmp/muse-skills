@@ -19,7 +19,7 @@
 - Existing brand tokens/source (`brand.md`, DTCG tokens, CSS variables), target surfaces (web app/site/non-web), current artifact files, approval gate, and available browser/device tooling; ask at most one blocking question.
 
 ## Deliverable
-Token-bound brand immersion code or audit report covering `::selection`, custom scrollbars, `:focus-visible` ring, adaptive light/dark SVG favicon and web manifest, plus measured contrast pairs, audit JSON receipts, and `PASS / FAIL / NOT RUN / N/A` check table.
+Token-bound brand immersion code or audit report covering `::selection`, optional brand-tinted scrollbars (native is `N/A`), `:focus-visible` ring, adaptive light/dark SVG favicon and web manifest, plus measured contrast pairs, audit JSON receipts, and `PASS / FAIL / NOT RUN / N/A` check table.
 
 ## Procedure
 1. Consume existing tokens; if none exist run read-only `scope` source extraction into a validated `design-contract.json` or mark values `ASSUMED`.
@@ -40,27 +40,25 @@ Never allow the default OS blue highlight to break a bespoke brand palette.
 }
 ```
 
-## 2. Brand Custom Scrollbars
-OS-native chunky gray scrollbars break minimalist and dark-mode experiences.
+## 2. Branded Scrollbars (optional brand expression)
+Scrollbars are platform chrome, but a subtle brand-tinted thumb is valid brand
+expression when usability stays as good as native. Native scrollbars are the
+default; absence of custom styling is `N/A`, never a failure.
 
-- Use standard modern CSS (`scrollbar-width` and `scrollbar-color`).
-- Keep tracks transparent or subtle to prevent visual noise.
-
+- Use standard CSS (`scrollbar-width`/`scrollbar-color`) or a
+  `::-webkit-scrollbar` fallback; keep a visible draggable thumb with a usable
+  hit area (about 10–12px, not 6px/`thin`) and adequate contrast.
+- Keep tracks transparent/subtle; never make the scrollbar invisible, tiny, or
+  the only cue that content scrolls.
 ```css
 * {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-border-subtle, oklch(0.7 0.02 240 / 0.5)) transparent;
+  scrollbar-width: auto;
+  scrollbar-color: var(--color-border-subtle, oklch(0.55 0.04 250)) transparent;
 }
-/* WebKit fallback */
-*::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-*::-webkit-scrollbar-track {
-  background: transparent;
-}
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
 *::-webkit-scrollbar-thumb {
-  background-color: var(--color-border-subtle, oklch(0.7 0.02 240 / 0.5));
+  background-color: var(--color-border-subtle, oklch(0.55 0.04 250));
   border-radius: 9999px;
 }
 ```
@@ -121,20 +119,21 @@ browser tab theme, and default host favicons look unmaintained.
 - Numeric score (0–100) with a maximum cap or critical-failure flag when a
   critical check fails or a required check could not run.
 
-Audit probes: selection styling contrast, scrollbar tokenization, focus ring
+Audit probes: selection styling contrast, optional brand scrollbar contrast/
+usable thumb when custom CSS is present (native = `N/A`), focus ring
 visibility/preservation, adaptive favicon presence and dark-mode appearance,
 manifest metadata presence, token consistency, and no horizontal overflow where
 a layout probe is available. Report measured vs `NOT RUN` distinctly.
 
 ## Mode-specific checks
 - [ ] `::selection` defined with measured AA contrast.
-- [ ] Thin scrollbars styled via `scrollbar-width` / `scrollbar-color`.
+- [ ] Scrollbars native (`N/A`) or brand-tinted via `scrollbar-width`/`scrollbar-color` with usable thumb/hit area and contrast; unusable custom CSS fails.
 - [ ] `:focus-visible` offset ring token configured without breaking keyboard use.
 - [ ] Adaptive dark/light SVG favicon present in `public/favicon.svg`.
 - [ ] `site.webmanifest` configured with brand `theme_color` and `background_color`.
 - [ ] Existing client tokens preserved; no invented values.
 - [ ] Audit JSON includes evidence and `NOT RUN` reasons; no silent pass; brand-assets score is brand-immersion only, never the strict website critic.
-- [ ] Layout checked at 1440/390/320/768/1280/1920 (full matrix where relevant); 200% zoom/320 reflow, 24×24 target minimum (~44–48 preferred), and unrun browser probes marked `NOT RUN`; non-web checks `N/A` with reason.
+- [ ] Layout checked at 1440/390/320/768/1280/1920 (full matrix where relevant; 4K/5K via emulated CSS viewports, physical/HDR `NOT RUN`); 200% zoom/320 reflow, 24×24 target minimum (~44–48 preferred), and unrun browser probes marked `NOT RUN`; non-web checks `N/A` with reason.
 
 ## Routing
 - Full brand identity, voice, or token system -> `branding`; extraction from live reference -> `scope`.
@@ -144,7 +143,7 @@ a layout probe is available. Report measured vs `NOT RUN` distinctly.
 ## Support refs
 Load only the linked sections:
 
-- `visual-foundations.md` §2 Colour, §3 Typography, §6 Elevation/effects
+- `visual-foundations.md` §2 Colour, §3 Typography, §6 Elevation/effects; `color-tokens.md` §1 OKLCH, §3 CSS properties, §4 Contrast, §5 Themes; `visual-qa.md` §1 Viewport matrix, §4 Probes, §5 Gate
 - `evidence-protocol.md` §1 Status vocabulary, §2 Baseline/receipts, §3
   Read-only boundaries; `web-standards-2027.md` §1 Applicability/N/A, §2 Viewports, §4 Fluid sizing, §7 Fixed-value flags, §8 Accessibility, §9 Performance, §10 QA/evidence; `design-critic-2027.md` §1 Independence, §5 Findings, §6 Labels
 - `scripts/source-extract.ts` for read-only source extraction into the canonical design contract; `scripts/design-contract.ts` for `validate`, `diff`, and `export`

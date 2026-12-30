@@ -3508,6 +3508,13 @@ window.alert('Blocking modal');`,
       expect(desktopPreview.viewportWidthPx).toBe(1440);
       expect(desktopPreview.renderedHtml).toContain("max-inline-size: 1440px");
 
+      const fiveKPreview = generateComponentPreview({
+        componentCode: "<main>Large composition</main>",
+        viewport: "5k",
+      });
+      expect(fiveKPreview.viewportWidthPx).toBe(5120);
+      expect(fiveKPreview.renderedHtml).toContain("max-inline-size: 5120px");
+
       const fluidPreview = generateComponentPreview({
         componentCode: "<main>Fluid</main>",
         viewport: "fluid",
@@ -3524,11 +3531,27 @@ window.alert('Blocking modal');`,
           { name: "surface", oklchValue: "oklch(0.98 0.01 260)", role: "surface" as const },
           { name: "text", oklchValue: "oklch(0.15 0.02 260)", role: "text" as const },
         ],
+        pairs: [{ foreground: "text", background: "surface", theme: "light" as const, level: "normal-text" as const }],
       };
       const report = visualizeOklchPalette(palette);
       expect(report.totalTokens).toBe(3);
+      expect(report.contrastPairs).toHaveLength(1);
+      expect(report.contrastPairs[0]?.status).toBe("PASS");
       expect(report.allCompliant).toBe(true);
       expect(report.cssCustomProperties).toContain("--color-primary: oklch(0.65 0.24 260);");
+
+      const noPairs = visualizeOklchPalette({ paletteName: "NoPairs", tokens: palette.tokens });
+      expect(noPairs.allCompliant).toBe(false);
+      expect(noPairs.summary).toContain("NOT RUN");
+      const failing = visualizeOklchPalette({
+        paletteName: "NeonFail",
+        tokens: palette.tokens,
+        pairs: [
+          { foreground: "primary", background: "surface", theme: "light" as const, level: "normal-text" as const },
+        ],
+      });
+      expect(failing.allCompliant).toBe(false);
+      expect(failing.contrastPairs[0]?.status).toBe("FAIL");
 
       // 3. Interactive Mermaid Exporter (CNV-003)
       const validMmd = `flowchart TD\n  A["Start"] --> B["Process (Step 1)"]\n  B --> C["Finish"]`;

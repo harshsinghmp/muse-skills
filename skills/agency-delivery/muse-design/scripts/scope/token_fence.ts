@@ -73,6 +73,11 @@ export function scanFileForBrackets(filePath: string): BracketViolation[] {
       const raw = pixelMatch[1];
       const prefix = raw.split("-[")[0];
       const px = parseInt(pixelMatch[2], 10);
+      // Hairlines and sub-2px optical details are legitimate fixed pixels.
+      if (px <= 2) {
+        pixelMatch = pixelRegex.exec(lineText);
+        continue;
+      }
       let cat: "dimension" | "radius" | "font-size" = "dimension";
       if (prefix.startsWith("rounded")) cat = "radius";
       else if (prefix.startsWith("text")) cat = "font-size";

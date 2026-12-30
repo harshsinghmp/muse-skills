@@ -7,7 +7,7 @@ applicable cell; mark `N/A` with a reason rather than leaving ambiguous blanks.
 
 - Component / screen:
 - Owner / source files:
-- Viewports: 1440×900 desktop reference, 390 mobile, 320 reflow, 768, 1280 compact-laptop, 1920 (full matrix 320/360/390/430/480/640/768/900/1024/1280/1440/1920/2560/3440 where relevant):
+- Viewports: 1440×900 desktop reference, 390 mobile, 320 reflow, 768, 1280 compact-laptop, 1920 (full matrix 320/360/390/430/480/640/768/900/1024/1280/1440/1920/2560/3440 where relevant; emulated 4K/5K 3840×2160 / 5120×2880 labelled emulated):
 - Input modes: pointer, touch, keyboard, assistive tech:
 
 ## 2. Matrix
@@ -51,6 +51,7 @@ applicable cell; mark `N/A` with a reason rather than leaving ambiguous blanks.
 | 320 reflow | browser screenshot / probe | | |
 | 768 / 1280 / 1920 | browser screenshot / probe | | |
 | Full matrix (320–3440) | browser sweep where relevant | | |
+| 4K/5K layout | emulated CSS viewports 3840×2160 / 5120×2880; label emulated vs physical | | |
 | 200% zoom / text resize | browser zoom probe | | |
 | Pointer targets | measured hit areas (≥24×24 px; ~44–48 preferred) | | |
 | Reduced motion | media-query / emulation check | | |

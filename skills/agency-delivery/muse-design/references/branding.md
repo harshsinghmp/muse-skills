@@ -103,6 +103,8 @@
 
 - Existing-site rebrand triage (audit → targeted upgrades, no rewrite) → `muse-refactor` (improve/polish modes).
 - Tokens must be extracted from a live reference first → `scope` (capture through the URL safety gate, then `scripts/source-extract.ts` with the canonical contract), then return here.
+- Brand messaging, launch/narrative copy, or voice frameworks → `muse-content` (`copy`, `launch`, etc.; frameworks as needed/suggested/asked) — co-design voice and identity.
+- Motion identity/choreography implementation → `muse-animate` (branding sets motion principles/tokens; animate builds/validates; no motion if it adds no meaning).
 
 ## Support refs
 

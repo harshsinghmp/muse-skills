@@ -43,6 +43,7 @@ only what applies; mark missing items `NOT RUN` or `N/A` with a reason.
 | 1280 compact-laptop | | | yes / no |
 | 1920 | | | yes / no |
 | other / full matrix (320–3440 where relevant) | | | |
+| 4K/5K (emulated layout; physical/HDR `NOT RUN` unless tested) | | | |
 
 Record the commands/tools, browser/device, test date, and any states that could
 not be captured (`NOT RUN` / `Not tested` / `Blocked` with reason). Attach the

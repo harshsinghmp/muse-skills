@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- **Design engineering companions, visual QA runner, and co-design routing** (`muse-design`): added five section-addressed shared references (`color-tokens`, `responsive-css`, `semantics-accessibility`, `motion-performance`, `visual-qa`) registered as non-routed support refs, extending the canonical `web-standards-2027` baseline with OKLCH token tiers, 320px–5K responsive architecture (1440 reference, not ceiling), modern CSS/platform guidance, semantic HTML/WCAG 2.2 AA, motion/performance, and 4K/5K emulation QA. Added `scripts/visual-qa-runner.ts` (Playwright/playwright-core captures, overflow checks, built-in PNG pixel diff with `.diff.png` hotspots + hash fallback, system Chrome/Chromium/Edge scan, automatic full Playwright Chromium download fallback with `--no-install-browser`, baseline approval via `--update-baseline`, and emulated 4K/5K profiles labelled vs physical `NOT RUN`). Corrected OKLCH contrast calculation in `canvas-relay.ts` (actual sRGB relative luminance/real pairs), added OKLCH + optional informational APCA Lc to `check_contrast.py` and OKLCH drift normalization to `verify_design.py`, made brand-tinted scrollbars optional expression (native = `N/A`, custom CSS must remain usable), and documented `muse-content` (copy frameworks as needed/suggested/asked) + `muse-animate` co-design routing. Bumped `muse-design` to 2.13.0; 18 routed modes preserved.
+
 ## [10.5.0] - 2026-12-28
 
 ### Added

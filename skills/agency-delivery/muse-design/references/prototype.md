@@ -48,7 +48,8 @@ Clickable mock of the tested path only (real copy, fake data; motion only if the
 
 - Locked direction → `muse-webdev` (prototype/spec/implement modes) rebuilds from the locked direction.
 - Tokens must be extracted from a live reference first → `muse-design` `scope` mode, then return here (never re-extract here).
-- Structure questions → `wireframe`/`ux`; visual polish of approved UI → `ui`; motion choreography → `muse-animate`.
+- Structure questions → `wireframe`/`ux`; visual polish of approved UI → `ui`.
+- Campaign copy/narrative → `muse-content` (`copy`/`launch`; frameworks as needed/suggested/asked); motion question tested here, production choreography built with `muse-animate`.
 
 ## Support refs
 
