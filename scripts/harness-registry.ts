@@ -10,8 +10,9 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const REPO_ROOT = path.resolve(import.meta.dir, "..");
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REGISTRY_PATH = path.join(REPO_ROOT, "harness.json");
 
 /** active: vendor reads our files today. legacy: retired upstream, kept for migration. skills-only: no command files, reads SKILL.md. */

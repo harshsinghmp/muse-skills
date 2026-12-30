@@ -63,7 +63,7 @@ import {
 } from "./instruction-migration";
 
 // Template source of truth located in updateagents/templates/
-const SCRIPT_DIR = resolve(import.meta.dir, "..");
+const SCRIPT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const TEMPLATES_DIR = join(SCRIPT_DIR, "templates");
 
 /** Lean DOX router line limit (single source of truth: SKILL.md & fourteen-asset-matrix.md). */
@@ -149,7 +149,7 @@ export function ensureImportedInstructionsRouter(content: string): { updatedCont
 // CLI Flags
 const { values, positionals } = parseArgs({
   // An imported module must not parse the importer's argv or trigger CLI modes.
-  args: IS_ENTRY_POINT ? Bun.argv.slice(2) : [],
+  args: IS_ENTRY_POINT ? process.argv.slice(2) : [],
   options: {
     audit: { type: "boolean", default: false },
     scaffold: { type: "boolean", short: "s", default: false },
