@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-30T12:17:25.057Z",
-  "head": "23191561281a9da812b188829f0688eb06d9085c",
+  "updatedAt": "2026-12-30T12:29:06.245Z",
+  "head": "8dbd5940616044425f835f7217032166aa5e6ef8",
   "watermark": {
     "point": 483,
     "commit": "23191561281a9da812b188829f0688eb06d9085c",
     "date": "2026-12-30T12:17:24.991Z",
-    "releaseTag": "v10.5.0"
+    "releaseTag": "v10.6.0"
   },
   "agentWatermark": {
     "point": 483,
@@ -21819,8 +21819,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.6.0",
       "createdAt": "2026-12-28T22:38:05.071Z"
     },
     {
@@ -21854,8 +21854,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.6.0",
       "createdAt": "2026-12-28T22:38:05.071Z"
     },
     {
@@ -21889,8 +21889,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.6.0",
       "createdAt": "2026-12-30T12:16:00.917Z"
     },
     {
@@ -21924,8 +21924,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.6.0",
       "createdAt": "2026-12-30T12:16:00.917Z"
     },
     {
@@ -21959,8 +21959,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.6.0",
       "createdAt": "2026-12-30T12:16:00.917Z"
     },
     {
@@ -21994,8 +21994,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.6.0",
       "createdAt": "2026-12-30T12:16:00.917Z"
     },
     {
@@ -22064,11 +22064,12 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"modern design\" found in .agents/context/current.md"
+          "evidence": "phrase \"visual QA runner\" found in .agents/context/current.md",
+          "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.6.0",
       "createdAt": "2026-12-30T12:16:00.918Z"
     },
     {
@@ -22104,12 +22105,87 @@
           "required": true,
           "status": "documented",
           "docs": [".agents/context/current.md"],
-          "evidence": "phrase \"dimension mismatch\" found in .agents/context/current.md"
+          "evidence": "phrase \"dimension mismatch\" found in .agents/context/current.md",
+          "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v10.6.0",
       "createdAt": "2026-12-30T12:16:00.918Z"
+    },
+    {
+      "id": "DP-0484",
+      "point": 484,
+      "commit": "8dbd5940616044425f835f7217032166aa5e6ef8",
+      "shortCommit": "8dbd594",
+      "date": "2026-12-30",
+      "type": "feat",
+      "scope": "muse-design",
+      "summary": "modernize design engineering skill and visual QA runner (#734)",
+      "breaking": false,
+      "files": [
+        ".docs-ledger.json",
+        "CHANGELOG.md",
+        "bun.lock",
+        "package.json",
+        "scripts/support-references.ts",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/brand-immersion.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/canvas.md",
+        "skills/agency-delivery/muse-design/references/color-tokens.md",
+        "skills/agency-delivery/muse-design/references/dashboard.md",
+        "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+        "skills/agency-delivery/muse-design/references/motion-performance.md",
+        "skills/agency-delivery/muse-design/references/prototype.md",
+        "skills/agency-delivery/muse-design/references/responsive-css.md",
+        "skills/agency-delivery/muse-design/references/semantics-accessibility.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/ux.md",
+        "skills/agency-delivery/muse-design/references/visual-qa.md",
+        "skills/agency-delivery/muse-design/references/web-standards-2027.md",
+        "skills/agency-delivery/muse-design/references/wireframe.md",
+        "skills/agency-delivery/muse-design/scripts/brand-assets.ts",
+        "skills/agency-delivery/muse-design/scripts/canvas-relay.ts",
+        "skills/agency-delivery/muse-design/scripts/scope/check_contrast.py",
+        "skills/agency-delivery/muse-design/scripts/scope/token_fence.ts",
+        "skills/agency-delivery/muse-design/scripts/scope/verify_design.py",
+        "skills/agency-delivery/muse-design/scripts/visual-qa-runner.ts",
+        "skills/agency-delivery/muse-design/templates/design-tokens-starter.json",
+        "skills/agency-delivery/muse-design/templates/handoff-packet.md",
+        "skills/agency-delivery/muse-design/templates/responsive-qa-checklist.md",
+        "skills/agency-delivery/muse-design/templates/state-matrix.md",
+        "skills/core-engine/muse-updateagents/scripts/doctor.ts",
+        "tests/design-upgrade.test.ts",
+        "tests/simulation-workflows.test.ts",
+        "tests/skill-consistency.test.ts",
+        "tests/visual-qa-runner.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["RELEASE_NOTES.md"],
+          "evidence": "phrase \"modernize design\" found in RELEASE_NOTES.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["RELEASE_NOTES.md"],
+          "evidence": "phrase \"modernize design\" found in RELEASE_NOTES.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"engineering skill\" found in .agents/context/current.md"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v10.6.0",
+      "createdAt": "2026-12-30T12:28:25.370Z"
     }
   ]
 }
