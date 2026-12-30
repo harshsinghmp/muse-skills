@@ -1,3 +1,114 @@
+# 🏛️ Muse Skills v11.0.1 — Installer Node Fallback Repair
+
+> **Patch release: fixes the v11.0.0 remote installer crash under the Node/tsx fallback, makes setup and doctor runtime-neutral, and discovers Bun outside PATH when it is installed in common locations.** 1,302 automated tests across 103 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## ✨ Highlights
+
+### 🛠️ Node fallback fixed
+- **Root cause:** the v11.0.0 setup engine read Bun-only `import.meta.dir` / `__dirname` while running under Node + pinned `tsx`, throwing `TypeError: The "paths[0]" argument must be of type string. Received undefined`.
+- **Fix:** replaced Bun-only module and global APIs in the installer fallback chain (`harness-registry.ts`, `export-commands.ts`, `doctor.ts`, `updateagents.ts`, `github-scaffold.ts`, `new-project.ts`) with Node-safe `fileURLToPath(import.meta.url)`, `process.argv`, and `node:child_process` `spawnSync`; entry-point detection now works under both Bun and Node/tsx.
+- **Bun discovery:** `install.sh` now checks `~/.local/bin/bun`, `~/.bun/bin/bun`, `/usr/local/bin/bun`, and `/opt/homebrew/bin/bun` before falling back to Node + `tsx@4.19.2`.
+
+### ✅ Regression coverage
+- Added `tests/installer-node-fallback.test.ts` guarding against Bun-only APIs in fallback modules and ensuring common Bun path discovery before Node fallback.
+- Verified the complete global installer flow with PATH stripped of Bun using only Node + pinned `tsx`: 46 skills installed, commands exported, portable doctor green.
+
+---
+
+## 🛠️ What Changed in v11.0.1
+
+### 🐛 Fixed
+- **Installer Node/tsx crash:** `scripts/harness-registry.ts` no longer uses `import.meta.dir`; `scripts/export-commands.ts` no longer uses `__dirname`.
+- **Portable doctor under Node:** `skills/core/muse-updateagents/scripts/doctor.ts` now uses Node-compatible `process.argv` and `spawnSync`, with runtime-neutral entry-point detection and exporter repair fallback via pinned `tsx`.
+- **Supporting setup scripts:** `updateagents.ts`, `github-scaffold.ts`, and `new-project.ts` now resolve their template/script directories with `fileURLToPath(import.meta.url)` and read arguments from `process.argv`.
+- **Installer runtime detection:** `scripts/install.sh` discovers Bun outside PATH before selecting Node fallback; `run_ts` invokes the resolved Bun binary.
+- **Documentation and tests:** CHANGELOG Fixed entry, release notes, and `tests/installer-node-fallback.test.ts`.
+
+---
+
+## 📊 Verification
+
+| Metric | v11.0.0 | v11.0.1 |
+|:---|:---|:---|
+| Automated Tests | 1,300 | **1,302** |
+| Test Files | 102 | **103** |
+| Slash Commands per Harness | 471 | **471** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v11.0.0...v11.0.1
+
+# 🏛️ Muse Skills v11.0.0 — Semantic Category Paths and Shorter Skill Names
+
+> **Major release: shorter, clearer category directories and labels across the repository, `muse-design` moved into the Design category, every skill heading normalized to its registered `muse-*` name, dated reference filenames cleaned up, and obsolete historical snapshots removed.** 1,300 automated tests across 102 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## ✨ Highlights
+
+### 📁 Short, semantic category paths
+| Old category | New category |
+|:---|:---|
+| `agency-delivery` | `agency` |
+| `core-engine` | `core` |
+| `context-orchestration` | `context` |
+| `quality-review` | `quality` |
+| `design-interface` | `design` |
+| `reflection-maintenance` | `reflection` |
+
+- Every path reference across `skills.json`, `llms.txt`, scripts, hooks, workflows, tests, fixtures, docs, generated dispatch/routing surfaces, and the README catalog now uses the shortened paths.
+- `muse-design` moved from the Agency category into `skills/design/muse-design`, beside `muse-animate` and `muse-refactor`.
+
+### 🏷️ Consistent `muse-*` names
+- All 46 `SKILL.md` H1 headings and skill README headings now use the registered `muse-*` name instead of bare display aliases (for example `# 🎨 muse-design — Evidence-Guided Design Department`).
+- Dated support references were renamed to semantic names: `web-standards-2027.md` → `web-standards.md` and `design-critic-2027.md` → `design-critic.md`, with links and support registries updated.
+
+### 🧹 Cleanup
+- Removed obsolete frozen snapshots `docs/README-v5.0.0.md` and `docs/CHANGELOG.md`; root `README.md` and `CHANGELOG.md` remain canonical.
+- Historical-snapshot link-lint exclusion guidance is now generic and no longer names removed files.
+
+---
+
+## 🛠️ What Changed in v11.0.0
+
+### 💥 Breaking Changes
+- **Category IDs, paths, and labels shortened** across the repository: `agency-delivery`→`agency`, `core-engine`→`core`, `context-orchestration`→`context`, `quality-review`→`quality`, `design-interface`→`design`, and `reflection-maintenance`→`reflection`; `muse-design` now lives under `skills/design/muse-design`.
+- External consumers that link directly to `skills/<old-category>/...` paths must switch to the shortened paths. Global installs and `muse-*` skill names/slash commands remain unchanged.
+
+### ✨ Changed
+- **Skill display names normalized:** all 46 skill H1/README headings use their registered `muse-*` names.
+- **Support references renamed:** `web-standards-2027.md` → `web-standards.md`; `design-critic-2027.md` → `design-critic.md`; support-reference registry, tests, and generated surfaces updated.
+- **Generated surfaces refreshed:** `skills.json`, `llms.txt`, dispatch/routing signals and defaults, README catalog/category tables, and the docs ledger were regenerated for the new layout.
+- **Historical snapshots removed:** `docs/README-v5.0.0.md` and `docs/CHANGELOG.md` deleted along with dead archive references; `muse-updatedocs` keeps a generic historical-snapshot link-lint exclusion.
+
+---
+
+## 📊 Verification
+
+| Metric | v10.6.0 | v11.0.0 |
+|:---|:---|:---|
+| Automated Tests | 1,300 | **1,300** |
+| Test Files | 102 | **102** |
+| Slash Commands per Harness | 471 | **471** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.6.0...v11.0.0
+
 # 🏛️ Muse Skills v10.6.0 — Modern Design Companions, Visual QA Runner, and Co-Design Routing
 
 > **Minor release: extends `muse-design` with OKLCH token architecture, modern CSS and accessibility companions, 4K/5K emulation, a Playwright-based visual QA runner with pixel diffs and baseline approval, corrected contrast tooling, and explicit `muse-content` / `muse-animate` co-design routing.** 1,300 automated tests across 102 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.

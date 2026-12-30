@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# install.sh — Interactive & Remote Installer for Muse Skills (v10.6.0)
+# install.sh — Interactive & Remote Installer for Muse Skills (v11.0.1)
 # Usage (pinned tag, not a mutable branch):
-#   curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v10.6.0/scripts/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v11.0.1/scripts/install.sh | bash
 #
 # Supply-chain overrides:
 #   MUSE_SKILLS_REF=<tag>     install from this git tag (default: the latest release)
@@ -47,7 +47,7 @@ physical_path() {
 # the releases API is unreachable, and is the version this installer was cut
 # from. Whichever tag is chosen is still verified against that release's
 # checksums asset, so "latest" never means "unverified".
-PINNED_REF="v10.6.0"
+PINNED_REF="v11.0.1"
 LATEST_REF=""
 if [ -z "${MUSE_SKILLS_REF:-}" ]; then
   LATEST_REF="$(curl -fsSL --max-time 10 \
@@ -68,13 +68,28 @@ YELLOW="\033[33m"
 CYAN="\033[36m"
 RESET="\033[0m"
 
-echo -e "${BOLD}${BLUE}🏛️  Muse Skills Universal Installer (v10.6.0)${RESET}"
+echo -e "${BOLD}${BLUE}🏛️  Muse Skills Universal Installer (v11.0.1)${RESET}"
 echo -e "Curated suite of 46 universal AI agent skills. Apache-2.0 License."
 echo "================================================================"
 
 # ─── 1. Verify Runtime (Bun preferred, Node fallback) ────────────────────────
 RUNTIME=""
-if command -v bun >/dev/null 2>&1; then
+BUN_BIN=""
+find_bun() {
+  if command -v bun >/dev/null 2>&1; then
+    command -v bun
+    return 0
+  fi
+  local candidate
+  for candidate in "${HOME}/.local/bin/bun" "${HOME}/.bun/bin/bun" "/usr/local/bin/bun" "/opt/homebrew/bin/bun"; do
+    if [ -x "${candidate}" ]; then
+      printf '%s\n' "${candidate}"
+      return 0
+    fi
+  done
+  return 1
+}
+if BUN_BIN="$(find_bun)"; then
   RUNTIME="bun"
 elif command -v node >/dev/null 2>&1; then
   RUNTIME="node"
@@ -213,7 +228,7 @@ fi
 # Pinned TypeScript runner for the Node fallback (never a floating npx package).
 run_ts() {
   if [ "${RUNTIME}" = "bun" ]; then
-    bun "$@"
+    "${BUN_BIN}" "$@"
   else
     npx --yes tsx@4.19.2 "$@"
   fi

@@ -4,10 +4,25 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [11.0.1] - 2026-12-30
+
+### Fixed
+
+- **Node fallback in remote installer and portable doctor** (`scripts/install.sh`, `scripts/harness-registry.ts`, `scripts/export-commands.ts`, `skills/core/muse-updateagents/scripts/{doctor,updateagents,github-scaffold}.ts`, `skills/core/muse-new-project/scripts/new-project.ts`): the v11.0.0 installer's Node/tsx path crashed with `TypeError: The "paths[0]" argument must be of type string` because setup scripts used Bun-only `import.meta.dir`/`__dirname`; removed all Bun-only path/global APIs from the installer fallback chain (`import.meta.dir`, `__dirname`, `Bun.spawnSync`, `Bun.argv`), made entry-point detection runtime-neutral, and made `install.sh` discover Bun at common install paths (`~/.local/bin/bun`, `~/.bun/bin/bun`, `/usr/local/bin/bun`, `/opt/homebrew/bin/bun`) before falling back to pinned `tsx`. Added regression contract tests in `tests/installer-node-fallback.test.ts`.
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v11.0.0...v11.0.1
+
+## [11.0.0] - 2026-12-30
+
+### Breaking Changes
+
+- **Semantic repository naming and category paths** (`skills/`, `skills.json`, `scripts/`, `tests/`, docs): shortened category IDs and labels (`agency-delivery`→`agency`, `core-engine`→`core`, `context-orchestration`→`context`, `quality-review`→`quality`, `design-interface`→`design`, `reflection-maintenance`→`reflection`), moved `muse-design` into the `design` category (`skills/design/muse-design`), normalized skill display headings/READMEs to their registered `muse-*` names, and renamed dated support references (`web-standards-2027.md`→`web-standards.md`, `design-critic-2027.md`→`design-critic.md`) with every repository path and generated surface updated. External consumers linking directly to old category paths must adopt the shortened paths.
+
 ### Changed
 
-- **Semantic repository naming and category paths** (`skills/`, `skills.json`, `scripts/`, `tests/`, docs): shortened category IDs and labels (`agency-delivery`→`agency`, `core-engine`→`core`, `context-orchestration`→`context`, `quality-review`→`quality`, `design-interface`→`design`, `reflection-maintenance`→`reflection`), moved `muse-design` into the `design` category, normalized skill display headings/READMEs to their registered `muse-*` names, and renamed dated support references (`web-standards-2027.md`→`web-standards.md`, `design-critic-2027.md`→`design-critic.md`) with every repository path and generated surface updated.
 - **Obsolete historical snapshots removed** (`docs/README-v5.0.0.md`, `docs/CHANGELOG.md`, `README.md`, `tests/skill-reference-integrity.test.ts`, `skills/core/muse-updatedocs/`): removed the frozen v5 README archive and historical changelog mirror now superseded by canonical root `README.md` and `CHANGELOG.md`, and dropped dead archive references while keeping the historical-snapshot link-lint exclusion rule generic.
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.6.0...v11.0.0
 
 ## [10.6.0] - 2026-12-30
 

@@ -14,9 +14,11 @@
  * in `.muse/harness.json`, and the Claude/Amp skill mirror.
  */
 
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 interface HarnessCommands {
   format: string;
@@ -155,12 +157,13 @@ export function runPortableDoctor(
   const exporter = path.join(workspace, "scripts", "export-commands.ts");
   const canReexport = fs.existsSync(exporter);
   if (options.fix && canReexport) {
-    const result = Bun.spawnSync(["bun", exporter, "--skills-dest", skillsRoot, "--scope", scope], {
-      cwd: workspace,
-      stdout: "pipe",
-      stderr: "pipe",
-    });
-    repairedSurfaces = result.success;
+    const isBun = typeof (globalThis as { Bun?: unknown }).Bun !== "undefined";
+    const runner = isBun ? process.execPath : process.platform === "win32" ? "npx.cmd" : "npx";
+    const runnerArgs = isBun
+      ? [exporter, "--skills-dest", skillsRoot, "--scope", scope]
+      : ["--yes", "tsx@4.19.2", exporter, "--skills-dest", skillsRoot, "--scope", scope];
+    const result = spawnSync(runner, runnerArgs, { cwd: workspace, encoding: "utf8" });
+    repairedSurfaces = result.status === 0;
   }
 
   // A skill directory is one that contains SKILL.md.
@@ -343,10 +346,10 @@ export function runPortableDoctor(
     // An installed device has no scripts/ tree, so the message stays the fix there.
     const installer = path.join(workspace, "scripts", "hooks", "install-hooks.sh");
     if (!guarded && options.fix && fs.existsSync(installer)) {
-      const result = Bun.spawnSync(["bash", installer], { cwd: workspace, stdout: "pipe", stderr: "pipe" });
+      const result = spawnSync("bash", [installer], { cwd: workspace, encoding: "utf8" });
       const after = fs.existsSync(preCommitPath) ? fs.readFileSync(preCommitPath, "utf8") : "";
       guarded = after.includes("branch-guard-pre-commit.sh");
-      note = result.success && guarded ? " (installed by --fix)" : " (installer did not add the guard)";
+      note = result.status === 0 && guarded ? " (installed by --fix)" : " (installer did not add the guard)";
     }
     checks.push({
       id: "branch-guard",
@@ -371,7 +374,7 @@ export function runPortableDoctor(
 const ADVISORY = new Set(["version-marker", "branch-guard"]);
 
 function main(): void {
-  const args = Bun.argv.slice(2);
+  const args = process.argv.slice(2);
   const json = args.includes("--json");
   if (args.includes("--project") && args.includes("--global")) {
     console.error("❌ --project and --global are mutually exclusive.");
@@ -397,4 +400,15 @@ function main(): void {
   process.exit(report.ok ? 0 : 1);
 }
 
-if (import.meta.main) main();
+function isEntryPoint(): boolean {
+  if (typeof import.meta.main === "boolean") return import.meta.main;
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return path.resolve(entry) === fileURLToPath(import.meta.url);
+  } catch {
+    return false;
+  }
+}
+
+if (isEntryPoint()) main();
