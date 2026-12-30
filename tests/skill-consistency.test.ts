@@ -880,7 +880,7 @@ describe("muse-design and shared canonical routing names (Stage 5 docs)", () => 
   });
 
   test("Stage 5 skill version metadata advances only the two approved skills and keeps package and ledger release stamps aligned", () => {
-    expect(read("skills/agency-delivery/muse-design/SKILL.md")).toContain("version: 2.12.0");
+    expect(read("skills/agency-delivery/muse-design/SKILL.md")).toContain("version: 2.13.0");
     expect(read("skills/design-interface/muse-animate/SKILL.md")).toContain("version: 2.1.0");
     expect(read("skills/agency-delivery/muse-design/SKILL.md")).not.toContain("version: 2.11.0");
     expect(read("skills/design-interface/muse-animate/SKILL.md")).not.toContain("version: 2.0.0");

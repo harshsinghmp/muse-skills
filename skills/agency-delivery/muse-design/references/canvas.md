@@ -5,7 +5,6 @@
 > **Core Directives**: CNV-001 through CNV-004  
 
 The `canvas` mode bridges generative AI coding and visual design fidelity. It streams live UI components, interactive OKLCH design token palettes, and Mermaid architectural diagrams into a CSP-isolated visual canvas sandbox, providing instant client previews without manual deployment cycles. It enforces the 2027 web standard: **1440×900 desktop reference**, **390 mobile**, **320 reflow**, **1280 compact-laptop**, optional **1024 tablet**, mobile-first fluid/intrinsic CSS, container queries, `clamp()` type/spacing, responsive media, WCAG 2.2 AA, and honest preview-vs-real-device QA.
-
 ## Critical rules
 - Preview simulation is not real-device QA; required QA views are 1440/390/320/768/1280/1920; 1440×900 DPR 1 is the desktop reference, 390 mobile and 320 reflow mandatory, 1280 compact laptop.
 - Strict CSP (`default-src 'none'`; nonce/hash-only scripts; `object-src`, `frame-src`, `base-uri`, `form-action` all `'none'`); no external network fetches/scripts; zero credential tokens in DOM.
@@ -43,8 +42,8 @@ flowchart TD
 Eliminate blind code generation and fragile fixed-pixel styling. `canvas-relay` renders generated UI components into a modern responsive preview harness:
 
 1. **Multi-Viewport Preview Simulation (2027 Baselines)**:
-   - Generates isolated preview frames for **Mobile** (`390px`), optional **Tablet** (`1024px`), **Desktop** (`1440px` reference), and **fluid** (`100%` responsive).
-   - Preview simulation is a convenience, not real-device QA. Required QA views are 1440/390/320/768/1280/1920; run the full test matrix 320/360/390/430/480/640/768/900/1024/1280/1440/1920/2560/3440 where layout, content, media, or interactions change. Test widths are not forced breakpoints; breakpoints are content-driven.
+   - Generates isolated preview frames for **Mobile** (`390px`), optional **Tablet** (`1024px`), **Desktop** (`1440px` reference), compact (`1280px`), large (`1920/2560px`), **4K/5K** emulated CSS viewports (`3840×2160` / `5120×2880`), and **fluid** (`100%` responsive).
+   - Preview simulation is a convenience, not real-device QA. Required QA views are 1440/390/320/768/1280/1920; run the full test matrix 320/360/390/430/480/640/768/900/1024/1280/1440/1920/2560/3440 where layout, content, media, or interactions change, and add emulated 4K/5K layout where practical (physical/HDR remains `NOT RUN`). Test widths are not forced breakpoints; breakpoints are content-driven. Use `scripts/visual-qa-runner.ts` for Playwright-based capture/pixel diff when available.
    - `1280` is the compact-laptop test, not the desktop reference; desktop is a starting reference, not a max content width.
 2. **Modern Fluid CSS Guidelines (2027 Standard)**:
    - **Fluid Typography**: avoid unjustified static `px` font sizes (documented exceptions below); scale with `clamp()` using `rem`/`em` plus appropriate `dvw`/`cqw`, never viewport units alone:
@@ -68,7 +67,7 @@ Eliminate blind code generation and fragile fixed-pixel styling. `canvas-relay` 
 Perceptually uniform color is standard in modern design systems:
 
 1. **Mathematical Contrast Verification**:
-   - Evaluates lightness ($L$) and relative luminance contrast against light ($L \approx 0.98$) and dark ($L \approx 0.12$) canvas surfaces.
+   - Converts OKLCH to sRGB and computes actual WCAG relative-luminance contrast for real foreground/background pairs (light and dark themes). Never uses raw OKLCH lightness as a contrast approximation; unresolved values report `NOT RUN`.
    - Enforces **WCAG 2.2 AA** as the base: **AA** ($\ge 4.5:1$ normal text; $\ge 3:1$ large text, UI components and focus indicators); **AAA** ($\ge 7.0:1$ normal text, $\ge 4.5:1$ large text) applies to body text only where the project or scope requires AAA; report measured pairs and never rely on colour alone.
 2. **Instant Design Token Export**:
    - Generates production-ready CSS custom properties block (`:root { --color-primary: oklch(...); }`) compatible with utility/token systems.
@@ -142,6 +141,7 @@ Before presenting any visual canvas artifact to a client:
 Load only the linked sections:
 
 - `web-standards-2027.md` §1 Applicability/N/A, §2 Viewports, §3 Layout, §4 Fluid sizing, §5 Viewport/safe areas, §6 Media, §7 Fixed-value flags, §8 Accessibility, §9 Performance, §10 QA/evidence
+- `color-tokens.md` §1 OKLCH, §2 Token tiers, §3 CSS properties, §4 Contrast, §5 Themes; `visual-qa.md` §1 Viewport matrix, §4 Probes, §5 Gate
 - `design-critic-2027.md` §5 Findings, §6 Labels, §7 Responsive checks
 - `visual-foundations.md` §2 Colour, §4 Spacing, §5 Layout, §6 Elevation/effects/motion
 - `interface-patterns.md` §1 States, §6 Mobile, §9 Measurements

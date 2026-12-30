@@ -24,7 +24,18 @@ import { parseArgs } from "node:util";
 // Interfaces & Types
 // =========================================================================
 
-export type ViewportMode = "mobile" | "tablet" | "desktop" | "fluid";
+export type ViewportMode =
+  "mobile" | "tablet" | "compact" | "desktop" | "large" | "ultrawide" | "uhd" | "4k" | "5k" | "fluid";
+
+export type ContrastLevel = "normal-text" | "large-text" | "non-text";
+
+export interface ContrastPair {
+  foreground: string;
+  background: string;
+  label?: string;
+  theme?: "light" | "dark";
+  level?: ContrastLevel;
+}
 
 export interface PreviewInput {
   componentCode: string;
@@ -55,23 +66,32 @@ export interface OklchColorToken {
 export interface OklchPaletteConfig {
   paletteName: string;
   tokens: OklchColorToken[];
+  pairs?: ContrastPair[];
 }
 
 export interface ColorAuditResult {
   tokenName: string;
   oklchValue: string;
   role: string;
-  contrastOnLight: number; // e.g. 4.5
-  contrastOnDark: number; // e.g. 8.2
-  wcagLightLevel: "AAA" | "AA" | "FAIL";
-  wcagDarkLevel: "AAA" | "AA" | "FAIL";
-  isCompliant: boolean;
+}
+
+export interface ContrastAuditResult {
+  foreground: string;
+  background: string;
+  label: string;
+  theme?: "light" | "dark";
+  level: ContrastLevel;
+  requiredRatio: number;
+  ratio: number | null;
+  status: "PASS" | "FAIL" | "NOT RUN";
+  note?: string;
 }
 
 export interface OklchPaletteReport {
   paletteName: string;
   totalTokens: number;
   tokensAudit: ColorAuditResult[];
+  contrastPairs: ContrastAuditResult[];
   allCompliant: boolean;
   cssCustomProperties: string;
   summary: string;
@@ -2146,7 +2166,13 @@ export function generateComponentPreview(input: PreviewInput): PreviewBundle {
   const viewportWidths: Record<ViewportMode, number> = {
     mobile: 390,
     tablet: 1024,
+    compact: 1280,
     desktop: 1440,
+    large: 1920,
+    ultrawide: 2560,
+    uhd: 3840,
+    "4k": 3840,
+    "5k": 5120,
     fluid: 0,
   };
 
@@ -2167,7 +2193,7 @@ export function generateComponentPreview(input: PreviewInput): PreviewBundle {
   <title>Canvas Preview: ${previewId}</title>
   <style>
     :root {
-      /* Fluid typography: zero static px, clamp-scaled across viewports */
+      /* Fluid typography: clamp-scaled bounds across viewports; fixed px allowed for stable details */
       --font-fluid-base: clamp(1rem, 0.95rem + 0.25dvw, 1.125rem);
       --font-fluid-h1: clamp(2rem, 1.3rem + 3dvw, 3.25rem);
       --font-fluid-h2: clamp(1.5rem, 1.1rem + 1.8dvw, 2.25rem);
@@ -2272,68 +2298,158 @@ ${utilityCss}
 // =========================================================================
 
 export function parseOklchLightness(oklch: string): number {
-  // Extract lightness from "oklch(L C H)" or "oklch(L, C, H)"
-  const match = oklch.match(/oklch\(\s*([\d.]+)/i);
-  if (match) {
-    const val = Number.parseFloat(match[1]);
-    return val <= 1.0 ? val : val / 100;
-  }
-  return 0.5;
+  const match = oklch.match(/oklch\(\s*([\d.]+%?)/i);
+  if (!match) return 0.5;
+  const raw = match[1];
+  const val = Number.parseFloat(raw);
+  if (Number.isNaN(val)) return 0.5;
+  return raw.endsWith("%") || val > 1 ? val / 100 : val;
+}
+
+interface OklchColor {
+  l: number;
+  c: number;
+  h: number;
+}
+
+function parseOklch(value: string): OklchColor | null {
+  const match = value.trim().match(/^oklch\(\s*([\d.]+%?)\s+([\d.]+%?)\s+([\d.]+)(?:deg)?(?:\s*\/\s*[\d.]+%?)?\s*\)$/i);
+  if (!match) return null;
+  const parseL = (raw: string) => (raw.endsWith("%") ? Number.parseFloat(raw) / 100 : Number.parseFloat(raw));
+  const parseC = (raw: string) => (raw.endsWith("%") ? (Number.parseFloat(raw) / 100) * 0.4 : Number.parseFloat(raw));
+  const l = parseL(match[1]);
+  const c = parseC(match[2]);
+  const h = Number.parseFloat(match[3]);
+  if ([l, c, h].some((n) => Number.isNaN(n))) return null;
+  return { l, c, h };
+}
+
+function oklchToRelativeLuminance(color: OklchColor): number {
+  const rad = (color.h * Math.PI) / 180;
+  const a = color.c * Math.cos(rad);
+  const b = color.c * Math.sin(rad);
+  const l_ = color.l + 0.3963377774 * a + 0.2158037573 * b;
+  const m_ = color.l - 0.1055613458 * a - 0.0638541728 * b;
+  const s_ = color.l - 0.0894841775 * a - 1.291485548 * b;
+  const l = l_ ** 3;
+  const m = m_ ** 3;
+  const s = s_ ** 3;
+  const linear = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ];
+  // Clip to the sRGB gamut for a conservative, measurable approximation.
+  const [r, g, bl] = linear.map((channel) => Math.min(1, Math.max(0, channel)));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+}
+
+function relativeLuminanceFromHex(value: string): number | null {
+  const match = value.trim().match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (!match) return null;
+  let hex = match[1];
+  if (hex.length === 3)
+    hex = hex
+      .split("")
+      .map((ch) => ch + ch)
+      .join("");
+  const channels = [0, 2, 4].map((index) => {
+    const c = Number.parseInt(hex.slice(index, index + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+function colorLuminance(value: string): number | null {
+  const oklch = parseOklch(value);
+  if (oklch) return oklchToRelativeLuminance(oklch);
+  const hex = relativeLuminanceFromHex(value);
+  if (hex !== null) return hex;
+  return null;
 }
 
 export function calculateContrastRatio(l1: number, l2: number): number {
-  // Simplified relative luminance contrast formula: (L_high + 0.05) / (L_low + 0.05)
   const high = Math.max(l1, l2);
   const low = Math.min(l1, l2);
   return Number(((high + 0.05) / (low + 0.05)).toFixed(2));
 }
 
+function resolvePaletteColor(value: string, tokenMap: Map<string, string>): string {
+  const trimmed = value.trim();
+  if (tokenMap.has(trimmed)) return tokenMap.get(trimmed) as string;
+  if (/^(?:oklch\(|#)/i.test(trimmed)) return trimmed;
+  return trimmed;
+}
+
+function requiredRatio(level: ContrastLevel): number {
+  return level === "normal-text" ? 4.5 : 3;
+}
+
 export function visualizeOklchPalette(config: OklchPaletteConfig): OklchPaletteReport {
   const audits: ColorAuditResult[] = [];
   const cssLines: string[] = [":root {"];
+  const tokenMap = new Map<string, string>();
 
   for (const token of config.tokens) {
-    const lightness = parseOklchLightness(token.oklchValue);
-    const contrastOnLight = calculateContrastRatio(lightness, 0.98); // light bg L ~ 0.98
-    const contrastOnDark = calculateContrastRatio(lightness, 0.12); // dark bg L ~ 0.12
-
-    let wcagLightLevel: "AAA" | "AA" | "FAIL" = "FAIL";
-    if (contrastOnLight >= 7.0) wcagLightLevel = "AAA";
-    else if (contrastOnLight >= 4.5) wcagLightLevel = "AA";
-
-    let wcagDarkLevel: "AAA" | "AA" | "FAIL" = "FAIL";
-    if (contrastOnDark >= 7.0) wcagDarkLevel = "AAA";
-    else if (contrastOnDark >= 4.5) wcagDarkLevel = "AA";
-
-    // Text and accent roles must satisfy at least AA on either light or dark
-    const isCompliant =
-      token.role === "text" || token.role === "accent" ? wcagLightLevel !== "FAIL" || wcagDarkLevel !== "FAIL" : true;
-
-    audits.push({
-      tokenName: token.name,
-      oklchValue: token.oklchValue,
-      role: token.role,
-      contrastOnLight,
-      contrastOnDark,
-      wcagLightLevel,
-      wcagDarkLevel,
-      isCompliant,
-    });
-
+    tokenMap.set(token.name, token.oklchValue);
+    audits.push({ tokenName: token.name, oklchValue: token.oklchValue, role: token.role });
     cssLines.push(`  --color-${token.name}: ${token.oklchValue};`);
   }
 
   cssLines.push("}");
-  const allCompliant = audits.every((a) => a.isCompliant);
 
-  const summary = allCompliant
-    ? `All ${audits.length} OKLCH tokens in '${config.paletteName}' certified for WCAG contrast compliance.`
-    : `Warning: ${audits.filter((a) => !a.isCompliant).length} token(s) failed WCAG contrast minimums.`;
+  const contrastPairs: ContrastAuditResult[] = (config.pairs ?? []).map((pair) => {
+    const level = pair.level ?? "normal-text";
+    const threshold = requiredRatio(level);
+    const fgValue = resolvePaletteColor(pair.foreground, tokenMap);
+    const bgValue = resolvePaletteColor(pair.background, tokenMap);
+    const fgLum = colorLuminance(fgValue);
+    const bgLum = colorLuminance(bgValue);
+    const label = pair.label ?? `${pair.foreground} on ${pair.background}`;
+    if (fgLum === null || bgLum === null) {
+      return {
+        foreground: pair.foreground,
+        background: pair.background,
+        label,
+        theme: pair.theme,
+        level,
+        requiredRatio: threshold,
+        ratio: null,
+        status: "NOT RUN",
+        note: "Unresolvable colour value; measure in a browser or provide an OKLCH/hex value.",
+      };
+    }
+    const ratio = calculateContrastRatio(fgLum, bgLum);
+    return {
+      foreground: pair.foreground,
+      background: pair.background,
+      label,
+      theme: pair.theme,
+      level,
+      requiredRatio: threshold,
+      ratio,
+      status: ratio >= threshold ? "PASS" : "FAIL",
+    };
+  });
+
+  const allCompliant = contrastPairs.length > 0 && contrastPairs.every((pair) => pair.status === "PASS");
+  const failing = contrastPairs.filter((pair) => pair.status === "FAIL").length;
+  const notRun = contrastPairs.filter((pair) => pair.status === "NOT RUN").length;
+
+  let summary: string;
+  if (contrastPairs.length === 0) {
+    summary = `No foreground/background pairs provided for '${config.paletteName}'; contrast NOT RUN.`;
+  } else if (allCompliant) {
+    summary = `All ${contrastPairs.length} measured contrast pair(s) in '${config.paletteName}' pass their required thresholds.`;
+  } else {
+    summary = `${failing} pair(s) fail and ${notRun} pair(s) are NOT RUN for '${config.paletteName}'.`;
+  }
 
   return {
     paletteName: config.paletteName,
     totalTokens: audits.length,
     tokensAudit: audits,
+    contrastPairs,
     allCompliant,
     cssCustomProperties: cssLines.join("\n"),
     summary,

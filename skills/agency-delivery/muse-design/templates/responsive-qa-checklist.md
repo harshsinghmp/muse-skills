@@ -13,7 +13,8 @@ receipt; `N/A` needs a reason. Never mark unexecuted browser checks `PASS`.
 - States/routes in scope:
 - Required views: 1440, 390, 320, 768, 1280, 1920 CSS px.
 - Full matrix: 320, 360, 390, 430, 480, 640, 768, 900, 1024, 1280, 1440,
-  1920, 2560, 3440 CSS px (mark each view passes, fails, or not run).
+  1920, 2560, 3440 CSS px, plus emulated 4K/5K CSS viewports 3840×2160 / 5120×2880
+  (mark each view passes, fails, or not run; label physical/HDR as `NOT RUN` unless tested).
 
 ## 2. Viewport evidence matrix
 

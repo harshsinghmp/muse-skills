@@ -120,6 +120,10 @@ whole structure.
   `wireframe`.
 - Flow/IA research before the screen -> `ux`; clickable validation ->
   `prototype`; measured heuristic/accessibility audit -> `audit`.
+- Product labels/errors/empty-state copy -> `ux-writing`; campaign/launch
+  narrative -> `muse-content` (frameworks as needed/suggested/asked).
+- Interaction/micro-motion choreography -> `muse-animate` (co-design when motion
+  carries feedback/state change; no animation is valid).
 - Narrative data storytelling for presentations -> `story`; code
   implementation/refactor -> `muse-webdev` / `muse-refactor`.
 

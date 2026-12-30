@@ -132,9 +132,9 @@ Per-screen design spec and persistent design contract from `templates/design-con
 - Existing UI verdict/score/polish/drift triage → `muse-refactor`.
 - Extracting tokens from a screenshot/live reference → `scope` first, then return.
 - Dense data dashboards/admin consoles → `dashboard`.
-- In-product copy as the main job → `ux-writing`; marketing copy → `muse-content:copy`.
+- In-product copy as the main job → `ux-writing`; campaign narrative/offer/headline → `muse-content` (`copy`, `launch`, etc.; frameworks as needed/suggested/asked) — co-design early.
 - Structure-first wireframes → `wireframe`; clickable validation → `prototype`.
-- Motion choreography execution → `muse-animate` (this mode notes intent only).
+- Motion/scroll/3D choreography → `muse-animate` (co-design early when motion shapes the concept; this mode notes intent/tokens only; no animation is valid).
 - AI assistant/agent UI states → `ux` (AI-product sub-workflow).
 
 ## Support refs
