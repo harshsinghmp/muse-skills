@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-30T22:36:35.769Z",
-  "head": "5e704e177f00c4a3c2703aeaa55a8c792aacdf2e",
+  "updatedAt": "2026-12-30T23:47:00.292Z",
+  "head": "fd7a671b2478caf4ec38614ad7dd7276c15b95a2",
   "watermark": {
     "point": 504,
     "commit": "5e704e177f00c4a3c2703aeaa55a8c792aacdf2e",
     "date": "2026-12-30T22:36:35.770Z",
-    "releaseTag": "v11.0.1"
+    "releaseTag": "v11.0.2"
   },
   "agentWatermark": {
     "point": 483,
@@ -24595,8 +24595,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.0.2",
       "createdAt": "2026-12-30T22:28:12.657Z"
     },
     {
@@ -24630,8 +24630,8 @@
           "evidence": "phrase \"softprops action\" found in .agents/context/current.md"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.0.2",
       "createdAt": "2026-12-30T22:36:22.896Z"
     },
     {
@@ -24665,8 +24665,8 @@
           "evidence": "phrase \"unrelated skills\" found in .agents/context/current.md"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.0.2",
       "createdAt": "2026-12-30T22:36:22.896Z"
     },
     {
@@ -24700,8 +24700,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.0.2",
       "createdAt": "2026-12-30T22:36:22.896Z"
     },
     {
@@ -24735,8 +24735,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.0.2",
       "createdAt": "2026-12-30T22:36:22.896Z"
     },
     {
@@ -24770,8 +24770,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.0.2",
       "createdAt": "2026-12-30T22:36:22.897Z"
     },
     {
@@ -24805,8 +24805,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.0.2",
       "createdAt": "2026-12-30T22:36:22.897Z"
     },
     {
@@ -24840,9 +24840,44 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.0.2",
       "createdAt": "2026-12-30T22:36:22.897Z"
+    },
+    {
+      "id": "DP-0505",
+      "point": 505,
+      "commit": "fd7a671b2478caf4ec38614ad7dd7276c15b95a2",
+      "shortCommit": "fd7a671",
+      "date": "2026-12-30",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #743 from harshsinghmp/docs/postrelease-ledger-v1101",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.0.2",
+      "createdAt": "2026-12-30T23:46:53.038Z"
     }
   ]
 }
