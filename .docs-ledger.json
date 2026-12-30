@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-30T13:57:22.027Z",
-  "head": "0fc8f586bf2ad7221f31ec7f3a08eb2c868686de",
+  "updatedAt": "2026-12-30T23:47:00.292Z",
+  "head": "fd7a671b2478caf4ec38614ad7dd7276c15b95a2",
   "watermark": {
-    "point": 488,
-    "commit": "22da1b3e39732006fba7a7ec65c03a8a98051bfd",
-    "date": "2026-12-30T13:01:41.765Z",
-    "releaseTag": "v11.0.1"
+    "point": 504,
+    "commit": "5e704e177f00c4a3c2703aeaa55a8c792aacdf2e",
+    "date": "2026-12-30T22:36:35.770Z",
+    "releaseTag": "v11.0.2"
   },
   "agentWatermark": {
     "point": 483,
@@ -24486,6 +24486,398 @@
       "shipped": true,
       "releaseTag": "v11.0.1",
       "createdAt": "2026-12-30T13:56:48.114Z"
+    },
+    {
+      "id": "DP-0495",
+      "point": 495,
+      "commit": "b79caa086f7f55c3663c96985fa9175eca31e81c",
+      "shortCommit": "b79caa0",
+      "date": "2026-12-30",
+      "type": "chore",
+      "scope": "release",
+      "summary": "v11.0.1",
+      "breaking": false,
+      "files": [
+        ".docs-ledger.json",
+        "CHANGELOG.md",
+        "README.md",
+        "RELEASE_NOTES.md",
+        "package.json",
+        "scripts/install.sh"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"release\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.0.1",
+      "createdAt": "2026-12-30T22:28:12.657Z"
+    },
+    {
+      "id": "DP-0496",
+      "point": 496,
+      "commit": "2bf45727d3b14fa3c5033b0c04f52599d5607268",
+      "shortCommit": "2bf4572",
+      "date": "2026-12-30",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #739 from harshsinghmp/release/v11.0.1",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.0.1",
+      "createdAt": "2026-12-30T22:28:12.657Z"
+    },
+    {
+      "id": "DP-0497",
+      "point": 497,
+      "commit": "a2cd28c9d24a4e5970ba8fc90dcef7a0d3e484d0",
+      "shortCommit": "a2cd28c",
+      "date": "2026-12-30",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge v11.0.1 release into dev",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.0.2",
+      "createdAt": "2026-12-30T22:28:12.657Z"
+    },
+    {
+      "id": "DP-0498",
+      "point": 498,
+      "commit": "11fd7fc09698cc32459fe1db5519862159884c4e",
+      "shortCommit": "11fd7fc",
+      "date": "2026-12-30",
+      "type": "chore",
+      "scope": "deps",
+      "summary": "bump softprops/action-gh-release from 3.0.6 to 3.1.1",
+      "breaking": false,
+      "files": [".github/workflows/release.yml"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"softprops action\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"softprops action\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"softprops action\" found in .agents/context/current.md"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.0.2",
+      "createdAt": "2026-12-30T22:36:22.896Z"
+    },
+    {
+      "id": "DP-0499",
+      "point": 499,
+      "commit": "fcc887b6c4d16f1d9c4c7d020082e489aa765534",
+      "shortCommit": "fcc887b",
+      "date": "2026-12-31",
+      "type": "fix",
+      "scope": "doctor",
+      "summary": "ignore unrelated skills sharing the skills root",
+      "breaking": false,
+      "files": ["CHANGELOG.md", "skills/core/muse-updateagents/scripts/doctor.ts", "tests/portable-doctor.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"unrelated skills\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"unrelated skills\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"unrelated skills\" found in .agents/context/current.md"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.0.2",
+      "createdAt": "2026-12-30T22:36:22.896Z"
+    },
+    {
+      "id": "DP-0500",
+      "point": 500,
+      "commit": "474e147ad3994fce6dcd8e3e5c294d34fed23d0c",
+      "shortCommit": "474e147",
+      "date": "2026-12-30",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge branch 'dev' into dependabot/github_actions/dev/softprops/action-gh-release-3.1.1",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.0.2",
+      "createdAt": "2026-12-30T22:36:22.896Z"
+    },
+    {
+      "id": "DP-0501",
+      "point": 501,
+      "commit": "a32e422be0e47547979056d270aefb0cb1ab7af3",
+      "shortCommit": "a32e422",
+      "date": "2026-12-30",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #733 from harshsinghmp/dependabot/github_actions/dev/softprops/action-gh-release-3.1.1",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.0.2",
+      "createdAt": "2026-12-30T22:36:22.896Z"
+    },
+    {
+      "id": "DP-0502",
+      "point": 502,
+      "commit": "303533b5ab3a6e712cbceebeb6d433998d91f08e",
+      "shortCommit": "303533b",
+      "date": "2026-12-30",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #740 from harshsinghmp/fix/doctor-foreign-skills",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.0.2",
+      "createdAt": "2026-12-30T22:36:22.897Z"
+    },
+    {
+      "id": "DP-0503",
+      "point": 503,
+      "commit": "cc1411d73dbfe040fa0c906e6ad7e541cd2c7f39",
+      "shortCommit": "cc1411d",
+      "date": "2026-12-30",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #742 from harshsinghmp/chore/seo-upstream-lock",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.0.2",
+      "createdAt": "2026-12-30T22:36:22.897Z"
+    },
+    {
+      "id": "DP-0504",
+      "point": 504,
+      "commit": "5e704e177f00c4a3c2703aeaa55a8c792aacdf2e",
+      "shortCommit": "5e704e1",
+      "date": "2026-12-31",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge branch 'dev' into docs/postrelease-ledger-v1101",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.0.2",
+      "createdAt": "2026-12-30T22:36:22.897Z"
+    },
+    {
+      "id": "DP-0505",
+      "point": 505,
+      "commit": "fd7a671b2478caf4ec38614ad7dd7276c15b95a2",
+      "shortCommit": "fd7a671",
+      "date": "2026-12-30",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #743 from harshsinghmp/docs/postrelease-ledger-v1101",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.0.2",
+      "createdAt": "2026-12-30T23:46:53.038Z"
     }
   ]
 }

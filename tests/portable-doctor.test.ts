@@ -30,6 +30,28 @@ function run(home: string, workspace: string, ...args: string[]) {
   });
 }
 
+function completeCommands(home: string, skillsRoot: string): number {
+  const commands = join(home, ".claude", "commands");
+  const skills = getSkills();
+  let expectedModes = 0;
+  for (const skill of skills) writeFileSync(join(commands, `${skill.name}.md`), "# command\n");
+  for (const alias of SUBMODE_ALIASES) writeFileSync(join(commands, `${alias.command}.md`), "# alias\n");
+  for (const skill of skills) {
+    const refs = join(skillsRoot, skill.name, "references");
+    if (!existsSync(refs)) continue;
+    for (const file of readdirSync(refs)) {
+      if (!/^[a-z0-9-]+\.md$/.test(file)) continue;
+      // Mirror the exporter and the support-reference registry: non-routed
+      // support refs get no command file. If doctor's duplicate allowlist
+      // drifts, either its mode count or harness-surfaces check fails.
+      if (isNonRoutedSupportReference(skill.name, file)) continue;
+      expectedModes += 1;
+      writeFileSync(join(commands, `${skill.name}-${file.replace(/\.md$/, "")}.md`), "# mode\n");
+    }
+  }
+  return expectedModes;
+}
+
 describe("portable doctor (installed skill, no repo)", () => {
   test("runs from the installed tree and knows its own destinations", () => {
     const { root, home, workspace, skillsRoot } = device();
@@ -87,24 +109,7 @@ describe("portable doctor (installed skill, no repo)", () => {
     const { root, home, workspace, skillsRoot } = device();
     try {
       // Complete the one detected destination exactly as the exporter would.
-      const commands = join(home, ".claude", "commands");
-      const skills = getSkills();
-      let expectedModes = 0;
-      for (const skill of skills) writeFileSync(join(commands, `${skill.name}.md`), "# command\n");
-      for (const alias of SUBMODE_ALIASES) writeFileSync(join(commands, `${alias.command}.md`), "# alias\n");
-      for (const skill of skills) {
-        const refs = join(skillsRoot, skill.name, "references");
-        if (!existsSync(refs)) continue;
-        for (const file of readdirSync(refs)) {
-          if (!/^[a-z0-9-]+\.md$/.test(file)) continue;
-          // Mirror the exporter and the support-reference registry: non-routed
-          // support refs get no command file. If doctor's duplicate allowlist
-          // drifts, either its mode count or harness-surfaces check fails.
-          if (isNonRoutedSupportReference(skill.name, file)) continue;
-          expectedModes += 1;
-          writeFileSync(join(commands, `${skill.name}-${file.replace(/\.md$/, "")}.md`), "# mode\n");
-        }
-      }
+      const expectedModes = completeCommands(home, skillsRoot);
       run(home, workspace, "--fix");
       const result = run(home, workspace, "--json");
       const report = JSON.parse(result.stdout);
@@ -114,6 +119,30 @@ describe("portable doctor (installed skill, no repo)", () => {
       );
       expect(failed).toEqual([]);
       expect(result.status).toBe(0);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }, 180_000);
+
+  test("ignores unrelated skills sharing the installed skills root", () => {
+    const { root, home, workspace, skillsRoot } = device();
+    try {
+      completeCommands(home, skillsRoot);
+      const foreign = join(skillsRoot, "find-skills");
+      mkdirSync(foreign, { recursive: true });
+      writeFileSync(join(foreign, "SKILL.md"), "---\nname: find-skills\ndescription: foreign skill\n---\n");
+
+      run(home, workspace, "--fix");
+      const result = run(home, workspace, "--json");
+      const report = JSON.parse(result.stdout);
+      expect(result.status).toBe(0);
+      expect(report.ok).toBe(true);
+      expect(report.skills).toBe(getSkills().length);
+      expect(report.checks.find((check: { id: string }) => check.id === "skills-installed")?.detail).toContain(
+        "1 unrelated skill(s) ignored",
+      );
+      expect(report.checks.find((check: { id: string }) => check.id === "harness-surfaces")?.ok).toBe(true);
+      expect(report.checks.find((check: { id: string }) => check.id === "skill-mirror")?.ok).toBe(true);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
