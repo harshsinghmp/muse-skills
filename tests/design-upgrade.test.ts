@@ -119,11 +119,16 @@ const ROUTED_MODES = [
 ];
 
 const SUPPORT_FILES = [
+  "color-tokens.md",
   "decision-adoption.md",
   "design-critic-2027.md",
   "evidence-protocol.md",
   "interface-patterns.md",
+  "motion-performance.md",
+  "responsive-css.md",
+  "semantics-accessibility.md",
   "visual-foundations.md",
+  "visual-qa.md",
   "web-standards-2027.md",
 ];
 
@@ -307,6 +312,11 @@ describe("muse-design upgrade — support-ref anchors and evidence vocabulary", 
       "decision-adoption.md": 9,
       "web-standards-2027.md": 10,
       "design-critic-2027.md": 8,
+      "color-tokens.md": 5,
+      "responsive-css.md": 6,
+      "semantics-accessibility.md": 5,
+      "motion-performance.md": 5,
+      "visual-qa.md": 5,
     };
     for (const [file, count] of Object.entries(expected)) {
       const content = fs.readFileSync(path.join(DESIGN_REFS, file), "utf8");
@@ -955,7 +965,7 @@ describe("muse-design upgrade — brand-assets evidence contract", () => {
       expect(empty.pass).toBe(false);
       expect(empty.criticalFailure).toBe(true);
       expect(empty.criticalFailures).toEqual(expect.arrayContaining(["selectionStyling", "focusVisibleRing"]));
-      expect(Object.values(empty.statuses)).toEqual(["FAIL", "FAIL", "FAIL", "FAIL", "FAIL"]);
+      expect(Object.values(empty.statuses)).toEqual(["FAIL", "N/A", "FAIL", "FAIL", "FAIL"]);
       expect(Object.keys(empty.statuses).sort()).toEqual(Object.keys(empty.checks).sort());
       expect(Object.keys(empty.evidence).sort()).toEqual(Object.keys(empty.checks).sort());
       expect(empty.contrast.status).toBe("N/A");
@@ -977,7 +987,7 @@ describe("muse-design upgrade — brand-assets evidence contract", () => {
       const partial = auditBrandAesthetics(dir);
       expect(partial.checks.selectionStyling).toBe(true);
       expect(partial.checks.focusVisibleRing).toBe(true);
-      expect(partial.statuses.customScrollbars).toBe("FAIL");
+      expect(partial.statuses.customScrollbars).toBe("N/A");
       expect(partial.contrast.status).toBe("NOT RUN");
       const selection = partial.contrast.pairs.find((pair) => pair.pair === "selection text on highlight");
       expect(selection?.status).toBe("NOT RUN");
@@ -1012,6 +1022,7 @@ describe("muse-design upgrade — brand-assets evidence contract", () => {
       expect(Object.values(result.checks).every(Boolean)).toBe(true);
       expect(result.criticalFailure).toBe(true);
       expect(result.criticalFailures).toContain("contrast:selection text on highlight");
+      expect(result.criticalFailures).toContain("customScrollbars");
       const selection = result.contrast.pairs.find((pair) => pair.pair === "selection text on highlight");
       expect(selection?.status).toBe("FAIL");
       expect(selection?.ratio).toBeLessThan(4.5);
@@ -1650,7 +1661,7 @@ describe("muse-design upgrade — persistent design contract and offline validat
       expect(content).toContain("scripts/design-contract.ts");
       expect(content).toContain("escapeHatch");
     }
-    expect(skill).toContain("version: 2.12.0");
+    expect(skill).toContain("version: 2.13.0");
     expect(modeRows(skill)).toHaveLength(18);
     expect(getSkills()).toHaveLength(46);
     expect(getSkills().find((entry) => entry.name === "muse-design")?.description).toContain(
@@ -2361,7 +2372,7 @@ describe("muse-design upgrade — read-only source extraction into the design co
     }
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
     const readme = fs.readFileSync(path.join(DESIGN_DIR, "README.md"), "utf8");
-    expect(skill).toContain("version: 2.12.0");
+    expect(skill).toContain("version: 2.13.0");
     expect(skill).toContain("scripts/source-extract.ts");
     expect(skill).toContain("fixed-canvas");
     expect(skill).toContain("unique contrast pair names");
@@ -3486,7 +3497,7 @@ describe("muse-design upgrade — prompt craft and generated-output curation", (
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.12.0");
+    expect(skill).toContain("version: 2.13.0");
     for (const required of [
       "### Prompt craft and generated-output curation (`prompt-craft.ts`)",
       "templates/prompt-library.md",
@@ -3873,7 +3884,7 @@ describe("muse-design upgrade — logo geometry checks and preview sheets", () =
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.12.0");
+    expect(skill).toContain("version: 2.13.0");
     for (const required of [
       "### Logo geometry checks and preview sheets (`logo-geometry.ts`)",
       "templates/logo-book.md",
@@ -3908,7 +3919,7 @@ describe("muse-design upgrade — logo geometry checks and preview sheets", () =
 
     expect(auditDesignCoverage().ok).toBe(true);
     expect(auditDesignCoverage().total).toBe(375);
-    expect(supportReferencesFor("muse-design")).toHaveLength(6);
+    expect(supportReferencesFor("muse-design")).toHaveLength(11);
   });
 });
 
@@ -4442,7 +4453,7 @@ describe("muse-design upgrade — slide plans, motion timing, and presentation f
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.12.0");
+    expect(skill).toContain("version: 2.13.0");
     for (const required of [
       "### Slide plans and motion timing (`slides`, `story`)",
       "templates/deck-plan.md",
@@ -4475,7 +4486,7 @@ describe("muse-design upgrade — slide plans, motion timing, and presentation f
     }
 
     expect(auditDesignCoverage().ok).toBe(true);
-    expect(supportReferencesFor("muse-design")).toHaveLength(6);
+    expect(supportReferencesFor("muse-design")).toHaveLength(11);
   });
 });
 
@@ -4924,7 +4935,7 @@ describe("muse-design upgrade — image and video generation rules and media bri
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.12.0");
+    expect(skill).toContain("version: 2.13.0");
     for (const required of [
       "### Image and video generation rules (`media-generation.md`, `media-brief.ts`)",
       "templates/media-generation.md",
@@ -4954,7 +4965,7 @@ describe("muse-design upgrade — image and video generation rules and media bri
     }
 
     expect(auditDesignCoverage().ok).toBe(true);
-    expect(supportReferencesFor("muse-design")).toHaveLength(6);
+    expect(supportReferencesFor("muse-design")).toHaveLength(11);
     expect(MEDIA_CHECK_KEYS).toHaveLength(10);
   });
 });
@@ -5601,7 +5612,7 @@ describe("muse-design upgrade — scroll motion rules and rendered-motion checks
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.12.0");
+    expect(skill).toContain("version: 2.13.0");
     for (const required of [
       "### Scroll motion rules and rendered-motion checks (`scroll-motion.md`, `rendered-motion.ts`)",
       "templates/scroll-motion.md",
@@ -5634,7 +5645,7 @@ describe("muse-design upgrade — scroll motion rules and rendered-motion checks
     expect(changelog).toContain("Scroll motion rules and rendered-motion checks for `muse-design`");
 
     expect(auditDesignCoverage().ok).toBe(true);
-    expect(supportReferencesFor("muse-design")).toHaveLength(6);
+    expect(supportReferencesFor("muse-design")).toHaveLength(11);
     expect(RENDERED_MOTION_CHECK_KEYS).toHaveLength(12);
   });
 });
@@ -5873,7 +5884,7 @@ describe("muse-design upgrade — audit evidence, tell-scan, and kept reports", 
     }
 
     const skill = fs.readFileSync(SKILL_PATH, "utf8");
-    expect(skill).toContain("version: 2.12.0");
+    expect(skill).toContain("version: 2.13.0");
     for (const required of [
       "### Audit evidence, tell-scan, and kept reports (`audit-report.md`, `tell-scan.ts`)",
       "templates/audit-report.md",
@@ -5912,7 +5923,7 @@ describe("muse-design upgrade — audit evidence, tell-scan, and kept reports", 
     expect(changelog).toContain("Audit evidence, tell-scan, and kept reports for `muse-design`");
 
     expect(auditDesignCoverage().ok).toBe(true);
-    expect(supportReferencesFor("muse-design")).toHaveLength(6);
+    expect(supportReferencesFor("muse-design")).toHaveLength(11);
   });
 });
 

@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-28T22:38:20.406Z",
-  "head": "a0d414fde875a14b23a5b6befda5ff434326c49f",
+  "updatedAt": "2026-12-30T12:17:25.057Z",
+  "head": "23191561281a9da812b188829f0688eb06d9085c",
   "watermark": {
-    "point": 477,
-    "commit": "a0d414fde875a14b23a5b6befda5ff434326c49f",
-    "date": "2026-12-28T22:38:17.357Z",
+    "point": 483,
+    "commit": "23191561281a9da812b188829f0688eb06d9085c",
+    "date": "2026-12-30T12:17:24.991Z",
     "releaseTag": "v10.5.0"
   },
   "agentWatermark": {
-    "point": 477,
-    "commit": "a0d414fde875a14b23a5b6befda5ff434326c49f",
-    "syncedAt": "2026-12-28T22:38:20.406Z"
+    "point": 483,
+    "commit": "23191561281a9da812b188829f0688eb06d9085c",
+    "syncedAt": "2026-12-30T12:17:25.057Z"
   },
   "points": [
     {
@@ -1814,8 +1814,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": ["AGENTS.md"],
-          "evidence": "phrase \"merge sync\" found in AGENTS.md"
+          "docs": [".agents/context/invariants.md"],
+          "evidence": "phrase \"merge sync\" found in .agents/context/invariants.md"
         }
       },
       "shipped": true,
@@ -2158,8 +2158,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": ["AGENTS.md"],
-          "evidence": "phrase \"entry point\" found in AGENTS.md"
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"entry point\" found in .agents/context/current.md"
         }
       },
       "shipped": true,
@@ -4019,8 +4019,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": ["AGENTS.md"],
-          "evidence": "phrase \"secret scan\" found in AGENTS.md"
+          "docs": [".agents/context/decisions.md"],
+          "evidence": "phrase \"secret scan\" found in .agents/context/decisions.md"
         }
       },
       "shipped": true,
@@ -4054,8 +4054,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": ["AGENTS.md"],
-          "evidence": "phrase \"sync gate\" found in AGENTS.md"
+          "docs": [".agents/context/invariants.md"],
+          "evidence": "phrase \"sync gate\" found in .agents/context/invariants.md"
         }
       },
       "shipped": true,
@@ -13170,8 +13170,8 @@
         "agent": {
           "required": true,
           "status": "documented",
-          "docs": ["AGENTS.md"],
-          "evidence": "phrase \"post merge\" found in AGENTS.md"
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"post merge\" found in .agents/context/current.md"
         }
       },
       "shipped": true,
@@ -21857,6 +21857,259 @@
       "shipped": false,
       "releaseTag": null,
       "createdAt": "2026-12-28T22:38:05.071Z"
+    },
+    {
+      "id": "DP-0478",
+      "point": 478,
+      "commit": "f2bea56f02adca7eca4348f9da13575a32d28458",
+      "shortCommit": "f2bea56",
+      "date": "2026-12-28",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #729 from harshsinghmp/docs/v10.5.0-post-release-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-30T12:16:00.917Z"
+    },
+    {
+      "id": "DP-0479",
+      "point": 479,
+      "commit": "3f0a6d9458918ecbc75112d290369964ebf7587d",
+      "shortCommit": "3f0a6d9",
+      "date": "2026-12-28",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #730 from harshsinghmp/docs/readme-whats-new-v10.5.0",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-30T12:16:00.917Z"
+    },
+    {
+      "id": "DP-0480",
+      "point": 480,
+      "commit": "3a1ed6a2be687a05a9de1fb5afeb28bc9abdcae1",
+      "shortCommit": "3a1ed6a",
+      "date": "2026-12-29",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge main README v10.5.0 entry into dev",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-30T12:16:00.917Z"
+    },
+    {
+      "id": "DP-0481",
+      "point": 481,
+      "commit": "9a77095a5ef473dc75aa440c86d56cdacc00798e",
+      "shortCommit": "9a77095",
+      "date": "2026-12-28",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #731 from harshsinghmp/chore/backmerge-v10.5.0-readme",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-30T12:16:00.917Z"
+    },
+    {
+      "id": "DP-0482",
+      "point": 482,
+      "commit": "6ddb1b8a3291060ac0c9bfbe2c1bfb302a3f7741",
+      "shortCommit": "6ddb1b8",
+      "date": "2026-12-30",
+      "type": "feat",
+      "scope": "muse-design",
+      "summary": "add visual QA runner and modern design companions",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "bun.lock",
+        "package.json",
+        "scripts/support-references.ts",
+        "skills.json",
+        "skills/agency-delivery/muse-design/README.md",
+        "skills/agency-delivery/muse-design/SKILL.md",
+        "skills/agency-delivery/muse-design/references/brand-immersion.md",
+        "skills/agency-delivery/muse-design/references/branding.md",
+        "skills/agency-delivery/muse-design/references/canvas.md",
+        "skills/agency-delivery/muse-design/references/color-tokens.md",
+        "skills/agency-delivery/muse-design/references/dashboard.md",
+        "skills/agency-delivery/muse-design/references/evidence-protocol.md",
+        "skills/agency-delivery/muse-design/references/motion-performance.md",
+        "skills/agency-delivery/muse-design/references/prototype.md",
+        "skills/agency-delivery/muse-design/references/responsive-css.md",
+        "skills/agency-delivery/muse-design/references/semantics-accessibility.md",
+        "skills/agency-delivery/muse-design/references/ui.md",
+        "skills/agency-delivery/muse-design/references/ux.md",
+        "skills/agency-delivery/muse-design/references/visual-qa.md",
+        "skills/agency-delivery/muse-design/references/web-standards-2027.md",
+        "skills/agency-delivery/muse-design/references/wireframe.md",
+        "skills/agency-delivery/muse-design/scripts/brand-assets.ts",
+        "skills/agency-delivery/muse-design/scripts/canvas-relay.ts",
+        "skills/agency-delivery/muse-design/scripts/scope/check_contrast.py",
+        "skills/agency-delivery/muse-design/scripts/scope/token_fence.ts",
+        "skills/agency-delivery/muse-design/scripts/scope/verify_design.py",
+        "skills/agency-delivery/muse-design/scripts/visual-qa-runner.ts",
+        "skills/agency-delivery/muse-design/templates/design-tokens-starter.json",
+        "skills/agency-delivery/muse-design/templates/handoff-packet.md",
+        "skills/agency-delivery/muse-design/templates/responsive-qa-checklist.md",
+        "skills/agency-delivery/muse-design/templates/state-matrix.md",
+        "skills/core-engine/muse-updateagents/scripts/doctor.ts",
+        "tests/design-upgrade.test.ts",
+        "tests/simulation-workflows.test.ts",
+        "tests/skill-consistency.test.ts",
+        "tests/visual-qa-runner.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"modern design\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"modern design\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"modern design\" found in .agents/context/current.md"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-30T12:16:00.918Z"
+    },
+    {
+      "id": "DP-0483",
+      "point": 483,
+      "commit": "23191561281a9da812b188829f0688eb06d9085c",
+      "shortCommit": "2319156",
+      "date": "2026-12-30",
+      "type": "feat",
+      "scope": "muse-design",
+      "summary": "annotate dimension-mismatch visual diffs",
+      "breaking": false,
+      "files": [
+        "CHANGELOG.md",
+        "skills/agency-delivery/muse-design/references/visual-qa.md",
+        "skills/agency-delivery/muse-design/scripts/visual-qa-runner.ts",
+        "tests/visual-qa-runner.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"dimension mismatch\" found in CHANGELOG.md"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"dimension mismatch\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": [".agents/context/current.md"],
+          "evidence": "phrase \"dimension mismatch\" found in .agents/context/current.md"
+        }
+      },
+      "shipped": false,
+      "releaseTag": null,
+      "createdAt": "2026-12-30T12:16:00.918Z"
     }
   ]
 }

@@ -134,7 +134,8 @@ Load only this sub-workflow when the ask is personal practice, portfolio review,
 - [ ] Receipts use `PASS / FAIL / NOT RUN / N/A` plus `Verified / Not tested / Inferred / Blocked`; unrun tests are `NOT RUN`, never simulated previews as real devices.
 ## Routing
 - Structural grayscale layouts -> `wireframe`; visual UI/tokens -> `ui`; component libraries -> `uikit`.
-- In-product labels/errors/microcopy as the main job -> `ux-writing`; marketing/landing/long-form copy -> `muse-content:copy`.
+- In-product labels/errors/microcopy as the main job -> `ux-writing`; marketing/landing/long-form copy/narrative -> `muse-content` (`copy`, `launch`, `case-study`; frameworks as needed/suggested/asked).
+- Motion/interaction choreography -> `muse-animate` (bring in early when motion affects the flow; design records intent, animate owns execution).
 - Dense operational/analytics screens -> `dashboard`; clickable validation/prototype tests -> `prototype`.
 - Code-level audit/polish/refactor -> `audit` or `muse-refactor`.
 - Portfolio/career review -> practice sub-workflow above; never force a UI audit or design-system build.

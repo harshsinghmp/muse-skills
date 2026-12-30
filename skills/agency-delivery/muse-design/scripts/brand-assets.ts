@@ -113,7 +113,7 @@ export function generateImmersionCss(opts?: ImmersionCssOptions): string {
 
   return `/**
  * 🎨 Brand Immersion Micro-Interactions
- * Invariants: selection contrast (AA+), thin custom scrollbars, :focus-visible offset ring.
+ * Invariants: selection contrast (AA+), usable custom scrollbars, :focus-visible offset ring.
  */
 
 ::selection {
@@ -122,13 +122,13 @@ export function generateImmersionCss(opts?: ImmersionCssOptions): string {
 }
 
 * {
-  scrollbar-width: thin;
+  scrollbar-width: auto;
   scrollbar-color: var(--color-border-subtle, ${scrollbar}) transparent;
 }
 
 *::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 10px;
+  height: 10px;
 }
 
 *::-webkit-scrollbar-track {
@@ -411,6 +411,8 @@ export function auditBrandAesthetics(targetDir: string): BrandAuditResult {
   const details: string[] = [];
   const cssFiles: Array<{ file: string; css: string }> = [];
   const supportEvidence: Record<string, string> = {};
+  let scrollbarUsable = true;
+  let scrollbarIssue = "";
 
   // 1. Audit CSS files
   function scanCss(dir: string) {
@@ -434,6 +436,15 @@ export function auditBrandAesthetics(targetDir: string): BrandAuditResult {
             if (content.includes("scrollbar-width") || content.includes("scrollbar-color")) {
               checks.customScrollbars = true;
               supportEvidence.customScrollbars ??= `${relative(targetDir, full)} tokenizes scrollbar width/color`;
+              if (/scrollbar-width\s*:\s*thin\b/i.test(content)) {
+                scrollbarUsable = false;
+                scrollbarIssue ||= "scrollbar-width: thin reduces the draggable target";
+              }
+              const smallThumb = content.match(/::-webkit-scrollbar[^{]*\{[^}]*(?:width|height)\s*:\s*([1-7])px/i);
+              if (smallThumb) {
+                scrollbarUsable = false;
+                scrollbarIssue ||= `::-webkit-scrollbar thumb is only ${smallThumb[1]}px`;
+              }
             }
             if (content.includes(":focus-visible")) {
               checks.focusVisibleRing = true;
@@ -457,10 +468,12 @@ export function auditBrandAesthetics(targetDir: string): BrandAuditResult {
     details.push("⚠️ Missing ::selection brand styling (defaults to OS blue)");
   }
 
-  if (checks.customScrollbars) {
-    details.push("✅ Custom thin scrollbars configured");
+  if (checks.customScrollbars && scrollbarUsable) {
+    details.push("✅ Branded scrollbars configured with usable thumb size");
+  } else if (checks.customScrollbars) {
+    details.push(`⚠️ Custom scrollbar CSS is not usability-safe: ${scrollbarIssue}`);
   } else {
-    details.push("⚠️ Missing scrollbar-color/scrollbar-width tokenization");
+    details.push("ℹ️ Native scrollbars retained (optional brand expression; N/A)");
   }
 
   if (checks.focusVisibleRing) {
@@ -596,7 +609,7 @@ export function auditBrandAesthetics(targetDir: string): BrandAuditResult {
 
   const statuses: BrandAuditResult["statuses"] = {
     selectionStyling: checks.selectionStyling ? "PASS" : "FAIL",
-    customScrollbars: checks.customScrollbars ? "PASS" : "FAIL",
+    customScrollbars: checks.customScrollbars ? (scrollbarUsable ? "PASS" : "FAIL") : "N/A",
     focusVisibleRing: checks.focusVisibleRing ? "PASS" : "FAIL",
     adaptiveFaviconSvg: checks.adaptiveFaviconSvg ? "PASS" : "FAIL",
     webAppManifest: checks.webAppManifest ? "PASS" : "FAIL",
@@ -605,7 +618,8 @@ export function auditBrandAesthetics(targetDir: string): BrandAuditResult {
   const evidence: BrandAuditResult["evidence"] = {
     selectionStyling: supportEvidence.selectionStyling ?? "No ::selection rule found in scanned CSS files",
     customScrollbars:
-      supportEvidence.customScrollbars ?? "No scrollbar-width/scrollbar-color rule found in scanned CSS files",
+      supportEvidence.customScrollbars ??
+      "No custom scrollbar CSS; native scrollbars retained (optional brand expression, N/A)",
     focusVisibleRing: supportEvidence.focusVisibleRing ?? "No :focus-visible rule found in scanned CSS files",
     adaptiveFaviconSvg: supportEvidence.adaptiveFaviconSvg ?? "public/favicon.svg not found",
     webAppManifest: supportEvidence.webAppManifest ?? "public/site.webmanifest not found",
@@ -632,13 +646,24 @@ export function auditBrandAesthetics(targetDir: string): BrandAuditResult {
   const criticalFailures: string[] = [];
   if (!checks.selectionStyling) criticalFailures.push("selectionStyling");
   if (!checks.focusVisibleRing) criticalFailures.push("focusVisibleRing");
+  if (checks.customScrollbars && !scrollbarUsable) criticalFailures.push("customScrollbars");
   for (const pair of pairs) {
     if (pair.status === "FAIL") criticalFailures.push(`contrast:${pair.pair}`);
   }
   const criticalFailure = criticalFailures.length > 0;
 
-  const passedCount = Object.values(checks).filter(Boolean).length;
-  let score = Math.round((passedCount / 5) * 100);
+  // Native scrollbars are acceptable; only count scrollbar styling when the
+  // project opted into custom scrollbar CSS.
+  const requiredPassed = [
+    checks.selectionStyling,
+    checks.focusVisibleRing,
+    checks.adaptiveFaviconSvg,
+    checks.webAppManifest,
+  ].filter(Boolean).length;
+  const optionalScrollbarCount = checks.customScrollbars ? 1 : 0;
+  const optionalScrollbarPassed = checks.customScrollbars && scrollbarUsable ? 1 : 0;
+  const totalWeighted = 4 + optionalScrollbarCount;
+  let score = Math.round(((requiredPassed + optionalScrollbarPassed) / totalWeighted) * 100);
   if (criticalFailure) score = Math.min(score, 79);
   const passed = score >= 80 && !criticalFailure;
 

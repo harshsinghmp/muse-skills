@@ -110,7 +110,8 @@
 
 ## Routing
 
-- Approved structure → `ui` for visual design; copy only → `ux-writing`.
+- Approved structure → `ui` for visual design; in-product copy only → `ux-writing`; campaign narrative/offer → `muse-content` (`copy`, `launch`; frameworks as needed/suggested/asked).
+- Motion/scroll behavior exploration → `muse-animate` (`find`/audit early); no animation is valid.
 - Dense data/operations screens → `dashboard`; flow/IA rework → `ux`.
 - Data-shape or analytics questions → `analytics` (reporting mode).
 - Clickable validation after structure → `prototype`.

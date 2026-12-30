@@ -209,6 +209,25 @@ bun skills/agency-delivery/muse-design/scripts/tell-scan.ts check path/to/src --
 bun skills/agency-delivery/muse-design/scripts/tell-scan.ts check path/to/src --json --strict
 ```
 
+## Visual QA runner and modern companions
+
+`scripts/visual-qa-runner.ts` captures mobile through emulated 4K/5K CSS
+viewports, checks horizontal overflow, pixel-diffs PNGs against a baseline
+directory (`.diff.png` hotspots; hash fallback), and supports
+`--update-baseline` after review. Browser resolution: explicit
+`--channel`/`--executable-path` → system Chrome/Chromium/Edge scan → existing
+Playwright browser → automatic full Playwright Chromium download when none is
+found (`--no-install-browser` opts out). Without Playwright it reports
+`NOT RUN`.
+
+Additional section-addressed references extend the canonical 2027 standard:
+`color-tokens.md` (OKLCH + token tiers), `responsive-css.md`,
+`semantics-accessibility.md`, `motion-performance.md`, and `visual-qa.md`.
+
+Co-design partners: `muse-content` for campaign/landing/product copy and
+narrative (frameworks as needed/suggested/asked) and `muse-animate` for motion
+execution, performance, and reduced-motion verification.
+
 ## How it works
 
 1. **Intake** — the department gate in SKILL.md Quick Reference.

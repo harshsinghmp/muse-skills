@@ -17,6 +17,11 @@ export const SUPPORT_REFERENCES: Record<string, string[]> = {
     "decision-adoption.md",
     "web-standards-2027.md",
     "design-critic-2027.md",
+    "color-tokens.md",
+    "responsive-css.md",
+    "semantics-accessibility.md",
+    "motion-performance.md",
+    "visual-qa.md",
   ],
   "muse-obliterate": ["pacman-orphans.md"],
 };

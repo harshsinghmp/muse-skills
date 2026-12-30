@@ -4,7 +4,7 @@ aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "
 description: "Full website design department: evidence-guided design from a brief or reference — UI design, UX flows, in-product UX writing, dashboards, wireframes, logos, brand identity, social templates, graphic assets, prototypes, component UI kits, visual storytelling, canvas previews, and 3D web scenes — eighteen modes with decision adoption, design authority, taste controls, validated theses, persistent design-contract validation, read-only source extraction, prompt craft, generated-output curation, tell-scan, and kept audit reports. Use when asked to design a website, page, screen, or dashboard, write UX microcopy, wireframe or mock up, design a logo or identity, build social templates, produce graphic assets, prototype flows, build UI kits, architect visual narratives, preview components, integrate 3D assets, run a design audit or tell scan, craft prompts or curate AI output, or extract a design system from a screenshot, URL, or design file. Not for UI refactoring (muse-refactor) or animation (muse-animate)."
 argument-hint: "[ui|ux|wireframe|logo|branding|socials|graphics|prototype|uikit|story|canvas|3d|audit|brand-immersion|slides|scope|ux-writing|dashboard]"
 user-invocable: true
-version: 2.12.0
+version: 2.13.0
 author: Harsh Singh
 license: Apache-2.0
 platforms: [macos, linux, windows]
@@ -13,15 +13,15 @@ metadata:
   category: agency-delivery
   priority: 23
   aliases: ["design-department", "ui-design", "visual-design", "graphic-design", "branding", "wireframe", "logo-design", "brandkit", "banner-creator", "uikit", "visual-storyteller", "storyboarding", "3d-design", "canvas", "canvas-relay", "extract-design", "design-tokens", "layout-tree", "design"]
-  suggested_skills: ["muse-refactor", "muse-animate", "muse-new-project"]
+  suggested_skills: ["muse-content", "muse-animate", "muse-refactor", "muse-new-project"]
   hermes:
     tags: ["design", "ui", "ux", "wireframe", "logo", "branding", "brand-identity", "social-media-design", "graphics", "visual-design", "design-tokens", "typography", "color", "layout", "brandkit", "banner-creator", "uikit", "visual-storytelling", "storyboard", "narrative-arc", "data-storytelling", "3d", "interactive-3d", "webgl", "brand-immersion", "favicon", "canvas", "canvas-relay", "ux-writing", "dashboard", "prompt-craft", "prompt-library", "ai-curation", "logo-geometry", "logo-book", "deck-plan", "motion-storyboard", "story-timing", "media-generation", "media-brief", "scroll-motion", "rendered-motion", "audit-report", "tell-scan", "kept-reports"]
     related_skills: ["muse-refactor", "muse-animate", "muse-new-project"]
-    suggested_skills: ["muse-refactor", "muse-animate", "muse-new-project"]
+    suggested_skills: ["muse-content", "muse-animate", "muse-refactor", "muse-new-project"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"]
   openclaw:
     category: agency-delivery
-    suggested_skills: ["muse-refactor", "muse-animate", "muse-new-project"]
+    suggested_skills: ["muse-content", "muse-animate", "muse-refactor", "muse-new-project"]
     primary_triggers: ["design a website", "design a landing page", "create a wireframe", "design a logo", "build a brand identity", "social media templates", "design our dashboard", "write UX copy", "error messages", "graphic design", "ui kit", "brandkit", "banner creator", "visual storytelling", "storyboard", "3d scene", "interactive 3d", "brand immersion", "adaptive favicon", "brand assets audit", "design canvas", "canvas relay", "live component preview", "prompt craft", "prompt library", "curate AI design output", "logo geometry", "logo preview sheet", "logo book", "slide plan", "deck preflight", "motion storyboard", "story timing", "image generation rules", "video generation rules", "media brief", "scroll motion", "rendered motion checks", "design audit report", "tell scan", "kept audit reports"]
     requires_tools: ["bash", "view_file", "write_to_file", "replace_file_content", "grep_search", "find_by_name"]
   compatibility: [hermes, openclaw, claude-code, codex, cursor, gemini-cli, opencode]
@@ -83,6 +83,11 @@ applies in any mode, load `references/decision-adoption.md` §1 and use
 | [decision-adoption.md](references/decision-adoption.md) | decision request and decider/approver map, incentives, reframe gate, objection evidence pack, pre-wire, adoption follow-through, situation playbook, ethics, validated thesis and `Allowed patterns`, approval sentence | `ui`, `ux`, `branding`, `prototype`, `slides`, `scope`, `audit`; any mode when a Deliverable ladder decision check applies | cite numbered section(s), e.g. §1 Decision and stakeholder map, §9 Validated thesis |
 | [web-standards-2027.md](references/web-standards-2027.md) | 2027 viewport baseline and test matrix, modern CSS (Grid/Flexbox, container queries, `clamp()`, fluid tokens, viewport units, safe areas), responsive media, fixed-value exceptions, WCAG 2.2 AA, Core Web Vitals p75, applicability/N/A and QA evidence | all routed modes, scoped by §1 and §10 | cite numbered section(s), e.g. §2 Viewports, §8 Accessibility, §10 QA |
 | [design-critic-2027.md](references/design-critic-2027.md) | strict weighted rubric, bands, auto-rejection, severities, six-field findings, evidence labels, responsive critic checks, remediation re-review | `audit`, `ui`, `wireframe`, `dashboard`, `uikit`, `prototype`, `canvas`, `scope`; any review/QA pass | cite numbered section(s), e.g. §2 Scorecard, §5 Findings |
+| [color-tokens.md](references/color-tokens.md) | OKLCH colour architecture, primitive→semantic→component token tiers, CSS custom properties, actual pair contrast validation, themes/gamut/fallbacks | `ui`, `branding`, `uikit`, `brand-immersion`, `scope`, `canvas`, `audit`, `dashboard`, `prototype` | cite numbered section(s), e.g. §2 Token tiers |
+| [responsive-css.md](references/responsive-css.md) | 320–5K spectrum, modern CSS, fluid type/spacing, container queries, large-screen composition, responsive media | `ui`, `wireframe`, `ux`, `dashboard`, `uikit`, `audit`, `scope`, `canvas`, `prototype` | cite numbered section(s), e.g. §1 Spectrum |
+| [semantics-accessibility.md](references/semantics-accessibility.md) | semantic HTML, landmarks/names, ARIA hierarchy, keyboard/focus, forms/feedback/media, WCAG 2.2 AA verification | `ui`, `wireframe`, `ux`, `dashboard`, `uikit`, `audit`, `scope`, `canvas`, `prototype`, `3d`, `ux-writing` | cite numbered section(s), e.g. §1 Semantic HTML |
+| [motion-performance.md](references/motion-performance.md) | motion principles/states, CSS transforms/easing, scroll/View Transitions as enhancement, reduced motion, Core Web Vitals, performance verification | `ui`, `uikit`, `dashboard`, `audit`, `scope`, `canvas`, `prototype`, `3d` | cite numbered section(s), e.g. §4 Performance |
+| [visual-qa.md](references/visual-qa.md) | full viewport/input matrix, 4K/5K emulation protocol, screenshot/pixel-diff protocol, defect checklist, accessibility/motion/performance probes, QA gate | `ui`, `wireframe`, `audit`, `uikit`, `dashboard`, `canvas`, `prototype`, `brand-immersion`, `3d`, `scope` | cite numbered section(s), e.g. §1 Viewport matrix |
 
 Templates: `templates/state-matrix.md`, `templates/component-doc.md`,
 `templates/handoff-packet.md`, `templates/decision-brief.md`,
@@ -98,6 +103,35 @@ motion/scroll design or review). The design contract is the persistent system of
 tokens, rationale, canonical sections, contrast pairs, and component bindings.
 `templates/saas.md` and `templates/developer.md` are adaptable layout starter
 skeletons — starting hypotheses, not mandatory formulas.
+
+## Cross-skill collaboration (co-design from the start)
+
+High-impact design is a team result, not a handoff afterthought. When the task
+needs words or motion, bring the owning skill in **at intake** alongside the
+resolved design mode; keep the design skill's one-mode rule while partners work
+in their own modes.
+
+- **Content partner — `muse-content`:** when the page/flow lacks a strong
+  narrative, offer, headline, or conversion structure, call the relevant
+  `muse-content` mode (`copy` for website/landing/product copy, `launch` for
+  launches, `case-study` for proof stories, etc.) before locking layout. Its
+  copywriting frameworks (AIDA, PAS/PASTOR, 4 Ps, PRUNE, SLAP, So What?, PAPA,
+  Star-Story-Solution, SPIN, QUEST, ACCA, etc.) are a **menu, not a mandate** —
+  use one when useful, suggest it when it fits, or ask when the choice changes
+  the direction. Never force a framework or duplicate marketing copy inside
+  design specs; `ux-writing` remains the owner of in-product microcopy.
+- **Motion partner — `muse-animate`:** when motion, scroll choreography,
+  transitions, micro-interactions, or 3D/WebGL affect the concept, call
+  `muse-animate` (build/review/improve/audit/find or 3D/motion-dev modes as
+  appropriate) as a co-designer. Design owns composition, motion intent, and
+  tokens; `muse-animate` owns motion execution, library choice, performance, and
+  reduced-motion verification. “No animation” is a valid outcome when motion
+  does not add meaning.
+- **Working pattern:** name partner skills and the open content/motion
+  decisions in the Design Read/Assumptions, run content/motion discovery early
+  enough to shape layout, and hand off with tokens, motion intent, content deck,
+  and QA receipts. Do not let a design mode silently invent content strategy or
+  animation implementation when a partner skill owns it.
 
 ## When to Use
 
@@ -142,9 +176,11 @@ Layout template details:
   `muse-webdev`; `muse-design` supplies tokens/specs/readiness, not silent
   migration.
 - Adding motion or animation → `muse-animate`; design defines motion intent only.
+  Invite it early when motion shapes the concept; no animation is a valid outcome.
 - Scaffolding the project repository → `muse-new-project`.
-- Marketing/landing/long-form copy → `muse-content:copy`; `ux-writing` owns
-  in-product copy.
+- Marketing/landing/long-form copy or conversion narrative → `muse-content`
+  (`copy`, `launch`, `case-study`, etc.; copywriting frameworks used as needed,
+  suggested, or asked — never forced); `ux-writing` owns in-product copy.
 - Analytics metric/reporting strategy → `muse-analytics:dashboards`; `dashboard`
   owns the product UI.
 
@@ -520,8 +556,10 @@ Design-specific safety:
   other non-web artifacts instead of marking `N/A` with a reason.
 - Hover-only affordances on touch; missing keyboard path; color-only state cues;
   missing labels/errors, keyboard traps, or focus loss in dialogs/navigation.
-- Default OS artifacts: generic blue `::selection`, default scrollbars, unpadded
-  focus rectangles, or static dark favicons.
+- Accidental OS artifacts: generic blue `::selection`, unpadded focus rectangles,
+  or static dark favicons. Brand-tinted scrollbars are optional expression;
+  native scrollbars are acceptable (`N/A`), while custom scrollbars must keep a
+  usable 10–12px thumb and contrast (never `thin`/6px).
 - Page-to-page aesthetic drift — one token set per project, extended, never forked.
 - Crowding dashboards with marketing hero patterns or decorative icon grids.
 - Delivering pictures without token/spec receipts or starting migration from a
@@ -564,9 +602,20 @@ Design-specific safety:
 
 ---
 
+## Visual QA runner (`scripts/visual-qa-runner.ts`)
+
+Playwright/playwright-core multi-viewport capture runner with horizontal-overflow
+checks, built-in PNG pixel diff (`.diff.png` hotspots; hash fallback), baseline
+approval (`--update-baseline`), and emulated 4K/5K CSS viewports. Browser
+resolution prefers explicit `--channel`/`--executable-path`, then scans system
+Chrome/Chromium/Edge, then Playwright-managed browser, then downloads full
+Playwright Chromium when no local browser exists (`--no-install-browser` opts
+out). Without Playwright it reports `NOT RUN`, never a false pass. Writes only to
+`--out` / baseline paths; physical 4K/5K/HDR remain `NOT RUN` unless tested.
+
 ## Verification
 
-- [ ] Exactly one mode resolved and its reference playbook followed end to end.
+- [ ] Exactly one design mode resolved and its reference playbook followed end to end; `muse-content` (copy/narrative frameworks as needed/suggested/asked) and `muse-animate` (motion execution) named when needed, ownership clear.
 - [ ] Decision and adoption brief exists or is `N/A` with a reason; the single
       decision requested and adoption signal are recorded.
 - [ ] Every visual decision traces to an intake input (goal, audience, brand, or
@@ -591,7 +640,9 @@ Design-specific safety:
       no fixed px without documented exception.
 - [ ] Component states and responsive behavior specified and checked at
       1440/390/320/768/1280/1920 plus the full matrix where applicable;
-      mobile-first architecture and intentional mobile layout confirmed.
+      mobile-first architecture and intentional mobile layout confirmed. 4K/5K
+      layout may be validated with emulated CSS viewports (3840×2160 /
+      5120×2880, DSF 1) labelled emulated; physical/HDR remains `NOT RUN`.
 - [ ] Performance p75 targets (LCP ≤2.5s, INP ≤200ms, CLS ≤0.1) addressed with
       actual field/lab evidence or explicitly `NOT RUN`; media formats/sizes,
       dimensions, fonts, JS/DOM discipline and layout stability documented.

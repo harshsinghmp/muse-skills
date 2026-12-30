@@ -40,6 +40,10 @@ Use this section before changing or auditing UI, layouts, or assets.
   measured (contrast ratio, dimensions, timing, exit code).
 - For dynamic checks that need a browser, state the browser/tool and width; if
   absent, mark `NOT RUN` with the reason.
+- For large screens without hardware, use CSS viewport emulation
+  (`3840×2160`, `5120×2880`, DSF 1) and label `PASS — emulated layout`; physical
+  display/HDR/device performance stays `NOT RUN — physical display/HDR`. Refresh
+  baselines with approval only after reviewing the diff (`--update-baseline`).
 - Measured outputs (typography, colour, favicon, motion, canvas, 3D) report
   numeric evidence rather than subjective claims.
 
@@ -100,6 +104,7 @@ Use this section as the default output shape for the checks table.
 | Keyboard path | manual tab pass | NOT RUN | no browser session |
 | 1440/390/320/768/1280/1920 layout | browser screenshots | PASS | baseline captured before edit |
 | Full matrix (320–3440) | browser sweep | NOT RUN | list forbidden if no browser |
+| 4K/5K layout | emulated CSS viewports 3840×2160 / 5120×2880 | PASS / NOT RUN | label emulated layout; physical/HDR `NOT RUN` |
 ```
 
 - Keep receipts concise. Prefer one row per check with an exact number or
