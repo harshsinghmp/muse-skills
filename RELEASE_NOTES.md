@@ -1,3 +1,53 @@
+# 🏛️ Muse Skills v11.0.2 — Portable Doctor Foreign-Skill Fix and SEO Reference Refresh
+
+> **Patch release: portable doctor now ignores unrelated skills sharing the skills root, the SEO/AEO upstream reference lock is refreshed, and the release workflow action is bumped to the current v3 patch.** 1,303 automated tests across 103 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## ✨ Highlights
+
+### 🩺 Portable doctor ignores foreign skills
+- Muse-owned skill names are derived from the installed dispatch directory (fallback `muse-*` prefix), so unrelated skills such as `find-skills` no longer cause false missing-command failures in harness surfaces or Claude/Amp mirrors.
+- `skills-installed` reports how many unrelated skills were ignored.
+
+### 🔗 Upstream reference lock refreshed
+- Reviewed upstream drift for `every-app/open-seo`, `everyinfra/seo-skills`, and `coreyhaines31/marketingskills`; pinned the reviewed commits in `skills/agency/muse-seo/upstream-lock.json`.
+- `seo-upstream-sync.ts --check-only` now reports 0 updates across 6 sources and 0 offline failures; tracking issue #667 is closed.
+
+---
+
+## 🛠️ What Changed in v11.0.2
+
+### 🐛 Fixes
+- **Portable doctor foreign-skill isolation:** exclude non-Muse skill directories from skill/mode counts, harness-surface expectations, and mirror checks, with regression coverage in `tests/portable-doctor.test.ts` by @harshsinghmp in #740.
+
+### 🏗️ Infrastructure
+- **SEO/AEO upstream reference lock:** refreshed `skills/agency/muse-seo/upstream-lock.json` after manual diff review; no remote prompt text auto-merged by @harshsinghmp in #742.
+- **Release workflow action:** bumped `softprops/action-gh-release` from 3.0.6 to 3.1.1 by @dependabot[bot] in #733.
+
+### 📚 Documentation
+- **Post-release ledger and context:** advanced docs-ledger watermark to DP-0504, refreshed `.agents/context/current.md` with v11.0.1 shipped state and triage results by @harshsinghmp in #743.
+
+---
+
+## 📊 Verification
+
+| Metric | v11.0.1 | v11.0.2 |
+|:---|:---|:---|
+| Automated Tests | 1,302 | **1,303** |
+| Test Files | 103 | **103** |
+| Slash Commands per Harness | 471 | **471** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v11.0.1...v11.0.2
+
 # 🏛️ Muse Skills v11.0.1 — Installer Node Fallback Repair
 
 > **Patch release: fixes the v11.0.0 remote installer crash under the Node/tsx fallback, makes setup and doctor runtime-neutral, and discovers Bun outside PATH when it is installed in common locations.** 1,302 automated tests across 103 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.

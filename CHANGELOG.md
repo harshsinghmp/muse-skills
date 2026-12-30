@@ -4,9 +4,18 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [11.0.2] - 2026-12-30
+
+### Changed
+
+- **Upstream SEO/AEO reference lock refreshed** (`skills/agency/muse-seo/upstream-lock.json`, issue #667): reviewed upstream drift and pinned current commits for `every-app/open-seo` (`b0686cc0`), `everyinfra/seo-skills` (`ea68b18a`), and `coreyhaines31/marketingskills` (`47035bbd`); `seo-upstream-sync.ts --check-only` reports 0 updates across 6 sources with 0 offline failures.
+- **Release workflow action refreshed** (`.github/workflows/release.yml`, #733): bumped `softprops/action-gh-release` from 3.0.6 to 3.1.1 (`4b16ca36`).
+
 ### Fixed
 
 - **Portable doctor ignores unrelated skills sharing the skills root** (`skills/core/muse-updateagents/scripts/doctor.ts`, `tests/portable-doctor.test.ts`): doctor now derives Muse-owned skill names from the installed dispatch directory (falling back to the `muse-*` prefix), so foreign skills such as `find-skills` are excluded from skill counts, mode checks, harness-surface expectations, and Claude/Amp mirror checks instead of producing false missing-command failures; the skills-installed check reports ignored unrelated skills. Added regression coverage.
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v11.0.1...v11.0.2
 
 ## [11.0.1] - 2026-12-30
 

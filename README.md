@@ -7,7 +7,7 @@
 **Production-grade skills for AI coding agents. Turn any coding assistant into an autonomous senior engineering team and full-service digital agency with persistent context, automated verification gates, and zero external dependencies.**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=for-the-badge)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-11.0.1-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
+[![Version](https://img.shields.io/badge/Version-11.0.2-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
 [![Skills Count](https://img.shields.io/badge/Skills-46%20Available-purple.svg?style=for-the-badge)](#-complete-skill-catalog)
 [![Tests Passing](https://img.shields.io/badge/Tests-CI%20Green%20Required-brightgreen.svg?style=for-the-badge)](.github/workflows/ci.yml)
 [![Runtime Compatibility](https://img.shields.io/badge/Compatible%20With-OpenCode%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Hermes%20%7C%20OpenClaw-orange.svg?style=for-the-badge)](#-runtime-compatibility)
@@ -19,7 +19,7 @@
 npx skills add harshsinghmp/muse-skills
 
 # 🚀 Option B: Instant Remote Setup (46 Skills + 471 Slash Commands Per Harness — No Clone Needed)
-curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v11.0.1/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v11.0.2/scripts/install.sh | bash
 
 # 🛠️ Option C: Manual Setup (From Source)
 git clone https://github.com/harshsinghmp/muse-skills.git && cd muse-skills && bun run setup
@@ -29,6 +29,7 @@ git clone https://github.com/harshsinghmp/muse-skills.git && cd muse-skills && b
 
 ## 🆕 What's New
 
+- **Portable doctor foreign-skill fix and SEO reference refresh** (v11.0.2): portable doctor now ignores unrelated skills sharing the skills directory (such as `find-skills`) instead of reporting false missing commands; refreshed the `muse-seo` upstream reference lock after review; bumped `action-gh-release` to 3.1.1; 1,303 automated tests across 103 files. See [`RELEASE_NOTES.md`](RELEASE_NOTES.md) for the full v11.0.2 notes.
 - **Installer Node fallback repaired** (v11.0.1): the remote installer now runs cleanly under Node + pinned `tsx` (removed Bun-only `import.meta.dir`/`__dirname`/`Bun.*` APIs from setup and doctor paths), discovers Bun at common install locations before the Node fallback, and ships regression tests for the fallback contract; 1,302 automated tests across 103 files. See [`RELEASE_NOTES.md`](RELEASE_NOTES.md) for the full v11.0.1 notes.
 - **Semantic category paths and shorter skill names** (v11.0.0): shortened category folders and labels (`agency`, `core`, `context`, `quality`, `design`, `reflection`), moved `muse-design` into the Design category, normalized every skill heading and README title to its registered `muse-*` name, renamed dated references to `web-standards.md` and `design-critic.md`, updated every repository path and generated surface, and removed obsolete historical snapshots; 1,300 automated tests across 102 files. See [`RELEASE_NOTES.md`](RELEASE_NOTES.md) for the full v11.0.0 notes.
 - **Modern design companions, visual QA runner, and co-design routing** (v10.6.0): `muse-design` 2.13.0 adds five section-addressed references (`color-tokens`, `responsive-css`, `semantics-accessibility`, `motion-performance`, `visual-qa`), extends the 2027 web standard with 4K/5K emulation and modern platform rules, corrects OKLCH contrast/APCA/scrollbar guidance, and introduces `scripts/visual-qa-runner.ts` for Playwright/playwright-core viewport captures, PNG pixel diffs, desktop baseline approval, system Chrome/Chromium/Edge scanning, and automatic Playwright Chromium fallback. `muse-content` and `muse-animate` are documented as co-design partners; 1,300 automated tests across 102 files. See [`RELEASE_NOTES.md`](RELEASE_NOTES.md) for the full v10.6.0 notes.
