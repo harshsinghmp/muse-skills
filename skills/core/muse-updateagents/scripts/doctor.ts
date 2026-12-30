@@ -118,6 +118,30 @@ function readRegistry(skillsRoot: string): Registry | null {
 }
 
 /**
+ * Muse-owned skill names, read from the installed dispatch directory. The
+ * shared skills root can contain unrelated suites (for example `find-skills`);
+ * those directories and their commands must never be counted as Muse drift.
+ */
+function readDispatchSkillNames(skillsRoot: string): string[] {
+  const dispatchPath = path.join(skillsRoot, "muse-secretary", "references", "dispatch.md");
+  if (!fs.existsSync(dispatchPath)) return [];
+  try {
+    const text = fs.readFileSync(dispatchPath, "utf8");
+    const start = text.indexOf("<!-- agency-directory:start -->");
+    const end = text.indexOf("<!-- agency-directory:end -->");
+    if (start === -1 || end <= start) return [];
+    const names = new Set<string>();
+    for (const line of text.slice(start, end).split("\n")) {
+      const skill = line.match(/^\|\s*\*\*`([a-z0-9-]+)`\*\*\s*\|/)?.[1];
+      if (skill) names.add(skill);
+    }
+    return [...names];
+  } catch {
+    return [];
+  }
+}
+
+/**
  * The two surface checks cannot be repaired from an installed tree: the
  * registry and the dispatch generator live in the source repository and are
  * deliberately not shipped. `--fix` can only re-export when the workspace *is*
@@ -166,17 +190,26 @@ export function runPortableDoctor(
     repairedSurfaces = result.status === 0;
   }
 
-  // A skill directory is one that contains SKILL.md.
-  const skills = isDir(skillsRoot)
+  // A skill directory is one that contains SKILL.md. Only Muse-owned skills
+  // count: unrelated suites sharing the skills root are ignored everywhere.
+  const installedSkills = isDir(skillsRoot)
     ? fs
         .readdirSync(skillsRoot)
         .filter((entry) => fs.existsSync(path.join(skillsRoot, entry, "SKILL.md")))
         .sort()
     : [];
+  const dispatchSkillNames = new Set(readDispatchSkillNames(skillsRoot));
+  const ownedSkill = (name: string) =>
+    dispatchSkillNames.size > 0 ? dispatchSkillNames.has(name) : name.startsWith("muse-");
+  const skills = installedSkills.filter(ownedSkill);
+  const foreignSkills = installedSkills.length - skills.length;
   checks.push({
     id: "skills-installed",
     ok: skills.length > 0,
-    detail: skills.length > 0 ? `${skills.length} skills in ${skillsRoot}` : `no skills found in ${skillsRoot}`,
+    detail:
+      skills.length > 0
+        ? `${skills.length} skills in ${skillsRoot}${foreignSkills > 0 ? ` (${foreignSkills} unrelated skill(s) ignored)` : ""}`
+        : `no skills found in ${skillsRoot}`,
   });
 
   const marker = path.join(skillsRoot, ".muse-version");

@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Portable doctor ignores unrelated skills sharing the skills root** (`skills/core/muse-updateagents/scripts/doctor.ts`, `tests/portable-doctor.test.ts`): doctor now derives Muse-owned skill names from the installed dispatch directory (falling back to the `muse-*` prefix), so foreign skills such as `find-skills` are excluded from skill counts, mode checks, harness-surface expectations, and Claude/Amp mirror checks instead of producing false missing-command failures; the skills-installed check reports ignored unrelated skills. Added regression coverage.
+
 ## [11.0.1] - 2026-12-30
 
 ### Fixed
