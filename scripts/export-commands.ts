@@ -20,6 +20,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   commandDestinations,
   expandHarnessPath,
@@ -29,7 +30,18 @@ import {
 } from "./harness-registry";
 import { isNonRoutedSupportReference } from "./support-references";
 
-const REPO_ROOT = path.resolve(__dirname, "..");
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+function isEntryPoint(): boolean {
+  if (typeof import.meta.main === "boolean") return import.meta.main;
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return path.resolve(entry) === fileURLToPath(import.meta.url);
+  } catch {
+    return false;
+  }
+}
 const SKILLS_JSON_PATH = path.join(REPO_ROOT, "skills.json");
 const MIGRATION_MANIFEST_PATH = path.join(REPO_ROOT, "skills-migration.json");
 
@@ -1218,7 +1230,7 @@ export function formatLegacyPruneReport(report: LegacyPruneReport): string {
   return lines.join("\n");
 }
 
-if (import.meta.main) {
+if (isEntryPoint()) {
   const args = process.argv.slice(2);
   const argValue = (flag: string): string | undefined => {
     const idx = args.indexOf(flag);
@@ -1293,8 +1305,14 @@ if (import.meta.main) {
   if (args.includes("--onboard") || args.includes("--interview")) {
     const isGlobal = !args.includes("--project");
     const updateagentsScript = path.join(REPO_ROOT, "skills/core/muse-updateagents/scripts/updateagents.ts");
-    spawnSync("bun", [updateagentsScript, "--onboard", isGlobal ? "--global" : ""].filter(Boolean), {
-      stdio: "inherit",
-    });
+    const isBun = typeof (globalThis as { Bun?: unknown }).Bun !== "undefined";
+    const runner = isBun ? process.execPath : process.platform === "win32" ? "npx.cmd" : "npx";
+    const runnerArgs = [
+      ...(isBun ? [] : ["--yes", "tsx@4.19.2"]),
+      updateagentsScript,
+      "--onboard",
+      isGlobal ? "--global" : "",
+    ].filter(Boolean);
+    spawnSync(runner, runnerArgs, { stdio: "inherit" });
   }
 }

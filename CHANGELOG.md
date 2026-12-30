@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Node fallback in remote installer and portable doctor** (`scripts/install.sh`, `scripts/harness-registry.ts`, `scripts/export-commands.ts`, `skills/core/muse-updateagents/scripts/{doctor,updateagents,github-scaffold}.ts`, `skills/core/muse-new-project/scripts/new-project.ts`): the v11.0.0 installer's Node/tsx path crashed with `TypeError: The "paths[0]" argument must be of type string` because setup scripts used Bun-only `import.meta.dir`/`__dirname`; removed all Bun-only path/global APIs from the installer fallback chain (`import.meta.dir`, `__dirname`, `Bun.spawnSync`, `Bun.argv`), made entry-point detection runtime-neutral, and made `install.sh` discover Bun at common install paths (`~/.local/bin/bun`, `~/.bun/bin/bun`, `/usr/local/bin/bun`, `/opt/homebrew/bin/bun`) before falling back to pinned `tsx`. Added regression contract tests in `tests/installer-node-fallback.test.ts`.
+
 ## [11.0.0] - 2026-12-30
 
 ### Breaking Changes

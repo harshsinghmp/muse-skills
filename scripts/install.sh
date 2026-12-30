@@ -74,7 +74,22 @@ echo "================================================================"
 
 # ─── 1. Verify Runtime (Bun preferred, Node fallback) ────────────────────────
 RUNTIME=""
-if command -v bun >/dev/null 2>&1; then
+BUN_BIN=""
+find_bun() {
+  if command -v bun >/dev/null 2>&1; then
+    command -v bun
+    return 0
+  fi
+  local candidate
+  for candidate in "${HOME}/.local/bin/bun" "${HOME}/.bun/bin/bun" "/usr/local/bin/bun" "/opt/homebrew/bin/bun"; do
+    if [ -x "${candidate}" ]; then
+      printf '%s\n' "${candidate}"
+      return 0
+    fi
+  done
+  return 1
+}
+if BUN_BIN="$(find_bun)"; then
   RUNTIME="bun"
 elif command -v node >/dev/null 2>&1; then
   RUNTIME="node"
@@ -213,7 +228,7 @@ fi
 # Pinned TypeScript runner for the Node fallback (never a floating npx package).
 run_ts() {
   if [ "${RUNTIME}" = "bun" ]; then
-    bun "$@"
+    "${BUN_BIN}" "$@"
   else
     npx --yes tsx@4.19.2 "$@"
   fi

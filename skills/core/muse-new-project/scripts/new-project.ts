@@ -15,7 +15,18 @@
  *   bun new-project/scripts/new-project.ts [targetPath] [options]
  */
 
-const IS_ENTRY_POINT = import.meta.main;
+function detectEntryPoint(): boolean {
+  if (typeof import.meta.main === "boolean") return import.meta.main;
+  const entry = process.argv[1];
+  if (!entry) return false;
+  try {
+    return resolve(entry) === fileURLToPath(import.meta.url);
+  } catch {
+    return false;
+  }
+}
+
+const IS_ENTRY_POINT = detectEntryPoint();
 
 if (IS_ENTRY_POINT) {
   process.on("unhandledRejection", (reason) => {
@@ -40,6 +51,7 @@ import {
 import os from "node:os";
 import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import {
   detectAgentTemplateProfile,
@@ -49,7 +61,7 @@ import {
 import { scaffoldGitHubAssets } from "../../muse-updateagents/scripts/github-scaffold";
 
 // Template source of truth located in muse-updateagents/templates/
-const SCRIPT_DIR = resolve(import.meta.dir, "..");
+const SCRIPT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const REPO_ROOT = resolve(SCRIPT_DIR, "../../..");
 function resolveTemplatesDir(): string {
   const sibling = join(SCRIPT_DIR, "../muse-updateagents/templates");
@@ -71,7 +83,7 @@ function installAgentExcludes(targetDir: string): boolean {
 
 // CLI Flags Parsing
 const { values, positionals } = parseArgs({
-  args: IS_ENTRY_POINT ? Bun.argv.slice(2) : [],
+  args: IS_ENTRY_POINT ? process.argv.slice(2) : [],
   options: {
     name: { type: "string", short: "n" },
     desc: { type: "string", short: "d" },
