@@ -1,3 +1,66 @@
+# 🏛️ Muse Skills v10.6.0 — Modern Design Companions, Visual QA Runner, and Co-Design Routing
+
+> **Minor release: extends `muse-design` with OKLCH token architecture, modern CSS and accessibility companions, 4K/5K emulation, a Playwright-based visual QA runner with pixel diffs and baseline approval, corrected contrast tooling, and explicit `muse-content` / `muse-animate` co-design routing.** 1,300 automated tests across 102 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## ✨ Highlights
+
+### 🎨 Modern `muse-design` 2.13.0
+- **Five section-addressed companions:** `color-tokens`, `responsive-css`, `semantics-accessibility`, `motion-performance`, and `visual-qa` — registered as non-routed support references and layered onto the canonical 2027 web standard.
+- **Full responsive architecture:** 320px–5K guidance with 1440px as a reference canvas (never a ceiling), emulated 4K/5K CSS-viewport validation, fluid typography/spacing, container queries, modern CSS (`@layer`, `@scope`, `@property`, `@supports`), safe areas, and responsive media.
+- **Modern platform guidance:** `light-dark()`, `popover`/`inert`, `:user-invalid`, `text-wrap`, variable-font fallback metrics, `content-visibility`, `fetchpriority`, and progressive enhancement rules.
+- **Accessibility and colour:** semantic HTML/WCAG 2.2 AA, OKLCH-first token tiers, actual sRGB luminance/real-pair contrast, and optional informational APCA Lc that never replaces WCAG 2.2 AA.
+- **Optional brand scrollbars:** native scrollbars are `N/A`; brand-tinted scrollbars remain optional expression only when their thumb remains usable (10–12px) and contrasting.
+
+### 🧪 Visual QA runner
+- **`scripts/visual-qa-runner.ts`:** Playwright/playwright-core multi-viewport captures, horizontal-overflow checks, built-in PNG pixel diff with `.diff.png` hotspots (including dimension-mismatch annotations) + hash fallback, and `--update-baseline` approval mode.
+- **Lightweight browser resolution:** explicit `--channel`/`--executable-path` → system Chrome/Chromium/Edge scan → Playwright-managed browser → automatic full Playwright Chromium download when no local browser exists (`--no-install-browser` opts out).
+- **Honest evidence:** emulated 4K/5K layout is labelled separately from physical display/HDR, which stays `NOT RUN` unless actually tested; unavailable tooling reports `NOT RUN`, never a false pass.
+
+### 🤝 Co-design routing
+- **`muse-content`:** campaign/landing/product copy and narrative modes (`copy`, `launch`, `case-study`, etc.) are brought in at intake; copywriting frameworks are used as needed, suggested, or asked — never forced.
+- **`muse-animate`:** motion, scroll choreography, transitions, micro-interactions, and 3D/WebGL execution are co-designed early; design owns intent/tokens and `muse-animate` owns build, performance, and reduced-motion verification.
+
+---
+
+## 🛠️ What Changed in v10.6.0
+
+### ✨ Features
+- **Design engineering companions:** added `color-tokens.md`, `responsive-css.md`, `semantics-accessibility.md`, `motion-performance.md`, and `visual-qa.md`; registered them in support-reference surfaces and updated `SKILL.md` (2.13.0), README, templates, and docs.
+- **Visual QA runner:** added `scripts/visual-qa-runner.ts` and tests for emulated profiles, PNG encode/decode, pixel diffs, dimension mismatches, baseline writing, and APCA output; added `playwright-core` as a dev dependency.
+- **Contrast and drift tooling:** corrected `canvas-relay.ts` OKLCH contrast to actual sRGB relative luminance/real fg/bg pairs; added OKLCH + optional APCA Lc to `check_contrast.py`; added OKLCH drift normalization to `verify_design.py`.
+- **Brand immersion:** `brand-assets.ts` now reports native scrollbars as `N/A` instead of failure and treats unusable custom scrollbars as a critical issue; scaffold uses `scrollbar-width: auto` and 10px thumbs.
+
+### 🐛 Fixes
+- **Canvas previews:** added 4K/5K preview profiles and removed the zero-pixel mandate; contrast reports now return `NOT RUN` when no measured pairs are supplied.
+- **Token fence:** permits sub-2px hairline/optical values while still flagging arbitrary layout brackets.
+- **Docs and tests:** synchronized support-ref registry, doctor non-routed references, ledger/checkpoint DP-0482–DP-0483, and updated all affected tests.
+
+### 📚 Documentation
+- Added `visual-qa.md` emulation and runner protocol, evidence receipt rows, template updates, and `CHANGELOG.md`/`RELEASE_NOTES.md` release detail.
+- Documented co-design boundaries with `muse-content` and `muse-animate` across relevant modes and README.
+
+---
+
+## 📊 Verification
+
+| Metric | v10.5.0 | v10.6.0 |
+|:---|:---|:---|
+| Automated Tests | 1,288 | **1,300** |
+| Test Files | 101 | **102** |
+| Slash Commands per Harness | 471 | **471** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.5.0...v10.6.0
+
 # 🏛️ Muse Skills v10.5.0 — Design Contracts, Current Web Standards, and Stage 5 Hardening
 
 > **Minor release: turns `muse-design` into a contract-first design system with offline validation, read-only source extraction, contract-grounded prompts, audit reports, and end-to-end contract receipts across webdev, refactor, QA, new-project, and content, then closes the Stage 5 design and animation hardening series.** 1,288 automated tests across 101 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
