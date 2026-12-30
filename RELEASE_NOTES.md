@@ -1,3 +1,51 @@
+# 🏛️ Muse Skills v11.0.1 — Installer Node Fallback Repair
+
+> **Patch release: fixes the v11.0.0 remote installer crash under the Node/tsx fallback, makes setup and doctor runtime-neutral, and discovers Bun outside PATH when it is installed in common locations.** 1,302 automated tests across 103 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## ✨ Highlights
+
+### 🛠️ Node fallback fixed
+- **Root cause:** the v11.0.0 setup engine read Bun-only `import.meta.dir` / `__dirname` while running under Node + pinned `tsx`, throwing `TypeError: The "paths[0]" argument must be of type string. Received undefined`.
+- **Fix:** replaced Bun-only module and global APIs in the installer fallback chain (`harness-registry.ts`, `export-commands.ts`, `doctor.ts`, `updateagents.ts`, `github-scaffold.ts`, `new-project.ts`) with Node-safe `fileURLToPath(import.meta.url)`, `process.argv`, and `node:child_process` `spawnSync`; entry-point detection now works under both Bun and Node/tsx.
+- **Bun discovery:** `install.sh` now checks `~/.local/bin/bun`, `~/.bun/bin/bun`, `/usr/local/bin/bun`, and `/opt/homebrew/bin/bun` before falling back to Node + `tsx@4.19.2`.
+
+### ✅ Regression coverage
+- Added `tests/installer-node-fallback.test.ts` guarding against Bun-only APIs in fallback modules and ensuring common Bun path discovery before Node fallback.
+- Verified the complete global installer flow with PATH stripped of Bun using only Node + pinned `tsx`: 46 skills installed, commands exported, portable doctor green.
+
+---
+
+## 🛠️ What Changed in v11.0.1
+
+### 🐛 Fixed
+- **Installer Node/tsx crash:** `scripts/harness-registry.ts` no longer uses `import.meta.dir`; `scripts/export-commands.ts` no longer uses `__dirname`.
+- **Portable doctor under Node:** `skills/core/muse-updateagents/scripts/doctor.ts` now uses Node-compatible `process.argv` and `spawnSync`, with runtime-neutral entry-point detection and exporter repair fallback via pinned `tsx`.
+- **Supporting setup scripts:** `updateagents.ts`, `github-scaffold.ts`, and `new-project.ts` now resolve their template/script directories with `fileURLToPath(import.meta.url)` and read arguments from `process.argv`.
+- **Installer runtime detection:** `scripts/install.sh` discovers Bun outside PATH before selecting Node fallback; `run_ts` invokes the resolved Bun binary.
+- **Documentation and tests:** CHANGELOG Fixed entry, release notes, and `tests/installer-node-fallback.test.ts`.
+
+---
+
+## 📊 Verification
+
+| Metric | v11.0.0 | v11.0.1 |
+|:---|:---|:---|
+| Automated Tests | 1,300 | **1,302** |
+| Test Files | 102 | **103** |
+| Slash Commands per Harness | 471 | **471** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v11.0.0...v11.0.1
+
 # 🏛️ Muse Skills v11.0.0 — Semantic Category Paths and Shorter Skill Names
 
 > **Major release: shorter, clearer category directories and labels across the repository, `muse-design` moved into the Design category, every skill heading normalized to its registered `muse-*` name, dated reference filenames cleaned up, and obsolete historical snapshots removed.** 1,300 automated tests across 102 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
