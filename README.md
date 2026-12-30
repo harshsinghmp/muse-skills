@@ -521,9 +521,8 @@ bun run check:ledger
 
 ---
 
-## 📚 Historical Archives & Reports
+## 📚 Archives & Reports
 
-- **Previous README Backup**: View the historical v5.0.0 documentation archive at [`docs/README-v5.0.0.md`](docs/README-v5.0.0.md).
 - **Executive Session Reports**: Each session's close-out report is archived locally under `.agents/archive/reports/` (git-ignored working state, not shipped).
 
 ---

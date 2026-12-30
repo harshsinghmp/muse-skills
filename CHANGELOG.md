@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file.
 ### Changed
 
 - **Semantic repository naming and category paths** (`skills/`, `skills.json`, `scripts/`, `tests/`, docs): shortened category IDs and labels (`agency-delivery`→`agency`, `core-engine`→`core`, `context-orchestration`→`context`, `quality-review`→`quality`, `design-interface`→`design`, `reflection-maintenance`→`reflection`), moved `muse-design` into the `design` category, normalized skill display headings/READMEs to their registered `muse-*` names, and renamed dated support references (`web-standards-2027.md`→`web-standards.md`, `design-critic-2027.md`→`design-critic.md`) with every repository path and generated surface updated.
+- **Obsolete historical snapshots removed** (`docs/README-v5.0.0.md`, `docs/CHANGELOG.md`, `README.md`, `tests/skill-reference-integrity.test.ts`, `skills/core/muse-updatedocs/`): removed the frozen v5 README archive and historical changelog mirror now superseded by canonical root `README.md` and `CHANGELOG.md`, and dropped dead archive references while keeping the historical-snapshot link-lint exclusion rule generic.
 
 ## [10.6.0] - 2026-12-30
 
@@ -1368,7 +1369,7 @@ All notable changes to this project are documented in this file.
 - **High-Converting Developer Blueprint (`README.md`)**: Re-architected root documentation applying the Before-After-Bridge (BAB) + AIDCA developer copywriting framework.
 - **1-Command Quick Start Above the Fold**: Placed `npx skills add harshsinghmp/muse-skills` prominently at the very top for zero-friction agent and developer installation.
 - **Progressive Disclosure Toggles**: Incorporated `<details><summary>` interactive collapsibles for System Architecture (Mermaid workflows and runtime specs) and the complete 46-Skill Catalog table.
-- **Historical Documentation Archive**: Preserved the complete v5.0.0 documentation as an archival reference at [`docs/README-v5.0.0.md`](docs/README-v5.0.0.md).
+- **Historical Documentation Archive**: Preserved the complete v5.0.0 documentation as an archival reference at `docs/README-v5.0.0.md` (later removed as obsolete).
 - **Branch Cleanliness**: Pruned 22 merged local feature branches, keeping the local workspace lean and strictly aligned with remote branches.
 
 ## [5.16.0] - 2026-09-22

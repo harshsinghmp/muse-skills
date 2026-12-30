@@ -17,10 +17,8 @@ const EXTERNAL_COMPANION_ALLOWLIST = new Set(["sentry", "user-onboarding", "emai
  * pre-migration `skills/<division>/<name>/` paths.
  */
 const HISTORICAL_PATH_ALLOWLIST = new Set([
-  "docs/README-v5.0.0.md",
   "CHANGELOG.md",
   "RELEASE_NOTES.md",
-  "docs/CHANGELOG.md",
   ".docs-ledger.json",
   "tests/skill-namespace-migration.test.ts",
 ]);
