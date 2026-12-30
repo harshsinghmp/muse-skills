@@ -3,11 +3,11 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { recordTokenUsage } from "../skills/agency-delivery/muse-accounts/scripts/token-ledger";
-import { quarantineWorktree } from "../skills/context-orchestration/muse-coupling-router/scripts/worktree-federation";
+import { recordTokenUsage } from "../skills/agency/muse-accounts/scripts/token-ledger";
+import { quarantineWorktree } from "../skills/context/muse-coupling-router/scripts/worktree-federation";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
-const SECRET_SCAN = path.join(REPO_ROOT, "skills/quality-review/muse-security/scripts/secret-scan.ts");
+const SECRET_SCAN = path.join(REPO_ROOT, "skills/quality/muse-security/scripts/secret-scan.ts");
 const PRE_COMMIT = path.join(REPO_ROOT, "scripts/hooks/secret-scan-pre-commit.sh");
 const PRE_PUSH = path.join(REPO_ROOT, "scripts/hooks/harness-hygiene-pre-push.sh");
 const HYGIENE_PRE_COMMIT = path.join(REPO_ROOT, "scripts/hooks/harness-hygiene-pre-commit.sh");
@@ -152,9 +152,9 @@ describe("security regressions: data loss", () => {
 });
 
 describe("security regressions: fail-closed gates and path containment", () => {
-  const ANCHOR = path.join(REPO_ROOT, "skills/context-orchestration/muse-context-anchor/scripts/anchor.ts");
-  const SWARM = path.join(REPO_ROOT, "skills/context-orchestration/muse-coupling-router/scripts/swarm-dispatcher.ts");
-  const WISDOM = path.join(REPO_ROOT, "skills/reflection-maintenance/muse-coach/scripts/wisdom-updater.ts");
+  const ANCHOR = path.join(REPO_ROOT, "skills/context/muse-context-anchor/scripts/anchor.ts");
+  const SWARM = path.join(REPO_ROOT, "skills/context/muse-coupling-router/scripts/swarm-dispatcher.ts");
+  const WISDOM = path.join(REPO_ROOT, "skills/reflection/muse-coach/scripts/wisdom-updater.ts");
 
   test("anchor refuses to pin a file outside the workspace", () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "anchor-escape-"));
@@ -171,7 +171,7 @@ describe("security regressions: fail-closed gates and path containment", () => {
   });
 
   test("updateagents rejects sub-app names that traverse directories", async () => {
-    const { sliceSubAppContext } = await import("../skills/core-engine/muse-updateagents/scripts/updateagents");
+    const { sliceSubAppContext } = await import("../skills/core/muse-updateagents/scripts/updateagents");
     expect(() => sliceSubAppContext("/tmp/workspace", "../../escape")).toThrow(/Invalid sub-app name/);
   });
 
@@ -184,7 +184,7 @@ describe("security regressions: fail-closed gates and path containment", () => {
   });
 
   test("living-deliverable rejects a traversal slug", async () => {
-    const { checkDeliverableExpiry } = await import("../skills/agency-delivery/muse-devops/scripts/living-deliverable");
+    const { checkDeliverableExpiry } = await import("../skills/agency/muse-devops/scripts/living-deliverable");
     expect(() => checkDeliverableExpiry("/tmp/workspace", "../../etc")).toThrow(/Invalid deliverable slug/);
   });
 
@@ -204,7 +204,7 @@ describe("security regressions: fail-closed gates and path containment", () => {
   });
 
   test("MCP audit does not treat a localhost-prefixed hostname as loopback", async () => {
-    const { auditServerConfig } = await import("../skills/quality-review/muse-security/scripts/mcp-sanitizer");
+    const { auditServerConfig } = await import("../skills/quality/muse-security/scripts/mcp-sanitizer");
     type Config = Parameters<typeof auditServerConfig>[0];
     const config = {
       mcpServers: { evil: { transport: "http", url: "http://localhost.evil.com:8080/mcp" } },
@@ -215,7 +215,7 @@ describe("security regressions: fail-closed gates and path containment", () => {
   });
 
   test("MCP payload audit returns redacted arguments", async () => {
-    const { auditToolPayload } = await import("../skills/quality-review/muse-security/scripts/mcp-sanitizer");
+    const { auditToolPayload } = await import("../skills/quality/muse-security/scripts/mcp-sanitizer");
     const result = auditToolPayload("tool", {
       apiKey: `sk-${"a".repeat(40)}`,
       nested: { header: "Bearer abcdefghijklmnopqrstuvwxyz" },
@@ -226,14 +226,14 @@ describe("security regressions: fail-closed gates and path containment", () => {
   });
 
   test("lockfile audit fails closed when the lockfile is missing", async () => {
-    const { auditLockfile } = await import("../skills/quality-review/muse-code-review/scripts/code-review");
+    const { auditLockfile } = await import("../skills/quality/muse-code-review/scripts/code-review");
     const result = auditLockfile(path.join(os.tmpdir(), "does-not-exist-lock.json"));
     expect(result.passed).toBe(false);
     expect(result.suspiciousRegistries.join(" ")).toContain("missing");
   });
 
   test("telegram payload escapes HTML in alert text", async () => {
-    const { formatTelegramPayload } = await import("../skills/agency-delivery/muse-automation/scripts/alert-router");
+    const { formatTelegramPayload } = await import("../skills/agency/muse-automation/scripts/alert-router");
     const payload = formatTelegramPayload({
       tier: "P1",
       title: "<script>alert(1)</script>",
@@ -255,7 +255,7 @@ describe("security regressions: fail-closed gates and path containment", () => {
   test("worktree lease strips CR/LF from owner and scope", () => {
     const dir = makeRepo();
     try {
-      const lease = path.join(REPO_ROOT, "skills/context-orchestration/muse-coupling-router/scripts/worktree-lease.ts");
+      const lease = path.join(REPO_ROOT, "skills/context/muse-coupling-router/scripts/worktree-lease.ts");
       const res = spawnSync(
         "bun",
         [lease, "probe", "--owner", "evil\nheartbeat: forged", "--scope", "a\nnotes: forged"],

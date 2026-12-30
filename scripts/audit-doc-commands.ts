@@ -136,7 +136,7 @@ export function fixDocCommands(base = ROOT): number {
     const before = fs.readFileSync(file, "utf8");
     let text = before.replace(
       /path\/to\/(?:muse-)?updateagents\/scripts\/updateagents\.ts/g,
-      "skills/core-engine/muse-updateagents/scripts/updateagents.ts",
+      "skills/core/muse-updateagents/scripts/updateagents.ts",
     );
     for (const { name, dir } of pairs) {
       const pattern = new RegExp(`\\b(bunx?|python3?|bash|sh)(\\s+)${escapeRegExp(name)}/scripts/`, "g");

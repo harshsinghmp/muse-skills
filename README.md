@@ -133,37 +133,37 @@ Muse Skills organizes 46 specialized capabilities into four internal agency divi
 
 ### 1. 🏗️ Engineering & System Architecture
 High-performance application development, database design, and cloud infrastructure.
-- **Web & Full-Stack**: Complete web applications with Next.js, Astro, and clean component patterns ([`muse-webdev`](skills/agency-delivery/muse-webdev/README.md)).
-- **Interactive Project Creation**: 6-stage scaffolding engine with framework, styling, and database wiring ([`muse-new-project`](skills/core-engine/muse-new-project/README.md)).
-- **Full-Stack Refactoring**: 20-mode engine for cleaning legacy code, architecture, and query optimization ([`muse-refactor`](skills/design-interface/muse-refactor/README.md)).
-- **Modern Infrastructure**: Cloudflare Workers, Pages, Zero Trust tunnels, and automated CI/CD pipelines ([`muse-devops`](skills/agency-delivery/muse-devops/README.md)).
-- **Mobile Development**: Native cross-platform workflows with Expo and Capacitor ([`muse-mobile`](skills/agency-delivery/muse-mobile/README.md)).
-- **Database Operations**: Query tuning, migrations, connection pools, and ORM schemas ([`muse-database`](skills/agency-delivery/muse-database/README.md)).
+- **Web & Full-Stack**: Complete web applications with Next.js, Astro, and clean component patterns ([`muse-webdev`](skills/agency/muse-webdev/README.md)).
+- **Interactive Project Creation**: 6-stage scaffolding engine with framework, styling, and database wiring ([`muse-new-project`](skills/core/muse-new-project/README.md)).
+- **Full-Stack Refactoring**: 20-mode engine for cleaning legacy code, architecture, and query optimization ([`muse-refactor`](skills/design/muse-refactor/README.md)).
+- **Modern Infrastructure**: Cloudflare Workers, Pages, Zero Trust tunnels, and automated CI/CD pipelines ([`muse-devops`](skills/agency/muse-devops/README.md)).
+- **Mobile Development**: Native cross-platform workflows with Expo and Capacitor ([`muse-mobile`](skills/agency/muse-mobile/README.md)).
+- **Database Operations**: Query tuning, migrations, connection pools, and ORM schemas ([`muse-database`](skills/agency/muse-database/README.md)).
 
 ### 2. 🎨 Creative Design, UI/UX & Motion
 Award-winning user interfaces, design systems, and rich interactive web experiences.
-- **Design Systems & UI Kits**: Design tokens, component primitives, responsive layouts, and CRO patterns ([`muse-design`](skills/agency-delivery/muse-design/README.md)).
-- **Unified Motion & 3D**: WebGL scenes, interactive canvas shaders, and smooth choreography ([`muse-animate`](skills/design-interface/muse-animate/README.md)).
+- **Design Systems & UI Kits**: Design tokens, component primitives, responsive layouts, and CRO patterns ([`muse-design`](skills/design/muse-design/README.md)).
+- **Unified Motion & 3D**: WebGL scenes, interactive canvas shaders, and smooth choreography ([`muse-animate`](skills/design/muse-animate/README.md)).
 - **Design System Extraction**: Reverse-engineer design tokens and component catalogs from existing websites, images, or design files with the `muse-design:scope` mode.
-- **Natural Copywriting**: Humanize AI drafts and apply battle-tested copywriting formulas ([`muse-humanize`](skills/quality-review/muse-humanize/README.md), [`muse-content`](skills/agency-delivery/muse-content/README.md)).
+- **Natural Copywriting**: Humanize AI drafts and apply battle-tested copywriting formulas ([`muse-humanize`](skills/quality/muse-humanize/README.md), [`muse-content`](skills/agency/muse-content/README.md)).
 
 ### 3. 📈 Growth, Marketing & Operations
 End-to-end client acquisition, content generation, and agency delivery workflows.
-- **CRM & Automated Flows**: Audience segmentation, RFM scoring, welcome drips, cart recovery, and deliverability infrastructure ([`muse-crm`](skills/agency-delivery/muse-crm/README.md)).
-- **Brand & Client Lifecycle**: Client intake briefs, secure credential delegation, and offboarding ([`muse-brand`](skills/agency-delivery/muse-brand/README.md)).
-- **Organic Social & Video**: Social listening, viral content hooks, and multi-platform publishing ([`muse-smm`](skills/agency-delivery/muse-smm/README.md)).
-- **Search & AI Discovery (SEO/AEO)**: Keyword clustering, semantic search optimization, and AI answer engine readiness ([`muse-seo`](skills/agency-delivery/muse-seo/README.md)).
-- **Paid Advertising**: Multi-channel campaign planning across Google, Meta, LinkedIn, and TikTok ([`muse-paidads`](skills/agency-delivery/muse-paidads/README.md)).
-- **Financial Operations**: DSO cashflow compression, automated invoice dunning, and margin analytics ([`muse-accounts`](skills/agency-delivery/muse-accounts/README.md)).
-- **Client Communications**: Factual status updates grounded in verified Git evidence ([`muse-client-comms`](skills/agency-delivery/muse-client-comms/README.md)).
+- **CRM & Automated Flows**: Audience segmentation, RFM scoring, welcome drips, cart recovery, and deliverability infrastructure ([`muse-crm`](skills/agency/muse-crm/README.md)).
+- **Brand & Client Lifecycle**: Client intake briefs, secure credential delegation, and offboarding ([`muse-brand`](skills/agency/muse-brand/README.md)).
+- **Organic Social & Video**: Social listening, viral content hooks, and multi-platform publishing ([`muse-smm`](skills/agency/muse-smm/README.md)).
+- **Search & AI Discovery (SEO/AEO)**: Keyword clustering, semantic search optimization, and AI answer engine readiness ([`muse-seo`](skills/agency/muse-seo/README.md)).
+- **Paid Advertising**: Multi-channel campaign planning across Google, Meta, LinkedIn, and TikTok ([`muse-paidads`](skills/agency/muse-paidads/README.md)).
+- **Financial Operations**: DSO cashflow compression, automated invoice dunning, and margin analytics ([`muse-accounts`](skills/agency/muse-accounts/README.md)).
+- **Client Communications**: Factual status updates grounded in verified Git evidence ([`muse-client-comms`](skills/agency/muse-client-comms/README.md)).
 
 ### 4. 🛡️ Technical Direction & Quality Assurance
 The hardening gate that audits every line of code, design asset, and deployment.
-- **Code Review & Standards**: Enforce clean architecture, type safety, and zero-defect delivery ([`muse-code-review`](skills/quality-review/muse-code-review/README.md)).
-- **Autonomous Release Management**: Semantic versioning, changelog compilation, and branch lifecycles ([`muse-git`](skills/core-engine/muse-git/README.md)).
-- **Launch Verification**: Comprehensive pre-launch smoke testing and cross-browser quality checks ([`muse-qa-launch`](skills/agency-delivery/muse-qa-launch/README.md)).
-- **Security & Cloud Governance**: Zero-credential leakage scanning and proactive security audits ([`muse-security`](skills/quality-review/muse-security/README.md)).
-- **Stress-Test Gauntlets**: Bounded feedback loops and blind A/B critique to eliminate regressions ([`muse-gauntlet-loop`](skills/quality-review/muse-gauntlet-loop/README.md)).
+- **Code Review & Standards**: Enforce clean architecture, type safety, and zero-defect delivery ([`muse-code-review`](skills/quality/muse-code-review/README.md)).
+- **Autonomous Release Management**: Semantic versioning, changelog compilation, and branch lifecycles ([`muse-git`](skills/core/muse-git/README.md)).
+- **Launch Verification**: Comprehensive pre-launch smoke testing and cross-browser quality checks ([`muse-qa-launch`](skills/agency/muse-qa-launch/README.md)).
+- **Security & Cloud Governance**: Zero-credential leakage scanning and proactive security audits ([`muse-security`](skills/quality/muse-security/README.md)).
+- **Stress-Test Gauntlets**: Bounded feedback loops and blind A/B critique to eliminate regressions ([`muse-gauntlet-loop`](skills/quality/muse-gauntlet-loop/README.md)).
 
 ---
 
@@ -175,52 +175,52 @@ The hardening gate that audits every line of code, design asset, and deployment.
 
 | Skill | Description |
 |:---|:---|
-| [`muse-accounts`](skills/agency-delivery/muse-accounts/README.md) | Full financial operations department: client invoicing, value-based pricing, automated dunning, bookkeeping, margin analysis, cashflow forecasting, and tax compliance across 9 modes. |
-| [`muse-analytics`](skills/agency-delivery/muse-analytics/README.md) | Full data and measurement department: event tracking, KPI dashboards, marketing attribution, conversion rate optimization, server-side event ingestion, and Shapley attribution graphs across 8 modes. |
-| [`muse-animate`](skills/design-interface/muse-animate/README.md) | Complete motion design, micro-interactions, layout transitions, animated SVGs, and interactive 3D WebGL scenes. |
-| [`muse-audit`](skills/quality-review/muse-audit/README.md) | Knowledge hygiene and referential integrity auditor for AI agent memory banks, documentation trees, and knowledge bases. |
-| [`muse-automation`](skills/agency-delivery/muse-automation/README.md) | Full automation and AI services department: workflow automation, chatbots, AI agents, RAG pipelines, integrations, prompt engineering, voice AI agents, real-time events, and multi-channel alerts across 11 modes. |
-| [`muse-brand`](skills/agency-delivery/muse-brand/README.md) | Client and brand lifecycle engine: comprehensive brand intake, autonomous web research, sales pipeline qualification, ad and payment account access, cross-department briefs, asset fencing, and offboarding across 11 modes. |
-| [`muse-clean-system-cache`](skills/reflection-maintenance/muse-clean-system-cache/README.md) | Safe cross-platform developer, designer, and browser cache purge across 15+ package managers, IDEs, and browser engines. |
-| [`muse-client-comms`](skills/agency-delivery/muse-client-comms/README.md) | Client-facing communication: status reporting, change-request triage, project handover, client feedback intake, B2B proposals, and onboarding intake across 10 modes. |
-| [`muse-coach`](skills/reflection-maintenance/muse-coach/README.md) | Tri-vector autonomous agency coach for internal teams, client boundary defense, and founder leverage calibration across 5 modes. |
-| [`muse-code-review`](skills/quality-review/muse-code-review/README.md) | Language-agnostic, rigorous code review derived from Linus Torvalds' corpus: correctness, simplicity, boundary invariants, and evidence over claims. |
-| [`muse-content`](skills/agency-delivery/muse-content/README.md) | Full content studio: SEO-aware blog posts, conversion copywriting, email sequences, video scripts, podcasts, VSL scripts, UGC scripts, and case studies across 14 modes. |
-| [`muse-context-anchor`](skills/context-orchestration/muse-context-anchor/README.md) | Drop a working reference anchor at any point in a session to prevent context drift, and park parallel client workstreams for instant switching. |
-| [`muse-coupling-router`](skills/context-orchestration/muse-coupling-router/README.md) | Coupling-aware architectural delegation, blast radius calculation, and shared-worktree lease arbitration for multi-agent workflows. |
-| [`muse-crm`](skills/agency-delivery/muse-crm/README.md) | Full customer relationship and marketing flow department: audience segmentation, RFM scoring, welcome onboarding, cart abandonment recovery, lead nurture journeys, winback, deliverability DNS (SPF/DKIM/DMARC), and SMS triggers across 8 modes. |
-| [`muse-database`](skills/agency-delivery/muse-database/README.md) | Unified database engineering: read-only query execution, slow-query diagnosis, index design, RLS security policies, performance tuning, and pooling across 13 modes. |
-| [`muse-dead-letter`](skills/quality-review/muse-dead-letter/README.md) | Capture, triage, and quarantine failed tasks before they disappear, generating bounded retry packets or escalation questions. |
-| [`muse-design`](skills/agency-delivery/muse-design/README.md) | Full website design department: UI design, UX flows, wireframes, brand identity, social templates, UI kits, visual storytelling, canvas/3D scenes, and design-system extraction (`scope`) across 18 modes. |
-| [`muse-devops`](skills/agency-delivery/muse-devops/README.md) | Full infrastructure and reliability department: hosting, CI/CD pipelines, DNS, Cloudflare edge and Workers, security hardening, monitoring, incident response, and preview sandboxes across 11 modes. |
-| [`muse-evidence-ledger`](skills/context-orchestration/muse-evidence-ledger/README.md) | Persistent per-project evidence tracking and source-cited claim verification gate enforcing 'No source, no claim. No verification path, no release.' |
-| [`muse-gauntlet-loop`](skills/quality-review/muse-gauntlet-loop/README.md) | Bounded multi-agent quality improvement loop preventing infinite iterations, self-grading delusions, and regression churn. |
-| [`muse-git`](skills/core-engine/muse-git/README.md) | Autonomous end-to-end Git & GitHub release engine: 9-tier anti-slop triage, 4-phase branching, surgical test gating, and semver release automation. |
-| [`muse-growth`](skills/agency-delivery/muse-growth/README.md) | Full strategy and scaling department: positioning, marketing funnels, pricing, product launch, competitor analysis, referral/partnership growth, churn prevention, PR, community, conversion rate optimization (CRO), viral loop coefficient engineering ($K$-factor), cold outreach, and growth audits across 15 modes. |
-| [`muse-gtm`](skills/agency-delivery/muse-gtm/README.md) | Google Tag Manager and tag-level attribution department: container and workspace governance, dataLayer events, server-side tagging, consent mode, conversion/click-ID plumbing, debug QA, and GTM audits across 7 modes. |
-| [`muse-humanize`](skills/quality-review/muse-humanize/README.md) | Editorial review and prose humanization system eliminating AI writing artifacts, formulaic patterns, and robotic cadence without altering facts or voice. |
-| [`muse-incident-response`](skills/agency-delivery/muse-incident-response/README.md) | Live incident command: severity triage, stop-the-bleeding mitigation playbooks, status communication, and blameless post-mortems across 5 modes. |
-| [`muse-mobile`](skills/agency-delivery/muse-mobile/README.md) | Full mobile app department: iOS (SwiftUI), Android (Compose), cross-platform (React Native/Expo, Flutter), progressive web apps, and app store optimization across 7 modes. |
-| [`muse-security`](skills/quality-review/muse-security/README.md) | Unified security authority: CVE triage, automated remediation playbooks, Cloud WAF architectures (GCP/Cloudflare), SAST review, zero-trust attestation, and dynamic MCP governance across 9 modes. |
-| [`muse-new-project`](skills/core-engine/muse-new-project/README.md) | Purpose-First interactive project creator, companion configurator, DOX Engine, and Agent Engine provisioner with a 6-stage pipeline. |
-| [`muse-obliterate`](skills/reflection-maintenance/muse-obliterate/README.md) | Complete application removal and trace verification across Linux package managers, Flatpak, Snap, AppImage, and Homebrew. |
-| [`muse-ops`](skills/agency-delivery/muse-ops/README.md) | Internal agency operations department: client onboarding, proposals, statements of work, productized SKU packaging, milestone tracking, retros, vendor management, Obsidian PKM vaults, and agency legal templates across 16 modes. |
-| [`muse-paidads`](skills/agency-delivery/muse-paidads/README.md) | Full paid advertising department: campaign planning, ad copy, pixel tracking, and cross-channel retargeting across Google, Meta, LinkedIn, TikTok, and YouTube across 12 modes. |
-| [`muse-periodic-retreat`](skills/reflection-maintenance/muse-periodic-retreat/README.md) | Quarterly personal and project strategic retreat facilitator conducting multi-scale audits of project health, architecture debt, and OKR handoffs. |
-| [`muse-pua`](skills/quality-review/muse-pua/README.md) | Performance Improvement Plan engine forcing exhaustive problem-solving and structured debugging when tasks stall. |
-| [`muse-qa-launch`](skills/agency-delivery/muse-qa-launch/README.md) | Pre-launch quality gate: cross-browser and device matrix planning, critical-path functional verification, front-end performance checklist, Core Web Vitals audit and production gate (sub-200ms INP, zero-CLS fences, sub-2.5s LCP, font budgets), AI agent evals and synthetic edge testing, synthetic chaos fault injection, release checklist with a Block-or-Ship verdict, regression sweeps, and Playwright synthetic smoke journeys across 10 modes. |
-| [`muse-refactor`](skills/design-interface/muse-refactor/README.md) | Universal refactoring engine routable across 21 modes: UI components, code cleanup, architectural decoupling, runtime performance, and database schemas. |
-| [`muse-relay`](skills/context-orchestration/muse-relay/README.md) | Bidirectional agent handoff and session resumption engine with ambient continuity maintaining an always-current HANDOFF.md live-state file. |
-| [`muse-research`](skills/agency-delivery/muse-research/README.md) | Client-serving research department: user research, market sizing, competitive intelligence, and due-diligence entity dossiers across 5 modes. |
-| [`muse-retain`](skills/agency-delivery/muse-retain/README.md) | Post-delivery retention loop: scheduled check-ins, monthly value notes, quarterly business reviews, review asks, retainer SLAs, proactive renewals, and client health telemetry across 10 modes. |
-| [`muse-sales-enablement`](skills/agency-delivery/muse-sales-enablement/README.md) | Pre-sale sales enablement department: demo scripts, objection-handling handbooks, one-pagers, and sales playbooks across 5 modes. |
-| [`muse-secretary`](skills/context-orchestration/muse-secretary/README.md) | Evidence-grounded staff-work controller, approval hash gate, Socratic adversarial gate, and universal agency dispatcher routing across 46 departments. |
-| [`muse-seo`](skills/agency-delivery/muse-seo/README.md) | Full SEO and AEO department: technical SEO, on-page optimization, content strategy, local SEO, link building, programmatic SEO, ecommerce SEO/GEO, international hreflang SEO, SEO drift & algorithm attribution, GSC diagnostics, 30-day sprints, domain migrations, and AI answer engine optimization across 14 modes. |
-| [`muse-smm`](skills/agency-delivery/muse-smm/README.md) | Full organic social department: platform strategy, editorial calendars, post writing, community management, viral carousel generation, and Postiz automation across 13 modes. |
-| [`muse-telegram`](skills/agency-delivery/muse-telegram/README.md) | Telegram messaging department: pure-bash bot alerts, approval boards via curl + jq, and Claude Code hook integration across 7 modes. |
-| [`muse-updateagents`](skills/core-engine/muse-updateagents/README.md) | Universal agent context synchronization and repository AI-readiness engine: 14-asset audit, Stage-0 Fast-Skip, synthetic ADE sanitization, and standards synchronization. |
-| [`muse-updatedocs`](skills/core-engine/muse-updatedocs/README.md) | Project-wide documentation synchronization, drift detection, and governance engine aligning documentation with repository code. |
-| [`muse-webdev`](skills/agency-delivery/muse-webdev/README.md) | Full web engineering department: frontend, backend, fullstack builds with layered security, e-commerce, CMS integration, web performance, accessibility, migrations, and responsive audits across 23 modes. |
+| [`muse-accounts`](skills/agency/muse-accounts/README.md) | Full financial operations department: client invoicing, value-based pricing, automated dunning, bookkeeping, margin analysis, cashflow forecasting, and tax compliance across 9 modes. |
+| [`muse-analytics`](skills/agency/muse-analytics/README.md) | Full data and measurement department: event tracking, KPI dashboards, marketing attribution, conversion rate optimization, server-side event ingestion, and Shapley attribution graphs across 8 modes. |
+| [`muse-animate`](skills/design/muse-animate/README.md) | Complete motion design, micro-interactions, layout transitions, animated SVGs, and interactive 3D WebGL scenes. |
+| [`muse-audit`](skills/quality/muse-audit/README.md) | Knowledge hygiene and referential integrity auditor for AI agent memory banks, documentation trees, and knowledge bases. |
+| [`muse-automation`](skills/agency/muse-automation/README.md) | Full automation and AI services department: workflow automation, chatbots, AI agents, RAG pipelines, integrations, prompt engineering, voice AI agents, real-time events, and multi-channel alerts across 11 modes. |
+| [`muse-brand`](skills/agency/muse-brand/README.md) | Client and brand lifecycle engine: comprehensive brand intake, autonomous web research, sales pipeline qualification, ad and payment account access, cross-department briefs, asset fencing, and offboarding across 11 modes. |
+| [`muse-clean-system-cache`](skills/reflection/muse-clean-system-cache/README.md) | Safe cross-platform developer, designer, and browser cache purge across 15+ package managers, IDEs, and browser engines. |
+| [`muse-client-comms`](skills/agency/muse-client-comms/README.md) | Client-facing communication: status reporting, change-request triage, project handover, client feedback intake, B2B proposals, and onboarding intake across 10 modes. |
+| [`muse-coach`](skills/reflection/muse-coach/README.md) | Tri-vector autonomous agency coach for internal teams, client boundary defense, and founder leverage calibration across 5 modes. |
+| [`muse-code-review`](skills/quality/muse-code-review/README.md) | Language-agnostic, rigorous code review derived from Linus Torvalds' corpus: correctness, simplicity, boundary invariants, and evidence over claims. |
+| [`muse-content`](skills/agency/muse-content/README.md) | Full content studio: SEO-aware blog posts, conversion copywriting, email sequences, video scripts, podcasts, VSL scripts, UGC scripts, and case studies across 14 modes. |
+| [`muse-context-anchor`](skills/context/muse-context-anchor/README.md) | Drop a working reference anchor at any point in a session to prevent context drift, and park parallel client workstreams for instant switching. |
+| [`muse-coupling-router`](skills/context/muse-coupling-router/README.md) | Coupling-aware architectural delegation, blast radius calculation, and shared-worktree lease arbitration for multi-agent workflows. |
+| [`muse-crm`](skills/agency/muse-crm/README.md) | Full customer relationship and marketing flow department: audience segmentation, RFM scoring, welcome onboarding, cart abandonment recovery, lead nurture journeys, winback, deliverability DNS (SPF/DKIM/DMARC), and SMS triggers across 8 modes. |
+| [`muse-database`](skills/agency/muse-database/README.md) | Unified database engineering: read-only query execution, slow-query diagnosis, index design, RLS security policies, performance tuning, and pooling across 13 modes. |
+| [`muse-dead-letter`](skills/quality/muse-dead-letter/README.md) | Capture, triage, and quarantine failed tasks before they disappear, generating bounded retry packets or escalation questions. |
+| [`muse-design`](skills/design/muse-design/README.md) | Full website design department: UI design, UX flows, wireframes, brand identity, social templates, UI kits, visual storytelling, canvas/3D scenes, and design-system extraction (`scope`) across 18 modes. |
+| [`muse-devops`](skills/agency/muse-devops/README.md) | Full infrastructure and reliability department: hosting, CI/CD pipelines, DNS, Cloudflare edge and Workers, security hardening, monitoring, incident response, and preview sandboxes across 11 modes. |
+| [`muse-evidence-ledger`](skills/context/muse-evidence-ledger/README.md) | Persistent per-project evidence tracking and source-cited claim verification gate enforcing 'No source, no claim. No verification path, no release.' |
+| [`muse-gauntlet-loop`](skills/quality/muse-gauntlet-loop/README.md) | Bounded multi-agent quality improvement loop preventing infinite iterations, self-grading delusions, and regression churn. |
+| [`muse-git`](skills/core/muse-git/README.md) | Autonomous end-to-end Git & GitHub release engine: 9-tier anti-slop triage, 4-phase branching, surgical test gating, and semver release automation. |
+| [`muse-growth`](skills/agency/muse-growth/README.md) | Full strategy and scaling department: positioning, marketing funnels, pricing, product launch, competitor analysis, referral/partnership growth, churn prevention, PR, community, conversion rate optimization (CRO), viral loop coefficient engineering ($K$-factor), cold outreach, and growth audits across 15 modes. |
+| [`muse-gtm`](skills/agency/muse-gtm/README.md) | Google Tag Manager and tag-level attribution department: container and workspace governance, dataLayer events, server-side tagging, consent mode, conversion/click-ID plumbing, debug QA, and GTM audits across 7 modes. |
+| [`muse-humanize`](skills/quality/muse-humanize/README.md) | Editorial review and prose humanization system eliminating AI writing artifacts, formulaic patterns, and robotic cadence without altering facts or voice. |
+| [`muse-incident-response`](skills/agency/muse-incident-response/README.md) | Live incident command: severity triage, stop-the-bleeding mitigation playbooks, status communication, and blameless post-mortems across 5 modes. |
+| [`muse-mobile`](skills/agency/muse-mobile/README.md) | Full mobile app department: iOS (SwiftUI), Android (Compose), cross-platform (React Native/Expo, Flutter), progressive web apps, and app store optimization across 7 modes. |
+| [`muse-security`](skills/quality/muse-security/README.md) | Unified security authority: CVE triage, automated remediation playbooks, Cloud WAF architectures (GCP/Cloudflare), SAST review, zero-trust attestation, and dynamic MCP governance across 9 modes. |
+| [`muse-new-project`](skills/core/muse-new-project/README.md) | Purpose-First interactive project creator, companion configurator, DOX Engine, and Agent Engine provisioner with a 6-stage pipeline. |
+| [`muse-obliterate`](skills/reflection/muse-obliterate/README.md) | Complete application removal and trace verification across Linux package managers, Flatpak, Snap, AppImage, and Homebrew. |
+| [`muse-ops`](skills/agency/muse-ops/README.md) | Internal agency operations department: client onboarding, proposals, statements of work, productized SKU packaging, milestone tracking, retros, vendor management, Obsidian PKM vaults, and agency legal templates across 16 modes. |
+| [`muse-paidads`](skills/agency/muse-paidads/README.md) | Full paid advertising department: campaign planning, ad copy, pixel tracking, and cross-channel retargeting across Google, Meta, LinkedIn, TikTok, and YouTube across 12 modes. |
+| [`muse-periodic-retreat`](skills/reflection/muse-periodic-retreat/README.md) | Quarterly personal and project strategic retreat facilitator conducting multi-scale audits of project health, architecture debt, and OKR handoffs. |
+| [`muse-pua`](skills/quality/muse-pua/README.md) | Performance Improvement Plan engine forcing exhaustive problem-solving and structured debugging when tasks stall. |
+| [`muse-qa-launch`](skills/agency/muse-qa-launch/README.md) | Pre-launch quality gate: cross-browser and device matrix planning, critical-path functional verification, front-end performance checklist, Core Web Vitals audit and production gate (sub-200ms INP, zero-CLS fences, sub-2.5s LCP, font budgets), AI agent evals and synthetic edge testing, synthetic chaos fault injection, release checklist with a Block-or-Ship verdict, regression sweeps, and Playwright synthetic smoke journeys across 10 modes. |
+| [`muse-refactor`](skills/design/muse-refactor/README.md) | Universal refactoring engine routable across 21 modes: UI components, code cleanup, architectural decoupling, runtime performance, and database schemas. |
+| [`muse-relay`](skills/context/muse-relay/README.md) | Bidirectional agent handoff and session resumption engine with ambient continuity maintaining an always-current HANDOFF.md live-state file. |
+| [`muse-research`](skills/agency/muse-research/README.md) | Client-serving research department: user research, market sizing, competitive intelligence, and due-diligence entity dossiers across 5 modes. |
+| [`muse-retain`](skills/agency/muse-retain/README.md) | Post-delivery retention loop: scheduled check-ins, monthly value notes, quarterly business reviews, review asks, retainer SLAs, proactive renewals, and client health telemetry across 10 modes. |
+| [`muse-sales-enablement`](skills/agency/muse-sales-enablement/README.md) | Pre-sale sales enablement department: demo scripts, objection-handling handbooks, one-pagers, and sales playbooks across 5 modes. |
+| [`muse-secretary`](skills/context/muse-secretary/README.md) | Evidence-grounded staff-work controller, approval hash gate, Socratic adversarial gate, and universal agency dispatcher routing across 46 departments. |
+| [`muse-seo`](skills/agency/muse-seo/README.md) | Full SEO and AEO department: technical SEO, on-page optimization, content strategy, local SEO, link building, programmatic SEO, ecommerce SEO/GEO, international hreflang SEO, SEO drift & algorithm attribution, GSC diagnostics, 30-day sprints, domain migrations, and AI answer engine optimization across 14 modes. |
+| [`muse-smm`](skills/agency/muse-smm/README.md) | Full organic social department: platform strategy, editorial calendars, post writing, community management, viral carousel generation, and Postiz automation across 13 modes. |
+| [`muse-telegram`](skills/agency/muse-telegram/README.md) | Telegram messaging department: pure-bash bot alerts, approval boards via curl + jq, and Claude Code hook integration across 7 modes. |
+| [`muse-updateagents`](skills/core/muse-updateagents/README.md) | Universal agent context synchronization and repository AI-readiness engine: 14-asset audit, Stage-0 Fast-Skip, synthetic ADE sanitization, and standards synchronization. |
+| [`muse-updatedocs`](skills/core/muse-updatedocs/README.md) | Project-wide documentation synchronization, drift detection, and governance engine aligning documentation with repository code. |
+| [`muse-webdev`](skills/agency/muse-webdev/README.md) | Full web engineering department: frontend, backend, fullstack builds with layered security, e-commerce, CMS integration, web performance, accessibility, migrations, and responsive audits across 23 modes. |
 
 </details>
 
@@ -407,7 +407,7 @@ The lexical router stays because it is **synchronous** — dispatch returns a mo
 
 A destination is written only when that harness directory already exists — the setup never invents a harness config you did not have.
 
-**Router mode signals.** `bun scripts/sync-dispatch.ts` also generates `skills/context-orchestration/muse-secretary/references/mode-signals.json` — each mode's heading plus opening prose. The installed dispatch engine cannot read other skills' reference files, so this is how mode *content* reaches routing; `sync-dispatch --check` keeps it, the dispatch directory, and the skill tree in lockstep.
+**Router mode signals.** `bun scripts/sync-dispatch.ts` also generates `skills/context/muse-secretary/references/mode-signals.json` — each mode's heading plus opening prose. The installed dispatch engine cannot read other skills' reference files, so this is how mode *content* reaches routing; `sync-dispatch --check` keeps it, the dispatch directory, and the skill tree in lockstep.
 
 **Harness registry.** `harness.json` is the single source of truth for every destination above: status (`active` / `legacy` / `skills-only`), paths, format, skill roots, docs URL, and retired paths. `scripts/harness-registry.ts` is the loader the exporter, install matrix, and `muse doctor` share; `scripts/sync-harness-docs.ts` renders the table above and `bun run check:harness` fails when it drifts. Every `docs` URL must stay on the harness's vendor-owned host allowlist (`OFFICIAL_DOCS_HOSTS` in `scripts/harness-registry.ts`, enforced by registry validation, tests, and doctor), so third-party guides cannot be registered as official docs; adding or retiring a harness updates `harness.json` plus that allowlist when a docs host is new. The live `scripts/check-harness-health.ts --all --strict` scan also requires the final URL after redirects to stay on that harness's allowlist, runs weekly on Mondays at 07:00 UTC (covering active, skills-only, and legacy entries), and opens or updates a tracked issue on failures; baseline growth still opens a refresh PR, while lost baseline signals fail as regressions. `bun run check:release-ready` runs the same live scan before allowing a release tag, blocking moved or retired vendor pages and unofficial redirects while keeping unreachable pages as non-fatal warnings.
 
@@ -460,7 +460,7 @@ Run the dual-judge quality gate against local models, cloud models, or one of ea
 
 ```bash
 # Both judges on local runtimes
-bun skills/agency-delivery/muse-qa-launch/scripts/eval-runner.ts \
+bun skills/agency/muse-qa-launch/scripts/eval-runner.ts \
   --evaluate-sample --input sample.json \
   --judge-a ollama --judge-a-model llama3.2 \
   --judge-b vllm --judge-b-model Qwen/Qwen2.5-7B-Instruct \
@@ -521,9 +521,8 @@ bun run check:ledger
 
 ---
 
-## 📚 Historical Archives & Reports
+## 📚 Archives & Reports
 
-- **Previous README Backup**: View the historical v5.0.0 documentation archive at [`docs/README-v5.0.0.md`](docs/README-v5.0.0.md).
 - **Executive Session Reports**: Each session's close-out report is archived locally under `.agents/archive/reports/` (git-ignored working state, not shipped).
 
 ---

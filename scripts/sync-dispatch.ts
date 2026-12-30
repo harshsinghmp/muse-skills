@@ -20,18 +20,11 @@ import {
 } from "./export-commands";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
-const DISPATCH_MD_PATH = path.join(
-  REPO_ROOT,
-  "skills",
-  "context-orchestration",
-  "muse-secretary",
-  "references",
-  "dispatch.md",
-);
+const DISPATCH_MD_PATH = path.join(REPO_ROOT, "skills", "context", "muse-secretary", "references", "dispatch.md");
 const ROUTING_DEFAULTS_PATH = path.join(
   REPO_ROOT,
   "skills",
-  "context-orchestration",
+  "context",
   "muse-secretary",
   "scripts",
   "routing-defaults.ts",
@@ -39,7 +32,7 @@ const ROUTING_DEFAULTS_PATH = path.join(
 const MODE_SIGNALS_PATH = path.join(
   REPO_ROOT,
   "skills",
-  "context-orchestration",
+  "context",
   "muse-secretary",
   "references",
   "mode-signals.json",
@@ -66,20 +59,20 @@ export function getModesForSkill(skillName: string): string[] {
  *  dispatched to a specific reference file. */
 const DIVISIONS: Array<{ category: string; heading: string; fallbackLead: string }> = [
   {
-    category: "agency-delivery",
-    heading: "1. Agency Delivery Division (Client Deliverables & Revenue Engines)",
+    category: "agency",
+    heading: "1. Agency Division (Client Deliverables & Revenue Engines)",
     fallbackLead: "Nexus",
   },
-  { category: "context-orchestration", heading: "2. Context Orchestration & Memory Division", fallbackLead: "Nexus" },
-  { category: "core-engine", heading: "3. Core Engine & Scaffolding Division", fallbackLead: "Sol" },
+  { category: "context", heading: "2. Context Orchestration & Memory Division", fallbackLead: "Nexus" },
+  { category: "core", heading: "3. Core & Scaffolding Division", fallbackLead: "Sol" },
   {
-    category: "quality-review",
+    category: "quality",
     heading: "4. Quality Review & Hardening Division (The Nexus Gate)",
     fallbackLead: "Nexus",
   },
-  { category: "design-interface", heading: "5. Interface & Visual Engineering Division", fallbackLead: "Jasper" },
+  { category: "design", heading: "5. Interface & Visual Engineering Division", fallbackLead: "Jasper" },
   {
-    category: "reflection-maintenance",
+    category: "reflection",
     heading: "6. Reflection & Systems Maintenance Division",
     fallbackLead: "Crew",
   },

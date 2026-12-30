@@ -7,7 +7,7 @@ ROOT="$(git rev-parse --show-toplevel 2>/dev/null || echo "$PWD")"
 cd "$ROOT"
 
 for p in \
-  "skills/core-engine/muse-updateagents/scripts/updateagents.ts" \
+  "skills/core/muse-updateagents/scripts/updateagents.ts" \
   ".agents/skills/muse-updateagents/scripts/updateagents.ts" \
   "$HOME/.agents/skills/muse-updateagents/scripts/updateagents.ts"; do
   if [ -f "$p" ] && command -v bun >/dev/null 2>&1; then

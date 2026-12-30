@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { triagePrompt } from "../skills/context-orchestration/muse-secretary/scripts/secretary";
+import { triagePrompt } from "../skills/context/muse-secretary/scripts/secretary";
 
 /**
  * The vector blend engages only when the lexical router is already unsure AND

@@ -273,7 +273,7 @@ export function generateSkillMd(opts: {
 }): string {
   const version = opts.version || "1.0.0";
   const author = opts.author || "Agency Council";
-  const category = opts.category || "core-engine";
+  const category = opts.category || "core";
   const priority = opts.priority || 20;
   const tags = opts.tags && opts.tags.length > 0 ? opts.tags : ["automation", "workflow", "self-learning"];
   const tools =

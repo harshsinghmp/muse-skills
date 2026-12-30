@@ -14,7 +14,7 @@ import { getSkills } from "../scripts/export-commands";
  */
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
-const QA_DIR = path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch");
+const QA_DIR = path.join(REPO_ROOT, "skills/agency/muse-qa-launch");
 const SKILL_PATH = path.join(QA_DIR, "SKILL.md");
 const README_PATH = path.join(QA_DIR, "README.md");
 const SCRIPTS_DIR = path.join(QA_DIR, "scripts");
@@ -191,7 +191,7 @@ describe("muse-qa-launch preservation — frontmatter discovery surface", () => 
     expect(frontmatterJsonArray(skill, "aliases")).toEqual(ALIASES);
     expect(skill).toContain("license: Apache-2.0");
     expect(skill).toContain("platforms: [macos, linux, windows]");
-    expect(skill).toContain("category: agency-delivery");
+    expect(skill).toContain("category: agency");
     expect(skill).toContain("user-invocable: true");
     expect(skill).toContain("priority: 35");
     expect(skill).toContain(`suggested_skills: ${JSON.stringify(SUGGESTED_SKILLS).replace(/,/g, ", ")}`);
@@ -347,7 +347,7 @@ describe("muse-qa-launch preservation — mode reference contracts", () => {
 
 describe("muse-qa-launch preservation — script export and CLI contracts", () => {
   test("chaos-runner keeps ChaosRunner methods and CHS default parameters", async () => {
-    const { ChaosRunner } = await import("../skills/agency-delivery/muse-qa-launch/scripts/chaos-runner");
+    const { ChaosRunner } = await import("../skills/agency/muse-qa-launch/scripts/chaos-runner");
     const runner = new ChaosRunner();
     for (const method of [
       "simulateLatencyJitter",
@@ -368,7 +368,7 @@ describe("muse-qa-launch preservation — script export and CLI contracts", () =
   });
 
   test("e2e-runner keeps its five core journeys and selector/smoke/scaffold exports", async () => {
-    const runner = await import("../skills/agency-delivery/muse-qa-launch/scripts/e2e-runner");
+    const runner = await import("../skills/agency/muse-qa-launch/scripts/e2e-runner");
     expect(runner.CORE_JOURNEYS).toHaveLength(5);
     expect(runner.CORE_JOURNEYS.map((journey: { category: string }) => journey.category)).toEqual([
       "auth",
@@ -384,7 +384,7 @@ describe("muse-qa-launch preservation — script export and CLI contracts", () =
   });
 
   test("eval-runner keeps synthetic generation, dual-judge consensus, repro pack, and scorecard exports", async () => {
-    const runner = await import("../skills/agency-delivery/muse-qa-launch/scripts/eval-runner");
+    const runner = await import("../skills/agency/muse-qa-launch/scripts/eval-runner");
     for (const name of [
       "generateSyntheticEdgeCases",
       "evaluateDualModelConsensus",
@@ -414,7 +414,7 @@ describe("muse-qa-launch preservation — script export and CLI contracts", () =
   });
 
   test("eval-provider keeps Ollama, vLLM, and OpenAI-compatible provider support with telemetry", async () => {
-    const provider = await import("../skills/agency-delivery/muse-qa-launch/scripts/eval-provider");
+    const provider = await import("../skills/agency/muse-qa-launch/scripts/eval-provider");
     expect(provider.isProviderKind("ollama")).toBe(true);
     expect(provider.isProviderKind("vllm")).toBe(true);
     expect(provider.isProviderKind("openai-compatible")).toBe(true);
@@ -428,19 +428,19 @@ describe("muse-qa-launch preservation — script export and CLI contracts", () =
   });
 
   test("federation-eval, visual-audit, vitals-guard, and acceptance-bundle keep their exports", async () => {
-    const federation = await import("../skills/agency-delivery/muse-qa-launch/scripts/federation-eval");
+    const federation = await import("../skills/agency/muse-qa-launch/scripts/federation-eval");
     expect(typeof federation.partitionSamples).toBe("function");
     expect(typeof federation.mergeFederation).toBe("function");
-    const visual = await import("../skills/agency-delivery/muse-qa-launch/scripts/visual-audit");
+    const visual = await import("../skills/agency/muse-qa-launch/scripts/visual-audit");
     expect(typeof visual.auditMarkupForLayoutBugs).toBe("function");
     expect(typeof visual.scanMarkupTree).toBe("function");
-    const vitals = await import("../skills/agency-delivery/muse-qa-launch/scripts/vitals-guard");
+    const vitals = await import("../skills/agency/muse-qa-launch/scripts/vitals-guard");
     expect(typeof vitals.checkClsDefects).toBe("function");
     expect(typeof vitals.checkInpDefects).toBe("function");
     expect(typeof vitals.checkLcpDefects).toBe("function");
     expect(typeof vitals.checkFontDefects).toBe("function");
     expect(typeof vitals.auditVitals).toBe("function");
-    const bundle = await import("../skills/agency-delivery/muse-qa-launch/scripts/acceptance-bundle");
+    const bundle = await import("../skills/agency/muse-qa-launch/scripts/acceptance-bundle");
     expect(bundle.STATUSES).toEqual(["PASS", "FAIL", "NOT RUN", "N/A"]);
     expect(bundle.REQUIRED_VIEWS).toEqual(["1440", "390", "320", "768", "1280", "1920"]);
     expect(bundle.SCROLL_VIEWS).toEqual(["1440", "390", "320"]);
@@ -499,7 +499,7 @@ describe("muse-qa-launch preservation — registry and documentation surface", (
 
   test("llms.txt keeps muse-qa-launch discoverable as one skill with ten modes", () => {
     const llms = fs.readFileSync(path.join(REPO_ROOT, "llms.txt"), "utf8");
-    expect(llms).toContain("[muse-qa-launch](skills/agency-delivery/muse-qa-launch/SKILL.md)");
+    expect(llms).toContain("[muse-qa-launch](skills/agency/muse-qa-launch/SKILL.md)");
     expect(llms).toContain("routed through ten modes");
     expect(llms).toContain("launch acceptance bundle with scroll checkpoints");
   });

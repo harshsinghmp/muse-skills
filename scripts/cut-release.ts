@@ -205,7 +205,7 @@ step(state, "changelog", () => {
 step(state, "notes", () => {
   // Materialize points from commits before drafting. The ledger step below
   // marks them shipped; drafting must happen before that.
-  run("bun", ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", ".", "--ledger"], true);
+  run("bun", ["skills/core/muse-updatedocs/scripts/updatedocs.ts", ".", "--ledger"], true);
   const notes = read("RELEASE_NOTES.md");
   const ledgerPath = path.join(ROOT, ".docs-ledger.json");
   const ledger = fs.existsSync(ledgerPath)
@@ -246,7 +246,7 @@ ${compare}
 
 // ── 5. Docs ledger ───────────────────────────────────────────────────────────
 step(state, "ledger", () => {
-  const ledger = run("bun", ["skills/core-engine/muse-updatedocs/scripts/updatedocs.ts", ".", "--release", tag], true);
+  const ledger = run("bun", ["skills/core/muse-updatedocs/scripts/updatedocs.ts", ".", "--release", tag], true);
   if (ledger.includes("still owe docs")) {
     // Fail before the slow gate run: an unstamped ledger fails check:ledger and
     // wastes the whole suite. Print exactly what to do instead.
@@ -254,8 +254,8 @@ step(state, "ledger", () => {
       [
         "the docs ledger has pending points — document and mark them, then re-run with --resume:",
         ...ledger.split("\n").filter((line) => line.includes("DP-")),
-        '  bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --mark DP-XXXX --audience all --docs CHANGELOG.md,.agents/context/current.md --evidence "phrase quoted from the docs"',
-        "  bun skills/core-engine/muse-updatedocs/scripts/updatedocs.ts . --release <tag>",
+        '  bun skills/core/muse-updatedocs/scripts/updatedocs.ts . --mark DP-XXXX --audience all --docs CHANGELOG.md,.agents/context/current.md --evidence "phrase quoted from the docs"',
+        "  bun skills/core/muse-updatedocs/scripts/updatedocs.ts . --release <tag>",
       ].join("\n"),
     );
   }
