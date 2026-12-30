@@ -1,3 +1,66 @@
+# 🏛️ Muse Skills v11.0.0 — Semantic Category Paths and Shorter Skill Names
+
+> **Major release: shorter, clearer category directories and labels across the repository, `muse-design` moved into the Design category, every skill heading normalized to its registered `muse-*` name, dated reference filenames cleaned up, and obsolete historical snapshots removed.** 1,300 automated tests across 102 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## ✨ Highlights
+
+### 📁 Short, semantic category paths
+| Old category | New category |
+|:---|:---|
+| `agency-delivery` | `agency` |
+| `core-engine` | `core` |
+| `context-orchestration` | `context` |
+| `quality-review` | `quality` |
+| `design-interface` | `design` |
+| `reflection-maintenance` | `reflection` |
+
+- Every path reference across `skills.json`, `llms.txt`, scripts, hooks, workflows, tests, fixtures, docs, generated dispatch/routing surfaces, and the README catalog now uses the shortened paths.
+- `muse-design` moved from the Agency category into `skills/design/muse-design`, beside `muse-animate` and `muse-refactor`.
+
+### 🏷️ Consistent `muse-*` names
+- All 46 `SKILL.md` H1 headings and skill README headings now use the registered `muse-*` name instead of bare display aliases (for example `# 🎨 muse-design — Evidence-Guided Design Department`).
+- Dated support references were renamed to semantic names: `web-standards-2027.md` → `web-standards.md` and `design-critic-2027.md` → `design-critic.md`, with links and support registries updated.
+
+### 🧹 Cleanup
+- Removed obsolete frozen snapshots `docs/README-v5.0.0.md` and `docs/CHANGELOG.md`; root `README.md` and `CHANGELOG.md` remain canonical.
+- Historical-snapshot link-lint exclusion guidance is now generic and no longer names removed files.
+
+---
+
+## 🛠️ What Changed in v11.0.0
+
+### 💥 Breaking Changes
+- **Category IDs, paths, and labels shortened** across the repository: `agency-delivery`→`agency`, `core-engine`→`core`, `context-orchestration`→`context`, `quality-review`→`quality`, `design-interface`→`design`, and `reflection-maintenance`→`reflection`; `muse-design` now lives under `skills/design/muse-design`.
+- External consumers that link directly to `skills/<old-category>/...` paths must switch to the shortened paths. Global installs and `muse-*` skill names/slash commands remain unchanged.
+
+### ✨ Changed
+- **Skill display names normalized:** all 46 skill H1/README headings use their registered `muse-*` names.
+- **Support references renamed:** `web-standards-2027.md` → `web-standards.md`; `design-critic-2027.md` → `design-critic.md`; support-reference registry, tests, and generated surfaces updated.
+- **Generated surfaces refreshed:** `skills.json`, `llms.txt`, dispatch/routing signals and defaults, README catalog/category tables, and the docs ledger were regenerated for the new layout.
+- **Historical snapshots removed:** `docs/README-v5.0.0.md` and `docs/CHANGELOG.md` deleted along with dead archive references; `muse-updatedocs` keeps a generic historical-snapshot link-lint exclusion.
+
+---
+
+## 📊 Verification
+
+| Metric | v10.6.0 | v11.0.0 |
+|:---|:---|:---|
+| Automated Tests | 1,300 | **1,300** |
+| Test Files | 102 | **102** |
+| Slash Commands per Harness | 471 | **471** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.6.0...v11.0.0
+
 # 🏛️ Muse Skills v10.6.0 — Modern Design Companions, Visual QA Runner, and Co-Design Routing
 
 > **Minor release: extends `muse-design` with OKLCH token architecture, modern CSS and accessibility companions, 4K/5K emulation, a Playwright-based visual QA runner with pixel diffs and baseline approval, corrected contrast tooling, and explicit `muse-content` / `muse-animate` co-design routing.** 1,300 automated tests across 102 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
