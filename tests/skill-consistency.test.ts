@@ -7,32 +7,27 @@ const read = (file: string) => fs.readFileSync(path.join(REPO_ROOT, file), "utf8
 
 describe("skill documentation consistency (#380)", () => {
   test("lease window, layer count, packet sections, and database caps agree", () => {
-    expect(read("skills/context-orchestration/muse-coupling-router/scripts/worktree-federation.ts")).not.toContain(
-      "300 * 1000",
-    );
-    expect(read("skills/agency-delivery/muse-design/references/scope.md")).not.toContain("5 analysis layers");
+    expect(read("skills/context/muse-coupling-router/scripts/worktree-federation.ts")).not.toContain("300 * 1000");
+    expect(read("skills/design/muse-design/references/scope.md")).not.toContain("5 analysis layers");
 
-    const relay =
-      read("skills/context-orchestration/muse-relay/SKILL.md") +
-      read("skills/context-orchestration/muse-relay/README.md");
+    const relay = read("skills/context/muse-relay/SKILL.md") + read("skills/context/muse-relay/README.md");
     expect(relay).not.toContain("7-section");
     expect(relay).not.toContain("7 outbound");
     expect(relay).not.toContain("All 7");
     expect(relay).not.toContain("/handoff");
 
-    const database = read("skills/agency-delivery/muse-database/SKILL.md");
+    const database = read("skills/agency/muse-database/SKILL.md");
     expect(database).not.toContain("100 rows × 10 cols");
     expect(database).toContain("10,000-row cap");
   });
 
   test("updatedocs and updateagents report the real step/asset counts", () => {
-    const updatedocs =
-      read("skills/core-engine/muse-updatedocs/SKILL.md") + read("skills/core-engine/muse-updatedocs/README.md");
+    const updatedocs = read("skills/core/muse-updatedocs/SKILL.md") + read("skills/core/muse-updatedocs/README.md");
     expect(updatedocs).not.toContain("20-Step");
     expect(updatedocs).not.toContain("All 20");
     expect(updatedocs).not.toContain("all 20");
 
-    const updateagents = read("skills/core-engine/muse-updateagents/README.md");
+    const updateagents = read("skills/core/muse-updateagents/README.md");
     expect(updateagents).not.toContain("13-Asset");
     expect(updateagents).toContain("14-Asset");
   });
@@ -45,52 +40,50 @@ describe("skill documentation consistency (#380)", () => {
         .filter(Boolean)
         .map((match) => Number(match?.[1]));
     for (const file of [
-      "skills/agency-delivery/muse-paidads/references/audit.md",
-      "skills/agency-delivery/muse-sales-enablement/references/demo.md",
+      "skills/agency/muse-paidads/references/audit.md",
+      "skills/agency/muse-sales-enablement/references/demo.md",
     ]) {
       const numbers = steps(file);
       expect(numbers.length).toBeGreaterThan(3);
       expect(new Set(numbers).size).toBe(numbers.length);
     }
-    expect(read("skills/agency-delivery/muse-paidads/references/audit.md")).toContain("## Severity & routing");
+    expect(read("skills/agency/muse-paidads/references/audit.md")).toContain("## Severity & routing");
   });
 
   test("no dated, host-specific, or internal-batch claims in shipped docs", () => {
-    expect(read("skills/reflection-maintenance/muse-clean-system-cache/SKILL.md")).not.toContain("2026-10-08");
+    expect(read("skills/reflection/muse-clean-system-cache/SKILL.md")).not.toContain("2026-10-08");
     const mobile = [
-      "skills/agency-delivery/muse-mobile/SKILL.md",
-      "skills/agency-delivery/muse-mobile/README.md",
-      "skills/agency-delivery/muse-mobile/references/expo.md",
-      "skills/agency-delivery/muse-mobile/scripts/expo-scaffold.ts",
+      "skills/agency/muse-mobile/SKILL.md",
+      "skills/agency/muse-mobile/README.md",
+      "skills/agency/muse-mobile/references/expo.md",
+      "skills/agency/muse-mobile/scripts/expo-scaffold.ts",
     ]
       .map(read)
       .join("\n");
     expect(mobile).not.toContain("SDK 52");
     expect(mobile).not.toContain("~52.0.0");
 
-    const gtm = read("skills/agency-delivery/muse-gtm/SKILL.md") + read("skills/quality-review/muse-pua/SKILL.md");
+    const gtm = read("skills/agency/muse-gtm/SKILL.md") + read("skills/quality/muse-pua/SKILL.md");
     expect(gtm).not.toContain("lane-a-");
     expect(gtm).not.toContain("lane-d-");
 
-    const ledger = read("skills/context-orchestration/muse-evidence-ledger/SKILL.md");
+    const ledger = read("skills/context/muse-evidence-ledger/SKILL.md");
     expect(ledger).not.toContain("Post-hook**: `handoff`");
     expect(ledger).not.toContain("invoke `handoff`");
   });
 
   test("gtm is scoped to Google Tag Manager and tag-level attribution, not launch or outbound", () => {
-    const gtm = read("skills/agency-delivery/muse-gtm/SKILL.md");
+    const gtm = read("skills/agency/muse-gtm/SKILL.md");
     expect(gtm).not.toContain('"launch audit"');
     expect(gtm).not.toContain("gtm launch audit");
     expect(gtm).toContain("Google Tag Manager");
     expect(gtm).not.toContain("cold email sequence");
-    expect(read("skills/agency-delivery/muse-growth/references/launch.md")).toContain(
-      "Launch-readiness & anti-puffery audit",
-    );
+    expect(read("skills/agency/muse-growth/references/launch.md")).toContain("Launch-readiness & anti-puffery audit");
   });
 });
 
 describe("muse-animate documentation accuracy (Stage 5)", () => {
-  const animateRoot = "skills/design-interface/muse-animate";
+  const animateRoot = "skills/design/muse-animate";
 
   test("Motion acceleration guidance treats shorthands and transform strings as compositor-driven", () => {
     const docs = {
@@ -187,8 +180,8 @@ describe("muse-animate documentation accuracy (Stage 5)", () => {
 });
 
 describe("muse-animate duration and reduced-motion consistency (Stage 5)", () => {
-  const animateRoot = "skills/design-interface/muse-animate";
-  const designRoot = "skills/agency-delivery/muse-design";
+  const animateRoot = "skills/design/muse-animate";
+  const designRoot = "skills/design/muse-design";
 
   test("reduced-motion fallback uses targeted overrides and keeps busy/progress feedback", () => {
     const accessibility = read(`${animateRoot}/references/accessibility.md`);
@@ -366,7 +359,7 @@ describe("muse-animate duration and reduced-motion consistency (Stage 5)", () =>
 });
 
 describe("muse-animate GSAP, diagram and CSS example accuracy (Stage 5)", () => {
-  const animateRoot = "skills/design-interface/muse-animate";
+  const animateRoot = "skills/design/muse-animate";
 
   test("GSAP scrub demo uses compositor transforms, correct refresh guidance and gsap.matchMedia", () => {
     const gsap = read(`${animateRoot}/references/gsap.md`);
@@ -423,8 +416,8 @@ describe("muse-animate GSAP, diagram and CSS example accuracy (Stage 5)", () => 
 });
 
 describe("muse-animate 3D and native/delight accessibility accuracy (Stage 5)", () => {
-  const animateRoot = "skills/design-interface/muse-animate";
-  const designRoot = "skills/agency-delivery/muse-design";
+  const animateRoot = "skills/design/muse-animate";
+  const designRoot = "skills/design/muse-design";
   const budget = "<=2.5MB hard cap (ideal target <1.5MB)";
 
   test("3D examples hide only the canvas, gate motion on matchMedia, and share one budget", () => {
@@ -537,7 +530,7 @@ describe("muse-animate 3D and native/delight accessibility accuracy (Stage 5)", 
 });
 
 describe("muse-animate routing and cross-skill names (Stage 5)", () => {
-  const animateRoot = "skills/design-interface/muse-animate";
+  const animateRoot = "skills/design/muse-animate";
 
   test("SKILL.md states the real principle count, mode table shape and build-family code boundary", () => {
     const skill = read(`${animateRoot}/SKILL.md`);
@@ -563,7 +556,7 @@ describe("muse-animate routing and cross-skill names (Stage 5)", () => {
     // Pure layout/visual design without motion routes to muse-design, not muse-refactor.
     const antiTriggers = skill.split("### Anti-Triggers")[1]?.split("---")[0] ?? "";
     expect(antiTriggers).toMatch(
-      /Pure \*\*layout\/visual design\*\* without motion → \[`muse-design`\]\(\.\.\/\.\.\/agency-delivery\/muse-design\/SKILL\.md\)\./,
+      /Pure \*\*layout\/visual design\*\* without motion → \[`muse-design`\]\(\.\.\/\.\.\/agency\/muse-design\/SKILL\.md\)\./,
     );
     expect(antiTriggers).not.toMatch(/layout\/visual design[^\n]*muse-refactor/i);
     expect(antiTriggers).toMatch(/design system \/ design tokens[^\n]*\[`muse-design`\]/);
@@ -586,7 +579,7 @@ describe("muse-animate routing and cross-skill names (Stage 5)", () => {
     expect(diagrams).not.toContain("designsystem");
     expect(audit).not.toMatch(/`animate`|`refactor-ui`|`design`/);
     expect(diagrams).not.toMatch(/→ `(?:animate|design|refactor-ui|webdev|new-project)`/);
-    expect(audit).toContain("`skills/design-interface/muse-animate/SKILL.md`");
+    expect(audit).toContain("`skills/design/muse-animate/SKILL.md`");
     expect(audit).not.toContain("`animate/SKILL.md`");
 
     // audit.md Severity & routing table keeps actions and parentheticals with canonical targets.
@@ -627,7 +620,7 @@ describe("muse-animate routing and cross-skill names (Stage 5)", () => {
 });
 
 describe("muse-design uikit and canvas CSS workflow, contrast and type rules (Stage 5)", () => {
-  const designRoot = "skills/agency-delivery/muse-design";
+  const designRoot = "skills/design/muse-design";
   const uikit = read(`${designRoot}/references/uikit.md`);
   const canvas = read(`${designRoot}/references/canvas.md`);
   const workflow =
@@ -759,7 +752,7 @@ describe("muse-design uikit and canvas CSS workflow, contrast and type rules (St
 });
 
 describe("muse-design source extraction and contract docs (Stage 5)", () => {
-  const designRoot = "skills/agency-delivery/muse-design";
+  const designRoot = "skills/design/muse-design";
   const scope = read(`${designRoot}/references/scope.md`);
   const branding = read(`${designRoot}/references/branding.md`);
   const skill = read(`${designRoot}/SKILL.md`);
@@ -792,7 +785,7 @@ describe("muse-design source extraction and contract docs (Stage 5)", () => {
 });
 
 describe("muse-design prompt contract untrusted-data documentation (Stage 5)", () => {
-  const designRoot = "skills/agency-delivery/muse-design";
+  const designRoot = "skills/design/muse-design";
   const skill = read(`${designRoot}/SKILL.md`);
   const readme = read(`${designRoot}/README.md`);
   const promptLibrary = read(`${designRoot}/templates/prompt-library.md`);
@@ -833,15 +826,15 @@ describe("muse-design and shared canonical routing names (Stage 5 docs)", () => 
     expect(auditGuidance).not.toContain("(`design`, `design`)");
 
     const docs = [
-      "skills/agency-delivery/muse-design/SKILL.md",
-      "skills/agency-delivery/muse-design/README.md",
-      "skills/agency-delivery/muse-design/references/branding.md",
-      "skills/agency-delivery/muse-design/references/uikit.md",
-      "skills/agency-delivery/muse-design/references/canvas.md",
-      "skills/agency-delivery/muse-design/references/3d.md",
-      "skills/agency-delivery/muse-design/references/prototype.md",
-      "skills/agency-delivery/muse-design/references/ux.md",
-      "skills/agency-delivery/muse-design/references/ui.md",
+      "skills/design/muse-design/SKILL.md",
+      "skills/design/muse-design/README.md",
+      "skills/design/muse-design/references/branding.md",
+      "skills/design/muse-design/references/uikit.md",
+      "skills/design/muse-design/references/canvas.md",
+      "skills/design/muse-design/references/3d.md",
+      "skills/design/muse-design/references/prototype.md",
+      "skills/design/muse-design/references/ux.md",
+      "skills/design/muse-design/references/ui.md",
     ].map(read);
     for (const content of docs) {
       expect(content).not.toMatch(
@@ -852,12 +845,12 @@ describe("muse-design and shared canonical routing names (Stage 5 docs)", () => 
 
   test("shared validator docs record prefixed viewport labels and cleanup contract-path receipts", () => {
     for (const file of [
-      "skills/agency-delivery/muse-webdev/README.md",
-      "skills/agency-delivery/muse-webdev/SKILL.md",
-      "skills/design-interface/muse-refactor/README.md",
-      "skills/design-interface/muse-refactor/SKILL.md",
-      "skills/agency-delivery/muse-qa-launch/README.md",
-      "skills/agency-delivery/muse-qa-launch/SKILL.md",
+      "skills/agency/muse-webdev/README.md",
+      "skills/agency/muse-webdev/SKILL.md",
+      "skills/design/muse-refactor/README.md",
+      "skills/design/muse-refactor/SKILL.md",
+      "skills/agency/muse-qa-launch/README.md",
+      "skills/agency/muse-qa-launch/SKILL.md",
     ]) {
       const content = read(file);
       expect({
@@ -880,10 +873,10 @@ describe("muse-design and shared canonical routing names (Stage 5 docs)", () => 
   });
 
   test("Stage 5 skill version metadata advances only the two approved skills and keeps package and ledger release stamps aligned", () => {
-    expect(read("skills/agency-delivery/muse-design/SKILL.md")).toContain("version: 2.13.0");
-    expect(read("skills/design-interface/muse-animate/SKILL.md")).toContain("version: 2.1.0");
-    expect(read("skills/agency-delivery/muse-design/SKILL.md")).not.toContain("version: 2.11.0");
-    expect(read("skills/design-interface/muse-animate/SKILL.md")).not.toContain("version: 2.0.0");
+    expect(read("skills/design/muse-design/SKILL.md")).toContain("version: 2.13.0");
+    expect(read("skills/design/muse-animate/SKILL.md")).toContain("version: 2.1.0");
+    expect(read("skills/design/muse-design/SKILL.md")).not.toContain("version: 2.11.0");
+    expect(read("skills/design/muse-animate/SKILL.md")).not.toContain("version: 2.0.0");
     const pkg = JSON.parse(read("package.json")) as { version: string };
     expect(pkg.version).toMatch(/^\d+\.\d+\.\d+$/);
     expect(JSON.parse(read(".docs-ledger.json")).watermark.releaseTag).toBe(`v${pkg.version}`);
@@ -891,7 +884,7 @@ describe("muse-design and shared canonical routing names (Stage 5 docs)", () => 
 });
 
 describe("muse-design branding research protocol (Stage 5)", () => {
-  const branding = read("skills/agency-delivery/muse-design/references/branding.md");
+  const branding = read("skills/design/muse-design/references/branding.md");
 
   test("uses a stage-adapted interview target instead of an ungrounded fixed benchmark", () => {
     expect(branding).not.toMatch(/≥\s*20\s+loyal clients/i);

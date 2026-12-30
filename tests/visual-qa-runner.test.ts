@@ -14,11 +14,11 @@ import {
   systemBrowserCandidates,
   VIEWPORT_PROFILES,
   writeBaselineFile,
-} from "../skills/agency-delivery/muse-design/scripts/visual-qa-runner";
+} from "../skills/design/muse-design/scripts/visual-qa-runner";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
-const RUNNER = path.join(REPO_ROOT, "skills/agency-delivery/muse-design/scripts/visual-qa-runner.ts");
-const CONTRAST = path.join(REPO_ROOT, "skills/agency-delivery/muse-design/scripts/scope/check_contrast.py");
+const RUNNER = path.join(REPO_ROOT, "skills/design/muse-design/scripts/visual-qa-runner.ts");
+const CONTRAST = path.join(REPO_ROOT, "skills/design/muse-design/scripts/scope/check_contrast.py");
 
 describe("visual-qa-runner — emulated 4K/5K profiles", () => {
   test("plans 4K and 5K CSS viewports with emulated-layout evidence", () => {

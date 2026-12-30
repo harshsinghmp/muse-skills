@@ -10,13 +10,13 @@ import {
   REQUIRED_VIEWS,
   renderUsageMarkdown,
   type UsageReceipt,
-} from "../skills/agency-delivery/muse-webdev/scripts/contract-usage";
+} from "../skills/agency/muse-webdev/scripts/contract-usage";
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
-const WEBDEV_DIR = path.join(REPO_ROOT, "skills/agency-delivery/muse-webdev");
+const WEBDEV_DIR = path.join(REPO_ROOT, "skills/agency/muse-webdev");
 const SCRIPT_PATH = path.join(WEBDEV_DIR, "scripts/contract-usage.ts");
 const TEMPLATE_PATH = path.join(WEBDEV_DIR, "templates/design-contract-usage.md");
-const CONTRACT_TEMPLATE = path.join(REPO_ROOT, "skills/agency-delivery/muse-design/templates/design-contract.json");
+const CONTRACT_TEMPLATE = path.join(REPO_ROOT, "skills/design/muse-design/templates/design-contract.json");
 
 function baseReceipt(contractPath = CONTRACT_TEMPLATE): UsageReceipt {
   return {

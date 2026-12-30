@@ -1,3 +1,66 @@
+# 🏛️ Muse Skills v11.0.0 — Semantic Category Paths and Shorter Skill Names
+
+> **Major release: shorter, clearer category directories and labels across the repository, `muse-design` moved into the Design category, every skill heading normalized to its registered `muse-*` name, dated reference filenames cleaned up, and obsolete historical snapshots removed.** 1,300 automated tests across 102 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## ✨ Highlights
+
+### 📁 Short, semantic category paths
+| Old category | New category |
+|:---|:---|
+| `agency-delivery` | `agency` |
+| `core-engine` | `core` |
+| `context-orchestration` | `context` |
+| `quality-review` | `quality` |
+| `design-interface` | `design` |
+| `reflection-maintenance` | `reflection` |
+
+- Every path reference across `skills.json`, `llms.txt`, scripts, hooks, workflows, tests, fixtures, docs, generated dispatch/routing surfaces, and the README catalog now uses the shortened paths.
+- `muse-design` moved from the Agency category into `skills/design/muse-design`, beside `muse-animate` and `muse-refactor`.
+
+### 🏷️ Consistent `muse-*` names
+- All 46 `SKILL.md` H1 headings and skill README headings now use the registered `muse-*` name instead of bare display aliases (for example `# 🎨 muse-design — Evidence-Guided Design Department`).
+- Dated support references were renamed to semantic names: `web-standards-2027.md` → `web-standards.md` and `design-critic-2027.md` → `design-critic.md`, with links and support registries updated.
+
+### 🧹 Cleanup
+- Removed obsolete frozen snapshots `docs/README-v5.0.0.md` and `docs/CHANGELOG.md`; root `README.md` and `CHANGELOG.md` remain canonical.
+- Historical-snapshot link-lint exclusion guidance is now generic and no longer names removed files.
+
+---
+
+## 🛠️ What Changed in v11.0.0
+
+### 💥 Breaking Changes
+- **Category IDs, paths, and labels shortened** across the repository: `agency-delivery`→`agency`, `core-engine`→`core`, `context-orchestration`→`context`, `quality-review`→`quality`, `design-interface`→`design`, and `reflection-maintenance`→`reflection`; `muse-design` now lives under `skills/design/muse-design`.
+- External consumers that link directly to `skills/<old-category>/...` paths must switch to the shortened paths. Global installs and `muse-*` skill names/slash commands remain unchanged.
+
+### ✨ Changed
+- **Skill display names normalized:** all 46 skill H1/README headings use their registered `muse-*` names.
+- **Support references renamed:** `web-standards-2027.md` → `web-standards.md`; `design-critic-2027.md` → `design-critic.md`; support-reference registry, tests, and generated surfaces updated.
+- **Generated surfaces refreshed:** `skills.json`, `llms.txt`, dispatch/routing signals and defaults, README catalog/category tables, and the docs ledger were regenerated for the new layout.
+- **Historical snapshots removed:** `docs/README-v5.0.0.md` and `docs/CHANGELOG.md` deleted along with dead archive references; `muse-updatedocs` keeps a generic historical-snapshot link-lint exclusion.
+
+---
+
+## 📊 Verification
+
+| Metric | v10.6.0 | v11.0.0 |
+|:---|:---|:---|
+| Automated Tests | 1,300 | **1,300** |
+| Test Files | 102 | **102** |
+| Slash Commands per Harness | 471 | **471** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v10.6.0...v11.0.0
+
 # 🏛️ Muse Skills v10.6.0 — Modern Design Companions, Visual QA Runner, and Co-Design Routing
 
 > **Minor release: extends `muse-design` with OKLCH token architecture, modern CSS and accessibility companions, 4K/5K emulation, a Playwright-based visual QA runner with pixel diffs and baseline approval, corrected contrast tooling, and explicit `muse-content` / `muse-animate` co-design routing.** 1,300 automated tests across 102 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
@@ -132,8 +195,8 @@ npx skills add harshsinghmp/muse-skills
 
 ### Fixed
 - **Live official-host harness health preflight** (`scripts/check-harness-health.ts`, `scripts/check-release-ready.ts`, `.github/workflows/harness-health.yml`, `tests/harness-health.test.ts`, `tests/release-ready.test.ts`, `tests/ci-hardening.test.ts`): the weekly Monday 07:00 UTC scan now runs `--all --strict` across active, skills-only, and legacy entries, fails when a page is retired/changed/lost a baseline signal or when any docs URL redirects outside that harness's `OFFICIAL_DOCS_HOSTS` allowlist (`redirected-unofficial`, reported through the workflow's tracked issue), and lets `check:release-ready` block moved/retired/changed/regressed/unsafe redirects while keeping unreachable pages non-fatal; baseline growth still opens a refresh PR and shrinkage is never auto-accepted.
-- **Compiled IDE destinations in updateagents discovery** (`skills/core-engine/muse-updateagents/scripts/instruction-migration.ts`, `tests/updateagents-instruction-migration.test.ts`, `AGENTS.md`): default `updateagents .` sync now skips `.github/copilot-instructions.md` and `--sync-ide`-generated `.cursor/rules/*.mdc` files carrying the compiled marker instead of rewriting them as adapters; hand-written `.cursor/rules/*.mdc` rules and `.github/instructions/*` still migrate. Sync also refreshed the generated router blocks in `AGENTS.md` and consumed `DP-0359`–`DP-0361` into local agent context.
-- **Worktree release state and git preflight exit status** (`scripts/cut-release.ts`, `skills/core-engine/muse-git/scripts/git-preflight.ts`, `tests/tooling-scripts.test.ts`, `tests/skills.test.ts`): `release:cut` now stores interrupted-release resume state under `git rev-parse --absolute-git-dir`, so linked worktrees no longer hit `ENOTDIR` on `.git/muse-release-cut.json`; `git-preflight --preflight-run` now exits 1 when a sync step fails while still refusing to stamp freshness receipts.
+- **Compiled IDE destinations in updateagents discovery** (`skills/core/muse-updateagents/scripts/instruction-migration.ts`, `tests/updateagents-instruction-migration.test.ts`, `AGENTS.md`): default `updateagents .` sync now skips `.github/copilot-instructions.md` and `--sync-ide`-generated `.cursor/rules/*.mdc` files carrying the compiled marker instead of rewriting them as adapters; hand-written `.cursor/rules/*.mdc` rules and `.github/instructions/*` still migrate. Sync also refreshed the generated router blocks in `AGENTS.md` and consumed `DP-0359`–`DP-0361` into local agent context.
+- **Worktree release state and git preflight exit status** (`scripts/cut-release.ts`, `skills/core/muse-git/scripts/git-preflight.ts`, `tests/tooling-scripts.test.ts`, `tests/skills.test.ts`): `release:cut` now stores interrupted-release resume state under `git rev-parse --absolute-git-dir`, so linked worktrees no longer hit `ENOTDIR` on `.git/muse-release-cut.json`; `git-preflight --preflight-run` now exits 1 when a sync step fails while still refusing to stamp freshness receipts.
 
 ### Documentation
 - **Docs ledger checkpoint** (`.docs-ledger.json`, `llms.txt`, `CHANGELOG.md`): checkpointed `DP-0362`–`DP-0364` with agent and developer coverage for the updateagents compiled-IDE fix, then stamped the ledger for `v10.4.2`.
@@ -455,7 +518,7 @@ npx skills add harshsinghmp/muse-skills
 ## ⚠️ Breaking Change — Licensing
 
 - **Apache License 2.0 with `NOTICE`**: All repository code, skills, and documentation now ship under verbatim official [Apache License, Version 2.0](LICENSE) (`sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30`), accompanied by a root [`NOTICE`](NOTICE) file attributing both [Muse Skills](https://github.com/harshsinghmp/muse-skills) and [MuseMemory](https://github.com/harshsinghmp/musememory) with Apache-2.0 Section 4(d) retention guidance and a front/main-page link-back attribution request by @harshsinghmp in #596. *(Supersedes the pre-release interim `MITNC-1.0` migration in #591; prior releases up through `v9.2.0` remain historically under MIT.)*
-- `package.json` declares `"license": "Apache-2.0"`, all 46 `SKILL.md` manifests declare `license: Apache-2.0`, `skills/design-interface/muse-refactor/LICENSE` preserves its *Refactoring UI* attribution note, and `muse-updateagents/templates/` stays free of repo-owner slugs so generated client projects never leak upstream repository metadata.
+- `package.json` declares `"license": "Apache-2.0"`, all 46 `SKILL.md` manifests declare `license: Apache-2.0`, `skills/design/muse-refactor/LICENSE` preserves its *Refactoring UI* attribution note, and `muse-updateagents/templates/` stays free of repo-owner slugs so generated client projects never leak upstream repository metadata.
 
 ---
 

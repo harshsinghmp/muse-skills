@@ -33,7 +33,7 @@ jobs:
       - name: Check upstream SEO/AEO reference SHAs
         id: check
         run: |
-          bun skills/agency-delivery/muse-seo/scripts/seo-upstream-sync.ts --check-only --json > seo-drift.json
+          bun skills/agency/muse-seo/scripts/seo-upstream-sync.ts --check-only --json > seo-drift.json
           bun -e '
             const r = await Bun.file("seo-drift.json").json();
             const lines = [
@@ -46,7 +46,7 @@ jobs:
                 return `| \`${row.repo}\` | ${row.license} | \`${row.lockedSha.slice(0, 8)}\` | \`${row.latestSha ? row.latestSha.slice(0, 8) : "—"}\` | ${status} |`;
               }),
               "",
-              "Review diffs manually before integrating into `skills/agency-delivery/muse-seo/` — remote prompt text is never auto-merged.",
+              "Review diffs manually before integrating into `skills/agency/muse-seo/` — remote prompt text is never auto-merged.",
             ];
             await Bun.write("seo-drift.md", lines.join("\n") + "\n");
             console.log(lines.join("\n"));

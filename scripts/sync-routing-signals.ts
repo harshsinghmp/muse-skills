@@ -20,22 +20,15 @@ import {
   FAST_PATH_RULES,
   INTENT_SIGNALS,
   VERB_HINTS,
-} from "../skills/context-orchestration/muse-secretary/scripts/secretary";
+} from "../skills/context/muse-secretary/scripts/secretary";
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
-const OUTPUT = path.join(
-  REPO_ROOT,
-  "skills",
-  "context-orchestration",
-  "muse-secretary",
-  "references",
-  "routing-signals.json",
-);
+const OUTPUT = path.join(REPO_ROOT, "skills", "context", "muse-secretary", "references", "routing-signals.json");
 
 export function buildRoutingSignals(): string {
   const payload = {
     version: 1,
-    generatedFrom: "skills/context-orchestration/muse-secretary/scripts/secretary.ts",
+    generatedFrom: "skills/context/muse-secretary/scripts/secretary.ts",
     note: "Generated mirror. Edit the TypeScript tables; this file is the reviewable view.",
     councilLeads: COUNCIL_LEADS,
     defaultModes: DEFAULT_MODE,

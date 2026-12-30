@@ -4,16 +4,12 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { getSkills } from "../scripts/export-commands";
-import {
-  auditUgcScript,
-  exportCreatorBrief,
-  scaffoldUgc,
-} from "../skills/agency-delivery/muse-content/scripts/ugc-generator";
+import { auditUgcScript, exportCreatorBrief, scaffoldUgc } from "../skills/agency/muse-content/scripts/ugc-generator";
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
-const CONTENT_DIR = path.join(REPO_ROOT, "skills/agency-delivery/muse-content");
+const CONTENT_DIR = path.join(REPO_ROOT, "skills/agency/muse-content");
 const CONTENT_REFS = path.join(CONTENT_DIR, "references");
-const DESIGN_TEMPLATES = path.join(REPO_ROOT, "skills/agency-delivery/muse-design/templates");
+const DESIGN_TEMPLATES = path.join(REPO_ROOT, "skills/design/muse-design/templates");
 const UGC_GENERATOR_PATH = path.join(CONTENT_DIR, "scripts/ugc-generator.ts");
 
 const SAMPLE_UGC_OPTIONS = {

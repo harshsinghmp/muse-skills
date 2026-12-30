@@ -3,13 +3,10 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import {
-  dispatchSwarmPlan,
-  type SwarmPlan,
-} from "../skills/context-orchestration/muse-coupling-router/scripts/swarm-dispatcher";
+import { dispatchSwarmPlan, type SwarmPlan } from "../skills/context/muse-coupling-router/scripts/swarm-dispatcher";
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
-const NEW_PROJECT = path.join(REPO_ROOT, "skills/core-engine/muse-new-project/scripts/new-project.ts");
+const NEW_PROJECT = path.join(REPO_ROOT, "skills/core/muse-new-project/scripts/new-project.ts");
 const INSTALLER = path.join(REPO_ROOT, "scripts/install.sh");
 
 describe("low-severity follow-ups (#505)", () => {

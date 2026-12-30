@@ -51,8 +51,8 @@ describe("skill README install commands and repository URLs", () => {
   });
 
   test("muse-relay README uses the registered name", () => {
-    const relay = fs.readFileSync(path.join(SKILLS_ROOT, "context-orchestration/muse-relay/README.md"), "utf8");
-    expect(relay.startsWith("# muse-relay Skill")).toBe(true);
+    const relay = fs.readFileSync(path.join(SKILLS_ROOT, "context/muse-relay/README.md"), "utf8");
+    expect(relay).toMatch(/^# [^\n]*\bmuse-relay\b/m);
     expect(relay).toContain("/muse-relay");
     expect(relay).not.toContain("/handoff");
   });

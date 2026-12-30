@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# install.sh — Interactive & Remote Installer for Muse Skills (v10.6.0)
+# install.sh — Interactive & Remote Installer for Muse Skills (v11.0.0)
 # Usage (pinned tag, not a mutable branch):
-#   curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v10.6.0/scripts/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v11.0.0/scripts/install.sh | bash
 #
 # Supply-chain overrides:
 #   MUSE_SKILLS_REF=<tag>     install from this git tag (default: the latest release)
@@ -47,7 +47,7 @@ physical_path() {
 # the releases API is unreachable, and is the version this installer was cut
 # from. Whichever tag is chosen is still verified against that release's
 # checksums asset, so "latest" never means "unverified".
-PINNED_REF="v10.6.0"
+PINNED_REF="v11.0.0"
 LATEST_REF=""
 if [ -z "${MUSE_SKILLS_REF:-}" ]; then
   LATEST_REF="$(curl -fsSL --max-time 10 \
@@ -68,7 +68,7 @@ YELLOW="\033[33m"
 CYAN="\033[36m"
 RESET="\033[0m"
 
-echo -e "${BOLD}${BLUE}🏛️  Muse Skills Universal Installer (v10.6.0)${RESET}"
+echo -e "${BOLD}${BLUE}🏛️  Muse Skills Universal Installer (v11.0.0)${RESET}"
 echo -e "Curated suite of 46 universal AI agent skills. Apache-2.0 License."
 echo "================================================================"
 
@@ -250,7 +250,7 @@ fi
 # surface that does not resolve. The scope argument makes the doctor inspect
 # the root this install targeted instead of guessing from the temp clone.
 echo -e "\n🩺 Verifying the install…"
-if run_ts "${TMP_DIR}/skills/core-engine/muse-updateagents/scripts/doctor.ts" --fix "--${TARGET}"; then
+if run_ts "${TMP_DIR}/skills/core/muse-updateagents/scripts/doctor.ts" --fix "--${TARGET}"; then
   echo -e "✅ Install verified."
 else
   echo -e "⚠️  Doctor reported problems it could not repair — run it again for details:"
@@ -280,7 +280,7 @@ fi
 
 if [ "$DO_ONBOARD" = true ]; then
   echo -e "\n⚡ ${CYAN}Launching Global Identity Onboarding Wizard...${RESET}\n"
-  if ! run_ts "${TMP_DIR}/skills/core-engine/muse-updateagents/scripts/updateagents.ts" --onboard --global; then
+  if ! run_ts "${TMP_DIR}/skills/core/muse-updateagents/scripts/updateagents.ts" --onboard --global; then
     echo -e "❌ Global identity onboarding failed." >&2
     exit 1
   fi
@@ -311,7 +311,7 @@ fi
 
 if [ "$DO_SYNC" = true ]; then
   echo -e "\n⚡ ${CYAN}Running updateagents context synchronization (preserving all rules)...${RESET}\n"
-  if ! run_ts "${TMP_DIR}/skills/core-engine/muse-updateagents/scripts/updateagents.ts" "${ORIGINAL_PWD}"; then
+  if ! run_ts "${TMP_DIR}/skills/core/muse-updateagents/scripts/updateagents.ts" "${ORIGINAL_PWD}"; then
     echo -e "❌ Agent context synchronization failed." >&2
     exit 1
   fi
@@ -371,7 +371,7 @@ if [ "$DO_NEW_PROJECT" = true ] && [ -n "$NEW_PROJECT_DIR" ]; then
   esac
 
   echo -e "\n⚡ ${CYAN}Launching new-project interactive scaffolder...${RESET}\n"
-  if ! run_ts "${TMP_DIR}/skills/core-engine/muse-new-project/scripts/new-project.ts" "$RESOLVED_PROJECT_DIR"; then
+  if ! run_ts "${TMP_DIR}/skills/core/muse-new-project/scripts/new-project.ts" "$RESOLVED_PROJECT_DIR"; then
     echo -e "❌ New project scaffolding failed." >&2
     exit 1
   fi

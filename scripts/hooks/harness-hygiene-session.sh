@@ -9,7 +9,7 @@ cd "$ROOT"
 
 find_updateagents() {
   for p in \
-    "skills/core-engine/muse-updateagents/scripts/updateagents.ts" \
+    "skills/core/muse-updateagents/scripts/updateagents.ts" \
     ".agents/skills/muse-updateagents/scripts/updateagents.ts" \
     "$HOME/.agents/skills/muse-updateagents/scripts/updateagents.ts"; do
     if [ -f "$p" ]; then

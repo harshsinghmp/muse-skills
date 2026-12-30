@@ -1,10 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import {
-  checkModernToolsAvailability,
-  MODERN_TOOL_PAIRS,
-} from "../skills/core-engine/muse-updateagents/scripts/tool-audit";
+import { checkModernToolsAvailability, MODERN_TOOL_PAIRS } from "../skills/core/muse-updateagents/scripts/tool-audit";
 
 const REPO_ROOT = join(__dirname, "..");
 
@@ -67,7 +64,7 @@ describe("updateagents tool-audit: modern CLI inventory", () => {
     expect(tools.indexOf("eza")).toBeLessThan(tools.indexOf("lsd"));
 
     const kernel = readFileSync(
-      join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates/.agents/standards/execution-kernel.md"),
+      join(REPO_ROOT, "skills/core/muse-updateagents/templates/.agents/standards/execution-kernel.md"),
       "utf8",
     );
     expect(kernel).toContain("ripgrep-all");
@@ -76,10 +73,7 @@ describe("updateagents tool-audit: modern CLI inventory", () => {
     expect(kernel).toContain("eza` (first when installed)");
     expect(kernel).toContain("lsd");
 
-    const agentsTemplate = readFileSync(
-      join(REPO_ROOT, "skills/core-engine/muse-updateagents/templates/AGENTS.md"),
-      "utf8",
-    );
+    const agentsTemplate = readFileSync(join(REPO_ROOT, "skills/core/muse-updateagents/templates/AGENTS.md"), "utf8");
     expect(agentsTemplate).toContain("rga");
     expect(agentsTemplate).toContain("fd");
     expect(agentsTemplate).toContain("eza");

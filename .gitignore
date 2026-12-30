@@ -15,7 +15,7 @@ node_modules/
 
 # Agent & harness state is internal-only.
 # Install local excludes (never commit this list):
-#   bun skills/core-engine/updateagents/scripts/updateagents.ts . --install-excludes
+#   bun skills/core/updateagents/scripts/updateagents.ts . --install-excludes
 # Covers .agents/, .memory/, .claude/, .cursor/, .codex/, .gemini/, transcripts, and caches.
 
 # IDE

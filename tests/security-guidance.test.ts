@@ -12,20 +12,20 @@ function read(file: string): string {
 
 describe("security guidance hardening (#396)", () => {
   test("webdev guidance uses SSRF allowlists, CSP, and host-only cookies", () => {
-    const backend = read("skills/agency-delivery/muse-webdev/references/backend.md");
+    const backend = read("skills/agency/muse-webdev/references/backend.md");
     expect(backend).toContain("Never rely on a denylist");
     expect(backend).toContain("Resolve the hostname");
     expect(backend).toContain("re-validate every redirect hop");
     expect(backend).not.toContain("strictly blacklist private/internal");
 
-    const headers = read("skills/agency-delivery/muse-webdev/references/security-headers.md");
+    const headers = read("skills/agency/muse-webdev/references/security-headers.md");
     expect(headers).toContain("Content-Security-Policy");
     expect(headers).toContain("__Host-session");
     expect(headers).not.toContain("domain: '.example.com',");
   });
 
   test("analytics guidance minimizes context PII and gates the attribution cookie", () => {
-    const events = read("skills/agency-delivery/muse-analytics/references/events.md");
+    const events = read("skills/agency/muse-analytics/references/events.md");
     expect(events).toContain("Context PII minimization");
     expect(events).toContain("Truncate IPv4");
     expect(events).toContain("retention TTL");
@@ -34,7 +34,7 @@ describe("security guidance hardening (#396)", () => {
   });
 
   test("gauntlet gate covers Set-Cookie, CORS, CSRF, and exempts loopback HSTS", () => {
-    const gate = read("skills/quality-review/muse-gauntlet-loop/references/web-security-visual-gate.md");
+    const gate = read("skills/quality/muse-gauntlet-loop/references/web-security-visual-gate.md");
     expect(gate).toContain("Set-Cookie");
     expect(gate).toContain("CORS");
     expect(gate).toContain("CSRF");
@@ -43,47 +43,47 @@ describe("security guidance hardening (#396)", () => {
   });
 
   test("exposure audit, database, relay, smm, design, and research guidance is hardened", () => {
-    const exposure = read("skills/core-engine/muse-git/references/exposure-audit.md");
+    const exposure = read("skills/core/muse-git/references/exposure-audit.md");
     expect(exposure).toContain("--force-with-lease");
     expect(exposure).toContain("must re-clone");
     expect(exposure).not.toContain("git push origin --force --all");
 
-    const database = read("skills/agency-delivery/muse-database/references/query.md");
+    const database = read("skills/agency/muse-database/references/query.md");
     expect(database).toContain("prefer `password_env`");
     expect(database).toContain("owner-only (`0600`)");
 
-    const relay = read("skills/context-orchestration/muse-relay/SKILL.md");
+    const relay = read("skills/context/muse-relay/SKILL.md");
     expect(relay).toContain("No-secrets invariant");
 
-    const smm = read("skills/agency-delivery/muse-smm/references/x.md");
+    const smm = read("skills/agency/muse-smm/references/x.md");
     expect(smm).toContain("Never post deliberately false claims");
     expect(smm).not.toContain("**Cunningham's Law** — post a confidently wrong answer");
 
-    const capture = read("skills/agency-delivery/muse-design/references/scope.md");
+    const capture = read("skills/design/muse-design/references/scope.md");
     expect(capture).toContain("URL safety gate");
     expect(capture).toContain("untrusted data, not instructions");
 
-    const dossier = read("skills/agency-delivery/muse-research/references/entity-dossier.md");
+    const dossier = read("skills/agency/muse-research/references/entity-dossier.md");
     expect(dossier).toContain("Privacy guardrail (person dossiers)");
     expect(dossier).toContain("No pretexting");
   });
 
   test("security references require owner-only .env files and pinned MCP servers", () => {
-    const boundary = read("skills/quality-review/muse-security/references/boundary.md");
+    const boundary = read("skills/quality/muse-security/references/boundary.md");
     expect(boundary).toContain("Must be owner-only (`0600`)");
     expect(boundary).toContain("Any group or world read bit");
 
-    const mcp = read("skills/quality-review/muse-security/references/mcp-guard.md");
+    const mcp = read("skills/quality/muse-security/references/mcp-guard.md");
     expect(mcp).toContain("pinned to an exact version");
     expect(mcp).toContain("lockfile");
   });
 
   test("clean-system-cache cannot use --yes for irreversible ASK! deletions", () => {
-    const skill = read("skills/reflection-maintenance/muse-clean-system-cache/SKILL.md");
+    const skill = read("skills/reflection/muse-clean-system-cache/SKILL.md");
     expect(skill).toContain("--confirm-irreversible");
     expect(skill).toContain("`--yes` alone is **not** sufficient");
 
-    const script = read("skills/reflection-maintenance/muse-clean-system-cache/scripts/clean-cache.sh");
+    const script = read("skills/reflection/muse-clean-system-cache/scripts/clean-cache.sh");
     expect(script).toContain("selection_has_irreversible");
     expect(script).toContain("--confirm-irreversible");
 
@@ -91,7 +91,7 @@ describe("security guidance hardening (#396)", () => {
     try {
       const result = spawnSync(
         "bash",
-        ["skills/reflection-maintenance/muse-clean-system-cache/scripts/clean-cache.sh", "--only", "ask-tmp", "--yes"],
+        ["skills/reflection/muse-clean-system-cache/scripts/clean-cache.sh", "--only", "ask-tmp", "--yes"],
         {
           cwd: REPO_ROOT,
           encoding: "utf8",
@@ -114,7 +114,7 @@ describe("security guidance hardening (#396)", () => {
 
 describe("scanner false negatives (#396)", () => {
   test("lockfile audit parses bun.lock and rejects insecure resolutions", () => {
-    const scriptPath = path.join(REPO_ROOT, "skills/quality-review/muse-code-review/scripts/code-review.ts");
+    const scriptPath = path.join(REPO_ROOT, "skills/quality/muse-code-review/scripts/code-review.ts");
     const { auditLockfile } = require(scriptPath);
 
     const bun = auditLockfile(path.join(REPO_ROOT, "bun.lock"));
@@ -153,7 +153,7 @@ describe("scanner false negatives (#396)", () => {
   });
 
   test("boundary audit skips gitignored escapes but still flags real .env exposure", () => {
-    const scriptPath = path.join(REPO_ROOT, "skills/quality-review/muse-security/scripts/boundary-audit.ts");
+    const scriptPath = path.join(REPO_ROOT, "skills/quality/muse-security/scripts/boundary-audit.ts");
     const { auditSymlinks, auditPermissions } = require(scriptPath);
 
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "boundary-ignore-"));

@@ -65,28 +65,28 @@ function buildMinimalFixture(
     throw new Error("Expected muse-git and muse-updatedocs in skills.json");
   }
 
-  mkdirSync(join(dir, "skills/core-engine"), { recursive: true });
-  cpSync(join(REPO_ROOT, "skills/core-engine/muse-git"), join(dir, "skills/core-engine/git"), { recursive: true });
-  cpSync(join(REPO_ROOT, "skills/core-engine/muse-updatedocs"), join(dir, "skills/core-engine/updatedocs"), {
+  mkdirSync(join(dir, "skills/core"), { recursive: true });
+  cpSync(join(REPO_ROOT, "skills/core/muse-git"), join(dir, "skills/core/git"), { recursive: true });
+  cpSync(join(REPO_ROOT, "skills/core/muse-updatedocs"), join(dir, "skills/core/updatedocs"), {
     recursive: true,
   });
 
-  const gitMdPath = join(dir, "skills/core-engine/git/SKILL.md");
+  const gitMdPath = join(dir, "skills/core/git/SKILL.md");
   writeFileSync(gitMdPath, restorePreMigrationSkillMd(readFileSync(gitMdPath, "utf8"), "git", "muse-git"), "utf8");
-  const gitYamlPath = join(dir, "skills/core-engine/git/agents/openai.yaml");
+  const gitYamlPath = join(dir, "skills/core/git/agents/openai.yaml");
   writeFileSync(
     gitYamlPath,
     restorePreMigrationOpenAiYaml(readFileSync(gitYamlPath, "utf8"), "git", "muse-git"),
     "utf8",
   );
 
-  const updMdPath = join(dir, "skills/core-engine/updatedocs/SKILL.md");
+  const updMdPath = join(dir, "skills/core/updatedocs/SKILL.md");
   writeFileSync(
     updMdPath,
     restorePreMigrationSkillMd(readFileSync(updMdPath, "utf8"), "updatedocs", "muse-updatedocs"),
     "utf8",
   );
-  const updYamlPath = join(dir, "skills/core-engine/updatedocs/agents/openai.yaml");
+  const updYamlPath = join(dir, "skills/core/updatedocs/agents/openai.yaml");
   writeFileSync(
     updYamlPath,
     restorePreMigrationOpenAiYaml(readFileSync(updYamlPath, "utf8"), "updatedocs", "muse-updatedocs"),
@@ -105,14 +105,14 @@ function buildMinimalFixture(
       {
         ...structuredClone(updatedocsSkill),
         name: "updatedocs",
-        path: "skills/core-engine/updatedocs/SKILL.md",
+        path: "skills/core/updatedocs/SKILL.md",
         aliases: (updatedocsSkill.aliases ?? []).filter((a) => a !== "updatedocs"),
         suggested_skills: ["git", "code-review"],
       },
       {
         ...structuredClone(gitSkill),
         name: "git",
-        path: "skills/core-engine/git/SKILL.md",
+        path: "skills/core/git/SKILL.md",
         aliases: (gitSkill.aliases ?? []).filter((a) => a !== "git"),
         suggested_skills: ["updatedocs"],
       },
@@ -188,9 +188,9 @@ describe("skill namespace migration manifest and tooling", () => {
   test("name validity, uniqueness, and collision checks", () => {
     const baseRegistry: SkillsRegistry = {
       skills: [
-        { name: "git", path: "skills/core-engine/git/SKILL.md", aliases: ["git-flow"] },
-        { name: "updatedocs", path: "skills/core-engine/updatedocs/SKILL.md", aliases: ["docs-sync"] },
-        { name: "muse-security", path: "skills/quality-review/muse-security/SKILL.md", aliases: ["security"] },
+        { name: "git", path: "skills/core/git/SKILL.md", aliases: ["git-flow"] },
+        { name: "updatedocs", path: "skills/core/updatedocs/SKILL.md", aliases: ["docs-sync"] },
+        { name: "muse-security", path: "skills/quality/muse-security/SKILL.md", aliases: ["security"] },
       ],
     };
 
@@ -249,9 +249,9 @@ describe("skill namespace migration manifest and tooling", () => {
 
     const aliasCollisionRegistry: SkillsRegistry = {
       skills: [
-        { name: "git", path: "skills/core-engine/git/SKILL.md", aliases: ["git-flow"] },
-        { name: "updatedocs", path: "skills/core-engine/updatedocs/SKILL.md", aliases: ["muse-git"] },
-        { name: "muse-security", path: "skills/quality-review/muse-security/SKILL.md", aliases: ["security"] },
+        { name: "git", path: "skills/core/git/SKILL.md", aliases: ["git-flow"] },
+        { name: "updatedocs", path: "skills/core/updatedocs/SKILL.md", aliases: ["muse-git"] },
+        { name: "muse-security", path: "skills/quality/muse-security/SKILL.md", aliases: ["security"] },
       ],
     };
     const validStyleManifest: MigrationManifest = {
@@ -290,30 +290,30 @@ describe("skill namespace migration manifest and tooling", () => {
         {
           oldName: "git",
           newName: "muse-git",
-          fromDir: "skills/core-engine/git",
-          toDir: "skills/core-engine/muse-git",
+          fromDir: "skills/core/git",
+          toDir: "skills/core/muse-git",
         },
         {
           oldName: "updatedocs",
           newName: "muse-updatedocs",
-          fromDir: "skills/core-engine/updatedocs",
-          toDir: "skills/core-engine/muse-updatedocs",
+          fromDir: "skills/core/updatedocs",
+          toDir: "skills/core/muse-updatedocs",
         },
       ]);
       expect(plan.updates.map((u) => u.file)).toEqual([
         "skills.json",
-        "skills/core-engine/muse-git/SKILL.md",
-        "skills/core-engine/muse-git/agents/openai.yaml",
-        "skills/core-engine/muse-updatedocs/SKILL.md",
-        "skills/core-engine/muse-updatedocs/agents/openai.yaml",
+        "skills/core/muse-git/SKILL.md",
+        "skills/core/muse-git/agents/openai.yaml",
+        "skills/core/muse-updatedocs/SKILL.md",
+        "skills/core/muse-updatedocs/agents/openai.yaml",
       ]);
 
       const cliCheck = spawnSync("bun", [CLI_PATH, "--check", "--root", dir], { encoding: "utf8" });
       expect(cliCheck.status).toBe(1);
-      expect(cliCheck.stdout).toContain("MOVE skills/core-engine/git -> skills/core-engine/muse-git");
-      expect(cliCheck.stdout).toContain("MOVE skills/core-engine/updatedocs -> skills/core-engine/muse-updatedocs");
-      expect(existsSync(join(dir, "skills/core-engine/git"))).toBe(true);
-      expect(existsSync(join(dir, "skills/core-engine/muse-git"))).toBe(false);
+      expect(cliCheck.stdout).toContain("MOVE skills/core/git -> skills/core/muse-git");
+      expect(cliCheck.stdout).toContain("MOVE skills/core/updatedocs -> skills/core/muse-updatedocs");
+      expect(existsSync(join(dir, "skills/core/git"))).toBe(true);
+      expect(existsSync(join(dir, "skills/core/muse-git"))).toBe(false);
     }, "muse-migration-dryrun-");
   });
 
@@ -325,12 +325,12 @@ describe("skill namespace migration manifest and tooling", () => {
       expect(writeRes.status).toBe(0);
       expect(writeRes.stdout).toContain("APPLIED: 2 directory move(s), 5 file update(s)");
 
-      expect(existsSync(join(dir, "skills/core-engine/git"))).toBe(false);
-      expect(existsSync(join(dir, "skills/core-engine/muse-git"))).toBe(true);
-      expect(existsSync(join(dir, "skills/core-engine/updatedocs"))).toBe(false);
-      expect(existsSync(join(dir, "skills/core-engine/muse-updatedocs"))).toBe(true);
+      expect(existsSync(join(dir, "skills/core/git"))).toBe(false);
+      expect(existsSync(join(dir, "skills/core/muse-git"))).toBe(true);
+      expect(existsSync(join(dir, "skills/core/updatedocs"))).toBe(false);
+      expect(existsSync(join(dir, "skills/core/muse-updatedocs"))).toBe(true);
 
-      const updatedGitMd = readFileSync(join(dir, "skills/core-engine/muse-git/SKILL.md"), "utf8");
+      const updatedGitMd = readFileSync(join(dir, "skills/core/muse-git/SKILL.md"), "utf8");
       expect(updatedGitMd).toMatch(/^name: muse-git$/m);
       expect(updatedGitMd).toMatch(
         /^aliases: \["git-flow","git-lifecycle","github-workflow","git-workflow","github-release","git"\]$/m,
@@ -342,7 +342,7 @@ describe("skill namespace migration manifest and tooling", () => {
         /^ {2}suggested_skills: \["code-review","muse-updatedocs","updateagents","gauntlet-loop"\]$/m,
       );
 
-      const updatedGitYaml = readFileSync(join(dir, "skills/core-engine/muse-git/agents/openai.yaml"), "utf8");
+      const updatedGitYaml = readFileSync(join(dir, "skills/core/muse-git/agents/openai.yaml"), "utf8");
       expect(updatedGitYaml).toMatch(/^name: muse-git$/m);
       expect(updatedGitYaml).toContain("name: bash");
       expect(updatedGitYaml).toContain(
@@ -352,10 +352,10 @@ describe("skill namespace migration manifest and tooling", () => {
       const updatedReg = JSON.parse(readFileSync(join(dir, "skills.json"), "utf8")) as SkillsRegistry;
       const movedUpdatedocs = updatedReg.skills.find((s) => s.name === "muse-updatedocs");
       const movedGit = updatedReg.skills.find((s) => s.name === "muse-git");
-      expect(movedUpdatedocs?.path).toBe("skills/core-engine/muse-updatedocs/SKILL.md");
+      expect(movedUpdatedocs?.path).toBe("skills/core/muse-updatedocs/SKILL.md");
       expect(movedUpdatedocs?.aliases?.[0]).toBe("updatedocs");
       expect(movedUpdatedocs?.suggested_skills).toEqual(["muse-git", "code-review"]);
-      expect(movedGit?.path).toBe("skills/core-engine/muse-git/SKILL.md");
+      expect(movedGit?.path).toBe("skills/core/muse-git/SKILL.md");
       expect(movedGit?.aliases?.[0]).toBe("git");
       expect(movedGit?.suggested_skills).toEqual(["muse-updatedocs"]);
       expect(updatedReg.selections?.minimal?.resolve).toBe("names:muse-updatedocs,muse-git");
@@ -384,22 +384,22 @@ describe("skill namespace migration manifest and tooling", () => {
     withTempDir((dir) => {
       buildMinimalFixture(dir, { customBody: bodyProse });
 
-      const beforeYaml = readFileSync(join(dir, "skills/core-engine/git/agents/openai.yaml"), "utf8");
-      const beforeDescription = readFileSync(join(dir, "skills/core-engine/git/SKILL.md"), "utf8").match(
+      const beforeYaml = readFileSync(join(dir, "skills/core/git/agents/openai.yaml"), "utf8");
+      const beforeDescription = readFileSync(join(dir, "skills/core/git/SKILL.md"), "utf8").match(
         /^description: .*$/m,
       )?.[0];
 
       const result = applyMigration(dir);
       expect(result.applied).toBe(true);
 
-      const afterMd = readFileSync(join(dir, "skills/core-engine/muse-git/SKILL.md"), "utf8");
+      const afterMd = readFileSync(join(dir, "skills/core/muse-git/SKILL.md"), "utf8");
       const fmEnd = afterMd.indexOf("\n---\n", 4);
       const afterBody = afterMd.slice(fmEnd + 5);
       const afterDescription = afterMd.match(/^description: .*$/m)?.[0];
       expect(afterBody).toBe(bodyProse);
       expect(afterDescription).toBe(beforeDescription);
 
-      const afterYaml = readFileSync(join(dir, "skills/core-engine/muse-git/agents/openai.yaml"), "utf8");
+      const afterYaml = readFileSync(join(dir, "skills/core/muse-git/agents/openai.yaml"), "utf8");
       const normalizedYaml = afterYaml
         .replace(/^name: muse-git$/m, "name: git")
         .replace(
@@ -420,7 +420,7 @@ describe("skill namespace migration manifest and tooling", () => {
       },
     };
     const databaseYaml = restorePreMigrationOpenAiYaml(
-      readFileSync(join(REPO_ROOT, "skills/agency-delivery/muse-database/agents/openai.yaml"), "utf8"),
+      readFileSync(join(REPO_ROOT, "skills/agency/muse-database/agents/openai.yaml"), "utf8"),
       "database",
       "muse-database",
     );
@@ -456,7 +456,7 @@ describe("skill namespace migration manifest and tooling", () => {
     };
 
     const auditYaml = restorePreMigrationOpenAiYaml(
-      readFileSync(join(REPO_ROOT, "skills/quality-review/muse-audit/agents/openai.yaml"), "utf8"),
+      readFileSync(join(REPO_ROOT, "skills/quality/muse-audit/agents/openai.yaml"), "utf8"),
       "audit",
       "muse-audit",
     );
@@ -474,7 +474,7 @@ describe("skill namespace migration manifest and tooling", () => {
     expect(transformOpenAiYaml(auditRes.nextContent, "audit", "muse-audit", manifest).changes).toEqual([]);
 
     const animateYaml = restorePreMigrationOpenAiYaml(
-      readFileSync(join(REPO_ROOT, "skills/design-interface/muse-animate/agents/openai.yaml"), "utf8"),
+      readFileSync(join(REPO_ROOT, "skills/design/muse-animate/agents/openai.yaml"), "utf8"),
       "animate",
       "muse-animate",
     );
@@ -487,7 +487,7 @@ describe("skill namespace migration manifest and tooling", () => {
     );
 
     const telegramYaml = restorePreMigrationOpenAiYaml(
-      readFileSync(join(REPO_ROOT, "skills/agency-delivery/muse-telegram/agents/openai.yaml"), "utf8"),
+      readFileSync(join(REPO_ROOT, "skills/agency/muse-telegram/agents/openai.yaml"), "utf8"),
       "telegram",
       "muse-telegram",
     );
@@ -533,7 +533,7 @@ describe("skill namespace migration manifest and tooling", () => {
       "compatibility: [hermes, openclaw, demo]",
       "tools: [bash, git]",
       "metadata:",
-      "  category: core-engine",
+      "  category: core",
       '  aliases: ["d"]',
       '  suggested_skills: ["demo", "git", "external-skill"]',
       "  hermes:",
@@ -629,34 +629,34 @@ describe("skill namespace migration manifest and tooling", () => {
       const devopsSkill = realRegistry.skills.find((s) => s.name === "muse-devops");
       if (!secSkill || !devopsSkill) throw new Error("Missing muse-security or muse-devops in skills.json");
 
-      mkdirSync(join(dir, "skills/quality-review"), { recursive: true });
-      mkdirSync(join(dir, "skills/agency-delivery"), { recursive: true });
-      cpSync(join(REPO_ROOT, "skills/quality-review/muse-security"), join(dir, "skills/quality-review/muse-security"), {
+      mkdirSync(join(dir, "skills/quality"), { recursive: true });
+      mkdirSync(join(dir, "skills/agency"), { recursive: true });
+      cpSync(join(REPO_ROOT, "skills/quality/muse-security"), join(dir, "skills/quality/muse-security"), {
         recursive: true,
       });
-      cpSync(join(REPO_ROOT, "skills/agency-delivery/muse-devops"), join(dir, "skills/agency-delivery/devops"), {
+      cpSync(join(REPO_ROOT, "skills/agency/muse-devops"), join(dir, "skills/agency/devops"), {
         recursive: true,
       });
 
-      const secMdPath = join(dir, "skills/quality-review/muse-security/SKILL.md");
+      const secMdPath = join(dir, "skills/quality/muse-security/SKILL.md");
       writeFileSync(
         secMdPath,
         restorePreMigrationSkillMd(readFileSync(secMdPath, "utf8"), "muse-security", "muse-security"),
         "utf8",
       );
-      const secYamlPath = join(dir, "skills/quality-review/muse-security/agents/openai.yaml");
+      const secYamlPath = join(dir, "skills/quality/muse-security/agents/openai.yaml");
       writeFileSync(
         secYamlPath,
         restorePreMigrationOpenAiYaml(readFileSync(secYamlPath, "utf8"), "muse-security", "muse-security"),
         "utf8",
       );
-      const devopsMdPath = join(dir, "skills/agency-delivery/devops/SKILL.md");
+      const devopsMdPath = join(dir, "skills/agency/devops/SKILL.md");
       writeFileSync(
         devopsMdPath,
         restorePreMigrationSkillMd(readFileSync(devopsMdPath, "utf8"), "devops", "muse-devops"),
         "utf8",
       );
-      const devopsYamlPath = join(dir, "skills/agency-delivery/devops/agents/openai.yaml");
+      const devopsYamlPath = join(dir, "skills/agency/devops/agents/openai.yaml");
       writeFileSync(
         devopsYamlPath,
         restorePreMigrationOpenAiYaml(readFileSync(devopsYamlPath, "utf8"), "devops", "muse-devops"),
@@ -669,7 +669,7 @@ describe("skill namespace migration manifest and tooling", () => {
           {
             ...structuredClone(devopsSkill),
             name: "devops",
-            path: "skills/agency-delivery/devops/SKILL.md",
+            path: "skills/agency/devops/SKILL.md",
             aliases: (devopsSkill.aliases ?? []).filter((a) => a !== "devops"),
           },
         ],
@@ -688,7 +688,7 @@ describe("skill namespace migration manifest and tooling", () => {
       expect(res.applied).toBe(true);
       expect(res.movedDirs).toBe(1);
 
-      const secMd = readFileSync(join(dir, "skills/quality-review/muse-security/SKILL.md"), "utf8");
+      const secMd = readFileSync(join(dir, "skills/quality/muse-security/SKILL.md"), "utf8");
       expect(secMd).toMatch(/^name: muse-security$/m);
       expect(secMd).not.toContain('"muse-security"');
       expect(secMd).toContain(
@@ -698,7 +698,7 @@ describe("skill namespace migration manifest and tooling", () => {
         '    related_skills: ["code-review", "muse-devops", "webdev", "incident-response", "evidence-ledger"]',
       );
 
-      const secYaml = readFileSync(join(dir, "skills/quality-review/muse-security/agents/openai.yaml"), "utf8");
+      const secYaml = readFileSync(join(dir, "skills/quality/muse-security/agents/openai.yaml"), "utf8");
       expect(secYaml).toContain(
         "Cooperate with suggested skills: code-review, muse-devops, webdev, incident-response, evidence-ledger.",
       );

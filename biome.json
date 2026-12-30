@@ -21,8 +21,8 @@
       "!**/*.css",
       "!**/*.yaml",
       "!**/*.yml",
-      "!skills/context-orchestration/muse-secretary/references/routing-signals.json",
-      "!skills/context-orchestration/muse-secretary/scripts/routing-defaults.ts"
+      "!skills/context/muse-secretary/references/routing-signals.json",
+      "!skills/context/muse-secretary/scripts/routing-defaults.ts"
     ]
   },
   "formatter": {

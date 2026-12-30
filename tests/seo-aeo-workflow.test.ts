@@ -19,7 +19,7 @@ import {
   parseRobotsRules,
   requestWithPinnedIp,
   validatePublicHttpUrl,
-} from "../skills/agency-delivery/muse-seo/scripts/aeo-audit.ts";
+} from "../skills/agency/muse-seo/scripts/aeo-audit.ts";
 import {
   compareResults,
   computeCompositeGeoScore,
@@ -28,18 +28,12 @@ import {
   type ResultsPayload,
   scoreAeoAnswers,
   syncOpenAeoUpstream,
-} from "../skills/agency-delivery/muse-seo/scripts/aeo-workflow.ts";
-import {
-  generateBreadcrumbJsonLd,
-  normalizeUrl,
-} from "../skills/agency-delivery/muse-seo/scripts/breadcrumb-schema.ts";
-import { auditOpenGraph, generateOgMetadata } from "../skills/agency-delivery/muse-seo/scripts/og-audit.ts";
-import { diffSiteReports } from "../skills/agency-delivery/muse-seo/scripts/seo-drift.ts";
-import { renderSeoReportHtml } from "../skills/agency-delivery/muse-seo/scripts/seo-report.ts";
-import {
-  checkUpstreamSources,
-  formatDriftMarkdown,
-} from "../skills/agency-delivery/muse-seo/scripts/seo-upstream-sync.ts";
+} from "../skills/agency/muse-seo/scripts/aeo-workflow.ts";
+import { generateBreadcrumbJsonLd, normalizeUrl } from "../skills/agency/muse-seo/scripts/breadcrumb-schema.ts";
+import { auditOpenGraph, generateOgMetadata } from "../skills/agency/muse-seo/scripts/og-audit.ts";
+import { diffSiteReports } from "../skills/agency/muse-seo/scripts/seo-drift.ts";
+import { renderSeoReportHtml } from "../skills/agency/muse-seo/scripts/seo-report.ts";
+import { checkUpstreamSources, formatDriftMarkdown } from "../skills/agency/muse-seo/scripts/seo-upstream-sync.ts";
 
 const REPO_ROOT = path.resolve(__dirname, "..");
 
@@ -304,7 +298,7 @@ Disallow: /
   test("aeo-workflow CLI runs --init, --paste-pack, and --score end-to-end", () => {
     const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "aeo-cli-test-"));
     try {
-      const script = "skills/agency-delivery/muse-seo/scripts/aeo-workflow.ts";
+      const script = "skills/agency/muse-seo/scripts/aeo-workflow.ts";
       const initRes = spawnSync(
         "bun",
         [
@@ -492,14 +486,14 @@ Disallow: /
     expect(auditRobotsTxt("User-agent: Claude-SearchBot\nDisallow: /\n").isSafeForAiSearch).toBe(false);
 
     // Content-only API must never read local host files even when content equals an existing path
-    const pathString = "skills/agency-delivery/muse-seo/references/local.md";
+    const pathString = "skills/agency/muse-seo/references/local.md";
     const asContent = auditRobotsTxt(pathString);
     expect(asContent.file).toBe("raw-string");
 
     // CLI --robots-check must exit non-zero on missing file
     const missing = spawnSync(
       "bun",
-      ["skills/agency-delivery/muse-seo/scripts/aeo-audit.ts", "--robots-check", "/nonexistent-robots-12345.txt"],
+      ["skills/agency/muse-seo/scripts/aeo-audit.ts", "--robots-check", "/nonexistent-robots-12345.txt"],
       { cwd: REPO_ROOT, encoding: "utf8" },
     );
     expect(missing.status).toBe(1);
@@ -524,7 +518,7 @@ Disallow: /
     const bcCli = spawnSync(
       "bun",
       [
-        "skills/agency-delivery/muse-seo/scripts/breadcrumb-schema.ts",
+        "skills/agency/muse-seo/scripts/breadcrumb-schema.ts",
         "--breadcrumb",
         "https://agency.com/docs/",
         "--home-name",
@@ -609,7 +603,7 @@ Disallow: /
       const badCmp = spawnSync(
         "bun",
         [
-          "skills/agency-delivery/muse-seo/scripts/aeo-workflow.ts",
+          "skills/agency/muse-seo/scripts/aeo-workflow.ts",
           "--score",
           tempDir,
           "--compare",

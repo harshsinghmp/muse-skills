@@ -13,10 +13,10 @@ import {
   SCROLL_CHECKS,
   SCROLL_POSITIONS,
   SCROLL_VIEWS,
-} from "../skills/agency-delivery/muse-qa-launch/scripts/acceptance-bundle";
+} from "../skills/agency/muse-qa-launch/scripts/acceptance-bundle";
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
-const QA_DIR = path.join(REPO_ROOT, "skills/agency-delivery/muse-qa-launch");
+const QA_DIR = path.join(REPO_ROOT, "skills/agency/muse-qa-launch");
 const SCRIPT_PATH = path.join(QA_DIR, "scripts/acceptance-bundle.ts");
 const TEMPLATE_PATH = path.join(QA_DIR, "templates/acceptance-bundle.md");
 

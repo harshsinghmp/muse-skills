@@ -17,10 +17,8 @@ const EXTERNAL_COMPANION_ALLOWLIST = new Set(["sentry", "user-onboarding", "emai
  * pre-migration `skills/<division>/<name>/` paths.
  */
 const HISTORICAL_PATH_ALLOWLIST = new Set([
-  "docs/README-v5.0.0.md",
   "CHANGELOG.md",
   "RELEASE_NOTES.md",
-  "docs/CHANGELOG.md",
   ".docs-ledger.json",
   "tests/skill-namespace-migration.test.ts",
 ]);
@@ -152,8 +150,7 @@ describe("skill reference integrity", () => {
     const textExt = /\.(md|ts|tsx|js|mjs|py|sh|yaml|yml|json|txt|cmd|ps1|toml)$/;
     // Both separators: POSIX docs use "/", Windows scripts (ci.yml PowerShell)
     // use "\". A backslash path that no longer exists is just as broken.
-    const skillPathRe =
-      /skills[\\/](?:agency-delivery|core-engine|context-orchestration|quality-review|design-interface|reflection-maintenance)[\\/]([a-z0-9-]+)[\\/]/g;
+    const skillPathRe = /skills[\\/](?:agency|core|context|quality|design|reflection)[\\/]([a-z0-9-]+)[\\/]/g;
 
     const broken: string[] = [];
     for (const relPath of tracked) {

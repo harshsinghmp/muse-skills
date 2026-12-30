@@ -20,9 +20,9 @@ skills/<division>/<skill>/
 skills.json                  generated (version/description) ← sync_registry
 llms.txt                     generated  ← sync:surface
 README.md                    mixed: catalog rows generated, counts partly manual
-skills/context-orchestration/muse-secretary/references/dispatch.md      generated ← sync-dispatch
-skills/context-orchestration/muse-secretary/references/mode-signals.json generated ← sync-dispatch
-skills/context-orchestration/muse-secretary/scripts/routing-defaults.ts  generated ← sync-dispatch
+skills/context/muse-secretary/references/dispatch.md      generated ← sync-dispatch
+skills/context/muse-secretary/references/mode-signals.json generated ← sync-dispatch
+skills/context/muse-secretary/scripts/routing-defaults.ts  generated ← sync-dispatch
 routing-signals.json         generated ← sync:routing:signals
 routing-coverage.json        generated ← sync:routing:coverage
 routing-baseline.json        measured  ← sync:routing:baseline

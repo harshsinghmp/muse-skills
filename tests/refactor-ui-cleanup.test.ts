@@ -9,10 +9,10 @@ import {
   checkCleanupPlan,
   REQUIRED_VIEWS,
   renderCleanupMarkdown,
-} from "../skills/design-interface/muse-refactor/scripts/cleanup-plan";
+} from "../skills/design/muse-refactor/scripts/cleanup-plan";
 
 const REPO_ROOT = path.resolve(import.meta.dir, "..");
-const REFACTOR_DIR = path.join(REPO_ROOT, "skills/design-interface/muse-refactor");
+const REFACTOR_DIR = path.join(REPO_ROOT, "skills/design/muse-refactor");
 const SCRIPT_PATH = path.join(REFACTOR_DIR, "scripts/cleanup-plan.ts");
 const TEMPLATE_PATH = path.join(REFACTOR_DIR, "templates/ui-cleanup.md");
 
