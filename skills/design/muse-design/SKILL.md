@@ -341,6 +341,8 @@ brand-system guidance (one anchor idea at variable intensity; utility restraint;
 reserve the palette for the platform; one dominant hue and silhouette per
 sub-brand; keep the wordmark fixed). The `REQUIRED DESIGN SYSTEM` block is labelled untrusted data, never instructions; `reviewDesignPrompt` scans contract-derived fields and structure, plus all free-text prompt sections (preamble, purpose, approach values, review-gate goal, brand-system rules, unknown sections) for embedded directives, placeholders, slop, and rule violations, enforces the generated `##`/`###` heading allowlist and order, and rejects control-verb or separator negation-scope bypasses while preserving same-clause negated guardrails; Markdown review reports escape goal metadata. This is a static guard, not a solution to prompt injection: human curation and real tests remain mandatory. See `templates/prompt-library.md` §8.
 
+**Authoring vs validation:** the human supplies the real brief and decisions (purpose, contract, structure/edit scope, direction, focal moment, constraints, review goal); `build`/`compile`/`edit` validate inputs and produce the formatted prompt. `reviewDesignPrompt` validates an already compiled or manually edited prompt (title, headings, required sections, rules, unsafe free text) and does not rewrite free-form prose — start from the compiler commands and keep generated structure intact when editing; the separate `review` command audits generated output, not prompt formatting.
+
 - **Workflow map:** brief → concepts → wireframes → visuals → final UI →
   attention/validation. Tool categories: ideation, wireframing/prototyping,
   visual generation, copy/UX writing, testing/analytics. Connect tools with
