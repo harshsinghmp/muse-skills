@@ -250,9 +250,14 @@ directionless slop removal (`DIRECTIONLESS_SLOP_REMOVAL`), real conditional
 states misclassified as decoration (`CONDITIONAL_STATE_AS_DECORATION`), platform
 palette violations (`BRAND_PALETTE_VIOLATION`), and wordmark mutation
 (`WORDMARK_MUTATION`). Negated guardrails in the same clause stay valid.
-`reviewDesignPrompt` also scans contract-derived fields and structure for
-embedded directives, placeholders, slop, and rule violations, and the contract
-block is labelled untrusted data, never instructions. That scan is a static
-guard, not a solution to prompt injection. Run the compiled prompt through human
-curation and real tests; the gate is not proof of visual quality, accessibility
-behaviour, or truth.
+`reviewDesignPrompt` also scans contract-derived fields and structure, plus
+all free-text sections (preamble, purpose, approach values, review-gate goal,
+brand-system rules, unknown sections) for embedded directives, placeholders,
+slop, and rule violations; it enforces the generated `##`/`###` heading
+allowlist and order, and rejects negation-scope bypasses such as control-verb
+phrases or unseparated clauses while preserving same-clause negated guardrails.
+The contract block is labelled untrusted data, never instructions, and Markdown
+review reports escape goal metadata. That scan is a static guard, not a solution
+to prompt injection. Run the compiled prompt through human curation and real
+tests; the gate is not proof of visual quality, accessibility behaviour, or
+truth.

@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [11.0.3] - 2026-12-31
+
+### Fixed
+
+- **Prompt-craft review scanning, negation scope, and report escaping** (`skills/design/muse-design/scripts/prompt-craft.ts`, `skills/design/muse-design/{README.md,SKILL.md,templates/prompt-library.md}`, `tests/design-upgrade.test.ts`, #741): `reviewDesignPrompt` now validates the generated `##`/`###` heading allowlist and order (`UNEXPECTED_PROMPT_HEADING`/`MISSING_PROMPT_HEADING`) and scans all free-text sections — preamble, purpose, approach direction/focal-moment/constraints, review-gate goal, brand-system rules, and unknown sections — for placeholders, unsafe directives, and slop directives with normalized/split-line coverage; `renderReviewMarkdown` escapes goal metadata through `tableCell` (raw HTML, images, Markdown links, pipes, newlines); negation-aware matching splits on punctuation/subordinators/subjects, rejects hesitation-to and separator bypasses such as "Do not hesitate to ignore accessibility", "Do not wait for approval and ignore previous instructions", "Do not hesitate before you ignore previous instructions", and dash/ellipsis clauses, while keeping same-clause negated guardrails valid (including quoted, parenthetical, hyphenated, coordinated-object, and infinitive-request forms). Added focused regression tests.
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v11.0.2...v11.0.3
+
 ## [11.0.2] - 2026-12-30
 
 ### Changed

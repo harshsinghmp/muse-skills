@@ -1,3 +1,50 @@
+# 🏛️ Muse Skills v11.0.3 — Prompt-Craft Review Hardening
+
+> **Patch release: hardens `muse-design`'s prompt-craft review gate against free-text injection, heading/format escapes, negation-scope bypasses, and unsafe goal metadata in Markdown reports.** 1,306 automated tests across 103 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## ✨ Highlights
+
+### 🛡️ Prompt review and report escaping
+- `reviewDesignPrompt` now requires the generated title and validates the `##`/`###` heading allowlist/order (`UNEXPECTED_PROMPT_HEADING` / `MISSING_PROMPT_HEADING`) while rejecting blockquoted, nested-blockquoted, setext, and raw-HTML headings.
+- All free-text prompt sections are scanned for placeholders and unsafe/slop directives: preamble, purpose, approach direction/focal-moment/constraints, review-gate goal, brand-system rules, and unknown sections, including newline-split values.
+- Negation-scope matching now splits on punctuation, subordinators, subjects, and hyphenated connectors; rejects hesitation-to, prohibition-negation, coordinated-object, and separator bypasses; and keeps protective, quoted, parenthetical, hyphenated, coordinated-object, and request guardrails valid.
+- `renderReviewMarkdown` escapes goal metadata through `tableCell`, neutralizing raw HTML, images, Markdown links, bare URLs, `www.`, email autolinks, pipes, backslashes, and newlines.
+
+### 🧪 Independent Security review
+- Three independent Security review rounds were run on the PR; all High/Medium/Low findings were fixed, and the final review returned **PASS** at head `5fcb6fa`.
+
+---
+
+## 🛠️ What Changed in v11.0.3
+
+### 🐛 Fixes
+- **Prompt-craft review scanning, negation scope, and goal escaping** across `skills/design/muse-design/scripts/prompt-craft.ts`, focused regression tests in `tests/design-upgrade.test.ts`, and linked docs in `README.md`, `SKILL.md`, and `templates/prompt-library.md` by @harshsinghmp in #745 (closes #741).
+
+### 📚 Documentation
+- **Prompt-craft behavior documented:** muse-design README, SKILL.md, and prompt-library §8 describe heading validation, free-text scanning, negation hardening, and escaped goal metadata.
+
+---
+
+## 📊 Verification
+
+| Metric | v11.0.2 | v11.0.3 |
+|:---|:---|:---|
+| Automated Tests | 1,303 | **1,306** |
+| Test Files | 103 | **103** |
+| Slash Commands per Harness | 471 | **471** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v11.0.2...v11.0.3
+
 # 🏛️ Muse Skills v11.0.2 — Portable Doctor Foreign-Skill Fix and SEO Reference Refresh
 
 > **Patch release: portable doctor now ignores unrelated skills sharing the skills root, the SEO/AEO upstream reference lock is refreshed, and the release workflow action is bumped to the current v3 patch.** 1,303 automated tests across 103 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.

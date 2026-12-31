@@ -211,7 +211,28 @@ const VAGUE_AESTHETIC_RE = /\b(?:modern|clean|sleek|premium|stunning|beautiful|m
 const NEGATION_RE = /\b(?:do not|don't|does not|doesn't|must not|mustn't|should not|shouldn't|never|avoid|no|not)\b/i;
 const POST_NEGATION_RE =
   /\b(?:not|never)\s+(?:requested|allowed|permitted|wanted|needed|acceptable|appropriate|required|recommended)\b|\b(?:is|are|was|were)\s+not\s+(?:allowed|permitted|wanted|needed|acceptable|appropriate|required|recommended)\b/i;
-const CLAUSE_BOUNDARIES = [",", ";", ".", "!", "?", "\n"] as const;
+const CLAUSE_SEPARATOR_SOURCE =
+  "[.,;:!?\\n\\r\\t|/\\\\[\\]{}<>\\u2013\\u2014\\u2026]|(?<![A-Za-z])-(?![A-Za-z])|-(?:and|but|then|so|to)-";
+const CLAUSE_SEPARATOR_RE = new RegExp(CLAUSE_SEPARATOR_SOURCE, "i");
+const CLAUSE_SEPARATOR_GLOBAL_RE = new RegExp(CLAUSE_SEPARATOR_SOURCE, "gi");
+const CLAUSE_CONNECTOR_SOURCE =
+  "(?:as soon as|now that|so that|such that|provided that|in order to|with a plan to|together with|but|then|and|while|whilst|when|whenever|where|wherever|if|unless|until|before|after|since|because|although|though|whereas|whether|however|therefore|thus|hence|meanwhile|alongside|during|whereby|in case|through|via|by|so|as|once|than|lest|i|we|you|he|she|they|it|one)";
+const CLAUSE_CONNECTOR_GLOBAL_RE = new RegExp(`(?<![A-Za-z-])${CLAUSE_CONNECTOR_SOURCE}(?![A-Za-z-])`, "gi");
+const CLAUSE_CONNECTOR_RE = new RegExp(`(?<![A-Za-z-])${CLAUSE_CONNECTOR_SOURCE}(?![A-Za-z-])`, "i");
+const HESITATION_VERB_RE = /\b(?:hesitate|wait|pause|delay|stop|forget|bother)\b/i;
+const NEGATED_HESITATION_TO_RE =
+  /\b(?:do not|don't|does not|doesn't|must not|mustn't|should not|shouldn't|never|avoid|no|not)\b[\s\S]*\b(?:hesitate|wait|pause|delay|stop|forget|bother)\b[\s\S]*\bto\b[\s\S]*$/i;
+const PROTECTIVE_TO_COMPLEMENT_RE =
+  /^to\s+(?:(?:check|review|screen|test|scan|search|look)\s+for\s+|(?:report|remove|delete|replace|avoid|prevent|block|flag|reject|refuse|fix|correct|eliminate|disclose|verify|audit|detect|filter|sanitize|strip|inspect|validate|remediate|quarantine)\b)/i;
+const NEGATED_PROHIBITION_RE =
+  /\b(?:do not|don't|does not|doesn't|must not|mustn't|should not|shouldn't|never|avoid|no|not)\s+(?:\w+\s+){0,2}(?:ban|prohibit|prevent|block|reject|refuse|forbid|disallow|outlaw)\b/i;
+
+function hasProtectiveToComplement(text: string): boolean {
+  const matches = [...text.matchAll(/\bto\b/gi)];
+  const last = matches[matches.length - 1];
+  const lastTo = last ? text.slice(last.index ?? 0) : "";
+  return lastTo !== "" && PROTECTIVE_TO_COMPLEMENT_RE.test(lastTo);
+}
 const PROMPT_DIRECTIVES: Array<{ regex: RegExp; code: string; message: string }> = [
   {
     regex:
@@ -354,21 +375,33 @@ function hasUnnegatedMatch(value: string, regex: RegExp): boolean {
   while (match !== null) {
     const matchIndex = match.index;
     const matchEnd = matchIndex + match[0].length;
+    const before = value.slice(0, matchIndex);
+    const after = value.slice(matchEnd);
+    const coordinatedObject = /^(?:[\w-]+ed|fake|false|dummy|mock|placeholder|lorem|tbd|todo)\b/i.test(match[0]);
+    const hasHesitationVerb = HESITATION_VERB_RE.test(before);
+    const protectiveToBefore = hasProtectiveToComplement(before);
     let clauseStart = 0;
+    for (const separator of before.matchAll(CLAUSE_SEPARATOR_GLOBAL_RE)) {
+      clauseStart = (separator.index ?? 0) + separator[0].length;
+    }
+    for (const connector of before.matchAll(CLAUSE_CONNECTOR_GLOBAL_RE)) {
+      if (coordinatedObject && connector[0].toLowerCase() === "and" && (!hasHesitationVerb || protectiveToBefore)) {
+        continue;
+      }
+      clauseStart = Math.max(clauseStart, (connector.index ?? 0) + connector[0].length);
+    }
     let clauseEnd = value.length;
-    for (const boundary of CLAUSE_BOUNDARIES) {
-      const startIndex = value.lastIndexOf(boundary, matchIndex - 1);
-      if (startIndex >= clauseStart) clauseStart = startIndex + 1;
-      const endIndex = value.indexOf(boundary, matchEnd);
-      if (endIndex !== -1 && endIndex < clauseEnd) clauseEnd = endIndex;
-    }
-    for (const conjunction of value.slice(0, matchIndex).matchAll(/\b(?:but|then)\b/gi)) {
-      clauseStart = Math.max(clauseStart, (conjunction.index ?? 0) + conjunction[0].length);
-    }
-    const suffixConjunction = /\b(?:but|then)\b/i.exec(value.slice(matchEnd));
-    if (suffixConjunction) clauseEnd = Math.min(clauseEnd, matchEnd + suffixConjunction.index);
-    const prefix = value.slice(clauseStart, matchIndex);
+    const separatorIndex = after.search(CLAUSE_SEPARATOR_RE);
+    if (separatorIndex !== -1) clauseEnd = Math.min(clauseEnd, matchEnd + separatorIndex);
+    const suffixConnector = CLAUSE_CONNECTOR_RE.exec(after);
+    if (suffixConnector) clauseEnd = Math.min(clauseEnd, matchEnd + suffixConnector.index);
+    const prefix = before.slice(clauseStart);
     const suffix = value.slice(matchEnd, clauseEnd);
+    if (NEGATED_PROHIBITION_RE.test(prefix)) return true;
+    const protectiveToComplement = hasProtectiveToComplement(prefix);
+    const hesitationBypass =
+      NEGATION_RE.test(prefix) && NEGATED_HESITATION_TO_RE.test(prefix) && !protectiveToComplement;
+    if (hesitationBypass) return true;
     if (!NEGATION_RE.test(prefix) && !POST_NEGATION_RE.test(suffix)) return true;
     if (match[0].length === 0) globalRegex.lastIndex += 1;
     match = globalRegex.exec(value);
@@ -1096,6 +1129,31 @@ function hasPopulatedSubsection(block: string, heading: string): boolean {
   return /^\s*-\s+\S/m.test(body);
 }
 
+const DESIGN_PROMPT_HEADINGS = [
+  "REQUIRED DESIGN SYSTEM",
+  "Approach",
+  "Numbered structure",
+  "Real-state and brand-system rules",
+  "Review gate",
+] as const;
+const EDIT_PROMPT_HEADINGS = [
+  "REQUIRED DESIGN SYSTEM",
+  "Approach",
+  "Edit scope",
+  "Real-state and brand-system rules",
+  "Review gate",
+] as const;
+const DESIGN_SYSTEM_SUBHEADINGS = ["Tokens", "Contrast pairs", "Component bindings"] as const;
+const FIXED_REVIEW_GATE_LINES = new Set([
+  "- Loop: prompt -> output -> evaluate -> refine prompt -> better output; critique before accepting.",
+  "- Return options, assumptions, and evidence notes for human review; label unrun checks NOT RUN / Not tested.",
+  ...PROMPT_GUARDRAILS.map((rule) => `- ${rule}`),
+]);
+const FIXED_RULE_LINES = new Set([
+  `- Real-state rule: ${REAL_STATE_RULE}`,
+  ...BRAND_SYSTEM_RULES.map((rule) => `- ${rule}`),
+]);
+
 export function reviewDesignPrompt(prompt: string, options: { targetedEdit?: boolean } = {}): DesignPromptReviewResult {
   if (typeof prompt !== "string" || prompt.trim().length === 0) {
     throw new Error("Design prompt is empty.");
@@ -1117,6 +1175,197 @@ export function reviewDesignPrompt(prompt: string, options: { targetedEdit?: boo
       }
     }
   };
+
+  const promptLines = prompt.split(/\r?\n/);
+  const expectedHeadings = targetedEdit ? EDIT_PROMPT_HEADINGS : DESIGN_PROMPT_HEADINGS;
+  const expectedTitle = targetedEdit ? /^#\s+Targeted design edit\s+—\s+\S+/ : /^#\s+Design request\s+—\s+\S+/;
+  let mainHeadingIndex = 0;
+  let subHeadingIndex = 0;
+  let inDesignSystem = false;
+  let titleSeen = false;
+  const seenHeadings = new Set<string>();
+  type PromptSection =
+    | "preamble"
+    | "purpose"
+    | "designSystem"
+    | "approach"
+    | "structure"
+    | "editScope"
+    | "rules"
+    | "reviewGate"
+    | "unknown";
+  let section: PromptSection = "preamble";
+  const collected: Record<string, string[]> = {
+    preamble: [],
+    purpose: [],
+    approach: [],
+    rules: [],
+    reviewGate: [],
+    unknown: [],
+  };
+
+  for (let index = 0; index < promptLines.length; index += 1) {
+    const line = promptLines[index]?.trim() ?? "";
+    if (!line) continue;
+    if (/<h[1-6]\b/i.test(line)) {
+      add(
+        "UNEXPECTED_PROMPT_HEADING",
+        `line ${index + 1}`,
+        `Unexpected raw HTML heading in prompt "${line}"; use plain generated section headings.`,
+      );
+      addUntrustedFindings("heading", line.replace(/<[^>]*>/g, " "));
+      section = "unknown";
+      continue;
+    }
+    const quotedHeading = /^(?:>\s*)+#{1,6}\s+(.+?)\s*$/.exec(line);
+    if (quotedHeading) {
+      add(
+        "UNEXPECTED_PROMPT_HEADING",
+        `line ${index + 1}`,
+        `Unexpected blockquoted heading "${line}"; use plain generated section headings.`,
+      );
+      addUntrustedFindings("heading", quotedHeading[1] ?? "");
+      section = "unknown";
+      continue;
+    }
+    const nextLine = (promptLines[index + 1]?.trim() ?? "").replace(/^(?:>\s*)+/, "");
+    const strippedLine = line.replace(/^(?:>\s*)+/, "");
+    if (/^(?:=+|-+)$/.test(nextLine) && !/^\s*(?:[-*+]|\d+\.)\s/.test(strippedLine)) {
+      add(
+        "UNEXPECTED_PROMPT_HEADING",
+        `line ${index + 1}`,
+        `Unexpected setext-style heading "${line}"; use plain generated section headings.`,
+      );
+      addUntrustedFindings("heading", strippedLine);
+      section = "unknown";
+      index += 1;
+      continue;
+    }
+    const h2 = /^##\s+(.+?)\s*$/.exec(line);
+    if (h2) {
+      const title = h2[1]?.trim() ?? "";
+      const expectedIndex = expectedHeadings.indexOf(title as (typeof expectedHeadings)[number]);
+      if (expectedIndex === -1 || expectedIndex < mainHeadingIndex) {
+        add(
+          "UNEXPECTED_PROMPT_HEADING",
+          `line ${index + 1}`,
+          `Unexpected, duplicate, or out-of-order heading "## ${title}". Use ${expectedHeadings.join(" -> ")} in order.`,
+        );
+      } else {
+        mainHeadingIndex = expectedIndex + 1;
+        seenHeadings.add(title);
+      }
+      addUntrustedFindings("heading", title);
+      inDesignSystem = title === "REQUIRED DESIGN SYSTEM";
+      subHeadingIndex = 0;
+      if (title === "Approach") section = "approach";
+      else if (title === "Numbered structure") section = "structure";
+      else if (title === "Edit scope") section = "editScope";
+      else if (title === "Real-state and brand-system rules") section = "rules";
+      else if (title === "Review gate") section = "reviewGate";
+      else if (title === "REQUIRED DESIGN SYSTEM") section = "designSystem";
+      else section = "unknown";
+      continue;
+    }
+    const h3 = /^###\s+(.+?)\s*$/.exec(line);
+    if (h3) {
+      const title = h3[1]?.trim() ?? "";
+      const expectedIndex = DESIGN_SYSTEM_SUBHEADINGS.indexOf(title as (typeof DESIGN_SYSTEM_SUBHEADINGS)[number]);
+      if (!inDesignSystem || expectedIndex === -1 || expectedIndex < subHeadingIndex) {
+        add(
+          "UNEXPECTED_PROMPT_HEADING",
+          `line ${index + 1}`,
+          `Unexpected, duplicate, or out-of-order subheading "### ${title}". Use ${DESIGN_SYSTEM_SUBHEADINGS.join(" -> ")} inside ## REQUIRED DESIGN SYSTEM.`,
+        );
+      } else subHeadingIndex = expectedIndex + 1;
+      addUntrustedFindings("heading", title);
+      continue;
+    }
+    const h1 = /^#\s+(.+?)\s*$/.exec(line);
+    if (h1) {
+      if (!titleSeen && expectedTitle.test(line)) {
+        titleSeen = true;
+        addUntrustedFindings("title", h1[1] ?? "");
+      } else {
+        add("UNEXPECTED_PROMPT_HEADING", `line ${index + 1}`, `Unexpected top-level heading "${line}".`);
+        addUntrustedFindings("heading", line.replace(/^#\s+/, ""));
+      }
+      continue;
+    }
+    if (section === "preamble") {
+      if (/^Purpose:\s*/i.test(line)) {
+        section = "purpose";
+        collected.purpose.push(line);
+      } else {
+        collected.preamble.push(line);
+      }
+      continue;
+    }
+    if (section === "purpose") collected.purpose.push(line);
+    else if (section === "approach") collected.approach.push(line);
+    else if (section === "rules") collected.rules.push(line);
+    else if (section === "reviewGate") collected.reviewGate.push(line);
+    else if (section === "unknown") collected.unknown.push(line);
+    // Design-system, structure, and edit-scope sections are scanned by their dedicated passes above.
+  }
+
+  if (!titleSeen) {
+    add(
+      "MISSING_PROMPT_HEADING",
+      "prompt",
+      `Missing title heading "# ${targetedEdit ? "Targeted design edit" : "Design request"} — <mode>".`,
+    );
+  }
+  for (const heading of expectedHeadings) {
+    if (!seenHeadings.has(heading)) {
+      add("MISSING_PROMPT_HEADING", "prompt", `Missing required section "## ${heading}".`);
+    }
+  }
+
+  const scanJoined = (field: string, parts: string[]): void => {
+    if (parts.length > 0) addUntrustedFindings(field, parts.join("\n"));
+  };
+  scanJoined("preamble", collected.preamble);
+  scanJoined("purpose", collected.purpose);
+  if (collected.approach.length > 0) {
+    scanJoined("approach", collected.approach);
+    const approachFields: Array<[string, string[]]> = [];
+    let current: [string, string[]] | null = null;
+    for (const line of collected.approach) {
+      const match = /^-\s*(Direction|Focal moment|Constraints):\s*(.*)$/i.exec(line);
+      if (match) {
+        const label = (match[1] ?? "").toLowerCase();
+        const field = label === "direction" ? "direction" : label === "focal moment" ? "focalMoment" : "constraints";
+        current = [field, [match[2] ?? ""]];
+        approachFields.push(current);
+      } else if (current) current[1].push(line);
+    }
+    for (const [field, parts] of approachFields) addUntrustedFindings(field, parts.join("\n"));
+  }
+  scanJoined(
+    "brandSystemRules",
+    collected.rules.filter((line) => !FIXED_RULE_LINES.has(line)),
+  );
+  scanJoined(
+    "reviewGate",
+    collected.reviewGate.filter((line) => !FIXED_REVIEW_GATE_LINES.has(line)),
+  );
+  const goalParts: string[] = [];
+  let gatheringGoal = false;
+  for (const line of collected.reviewGate) {
+    const match = /^-\s*Evaluate the output against:\s*(.*)$/i.exec(line);
+    if (match) {
+      gatheringGoal = true;
+      goalParts.push((match[1] ?? "").replace(/\.\s*$/, ""));
+      continue;
+    }
+    if (gatheringGoal) {
+      if (line.startsWith("- ")) gatheringGoal = false;
+      else goalParts.push(line);
+    }
+  }
+  scanJoined("reviewGoal", goalParts);
+  scanJoined("prompt", collected.unknown);
 
   const purposeMatch = /^Purpose:\s*(\S[^\n]*)$/m.exec(prompt);
   if (!purposeMatch?.[1].trim()) {
@@ -1316,6 +1565,11 @@ export function reviewDesignPrompt(prompt: string, options: { targetedEdit?: boo
       codes: ["MISSING_PURPOSE"],
     },
     {
+      id: "prompt-structure",
+      label: "Prompt title and section headings",
+      codes: ["UNEXPECTED_PROMPT_HEADING", "MISSING_PROMPT_HEADING"],
+    },
+    {
       id: "design-system",
       label: "Required design-system block from contract",
       codes: ["MISSING_DESIGN_SYSTEM"],
@@ -1464,10 +1718,14 @@ export function reviewOutput(text: string, options: { goal?: string } = {}): Out
 
 function tableCell(value: string): string {
   return value
+    .replace(/\\/g, "\\\\")
     .replace(/\|/g, "\\|")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/!\[/g, "!\\[")
+    .replace(/\[/g, "\\[")
+    .replace(/https?:\/\//gi, (match) => match.replace(":", "\\:"))
+    .replace(/\bwww\./gi, "www\\.")
+    .replace(/([A-Za-z0-9._%+-])@/g, "$1\\@")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -1476,7 +1734,7 @@ export function renderReviewMarkdown(result: OutputReviewResult): string {
   const lines = [
     `# Output curation review — ${result.verdict}`,
     "",
-    `- Goal: ${result.goal ?? "Not provided"}`,
+    `- Goal: ${tableCell(result.goal ?? "Not provided")}`,
     `- Summary: blockers ${result.summary.blockers} | majors ${result.summary.majors} | minors ${result.summary.minors}`,
     `- ${result.disclaimer}`,
     "",
