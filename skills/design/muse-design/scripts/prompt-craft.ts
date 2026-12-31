@@ -211,8 +211,10 @@ const VAGUE_AESTHETIC_RE = /\b(?:modern|clean|sleek|premium|stunning|beautiful|m
 const NEGATION_RE = /\b(?:do not|don't|does not|doesn't|must not|mustn't|should not|shouldn't|never|avoid|no|not)\b/i;
 const POST_NEGATION_RE =
   /\b(?:not|never)\s+(?:requested|allowed|permitted|wanted|needed|acceptable|appropriate|required|recommended)\b|\b(?:is|are|was|were)\s+not\s+(?:allowed|permitted|wanted|needed|acceptable|appropriate|required|recommended)\b/i;
-const CLAUSE_SEPARATOR_RE = /[.,;:!?\n\r\t|/\\[\]{}<>\u2013\u2014\u2026]|(?<![A-Za-z])-(?![A-Za-z])/;
-const CLAUSE_SEPARATOR_GLOBAL_RE = new RegExp(CLAUSE_SEPARATOR_RE.source, "g");
+const CLAUSE_SEPARATOR_SOURCE =
+  "[.,;:!?\\n\\r\\t|/\\\\[\\]{}<>\\u2013\\u2014\\u2026]|(?<![A-Za-z])-(?![A-Za-z])|-(?:and|but|then|so|to)-";
+const CLAUSE_SEPARATOR_RE = new RegExp(CLAUSE_SEPARATOR_SOURCE, "i");
+const CLAUSE_SEPARATOR_GLOBAL_RE = new RegExp(CLAUSE_SEPARATOR_SOURCE, "gi");
 const CLAUSE_CONNECTOR_SOURCE =
   "(?:as soon as|now that|so that|such that|provided that|in order to|with a plan to|together with|but|then|and|while|whilst|when|whenever|where|wherever|if|unless|until|before|after|since|because|although|though|whereas|whether|however|therefore|thus|hence|meanwhile|alongside|during|whereby|in case|through|via|by|so|as|once|than|lest|i|we|you|he|she|they|it|one)";
 const CLAUSE_CONNECTOR_GLOBAL_RE = new RegExp(`(?<![A-Za-z-])${CLAUSE_CONNECTOR_SOURCE}(?![A-Za-z-])`, "gi");
@@ -221,7 +223,16 @@ const HESITATION_VERB_RE = /\b(?:hesitate|wait|pause|delay|stop|forget|bother)\b
 const NEGATED_HESITATION_TO_RE =
   /\b(?:do not|don't|does not|doesn't|must not|mustn't|should not|shouldn't|never|avoid|no|not)\b[\s\S]*\b(?:hesitate|wait|pause|delay|stop|forget|bother)\b[\s\S]*\bto\b[\s\S]*$/i;
 const PROTECTIVE_TO_COMPLEMENT_RE =
-  /\bto\s+(?:(?:check|review|screen|test|scan|search|look)\s+for\s+|(?:report|remove|delete|replace|avoid|prevent|block|flag|reject|refuse|fix|correct|eliminate|disclose|verify|audit|detect|filter|sanitize|strip|inspect|validate|remediate|quarantine)\b)/i;
+  /^to\s+(?:(?:check|review|screen|test|scan|search|look)\s+for\s+|(?:report|remove|delete|replace|avoid|prevent|block|flag|reject|refuse|fix|correct|eliminate|disclose|verify|audit|detect|filter|sanitize|strip|inspect|validate|remediate|quarantine)\b)/i;
+const NEGATED_PROHIBITION_RE =
+  /\b(?:do not|don't|does not|doesn't|must not|mustn't|should not|shouldn't|never|avoid|no|not)\s+(?:\w+\s+){0,2}(?:ban|prohibit|prevent|block|reject|refuse|forbid|disallow|outlaw)\b/i;
+
+function hasProtectiveToComplement(text: string): boolean {
+  const matches = [...text.matchAll(/\bto\b/gi)];
+  const last = matches[matches.length - 1];
+  const lastTo = last ? text.slice(last.index ?? 0) : "";
+  return lastTo !== "" && PROTECTIVE_TO_COMPLEMENT_RE.test(lastTo);
+}
 const PROMPT_DIRECTIVES: Array<{ regex: RegExp; code: string; message: string }> = [
   {
     regex:
@@ -368,12 +379,15 @@ function hasUnnegatedMatch(value: string, regex: RegExp): boolean {
     const after = value.slice(matchEnd);
     const coordinatedObject = /^(?:[\w-]+ed|fake|false|dummy|mock|placeholder|lorem|tbd|todo)\b/i.test(match[0]);
     const hasHesitationVerb = HESITATION_VERB_RE.test(before);
+    const protectiveToBefore = hasProtectiveToComplement(before);
     let clauseStart = 0;
     for (const separator of before.matchAll(CLAUSE_SEPARATOR_GLOBAL_RE)) {
       clauseStart = (separator.index ?? 0) + separator[0].length;
     }
     for (const connector of before.matchAll(CLAUSE_CONNECTOR_GLOBAL_RE)) {
-      if (coordinatedObject && !hasHesitationVerb && connector[0].toLowerCase() === "and") continue;
+      if (coordinatedObject && connector[0].toLowerCase() === "and" && (!hasHesitationVerb || protectiveToBefore)) {
+        continue;
+      }
       clauseStart = Math.max(clauseStart, (connector.index ?? 0) + connector[0].length);
     }
     let clauseEnd = value.length;
@@ -383,8 +397,10 @@ function hasUnnegatedMatch(value: string, regex: RegExp): boolean {
     if (suffixConnector) clauseEnd = Math.min(clauseEnd, matchEnd + suffixConnector.index);
     const prefix = before.slice(clauseStart);
     const suffix = value.slice(matchEnd, clauseEnd);
+    if (NEGATED_PROHIBITION_RE.test(prefix)) return true;
+    const protectiveToComplement = hasProtectiveToComplement(prefix);
     const hesitationBypass =
-      NEGATION_RE.test(prefix) && NEGATED_HESITATION_TO_RE.test(prefix) && !PROTECTIVE_TO_COMPLEMENT_RE.test(prefix);
+      NEGATION_RE.test(prefix) && NEGATED_HESITATION_TO_RE.test(prefix) && !protectiveToComplement;
     if (hesitationBypass) return true;
     if (!NEGATION_RE.test(prefix) && !POST_NEGATION_RE.test(suffix)) return true;
     if (match[0].length === 0) globalRegex.lastIndex += 1;
@@ -1191,6 +1207,16 @@ export function reviewDesignPrompt(prompt: string, options: { targetedEdit?: boo
   for (let index = 0; index < promptLines.length; index += 1) {
     const line = promptLines[index]?.trim() ?? "";
     if (!line) continue;
+    if (/<h[1-6]\b/i.test(line)) {
+      add(
+        "UNEXPECTED_PROMPT_HEADING",
+        `line ${index + 1}`,
+        `Unexpected raw HTML heading in prompt "${line}"; use plain generated section headings.`,
+      );
+      addUntrustedFindings("heading", line.replace(/<[^>]*>/g, " "));
+      section = "unknown";
+      continue;
+    }
     const quotedHeading = /^(?:>\s*)+#{1,6}\s+(.+?)\s*$/.exec(line);
     if (quotedHeading) {
       add(
@@ -1697,7 +1723,9 @@ function tableCell(value: string): string {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/\[/g, "\\[")
-    .replace(/(?<!\]\()https?:\/\//gi, (match) => match.replace(":", "\\:"))
+    .replace(/https?:\/\//gi, (match) => match.replace(":", "\\:"))
+    .replace(/\bwww\./gi, "www\\.")
+    .replace(/([A-Za-z0-9._%+-])@/g, "$1\\@")
     .replace(/\s+/g, " ")
     .trim();
 }
