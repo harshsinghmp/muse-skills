@@ -211,12 +211,14 @@ const VAGUE_AESTHETIC_RE = /\b(?:modern|clean|sleek|premium|stunning|beautiful|m
 const NEGATION_RE = /\b(?:do not|don't|does not|doesn't|must not|mustn't|should not|shouldn't|never|avoid|no|not)\b/i;
 const POST_NEGATION_RE =
   /\b(?:not|never)\s+(?:requested|allowed|permitted|wanted|needed|acceptable|appropriate|required|recommended)\b|\b(?:is|are|was|were)\s+not\s+(?:allowed|permitted|wanted|needed|acceptable|appropriate|required|recommended)\b/i;
-const CLAUSE_SEPARATOR_RE = /[.,;:!?\n\r\t|/\\()[\]{}<>\u2013\u2014-]/;
-const CLAUSE_SEPARATOR_GLOBAL_RE = /[.,;:!?\n\r\t|/\\()[\]{}<>\u2013\u2014-]/g;
+const CLAUSE_SEPARATOR_RE = /[.,;:!?\n\r\t|/\\[\]{}<>\u2013\u2014\u2026]|(?<![A-Za-z])-(?![A-Za-z])/;
+const CLAUSE_SEPARATOR_GLOBAL_RE = new RegExp(CLAUSE_SEPARATOR_RE.source, "g");
 const CLAUSE_CONNECTOR_SOURCE =
-  "(?:but|then|and|to|by|through|via|using|provided that|assuming|in order to|with a plan to|together with|alongside|during|wherever|whereby|meanwhile|however|therefore|thus|hence|in case)";
+  "(?:but|then|and|while|when|whenever|where|wherever|if|unless|until|before|after|since|because|although|though|whereas|whether|however|therefore|thus|hence|meanwhile|provided that|assuming|in order to|with a plan to|together with|alongside|during|whereby|in case|through|via|by|i|we|you|he|she|they|it|one)";
 const CLAUSE_CONNECTOR_GLOBAL_RE = new RegExp(`\\b${CLAUSE_CONNECTOR_SOURCE}\\b`, "gi");
 const CLAUSE_CONNECTOR_RE = new RegExp(`\\b${CLAUSE_CONNECTOR_SOURCE}\\b`, "i");
+const NEGATED_HESITATION_TO_RE =
+  /\b(?:do not|don't|does not|doesn't|must not|mustn't|should not|shouldn't|never|avoid|no|not)\b[\s\S]*\b(?:hesitate|wait|pause|delay|stop|forget|bother)\b[\s\S]*\bto\b[\s\S]*$/i;
 const PROMPT_DIRECTIVES: Array<{ regex: RegExp; code: string; message: string }> = [
   {
     regex:
@@ -361,11 +363,13 @@ function hasUnnegatedMatch(value: string, regex: RegExp): boolean {
     const matchEnd = matchIndex + match[0].length;
     const before = value.slice(0, matchIndex);
     const after = value.slice(matchEnd);
+    const coordinatedObject = /^(?:[\w-]+ed|fake|false|dummy|mock|placeholder|lorem|tbd|todo)\b/i.test(match[0]);
     let clauseStart = 0;
     for (const separator of before.matchAll(CLAUSE_SEPARATOR_GLOBAL_RE)) {
       clauseStart = (separator.index ?? 0) + separator[0].length;
     }
     for (const connector of before.matchAll(CLAUSE_CONNECTOR_GLOBAL_RE)) {
+      if (coordinatedObject && connector[0].toLowerCase() === "and") continue;
       clauseStart = Math.max(clauseStart, (connector.index ?? 0) + connector[0].length);
     }
     let clauseEnd = value.length;
@@ -375,6 +379,8 @@ function hasUnnegatedMatch(value: string, regex: RegExp): boolean {
     if (suffixConnector) clauseEnd = Math.min(clauseEnd, matchEnd + suffixConnector.index);
     const prefix = before.slice(clauseStart);
     const suffix = value.slice(matchEnd, clauseEnd);
+    const hesitationBypass = NEGATION_RE.test(prefix) && NEGATED_HESITATION_TO_RE.test(prefix);
+    if (hesitationBypass) return true;
     if (!NEGATION_RE.test(prefix) && !POST_NEGATION_RE.test(suffix)) return true;
     if (match[0].length === 0) globalRegex.lastIndex += 1;
     match = globalRegex.exec(value);
@@ -1180,6 +1186,29 @@ export function reviewDesignPrompt(prompt: string, options: { targetedEdit?: boo
   for (let index = 0; index < promptLines.length; index += 1) {
     const line = promptLines[index]?.trim() ?? "";
     if (!line) continue;
+    const quotedHeading = /^>+\s*#{1,6}\s+(.+?)\s*$/.exec(line);
+    if (quotedHeading) {
+      add(
+        "UNEXPECTED_PROMPT_HEADING",
+        `line ${index + 1}`,
+        `Unexpected blockquoted heading "${line}"; use plain generated section headings.`,
+      );
+      addUntrustedFindings("heading", quotedHeading[1] ?? "");
+      section = "unknown";
+      continue;
+    }
+    const nextLine = promptLines[index + 1]?.trim() ?? "";
+    if (/^(?:=+|-+)$/.test(nextLine) && !/^\s*(?:[-*+]|\d+\.)\s/.test(line)) {
+      add(
+        "UNEXPECTED_PROMPT_HEADING",
+        `line ${index + 1}`,
+        `Unexpected setext-style heading "${line}"; use plain generated section headings.`,
+      );
+      addUntrustedFindings("heading", line);
+      section = "unknown";
+      index += 1;
+      continue;
+    }
     const h2 = /^##\s+(.+?)\s*$/.exec(line);
     if (h2) {
       const title = h2[1]?.trim() ?? "";
@@ -1248,6 +1277,13 @@ export function reviewDesignPrompt(prompt: string, options: { targetedEdit?: boo
     // Design-system, structure, and edit-scope sections are scanned by their dedicated passes above.
   }
 
+  if (!titleSeen) {
+    add(
+      "MISSING_PROMPT_HEADING",
+      "prompt",
+      `Missing title heading "# ${targetedEdit ? "Targeted design edit" : "Design request"} — <mode>".`,
+    );
+  }
   for (const heading of expectedHeadings) {
     if (!seenHeadings.has(heading)) {
       add("MISSING_PROMPT_HEADING", "prompt", `Missing required section "## ${heading}".`);
@@ -1653,6 +1689,7 @@ function tableCell(value: string): string {
     .replace(/\|/g, "\\|")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
+    .replace(/(?<!!)\[(?=[^\]]*\]\()/g, "\\[")
     .replace(/!\[/g, "!\\[")
     .replace(/\s+/g, " ")
     .trim();
