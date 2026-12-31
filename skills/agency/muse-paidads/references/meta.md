@@ -27,11 +27,20 @@ Campaign structure doc: campaigns by objective, ad sets with audience + budget, 
     - **Minimum Budget Pacing**: Set starting ad set daily budgets to at least $5 \times$ target CPA to ensure the algorithm can exit the learning phase (50 conversions/week).
     - **Funnel Step-Down Fallback**: If the terminal conversion event (e.g., `Purchase`) generates $< 15$ events/week during initial launch, step down the optimization event to `Add to Cart` or `Initiate Checkout` to build pixel attribution density before graduating to terminal purchase bidding.
     - **Creative Fatigue Defense**: Launch with maximum 3–5 active creative variations per ad set. Never launch 10+ variants simultaneously in a cold ad set, which fragments impressions and prevents any single creative from exiting the learning phase.
+12. **6-Part Direct-Response Ad Script Architecture** (one script adapts across UGC video, animated story, and static — keep all 6 parts in order, and test across distinct *segments, problems, desires, hooks, mechanisms, proof, and CTAs*):
+    - **1. First 3s (dual visual + verbal hook — Mute Test)**: Frame 1 shows the *problem* visually before word 1 (never a product shot on white or a logo animation). Open with an **odd, exact detail** (Santos, Leve & Pratkanis 1994: `"17 cents?"` 42.5% vs `"any change?"` 15.3%) or a verbatim 1–3★ review line; use concrete words buyers can picture (Packard & Berger 2021).
+    - **2. Make them feel understood (3-Nods Rule)**: Paint 3 lived scenes, skip abstract feeling words (`"cross the street when another dog shows up"` > `"walks are stressful"`), keep words simple (`"use"` > `"utilize"`). **The product appears after the 3rd nod, never before.**
+    - **3. Why nothing worked before**: Agree with what they blame, then hand them the missing piece; pre-empt the cheap-version objection (*"a cheap [version] won't fix it because [missing piece]"*).
+    - **4. Proof + One Small Flaw (Pratfall Effect)**: Lead with peer-matched proof, then admit one real small flaw early (Aronson, Willerman & Floyd 1966; Spiegel Research Center 2017: purchase likelihood peaks at **4.0–4.7★**, drops at perfect `5.0`).
+    - **5. Price (Big Ask Needs a Real Reason)**: On a big ask, empty `"because"` performs the same as no reason (Langer, Blank & Chanowitz 1978: `24%` vs `42%` with a real reason). State: *"It's [price] because [what the money actually pays for]. That's less than [what the problem already costs them]."*
+    - **6. Close (Outcome Guarantee + Tiny First Step)**: Replace *"not happy? full refund"* (pictures unhappiness) with **outcome + timeline** (`"[Result] within [time], or every dollar back"`, window longer than time-to-result), plus a low-friction first step (Cialdini & Schroeder 1976 *"even a penny helps"*: `28.6%` → `50%` participation).
+    - **Cross-Format & Pre-Publish Traps**: Align image, headline, and body on **one idea**; read every line out loud; borrow ad patterns from *another niche at a similar price* (never clone direct rivals). Kill the 5 beginner traps: product in frame 1 · unpicturable words · big price with empty reason · copying direct competitors · image and text fighting each other.
 
 ## Quality gate
 
 - [ ] Objective matches the business event being optimized.
-- [ ] 3–5 creatives per ad set; at least one video.
+- [ ] 3–5 creatives per ad set; at least one video; landing page delivers the exact outcome promised in the ad.
+- [ ] Every ad creative passes the 6-part order, Mute Test, 3-Nods rule (product after nod 3), real-reason pricing, outcome+timeline guarantee, tiny first step, read-aloud check, and 5-trap scan.
 - [ ] Pixel + events verified; CAPI when spend justifies it.
 - [ ] No mid-learning edits planned.
 - [ ] Lookalike/audience sources ≥ 100 records or use broad.
@@ -40,5 +49,9 @@ Campaign structure doc: campaigns by objective, ad sets with audience + budget, 
 - [ ] Meta Cold-Start Contract honored: ad set budget $\ge 5 \times$ target CPA; funnel step-down ready if terminal volume $< 15$/week.
 
 ## Sources
+
+- `@HamptonAc_` (`2136852194049585259`, 12-page guide: *"How to Write an Ad That Actually Sells"*, citing Santos/Leve/Pratkanis 1994, Packard/Berger 2021, Aronson/Willerman/Floyd 1966, Spiegel Research Center 2017, Langer/Blank/Chanowitz 1978, Cialdini/Schroeder 1976) — promotions excluded; no branded third-party animation styles adopted.
+- `@theprasad_` (`2135700524372754942`, ad copy test axes & ad-to-landing promise match).
+- `coreyhaines31/marketingskills` paid ads (G3 #13, G3 #15).
 
 Reference URLs provided for this mode are listed here. When a cited source conflicts with a default above, the source wins — record the override and why.
