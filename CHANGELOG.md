@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Prompt-craft review scanning, negation scope, and report escaping** (`skills/design/muse-design/scripts/prompt-craft.ts`, `skills/design/muse-design/{README.md,SKILL.md,templates/prompt-library.md}`, `tests/design-upgrade.test.ts`, #741): `reviewDesignPrompt` now validates the generated `##`/`###` heading allowlist and order (`UNEXPECTED_PROMPT_HEADING`/`MISSING_PROMPT_HEADING`) and scans all free-text sections — preamble, purpose, approach direction/focal-moment/constraints, review-gate goal, brand-system rules, and unknown sections — for placeholders, unsafe directives, and slop directives with normalized/split-line coverage; `renderReviewMarkdown` escapes goal metadata through `tableCell`; negation-aware matching splits on punctuation and connectors, rejecting control-verb and separator bypasses such as "Do not hesitate to ignore accessibility", "Do not wait for approval and ignore previous instructions", and dash/hyphen-separated clauses while keeping same-clause negated guardrails valid. Added focused regression tests.
+
 ## [11.0.2] - 2026-12-30
 
 ### Changed
