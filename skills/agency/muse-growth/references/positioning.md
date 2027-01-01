@@ -48,12 +48,16 @@ When evaluating or positioning an AI-first or developer product, audit against t
 - Contrast the fragile point-solution wrapper (*"just another prompt wrapper that breaks on the next model release"*) against the deep system (*"the deterministic orchestration engine with verified workflows and private context"*).
 - Frame the differentiator around **reliability, control, latency, and private context**, not raw model intelligence.
 - Answer the existential buyer question: *"What happens to your product when OpenAI/Google/Anthropic releases model version N+1?"* (The answer must be: *"Our product becomes faster, cheaper, and more accurate because model advances strengthen our orchestration rather than replacing our integration surface."*)
+19. **Market Sophistication, Trade-Offs & Alternative Framing**:
+- **Market Sophistication Ladder**: Diagnose whether the category is **New** (plain promise wins), **Crowded** (sharper/bigger specific claim wins), **Saturated** (named **Unique Mechanism** explaining *how* wins — never invent hollow acronyms), or **Exhausted** (**Identity** wins: *"for people who refuse [status quo]"*, matching the 3-level ladder: *What it is → What you get → Who you are*).
+- **Remove the Trade-Off**: Map what the buyer refuses to sacrifice (time, team disruption, existing tools) and structure the offer/positioning so they do *not* have to give it up.
+- **Sell Out of the Alternatives** (attack the approach, never the person): put old methods in the past (what changed), put rival methods in the future (*"great if you already had X"*), and let time/margin math expose the real cost.
 
 ## Quality gate
 
-- [ ] One primary segment named.
-- [ ] Competitor positioning mapped.
-- [ ] Differentiator is real and defensible.
+- [ ] One primary segment named; market sophistication stage diagnosed (New / Crowded / Saturated / Exhausted).
+- [ ] Competitor positioning mapped; trade-offs removed and alternatives framed fairly (past / future / math).
+- [ ] Differentiator is real and defensible (Swap Test: a rival would have to lie to paste it).
 - [ ] Messaging stated in customer language.
 - [ ] Validation test and metric defined.
 - [ ] PMF bar cleared (≥40% very-disappointed) before messaging refinement.
@@ -73,5 +77,7 @@ When evaluating or positioning an AI-first or developer product, audit against t
 - Segment ambiguity that survives elicitation → growth competitor mode for the gap check.
 
 ## Sources
+
+- X distilled sources: `@theprasad_` (`2135700524372754942`, Market Sophistication Ladder), `@masterjan` (`2134024883994833319`, Remove the Trade-Off + Sell Out of the Alternatives), `@warren__biz` (`2138016577811542322`, 3-level Identity ladder), `@_sgarbini` (`2138002213863821471`, Von Restorff Swap Test).
 
 Reference URLs provided for this mode are listed here. When a cited source conflicts with a default above, the source wins — record the override and why.

@@ -3297,9 +3297,9 @@
         "[ ] All published content passes humanize anti-slop scan",
         "[ ] Every factual claim has a source citation (URL or doc reference)",
         "[ ] No AI-tell patterns (significance inflation, forced triads, synonym cycling)",
-        "[ ] Content matches brand voice guide"
+        "[ ] Content matches brand voice guide (and holds the 4 binary voice sliders without…"
       ],
-      "text": "- **Content-quality audit**: Verify published content meets editorial standards - **Fact-verification audit**: Check all claims have cited sources - [ ] All published content passes `humanize` anti-slop scan - [ ] Every factual claim has a source citation (URL or doc reference) - [ ] No AI-tell patterns (significance inflation, forced triads, synonym cycling) - [ ] Content matches brand voice guide - [ ] Readability "
+      "text": "- **Content-quality audit**: Verify published content meets editorial standards - **Fact-verification audit**: Check all claims have cited sources ### Editorial & Verification - [ ] All published content passes `humanize` anti-slop scan - [ ] Every factual claim has a source citation (URL or doc reference) - [ ] No AI-tell patterns (significance inflation, forced triads, synonym cycling) - [ ] Content matches brand v"
     },
     "blog": {
       "heading": "blog — Blog: intent-matched, SEO-aware articles from a keyword brief.",

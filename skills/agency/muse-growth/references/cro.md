@@ -103,7 +103,20 @@ Unsubstantiated claims trigger buyer skepticism. Position trust proof immediatel
   - *"★★★★★ 4.9/5 from 320+ agency founders"*
   - *"SOC-2 Type II Certified & GDPR Compliant"*
   - *"Zero credit card required • Instant 14-day access"*
+  - **Hero Quote & Live Recency Proof**: Put one verbatim customer quote directly in the hero subheadline (instead of burying all quotes below the fold), or show *real, current* demand counts (*"419 companies signed up last week"*) directly above the button — never fake or stale numbers.
 - **Specific Customer Receipts**: Customer testimonials must name the author, their verified company, their title, and a specific metric outcome (e.g., *"Lifted our checkout conversion by 34% in 3 weeks"*). Generic quotes like *"Great platform!"* are classified as slop.
+
+---
+
+### High-Intent Ad Landing Page Minimalism & Fix-Order Triage
+
+For paid-traffic landing pages (audit the **most expensive ad first**):
+
+1. **Ad-to-Page Sentence Check**: Read line 1 of the ad and line 1 of the page side by side out loud — if they sound like two companies, rewrite the page so it finishes the sentence the ad started.
+2. **7-Block Minimal Order**: `1. Promise (same words as ad)` → `2. What happens next` → `3. One button (what they get, never Submit)` → `4. Proof (named customer + number)` → `5. Price / range / how calculated` → `6. The 3 worries` → `7. Same button repeated`. Drop the top navigation menu (every link is an exit).
+3. **1 Page Per Promise, Not Per Ad**: Share 1 page across ads making the same promise; split pages for new promises or new buyers (swap city copy for local variants). Wait for ~100 leads per variant and count *customers*, never clicks alone.
+4. **7 Things to Delete**: rotating banner · generic stock photos · `"Learn more"` · 9-field forms (`name + phone + 1 question` beats 9 fields; collect qualification on the call) · wall of 30 logos · 2-second popups · mission statement (move to About).
+5. **Mobile-Data Phone Test & Fix Order**: Test on mobile data (promise + button visible without scrolling). Fix strictly in sequence: *leave immediately → line 1* · *read, no click → offer or price* · *click, no finish → form*.
 
 ---
 
@@ -148,3 +161,9 @@ Evaluate the target landing page across 5 core dimensions:
 - **Copywriting & Headline Variants**: For generating AIDA/PAS headline variants, route to `content:copy`.
 - **Micro-Delight & CTA Interactions**: For spring button physics and hover feedback, route to `animate:delight` or `animate:gsap`.
 - **Analytics & Conversion Tracking**: For setting up Google Tag Manager, PostHog, or custom conversion event pipelines, route to `analytics:tracking`.
+
+## Sources
+
+- `@codyschneider` (`2137941754049417239`, paid landing-page minimalism, 7 deletions, 1-page-per-promise, fix-order triage — `graphed.com` promo excluded).
+- `@jmoserr` (`1395025640022237186`, hero customer quote, live recency demand counter, buzzword-to-data purge, and interactive CTA patterns — follow/RT plugs excluded).
+- `@oliverkenyon` (`1924737891084726312`, landing-page checklist — dark-pattern popup/fake-timer items excluded).

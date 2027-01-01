@@ -19,10 +19,12 @@ A shooting- or editing-ready video production packet:
 ## Procedure
 
 ### 1. Short-Form Video Strategy (Reels, TikTok, YouTube Shorts)
-- **The 3-Second Retention Law**: The viewer decides to scroll within 1.5–3 seconds. Hook simultaneously on three sensory layers:
+- **Compact Narrative Rail**: Default short explainer and social-video structure is `HOOK → PROBLEM → CURIOSITY → SOLUTION → CTA`. Lead with the best part (**speed to topic in 1–2s**; frame 1 passes the **mute test** by showing the problem visually before word 1), place your **second-best point first and best point second** (rising value) with mini re-hooks between beats, frame product utility as a **lived moment or avoided friction** (never a feature dump), and read every spoken line out loud before locking.
+- **The 3-Second Retention Law**: The viewer decides to scroll within 1.5–3 seconds. Hook simultaneously on three sensory layers (**non-redundant stacking**: each layer must add *new* information, never repeat the exact same words):
   - *Spoken Hook*: State the contrarian claim or open an irresistible curiosity loop (*"Stop using useEffect for data fetching..."*).
-  - *Visual Hook*: Movement toward the camera, pattern interrupt, or provocative split screen.
-  - *Text Hook*: High-contrast, center-screen text confirming the problem statement.
+  - *Visual Hook*: Use one of **5 visual hook techniques** — start with the payoff · unexpected visual contrast · start mid-action tied to the point · make abstract ideas tangible (physical metaphor) · show redacted receipts (chats, analytics, notes).
+  - *Text Hook*: High-contrast, center-screen text adding stakes or context the audio didn't say (e.g. *"$30 bottle vs $2,000 laptop"*).
+- **70/20/10 Format Testing & Click-vs-Hold Diagnostic**: Test 70% proven niche formats, 20% borrowed from adjacent niches, 10% wild bets. *Click + immediate bounce* = oversold hook; *hold + low clicks* = packaging problem; *full watch + shares* = winning angle.
 - **Micro-Pacing & Retention Curves**:
   - Insert a visual or sonic pattern interrupt every 2.5 to 3.5 seconds (zoom cut, camera angle shift, B-roll overlay, SFX whoosh/pop).
   - Zero dead air: trim all pauses between sentences to 0.1s; overlap dialogue slightly with B-roll transitions (J-cuts and L-cuts).
@@ -66,7 +68,7 @@ A shooting- or editing-ready video production packet:
 ### 6. Search & AI-Citation Packaging (YouTube GEO)
 - **Companion money-query videos**: for high-intent commercial pages (`"Best X"`, `"X vs Y"`), publish and embed a companion YouTube video on the matching landing page — YouTube threads are a top citation source for Google AI Overviews, AI Mode, Perplexity, and Gemini.
 - **Manual captions & timestamped chapters**: upload **verified manual captions** (never rely solely on unreviewed auto-captions for brand names, pricing, or product specs) and add descriptive chapter timestamps matching the page's buyer questions (`[00:00] Verdict`, `[01:30] Pricing`, `[04:10] Limitations`).
-- **Cross-mode link**: hand citation testing and visibility tracking back to `muse-seo` (`aeo` mode).
+- **Cross-mode link**: hand citation testing and visibility tracking back to `muse-seo` (`aeo` mode), and carry the landing page's **single verified proof anchor** and exact outcome promise into the video script so viewers meet one consistent fact.
 
 ### 7. Generated Media Rules, Provenance, and Rights
 When any shot, still, voice, or thumbnail uses generated or edited media, apply the rules in `skills/design/muse-design/templates/media-generation.md` and validate the written brief with `bun skills/design/muse-design/scripts/media-brief.ts check`:
