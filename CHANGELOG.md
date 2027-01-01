@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file.
 ### Changed
 
 - **Prompt-craft authoring vs validation clarified** (`skills/design/muse-design/{README.md,SKILL.md,templates/prompt-library.md}`): documented that humans supply the brief/decisions while `build`/`compile`/`edit` validate inputs and format prompts, and `reviewDesignPrompt` is a validator/gate for compiled or manually edited prompts (not a prompt rewriter or formatter); hand-written free-form prompts without generated structure fail with missing/unexpected heading codes, and the separate `review` command audits output rather than formatting prompts.
+- **Blind skeptical `BUYER` critic variant for `muse-gauntlet-loop`** (`skills/quality/muse-gauntlet-loop/references/bar-selection-and-blind-critique.md`, `tests/gauntlet-blind-buyer.test.ts`): added the zero-context buyer review that returns `STOPPED`/`SCROLLED`, the exact drop line, `NEEDS INFO` grounding, and a 3-round limit before rebuilding from a new angle.
 
 ## [11.0.3] - 2026-12-31
 
