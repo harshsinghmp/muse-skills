@@ -38,3 +38,16 @@ Self-grading by the builder agent is strictly forbidden. The *Fresh Critic* must
    - Which artifact is better and why.
    - The single biggest remaining gap between ours and the bar.
 4. **No Empty Flattery**: Praise is considered noise; actionable critiques focus exclusively on the #1 biggest fix for the builder's next iteration.
+
+---
+
+## 4. Blind Skeptical `BUYER` Critic Variant (Copy, Ads & Scripts)
+
+For marketing copy, offers, social posts, and short video scripts where there is no single external benchmark URL, run a **skeptical stranger persona** as the Fresh Critic (distilled from `@coolerwave` `2138244097705914612`, stripped of Grok/hype framing):
+
+1. **Zero Builder Context**: Give the critic *only* the finished asset as a stranger sees it in the feed — never team notes, strategy docs, or builder rationale.
+2. **Binary Verdict Per Piece**: Return `STOPPED` or `SCROLLED`.
+3. **Exact Failure Coordinates**: For every `SCROLLED` piece, name (a) the exact line where interest died and (b) the exact claim the critic did not believe.
+4. **Hard Grounding Rule**: Never fabricate proof, reviews, numbers, discounts, or deadlines during rewrites. Mark any missing fact `NEEDS INFO` and stop instead of guessing.
+5. **Bounded Rewrite Loop**: Rewrite `SCROLLED` pieces for at most **3 rounds**. If a piece still fails after round 3, **delete it and rebuild from a different angle** (do not keep polishing a dead hook).
+6. **Delivery Output**: Ship the passing assets alongside the rejection log (`what failed` and `why`) so the builder compounds taste across runs.
