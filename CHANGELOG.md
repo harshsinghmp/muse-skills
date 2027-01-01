@@ -11,6 +11,7 @@ All notable changes to this project are documented in this file.
 - **Market-sophistication framing and ad landing-page minimalism for `muse-growth`** (`skills/agency/muse-growth/references/{positioning,cro}.md`, `tests/growth-copy-upgrade.test.ts`): added the market-sophistication ladder, trade-off removal, alternative framing, three-level identity ladder, hero quote/live recency proof patterns, and the 7-block high-intent ad landing-page minimalism checklist with fix-order triage.
 - **X growth hooks, formats, and diagnostics for `muse-smm`** (`skills/agency/muse-smm/references/x.md`, `tests/smm-x-upgrade.test.ts`): added MVV reach/connection framing, TOFU/BOFU scope split, 7 written formats, 8 hook levers, hook-last drafting, 6 CTA types, non-redundant image hooks, 70/20/10 format testing, and click-vs-hold diagnostics.
 - **Blind skeptical `BUYER` critic variant for `muse-gauntlet-loop`** (`skills/quality/muse-gauntlet-loop/references/bar-selection-and-blind-critique.md`, `tests/gauntlet-blind-buyer.test.ts`): added the zero-context buyer review that returns `STOPPED`/`SCROLLED`, the exact drop line, `NEEDS INFO` grounding, and a 3-round limit before rebuilding from a new angle.
+- **Socratic grounding and XML prompt structure for `muse-automation`** (`skills/agency/muse-automation/references/prompt.md`, `tests/automation-prompt-upgrade.test.ts`): added the `NEEDS INFO` anti-hallucination rule and XML-tagged Socratic discovery structure for coaching prompts.
 ## [11.0.3] - 2026-12-31
 
 ### Fixed
