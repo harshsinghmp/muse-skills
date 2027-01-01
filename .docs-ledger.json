@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2027-01-01T07:37:35.328Z",
-  "head": "53d390de3d5a997ac594a64159426987413bfafd",
+  "updatedAt": "2027-01-01T07:39:57.893Z",
+  "head": "d9ab861fca5caf92f6332b044ea0c991c5bfdb19",
   "watermark": {
     "point": 535,
     "commit": "53d390de3d5a997ac594a64159426987413bfafd",
     "date": "2027-01-01T07:37:35.330Z",
-    "releaseTag": "v11.0.3"
+    "releaseTag": "v11.1.0"
   },
   "agentWatermark": {
     "point": 483,
@@ -25281,8 +25281,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2026-12-31T08:10:20.937Z"
     },
     {
@@ -25316,8 +25316,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25351,8 +25351,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25400,8 +25400,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25440,8 +25440,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25475,8 +25475,8 @@
           "evidence": "phrase \"part direct\" found in llms.txt"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25511,8 +25511,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25550,8 +25550,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25586,8 +25586,8 @@
           "manual": true
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25621,8 +25621,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25656,8 +25656,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25691,8 +25691,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25726,8 +25726,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25761,8 +25761,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25796,8 +25796,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25831,8 +25831,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25866,8 +25866,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25901,8 +25901,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25936,8 +25936,8 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
     },
     {
@@ -25971,9 +25971,44 @@
           "evidence": "no audience impact detected"
         }
       },
-      "shipped": false,
-      "releaseTag": null,
+      "shipped": true,
+      "releaseTag": "v11.1.0",
       "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0536",
+      "point": 536,
+      "commit": "d9ab861fca5caf92f6332b044ea0c991c5bfdb19",
+      "shortCommit": "d9ab861",
+      "date": "2027-01-01",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #755 from harshsinghmp/docs/postrelease-v11.0.3-copywriting-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:39:50.200Z"
     }
   ]
 }

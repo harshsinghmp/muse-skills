@@ -1,3 +1,62 @@
+# 🏛️ Muse Skills v11.1.0 — Copywriting Playbooks and Six Skill Upgrades
+
+> **Minor release: six skills gain distilled conversion-copywriting, positioning, social-hook, buyer-critique, Socratic-prompt, and Meta ad-script playbooks, plus a prompt-craft scope clarification and docs-ledger checkpoint.** 1,318 automated tests across 109 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## ✨ Highlights
+
+### ✍️ Conversion copywriting across content modes
+- `muse-content` distills Threads and X copywriting sources (promotions excluded) into 15-asset formula maps, PDP buyer-friction sequencing, proof placement/peer-match/journey consistency, VoC and lived-moment translation, market-sophistication and identity ladders, 10 testable behavioral laws, Harry Dry's 3 tests, hero and landing-page patterns, 7-block ad landing-page minimalism, and hook diagnostics across nine content modes; fixed the `Agitation` typo and preserved `version: 2.1.0` and 14 modes.
+- Regenerated `muse-secretary` mode signals so dispatch discovers the updated content modes.
+
+### 📈 Positioning, social, and paid-ad playbooks
+- `muse-growth` adds the market-sophistication ladder, trade-off removal, alternative framing, three-level identity ladder, hero quote/live recency proof patterns, and the 7-block high-intent ad landing-page minimalism checklist with fix-order triage.
+- `muse-smm` adds MVV reach/connection framing, TOFU/BOFU scope split, 7 written formats, 8 hook levers, hook-last drafting, 6 CTA types, non-redundant image hooks, 70/20/10 format testing, and click-vs-hold diagnostics.
+- `muse-paidads` adds the 6-part direct-response Meta ad script architecture: mute test, three-nods pacing, agree-then-missing-piece handling, honest Pratfall proof, real pricing reasons, tiny first-step CTAs, and beginner traps.
+- `muse-automation` adds the `NEEDS INFO` anti-hallucination rule and XML-tagged Socratic discovery structure for coaching prompts.
+
+### 🛡️ Quality gates and documentation
+- `muse-gauntlet-loop` adds a blind skeptical `BUYER` critic variant with zero builder context, `STOPPED`/`SCROLLED` verdicts, the exact drop line, `NEEDS INFO` grounding, and a 3-round limit before rebuilding from a new angle.
+- `muse-design` documentation clarifies prompt-craft authoring versus validation.
+- The docs ledger is refreshed for the merged work: DP-0517 through DP-0535 materialized, agent coverage added to `llms.txt`, watermark advanced to DP-535, and a missing blank line restored before the v11.0.3 changelog heading.
+
+---
+
+## 🛠️ What Changed in v11.1.0
+
+### ✨ Features and skill upgrades
+- **`muse-content`** — conversion copywriting playbooks across nine modes (`skills/agency/muse-content/`, `tests/content-copy-upgrade.test.ts`) by @harshsinghmp in #749.
+- **`muse-growth`** — market-sophistication framing and ad landing-page minimalism (`skills/agency/muse-growth/references/`, `tests/growth-copy-upgrade.test.ts`) by @harshsinghmp in #750.
+- **`muse-smm`** — X growth hooks, formats, and diagnostics (`skills/agency/muse-smm/references/x.md`, `tests/smm-x-upgrade.test.ts`) by @harshsinghmp in #751.
+- **`muse-gauntlet-loop`** — blind skeptical buyer critic variant (`skills/quality/muse-gauntlet-loop/references/bar-selection-and-blind-critique.md`, `tests/gauntlet-blind-buyer.test.ts`) by @harshsinghmp in #752.
+- **`muse-automation`** — Socratic grounding and XML prompt structure (`skills/agency/muse-automation/references/prompt.md`, `tests/automation-prompt-upgrade.test.ts`) by @harshsinghmp in #753.
+- **`muse-paidads`** — direct-response Meta ad script architecture (`skills/agency/muse-paidads/references/meta.md`, `tests/paidads-meta-upgrade.test.ts`) by @harshsinghmp in #754.
+
+### 📚 Documentation
+- **Docs ledger checkpoint** — DP-0517–DP-0535 materialized, agent coverage documented in `llms.txt`, watermark advanced to DP-535 (`.docs-ledger.json`, `llms.txt`, `CHANGELOG.md`) by @harshsinghmp in #755.
+- **Prompt-craft scope** — README, SKILL.md, and prompt-library clarify authoring versus validation for `muse-design` (`skills/design/muse-design/`).
+
+---
+
+## 📊 Verification
+
+| Metric | v11.0.3 | v11.1.0 |
+|:---|:---|:---|
+| Automated Tests | 1,306 | **1,318** |
+| Test Files | 103 | **109** |
+| Slash Commands per Harness | 471 | **471** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v11.0.3...v11.1.0
+
 # 🏛️ Muse Skills v11.0.3 — Prompt-Craft Review Hardening
 
 > **Patch release: hardens `muse-design`'s prompt-craft review gate against free-text injection, heading/format escapes, negation-scope bypasses, and unsafe goal metadata in Markdown reports.** 1,306 automated tests across 103 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
