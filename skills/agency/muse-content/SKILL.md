@@ -103,10 +103,13 @@ Rule: no piece ships without a named reader, one action, and at least one verifi
 
 ### Verification gate (every mode)
 
-- Reader, action, and source facts are explicit.
-- Claims are real, sourced, and not inflated.
-- The mode's own quality gate passed.
-- A humanize pass run on any AI-drafted prose before delivery.
+- Reader, action, and source facts are explicit; positioning locked before tactics.
+- Proof is never skipped: Proof-of-Problem where skeptics need it, placed inline beside the claim it backs up, peer-matched where possible, and carried as one consistent proof anchor across ad → email → landing page.
+- Cross-journey message match holds (landing page repeats the exact promised outcome); copy is judged by downstream conversion (booked calls, trials, revenue), never clicks alone.
+- Claims are real, sourced, and not inflated; urgency/scarcity is authentic and verifiable (zero recycled fake stock or seat counts).
+- Features translate into lived-moment outcomes or avoided friction; opening leads with the best part; copy speaks to one person (`"you"` > `"we"`) using VoC phrasing and specific outcome CTAs.
+- E-commerce/checkout PDPs use the 4-question buyer-friction sequence (`What is it / Will it fit / When does it arrive / What if I hate it`) without a Problem wall, placing returns in one plain sentence beside price.
+- The mode's own quality gate passed; humanize pass run on any AI-drafted prose before delivery (de-homogenize formula phrasing).
 
 ### Suite contracts
 
@@ -166,7 +169,11 @@ a mutation failure with `|| true` or `2>/dev/null`.
 - Unverified or inflated claims ('revolutionary', 'world-class').
 - SEO keyword stuffing that destroys readability.
 - Shipping AI-drafted prose with tell-tale formulaic patterns.
-- One CTA too many — decide the single action per piece.
+- One CTA too many — decide the single action per piece; vague CTAs (`Learn more`, `Submit`) instead of specific outcomes.
+- Skipping proof, quarantining all testimonials in a bottom row, or breaking the proof anchor / message match between ad, email, and landing page.
+- Putting a Problem wall on a checkout/PDP page instead of answering fit, delivery, and plain-sentence returns beside the price.
+- Recycled fake scarcity (`"7 left"` every month) or template-sameness copy that reads like an unedited framework fill-in-the-blank.
+- Leading with chronological backstory or brand features instead of the best outcome moment and customer vernacular (`"you"` > `"we"`).
 - Ignoring the format (a 2,000-word blog as an email, a skimmable page as a wall of text).
 - Generating thumbnails, video, or UGC assets without a relevance gate, brief, explicit prompt negatives, provenance asset log, reference rights, likeness/voice consent, or synthetic-media disclosure; requesting living-artist styles, third-party brands/characters/logos, or unlicensed likeness/voice; faking testimonials/results; baking text/captions into generated frames; or claiming visual/audio/rights clearance from an offline validator.
 
@@ -179,7 +186,8 @@ a mutation failure with `|| true` or `2>/dev/null`.
 - [ ] No inflated significance language.
 - [ ] Humanize pass run on any AI-drafted text.
 - [ ] Frontmatter syntax verified (`frontmatter-guard.ts --lint`) with colons, curly braces, and symbols properly quoted in YAML frontmatter.
-- [ ] One primary CTA per piece.
+- [ ] One primary, specific-outcome CTA per piece; cross-journey message match and one consistent verified proof anchor hold across ad, email, and landing page (proof inline beside claims, never skipped).
+- [ ] Authentic urgency/scarcity only; features translated to lived-moment outcomes; PDP uses the 4-question buyer-friction sequence without a Problem wall.
 - [ ] Structure and length match the format.
 - [ ] Internal links / references included where relevant (SEO modes).
 - [ ] Video, UGC, and thumbnail work using generated/edited media records a validated media brief, relevance verdict, prompt negatives (no living-artist styles, third-party brands/characters, or unlicensed likeness/voice), editor-overlaid real text/captions, asset log/provenance, reference rights, consent/releases, attribution where required, disclosure line, measured audio levels, explicit audio-by-ear status, and honest `NOT RUN` boundaries; no fake customer/testimonial or legal-clearance claim.
