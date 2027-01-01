@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file.
 ### Changed
 
 - **Prompt-craft authoring vs validation clarified** (`skills/design/muse-design/{README.md,SKILL.md,templates/prompt-library.md}`): documented that humans supply the brief/decisions while `build`/`compile`/`edit` validate inputs and format prompts, and `reviewDesignPrompt` is a validator/gate for compiled or manually edited prompts (not a prompt rewriter or formatter); hand-written free-form prompts without generated structure fail with missing/unexpected heading codes, and the separate `review` command audits output rather than formatting prompts.
+- **Direct-response Meta ad script architecture for `muse-paidads`** (`skills/agency/muse-paidads/references/meta.md`, `tests/paidads-meta-upgrade.test.ts`): added the 6-part direct-response script architecture covering the mute test, three-nods pacing, agree-then-missing-piece handling, honest Pratfall proof, real pricing reasons, tiny first-step CTAs, and beginner traps.
 
 ## [11.0.3] - 2026-12-31
 
