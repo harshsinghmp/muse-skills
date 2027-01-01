@@ -67,6 +67,8 @@ Depth, reach, and monetization form an impossible triangle — deliberately sacr
 
 Write the positioning line: who you help + the outcome + the proof. Everything you post should be traceable to it.
 
+**MVV & TOFU-vs-BOFU Scope Split**: Optimize for **Minimum Viable Virality** (`Audience Value = Reach × Connection`) — viral *enough* for the right buyers, never vanity reach at the cost of fit. Keep top-of-funnel (TOFU) posts wide-TAM (~50% of mix, relatable to the broader niche) and **narrow to one specific avatar** on bottom-of-funnel (BOFU) conversion posts. *(Addresses the common tension between viral broad hooks and narrow-buyer sales copy.)*
+
 ### 3. Content archetypes — engineer for the top of the distribution
 
 Classify by what the reader can *do* with the post, not by topic. One multi-year, 3,800-post dataset measured the engagement gap (use as directional priors, not hard thresholds — single-sample):
@@ -80,11 +82,14 @@ Classify by what the reader can *do* with the post, not by topic. One multi-year
 
 The archetype, not the topic, sets the ceiling. Weight the mix toward resource and tutorial posts.
 
-**Short-craft structure** — every post carries the Hook → Body → CTA skeleton:
+**7 X Written Formats** (pick the shape that fits the job): **Lists** (quick value) · **Threads** (`"N"` things) · **Short posts** (quick thought) · **Long posts** (deep dive without article commitment) · **Graphics** (examples carrying the post) · **Articles** (flagship deep dive) · **Quote posts** (add your own angle to someone else's post).
 
-- **Hook**: earn the first 3 seconds (contrarian claim, specific number, open loop).
-- **Body**: short lines, scannable lists, one idea per line.
-- **CTA**: one action — bookmark, reply with X, follow for the series.
+**Short-craft structure** — every post carries the Hook → Context → Insight → Explanation → Proof/Examples → Takeaway → CTA skeleton (compact form: Hook → Body → CTA):
+
+- **Hook-last drafting**: Write the post first, hook LAST. Draft **5–10 hook versions**, cut the weakest, validate the **3 Cs** (*Callout* — incl. slightly embarrassing habits; *Credibility* — results/experience/effort/borrowed authority/demo; *Curiosity* — reveal problem+stakes, hide mechanism), and stack **2–3 levers** from the **8 Viral Hook Levers** (`Curiosity Gap` · `Identity Callout` · `Pattern Interrupt` · `Exclusivity` · `Proof & Specifics` · `Loss Aversion` · `Vulnerability` · `Utility`). Directional signal pairing: *Curiosity + Utility → dwell & bookmarks*; *Pattern Interrupt → replies & quotes*; *Identity + Exclusivity → shares*. Use the **15 evergreen Value/Shock/Story hook shapes** in `muse-content/references/copy.md`.
+- **Non-Redundant Image Hook Rule**: Never repeat the post text inside the attached image. Treat the text and visual as **two separate curiosity hooks** (e.g. text states the split outcome; image shows two blinded emails side by side with results hidden).
+- **Body**: 1–3 line paragraphs (preview on mobile first), mixed sentence length, one idea per line, cut filler (`really`, `very`, `just`, `actually`), simple words (`use` > `utilize`), strong verbs, active voice, `"you"` > `"I"`, avoid AI-slop tells (`it's not X, it's Y`, excess em dashes).
+- **Close & 6 Explicit CTA Types** (never trail off or assume readers know what to do): **Reply** (*"Which one do you disagree with?"*) · **Share** (*"Send this to a founder building X"*) · **Follow** · **Save/Bookmark** · **Click** · **Buy/DM** (one keyword ask, low friction).
 
 Four working types: **story** (drives follows), **list** (drives bookmarks), **opinion** (drives replies — use sparingly), **tutorial** (drives loyalty). Resource posts can run the proven formula: tool + scenario + path of ≤3 steps.
 
@@ -134,7 +139,7 @@ Borrow validated traffic logic, never content. Five steps:
 2. Analyze their last 90 days of outlier posts for hidden demand (recurring pain words in hooks, the exact sections that spiked).
 3. Study their engagement strategy (reply cadence, quote usage).
 4. Read the monetization model straight off their bio + pinned post.
-5. Differentiate with three transforms: **scenario-narrow** (generic topic + specific scene), **audience-narrow** (add a precise identity tag), **stance-reverse** (the counterintuitive angle).
+5. Differentiate with three transforms: **scenario-narrow** (generic topic + specific scene), **audience-narrow** (add a precise identity tag), **stance-reverse** (the counterintuitive angle). Decompose outliers into **topic + angle + hook + structure + format + visuals + audio** — keep the winning parts and remix the weak ones rather than cloning copy.
 
 ### 8. Monetization pyramid (map before chasing revenue)
 
@@ -152,7 +157,7 @@ Layout → execute → review → iterate, on a weekly cadence:
 
 1. **Collect**: pull impressions, engagement rate (target >2%), bookmark rate, follower net-growth per post; note external factors (algorithm changes, launches).
 2. **Analyze**: compare by archetype; inspect Hook/Body/CTA on winners and losers; check posting-time patterns.
-3. **Iterate**: for each loser ask "what would I do differently"; for each winner, double down — the 20% of posts producing 80% of value get sequels, threads, and expansions.
+3. **Iterate**: test formats on a **70/20/10 split** (70% proven niche formats · 20% borrowed from other niches · 10% wild bets). Diagnose via **click-vs-hold**: *click + bounce* = oversold hook; *hold + low click* = packaging problem; *full read + shares* = winning angle. For each loser ask "what would I do differently"; for each winner, double down — the 20% of posts producing 80% of value get sequels, threads, and expansions.
 4. **Track**: keep a simple log (sheet or database) so decisions compound.
 
 Weekly reviews focus on metrics; monthly reviews re-examine strategy (positioning, monetization path). Review content *capability*, not just numbers — golden-length and magic-hour stats from anyone's dataset (including the sources below) are single-sample overfits: directional, never doctrine.
@@ -171,7 +176,7 @@ Weekly reviews focus on metrics; monthly reviews re-examine strategy (positionin
 
 - [ ] Every draft saves ≥1 of the four steps (search / understanding / trial-and-error / expression); none saved → not posted.
 - [ ] Three translations applied to any announcement-flavored copy (launch→help, capability→scenario, conclusion→evidence).
-- [ ] Archetype declared per post; mix weighted to resource + tutorial; Hook-Body-CTA skeleton present.
+- [ ] Archetype + X format declared per post; mix weighted to resource + tutorial; TOFU (~50% wide-TAM) vs BOFU (narrow avatar) split honors MVV; Hook-Body-CTA skeleton drafted hook-last (5–10 variants, 2–3 stacked levers) with 1–3 line mobile-previewed paragraphs and 1 of the 6 explicit CTA types.
 - [ ] Five-piece check passed; evidence meets ≥2 of visible/clickable/countable.
 - [ ] Storefront four elements audited; Premium decision made explicitly, not by default.
 - [ ] Cold-start rhythm defined (replies/day, posts/day, first-hour heating) if account <1k followers.
@@ -183,6 +188,8 @@ Weekly reviews focus on metrics; monthly reviews re-examine strategy (positionin
 ## Sources
 
 - Adapted from [kangarooking/X-growth-skills](https://github.com/kangarooking/X-growth-skills) (MIT) — 14-skill X growth corpus distilled from practitioner retrospectives (3-year, 3,861-post dataset), an account-pitfall postmortem collection, an "AI + personal brand" course, and official X writing guides. Translated to English, de-sinicized, and restructured into the smm mode format. The original corpus's own caveats apply: all authors are successful survivors (survivorship bias), figures are 2025–2026 point-in-time, and Chinese-circle experience was discounted where it does not transfer.
+- `@ryangrowthh` (`2132853187866730695`, 13-hack X copywriting thread + 9 graphics: 8 hook levers & signal map, 7 X formats, hook-last process, word-choice checklist, 6 CTA types) and reply `@StepBogoutdinov` (TOFU wide-TAM vs BOFU narrow-audience nuance); self-promotions and third-party tool plugs excluded.
+- `@theprasad_` (`2135700524372754942`, MVV `Reach × Connection` & social copy structure), `@laki_0x` (`2132063818151067837`, outlier component remix), and `@ThisathKR` (`2136830969021608295`, 3 Cs, non-redundant image hooks, 70/20/10 test split, click-vs-hold diagnostic).
 - [xAI X algorithm repository](https://github.com/xai-org/x-algorithm) — For You pipeline architecture (dual-source recall, candidate isolation, multi-action weighted scoring).
 - X Creators official writing guides ("show, don't just tell" — the third translation's official form).
 - When a cited source conflicts with a default above, the source wins — record the override and why.
