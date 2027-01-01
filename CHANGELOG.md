@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file.
 ### Changed
 
 - **Prompt-craft authoring vs validation clarified** (`skills/design/muse-design/{README.md,SKILL.md,templates/prompt-library.md}`): documented that humans supply the brief/decisions while `build`/`compile`/`edit` validate inputs and format prompts, and `reviewDesignPrompt` is a validator/gate for compiled or manually edited prompts (not a prompt rewriter or formatter); hand-written free-form prompts without generated structure fail with missing/unexpected heading codes, and the separate `review` command audits output rather than formatting prompts.
+- **Market-sophistication framing and ad landing-page minimalism for `muse-growth`** (`skills/agency/muse-growth/references/{positioning,cro}.md`, `tests/growth-copy-upgrade.test.ts`): added the market-sophistication ladder, trade-off removal, alternative framing, three-level identity ladder, hero quote/live recency proof patterns, and the 7-block high-intent ad landing-page minimalism checklist with fix-order triage.
 
 ## [11.0.3] - 2026-12-31
 
