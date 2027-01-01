@@ -35,14 +35,15 @@ In paid social algorithms, creative fatigue is rapid and unpredictable. A single
 
 ### 2. Jasper 5-Beat Narrative Storyboard Spine (UGC-002)
 Winning 30–35 second vertical video scripts adhere strictly to this 5-beat emotional and cognitive spine:
-- **Beat 1: The Hook (0:00–0:03)**: Extreme visual contrast or pattern interrupt + punchy verbal thesis + high-contrast text overlay.
-- **Beat 2: Agitated Problem (0:03–0:08)**: Relatable struggle shown in raw Point-of-View (POV) or casual selfie mode; validates viewer frustration.
-- **Beat 3: Discovery Pivot (0:08–0:15)**: Casual, unforced discovery (*"Then my teammate showed me..."*); unboxes or reveals interface without sales inflection.
-- **Beat 4: Proof & Mechanism Demo (0:15–0:24)**: Screen capture or hands-on product demonstration showing the unique mechanism solving the problem in seconds.
-- **Beat 5: Frictionless Call-to-Action (0:24–0:30+)**: One clear, direct action (discount code, link in bio) with urgency or scarcity.
+- **Beat 1: The Hook (0:00–0:03)**: Extreme visual contrast or pattern interrupt (**mute test**: frame 1 shows the problem before word 1, never a product shot or logo; apply **non-redundant tri-layer stacking** — first frame, spoken line, and OST each add *new* info using the 5 visual hook techniques: payoff first, visual contrast, mid-action, tangible metaphor, redacted receipts) + punchy verbal thesis (odd, exact detail or verbatim 1–3★ review line) + high-contrast text overlay.
+- **Beat 2: Agitated Problem (0:03–0:08)**: Relatable struggle shown in raw Point-of-View (POV) or casual selfie mode — **3 Nods Rule** (paint lived scenes, skip feeling words; product appears *after* the 3rd nod, never before).
+- **Beat 3: Discovery Pivot (0:08–0:15)**: Agree with what they blame, then hand them the missing piece + pre-empt the cheap alternative (*"a cheap [version] won't fix it because…"*); casual, unforced discovery without sales inflection.
+- **Beat 4: Proof & Mechanism Demo (0:15–0:24)**: Screen capture or hands-on product demonstration showing the unique mechanism solving the problem in seconds, paired with **peer-matched proof** (a relatable customer result beats a distant enterprise logo) and **one real small flaw** (Pratfall Effect — 4.0–4.7★ honesty beats fake perfection).
+- **Beat 5: Frictionless Call-to-Action (0:24–0:30+)**: Price tied to a real checkable reason next to the cost of the problem, outcome + timeline guarantee (window longer than time-to-result), and one **tiny exact first step** (*"try on your next 10 walks"*), with authentic urgency only (never fake caps). Ensure **cross-journey message match**: repeat the exact promised outcome and core proof anchor on the post-click landing page. Read every line out loud before shipping.
 
 ### 3. Retention Pacing & 9:16 Vertical Safe Zones (UGC-003)
 - **Cadence & Word Budget**: Spoken voiceover must maintain a natural, conversational delivery of **130–160 Words Per Minute (WPM)** (~70–90 spoken words for a 30s asset).
+- **Lived-Moment & VoC Phrasing**: Lead with the best outcome moment and use exact buyer phrasing mined from reviews and comments (sell avoided friction or the daily ritual, never a feature spec; speak to `"you"`, not `"we"`).
 - **Visual Micro-Cuts**: Attention resets must occur every **2.0–3.5 seconds** via camera angle shifts, B-roll insertions, punch-in zooms, or split screens to counteract short-form platform drop-off.
 - **9:16 Platform Safe Zone Compliance**: All on-screen text (OST), closed captions, and product logos must remain within the universal vertical safe zone:
   - *Top 15%*: Clear of platform search bars and live notifications.

@@ -7,7 +7,7 @@
 **Production-grade skills for AI coding agents. Turn any coding assistant into an autonomous senior engineering team and full-service digital agency with persistent context, automated verification gates, and zero external dependencies.**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=for-the-badge)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-11.0.3-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
+[![Version](https://img.shields.io/badge/Version-11.1.0-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
 [![Skills Count](https://img.shields.io/badge/Skills-46%20Available-purple.svg?style=for-the-badge)](#-complete-skill-catalog)
 [![Tests Passing](https://img.shields.io/badge/Tests-CI%20Green%20Required-brightgreen.svg?style=for-the-badge)](.github/workflows/ci.yml)
 [![Runtime Compatibility](https://img.shields.io/badge/Compatible%20With-OpenCode%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Hermes%20%7C%20OpenClaw-orange.svg?style=for-the-badge)](#-runtime-compatibility)
@@ -19,7 +19,7 @@
 npx skills add harshsinghmp/muse-skills
 
 # 🚀 Option B: Instant Remote Setup (46 Skills + 471 Slash Commands Per Harness — No Clone Needed)
-curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v11.0.3/scripts/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v11.1.0/scripts/install.sh | bash
 
 # 🛠️ Option C: Manual Setup (From Source)
 git clone https://github.com/harshsinghmp/muse-skills.git && cd muse-skills && bun run setup
@@ -29,6 +29,7 @@ git clone https://github.com/harshsinghmp/muse-skills.git && cd muse-skills && b
 
 ## 🆕 What's New
 
+- **Copywriting playbooks and six skill upgrades** (v11.1.0): six atomic skill upgrades add conversion copywriting across nine `muse-content` modes, sophistication framing and ad landing-page minimalism for `muse-growth`, X hooks/formats/diagnostics for `muse-smm`, a blind skeptical `BUYER` critic for `muse-gauntlet-loop`, `NEEDS INFO` grounding and XML Socratic prompts for `muse-automation`, and a 6-part Meta ad script architecture for `muse-paidads`; includes a prompt-craft scope clarification and refreshed docs ledger; 1,318 automated tests across 109 files. See [`RELEASE_NOTES.md`](RELEASE_NOTES.md) for the full v11.1.0 notes.
 - **Prompt-craft review hardening** (v11.0.3): `muse-design` now validates prompt titles/headings, scans all free-text prompt sections for placeholders and unsafe directives, hardens negation-scope handling against control-verb/connector/separator bypasses while preserving guardrails, and escapes goal metadata in Markdown reports; independently security-reviewed with final PASS; 1,306 automated tests across 103 files. See [`RELEASE_NOTES.md`](RELEASE_NOTES.md) for the full v11.0.3 notes.
 - **Portable doctor foreign-skill fix and SEO reference refresh** (v11.0.2): portable doctor now ignores unrelated skills sharing the skills directory (such as `find-skills`) instead of reporting false missing commands; refreshed the `muse-seo` upstream reference lock after review; bumped `action-gh-release` to 3.1.1; 1,303 automated tests across 103 files. See [`RELEASE_NOTES.md`](RELEASE_NOTES.md) for the full v11.0.2 notes.
 - **Installer Node fallback repaired** (v11.0.1): the remote installer now runs cleanly under Node + pinned `tsx` (removed Bun-only `import.meta.dir`/`__dirname`/`Bun.*` APIs from setup and doctor paths), discovers Bun at common install locations before the Node fallback, and ships regression tests for the fallback contract; 1,302 automated tests across 103 files. See [`RELEASE_NOTES.md`](RELEASE_NOTES.md) for the full v11.0.1 notes.

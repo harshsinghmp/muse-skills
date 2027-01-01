@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "project": "@harshsinghmp/muse-skills",
   "createdAt": "2026-11-03T06:30:02.216Z",
-  "updatedAt": "2026-12-31T08:03:49.325Z",
-  "head": "228f32f54bcf9e4d102f7ef0dc9c9c367dbd6e2b",
+  "updatedAt": "2027-01-01T07:39:57.893Z",
+  "head": "d9ab861fca5caf92f6332b044ea0c991c5bfdb19",
   "watermark": {
-    "point": 504,
-    "commit": "5e704e177f00c4a3c2703aeaa55a8c792aacdf2e",
-    "date": "2026-12-30T22:36:35.770Z",
-    "releaseTag": "v11.0.3"
+    "point": 535,
+    "commit": "53d390de3d5a997ac594a64159426987413bfafd",
+    "date": "2027-01-01T07:37:35.330Z",
+    "releaseTag": "v11.1.0"
   },
   "agentWatermark": {
     "point": 483,
@@ -25172,6 +25172,843 @@
       "shipped": true,
       "releaseTag": "v11.0.3",
       "createdAt": "2026-12-31T08:03:42.192Z"
+    },
+    {
+      "id": "DP-0514",
+      "point": 514,
+      "commit": "1d9823d67182995de0d1a1b80ad3ab5e5fe71ea6",
+      "shortCommit": "1d9823d",
+      "date": "2026-12-31",
+      "type": "chore",
+      "scope": "release",
+      "summary": "v11.0.3",
+      "breaking": false,
+      "files": [
+        ".docs-ledger.json",
+        "CHANGELOG.md",
+        "README.md",
+        "RELEASE_NOTES.md",
+        "package.json",
+        "scripts/install.sh"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"release\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"release\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.0.3",
+      "createdAt": "2026-12-31T08:10:20.937Z"
+    },
+    {
+      "id": "DP-0515",
+      "point": 515,
+      "commit": "0e367fd3fc211769d5ffc98712b485ede82ed447",
+      "shortCommit": "0e367fd",
+      "date": "2026-12-31",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #746 from harshsinghmp/release/v11.0.3",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.0.3",
+      "createdAt": "2026-12-31T08:10:20.937Z"
+    },
+    {
+      "id": "DP-0516",
+      "point": 516,
+      "commit": "71c897a24a2b0cd98fb364ce939046b5ac9f8693",
+      "shortCommit": "71c897a",
+      "date": "2026-12-31",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge v11.0.3 release into dev",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2026-12-31T08:10:20.937Z"
+    },
+    {
+      "id": "DP-0517",
+      "point": 517,
+      "commit": "68279e9939a11a493c3a513e23d0c3a76edf7f29",
+      "shortCommit": "68279e9",
+      "date": "2026-12-31",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #747 from harshsinghmp/docs/postrelease-v11.0.3-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0518",
+      "point": 518,
+      "commit": "cf31d991568f0c070bb2546d46f61f7246d44731",
+      "shortCommit": "cf31d99",
+      "date": "2026-12-31",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #748 from harshsinghmp/docs/prompt-craft-authoring-vs-validation",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0519",
+      "point": 519,
+      "commit": "14a8782ae4a16477b70692c1e85297cddd187797",
+      "shortCommit": "14a8782",
+      "date": "2027-01-01",
+      "type": "feat",
+      "scope": "muse-content",
+      "summary": "distill Threads and X copywriting playbooks across 9 modes",
+      "breaking": false,
+      "files": [
+        "skills/agency/muse-content/SKILL.md",
+        "skills/agency/muse-content/references/audit.md",
+        "skills/agency/muse-content/references/blog.md",
+        "skills/agency/muse-content/references/case-study.md",
+        "skills/agency/muse-content/references/copy.md",
+        "skills/agency/muse-content/references/email.md",
+        "skills/agency/muse-content/references/launch.md",
+        "skills/agency/muse-content/references/ugc.md",
+        "skills/agency/muse-content/references/video.md",
+        "skills/agency/muse-content/references/vsl.md",
+        "skills/context/muse-secretary/references/mode-signals.json",
+        "tests/content-copy-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"copywriting playbooks\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"copywriting playbooks\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"Conversion copywriting playbooks across `muse-content` modes\" found in llms.txt",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0520",
+      "point": 520,
+      "commit": "bc7180f68aac99ef8eb145501070d442742d3fbf",
+      "shortCommit": "bc7180f",
+      "date": "2027-01-01",
+      "type": "feat",
+      "scope": "muse-growth",
+      "summary": "add sophistication ladder, alternative framing, and ad LP minimalism",
+      "breaking": false,
+      "files": [
+        "skills/agency/muse-growth/references/cro.md",
+        "skills/agency/muse-growth/references/positioning.md",
+        "tests/growth-copy-upgrade.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"sophistication ladder\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"sophistication ladder\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"Market-sophistication framing and ad landing-page minimalism for `muse-growth`\" found in llms.txt",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0521",
+      "point": 521,
+      "commit": "1e18fba285ad3f561a091a5a8d14da778e2e0adf",
+      "shortCommit": "1e18fba",
+      "date": "2027-01-01",
+      "type": "feat",
+      "scope": "muse-paidads",
+      "summary": "add 6-part direct-response Meta ad script architecture",
+      "breaking": false,
+      "files": ["skills/agency/muse-paidads/references/meta.md", "tests/paidads-meta-upgrade.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"part direct\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"part direct\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"part direct\" found in llms.txt"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0522",
+      "point": 522,
+      "commit": "9ce0a8c4588a1912c43d40c938a18d250817e964",
+      "shortCommit": "9ce0a8c",
+      "date": "2027-01-01",
+      "type": "feat",
+      "scope": "muse-smm",
+      "summary": "add MVV, X formats, hook levers, non-redundant image hooks, and diagnostics",
+      "breaking": false,
+      "files": ["skills/agency/muse-smm/references/x.md", "tests/smm-x-upgrade.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"hook levers\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"hook levers\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"X growth hooks, formats, and diagnostics for `muse-smm`\" found in llms.txt",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0523",
+      "point": 523,
+      "commit": "3cb8a9dc95d6bd410d53ce586c258aec997b8f47",
+      "shortCommit": "3cb8a9d",
+      "date": "2027-01-01",
+      "type": "feat",
+      "scope": "muse-gauntlet-loop",
+      "summary": "add blind skeptical BUYER critic variant",
+      "breaking": false,
+      "files": [
+        "skills/quality/muse-gauntlet-loop/references/bar-selection-and-blind-critique.md",
+        "tests/gauntlet-blind-buyer.test.ts"
+      ],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"blind skeptical\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"blind skeptical\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"Blind skeptical `BUYER` critic variant for `muse-gauntlet-loop`\" found in llms.txt",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0524",
+      "point": 524,
+      "commit": "aa20fdc125a10c483b69ac09d69f2974ed5150f2",
+      "shortCommit": "aa20fdc",
+      "date": "2027-01-01",
+      "type": "feat",
+      "scope": "muse-automation",
+      "summary": "add NEEDS INFO grounding and XML-tagged Socratic prompt structure",
+      "breaking": false,
+      "files": ["skills/agency/muse-automation/references/prompt.md", "tests/automation-prompt-upgrade.test.ts"],
+      "audiences": {
+        "developer": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"needs info\" found in llms.txt"
+        },
+        "user": {
+          "required": true,
+          "status": "documented",
+          "docs": ["CHANGELOG.md"],
+          "evidence": "phrase \"needs info\" found in CHANGELOG.md"
+        },
+        "agent": {
+          "required": true,
+          "status": "documented",
+          "docs": ["llms.txt"],
+          "evidence": "phrase \"Socratic grounding and XML prompt structure for `muse-automation`\" found in llms.txt",
+          "manual": true
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0525",
+      "point": 525,
+      "commit": "1564763536987a94829084569f090771aaf40371",
+      "shortCommit": "1564763",
+      "date": "2027-01-01",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #749 from harshsinghmp/feat/upgrade-muse-content-skill",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0526",
+      "point": 526,
+      "commit": "f2c6a9bc2868ff74fcd6cbd3f94e4db50efc88ba",
+      "shortCommit": "f2c6a9b",
+      "date": "2027-01-01",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge remote-tracking branch 'origin/dev' into feat/growth-positioning-cro-upgrade",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0527",
+      "point": 527,
+      "commit": "c69782e527ba105f45dd29f01a5abd8e1747fb83",
+      "shortCommit": "c69782e",
+      "date": "2027-01-01",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #750 from harshsinghmp/feat/growth-positioning-cro-upgrade",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0528",
+      "point": 528,
+      "commit": "e31aa28ff181565af498fb7f9c1002d6b7354100",
+      "shortCommit": "e31aa28",
+      "date": "2027-01-01",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge remote-tracking branch 'origin/dev' into feat/smm-x-copywriting-hooks",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0529",
+      "point": 529,
+      "commit": "f050cc7ae534657f66a2a8c94e6deee85312b7d4",
+      "shortCommit": "f050cc7",
+      "date": "2027-01-01",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #751 from harshsinghmp/feat/smm-x-copywriting-hooks",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0530",
+      "point": 530,
+      "commit": "40c66b639dcc12415f561a8b2d4c32571074087d",
+      "shortCommit": "40c66b6",
+      "date": "2027-01-01",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge remote-tracking branch 'origin/dev' into feat/gauntlet-blind-buyer-critic",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0531",
+      "point": 531,
+      "commit": "f4ffd53ae1d172e041a9a94f1e320fdcf0247718",
+      "shortCommit": "f4ffd53",
+      "date": "2027-01-01",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #752 from harshsinghmp/feat/gauntlet-blind-buyer-critic",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0532",
+      "point": 532,
+      "commit": "8df6e9e3354ae5faa4a1b4fa04b925765dcd6e49",
+      "shortCommit": "8df6e9e",
+      "date": "2027-01-01",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge remote-tracking branch 'origin/dev' into feat/automation-prompt-socratic-grounding",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0533",
+      "point": 533,
+      "commit": "5b32efc27fbaab251b1fc4507bc4928b718f7b14",
+      "shortCommit": "5b32efc",
+      "date": "2027-01-01",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #753 from harshsinghmp/feat/automation-prompt-socratic-grounding",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0534",
+      "point": 534,
+      "commit": "b3f00dae96085a48649d42aa2b902862e9a60097",
+      "shortCommit": "b3f00da",
+      "date": "2027-01-01",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge remote-tracking branch 'origin/dev' into feat/paidads-meta-ad-script",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0535",
+      "point": 535,
+      "commit": "53d390de3d5a997ac594a64159426987413bfafd",
+      "shortCommit": "53d390d",
+      "date": "2027-01-01",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #754 from harshsinghmp/feat/paidads-meta-ad-script",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:36:52.551Z"
+    },
+    {
+      "id": "DP-0536",
+      "point": 536,
+      "commit": "d9ab861fca5caf92f6332b044ea0c991c5bfdb19",
+      "shortCommit": "d9ab861",
+      "date": "2027-01-01",
+      "type": "other",
+      "scope": "",
+      "summary": "Merge pull request #755 from harshsinghmp/docs/postrelease-v11.0.3-copywriting-ledger",
+      "breaking": false,
+      "files": [],
+      "audiences": {
+        "developer": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "user": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        },
+        "agent": {
+          "required": false,
+          "status": "not-needed",
+          "docs": [],
+          "evidence": "no audience impact detected"
+        }
+      },
+      "shipped": true,
+      "releaseTag": "v11.1.0",
+      "createdAt": "2027-01-01T07:39:50.200Z"
     }
   ]
 }

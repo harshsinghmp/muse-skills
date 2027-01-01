@@ -165,6 +165,8 @@ Load this section whenever one of those modes uses AI-assisted design, structure
 or copy work; it supplements the formula in §1 and adds no routed mode or support
 reference.
 
+**Human input vs compiler formatting.** The human supplies the truthful brief and decisions — mode, purpose, validated contract, structure or edit scope, direction, focal moment, constraints, and review goal. `compile`, `edit`, and the §1 `build` templates validate those inputs and produce the formatted prompt. `reviewDesignPrompt` is a validation gate, not a prompt improver: it checks an already compiled or manually edited prompt for its required title, `##`/`###` heading order, required sections, rules, and unsafe free text; a hand-written prompt without that generated structure fails with `MISSING_PROMPT_HEADING` / `UNEXPECTED_PROMPT_HEADING` or the corresponding missing-content code. Do not hand-format from scratch — start from `compile`/`edit`/`build` — and keep headings/structure intact if editing a compiled prompt manually. The separate `review` command (§1) curates generated output; it is not a prompt formatter.
+
 ### 8.1 Compile a design request
 
 A design request compiles as three mandatory parts:
