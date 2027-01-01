@@ -14,9 +14,13 @@ An email sequence: subject line + preview per send, body copy, one CTA each, cad
 
 ## Procedure
 
-1. Map the sequence to the lifecycle moment and the reader's state using a proven sequence formula from `copy.md` (e.g. **Rob Walling 5-Day Onboarding Drip**, **Wishpond 5-Part Lead Nurture**, **String of Pearls**, **PASOP Sequence**, or **6-Email Product Launch**).
-2. Select subject lines from the 12 High-Open Subject Line Archetypes in `copy.md` (Curiosity Gap, Data/Numbered, How-To, Direct Inquiry, Social Endorsement, Punctuator, Shorty, etc.) with 2 variants for split-testing.
-3. Shape body copy around the chosen formula: one action per send, short scannable paragraphs, and CTAs following the First-Person / RAD rules in `copy.md`.
+1. Map the sequence to the lifecycle moment and the reader's state using a proven sequence formula from `copy.md`:
+   - Full sequence blueprints: **Rob Walling 5-Day Onboarding Drip**, **Wishpond 5-Part Lead Nurture**, **String of Pearls**, **PASOP Sequence**, or **6-Email Product Launch**.
+   - Single-email structural rails: **Welcome** (`GREETING → EXPECTATION → VALUE → NEXT STEP`), **Newsletter** (`HOOK → STORY → INSIGHT → ACTION`), **Cold email** (`PERSONALIZATION → PAIN → VALUE → PROOF → CTA`), **Abandoned cart** (`REMINDER → BENEFIT → URGENCY → CTA` — authentic urgency only).
+   - **8-Job Sequence Spine** (every send must earn its place beyond *"still available"*): introduce a problem · educate · challenge wrong assumptions · show a solution · build credibility · handle objections · introduce the offer · invite them to buy or talk.
+   - Match the message lever to journey stage: **New customers → trust**, **Existing customers → value**, **Loyal customers → exclusivity** — and remember best buyers often convert next month, so stay on their radar without flooding them.
+2. Select subject lines from the 12 High-Open Subject Line Archetypes in `copy.md` (Curiosity Gap, Data/Numbered, How-To, Direct Inquiry, Social Endorsement, Punctuator, Shorty, etc.) with 2 variants for split-testing. Apply **Halbert's A-Pile rule**: make cold/personal sends look like a note from a human, not junk mail.
+3. Shape body copy around the chosen formula via **backward induction** (one action first → beliefs → opening line last): lead with the best part (outcome first, backstory after), write to one person (`"you"` > `"we"`), translate features into lived-moment benefits, keep one action per send, drop honest **copywriting bribes / micro-open-loops** between sections (always closed with real payoff), and use specific outcome CTAs following the First-Person / RAD rules in `copy.md` (tell them what they get by clicking; never `"Learn more"`). Keep the core **proof anchor** and promised outcome consistent with the ad and landing page it links to, and never skip proof before the CTA.
 4. Give each email exactly one action; sequence the actions toward the outcome.
 5. For newsletters and publicly archived sends, ensure AEO/SEO indexing: include extractable 18-token standalone insight sentences and structured key takeaways.
 6. Set cadence and timing from the reader's behavior, not a fixed drip.
@@ -30,7 +34,7 @@ An email sequence: subject line + preview per send, body copy, one CTA each, cad
    - Hold the ceilings: bounce <1% good (remove hard bounces immediately; soft-bounce retry 1h → 4h → 24h, drop after 3–5 fails), complaints <0.01% excellent / >0.05% critical (remove complainers immediately, feedback loops via Gmail Postmaster Tools / Yahoo / Microsoft SNDS).
    - Send idempotently with retry logic; process delivery/bounce/complaint webhook events into a suppression list; run list-hygiene jobs. Diagnose in order: auth → List-Unsubscribe header (required since Feb 2024) → reputation (Postmaster Tools, mail-tester, MXToolbox blacklists) → content → sending patterns.
 11. Humanize pass; verify every claim and link.
-12. For cold outbound (separate send on a separate domain — never mixed with lifecycle mail): personalization must connect to the problem (if the opening line is removable, it fails); interest-based CTAs ("worth exploring?") beat meeting asks; 3-5 touches with widening gaps, each adding new value, ending in a breakup email that honors the no.
+12. For cold outbound (separate send on a separate domain — never mixed with lifecycle mail): follow the 5-part structure (`specific reason → observation on their situation → short opportunity → proof → low-pressure step`), skip long company intros, generic compliments, and fake personalization (if the opening line is removable, it fails); interest-based CTAs ("worth exploring?") beat meeting asks; 3-5 touches with widening gaps, each adding new value, ending in a breakup email that honors the no.
 13. Tier cold opens by seniority: executives get 2-3 strategic sentences (revenue, risk, competitive edge) — operational detail gets delegated; managers/ICs get tactical workflow pain and time savings.
 14. Match hook effort to deal size: verbatim strong hooks (their exact words tied to relevance) for enterprise/competitive displacement; lite conceptual hooks for volume plays.
 15. Audit every cold send against a quantified scorecard: score 1–10 per dimension (relevance, brevity, proof, CTA fit), deduct for killers (generic flattery, rhetorical questions, "I"-opener, premature meeting ask, em-dash/formulaic polish); first touch must pass the 15-second read-aloud at 75–100 words.
@@ -41,9 +45,10 @@ An email sequence: subject line + preview per send, body copy, one CTA each, cad
 
 ## Quality gate
 
-- [ ] Sequence mapped to a recognized formula from `copy.md` (Walling 5-day, Wishpond, String of Pearls, PASOP, 6-email launch).
-- [ ] Subject lines drawn from the 12 Subject Line Archetypes in `copy.md` with test variants.
-- [ ] Each email has a single action and CTA follows RAD/First-Person rules.
+- [ ] Sequence mapped to a recognized formula from `copy.md` (Walling 5-day, Wishpond, String of Pearls, PASOP, 6-email launch) and single-email rail (Welcome, Newsletter, Cold, Abandoned Cart).
+- [ ] Message lever matches journey stage (new = trust, existing = value, loyal = exclusivity); proof is not skipped and stays consistent with the linked ad/landing page (one proof anchor + exact outcome match).
+- [ ] Subject lines drawn from the 12 Subject Line Archetypes in `copy.md` with test variants; any urgency/scarcity is real and verifiable.
+- [ ] Body leads with the best part, writes to one person (`"you"` > `"we"`), translates features to lived moments, and uses one specific outcome CTA per email (RAD/First-Person rules).
 - [ ] Cadence and segmentation defined.
 - [ ] Personalization uses real data only.
 - [ ] Publicly archived issues AEO-indexed with 18-token extractable insights.
@@ -64,5 +69,9 @@ An email sequence: subject line + preview per send, body copy, one CTA each, cad
 - Newsletter ideation (pillar × format grids) → smm content mode for the matrix.
 
 ## Sources
+
+- `copy.md` — single-email rails, journey-stage framing, proof-anchor consistency, backward induction, and anti-fake-scarcity rules (Threads `@chasehunterdimond` `DhkcPLzBF4g`, `Dhn0aO-BtOy`, `DhniQw8hE9c`, `@dailycopywriting` `DhklLLdFj2Y`, `DhQeumKGKvk`, plus public replies `@officialxmarttalk`, `@orajiabdulhakeem`, `@visual.zavod`).
+- X distilled sources: `@theprasad_` (`2135700524372754942`, 8-job sequence spine + 5-part cold outreach), `@warren__biz` (`2138016577811542322`, Halbert A-pile + slippery slope), `@masterjan` (`2134024883994833319`, copywriting bribes).
+- `resend` `email-best-practices` SKILL.md + `references/deliverability.md` (MIT) and `marketingskills` `emails` SKILL.md.
 
 Reference URLs provided for this mode are listed here. When a cited source conflicts with a default above, the source wins — record the override and why.

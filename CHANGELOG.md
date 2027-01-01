@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file.
 ### Changed
 
 - **Prompt-craft authoring vs validation clarified** (`skills/design/muse-design/{README.md,SKILL.md,templates/prompt-library.md}`): documented that humans supply the brief/decisions while `build`/`compile`/`edit` validate inputs and format prompts, and `reviewDesignPrompt` is a validator/gate for compiled or manually edited prompts (not a prompt rewriter or formatter); hand-written free-form prompts without generated structure fail with missing/unexpected heading codes, and the separate `review` command audits output rather than formatting prompts.
+- **Conversion copywriting playbooks across `muse-content` modes** (`skills/agency/muse-content/{SKILL.md,references/{copy,email,case-study,launch,blog,audit,video,ugc,vsl}.md}`, `skills/context/muse-secretary/references/mode-signals.json`, `tests/content-copy-upgrade.test.ts`): distilled Threads and X copywriting sources (promotions excluded) into 15-asset formula maps, PDP buyer-friction sequencing, proof placement/peer-match/journey consistency, VoC and lived-moment translation, market-sophistication and identity ladders, 10 testable behavioral laws, Harry Dry's 3 tests, hero and landing-page patterns, 7-block ad landing-page minimalism, hook diagnostics, and mode-specific structural rails across 9 content modes; fixed the `Agitation` typo; preserved `version: 2.1.0` and 14 modes.
 
 ## [11.0.3] - 2026-12-31
 

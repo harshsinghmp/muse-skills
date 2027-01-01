@@ -26,25 +26,74 @@ Before drafting copy, read the client's modular brand standards in `.agents/bran
 - `.agents/brand/personas.md` — Target ICP avatar, daily operational friction, status aspirations, and objection matrix.
 - `.agents/brand/social-hooks.md` — Problem-agitation, contrarian, and proof angles.
 
+### The 12-Question Copy Brief & 8-Bucket VoC Research Matrix
+Complete before drafting (never stare at a blank doc trying to invent problems). Writing is the last 10%; understanding and argument are the first 90%.
+
+**12-Question Copy Brief**: (1) Ideal customer · (2) Exact single action · (3) Core problem · (4) Desired outcome · (5) Awareness stage (1–5) · (6) Failed alternatives tried · (7) What makes us different (USP + mechanism) · (8) Main promise · (9) Verifiable proof · (10) Top objections · (11) Exact offer components · (12) Publication surface/platform.
+
+**8-Bucket VoC Matrix** (mine customer calls, sales objections, support chats, Reddit/comments, and **1–3★ reviews** — 3★ reviews tell you both why they bought AND what annoyed them):
+1. Pain points · 2. Desired outcomes · 3. Failed solutions · 4. Objections · 5. Buying triggers · 6. Alternatives · 7. Emotions · 8. **Exact verbatim language** (lift phrases like *"drowning in tabs"* over *"optimize workflow"*).
+
+**Market Sophistication Ladder** (awareness = what *one* buyer knows; sophistication = how many similar promises the *market* has heard):
+| Stage | Market State | Winning Angle |
+|:---|:---|:---|
+| **1. New** | Unheard promise | Direct plain promise |
+| **2. Crowded** | Everyone claims it | Bigger, sharper, more specific claim (or real deadline) |
+| **3. Saturated** | Claims stopped working | Named **Unique Mechanism** explaining *how* it works (never invent empty acronyms) |
+| **4. Exhausted** | Mechanisms fatigued | **Identity** (*"For people who refuse [status quo]"*) |
+
+*Write to one level of the **Identity 3-Level Ladder***: What it is (`"Weekly newsletter on copy"`) → What you get (`"Write sharper copy in 5 min/week"`) → Who you are (`"For marketers getting sharper every week"`).
+
+**7 Silent Buyer Questions** (calibrate emotion + logic to stakes: a `$20` impulse buy weights feeling; a `$20k` engagement weights evidence, numbers, and alternatives):
+1. Do I want this? · 2. Is this relevant to me? · 3. Will it actually work for me? · 4. Can I trust who sells it? · 5. Is it worth the price? · 6. Is there a better option? · 7. Is now the right time?
+
+**Backward Induction Drafting Order**: Write the **last line first** (1 action: book, buy, reply) → list the **beliefs they need** (proof + story + objections) → write the **body** → write the **hook LAST** (draft 5–20 angles testing *different motivations* — money, time, convenience, status — not synonyms).
+
 ---
 
-## 🧭 Automated Formula Selector & Decision Matrix
+## Automated Formula Selector & Decision Matrix
 
 Use this matrix to auto-suggest or invoke the optimal formula based on target asset, reader awareness, and conversion goal:
 
 | Target Asset / Workflow | Reader Awareness | Primary Formula | Secondary / Alternative | Why This Formula Fits |
 |:---|:---|:---|:---|:---|
-| **SaaS Landing Page Hero** | Problem/Solution-Aware | **AIDA** or **PAS** | **DOS** (Dream Obstacle Solution) / **Steve Blank VAD** | Grabs immediate attention, names the friction, and positions software as the bridge. |
+| **SaaS Landing Page Hero** | Problem/Solution-Aware | **PROBLEM-PROMISE-PROOF-BENEFITS-CTA** | **AIDA** / **PAS** / **DOS** | Grabs attention, states the outcome, puts proof inline beside claims, and drives one action. |
+| **E-Commerce / Product Page (PDP)** | Most Aware (hot click) | **WHAT IS IT → WILL IT FIT ME → WHEN DOES IT ARRIVE → WHAT IF I HATE IT** | — *(skip Problem section)* | Buyers clicking from ads already know their problem; remove friction and state returns in one plain sentence beside the price (days + who pays postage). |
+| **Product Description (Catalog / Card)** | Solution/Product-Aware | **FEATURE → BENEFIT → EMOTION → CTA** | **FAB** + Lived-Moment Translation | Connects the spec directly to felt outcome and next click in compact space. |
 | **B2B Solution / Pillar Page** | Solution/Product-Aware | **QUEST** | **ACCA** / **Danny Iny 6+1** | Respects executive logic: qualifies the reader, educates on methodology, builds conviction. |
-| **High-Ticket / Course Sales Letter** | Problem-to-Product | **Perry Belcher 21-Part** | **Bob Serling 36-Step** / **PASTOR** | Overcomes deep skepticism through exhaustive social proof, stacking bonuses, and guarantees. |
+| **High-Ticket / Course Sales Page** | Problem-to-Product | **PROBLEM-AGITATE-SOLUTION-PROOF-OFFER** | **Perry Belcher 21-Part** / **Bob Serling 36-Step** / **PASTOR** | Overcomes deep skepticism through proof, offer stacking, risk reversal, and guarantees. |
 | **Short-Form Direct Sales Page** | Solution/Product-Aware | **Star-Story-Solution** | **David Frey 12-Step** / **AIDPPC** | Fast narrative hook into emotional identification, rapid proof, and strong proposal. |
+| **Video Script (Short / Explainer)** | Unaware to Problem | **HOOK → PROBLEM → CURIOSITY → SOLUTION → CTA** | **3-CTA Video Blueprint** | Stops scroll fast, opens a curiosity gap, and resolves into one clear step. |
 | **Video Sales Letter (VSL)** | Problem/Solution-Aware | **Jim Edwards VSL Method** | **3-CTA Video Blueprint** | High-energy visual script pacing with pattern interrupts and sequential CTA escalation. |
 | **Lead Magnet / Opt-in Page** | Problem-Aware | **SLAP** | **AIDCA** / **4 Ps (Picture-Promise-Prove-Push)** | Fast transactional micro-commitment: stops scroll, promises immediate utility, calls to act. |
-| **Free-Trial Onboarding Drip** | Product/Most Aware | **Rob Walling 5-Day Drip** | **PASOP Email Flow** | Guides activation step-by-step, highlights underused features, prevents drop-off. |
-| **Nurture / Newsletter Sequence** | Problem-to-Solution | **String of Pearls** | **Wishpond 5-Part Sequence** | Delivers standalone insights per issue while compounding relationship equity. |
-| **Paid Search Ads (Google/Bing)**| Problem/Solution-Aware | **Search AIU** | **Wordstream 4-Part Structure** | Dense keyword relevancy, high commercial intent match, clear qualifier. |
-| **Paid Social Ads (Meta/LinkedIn)**| Unaware to Problem | **ERERS** | **Facebook 4-Step Ad** / **Loud-Relevant-Engaging** | Visually and emotionally disrupts the feed, creates empathy, drives qualified click. |
-| **Cold Email Outreach** | Problem-Aware | **Danny Iny 6+1 (Micro)** | **PASOP** | Context first, fast problem spotlight, low-friction reply ask (no heavy meeting push). |
+| **Free-Trial Onboarding / Welcome** | Product/Most Aware | **GREETING → EXPECTATION → VALUE → NEXT STEP** | **Rob Walling 5-Day Drip** | Sets expectations upfront, delivers first value immediately, and earns the activation click. |
+| **Abandoned Cart / Checkout Recovery** | Most Aware (hesitant) | **REMINDER → BENEFIT → URGENCY → CTA** | **Zero-Risk Reversal** | Restores the lived benefit, removes hesitation, and applies only real, verifiable urgency. |
+| **Nurture / Email Newsletter** | Problem-to-Solution | **HOOK → STORY → INSIGHT → ACTION** | **String of Pearls** / **Wishpond 5-Part** | Delivers standalone insights per issue while compounding relationship equity. |
+| **Cold Email Outreach** | Problem-Aware | **PERSONALIZATION → PAIN → VALUE → PROOF → CTA** | **Danny Iny 6+1 (Micro)** / **PASOP** | Context first, fast pain spotlight, peer-matched proof, and a low-friction reply ask. |
+| **Case Study** | Solution/Product-Aware | **PROBLEM → PROCESS → RESULT → PROOF → LESSON** | **STAR** (with baseline + confounders) | Shows starting point beside verified outcome so readers judge transferability honestly. |
+| **Brand Storytelling / About Page** | Unaware to Solution | **ORIGIN → CHALLENGE → TURNING POINT → MISSION → VISION** | **Star-Story-Solution** | Turns history into a memorable arc anchored on why the brand exists today. |
+| **Paid Search Ads (Google/Bing)** | Problem/Solution-Aware | **KEYWORD → PAIN POINT → SOLUTION → CTA** | **Search AIU** / **Wordstream 4-Part** | Exact query match, fast pain relief, and clear commercial next step. |
+| **Paid Social Ads (Meta/Facebook)** | Unaware to Problem | **HOOK → PROBLEM → SOLUTION → PROOF → CTA** | **ERERS** / **Facebook 4-Step Ad** | Disrupts the feed, names the pain, proves the mechanism, and drives a matching click. |
+| **Retargeting Ads** | Product/Most Aware | **REMINDER → OBJECTION → PROOF → INCENTIVE → CTA** | **ACC** (Awareness-Comprehension-Conversion) | Re-engages warm visitors by tackling their exact blocker with proof before offering an incentive. |
+| **Organic Social (Instagram Caption / LinkedIn)** | Unaware to Problem | **IG: HOOK → STORY → LESSON → CTA** / **LI: HOOK → INSIGHT → EXAMPLE → TAKEAWAY → CTA** | — *(route execution to `muse-smm`)* | Matches feed pacing: story-led emotion on IG, concrete insight and example on LinkedIn. |
+
+> **Non-Skippable Proof & Proof-of-Problem Rule**: Never screenshot a framework, skip the `PROOF` step, and jump straight to the `CTA`. For skeptical readers or crowded categories, insert **Proof of Problem** right after naming the pain (`PROBLEM → PROOF OF PROBLEM → SOLUTION`) so the buyer sees verifiable evidence that the cost is real before hearing your pitch.
+
+### Audience Lifestyle & Customer-Journey Framing Matrix
+
+One product requires different message levers depending on who reads and where they sit in the relationship. Stop trying to reach everyone; speak to the specific buyer who needs the offer most.
+
+| Segment / Dimension | Primary Message Lever | What to Emphasize |
+|:---|:---|:---|
+| **Busy parents** | Convenience / time savings / safety | Less daily juggle, fewer steps, predictable safety |
+| **Students / budget-conscious buyers** | Affordability / value | Total cost clarity, durability per dollar, no waste |
+| **Professionals / operators** | Time savings / leverage | Hours reclaimed, fewer interruptions, faster execution |
+| **Fitness / performance buyers** | Results | Measurable progress, concrete checkpoints, repeatable gains |
+| **New customers (acquisition)** | **Trust** | Peer-matched proof, clear mechanism, low-friction risk reversal |
+| **Existing customers (retention / expansion)** | **Value** | Outcomes realized, underused leverage, ROI proof |
+| **Loyal customers (advocacy / VIP)** | **Exclusivity** | Early access, priority support, member-only terms |
+
+*Best buyers rarely convert on day one.* Keep a stay-on-the-radar cadence so prospects meet one consistent value anchor when timing turns ready.
 
 ---
 
@@ -93,28 +142,34 @@ Use this matrix to auto-suggest or invoke the optimal formula based on target as
 - **Proof**: Technical validation, client telemetry, and security clearance.
 - **Proposal**: Clear packaging, terms, and onboarding kickoff.
 
-### 6. ACCA (Awareness → Comprehension → Conviction → Action)
+### 6. ACCA (Awareness → Comprehension → Conviction → Action) & Compact ACC
 *Diagnostic approach best suited for complex, innovative, or paradigm-shifting products.*
 - **Awareness**: Highlight a critical situation or trend the reader might be overlooking.
 - **Comprehension**: Educate them on why it happens and how it impacts their business model.
 - **Conviction**: Create an unshakeable belief that your methodology is the correct approach.
 - **Action**: Invite them to test, audit, or deploy the solution.
+- **Compact ACC (short ads & cards)**: **Awareness → Comprehension → Conversion** — omits separate Conviction when space forces a fast 3-line pitch with verified claim + immediate CTA (e.g. product ads, retargeting snippets).
 
 ### 7. PAPA / AAPPA (Attention/Problem → Agitation/Advantage → Proof → Persuasion → Action)
 *Hybrid framework combining PAS agitation with promotional persuasion.*
 - **Attention / Problem**: Call out the target audience and their central challenge.
-- **Advitation / Advantage**: Detail the advantages of breaking free from legacy methods.
+- **Agitation / Advantage**: Detail the cost of inertia and the advantages of breaking free from legacy methods.
 - **Proof**: Third-party validation, user quotes, and documented deltas.
 - **Persuasion**: Deep dive into features translated into high-impact advantages.
 - **Action**: Friction-free signup or booking.
 
 ### 8. QUEST (Qualify → Understand → Educate → Stimulate → Transition)
-*Elite consultation formula for enterprise SaaS and premium service offerings.*
-- **Qualify**: Explicitly state who this is for (and who it is NOT for) to filter for high intent.
-- **Understand**: Demonstrate deep empathy with their daily operational reality ("We've been in your shoes").
-- **Educate**: Teach them something new about their problem or introduce a new way to frame it.
-- **Stimulate**: Build excitement around the possibilities of the new model.
-- **Transition**: Pivot from educator to solution provider with an actionable invitation.
+*Elite consultation formula for enterprise SaaS, advisory, and premium service offerings. Replaces the failing `Pitch → Pitch → Pitch` habit.*
+- **Qualify**: Explicitly state who this is for (and who it is NOT for) — specific beats broad every time.
+  - Weak: *"Want more leads?"* → Strong: *"For founders struggling to generate consistent inbound leads."*
+- **Understand**: Demonstrate deep empathy with their daily operational reality before pitching.
+  - Weak: *"Our software helps businesses grow."* → Strong: *"You're spending hours following up with leads and still losing deals."*
+- **Educate**: Teach first so trust precedes the offer. Introduce a sharper lens on the problem.
+  - Weak: *"Buy our email marketing software."* → Strong: *"Why 80% of marketing emails never get opened."* *(replace with a verified stat or sourced observation in real copy)*
+- **Stimulate**: Help them picture the lived outcome, not a spec count.
+  - Weak: *"Our course includes 50 lessons."* → Strong: *"Imagine landing your first client within 30 days."* *(use realistic, verifiable outcomes only)*
+- **Transition**: Guide the reader to one easy, explicit next step — never make them guess.
+  - Weak: *"Let us know if you're interested."* → Strong: *"Book a free strategy call and leave with a custom growth plan."*
 
 ### 9. SLAP (Stop → Look → Act → Purchase)
 *Designed for fast, impulse, or low-cost transactional offers (e.g., templates, micro-tools, event tickets).*
@@ -259,6 +314,21 @@ Use this matrix to auto-suggest or invoke the optimal formula based on target as
 - **O**ffer: The complete package designed to solve the issue.
 - **R**esponse: The directive inviting them to step forward.
 
+### 9. Direct-Response 9-Component Anatomy (Rapid Assembly Map)
+*Minimum structural checklist for any conversion page, sales email, or offer sheet. Every component serves one job; skipping Proof or Risk Reversal leaks conversions.*
+
+| Component | Job | Drafting Rule |
+|:---|:---|:---|
+| **Headline** | Stop scroll and promise concrete value | Lead with the best outcome, not backstory |
+| **Subheadline** | Clarify mechanism, audience, or intrigue | Name who it is for and how it differs |
+| **Opening Story** | Build emotional recognition and context | Drop straight into the friction moment |
+| **Offer Presentation** | State exactly what is included and priced | Concrete scope, price, and value framing |
+| **Testimonials / Proof** | Overcome skepticism inline beside claims | Peer-matched customer proof beats distant logos |
+| **Bullet Points** | Deliver scannable payoffs | Write as fascinations, never raw spec lists |
+| **Risk Reversal** | Dissolve fear of a bad purchase | One plain sentence beside price (window, refund, who pays return postage for physical goods) |
+| **Urgency / Scarcity** | Prompt timely decision | **Authentic only** — real deadline or real cap; never recycle fake stock counts ("7 left" all year destroys trust) |
+| **Call to Action (CTA)** | Direct the exact next step | Specific outcome verb telling them what they get |
+
 ---
 
 ## Part 3: Video Sales Letters (VSLs)
@@ -353,6 +423,46 @@ Use this matrix to auto-suggest or invoke the optimal formula based on target as
 24. `Everything You Need to [Outcome]. Nothing You Don’t.`
 25. `Finally, a [Category] Built for People Who Hate [Common Annoyance]`
 
+### The 3 Cs of a Hook, 3 Ps Long-Form Intro & 15 Evergreen Templates
+*A hook sells the next few seconds; the price readers pay is their time. Every hook answers: Is this relevant? Why listen? What's in it for me?*
+
+- **3 Cs of a Hook**:
+  - **Callout**: Identity (*"every first-time founder"*), Pain (*"posting daily, stuck at 200 views"*), Desire, or **slightly embarrassing behavior** (*"check your phone within 5 min of waking"*).
+  - **Credibility** (works even without fame): Results · Experience · Effort (*"studied 50 ads this weekend"*) · Borrowed Authority · Demonstration.
+  - **Curiosity (Goldilocks Gap)**: Reveal problem + stakes + partial outcome, hide the mechanism (*too vague* gets skipped; *too obvious* kills the read).
+- **3 Ps Long-Form Intro** (guides, essays, newsletters, YouTube): **Proof** (reason to believe) → **Promise** (exact takeaway) → **Plan** (how you will get them there).
+- **15 Evergreen Hook Shapes** *(replace bracketed slots with real, defensible claims only)*:
+  - **Value (5)**: *Shortcut* (`How to [outcome] without [hated chore]`) · *Compressed education* (`[big learning] in [short time]`) · *Unfair advantage* (`[N] things giving edge over [group]`) · *Expensive alternative* (`Before spending [$] on [X], try this`) · *Specific starting point* (`If you're [state], do this`).
+  - **Shock (5)**: *Controversial prediction* (`By [year], [unexpected shift]`) · *Unpopular opinion* (`[popular advice] fails for [audience]`) · *Hidden cost* (`[common habit] costs you [real loss]`) · *Counterintuitive solution* (`Fastest way to [X] is stop [Y]`) · *Uncomfortable observation* (`Everyone wants [X]; few do [Y]`).
+  - **Story (5)**: *Open loop* (`[event]. Then [twist]`) · *Transformation* (`[time] ago [bad]. Today [good]`) · *Expensive mistake* (`[person] lost [X] from [tiny detail]`) · *Underdog* (`[disadvantaged] beat [incumbent] via [edge]`) · *Missing chapter* (`Everyone knows [outcome]; few know [backstory]`).
+- **Click-vs-Hold Diagnostic**: *Click + immediate bounce* = oversold hook · *Hold + low clicks* = packaging problem · *Full consume + shares* = winning angle.
+
+### Landing-Page Hero & Above-the-Fold Field Guide (11 Proven Patterns)
+*Match the pattern to visitor awareness; keep CTA contrast high, bold scannable phrases, and pair security/trust proof right beside the action (never add 2-second popups or fake countdown timers).*
+
+| # | Pattern | How to Write It | Real Mechanism |
+|:---|:---|:---|:---|
+| **1** | **What/How + End-Result Split H1** | Sentence 1 names what/how; sentence 2 names the end result *(e.g. "Build a programming course. Earn money while you sleep.")* | Pairs clarity with desire inside one scannable hero |
+| **2** | **Challenge Question Above Button** | Pose a direct question pointing straight at the CTA *("Don't think you can make your pages look this good?" → Explore)* | Forces a micro-answer that pulls the click |
+| **3** | **3-Step "How It Works"** | Show steps `1 → 2 → 3` with concrete input + output count per step | Kills "looks complicated" fear in 3 seconds |
+| **4** | **Hero PAS + Zero-Risk Microcopy** | Outcome headline → empathy/agitation subhead → button + plain reassurance beneath (*"first 2 free, no card"*) | Compresses full PAS above the fold |
+| **5** | **Data-Backed Friction Reduction in H1** | Put adoption time + zero-skill proof inside the H1 (*"in 10 minutes. Without writing code."*) | Replaces vague "easy" with checkable effort budget |
+| **6** | **Live Recency Demand Counter Above CTA** | Show *real, current* activity (*"419 companies signed up last week"*) directly above the button | Signals active momentum (verified live data only) |
+| **7** | **Buzzword-to-Data Purge** | Replace `supercharge / unleash / unlock / empowering` with plain verbs + real headcount/outcomes | Credibility jumps when hype disappears |
+| **8** | **Clever AND Clear Visual Pun** | Wordplay tied tightly to the product photo (*"Here to shake things up"* beside a protein shake) | Memorable only when meaning stays instant |
+| **9** | **Bold Hook + Plain Category Explanation** | Headline sells the big benefit; subhead plainly states what category it is and how it works | Stops visitors from wondering "what do you actually sell?" |
+| **10** | **Interactive Claim-Your-Step CTA** | Show the exact first step + ownership + time (*`domain/[yourname]` + "Start my page →" + "free, under 1 min"*) | Replaces vague "Get started" with tangible progress |
+| **11** | **Customer Quote as Hero Subheadline** | Lift one verbatim buyer pain/outcome quote directly under the H1 instead of burying all quotes below the fold | Instant VoC empathy + proof at first glance |
+
+### High-Intent Ad Landing Page Minimalism (7-Block Paid-Traffic Order)
+*The landing page must finish the sentence the ad started. Read line 1 of the ad and line 1 of the page side by side out loud — if they sound like two companies, rewrite the page.*
+
+1. **The promise** (exact same words/outcome as the ad) → **2. What happens next** (*"Pick a time. We call. You get a price."*) → **3. One button** (states what they get, never *"Submit"*) → **4. Proof** (named customer + number) → **5. Price / range / how calculated** → **6. The 3 worries** buyers ask before committing → **7. Same button repeated** (identical wording).
+- **Form & Navigation**: Ask only `name + phone + 1 question` (collect budget/size/title on the call). **Remove top navigation links** on paid-traffic landing pages — every link is an exit.
+- **7 Things to Delete Today**: rotating banner (hides promise on slide 2) · generic stock photos (show real team/product) · `"Learn more"` · 9-field forms · wall of 30 logos (1 story beats 30 logos) · 2-second popups · mission statements (move to About).
+- **1 Page Per Promise, Not Per Ad**: 5 ads about the same promise share 1 page; a new promise or new buyer gets a new page; a new city reuses the page with the city swapped. Test ~100 leads/variant counting *customers*, not clicks; fix **most expensive ad first**.
+- **Mobile-Data Phone Test & Fix-Order Triage**: Open on phone over mobile data — promise + CTA visible without scrolling? Fix in order: *bounce immediately → line 1* · *read, no click → offer or price* · *click, no finish → form*.
+
 ---
 
 ## Part 5: Bullet Lists & Fascinations
@@ -383,17 +493,100 @@ Bulleted copy must never be a dry grocery list of software specifications. Every
 
 ---
 
-## Part 6: Body Copy & Micro-Persuasion
+## Part 6: Body Copy, Lived Moments & Micro-Persuasion
 
-### FAB (Feature → Advantage → Benefit)
-Never leave a feature naked. Walk the triple-step ladder:
+### FAB (Feature → Advantage → Benefit) & Lived-Moment Translation
+*If you talk about features, people compare prices. If you talk about benefits, people see the value.*
+
+Never leave a feature naked. Walk the triple-step ladder, then push **one step further** into a concrete **lived moment or avoided friction** instead of an abstract label:
 - **Feature**: What it is (technical specification).
 - **Advantage**: What it does (operational capability).
-- **Benefit**: What it means for the human user (time saved, money earned, status elevated, stress removed).
-*(Example: Feature: 1-click Postgres rollbacks → Advantage: Instantly restore state to any minute in the last 30 days → Benefit: Sleep soundly during midnight migrations knowing a bad script won't destroy client data).*
+- **Benefit**: What it means for the human user (time saved, money earned, stress removed).
+- **Lived Moment**: The exact sensory scene, phrase they stop hearing, or problem that quietly disappears.
 
-### The "So What?" Rule
+| Generic Feature / Claim (Weak) | Lived-Moment Translation (Strong — illustrative patterns) | Emotional Lever Sold |
+|:---|:---|:---|
+| *"Cloud storage."* | *"Lose your laptop, not your files."* | Peace of mind over features |
+| *"24/7 customer support."* | *"Get help even at 2 AM when everything breaks."* | Reassurance over availability |
+| *"High-quality denim."* | *"Still your favorite pair after 100 washes."* | Longevity over quality claims |
+| *"Air purifier."* | *"Breathe easy, even when the city outside can't."* | Comfort over technology |
+| *"Waterproof shoes."* | *"Walk through rain without worrying about wet socks."* | Avoided friction over spec |
+| *"Fast internet connection."* | *"Stream, work, and game without hearing 'The Wi-Fi is down again.'"* | Everyday relief over Mbps |
+| *"Healthy meal delivery."* | *"Eat better without spending your evenings in the kitchen."* | Convenience over ingredients |
+| *"Strong coffee."* | *"One cup. Zero yawns."* | Compressed contrast |
+| *"30-day content planner."* | *"Wake up knowing exactly what to post today."* | Clarity over format |
+| *"Hotel has ocean views."* | *"Wake up to the sound of waves, not alarms."* | Sensory ritual over amenity |
+
+### The "So What?" Rule & Sugarman Slippery Slide
 After every single sentence written in body copy, ask: *"So what? Why should my busy reader care?"* If the answer isn't immediately obvious in the text, delete or rewrite it.
+- **Slippery Slide**: Line 1 has one job — sell line 2. Start short (≤8 words when possible). Use periods over comma-chained clauses, mix short punch sentences with longer explanatory ones, and plant honest open loops ("seeds of curiosity") that keep readers moving — never leave a loop unclosed.
+- **Rising-Value Ordering**: Lead with your second-best point first and strongest point second so momentum rises instead of decaying after item 1.
+- **AIDA Sentence-Labeling Edit**: Tag every sentence `A`, `I`, `D`, or `A`. Cut any sentence that earns no letter; fix `A → A` jumps (missing desire/proof) and all-`I` drafts (they learn and buy elsewhere).
+
+### The 10 Testable Behavioral Copy Laws (Pass/Fail Craft Rules)
+| # | Law | Core Move | Pass/Fail Test |
+|:---|:---|:---|:---|
+| **1** | **Curiosity Gap** | Say *what* happened, hide *how* (never hide the subject). Delete warm-up lines 1–2; start at line 3. | *Does line 1 make you ask "how?"* |
+| **2** | **Zeigarnik Effect** | Overlap 2 open loops (open question 2 before closing question 1); close every loop so readers never feel tricked. | *Cover the next line — do you want to see it?* |
+| **3** | **Cognitive Load** | 1 idea per line; swap abstract nouns (`"growth"`) for things you can picture (`"5 calls a week"`). | *Could a 10-year-old tell you what you sell?* |
+| **4** | **Contrast Effect** | Start at the real low point (date + number) → the 1 turn → finish higher than baseline. | *Remove the low point — does the win go flat?* |
+| **5** | **Pratfall Effect** | State one real flaw/limit early (slow, pricey, picky) and explain why it helps the buyer (*"6 weeks because we call every customer"*). | *Did you say the thing you wanted to hide?* |
+| **6** | **Precision Effect** | Use ugly exact numbers over rounded ones (`"47 clients. 3 quit."` / `"$4,870"` > `"$5k"`) plus timeframe. | *Could you prove it if they asked?* |
+| **7** | **Von Restorff (Swap Test)** | Paste a rival's name over yours; delete every line that still works. Say your numbers, method, and who you turn away. | *Would your rival have to lie to use it?* |
+| **8** | **Curse of Knowledge** | Write to **1** of the 5 awareness rows; move the reader down **1 row**, never stranger-to-sale in 1 piece. | *Do you know which single awareness row this targets?* |
+| **9** | **Anchoring (Price the Problem)** | Quantify the monthly/annual cost of doing nothing (or real alternative) on the line immediately before your price. | *Do they see the cost before the price?* |
+| **10** | **Backward Induction** | Draft last line (1 action) → required beliefs (proof) → hook last. | *Does every line pull closer to the last one?* |
+
+### High-Leverage Framing Moves (Subtext, Presupposition, Objections & Offers)
+- **Subtext & Presupposition**: Finish *"This makes the reader feel like someone who…"* (subtext). Frame defendable true claims with `"when / after / once you…"` instead of arguing cold (presupposition — never smuggle false claims).
+- **Future Pacing & Identifiable-Victim Focus**: Walk them through *"3 weeks from now…"* in present tense with concrete sights, sounds, and stopped worries. Write about **one person** (concrete case beats broad stats).
+- **Offer Value Equation & Remove the Trade-Off**: Raise `(Dream Outcome × Perceived Likelihood)` and shrink `(Time Delay × Effort & Sacrifice)`. Map what the buyer refuses to give up (time, team friction, schedule) and cut the sacrifice inside the offer itself — not by stuffing junk bonuses.
+- **Sell Out of the Alternatives** (attack the approach, never the person): (1) Put old methods in the past (what changed); (2) put rival methods in the future (*"great if you already had X"*); (3) let the math expose true time/margin cost.
+- **"It's Not Your Fault" + "Even If" + 8 Pre-Emptive Objections**: Before pitching the mechanism, exonerate past failures by naming the broken system. Immediately after a bold claim, attach a truthful **`"even if…"`** objection killer. Answer the 8 core doubts directly in copy/FAQ (too expensive · won't work for me · no time · tried this before · don't trust you · looks complicated · what if it fails · not ready yet) — diagnose *which* root cause hides behind *"too expensive"* (budget vs value vs trust vs urgency).
+- **Outcome Guarantee & Tiny First Step**: Replace *"Not happy? Full refund"* (makes them picture unhappiness) with **outcome + timeline** (*"[Result] within [time], or every dollar back"*, window longer than time-to-result). Pair with a low-friction first step (*"try on your next 10 walks"*).
+- **Harry Dry's 3 Line Tests** (run on every headline, hero, and bullet): **(1) Can I visualise it?** · **(2) Can I falsify it?** · **(3) Can nobody else say this?**
+
+### 6 Tactical Copy Craft Rules
+
+1. **Lead With the Best Part**: Do not build up chronologically. Open with the surprising outcome or strongest claim, create curiosity, and reveal backstory afterward.
+   - Weak: *"Three years ago, I started an agency."* → Strong: *"We signed our first 10 clients without ad spend. Here is what worked."* *(use only verified numbers)*
+2. **Use Your Customer's Language (VoC Mining)**: Mine customer reviews, support tickets, comments, and online discussions for repeated complaints and exact phrasing. Swap internal jargon for buyer vernacular.
+   - Weak: *"Improve lead management."* → Strong: *"Stop wasting hours chasing leads."*
+3. **Make CTAs Specific to What They Get**: Replace generic commands with concrete outcomes.
+   - `"Buy now"` → `"Get yours today"` · `"Learn more"` → `"See how it works"` · `"Download"` → `"Get your free guide"` · `"Sign up"` → `"Start your free trial"`
+4. **Write to One Person ("You" Over "We")**: Address one reader and one specific problem; cut broad claims about "businesses".
+   - Weak: *"We help businesses save time."* → Strong: *"Spend less time chasing leads and more time closing deals."*
+5. **Tune 4 Binary Voice Sliders**: Pick a deliberate side on each slider and hold it across every asset so copy stays recognizable:
+   - Direct vs. Conversational
+   - Witty vs. Serious
+   - Bold vs. Reassuring
+   - Simple vs. Technical
+6. **Upgrade Weak Verbs (Hype-Free Boundary)**: Replace vague filler verbs with crisp active ones grounded in truth:
+   - `Make` → `Create` · `Find` → `Uncover` · `Show` → `Reveal` · `Improve` → `Strengthen` · `Remove` → `Eliminate`
+   - *Guardrail*: never upgrade into banned brochure hype (`supercharge`, `elevate`, `empower`, `revolutionize`).
+
+### De-Homogenization, Positioning & MAYA Guardrails
+- **Frameworks Are Invisible Rails, Not Templates**: When every brand copies the same formula phrasing verbatim, copy sounds identical (especially in AI-era feeds). Keep the *psychological order*, then differentiate through VoC phrasing, proprietary examples, voice sliders, and non-obvious proof.
+- **Positioning Before Tactics**: Do not run copywriting formulas on a vague offer or unchosen audience. Lock positioning (`Who`, `Why us`, `Unlike what`) before drafting headlines or ads.
+- **MAYA Principle (Most Advanced, Yet Acceptable)**: Push angles far enough to feel fresh and differentiated (Novelty Bias), while staying anchored in familiar buyer language and credible expectations so readers do not bounce in confusion.
+
+### 12 Behavioral Persuasion Levers (Reference & Ethics Guardrail)
+Use the lever that matches the buyer's real blocker; never invent fake conditions to trigger a bias.
+
+| Group | Concept | Mechanism & Copy Pattern (illustrative) | Verification / Ethics Guardrail |
+|:---|:---|:---|:---|
+| **Urgency** | **FOMO** | Fear of missing a real opportunity (*"Enrollment closes Friday; 20 cohort seats."*) | Real deadline and real capacity only |
+| **Urgency** | **Scarcity** | Limited availability raises perceived value (*"7 units left in this batch."*) | **Never fake scarcity** — recurring `"7 left"` counts wreck trust permanently |
+| **Social Influence** | **Social Proof** | Buyers check others' outcomes (*"Used by 12,000+ teams across 30 countries."*) | Exact, verifiable counts; prefer peer-matched stories |
+| **Social Influence** | **Bandwagon Effect** | Momentum lowers perceived risk (*"Join 5,000+ operators using this workflow."*) | Source the count; never inflate or round dishonestly |
+| **Emotion** | **Loss Aversion** | Losing hurts more than gaining delights (*"Every abandoned cart is revenue left behind."*) | Tie to real operational or financial bleed |
+| **Emotion** | **Emotional Appeal** | Buyers connect to felt outcomes (*"Wake up refreshed after 8 hours of sleep."*) | Ground in lived moment, not melodrama |
+| **Attention** | **Novelty Bias** | Unexpected framing stops the scroll (*"Your 5-year-old playbook may be leaking buyers."*) | Follow curiosity with real substance (no bait) |
+| **Attention** | **Storytelling** | Contrast arcs stick in memory (*"From 3 customers to 3,000 in two years."*) | Real starting point + real timeframe + confounders |
+| **Positioning** | **Us vs. Them** | Sharp contrast vs legacy alternatives (*"Others sell impressions; we ship qualified leads."*) | Fair contrast — attack methods, never fabricate rivals' flaws |
+| **Positioning** | **Trust & Authority** | Earned evidence creates belief (*"Helped 35 businesses generate 2M+ organic views."*) | Verifiable receipts and attributable outcomes only |
+| **Differentiation** | **Brand Differentiation** | Memorable reason to pick you (*"Build your own blend instead of a fixed menu."*) | Must be true in the actual product experience |
+| **Differentiation** | **USP** | Specific, defensible difference (*"Product photos delivered within 48 hours."*) | Operational promise you can actually keep |
 
 ---
 
@@ -420,11 +613,20 @@ After every single sentence written in body copy, ask: *"So what? Why should my 
    - **Line**: The button itself.
    - **Sinker**: Microcopy immediately below the button that diffuses fear (e.g., *"Takes 2 minutes. Cancel anytime with 1 click. Zero spam policy."*).
 
+5. **Natural Next-Step Transition & Cross-Journey Message Match**:
+   - *Make the next step feel as natural as the hook.* If an ad or email promises a specific outcome (e.g. a free consultation or audit), repeat that **exact outcome** in the landing-page hero and make the booking/action step unmistakable.
+   - **Downstream Metric Rule**: Judge conversion copy by downstream business outcomes (booked calls, qualified trials, revenue) — never clicks or likes alone. Test one concept/variable at a time.
+
 ---
 
-### Testimonial Architecture & Social Proof
+### Testimonial Architecture & Proof Placement Rules
 
-Raw quotes like *"Great software, highly recommend!"* are useless. High-converting testimonials showcase specific transformations and dissolve hesitations.
+Raw quotes like *"Great software, highly recommend!"* are useless. High-converting proof dissolves specific hesitations at the exact point a reader doubts a claim.
+
+- **Inline Proof Placement**: Place proof **directly next to the claim it supports** on landing and sales pages — never quarantine all evidence inside a single testimonial strip at the bottom.
+- **Peer-Matched Proof (Relatability > Logo Size)**: Proof convinces hardest when it comes from a customer in a similar situation, stage, and size. A modest, verified result from a peer business routinely outperforms a huge number from an enterprise household name.
+- **One Consistent Proof Anchor Across the Journey**: When running ad + email + landing page together, reuse the **same core proof fact** (verified review, figure, or case example) across every touchpoint so prospects meet one coherent, reinforced fact instead of conflicting numbers.
+- **Product-Page Return Friction Rule**: On checkout/PDP pages, put risk reversal in **one plain sentence right next to the price** stating exact return window days and who pays return postage.
 
 1. **Before → During → After (The Transformation Arc)**:
    - **Before**: What specific frustration, hesitation, or bottleneck existed?
@@ -608,14 +810,32 @@ Shape CTAs as **[Verb] + [Get] + [Qualifier]** (e.g. *"Start — get the audit �
 
 ## Final Quality Checklist
 
-- [ ] Formula chosen matches target asset, reader awareness level, and conversion goal.
-- [ ] One primary conversion action drives the entire page or asset.
-- [ ] 3+ headline variants provided for split testing (benefit-led, outcome-led, curiosity-led).
-- [ ] Feature-to-benefit translations complete (FAB applied, no naked features).
+- [ ] 12-question Copy Brief & 8-bucket VoC matrix completed (incl. 1–3★ reviews); market sophistication stage and positioning locked before drafting.
+- [ ] Drafted via **Backward Induction** (last line 1 action → beliefs → hook last); 3+ headline variants (20 for hero/flagship ads) testing *different motivations*, not synonyms.
+- [ ] **10 Behavioral Copy Laws** checked (Curiosity Gap, Zeigarnik loops closed, 1-idea/line Cognitive Load, Contrast low-point, Pratfall flaw, ugly exact Precision, Von Restorff Swap Test, 1-row Awareness move, Price-the-Problem Anchoring, Backward Induction).
+- [ ] **Harry Dry's 3 Tests** passed on key lines (`visualise?` / `falsify?` / `nobody else?`); **AIDA Sentence-Labeling** removed dead lines and filled missing `D`.
+- [ ] E-commerce / checkout PDPs use the 4-question buyer-friction sequence (`What is it / Will it fit / When does it arrive / What if I hate it`) without a bloated Problem section, with one plain returns sentence beside price.
+- [ ] Proof is NOT skipped — **Proof-of-Problem** included for skeptical readers; 3+ proof types stacked where stakes are high; proof sits **inline beside the claim** it backs up (not only in a bottom testimonial row).
+- [ ] Proof is **peer-matched** (stage/size relevant) and reuses **one consistent proof anchor** across ad → email → landing page.
+- [ ] Cross-journey message match holds (landing page repeats exact ad/email outcome promise); success judged by downstream conversion (booked calls/revenue), not clicks alone.
+- [ ] One primary conversion action drives the entire page or asset; outcome+timeline guarantee and tiny first step remove postponement.
+- [ ] Opening leads with the best part, not slow backstory; Slippery Slide + rising-value order hold.
+- [ ] Feature-to-benefit and **lived-moment translations** complete (FAB applied, concrete avoided friction/scene, no naked features); subtext, presupposition, and future pacing stay truthful.
+- [ ] VoC buyer phrasing used; copy speaks to one person (`"you"` > `"we"`, identifiable single subject); 4 binary voice sliders held; weak verbs upgraded without hype.
 - [ ] Bullets written as fascinations (BGNGo / 7 Deadly Fascinations).
-- [ ] Top 4 objections explicitly addressed (Price, Effort, Trust, Fit).
-- [ ] CTAs follow First-Person / RAD rules with friction-reducing microcopy.
-- [ ] Message-fit trio passed ("Now you can" completes, discomfort→vision→path ordered, perception gap closed); CTAs follow [Verb]+[Get]+[Qualifier].
+- [ ] Audience lifestyle & lifecycle-stage framing matches the reader (new = trust, existing = value, loyal = exclusivity).
+- [ ] Top 4 + 8 pre-emptive objections explicitly addressed (incl. `"even if"` and *"not your fault"*); offer removes trade-offs and sells out of alternatives fairly.
+- [ ] All urgency/scarcity is authentic and verifiable (zero recycled fake stock/seat counts).
+- [ ] Copy passes de-homogenization (invisible rails, zero template-sameness boilerplate) and MAYA balance.
+- [ ] CTAs follow First-Person / RAD / specific-outcome rules (`[Verb]+[Get]+[Qualifier]`) with friction-reducing microcopy.
+- [ ] Message-fit trio passed ("Now you can" completes, discomfort→vision→path ordered, perception gap closed).
 - [ ] Testimonials follow Before-During-After or TEASE transformation arcs.
 - [ ] Hype adjectives eradicated (seamless, robust, cutting-edge, elevate, empower).
 - [ ] "So What? Prove It." and Aaron 8 Pre-Flight Auditor Gates passed.
+
+## Sources
+
+- Threads post `https://www.threads.com/@chasehunterdimond/post/DhkcPLzBF4g` (shared via `https://www.threads.com/share/FUlc3CKYI` → `@dailycopywriting/post/DhkcQ1TmAdH`) and public replies (`@dotstore.lab`, `@iamsanaafreen`, `@thatbobbyg`, `@thescalingstrategist`, `@officialxmarttalk`, `@ai.plan1314`, `@orajiabdulhakeem`, `@innamdustgir`, `@daniljuk_dasha`).
+- Threads profile `https://www.threads.com/@dailycopywriting` publicly rendered posts, reposts (including `@chasehunterdimond` `Dhn0aO-BtOy` and `DhkkMciHtNw` + replies `@hilmanito`, `@visual.zavod`, `@odiegotorresoficial`, `@akeshsoni`), replies (`@hannahdigitalhub_`, `@joeokorocreator`), and copywriting carousels/infographics (`DhQeumKGKvk`, `DdRfvnQCWP5`, `DdBmxshm6h9`, `DaHbcy1CTyG`, `DaDMr6Smx_M`, `DZiLVbViUvl`). *(Public capture boundary: Threads gates older posts behind login; no bypass used.)*
+- X distilled sources (promotions filtered out; logged-out reply boundary noted): `@_sgarbini` (`2138002213863821471`, 10 testable behavioral copy laws), `@theprasad_` (`2135700524372754942`, X Article + 16 diagrams: 12-question brief, 8-bucket VoC, market sophistication, 7 silent questions, 8 objections, MVV), `@riyagrowth` (`2137068711387287622`, 20 copywriting terms), `@HamptonAc_` (`2136852194049585259`, 9 ad rules & behavioral studies), `@ryangrowthh` (`2135196373922267221`, GOATs digest incl. Harry Dry's 3 tests, Ogilvy, Halbert, Sugarman, Caples, Schwartz, Hormozi), `@masterjan` (`2134024883994833319`, 20 persuasion tactics incl. trade-offs, alternatives, `"even if"`), `@warren__biz` (`2138016577811542322`, X Article: slippery slope, 3-level identity ladder, 3★ reviews, identifiable-victim rule, AIDA sentence labeling), `@laki_0x` (`2132063818151067837`, rising-value ordering, reliving vs reporting), `@ThisathKR` (`2136830969021608295`, X Article: 3 Cs, 3 Ps intro, 15 evergreen hook shapes, click-vs-hold diagnostic), `@jmoserr` (`1395025640022237186`, 11 annotated landing-page patterns & screenshots), `@codyschneider` (`2137941754049417239`, 7-block ad landing page minimalism, 7 deletions, 1-page-per-promise, fix-order triage), and `@oliverkenyon` (`1924737891084726312`, landing-page checklist — dark-pattern popup/timer items excluded).
+- Existing reference baselines: `aaron-he-zhu/aaron-marketing-skills`, `marketingskills` `copywriting` SKILL.md.
