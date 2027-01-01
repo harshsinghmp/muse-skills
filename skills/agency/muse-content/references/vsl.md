@@ -19,11 +19,11 @@ Every Video Sales Letter script authored under this skill must satisfy four core
 Every high-performing long-form VSL (5–12 minutes) follows this proven conversion sequence:
 
 1. **Beat 1: The High-Stakes Pattern Interrupt (0:00–0:30)**: Disrupts current thinking, qualifies the exact target audience, and states the undeniable transformation.
-2. **Beat 2: The Hidden Villain / Why Common Advice Fails (0:30–2:00)**: Agitates the real root cause of the viewer's pain. Identifies the "false enemy" vs the "real systemic flaw" in existing solutions.
+2. **Beat 2: The Hidden Villain / Why Common Advice Fails (0:30–2:00)**: Agitates the real root cause of the viewer's pain and includes **Proof of Problem** (concrete evidence that the cost is real before pitching). Identifies the "false enemy" vs the "real systemic flaw" in existing solutions.
 3. **Beat 3: The Paradigm Shift (2:00–3:30)**: Introduces the new operating principle that turns conventional wisdom on its head without pitching the product yet.
 4. **Beat 4: The Unique Mechanism Reveal (3:30–6:00)**: Names and explains the proprietary mechanism (e.g. *The Autonomous Terrain Engine*, *The Tri-Vector Seam Architecture*) that makes the desired outcome predictable.
-5. **Beat 5: Empirical Proof & Transformation Stacking (6:00–8:30)**: Hard proof receipts — screenshots, telemetry logs, revenue graphs, before-and-after benchmarks, and client quotes.
-6. **Beat 6: The No-Brainer Offer, Risk Reversal & Dual CTA (8:30–12:00)**: Presents the complete stack, quantifies total economic value vs investment, introduces a risk-free reversal guarantee, and issues explicit primary and secondary calls to action.
+5. **Beat 5: Empirical Proof & Transformation Stacking (6:00–8:30)**: Hard proof receipts (3+ distinct proofs where stakes are high) placed right after the claim they defend (never skipped) — screenshots, telemetry logs, revenue graphs, starting-point baseline beside the result, **ugly exact numbers**, timeframe, confounders, **one real small flaw** (Pratfall Effect), and **peer-matched customer stories** that mirror the viewer's size and stage.
+6. **Beat 6: The No-Brainer Offer, Risk Reversal & Dual CTA (8:30–12:00)**: Price anchored next to the quantified cost of doing nothing, paired with a **real checkable reason** for the price (never empty *"worth every penny"*), an **outcome + timeline guarantee** (window longer than time-to-result), authentic urgency/scarcity only (never recycled fake caps), and a **tiny exact first step** matching the landing page promise.
 
 ### VSL-003: Two-Column Audio/Visual Storyboard Standard
 All script deliverables must be formatted in a strict Two-Column A/V Production Storyboard:

@@ -17,11 +17,11 @@ A publish-ready blog post: intent-matching H1, a scannable outline (H2/H3), a st
 1. Select a proven copywriting formula from `copy.md` (e.g., **QUEST** for comprehensive guides, **Hyatt 6-Part** for thought leadership, **AIDA** or **Star-Story-Solution** for case/story articles, **ACCA** for paradigm shifts). Never write unanchored freestyle blog copy.
 2. Confirm intent (informational, commercial, navigational) — match the format and H1 to it.
 3. Outline H2/H3 around the exact high-intent queries searchers and AI prompt engines ask.
-4. Enforce Answer-First AEO formatting: the first 1-2 sentences immediately under each H2/H3 must directly answer the heading query in 40–60 words, followed by in-depth explanation and data.
+4. Enforce Answer-First AEO formatting and **Lead With the Best Part**: open the article and every H2/H3 with the direct answer or strongest concrete finding in 40–60 words (backstory and setup follow), then add in-depth explanation and data.
 5. Apply the 18-Token Standalone Quotability Rule (CITE Gate): every core claim, definition, or takeaway must be a complete, self-contained sentence without dangling pronouns (`this`, `these`, `they`) so AI search bots (ChatGPT Search, Perplexity, Gemini AI Overviews) can quote it verbatim.
-6. Write the body with concrete detail, primary benchmark data, and expert quotes — zero fluff or empty filler adjectives.
+6. Write the body with concrete detail, primary benchmark data, inline proof directly next to claims, and **customer/reader vernacular (VoC language)** pulled from reviews, forums, and search queries — not internal jargon. Keep the 4 binary voice sliders from `copy.md` steady so the post escapes template sameness.
 7. Include an FAQ or Key Takeaways block with structured Article/FAQPage schema (essential for both Google rich snippets and AI Answer Engine citation).
-8. Add internal links to related cluster pages and one clear CTA adhering to the First-Person / RAD rules in `copy.md`.
+8. Add internal links to related cluster pages and one specific outcome CTA adhering to the First-Person / RAD rules in `copy.md` (state what the reader gets by clicking).
 9. Write the meta title and description; provide social OG image/diagram direction.
 10. Treat the brief as contract: confirm keyword, intent, reader, one action, and source facts in writing before drafting — no draft without sign-off.
 11. Repurpose standalone test: every derivative gets its own hook and payoff for its format; list what was cut, not just what was kept. Plan distribution Create-Once-Distribute-Twice: each post ships with its two native cuts named up front, and every phase draws on owned, rented, AND borrowed channels (ORB spine; source: marketingskills `content-strategy` SKILL.md). Run the atomic-claim flow for derivatives (source: ECC `content-engine`): extract 3–7 atomic claims/scenes from the anchor asset, rank by sharpness/novelty/proof, assign one strong idea per output, adapt structure per platform, strip platform-shaped filler, then quality-gate.
@@ -50,5 +50,7 @@ A publish-ready blog post: intent-matching H1, a scannable outline (H2/H3), a st
 - [ ] Modals disciplined (can/should/must); sentences complete and subject-first.
 
 ## Sources
+
+- `copy.md` — lead-with-the-best-part framing, VoC buyer phrasing, inline proof placement, de-homogenization/4 voice sliders, and specific outcome CTAs (Threads `@dailycopywriting` `DhQeumKGKvk`, `@chasehunterdimond` `DhkcPLzBF4g` + replies `@ai.plan1314`, `@thescalingstrategist`).
 
 Reference URLs provided for this mode are listed here. When a cited source conflicts with a default above, the source wins — record the override and why.
