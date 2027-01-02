@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-26",
-  "total": 415,
+  "generatedAt": "2027-01-02",
+  "total": 416,
   "curated": 204,
   "nameOnly": [
     "muse-accounts:cashflow",
@@ -176,6 +176,7 @@
     "muse-security:zero-trust",
     "muse-seo:aeo",
     "muse-seo:audit",
+    "muse-seo:gbp",
     "muse-seo:gsc",
     "muse-seo:local",
     "muse-seo:migration",
