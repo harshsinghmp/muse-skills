@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "seriesLabel": "MONOGRAPH NO. 01 · TOPIC BRIEF",
+    "runningTitle": "HOW THE SYSTEM WORKS",
+    "handle": "@YOURHANDLE",
+    "totalPages": 8
+  },
+  "cover": {
+    "title": "Replace With Outcome-Driven Headline.",
+    "subtitle": "Explain the Mechanism Behind the Result",
+    "lead": "Two-line summary of the published architecture, primary evidence, and repeatable format covered across these eight pages.",
+    "leftParagraphs": [
+      "Open with the conventional misconception and contrast it cleanly against the verified primary source.",
+      "Explain the structural shift in plain prose so any reader can grasp why small accounts or new entrants can compete."
+    ],
+    "corePrinciple": "One crisp 18-token standalone principle summarizing the entire deck.",
+    "guideSummary": "What the remaining pages cover: pipeline stages, scoring weights, positive/negative drivers, receipts, and a one-page cheat sheet.",
+    "receiptsEyebrow": "THE RECEIPTS · VERIFIED BENCHMARKS",
+    "receiptsTitle": "What Actually Worked",
+    "receiptsBars": [
+      { "label": "Primary Flagship Asset", "value": "7.05M", "pct": 100 },
+      { "label": "Follow-Up Asset #2", "value": "1.12M", "pct": 20 },
+      { "label": "Follow-Up Asset #3", "value": "995k", "pct": 16 }
+    ],
+    "receiptsNote": "Summarize the measured metric and the repeatable format behind these results.",
+    "takeaway": "One short memorable closing instruction."
+  },
+  "architecture": {
+    "eyebrow": "01 · THE PIPELINE",
+    "title": "Every Feed Runs in Three Stages",
+    "lead": "Describe the end-to-end flow from candidate pool to final ranking.",
+    "stages": [
+      {
+        "name": "1. CANDIDATE SOURCING",
+        "lines": [
+          "In-network candidates from followed sources",
+          "Out-of-network retrieval from embedding + cluster signals"
+        ]
+      },
+      {
+        "name": "2. RANKING MODEL",
+        "lines": ["Predicts probability of positive and negative actions per viewer", "Weighted sum -> single score"]
+      },
+      {
+        "name": "3. FILTERS & HEURISTICS",
+        "lines": ["Drop aged-out, seen, muted, and blocked items", "Apply diversity decay and final visibility rules"]
+      }
+    ],
+    "leftEyebrow": "02 · CANDIDATE POOL",
+    "leftTitle": "Two Pools, Ranked Together",
+    "leftParagraphs": ["Explain how in-network and out-of-network candidates enter the same scoring funnel."],
+    "rightEyebrow": "03 · FILTERS & HEURISTICS",
+    "rightTitle": "What Gets Dropped Early",
+    "rightDrops": [
+      { "title": "Age-out window", "desc": "Posts older than the freshness threshold are filtered pre-scoring" },
+      { "title": "Blocks & mutes", "desc": "Muted authors and keywords excluded" }
+    ]
+  },
+  "scoring": {
+    "eyebrow": "04 · RANKING",
+    "title": "The Model Predicts Actions, Not Popularity",
+    "lead": "Scoring reads each viewer's history and estimates action probabilities.",
+    "formulaEyebrow": "HOW A SCORE IS BUILT",
+    "formula": "Final Score = sum of ( weight of action x P(action) )",
+    "formulaNote": "Positive actions add to the score. Negative actions subtract from it.",
+    "positiveBars": [
+      { "label": "High-intent share", "value": "20", "pct": 100 },
+      { "label": "Quote / amplify", "value": "7", "pct": 35 },
+      { "label": "Like", "value": "0.708", "pct": 4 }
+    ],
+    "negativeBars": [
+      { "label": "Report", "value": "-234", "pct": 100 },
+      { "label": "Not interested", "value": "-61.8", "pct": 27 }
+    ],
+    "caveatEyebrow": "READ THE WEIGHTS CAREFULLY",
+    "caveat": "Weights multiply predicted probabilities, not raw engagement counts."
+  },
+  "deepDive": {
+    "leftEyebrow": "05 · WHAT HELPS",
+    "leftTitle": "Signals That Travel",
+    "leftSignals": [
+      { "title": "Shares & Quotes", "desc": "Copy-link and DM shares carry far higher weight than passive likes." },
+      { "title": "Dwell & Completion", "desc": "Full reads and watch-through seconds lift retrieval and scoring." }
+    ],
+    "rightEyebrow": "06 · WHAT HURTS",
+    "rightTitle": "Signals That Suppress",
+    "rightSignals": [
+      { "title": "Reports & Not Interested", "desc": "Heavy negative weights punish spam and toxic bait." },
+      { "title": "Scroll-past", "desc": "Zero dwell registers as a negative attention signal." }
+    ],
+    "tableTitle": "FIG. 02 · HISTORICAL COMPARISON",
+    "tableRows": [
+      ["Top positive signal", "High weight", "Baseline signal", "Low weight"],
+      ["Negative feedback", "Negative", "Report", "Severe negative"]
+    ],
+    "tableNote": "Verify exact weights against the target repository release."
+  },
+  "translation": {
+    "eyebrow": "07 · FROM SPEC TO PRACTICE",
+    "title": "What This Means for a Small Account",
+    "lead": "Pair verified system mechanics with concrete daily execution.",
+    "leftTitle": "Three Things the Code Shows",
+    "leftSteps": [
+      { "title": "Strangers are reachable", "desc": "Out-of-network candidates enter the same ranking model." },
+      { "title": "Short shelf life", "desc": "Old posts age out on a strict freshness boundary." }
+    ],
+    "rightTitle": "Three Things That Worked",
+    "rightSteps": [
+      { "title": "High-retention format", "desc": "Build a structure viewers read or watch to the end." },
+      { "title": "Series compounding", "desc": "Keep one proven template and vary the subject." }
+    ],
+    "quote": "\"Both are ranked together by the same model.\"",
+    "quoteSource": "PRIMARY REPOSITORY DOCUMENTATION",
+    "disclaimer": "Algorithm mechanics explain how posts reach strangers; they do not guarantee any single post will go viral."
+  },
+  "receipts": {
+    "eyebrow": "08 · THE RECEIPTS",
+    "title": "The Posts Behind the Growth",
+    "lead": "Ranked sample of verified posts and measured metrics.",
+    "rows": [
+      { "title": "Post #1 — Flagship Study", "value": "7.05M", "pct": 100 },
+      { "title": "Post #2 — Follow-Up Comparison", "value": "1.12M", "pct": 20 }
+    ],
+    "kpis": [
+      { "num": "7.05M", "label": "impressions on top post" },
+      { "num": "2.17M", "label": "video views on top post" },
+      { "num": "5.5k", "label": "likes on top post" }
+    ],
+    "leftTitle": "The Pattern",
+    "leftBody": "Turn a static list into a progression viewers watch or read to the finish.",
+    "rightTitle": "The Habit",
+    "rightBody": "Hold the visual format constant and rotate fresh subjects daily."
+  },
+  "reference": {
+    "eyebrow": "09 · ONE-PAGE FIELD REFERENCE",
+    "title": "How the System Works, on One Page",
+    "lead": "Saveable quick-reference summary of stages, published specs, and practical actions.",
+    "rows": [
+      ["01", "Candidate sourcing", "In-network + out-of-network retrieval", "Followers aren't the only audience"],
+      ["02", "Unified ranking", "Both pools scored by one model", "Small accounts reach strangers"],
+      ["03", "Action prediction", "Score = sum(weight x P(action))", "Optimize for actions, not vanity"]
+    ]
+  },
+  "closing": {
+    "eyebrow": "10 · KEEP GOING",
+    "title": "Follow @YOURHANDLE",
+    "subtitle": "for more.",
+    "tagline": "clear positioning line summarizing what followers get",
+    "bullets": [
+      { "title": "Repeatable Deep Dives", "desc": "Data-backed breakdowns built from primary sources." },
+      { "title": "Transparent Receipts", "desc": "Real numbers, real baselines, and honest caveats." }
+    ],
+    "sources": [{ "title": "[1] Primary Source Title", "url": "github.com/org/repo · path/to/file" }],
+    "footnote": "Published parameters are code defaults and subject to change."
+  }
+}

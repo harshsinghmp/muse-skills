@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1600, initial-scale=1" />
+    <title>Editorial Monograph — X 4:5 Carousel Starter</title>
+    <style>
+      :root {
+        --bg: #fdfdfb;
+        --grid: rgba(17, 17, 17, 0.045);
+        --ink: #141413;
+        --muted: #52524e;
+        --subtle: #787872;
+        --rule: #d6d5cf;
+        --surface: #f4f3ee;
+        --accent: #b82924;
+        --serif: "Georgia", "Iowan Old Style", "Times New Roman", serif;
+        --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 32px;
+        background: #e9e8e2;
+        color: var(--ink);
+        font-family: var(--serif);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+      }
+
+      .page {
+        width: 1600px;
+        height: 2000px;
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(to right, var(--grid) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+        background-size: 40px 40px;
+        padding: 64px 80px 56px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+      }
+
+      .page-body {
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+        flex: 1;
+      }
+
+      .running-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 18px;
+        border-bottom: 3px solid var(--ink);
+        font-family: var(--mono);
+        font-size: 20px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .running-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 18px;
+        border-top: 1px solid var(--rule);
+        font-family: var(--mono);
+        font-size: 18px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--subtle);
+      }
+
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: 20px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--subtle);
+        margin: 0 0 12px;
+      }
+
+      h1.hero-title {
+        font-family: var(--serif);
+        font-size: 94px;
+        line-height: 1.03;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin: 0 0 18px;
+      }
+
+      .hero-subtitle {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 46px;
+        line-height: 1.18;
+        margin: 0 0 24px;
+        color: var(--ink);
+      }
+
+      h2.slide-title {
+        font-family: var(--serif);
+        font-size: 62px;
+        line-height: 1.08;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        margin: 0 0 14px;
+      }
+
+      h3.col-title {
+        font-family: var(--serif);
+        font-size: 42px;
+        line-height: 1.12;
+        font-weight: 700;
+        margin: 0 0 20px;
+      }
+
+      .deck-lead {
+        font-size: 31px;
+        line-height: 1.42;
+        color: var(--muted);
+        margin: 0;
+      }
+
+      .divider {
+        border: 0;
+        border-top: 1px solid var(--rule);
+        margin: 0;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        position: relative;
+      }
+
+      .two-col.ruled::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: var(--rule);
+      }
+
+      p.prose {
+        font-size: 29px;
+        line-height: 1.46;
+        margin: 0 0 22px;
+        color: var(--ink);
+      }
+
+      .callout {
+        background: var(--surface);
+        border-left: 6px solid var(--ink);
+        padding: 26px 30px;
+        margin-top: 12px;
+      }
+
+      .callout p {
+        font-style: italic;
+        font-size: 28px;
+        line-height: 1.42;
+        margin: 0;
+      }
+
+      .dark-band {
+        background: var(--ink);
+        color: var(--bg);
+        padding: 32px 38px;
+        border-radius: 4px;
+      }
+
+      .dark-band .eyebrow {
+        color: #b5b4ac;
+      }
+
+      .formula {
+        font-family: var(--mono);
+        font-size: 28px;
+        line-height: 1.45;
+        margin: 8px 0 14px;
+        color: #ffffff;
+      }
+
+      .dark-band .note {
+        font-style: italic;
+        font-size: 25px;
+        color: #d6d5cf;
+        margin: 0;
+      }
+
+      .bar-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .bar-item-head {
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--sans);
+        font-size: 24px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .bar-track {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .bar-fill {
+        height: 30px;
+        border-radius: 5px;
+        background: var(--ink);
+        min-width: 6px;
+      }
+
+      .bar-fill.muted {
+        background: #575652;
+      }
+
+      .bar-fill.neg {
+        background: var(--accent);
+      }
+
+      .bar-val {
+        font-family: var(--mono);
+        font-size: 24px;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .bar-val.neg {
+        color: var(--accent);
+      }
+
+      .pipeline-box {
+        background: var(--surface);
+        padding: 28px;
+        border-radius: 4px;
+      }
+
+      .pipeline-grid {
+        display: grid;
+        grid-template-columns: 1fr 34px 1fr 34px 1fr;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .stage-card {
+        background: var(--bg);
+        border: 2px solid var(--ink);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .stage-head {
+        background: var(--ink);
+        color: var(--bg);
+        font-family: var(--mono);
+        font-size: 19px;
+        letter-spacing: 0.12em;
+        padding: 14px 18px;
+        text-transform: uppercase;
+      }
+
+      .stage-body {
+        padding: 22px 20px;
+        font-size: 25px;
+        line-height: 1.4;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .stage-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        font-weight: 700;
+      }
+
+      ul.signal-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      ul.signal-list li {
+        padding-left: 28px;
+        position: relative;
+      }
+
+      ul.signal-list li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        top: -2px;
+        font-size: 32px;
+        color: var(--ink);
+      }
+
+      ul.signal-list.neg li::before {
+        color: var(--accent);
+      }
+
+      .signal-title {
+        font-family: var(--sans);
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .signal-desc {
+        font-size: 26px;
+        line-height: 1.38;
+        color: var(--muted);
+      }
+
+      table.data-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      table.data-table th {
+        text-align: left;
+        font-family: var(--mono);
+        font-size: 19px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--subtle);
+        padding: 14px 12px;
+        border-top: 3px solid var(--ink);
+        border-bottom: 1px solid var(--rule);
+      }
+
+      table.data-table td {
+        padding: 18px 12px;
+        border-bottom: 1px solid var(--rule);
+        font-size: 25px;
+        line-height: 1.35;
+        vertical-align: top;
+      }
+
+      .kpi-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+
+      .kpi-card {
+        background: var(--surface);
+        padding: 28px 30px;
+        border-radius: 4px;
+      }
+
+      .kpi-num {
+        font-size: 62px;
+        font-weight: 700;
+        line-height: 1.05;
+        margin-bottom: 8px;
+      }
+
+      .kpi-label {
+        font-size: 24px;
+        color: var(--muted);
+      }
+
+      .step-row {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+
+      .step-num {
+        font-family: var(--mono);
+        font-size: 24px;
+        color: var(--subtle);
+        padding-top: 4px;
+      }
+
+      .source-item {
+        margin-bottom: 20px;
+      }
+
+      .source-title {
+        font-size: 26px;
+        font-weight: 700;
+      }
+
+      .source-url {
+        font-family: var(--mono);
+        font-size: 21px;
+        color: var(--subtle);
+      }
+
+      @media print {
+        body {
+          padding: 0;
+          gap: 0;
+          background: none;
+        }
+        .page {
+          box-shadow: none;
+          page-break-after: always;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="deck"></main>
+
+    <script id="monograph-data" type="application/json">
+      {
+        "meta": {
+          "seriesLabel": "MONOGRAPH NO. 01 · TOPIC BRIEF",
+          "runningTitle": "HOW THE SYSTEM WORKS",
+          "handle": "@YOURHANDLE",
+          "totalPages": 8
+        },
+        "cover": {
+          "title": "Replace With Outcome-Driven Headline.",
+          "subtitle": "Explain the Mechanism Behind the Result",
+          "lead": "Two-line summary of the published architecture, primary evidence, and repeatable format covered across these eight pages.",
+          "leftParagraphs": [
+            "Open with the conventional misconception and contrast it cleanly against the verified primary source.",
+            "Explain the structural shift in plain prose so any reader can grasp why small accounts or new entrants can compete.",
+            "Anchor why reading the actual specification beats repeating second-hand heuristics."
+          ],
+          "corePrinciple": "One crisp 18-token standalone principle summarizing the entire deck.",
+          "guideSummary": "What the remaining pages cover: pipeline stages, scoring weights, positive/negative drivers, receipts, and a one-page cheat sheet.",
+          "receiptsEyebrow": "THE RECEIPTS · VERIFIED BENCHMARKS",
+          "receiptsTitle": "What Actually Worked",
+          "receiptsBars": [
+            { "label": "Primary Flagship Asset", "value": "7.05M", "pct": 100 },
+            { "label": "Follow-Up Asset #2", "value": "1.12M", "pct": 20 },
+            { "label": "Follow-Up Asset #3", "value": "995k", "pct": 16 },
+            { "label": "Follow-Up Asset #4", "value": "566k", "pct": 11 },
+            { "label": "Follow-Up Asset #5", "value": "559k", "pct": 10 }
+          ],
+          "receiptsNote": "Summarize the measured metric and the repeatable format behind these results.",
+          "takeaway": "One short memorable closing instruction."
+        },
+        "architecture": {
+          "eyebrow": "01 · THE PIPELINE",
+          "title": "Every Feed Runs in Three Stages",
+          "lead": "Describe the end-to-end flow from candidate pool to final ranking.",
+          "stages": [
+            { "name": "1. CANDIDATE SOURCING", "lines": ["In-network candidates from followed sources", "Out-of-network retrieval from embedding + cluster signals"] },
+            { "name": "2. RANKING MODEL", "lines": ["Predicts probability of positive and negative actions per viewer", "Weighted sum -> single score"] },
+            { "name": "3. FILTERS & HEURISTICS", "lines": ["Drop aged-out, seen, muted, and blocked items", "Apply diversity decay and final visibility rules"] }
+          ],
+          "leftEyebrow": "02 · CANDIDATE POOL",
+          "leftTitle": "Two Pools, Ranked Together",
+          "leftParagraphs": [
+            "Explain how in-network and out-of-network candidates enter the same scoring funnel.",
+            "Show why small accounts can surface when relevance predictions are strong."
+          ],
+          "rightEyebrow": "03 · FILTERS & HEURISTICS",
+          "rightTitle": "What Gets Dropped Early",
+          "rightDrops": [
+            { "title": "Age-out window", "desc": "Posts older than the freshness threshold are filtered pre-scoring" },
+            { "title": "Already seen", "desc": "Duplicate impressions removed" },
+            { "title": "Blocks & mutes", "desc": "Muted authors and keywords excluded" },
+            { "title": "Post-ranking diversity", "desc": "Repeat authors decayed down to a floor" }
+          ]
+        },
+        "scoring": {
+          "eyebrow": "04 · RANKING",
+          "title": "The Model Predicts Actions, Not Popularity",
+          "lead": "Scoring reads each viewer's history and estimates action probabilities.",
+          "formulaEyebrow": "HOW A SCORE IS BUILT",
+          "formula": "Final Score = sum of ( weight of action x P(action) )",
+          "formulaNote": "Positive actions add to the score. Negative actions subtract from it.",
+          "positiveBars": [
+            { "label": "High-intent share", "value": "20", "pct": 100 },
+            { "label": "Quote / amplify", "value": "7", "pct": 35 },
+            { "label": "Substantive reply", "value": "5", "pct": 25 },
+            { "label": "Direct share", "value": "5", "pct": 25 },
+            { "label": "Follow author", "value": "4", "pct": 20 },
+            { "label": "Like", "value": "0.708", "pct": 4 }
+          ],
+          "negativeBars": [
+            { "label": "Report", "value": "-234", "pct": 100 },
+            { "label": "Not interested", "value": "-61.8", "pct": 27 },
+            { "label": "Mute author", "value": "-58.8", "pct": 25 },
+            { "label": "Block author", "value": "-31.2", "pct": 14 },
+            { "label": "Not dwelled", "value": "-0.02", "pct": 2 }
+          ],
+          "caveatEyebrow": "READ THE WEIGHTS CAREFULLY",
+          "caveat": "Weights multiply predicted probabilities, not raw engagement counts. Rare negative actions carry large weights so they register in expected value; default weights can change."
+        },
+        "deepDive": {
+          "leftEyebrow": "05 · WHAT HELPS",
+          "leftTitle": "Signals That Travel",
+          "leftSignals": [
+            { "title": "Shares & Quotes", "desc": "Copy-link and DM shares carry far higher weight than passive likes." },
+            { "title": "Replies", "desc": "Substantive conversation — especially mutual-follow replies — drives distribution." },
+            { "title": "Dwell & Completion", "desc": "Full reads and watch-through seconds lift retrieval and scoring." }
+          ],
+          "rightEyebrow": "06 · WHAT HURTS",
+          "rightTitle": "Signals That Suppress",
+          "rightSignals": [
+            { "title": "Reports & Not Interested", "desc": "Heavy negative weights punish spam and toxic bait." },
+            { "title": "Scroll-past", "desc": "Zero dwell registers as a negative attention signal." },
+            { "title": "Author Repetition", "desc": "Back-to-back posts decay under author diversity rules." }
+          ],
+          "tableTitle": "FIG. 02 · HISTORICAL COMPARISON",
+          "tableRows": [
+            ["Top positive signal", "High weight", "Baseline signal", "Low weight"],
+            ["Author reply", "High", "Passive like", "Baseline"],
+            ["Negative feedback", "Negative", "Report", "Severe negative"]
+          ],
+          "tableNote": "Verify exact weights against the target repository release; unscored metrics act as indirect proxies only."
+        },
+        "translation": {
+          "eyebrow": "07 · FROM SPEC TO PRACTICE",
+          "title": "What This Means for a Small Account",
+          "lead": "Pair verified system mechanics with concrete daily execution.",
+          "leftTitle": "Three Things the Code Shows",
+          "leftSteps": [
+            { "title": "Strangers are reachable", "desc": "Out-of-network candidates enter the same ranking model." },
+            { "title": "Score is personal", "desc": "Predictions depend on each viewer's interest graph." },
+            { "title": "Short shelf life", "desc": "Old posts age out on a strict freshness boundary." }
+          ],
+          "rightTitle": "Three Things That Worked",
+          "rightSteps": [
+            { "title": "High-retention format", "desc": "Build a structure viewers read or watch to the end." },
+            { "title": "Consistent daily cadence", "desc": "Replace aged-out slots with fresh entries." },
+            { "title": "Series compounding", "desc": "Keep one proven template and vary the subject." }
+          ],
+          "quote": "\"Both are ranked together by the same model.\"",
+          "quoteSource": "PRIMARY REPOSITORY DOCUMENTATION",
+          "disclaimer": "Algorithm mechanics explain how posts reach strangers; they do not guarantee any single post will go viral."
+        },
+        "receipts": {
+          "eyebrow": "08 · THE RECEIPTS",
+          "title": "The Posts Behind the Growth",
+          "lead": "Ranked sample of verified posts and measured metrics.",
+          "rows": [
+            { "title": "Post #1 — Flagship Study", "value": "7.05M", "pct": 100 },
+            { "title": "Post #2 — Follow-Up Comparison", "value": "1.12M", "pct": 20 },
+            { "title": "Post #3 — League Breakdown", "value": "995k", "pct": 16 },
+            { "title": "Post #4 — Emerging Category", "value": "566k", "pct": 11 },
+            { "title": "Post #5 — Adjacent Niche", "value": "559k", "pct": 10 }
+          ],
+          "kpis": [
+            { "num": "7.05M", "label": "impressions on top post" },
+            { "num": "2.17M", "label": "video views on top post" },
+            { "num": "5.5k", "label": "likes on top post" }
+          ],
+          "leftTitle": "The Pattern",
+          "leftBody": "Turn a static list into a progression viewers watch or read to the finish, giving them a clear reason to reply or share.",
+          "rightTitle": "The Habit",
+          "rightBody": "Hold the visual format constant and rotate fresh subjects daily so new candidates enter the pool as older ones expire."
+        },
+        "reference": {
+          "eyebrow": "09 · ONE-PAGE FIELD REFERENCE",
+          "title": "How the System Works, on One Page",
+          "lead": "Saveable quick-reference summary of stages, published specs, and practical actions.",
+          "rows": [
+            ["01", "Candidate sourcing", "In-network + out-of-network retrieval", "Followers aren't the only audience"],
+            ["02", "Unified ranking", "Both pools scored by one model", "Small accounts reach strangers"],
+            ["03", "Action prediction", "Score = sum(weight x P(action))", "Optimize for actions, not vanity"],
+            ["04", "High-weight shares", "Copy-link, quote, reply, DM", "Build shareable artifacts"],
+            ["05", "Attention signals", "Dwell time & continuation seconds", "Hold attention to the end"],
+            ["06", "Negative signals", "Reports, mutes, blocks, not interested", "Avoid toxic bait"],
+            ["07", "Freshness cutoff", "Old posts filtered pre-scoring", "Keep shipping fresh entries"],
+            ["08", "Author diversity", "Repeat posts decay in batch", "Vary subjects within format"]
+          ]
+        },
+        "closing": {
+          "eyebrow": "10 · KEEP GOING",
+          "title": "Follow @YOURHANDLE",
+          "subtitle": "for more.",
+          "tagline": "clear positioning line summarizing what followers get",
+          "bullets": [
+            { "title": "Repeatable Deep Dives", "desc": "Data-backed breakdowns built from primary sources." },
+            { "title": "Transparent Receipts", "desc": "Real numbers, real baselines, and honest caveats." },
+            { "title": "Playbooks Like This", "desc": "Distilled mechanics you can apply immediately." }
+          ],
+          "sources": [
+            { "title": "[1] Primary Source Title", "url": "github.com/org/repo · path/to/file" },
+            { "title": "[2] Engineering Post / Documentation", "url": "example.com/engineering/article" }
+          ],
+          "footnote": "Published parameters are code defaults and subject to change. Verify current numbers before shipping."
+        }
+      }
+    </script>
+
+    <script>
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = String(text);
+        return node;
+      }
+
+      function makeFrame(meta, pageNum) {
+        const page = el("section", "page");
+        page.dataset.page = String(pageNum);
+
+        const header = el("header", "running-header");
+        const left = pageNum === 1 ? meta.seriesLabel : meta.runningTitle;
+        const pLabel = `PAGE ${String(pageNum).padStart(2, "0")} / ${String(meta.totalPages).padStart(2, "0")}`;
+        header.append(el("span", "", left), el("span", "", pLabel));
+
+        const body = el("div", "page-body");
+
+        const footer = el("footer", "running-footer");
+        footer.append(
+          el("span", "", `${meta.runningTitle}`),
+          el("span", "", `${String(pageNum).padStart(2, "0")} / ${String(meta.totalPages).padStart(2, "0")}   ${meta.handle}`),
+        );
+
+        page.append(header, body, footer);
+        return { page, body };
+      }
+
+      function addBars(container, items, variant) {
+        const list = el("div", "bar-list");
+        for (const item of items) {
+          const wrap = el("div", "bar-item");
+          const head = el("div", "bar-item-head");
+          head.append(el("span", "", item.label));
+          const track = el("div", "bar-track");
+          const fill = el("div", `bar-fill ${variant || ""}`.trim());
+          fill.style.width = `${Math.max(2, Math.min(82, Number(item.pct) || 10))}%`;
+          const val = el("span", `bar-val ${variant === "neg" ? "neg" : ""}`.trim(), item.value);
+          track.append(fill, val);
+          wrap.append(head, track);
+          list.append(wrap);
+        }
+        container.append(list);
+      }
+
+      function renderMonograph(data) {
+        const deck = document.getElementById("deck");
+        deck.textContent = "";
+        const meta = data.meta;
+
+        // Page 1 — Cover + Receipts
+        {
+          const { page, body } = makeFrame(meta, 1);
+          const top = el("div");
+          top.append(
+            el("h1", "hero-title", data.cover.title),
+            el("p", "hero-subtitle", data.cover.subtitle),
+            el("p", "deck-lead", data.cover.lead),
+          );
+          const cols = el("div", "two-col ruled");
+          const left = el("div");
+          for (const p of data.cover.leftParagraphs) left.append(el("p", "prose", p));
+          const cp = el("div", "callout");
+          cp.append(el("p", "eyebrow", "CORE PRINCIPLE"), el("p", "", data.cover.corePrinciple));
+          left.append(cp, el("p", "eyebrow", "INSIDE THIS GUIDE"), el("p", "prose", data.cover.guideSummary));
+
+          const right = el("div");
+          right.append(el("p", "eyebrow", data.cover.receiptsEyebrow), el("h3", "col-title", data.cover.receiptsTitle));
+          addBars(right, data.cover.receiptsBars, "muted");
+          right.append(el("p", "prose", data.cover.receiptsNote));
+          const tk = el("div", "callout");
+          tk.append(el("p", "eyebrow", "TAKEAWAY"), el("p", "", data.cover.takeaway));
+          right.append(tk);
+
+          cols.append(left, right);
+          body.append(top, el("hr", "divider"), cols);
+          deck.append(page);
+        }
+
+        // Page 2 — Architecture
+        {
+          const { page, body } = makeFrame(meta, 2);
+          const top = el("div");
+          top.append(
+            el("p", "eyebrow", data.architecture.eyebrow),
+            el("h2", "slide-title", data.architecture.title),
+            el("p", "deck-lead", data.architecture.lead),
+          );
+          const pipe = el("div", "pipeline-box");
+          pipe.append(el("p", "eyebrow", "FIG. 01 · PIPELINE"));
+          const grid = el("div", "pipeline-grid");
+          data.architecture.stages.forEach((s, idx) => {
+            const card = el("div", "stage-card");
+            card.append(el("div", "stage-head", s.name));
+            const sb = el("div", "stage-body");
+            for (const line of s.lines) sb.append(el("div", "", line));
+            card.append(sb);
+            grid.append(card);
+            if (idx < data.architecture.stages.length - 1) grid.append(el("div", "stage-arrow", "→"));
+          });
+          pipe.append(grid);
+
+          const cols = el("div", "two-col ruled");
+          const left = el("div");
+          left.append(el("p", "eyebrow", data.architecture.leftEyebrow), el("h3", "col-title", data.architecture.leftTitle));
+          for (const p of data.architecture.leftParagraphs) left.append(el("p", "prose", p));
+
+          const right = el("div");
+          right.append(el("p", "eyebrow", data.architecture.rightEyebrow), el("h3", "col-title", data.architecture.rightTitle));
+          const ul = el("ul", "signal-list");
+          for (const d of data.architecture.rightDrops) {
+            const li = el("li");
+            li.append(el("div", "signal-title", d.title), el("div", "signal-desc", d.desc));
+            ul.append(li);
+          }
+          right.append(ul);
+          cols.append(left, right);
+          body.append(top, pipe, cols);
+          deck.append(page);
+        }
+
+        // Page 3 — Scoring Formula & Weights
+        {
+          const { page, body } = makeFrame(meta, 3);
+          const top = el("div");
+          top.append(
+            el("p", "eyebrow", data.scoring.eyebrow),
+            el("h2", "slide-title", data.scoring.title),
+            el("p", "deck-lead", data.scoring.lead),
+          );
+          const band = el("div", "dark-band");
+          band.append(
+            el("p", "eyebrow", data.scoring.formulaEyebrow),
+            el("div", "formula", data.scoring.formula),
+            el("p", "note", data.scoring.formulaNote),
+          );
+          const cols = el("div", "two-col");
+          const left = el("div");
+          left.append(el("p", "eyebrow", "POSITIVE SIGNALS · WEIGHT"), el("h3", "col-title", "What Pushes a Post Up"));
+          addBars(left, data.scoring.positiveBars);
+          const right = el("div");
+          right.append(el("p", "eyebrow", "NEGATIVE SIGNALS · WEIGHT"), el("h3", "col-title", "What Pulls a Post Down"));
+          addBars(right, data.scoring.negativeBars, "neg");
+          cols.append(left, right);
+
+          const cav = el("div", "callout");
+          cav.append(el("p", "eyebrow", data.scoring.caveatEyebrow), el("p", "", data.scoring.caveat));
+          body.append(top, band, cols, cav);
+          deck.append(page);
+        }
+
+        // Page 4 — Deep Dive + Historical Comparison
+        {
+          const { page, body } = makeFrame(meta, 4);
+          const cols = el("div", "two-col ruled");
+          const left = el("div");
+          left.append(el("p", "eyebrow", data.deepDive.leftEyebrow), el("h3", "col-title", data.deepDive.leftTitle));
+          const lList = el("ul", "signal-list");
+          for (const s of data.deepDive.leftSignals) {
+            const li = el("li");
+            li.append(el("div", "signal-title", s.title), el("div", "signal-desc", s.desc));
+            lList.append(li);
+          }
+          left.append(lList);
+
+          const right = el("div");
+          right.append(el("p", "eyebrow", data.deepDive.rightEyebrow), el("h3", "col-title", data.deepDive.rightTitle));
+          const rList = el("ul", "signal-list neg");
+          for (const s of data.deepDive.rightSignals) {
+            const li = el("li");
+            li.append(el("div", "signal-title", s.title), el("div", "signal-desc", s.desc));
+            rList.append(li);
+          }
+          right.append(rList);
+          cols.append(left, right);
+
+          const tblWrap = el("div");
+          tblWrap.append(el("p", "eyebrow", data.deepDive.tableTitle));
+          const tbl = el("table", "data-table");
+          const tbody = el("tbody");
+          for (const r of data.deepDive.tableRows) {
+            const tr = el("tr");
+            for (const cell of r) tr.append(el("td", "", cell));
+            tbody.append(tr);
+          }
+          tbl.append(tbody);
+          tblWrap.append(tbl, el("p", "prose", data.deepDive.tableNote));
+          body.append(cols, tblWrap);
+          deck.append(page);
+        }
+
+        // Page 5 — Theory vs Practice Translation
+        {
+          const { page, body } = makeFrame(meta, 5);
+          const top = el("div");
+          top.append(
+            el("p", "eyebrow", data.translation.eyebrow),
+            el("h2", "slide-title", data.translation.title),
+            el("p", "deck-lead", data.translation.lead),
+          );
+          const cols = el("div", "two-col ruled");
+          const renderSteps = (title, steps) => {
+            const col = el("div");
+            col.append(el("h3", "col-title", title));
+            steps.forEach((st, i) => {
+              const row = el("div", "step-row");
+              row.append(el("div", "step-num", String(i + 1).padStart(2, "0")));
+              const copy = el("div");
+              copy.append(el("div", "signal-title", st.title), el("div", "signal-desc", st.desc));
+              row.append(copy);
+              col.append(row);
+            });
+            return col;
+          };
+          cols.append(
+            renderSteps(data.translation.leftTitle, data.translation.leftSteps),
+            renderSteps(data.translation.rightTitle, data.translation.rightSteps),
+          );
+
+          const band = el("div", "dark-band");
+          band.append(el("div", "formula", data.translation.quote), el("p", "eyebrow", data.translation.quoteSource));
+          const note = el("div");
+          note.append(el("p", "eyebrow", "A NOTE ON CAUSE AND EFFECT"), el("p", "prose", data.translation.disclaimer));
+          body.append(top, cols, band, note);
+          deck.append(page);
+        }
+
+        // Page 6 — The Receipts
+        {
+          const { page, body } = makeFrame(meta, 6);
+          const top = el("div");
+          top.append(
+            el("p", "eyebrow", data.receipts.eyebrow),
+            el("h2", "slide-title", data.receipts.title),
+            el("p", "deck-lead", data.receipts.lead),
+          );
+          const barsWrap = el("div");
+          addBars(barsWrap, data.receipts.rows, "muted");
+          const kpis = el("div", "kpi-row");
+          for (const k of data.receipts.kpis) {
+            const card = el("div", "kpi-card");
+            card.append(el("div", "kpi-num", k.num), el("div", "kpi-label", k.label));
+            kpis.append(card);
+          }
+          const cols = el("div", "two-col ruled");
+          const left = el("div");
+          left.append(el("p", "eyebrow", "THE PATTERN"), el("h3", "col-title", data.receipts.leftTitle), el("p", "prose", data.receipts.leftBody));
+          const right = el("div");
+          right.append(el("p", "eyebrow", "THE HABIT"), el("h3", "col-title", data.receipts.rightTitle), el("p", "prose", data.receipts.rightBody));
+          cols.append(left, right);
+          body.append(top, barsWrap, kpis, cols);
+          deck.append(page);
+        }
+
+        // Page 7 — One-Page Field Reference
+        {
+          const { page, body } = makeFrame(meta, 7);
+          const top = el("div");
+          top.append(
+            el("p", "eyebrow", data.reference.eyebrow),
+            el("h2", "slide-title", data.reference.title),
+            el("p", "deck-lead", data.reference.lead),
+          );
+          const tbl = el("table", "data-table");
+          const thead = el("thead");
+          const thr = el("tr");
+          for (const h of ["#", "STAGE", "PUBLISHED FACT", "PRACTICAL READ"]) thr.append(el("th", "", h));
+          thead.append(thr);
+          const tbody = el("tbody");
+          for (const row of data.reference.rows) {
+            const tr = el("tr");
+            row.forEach((cell, idx) => {
+              const td = el("td", "", cell);
+              if (idx === 1 || idx === 3) td.style.fontWeight = "700";
+              tr.append(td);
+            });
+            tbody.append(tr);
+          }
+          tbl.append(thead, tbody);
+          body.append(top, tbl);
+          deck.append(page);
+        }
+
+        // Page 8 — Closing & Sources
+        {
+          const { page, body } = makeFrame(meta, 8);
+          const top = el("div");
+          top.append(
+            el("p", "eyebrow", data.closing.eyebrow),
+            el("h1", "hero-title", data.closing.title),
+            el("p", "hero-subtitle", data.closing.subtitle),
+            el("p", "deck-lead", data.closing.tagline),
+          );
+          const ul = el("ul", "signal-list");
+          for (const b of data.closing.bullets) {
+            const li = el("li");
+            li.append(el("div", "signal-title", b.title), el("div", "signal-desc", b.desc));
+            ul.append(li);
+          }
+          const srcWrap = el("div");
+          srcWrap.append(el("hr", "divider"), el("p", "eyebrow", "SOURCES"));
+          for (const s of data.closing.sources) {
+            const item = el("div", "source-item");
+            item.append(el("div", "source-title", s.title), el("div", "source-url", s.url));
+            srcWrap.append(item);
+          }
+          srcWrap.append(el("p", "prose", data.closing.footnote));
+          body.append(top, ul, srcWrap);
+          deck.append(page);
+        }
+      }
+
+      const raw = document.getElementById("monograph-data").textContent;
+      const payload = window.__MONOGRAPH_DATA__ || JSON.parse(raw);
+      renderMonograph(payload);
+    </script>
+  </body>
+</html>

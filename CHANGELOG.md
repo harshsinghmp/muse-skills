@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- **Dec 2026 X algorithm weights & 4:5 Editorial Monograph starter for `muse-smm`** (`skills/agency/muse-smm/{references/{x,carousel,content,calendar,analytics}.md,scripts/{aspect-ratio-guard,render-monograph}.ts,templates/{x-monograph.html,x-monograph-data.example.json},README.md}`, `tests/{smm-x-upgrade,skills}.test.ts`): aligned `x` mode with `xai-org/x-algorithm` Dec 2026 weights and 48-hour filtering, added Track B 4:5 X Editorial Monograph carousels (`x-carousel` / `x-landscape`), and shipped `render-monograph.ts` with `x-monograph.html`.
+
 ## [11.1.0] - 2027-01-01
 
 ### Changed

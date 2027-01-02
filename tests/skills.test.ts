@@ -1477,6 +1477,36 @@ Disallow: /
     expect(szData.platform).toBe("tiktok");
     expect(szData.topForbiddenZone).toContain("15%");
     expect(szData.bottomForbiddenZone).toContain("20%");
+
+    // 5. Valid 4:5 for X Editorial Monograph carousel (1600x2000) and invalid 9:16
+    const validXCarouselRes = spawnSync(
+      "bun",
+      [scriptPath, "--width", "1600", "--height", "2000", "--platform", "x-carousel", "--json"],
+      { encoding: "utf8", cwd: REPO_ROOT },
+    );
+    expect(validXCarouselRes.status).toBe(0);
+    const validXCarouselData = JSON.parse(validXCarouselRes.stdout);
+    expect(validXCarouselData.valid).toBe(true);
+    expect(validXCarouselData.ratioType).toBe("4:5");
+
+    const invalidXCarouselRes = spawnSync(
+      "bun",
+      [scriptPath, "--width", "1080", "--height", "1920", "--platform", "x-carousel", "--json"],
+      { encoding: "utf8", cwd: REPO_ROOT },
+    );
+    expect(invalidXCarouselRes.status).toBe(1);
+    expect(JSON.parse(invalidXCarouselRes.stdout).valid).toBe(false);
+
+    // 6. Valid 16:9 for X landscape post (1200x675)
+    const validXLandscapeRes = spawnSync(
+      "bun",
+      [scriptPath, "--width", "1200", "--height", "675", "--platform", "x-landscape", "--json"],
+      { encoding: "utf8", cwd: REPO_ROOT },
+    );
+    expect(validXLandscapeRes.status).toBe(0);
+    const validXLandscapeData = JSON.parse(validXLandscapeRes.stdout);
+    expect(validXLandscapeData.valid).toBe(true);
+    expect(validXLandscapeData.ratioType).toBe("16:9");
   });
 
   test("analytics tracking mode and utm-sanitizer CLI build canonical URLs and scrub PII", () => {
