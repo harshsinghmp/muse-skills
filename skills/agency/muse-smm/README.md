@@ -32,7 +32,7 @@ Design an influencer and UGC program to launch our new skincare line.
 | **ugc** | UGC pipeline | UGC: source, license, and reuse user content on brand channels and ads. |
 | **analytics** | social performance reporting | Analytics: platform metrics, reporting, and the iteration loop. |
 | **postiz** | schedule via postiz / social automation | Postiz: automated multi-channel dispatch across 28+ channels via API/CLI. |
-| **carousel** | viral carousel generator | Carousel: 6-slide narrative carousels via Playwright, Gemini, and Upload-Post, with aspect ratio & safe-zone validation. |
+| **carousel** | viral carousel generator | Carousel: 6-slide 9:16 narrative carousels via Gemini/Upload-Post plus Track B 4:5 X Editorial Monograph decks via `templates/x-monograph.html` and `scripts/render-monograph.ts`, validated by `scripts/aspect-ratio-guard.ts`. |
 | **x** | grow an X account | X: storefront audit, For You algorithm leverage, content archetypes, cold-start playbook, engagement strategy, monetization pyramid. |
 | **audit** | audit social channels | Audit: content consistency, style compliance, and engagement diagnostics. |
 | **creator-vetting** | Influencer & Creator Evaluation Protocol | [references/creator-vetting.md](references/creator-vetting.md) |

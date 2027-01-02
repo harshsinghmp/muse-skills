@@ -24,6 +24,7 @@ Profile kit (avatar, covers/banners per platform at exact dims), post templates 
 5. Define the grid rhythm: alternating emphasis so the profile reads as a system.
 6. Export spec: format, dims, safe zones for UI overlays, file naming.
 7. For regional platform pairs, compose covers as sets: tall-carousel cover + inner pages as one system; wide + square covers drawn and checked together, never solo.
+8. For high-density authority decks (e.g. X 4:5 multi-image research briefs), use the **Print Monograph** template pattern rendered via HTML/CSS → Playwright JPG (never bake dense tables/copy into generative images): subtle graph-paper grid, monospace running header (`PAGE 01 / 08`), serif display title + italic subtitle, 2-column editorial grid, inline horizontal data bars, dark formula/callout block, one-page summary matrix on the penultimate slide, and cited primary sources on the final slide.
 
 ## Capability scoping
 
@@ -32,7 +33,7 @@ Profile kit (avatar, covers/banners per platform at exact dims), post templates 
 ## Mode-specific checks
 
 - [ ] Exact dims per asset — IG post 1080×1080 / story-reel 1080×1920 / carousel 1080×1350;
-  FB post 1200×630; X post 1200×675; LinkedIn post 1200×627; Pinterest pin 1000×1500;
+  FB post 1200×630; X post 1200×675 (16:9) / X monograph carousel 1600×2000 (4:5, min 1080×1350); LinkedIn post 1200×627; Pinterest pin 1000×1500;
   YT thumbnail 1280×720; Threads post 1080×1080.
 - [ ] Safe zones respected (text clear of platform UI overlays).
 - [ ] Text at or above platform legibility minimums.

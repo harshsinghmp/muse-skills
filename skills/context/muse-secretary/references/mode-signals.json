@@ -2551,6 +2551,20 @@
       ],
       "text": "- Store platform & stack (Shopify, WooCommerce, Medusa, Saleor, Magento, BigCommerce, Stripe Checkout, or custom SSR/MVC/headless storefront). - Primary markets, currencies (`$`, `€`, `£`, `₹`, `Rs.`), and shipping/return policies. - Product/collection sitemap URLs and sample top-selling + underperforming product URLs. - Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (`cur"
     },
+    "gbp": {
+      "heading": "gbp — Google Business Profile: profile optimization, Ask Maps, reviews, Map Pack, map embeds, and geo-grids.",
+      "anchors": [
+        "Intake",
+        "Collect once before auditing or editing; mark missing items with [bracketed] blanks:",
+        "Business name and staffed location address(es) exactly as on the Google Business Profile…",
+        "GBP access status (claimed, verified, suspended, or pending) and listing type (visible…",
+        "hidden-address service-area business / SAB)",
+        "Page each GBP links to (homepage for single location; dedicated location page per…",
+        "Current primary and secondary categories, services with descriptions/starting prices,…",
+        "holiday hours), and photo freshness"
+      ],
+      "text": "Collect once before auditing or editing; mark missing items with `[bracketed]` blanks: - Business name and staffed location address(es) **exactly as on the Google Business Profile (GBP)**, plus phone and website URL - GBP access status (claimed, verified, suspended, or pending) and listing type (visible storefront vs. hidden-address service-area business / SAB) - Page each GBP links to (homepage for single location; "
+    },
     "gsc": {
       "heading": "gsc — Free Google Search Console diagnostics: striking distance, CTR leaks, cannibalization, and breakouts.",
       "anchors": [
@@ -2594,18 +2608,18 @@
       "text": "- Current backlink profile (tool export) - Linkable assets (data studies, tools, guides) - Outreach capacity (who writes/sends) - Risk tolerance (manual-action history?) - Default stack: Ahrefs free tier (or proprietary equivalent). Link plan: profile analysis (anchor distribution, referring-domain quality, competitor gaps), asset priorities (what earns links), outreach campaign briefs, and a disavow decision (only w"
     },
     "local": {
-      "heading": "local — Local SEO: GBP optimization, citations, NAP consistency, local pages.",
+      "heading": "local — Local SEO: citations, NAP consistency, Service × City pages, local schema, and Local AI stack.",
       "anchors": [
+        "> GBP Profile Boundary: All Google Business Profile (GBP) workings — categories,…",
+        "Route there whenever GBP profile work is in scope; this mode owns the website, citations,…",
         "Intake",
-        "Locations and service areas",
-        "GBP access status (claimed, verified)",
-        "Current citation set (Apple, Bing, Yelp, industry directories)",
-        "Review state (count, rating, velocity)",
-        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
-        "Deliverable",
-        "Local plan: GBP optimization spec (categories, services, description, photos, posts), NAP…"
+        "Collect once before planning; if anything is missing, ask once and continue with clearly…",
+        "Business name and staffed location address(es) exactly as on the GBP (profile audit lives…",
+        "Page each GBP links to (homepage for single location; dedicated location page per…",
+        "Most profitable service, all services really offered, and starting prices",
+        "Towns, suburbs, or neighborhoods really served — with real recent jobs/enquiries in each"
       ],
-      "text": "- Locations and service areas - GBP access status (claimed, verified) - Current citation set (Apple, Bing, Yelp, industry directories) - Review state (count, rating, velocity) - Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (manual GBP/Maps/SERP checks) → Step 1 (`$0` GSC/Bing Places/Google Looker Studio + optional free-tier `SpeedyIndex`/`IndexChex` for stuck valid citat"
+      "text": "> **GBP Profile Boundary**: All Google Business Profile (GBP) workings — categories, services/starting prices, Ask Maps readiness, weekly posts, review machine, Yelp split, 13-point GBP landing-page audit, native map embed rules, SAB tradeoffs, multi-location chains, sparse-SERP guard, rank-grid SVG, and geo-grid hygiene — live in **`muse-seo:gbp`** ([references/gbp.md](gbp.md)). Route there whenever GBP profile work"
     },
     "migration": {
       "heading": "migration — Domain migrations, URL moves, expired-domain due diligence, and penalty-transfer guards.",
@@ -3167,11 +3181,11 @@
         "Brand voice and escalation rules",
         "Common question/issue types",
         "Response SLA and who staffs it",
-        "Default stack: Google Business Profile + review sources Trustpilot/G2/Yelp.",
+        "Default stack: Google Business Profile (profile optimization, Ask Maps, review velocity &…",
         "Fallback: ask which review surfaces the client monitors if different.",
         "Deliverable"
       ],
-      "text": "- Platforms and community size - Brand voice and escalation rules - Common question/issue types - Response SLA and who staffs it - Default stack: Google Business Profile + review sources Trustpilot/G2/Yelp. Fallback: ask which review surfaces the client monitors if different. A community playbook: response templates per comment type, escalation paths, an SLA, and a plan to move engaged followers into owned community "
+      "text": "- Platforms and community size - Brand voice and escalation rules - Common question/issue types - Response SLA and who staffs it - Default stack: Google Business Profile (profile optimization, Ask Maps, review velocity & 8h reply SLA → `muse-seo:gbp`) + review sources Trustpilot/G2/Yelp. Fallback: ask which review surfaces the client monitors if different. A community playbook: response templates per comment type, es"
     },
     "content": {
       "heading": "content — Content: platform-native hooks, captions, carousels, and scripts.",

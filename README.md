@@ -7,7 +7,7 @@
 **Production-grade skills for AI coding agents. Turn any coding assistant into an autonomous senior engineering team and full-service digital agency with persistent context, automated verification gates, and zero external dependencies.**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=for-the-badge)](LICENSE)
-[![Version](https://img.shields.io/badge/Version-11.1.0-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
+[![Version](https://img.shields.io/badge/Version-11.2.0-blue.svg?style=for-the-badge)](https://github.com/harshsinghmp/muse-skills/releases)
 [![Skills Count](https://img.shields.io/badge/Skills-46%20Available-purple.svg?style=for-the-badge)](#-complete-skill-catalog)
 [![Tests Passing](https://img.shields.io/badge/Tests-CI%20Green%20Required-brightgreen.svg?style=for-the-badge)](.github/workflows/ci.yml)
 [![Runtime Compatibility](https://img.shields.io/badge/Compatible%20With-OpenCode%20%7C%20Antigravity%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Claude%20Code%20%7C%20Hermes%20%7C%20OpenClaw-orange.svg?style=for-the-badge)](#-runtime-compatibility)
@@ -18,8 +18,8 @@
 # ⚡ Option A: Quick Install (Agent Natural Language Discovery)
 npx skills add harshsinghmp/muse-skills
 
-# 🚀 Option B: Instant Remote Setup (46 Skills + 471 Slash Commands Per Harness — No Clone Needed)
-curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v11.1.0/scripts/install.sh | bash
+# 🚀 Option B: Instant Remote Setup (46 Skills + 472 Slash Commands Per Harness — No Clone Needed)
+curl -fsSL https://raw.githubusercontent.com/harshsinghmp/muse-skills/v11.2.0/scripts/install.sh | bash
 
 # 🛠️ Option C: Manual Setup (From Source)
 git clone https://github.com/harshsinghmp/muse-skills.git && cd muse-skills && bun run setup
@@ -29,6 +29,7 @@ git clone https://github.com/harshsinghmp/muse-skills.git && cd muse-skills && b
 
 ## 🆕 What's New
 
+- **GBP mode separation, city-pages playbook, X algorithm weights & 4:5 monograph starter** (v11.2.0): splits Google Business Profile operations into dedicated `muse-seo:gbp` (15 modes total, 472 slash commands per harness, curated routing signals `205/416`), upgrades `muse-seo:local` with the Service × City matrix, 6-point doorway test, templates, and schema updates, cross-references `muse-seo:gbp` from `muse-smm:community`, updates `muse-smm` with Dec 2026 X algorithm weights and a Playwright `4:5` Editorial Monograph starter (`render-monograph.ts`), adds the Print Monograph archetype to `muse-design:socials`, and adds the Temporal Data-Race short-form archetype to `muse-content:video`; 1,325 automated tests across 112 files. See [`RELEASE_NOTES.md`](RELEASE_NOTES.md) for the full v11.2.0 notes.
 - **Copywriting playbooks and six skill upgrades** (v11.1.0): six atomic skill upgrades add conversion copywriting across nine `muse-content` modes, sophistication framing and ad landing-page minimalism for `muse-growth`, X hooks/formats/diagnostics for `muse-smm`, a blind skeptical `BUYER` critic for `muse-gauntlet-loop`, `NEEDS INFO` grounding and XML Socratic prompts for `muse-automation`, and a 6-part Meta ad script architecture for `muse-paidads`; includes a prompt-craft scope clarification and refreshed docs ledger; 1,318 automated tests across 109 files. See [`RELEASE_NOTES.md`](RELEASE_NOTES.md) for the full v11.1.0 notes.
 - **Prompt-craft review hardening** (v11.0.3): `muse-design` now validates prompt titles/headings, scans all free-text prompt sections for placeholders and unsafe directives, hardens negation-scope handling against control-verb/connector/separator bypasses while preserving guardrails, and escapes goal metadata in Markdown reports; independently security-reviewed with final PASS; 1,306 automated tests across 103 files. See [`RELEASE_NOTES.md`](RELEASE_NOTES.md) for the full v11.0.3 notes.
 - **Portable doctor foreign-skill fix and SEO reference refresh** (v11.0.2): portable doctor now ignores unrelated skills sharing the skills directory (such as `find-skills`) instead of reporting false missing commands; refreshed the `muse-seo` upstream reference lock after review; bumped `action-gh-release` to 3.1.1; 1,303 automated tests across 103 files. See [`RELEASE_NOTES.md`](RELEASE_NOTES.md) for the full v11.0.2 notes.
@@ -46,7 +47,7 @@ git clone https://github.com/harshsinghmp/muse-skills.git && cd muse-skills && b
 - **Session-proof docs + clean agent roots** (v8.1.0): `updatedocs` now keeps a `.docs-ledger.json` point ledger with developer/user/agent coverage, shipped state, what's-new generation, and a post-commit capture hook (`DOCS-LEDGER.md`); `updateagents` consumes completed points with `--docs-backlog` and enforces clean roots with `--hygiene`, active-harness skip, `harness-hygiene-session.sh`, `harness-hygiene-pre-commit.sh`, `harness-hygiene-pre-push.sh`, and local-only `.git/info/exclude` patterns (`gitignore.private.template`). `new-project` now runs a five-section client onboarding and renders every intake document from real answers.
 - **Engine upgrades scaffolded into every new project** (v7.7.0): derived-artifact release invariant (bump ⇄ regenerate ⇄ `--check` gate) + `{{integration_branch}}`/`{{production_branch}}` branch placeholders, auto-provisioned `landing-gate.yml` CI, **SHA-pinned GitHub Actions** in every scaffolded workflow, and a hardened installer (no `eval`, arg-array spawn everywhere).
 - **New operational standards** (v7.6.0): **Landing Gate** — `bun run check:landed`, LANDED/LOCAL verdicts, delivery is not commitment; **Test-Failure Audit** — self-triage before fixing on repeated red; **Session Report Protocol** — technical report, then a plain-language Layman Report appendix (user-facing only), plus a prioritized **Next 3** follow-up block for highly technical work.
-- **Command surface**: 46 skills + 415 `<skill>-<mode>` commands + 10 aliases = **471 slash commands per harness**, plus `<skill>-<file>` support-reference commands on 20 skills.
+- **Command surface**: 46 skills + 416 `<skill>-<mode>` commands + 10 aliases = **472 slash commands per harness**, plus `<skill>-<file>` support-reference commands on 20 skills.
 - **muse-security 1.1.0**: its audit mode integrates the OWASP LLM Top 10 **2026 edition** and the OWASP **Top 10 for Agentic Applications**, with runtime-vs-build-time control attribution and ephemeral zero-trust mTLS subagent attestation.
 All verified by the CI suite (`bun test` + lint + type-check + secret-scan). See the [Full Changelog](CHANGELOG.md) or explore all [GitHub Releases](https://github.com/harshsinghmp/muse-skills/releases).
 
@@ -220,7 +221,7 @@ The hardening gate that audits every line of code, design asset, and deployment.
 | [`muse-retain`](skills/agency/muse-retain/README.md) | Post-delivery retention loop: scheduled check-ins, monthly value notes, quarterly business reviews, review asks, retainer SLAs, proactive renewals, and client health telemetry across 10 modes. |
 | [`muse-sales-enablement`](skills/agency/muse-sales-enablement/README.md) | Pre-sale sales enablement department: demo scripts, objection-handling handbooks, one-pagers, and sales playbooks across 5 modes. |
 | [`muse-secretary`](skills/context/muse-secretary/README.md) | Evidence-grounded staff-work controller, approval hash gate, Socratic adversarial gate, and universal agency dispatcher routing across 46 departments. |
-| [`muse-seo`](skills/agency/muse-seo/README.md) | Full SEO and AEO department: technical SEO, on-page optimization, content strategy, local SEO, link building, programmatic SEO, ecommerce SEO/GEO, international hreflang SEO, SEO drift & algorithm attribution, GSC diagnostics, 30-day sprints, domain migrations, and AI answer engine optimization across 14 modes. |
+| [`muse-seo`](skills/agency/muse-seo/README.md) | Full SEO and AEO department: technical SEO, on-page optimization, content strategy, local SEO, Google Business Profile (GBP), link building, programmatic SEO, ecommerce SEO/GEO, international hreflang SEO, SEO drift & algorithm attribution, GSC diagnostics, 30-day sprints, domain migrations, and AI answer engine optimization across 15 modes. |
 | [`muse-smm`](skills/agency/muse-smm/README.md) | Full organic social department: platform strategy, editorial calendars, post writing, community management, viral carousel generation, and Postiz automation across 13 modes. |
 | [`muse-telegram`](skills/agency/muse-telegram/README.md) | Telegram messaging department: pure-bash bot alerts, approval boards via curl + jq, and Claude Code hook integration across 7 modes. |
 | [`muse-updateagents`](skills/core/muse-updateagents/README.md) | Universal agent context synchronization and repository AI-readiness engine: 14-asset audit, Stage-0 Fast-Skip, synthetic ADE sanitization, and standards synchronization. |
@@ -353,7 +354,7 @@ The router picks a department and a mode from a prompt. Its accuracy is measured
 | `v9` | unseen | 40 | 2 (5.0%) | 14 (35.0%) |
 
 
-**Mode coverage**: 204 of 415 routable modes (49%) carry a curated routing signal; the other 211 are reachable only by name/description matching (`routing-coverage.json`, gated by `bun run check:routing:coverage`).
+**Mode coverage**: 205 of 416 routable modes (49%) carry a curated routing signal; the other 211 are reachable only by name/description matching (`routing-coverage.json`, gated by `bun run check:routing:coverage`).
 
 Measured 2026-12-03. The **tuned** set is where the router's vocabulary exists; the **unseen** sets are prompts written blind by independent agents, never used for tuning. Read the unseen rows as the honest state of the routing long tail — `bun run check:routing:matrix` fails if any row drops, and `bun run sync:routing:baseline` is the only way to accept a lower number.
 <!-- routing-matrix:end -->

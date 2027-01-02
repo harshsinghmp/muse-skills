@@ -125,18 +125,39 @@ Publish the validated 6-slide carousel simultaneously to feed:
 Asset dimension mismatches (e.g. delivering 1:1 square assets to 9:16 vertical feeds, or 9:16 to LinkedIn carousels) cause severe algorithmic penalties, letterboxing, or cut-off text.
 - **Aspect Ratio Guard CLI**:
   - Validate image dimensions: `bun skills/agency/muse-smm/scripts/aspect-ratio-guard.ts --width 1080 --height 1920 --platform tiktok`
+  - Validate X Editorial Monograph decks: `bun skills/agency/muse-smm/scripts/aspect-ratio-guard.ts --width 1600 --height 2000 --platform x-carousel`
   - Scan directory: `bun skills/agency/muse-smm/scripts/aspect-ratio-guard.ts --dir ./carousel-assets --platform tiktok`
   - Calculate safe zones: `bun skills/agency/muse-smm/scripts/aspect-ratio-guard.ts --safe-zone --height 1920`
 - **Safe Zone Rule**: For 9:16 mobile feeds (TikTok / Reels / Shorts), maintain a strict clear area: top 15% (avoid status bar/account badge) and bottom 20% (avoid caption, audio title, and interaction buttons).
 
 ---
 
+### 7. Track B — X (Twitter) 4:5 Editorial Monograph Carousel (HTML-Rendered Authority Deck)
+Use this track for high-density educational teardowns, benchmark studies, and research briefs on X (where the 6-slide `9:16` TikTok/IG direct-response arc feels thin and AI-generated text smears):
+
+- **Canvas & Format**: `4:5` portrait JPG (`1600×2000` recommended, `1080×1350` minimum) — validates against `--platform x-carousel`. No `auto_add_music`; no bottom-20% TikTok overlay zone required (use uniform print margins).
+- **Starter Template & Renderer**: Copy or swap JSON data in `skills/agency/muse-smm/templates/x-monograph.html` (schema example: `skills/agency/muse-smm/templates/x-monograph-data.example.json`), validate/dump with `bun skills/agency/muse-smm/scripts/render-monograph.ts --data <deck.json> --check`, and export all 8 `1600×2000` JPG slides via `bun skills/agency/muse-smm/scripts/render-monograph.ts --data <deck.json> --out ./carousel-assets`.
+- **Rendering Method (Prefer HTML/CSS → Playwright over Generative Text)**: Build slides in HTML/CSS and screenshot to JPG at exact `1600×2000` so every table, chart, monospace label, and citation renders razor-sharp with zero spelling artifacts (reserve Gemini image-gen strictly for non-text visual illustrations).
+- **Companion Post Formula (Non-Redundant Hook Tweet)**: Keep the tweet body to 2–3 tight lines — `[Outcome delta]` + `[Scale receipt]` + `"Here's how..."`. Never paste slide copy into the tweet text.
+- **8-Slide Monograph Narrative Arc** (tight 4-slide cut allowed when the deck fits without crowding):
+  1. **Cover + Receipts** — running header (`MONOGRAPH NO. 01 · TOPIC · PAGE 01 / 08`), serif display title + italic subtitle, core principle callout, top-line proof bars.
+  2. **System Architecture** — clean flow diagram (e.g. 3-stage pipeline) + pre-/post-filter rules.
+  3. **Scoring Formula & Weights** — dark `#111` formula block, side-by-side positive vs. negative horizontal bars, and an explicit methodology/interpretation caveat.
+  4. **Mechanics Deep Dive + Historical Benchmark** — bulleted nuances + compact comparison table with source footnote.
+  5. **Theory-to-Practice Translation** — 2-column split (*Published Mechanics* vs. *What I Did*), highlight quote block, honest cause-and-effect disclaimer.
+  6. **The Receipts** — ranked post/result bar table + 3 KPI summary cards + pattern/habit takeaways.
+  7. **One-Page Field Reference** — dense, saveable 8–10 row cheat-sheet matrix (`# | Stage | Fact / Published Spec | Practical Read`).
+  8. **Soft Follow CTA + Primary Sources** — what future editions deliver + numbered clickable/verifiable source URLs & repo paths.
+- **Visual DNA**: subtle graph-paper grid backdrop, serif display + italic subhead + monospace eyebrows/counters, strict 2-column print grid, single muted accent for negative/warning states only.
+
+---
+
 ## Quality Gate Checklist
 
-- [ ] All 6 slides strictly follow the 6-slide narrative arc (Hook → Problem → Agitation → Solution → Feature → CTA).
-- [ ] Aspect ratio is strictly 9:16 (768×1376 or 1080×1920), encoded as JPG.
-- [ ] Aspect ratio validated via `aspect-ratio-guard` CLI against target platform preset (9:16 for TikTok/Reels, 1:1 or 4:5 for Feed).
-- [ ] Bottom 20% and top 15% safe zones are completely free of text or logos.
-- [ ] Slides 2–6 visually inherit styling from Slide 1 via image-to-image reference conditioning.
-- [ ] Auto-trending music enabled (`auto_add_music=true`) for TikTok algorithmic ranking.
+- [ ] Track A (TikTok/IG) follows the 6-slide narrative arc (Hook → Problem → Agitation → Solution → Feature → CTA); Track B (X Monograph) follows the 8-slide Editorial Monograph arc with a non-redundant 3-line hook tweet.
+- [ ] Track A is strictly 9:16 (768×1376 or 1080×1920) JPG; Track B is 4:5 (1600×2000 or 1080×1350) JPG rendered via HTML/Playwright (no baked AI gibberish text).
+- [ ] Aspect ratio validated via `aspect-ratio-guard` CLI against target platform preset (9:16 for TikTok/Reels, 1:1 or 4:5 for Feed, `x-carousel` for X 4:5 decks).
+- [ ] Bottom 20% and top 15% safe zones are completely free of text or logos on Track A (9:16); Track B maintains consistent print margins and legible mobile-zoom typography.
+- [ ] Slides 2–6 visually inherit styling from Slide 1 (image-to-image reference conditioning on Track A; shared CSS token sheet on Track B).
+- [ ] Track A enables auto-trending music (`auto_add_music=true`); Track B closes with verifiable primary sources and a cause-and-effect honesty note.
 - [ ] Credentials strictly loaded from environment variables (`GEMINI_API_KEY`, `UPLOADPOST_TOKEN`).

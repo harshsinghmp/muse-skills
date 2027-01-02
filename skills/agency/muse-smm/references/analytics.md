@@ -23,7 +23,7 @@ A social report: performance per platform/pillar versus baseline, top and bottom
 7. Keep tracking links and UTMs consistent so attribution holds.
 8. Cover the dark funnel: use branded-search lift as proxy, correlate untracked signals (DMs, word-of-mouth mentions, direct spikes), and score per-channel health separately from attribution.
 9. When scope is unbounded ("all posts", "everything about X"), fix query scope, date range, result cap, and output format before planning — never invent defaults.
-10. Read per-post depth beyond likes (views, saves, replies) and pull liker/reposter lists as audience signal; for growth reads, baseline followers, sample recent posts for best format/day-time, and recommend only what the measurements support.
+10. Read per-post depth beyond likes (views, saves, replies) and pull liker/reposter lists as audience signal; for growth reads, baseline followers, sample recent posts for best format/day-time, and recommend only what the measurements support. On X, weight **share proxies** (copy-link/DM shares where exposed, quotes, replies) and **dwell / video continuation seconds** ahead of like rate (Dec 2026 published weights score copy-link `+20`, quote `+7`, reply `+5`, DM `+5` vs like `+0.708`, and do not score bookmarks directly). Track **negative-signal risk** (unfollows, mutes/blocks/reports proxies) whenever running debate-oriented formats.
 11. Verify every numeric claim against the observed metric before publishing — recheck counts, rates, and attributions; a claim that cannot be traced to a measured value is cut, not hedged.
 
 ## Quality gate
@@ -36,6 +36,7 @@ A social report: performance per platform/pillar versus baseline, top and bottom
 - [ ] Tracking links/UTMs consistent across platforms.
 - [ ] Every number traced to an observed metric; untraceable claims cut.
 - [ ] Small-sample honesty: medians + MAD (never means) on small sets, 10-post floor for pattern claims, and 'no surviving pattern' reported as a finding — never softened into strategy.
+- [ ] X performance reviews prioritize shares/quotes/replies and dwell/video continuation seconds over likes, flagging negative-signal risk on debate formats.
 
 ## Routing
 

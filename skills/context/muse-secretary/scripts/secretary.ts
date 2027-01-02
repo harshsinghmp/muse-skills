@@ -1029,6 +1029,12 @@ export const CONCEPTS: Concept[] = [
     tokens: ["seo drift", "core update", "spam update", "algorithm update", "penalty recovery"],
   },
   {
+    department: "muse-seo",
+    mode: "gbp",
+    boost: 10,
+    tokens: ["google business profile", "map pack", "ask maps", "geo-grid", "gbp"],
+  },
+  {
     department: "muse-smm",
     mode: "analytics",
     boost: 10,

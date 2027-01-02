@@ -30,17 +30,39 @@ Pair with the **three translations** to convert insider language into outsider v
 
 ## For You algorithm mechanics — where the leverage is
 
-The For You feed is a pipeline: **dual-source recall → hydration/filtering → multi-action scoring → author diversity → selection** (source: xAI open-source algorithm repo, github.com/xai-org/x-algorithm). Three design decisions drive every tactic below:
+The For You feed runs as a three-stage pipeline: **Candidate Sourcing → Ranking (Phoenix) → Filters & Heuristics** (source: xAI open-source algorithm repo, `github.com/xai-org/x-algorithm`, December 2026 release; earlier March/April 2023 pipeline: `twitter/the-algorithm` and `twitter/the-algorithm-ml`).
 
-1. **No hand-engineered features** — a Grok-based transformer learns relevance from engagement history. Content quality is learned from behavior, not prescribed rules.
-2. **Candidate isolation** — each candidate post is scored independently (it cannot "see" other posts in its batch). Your post is scored on its own predicted quality, not against a neighbor — quality is the only lever, not relative timing luck.
-3. **Multi-action weighted scoring** — the model predicts 15+ action probabilities (like, reply, repost, bookmark, click, dwell, follow…) and sums them with weights: positive actions add, negative actions (block, mute, report) subtract.
+1. **Dual-pool candidate sourcing ranked by one model** — In-network posts (recent posts from followed accounts) and out-of-network posts (via **Phoenix retrieval**, **SimClusters**, and popular recent posts) are merged and scored together by the same Phoenix model (`"Both are ranked together by the same model."`). Follower count does not exclude a small account from the global candidate pool.
+2. **No hand-engineered relevance features / candidate isolation** — A Grok-based transformer reads the viewer's recent engagement history and predicts per-action probabilities independently per post. Content quality and predicted viewer reaction are the levers, not neighbor timing luck.
+3. **Multi-action weighted scoring** — `Final Score = sum of (weight of action × predicted probability of action)`. Default weights published in `xai-org/x-algorithm` (`home-mixer/params/param.rs`, `vm-ranker/params.rs`, Dec 2026):
+
+| Signal | Direction | 2026 Default Weight |
+|:---|:---|:---|
+| Share via copy link | Positive | **20** |
+| Quote | Positive | **7** |
+| Reply *(+15 extra boost between mutual follows)* | Positive | **5** |
+| Share via DM | Positive | **5** |
+| Follow author | Positive | **4** |
+| Share | Positive | **2.118** |
+| Repost | Positive | **1** |
+| Like | Positive | **0.708** |
+| Not dwelled | Negative | **-0.02** |
+| Block author | Negative | **-31.2** |
+| Mute author | Negative | **-58.8** |
+| Not interested | Negative | **-61.8** |
+| Report | Negative | **-234** |
+
+*(For historical comparison, the April 2023 heavy ranker weighted `Reply engaged by author` at **75**, `Reply` **13.5**, `Good profile click` **12**, `Good click` **11**, `Good click v2` **10**, `Retweet` **1**, `Like` **0.5**, `Video playback 50%` **0.005**, `Negative feedback` **-74**, and `Report` **-369**.)*
+
+**Read the weights carefully (probability, not counts):** weights multiply **predicted probabilities**, not raw engagement counts. Reading `-234` vs `0.708` as "one report cancels hundreds of likes" is mathematically wrong — rare events carry larger weights so they affect ranking at all. Published weights are code defaults and can change.
 
 Practical consequences:
 
-- **Out-of-network recall now dominates** (~60–70% of For You since 2025): small accounts surface on content relevance, not follower count. A 200-follower account can reach the global pool on a single high-quality post.
-- **Bookmarks and replies outweigh likes.** A bookmark is a "future action" signal — the reader filing you as a toolbox. Optimize for saves and substantive replies, not vanity likes.
-- **Negative weights are real.** Rage-bait earns replies but also blocks/mutes/reports; the negative weights push the total score down. Controversy for engagement is a short-term loan you repay in suppression.
+- **Bookmarks are NOT a scored action in either the 2023 or 2026 published weights.** Treat bookmarks as a useful *indirect proxy* (they correlate with dwell, full reads, and off-feed toolbox value) — never claim bookmark weight itself is the primary X ranking lever. Optimize directly for **copy-link shares (+20), quotes (+7), replies (+5 / +15 mutual), DM shares (+5), follows (+4), and full read/watch attention**.
+- **Attention & completion time matter (`dwell`, `dwell time`, `video continuation seconds`).** Since X's October 2026 update, retrieval and ranking increasingly reward posts people read or watch all the way through; immediate scrolling triggers `not dwelled (-0.02)`.
+- **Pre-scoring filters enforce a 48-hour shelf life.** Before scoring, the 2026 code drops posts **older than 48 hours**, already-seen/served posts, blocked or muted authors/keywords, and **reposts and replies from accounts the viewer doesn't follow**. Visibility filtering runs after ranking and collapses repeat branches of the same conversation.
+- **Author diversity decay & out-of-network discount.** Each post after an author's first in a batch is multiplied by a decaying factor down to a floor (avoid spamming identical topics back to back). Out-of-network posts (and replies/reposts) carry a `< 1` multiplier, so reaching strangers requires stronger predicted engagement.
+- **Negative weights punish rage-bait.** Reports (`-234`), Not interested (`-61.8`), mutes (`-58.8`), and blocks (`-31.2`) crush predicted score. Benign, evidence-backed debate earns replies and quotes safely; toxic bait burns the account.
 - **Main-post links are no longer downranked** (2025 change) — integrate links freely when they make the post more useful.
 - **Do not game the algorithm.** Follow-trains, engagement pods, and reply-farming exploit current loopholes; platforms tighten and the whole playbook zeroes out. Content capability is the only asset that survives algorithm cycles.
 
@@ -91,7 +113,9 @@ The archetype, not the topic, sets the ceiling. Weight the mix toward resource a
 - **Body**: 1–3 line paragraphs (preview on mobile first), mixed sentence length, one idea per line, cut filler (`really`, `very`, `just`, `actually`), simple words (`use` > `utilize`), strong verbs, active voice, `"you"` > `"I"`, avoid AI-slop tells (`it's not X, it's Y`, excess em dashes).
 - **Close & 6 Explicit CTA Types** (never trail off or assume readers know what to do): **Reply** (*"Which one do you disagree with?"*) · **Share** (*"Send this to a founder building X"*) · **Follow** · **Save/Bookmark** · **Click** · **Buy/DM** (one keyword ask, low friction).
 
-Four working types: **story** (drives follows), **list** (drives bookmarks), **opinion** (drives replies — use sparingly), **tutorial** (drives loyalty). Resource posts can run the proven formula: tool + scenario + path of ≤3 steps.
+Four working types: **story** (drives follows), **list** (drives saves/reference value), **opinion** (drives replies/quotes — use sparingly), **tutorial** (drives loyalty). Resource posts can run the proven formula: tool + scenario + path of ≤3 steps.
+
+**Bonus high-retention format — Temporal Race / Benign Debate (single-format series):** turn a static ranking or comparison list into a progressive sequence (e.g. a vertical bar-chart race `"X Since YYYY"` or an 8-slide Editorial Monograph carousel — see `muse-smm:carousel` Track B). Motion/progression pushes **dwell time and video continuation seconds**, while benign ordering debates invite **replies (+5), quotes (+7), and DM/copy-link shares (+5 / +20)** without triggering mutes or reports. Repeat one winning format across adjacent subjects across multiple daily slots as prior posts hit the 48-hour filter (watch author diversity decay). Note cause and effect honestly: X has no rule rewarding any specific meme format — this pattern works only to the extent it raises predicted attention and sharing.
 
 ### 4. The five-piece completeness check (pre-publish gate)
 
@@ -110,7 +134,7 @@ This is a checklist, not a quota — never pad thin content to hit five.
 The algorithm tests each post on your existing followers first; zero followers means zero test data. Post-and-wait is the worst strategy. Order by marginal return:
 
 1. **Big-account reply strategy (highest priority)**: follow 10 mid-size accounts (10k–100k) in your niche, turn on notifications, reply within 5 minutes of their posts with "restate the point + add your experience." Quality replies earn their own impressions (documented case: a reply under a 48k-impression post earned 1.1k impressions itself). Target ~10 substantive replies/day; expect ~5–15 followers/day.
-2. **Post 1–3 times/day** — every post is a lottery ticket into the out-of-network pool.
+2. **Post 1–3+ times/day** — every post is a fresh candidate inside the 48-hour For You pool; rotate subjects within one repeatable format so new posts replace aged-out ones without spamming identical angles inside the author diversity decay window.
 3. **Communities and mutual follows**: acceptable for the first 30–50 followers, capped at ~15 follows/day — batch-pattern behavior (follow→unfollow, uniform intervals) trips spam detection.
 4. **Ride trending topics** only where you add real signal.
 5. **Quote over repost**: add ~50+ words of incremental insight when amplifying others — reposts only filter, quotes build your name.
@@ -180,7 +204,8 @@ Weekly reviews focus on metrics; monthly reviews re-examine strategy (positionin
 - [ ] Five-piece check passed; evidence meets ≥2 of visible/clickable/countable.
 - [ ] Storefront four elements audited; Premium decision made explicitly, not by default.
 - [ ] Cold-start rhythm defined (replies/day, posts/day, first-hour heating) if account <1k followers.
-- [ ] Engagement plan favors bookmarks/replies over likes; zero rage-bait reliance.
+- [ ] Engagement plan optimizes for scored high-weight actions (copy-link/DM shares, quotes, replies, follows, dwell/video continuation) over likes — bookmarks treated as indirect proxy, never claimed as a scored weight; zero rage-bait reliance.
+- [ ] Weight interpretations treat scores as `weight × P(action)`, never raw count cancellation; cadence accounts for the 48-hour age-out filter and author diversity decay.
 - [ ] Positioning corner chosen (which triangle corner is sacrificed) and monetization layer named.
 - [ ] Weekly review scheduled with engagement-rate (>2%) and bookmark-rate tracking; single-sample stats treated as directional only.
 - [ ] No Chinese-ecosystem tooling or Chinese-language targeting in the plan — English-language X growth only.
@@ -190,6 +215,7 @@ Weekly reviews focus on metrics; monthly reviews re-examine strategy (positionin
 - Adapted from [kangarooking/X-growth-skills](https://github.com/kangarooking/X-growth-skills) (MIT) — 14-skill X growth corpus distilled from practitioner retrospectives (3-year, 3,861-post dataset), an account-pitfall postmortem collection, an "AI + personal brand" course, and official X writing guides. Translated to English, de-sinicized, and restructured into the smm mode format. The original corpus's own caveats apply: all authors are successful survivors (survivorship bias), figures are 2025–2026 point-in-time, and Chinese-circle experience was discounted where it does not transfer.
 - `@ryangrowthh` (`2132853187866730695`, 13-hack X copywriting thread + 9 graphics: 8 hook levers & signal map, 7 X formats, hook-last process, word-choice checklist, 6 CTA types) and reply `@StepBogoutdinov` (TOFU wide-TAM vs BOFU narrow-audience nuance); self-promotions and third-party tool plugs excluded.
 - `@theprasad_` (`2135700524372754942`, MVV `Reach × Connection` & social copy structure), `@laki_0x` (`2132063818151067837`, outlier component remix), and `@ThisathKR` (`2136830969021608295`, 3 Cs, non-redundant image hooks, 70/20/10 test split, click-vs-hold diagnostic).
-- [xAI X algorithm repository](https://github.com/xai-org/x-algorithm) — For You pipeline architecture (dual-source recall, candidate isolation, multi-action weighted scoring).
+- [xAI X algorithm repository](https://github.com/xai-org/x-algorithm) — For You pipeline architecture (dual-source recall, candidate isolation, multi-action weighted scoring, Dec 2026 `home-mixer/params/param.rs` & `vm-ranker/params.rs` defaults) and legacy April 2023 weights (`github.com/twitter/the-algorithm-ml`).
+- `@Lucakraz` (`2138687696721650138`, Dec 31, 2026 8-page Editorial Monograph: `500 → 9k` followers / `20M` impressions case study, Dec 2026 weights & 48h filter breakdown, bookmark-unscored verification, probability-not-count warning, and ranking-race format receipts).
 - X Creators official writing guides ("show, don't just tell" — the third translation's official form).
 - When a cited source conflicts with a default above, the source wins — record the override and why.

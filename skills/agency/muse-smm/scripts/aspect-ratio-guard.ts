@@ -74,6 +74,20 @@ export const PLATFORM_RULES: Record<string, PlatformRule> = {
     safeZoneTopPercent: 15,
     safeZoneBottomPercent: 20,
   },
+  "x-carousel": {
+    allowedRatios: ["4:5", "1:1"],
+    recommendedWidth: 1600,
+    recommendedHeight: 2000,
+    safeZoneTopPercent: 0,
+    safeZoneBottomPercent: 0,
+  },
+  "x-landscape": {
+    allowedRatios: ["16:9"],
+    recommendedWidth: 1200,
+    recommendedHeight: 675,
+    safeZoneTopPercent: 0,
+    safeZoneBottomPercent: 0,
+  },
 };
 
 export function classifyAspectRatio(width: number, height: number): { ratio: number; ratioType: AspectRatioType } {
@@ -230,7 +244,7 @@ Commands:
   --safe-zone               Calculate top/bottom safe zone pixels for 9:16 mobile feeds
 
 Options:
-  --platform <name>         Platform target: tiktok, instagram-reel, instagram-feed, linkedin, youtube-shorts (default: tiktok)
+  --platform <name>         Platform target: tiktok, instagram-reel, instagram-feed, linkedin, youtube-shorts, x-carousel, x-landscape (default: tiktok)
   --json                    Output machine-readable JSON
   -h, --help                Show this help message
 `);

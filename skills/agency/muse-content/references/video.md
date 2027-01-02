@@ -29,6 +29,10 @@ A shooting- or editing-ready video production packet:
   - Insert a visual or sonic pattern interrupt every 2.5 to 3.5 seconds (zoom cut, camera angle shift, B-roll overlay, SFX whoosh/pop).
   - Zero dead air: trim all pauses between sentences to 0.1s; overlap dialogue slightly with B-roll transitions (J-cuts and L-cuts).
   - The Loop Finish: Construct the final sentence to flow seamlessly back into the opening hook for infinite replay loops.
+- **Temporal Data-Race / Ranking Reveal Archetype (faceless retention format)**:
+  - For static rankings, benchmarks, or `"X Since YYYY"` comparisons, convert the list into an animated vertical bar-chart race (rendered via Remotion, Hyperframes, or canvas — zero talking-head needed).
+  - Moving timeline progression supplies a built-in continuation hook (viewers watch to the end to see who finishes on top, lifting **video continuation seconds** and completion rate), while benign, debatable ordering sparks non-toxic replies and quotes (`+5` / `+7` on X) without triggering mutes or reports.
+  - Pair with series templatization: lock one visual race template and rotate adjacent subjects/datasets across fresh daily slots.
 
 ### 2. Long-Form Video Strategy (YouTube, Explainers, Video Essays)
 - **Retention Graph Management**:
@@ -86,7 +90,7 @@ When any shot, still, voice, or thumbnail uses generated or edited media, apply 
 
 - [ ] Hook lands within the first 3 seconds across visual, audio, and text layers.
 - [ ] Production pipeline picked by job (programmatic vs code-composed); AI-model choice per shot recorded; reference rebuilds carry a named edit anatomy.
-- [ ] Pacing enforces a pattern interrupt every 2.5–3.5 seconds in short-form.
+- [ ] Pacing enforces a pattern interrupt every 2.5–3.5 seconds in short-form (or continuous timeline progression for Temporal Data-Race ranking reveals).
 - [ ] No title-thumbnail word repetition for long-form packaging; 3 angle pairs provided.
 - [ ] HeyFrames safe-zone margins (35%–65% vertical) respected for captions and overlays.
 - [ ] Audio mastered to -14 LUFS (YouTube) or -16 LUFS (Reels/TikTok) with -1.0 dBTP ceiling.
