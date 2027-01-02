@@ -3181,11 +3181,11 @@
         "Brand voice and escalation rules",
         "Common question/issue types",
         "Response SLA and who staffs it",
-        "Default stack: Google Business Profile + review sources Trustpilot/G2/Yelp.",
+        "Default stack: Google Business Profile (profile optimization, Ask Maps, review velocity &…",
         "Fallback: ask which review surfaces the client monitors if different.",
         "Deliverable"
       ],
-      "text": "- Platforms and community size - Brand voice and escalation rules - Common question/issue types - Response SLA and who staffs it - Default stack: Google Business Profile + review sources Trustpilot/G2/Yelp. Fallback: ask which review surfaces the client monitors if different. A community playbook: response templates per comment type, escalation paths, an SLA, and a plan to move engaged followers into owned community "
+      "text": "- Platforms and community size - Brand voice and escalation rules - Common question/issue types - Response SLA and who staffs it - Default stack: Google Business Profile (profile optimization, Ask Maps, review velocity & 8h reply SLA → `muse-seo:gbp`) + review sources Trustpilot/G2/Yelp. Fallback: ask which review surfaces the client monitors if different. A community playbook: response templates per comment type, es"
     },
     "content": {
       "heading": "content — Content: platform-native hooks, captions, carousels, and scripts.",

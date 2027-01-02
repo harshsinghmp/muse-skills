@@ -6,7 +6,7 @@
 - Brand voice and escalation rules
 - Common question/issue types
 - Response SLA and who staffs it
-- Default stack: Google Business Profile + review sources Trustpilot/G2/Yelp. Fallback: ask which review surfaces the client monitors if different.
+- Default stack: Google Business Profile (profile optimization, Ask Maps, review velocity & 8h reply SLA → `muse-seo:gbp`) + review sources Trustpilot/G2/Yelp. Fallback: ask which review surfaces the client monitors if different.
 
 ## Deliverable
 
