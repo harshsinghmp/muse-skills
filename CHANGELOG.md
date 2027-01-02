@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file.
 ### Added
 
 - **Dec 2026 X algorithm weights & 4:5 Editorial Monograph starter for `muse-smm`** (`skills/agency/muse-smm/{references/{x,carousel,content,calendar,analytics}.md,scripts/{aspect-ratio-guard,render-monograph}.ts,templates/{x-monograph.html,x-monograph-data.example.json},README.md}`, `tests/{smm-x-upgrade,skills}.test.ts`): aligned `x` mode with `xai-org/x-algorithm` Dec 2026 weights and 48-hour filtering, added Track B 4:5 X Editorial Monograph carousels (`x-carousel` / `x-landscape`), and shipped `render-monograph.ts` with `x-monograph.html`.
+- **`muse-seo:gbp` mode & local city-pages playbook** (`skills/agency/muse-seo/{SKILL.md,README.md,agents/openai.yaml,references/{gbp,local,aeo,audit}.md}`, `skills.json`, `llms.txt`, `README.md`, `skills/context/muse-secretary/references/{dispatch.md,mode-signals.json}`, `tests/{seo-local-city-pages,simulation-workflows}.test.ts`): split Google Business Profile workings (categories, Ask Maps, 13-point landing-page audit, review machine, Yelp split, map embed rules, SAB tradeoffs, multi-location chains, sparse-SERP guard, rank-grid SVG, geo-grid hygiene) into dedicated `gbp` mode (15 modes total), cross-referenced across `local`/`aeo`/`audit`, and added the Service × City matrix, 6-point doorway test, page/practitioner templates, hub-and-spoke link map, `Service`/`FAQPage` schema (2026 FAQ update), staged launch cadence, and anti-busywork filter to `local.md`.
 
 ## [11.1.0] - 2027-01-01
 

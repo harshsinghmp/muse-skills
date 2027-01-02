@@ -265,7 +265,7 @@ describe("🔬 Workflow Simulation & Integration Engine", () => {
       expect(skillContent).toContain("**programmatic**");
       expect(skillContent).toContain("references/programmatic.md");
       expect(skillContent).toContain(
-        'argument-hint: "[technical|onpage|content|local|links|aeo|programmatic|ecommerce|international|drift|gsc|sprint|migration|audit]"',
+        'argument-hint: "[technical|onpage|content|local|gbp|links|aeo|programmatic|ecommerce|international|drift|gsc|sprint|migration|audit]"',
       );
 
       expect(progContent).toContain("The 4 Anti-Thin Content Invariants");
