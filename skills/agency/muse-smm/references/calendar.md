@@ -28,7 +28,7 @@ flowchart TD
 ### CAL-001: Omnichannel 30-Day Matrix Architecture
 1. **Platform Cadence Benchmarks**:
    - **LinkedIn**: 3–5 high-signal posts per week (Text + Image / Document Carousels). Focus on commercial authority and architecture decisions.
-   - **X (Twitter)**: 1–2 long-form breakdown threads + 1 daily short insight. Focus on rapid developer mindshare and real-time commentary.
+   - **X (Twitter)**: 1–2 long-form breakdown threads or 4:5 Editorial Monograph decks + 1–3 fresh daily posts. X's Dec 2026 For You pipeline filters posts older than **48 hours**, so pair high-effort pillars with a **format-compounding series** (rotate subjects inside one proven template across fresh slots rather than inventing bespoke formats per post, spacing posts to respect author diversity decay).
    - **Instagram / TikTok**: 2–3 visual carousels per week (1080x1350 4:5 portrait or 1080x1920 9:16 vertical). Focus on visual breakdowns and tactical frameworks.
    - **YouTube Shorts / Video Cuts**: 1–2 video sales letters or technical demos per week.
 2. **Pillar Ratio Allocation (40/30/20/10 Rule)**:
@@ -80,3 +80,4 @@ Never write standalone social posts from scratch. Every social cycle begins with
 - [ ] 1-to-5 repurposing cascade traces back to a verified case study or technical asset.
 - [ ] 7-day asset lead time buffer is preserved.
 - [ ] Scheduled posts land as review drafts in Postiz with zero live auto-publish without review.
+- [ ] X cadence accounts for the 48-hour For You age-out filter (fresh slots replacing aged-out posts via repeatable series formats without back-to-back topic fatigue).
