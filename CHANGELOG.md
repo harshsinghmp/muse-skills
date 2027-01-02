@@ -4,10 +4,21 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [11.2.0] - 2027-01-02
+
 ### Added
 
-- **Dec 2026 X algorithm weights & 4:5 Editorial Monograph starter for `muse-smm`** (`skills/agency/muse-smm/{references/{x,carousel,content,calendar,analytics}.md,scripts/{aspect-ratio-guard,render-monograph}.ts,templates/{x-monograph.html,x-monograph-data.example.json},README.md}`, `tests/{smm-x-upgrade,skills}.test.ts`): aligned `x` mode with `xai-org/x-algorithm` Dec 2026 weights and 48-hour filtering, added Track B 4:5 X Editorial Monograph carousels (`x-carousel` / `x-landscape`), and shipped `render-monograph.ts` with `x-monograph.html`.
-- **`muse-seo:gbp` mode & local city-pages playbook** (`skills/agency/muse-seo/{SKILL.md,README.md,agents/openai.yaml,references/{gbp,local,aeo,audit}.md}`, `skills.json`, `llms.txt`, `README.md`, `skills/context/muse-secretary/references/{dispatch.md,mode-signals.json}`, `tests/{seo-local-city-pages,simulation-workflows}.test.ts`): split Google Business Profile workings (categories, Ask Maps, 13-point landing-page audit, review machine, Yelp split, map embed rules, SAB tradeoffs, multi-location chains, sparse-SERP guard, rank-grid SVG, geo-grid hygiene) into dedicated `gbp` mode (15 modes total), cross-referenced across `local`/`aeo`/`audit`, and added the Service × City matrix, 6-point doorway test, page/practitioner templates, hub-and-spoke link map, `Service`/`FAQPage` schema (2026 FAQ update), staged launch cadence, and anti-busywork filter to `local.md`.
+- **Dec 2026 X algorithm weights & 4:5 Editorial Monograph starter for `muse-smm`** (`skills/agency/muse-smm/{references/{x,carousel,content,calendar,analytics}.md,scripts/{aspect-ratio-guard,render-monograph}.ts,templates/{x-monograph.html,x-monograph-data.example.json},README.md}`, `tests/{smm-x-upgrade,skills}.test.ts`, #758): aligned `x` mode with `xai-org/x-algorithm` Dec 2026 weights and 48-hour filtering, corrected bookmark non-scoring claims, added Track B 4:5 X Editorial Monograph carousels (`x-carousel` / `x-landscape`), and shipped `render-monograph.ts` with `x-monograph.html`.
+- **X 4:5 Print Monograph carousel archetype for `muse-design`** (`skills/design/muse-design/references/socials.md`, `tests/design-print-monograph.test.ts`, #759): added `1600×2000` (`4:5`) X monograph dimensions and HTML/Playwright Print Monograph rendering rules.
+- **Temporal Data-Race short-form video archetype for `muse-content`** (`skills/agency/muse-content/references/video.md`, `tests/content-temporal-data-race.test.ts`, #760): added animated vertical bar-chart ranking reveals for watch-through continuation seconds and non-toxic debate replies.
+- **`muse-seo:gbp` mode & local city-pages playbook** (`skills/agency/muse-seo/{SKILL.md,README.md,agents/openai.yaml,references/{gbp,local,aeo,audit}.md}`, `skills.json`, `llms.txt`, `README.md`, `skills/context/muse-secretary/references/{dispatch.md,mode-signals.json}`, `routing-coverage.json`, `tests/{seo-local-city-pages,simulation-workflows}.test.ts`, #761): split Google Business Profile workings (categories, Ask Maps, 13-point landing-page audit, review machine, Yelp split, map embed rules, SAB tradeoffs, multi-location chains, sparse-SERP guard, rank-grid SVG, geo-grid hygiene) into dedicated `gbp` mode (15 modes total, 472 slash commands), cross-referenced across `local`/`aeo`/`audit`, added the Service × City matrix, 6-point doorway test, page/practitioner templates, hub-and-spoke link map, `Service`/`FAQPage` schema (2026 FAQ update), staged launch cadence, and anti-busywork filter to `local.md`, and trimmed the `muse-seo` description under the 1,024-char limit.
+- **Curated routing signals for `muse-seo:gbp`** (`skills/context/muse-secretary/{scripts/secretary.ts,references/routing-signals.json}`, `routing-coverage.json`, `README.md`, #763): added curated `INTENT_SIGNALS` tokens (`google business profile`, `map pack`, `ask maps`, `geo-grid`, `gbp`), lifting coverage to `205/416` curated (`211` name-only).
+
+### Changed
+
+- **Cross-referenced `muse-seo:gbp` from `muse-smm:community`** (`skills/agency/muse-smm/references/community.md`, `skills/context/muse-secretary/references/mode-signals.json`, #762): linked Google Business Profile operations in `community.md` to `muse-seo:gbp`.
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v11.1.0...v11.2.0
 
 ## [11.1.0] - 2027-01-01
 

@@ -1,3 +1,56 @@
+# 🏛️ Muse Skills v11.2.0 — Dedicated GBP Mode, City-Pages Playbook, and X Monograph Starter
+
+> **Minor release: separates Google Business Profile operations into `muse-seo:gbp` (15 modes, 472 slash commands, curated routing signals), upgrades local city-pages execution, aligns `muse-smm:x` with Dec 2026 `xai-org/x-algorithm` weights, and ships a Playwright `4:5` Editorial Monograph starter plus Temporal Data-Race short-form video guidance.** 1,325 automated tests across 112 files. 46 production-grade skills. 472 slash commands per harness. Zero failures. Zero credential leaks.
+
+---
+
+## ✨ Highlights
+
+### 📍 Dedicated Google Business Profile mode & local city-pages playbook
+- **`muse-seo:gbp` (15th mode)** extracts all Google Business Profile operations into `skills/agency/muse-seo/references/gbp.md`: Map Pack factors & SAB tradeoffs, primary/secondary category mirroring, starting prices & EXIF myth bust, 13-point GBP landing-page audit, Ask Maps readiness, policy-compliant review machine (staff-only incentives, Yelp split, 8h reply SLA, 3-week gap alert), business-name map embeds, multi-location chains, sparse-SERP guard, rank-grid SVG, and open-hours geo-grid hygiene.
+- **`muse-seo:local`** keeps website, citations, Master NAP, Service × City matrix math, the 6-point doorway page test, Service × Area & Practitioner templates, hub-and-spoke linking, `LocalBusiness`/`Service`/optional `FAQPage` schema (with the 2026 FAQ rich-result retirement note), exact-match H1 and relevant-content updates, staged launch cadence, and anti-busywork filter.
+- **`muse-secretary`** adds curated `INTENT_SIGNALS` for `muse-seo:gbp` (`205/416` curated coverage), and **`muse-smm:community`** cross-references `muse-seo:gbp`.
+
+### 📣 Dec 2026 X algorithm weights, 4:5 Monograph starter & video retention archetype
+- **`muse-smm`** updates `x.md` with published `xai-org/x-algorithm` Dec 2026 action weights, probability-not-count math, non-scored bookmark clarification, 48-hour cutoff, and dwell/video continuation mechanics; adds Track B `4:5` X Editorial Monograph carousels (`x-carousel` / `x-landscape` in `aspect-ratio-guard.ts`), HTML/Playwright starter `templates/x-monograph.html` + `scripts/render-monograph.ts`, shareability engineering (`content.md`), 48h cadence (`calendar.md`), and share/dwell metrics (`analytics.md`).
+- **`muse-design`** adds `1600×2000` (`4:5`) X monograph specs and HTML/Playwright Print Monograph rendering rules to `socials.md`.
+- **`muse-content`** adds the **Temporal Data-Race / Ranking Reveal** faceless short-form archetype to `video.md`.
+
+---
+
+## 🛠️ What Changed in v11.2.0
+
+### ✨ Features and skill upgrades
+- **`muse-smm`** — Dec 2026 X algorithm weights, Track B 4:5 monograph carousel, and Playwright starter (`skills/agency/muse-smm/`, `tests/{smm-x-upgrade,skills}.test.ts`) by @harshsinghmp in #758.
+- **`muse-design`** — X 4:5 Print Monograph carousel archetype (`skills/design/muse-design/references/socials.md`, `tests/design-print-monograph.test.ts`) by @harshsinghmp in #759.
+- **`muse-content`** — Temporal Data-Race short-form video archetype (`skills/agency/muse-content/references/video.md`, `tests/content-temporal-data-race.test.ts`) by @harshsinghmp in #760.
+- **`muse-seo`** — `gbp` mode, local city-pages playbook, and cross-references across `local`/`aeo`/`audit` (`skills/agency/muse-seo/`, `tests/seo-local-city-pages.test.ts`) by @harshsinghmp in #761.
+- **`muse-secretary`** — curated `INTENT_SIGNALS` for `muse-seo:gbp` (`skills/context/muse-secretary/scripts/secretary.ts`, `routing-coverage.json`, `README.md`) by @harshsinghmp in #763.
+
+### 📚 Documentation & cross-references
+- **`muse-smm:community`** — cross-reference to `muse-seo:gbp` (`skills/agency/muse-smm/references/community.md`, `mode-signals.json`) by @harshsinghmp in #762.
+- **Docs ledger checkpoint** — materialized and marked `DP-0539`–`DP-0555` for `v11.2.0` (`.docs-ledger.json`, `llms.txt`, `CHANGELOG.md`).
+
+---
+
+## 📊 Verification
+
+| Metric | v11.1.0 | v11.2.0 |
+|:---|:---|:---|
+| Automated Tests | 1,318 | **1,325** |
+| Test Files | 109 | **112** |
+| Slash Commands per Harness | 471 | **472** |
+| Test Failures | 0 | **0** |
+| Secret Leaks | 0 | **0** |
+
+## 🚀 Install
+
+```bash
+npx skills add harshsinghmp/muse-skills
+```
+
+**Full Changelog**: https://github.com/harshsinghmp/muse-skills/compare/v11.1.0...v11.2.0
+
 # 🏛️ Muse Skills v11.1.0 — Copywriting Playbooks and Six Skill Upgrades
 
 > **Minor release: six skills gain distilled conversion-copywriting, positioning, social-hook, buyer-critique, Socratic-prompt, and Meta ad-script playbooks, plus a prompt-craft scope clarification and docs-ledger checkpoint.** 1,318 automated tests across 109 files. 46 production-grade skills. 471 slash commands per harness. Zero failures. Zero credential leaks.
