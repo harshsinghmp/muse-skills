@@ -1,6 +1,6 @@
 # 🔎 muse-seo — Search & Answer Engine Optimization Department
 
-The search department head: one skill, fourteen modes — technical, onpage, content, local, links, aeo, programmatic, ecommerce, international, drift, gsc, sprint, migration, audit. Covers classic SEO, GSC diagnostics, 30-day ranking sprints, clean domain migrations, universal ecommerce/international SEO, deploy drift & algorithm attribution, programmatic page scaling, and AEO/GEO for AI answer engines.
+The search department head: one skill, fifteen modes — technical, onpage, content, local, gbp, links, aeo, programmatic, ecommerce, international, drift, gsc, sprint, migration, audit. Covers classic SEO, GBP/Map Pack optimization, local Service × City pages, GSC diagnostics, 30-day ranking sprints, clean domain migrations, universal ecommerce/international SEO, deploy drift & algorithm attribution, programmatic page scaling, and AEO/GEO for AI answer engines.
 
 ## Install
 
@@ -27,7 +27,8 @@ Make our competitor comparison page citable by ChatGPT and Perplexity.
 | **technical** | technical crawl/index/render health | Technical SEO: crawl, render, index, canonical, sitemap, robots, hreflang, trailing-slash normalizer, breadcrumb schema. |
 | **onpage** | optimize a specific page or template | On-page: titles, meta, headings, internal links, structured data, snippet quality. |
 | **content** | keyword research and ranking content briefs | Content strategy: keyword universe, topic clusters, briefs handed to content. |
-| **local** | local/maps visibility work | Local SEO: GBP optimization, citations, NAP consistency, local pages. |
+| **local** | citations, NAP & local pages | Local SEO: citations, NAP consistency, Service × City pages, local schema, Local AI stack. |
+| **gbp** | Google Business Profile & Map Pack | GBP: profile optimization, Ask Maps, 13-point landing-page audit, review machine, map embeds, geo-grids. |
 | **links** | link profile work and acquisition | Links: profile analysis, earned-link acquisition, toxic-link triage. |
 | **aeo** | AI answer engine visibility (AEO/GEO) | AEO/GEO: entity clarity, extractable facts, and AI-citability testing. |
 | **programmatic** | programmatic SEO & directory scaling | Programmatic SEO: dataset-driven landing pages, anti-thin content invariants, and dynamic schema. |
@@ -42,7 +43,7 @@ Make our competitor comparison page citable by ChatGPT and Perplexity.
 ## How it works
 
 1. **Intake** — the department gate in SKILL.md Quick Reference.
-2. **Mode resolution** — fourteen modes; only the matched reference loads per run (token-efficient).
+2. **Mode resolution** — fifteen modes; only the matched reference loads per run (token-efficient).
 3. **Execute** — the mode playbook in `references/`.
 4. **Gate** — verification checklist before delivery.
 

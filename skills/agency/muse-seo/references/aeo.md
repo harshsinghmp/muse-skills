@@ -157,7 +157,8 @@ An evidence-cited AEO execution plan inside `.agents/artifacts/aeo/<domain>/` (o
 | Page-level schema, headings, internal links & C2PA image provenance | `muse-seo:onpage` (`references/onpage.md`) |
 | Crawl/render/index/redirect/`robots.txt` infrastructure | `muse-seo:technical` (`references/technical.md`) |
 | ChatGPT Business Hub profile prep & 9-field product feeds | `muse-seo:ecommerce` (`references/ecommerce.md`) |
-| Physical-location profiles, GBP & Local AI stack | `muse-seo:local` (`references/local.md`) |
+| Google Business Profile, Ask Maps & Map Pack | `muse-seo:gbp` (`references/gbp.md`) |
+| Citations, NAP, local pages & Local AI stack | `muse-seo:local` (`references/local.md`) |
 | GSC diagnostics & post-`num=100` impression shifts | `muse-seo:gsc` (`references/gsc.md`) |
 | Companion YouTube videos, manual captions & chapters | `muse-content:video` (`../muse-content/references/video.md`) |
 | Long-form article drafting from briefs | `muse-content:blog` (`../muse-content/references/blog.md`) |
