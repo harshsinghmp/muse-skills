@@ -2597,15 +2597,15 @@
       "heading": "local — Local SEO: GBP optimization, citations, NAP consistency, local pages.",
       "anchors": [
         "Intake",
-        "Locations and service areas",
+        "Collect once before planning; if anything is missing, ask once and continue with clearly…",
+        "Business name and staffed location address(es) exactly as on the Google Business Profile…",
+        "Page each GBP links to (homepage for single location; dedicated location page per…",
         "GBP access status (claimed, verified)",
-        "Current citation set (Apple, Bing, Yelp, industry directories)",
-        "Review state (count, rating, velocity)",
-        "Default stack: follow the 4-Step Tool Selection Ladder in [audit.md](audit.md) — Step 0…",
-        "Deliverable",
-        "Local plan: GBP optimization spec (categories, services, description, photos, posts), NAP…"
+        "Most profitable service, all services really offered, and starting prices",
+        "Towns, suburbs, or neighborhoods really served — with real recent jobs/enquiries in each",
+        "Team members, roles, public licenses (for practitioner pages)"
       ],
-      "text": "- Locations and service areas - GBP access status (claimed, verified) - Current citation set (Apple, Bing, Yelp, industry directories) - Review state (count, rating, velocity) - Default stack: follow the **4-Step Tool Selection Ladder** in [audit.md](audit.md) — Step 0 (manual GBP/Maps/SERP checks) → Step 1 (`$0` GSC/Bing Places/Google Looker Studio + optional free-tier `SpeedyIndex`/`IndexChex` for stuck valid citat"
+      "text": "Collect once before planning; if anything is missing, ask once and continue with clearly marked `[bracketed]` blanks: - Business name and staffed location address(es) **exactly as on the Google Business Profile (GBP)**, plus phone and website/platform - Page each GBP links to (homepage for single location; dedicated location page per multi-location profile) - GBP access status (claimed, verified) - Most profitable se"
     },
     "migration": {
       "heading": "migration — Domain migrations, URL moves, expired-domain due diligence, and penalty-transfer guards.",
